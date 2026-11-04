@@ -2,7 +2,7 @@
 
 Selection for Phase B, drawn from `research/census.json` (92 candidates). Criteria from `docs/decisions.md`: distinct from each other, at least one live real example, and showable in CSS or a small React component.
 
-Status of this list: **provisional**. Entries marked *needs example* have no verified production web example yet. Phase B searches for one; if none is found, the entry is swapped for the listed fallback and this file is updated.
+Status of this list: **written in Phase B**, pending Sergio's review. *needs example* marks entries that had no verified example at selection time; see "Phase B result" below for what was found.
 
 ## Seeds (15): all kept
 
@@ -51,4 +51,16 @@ No seed is replaced: each is distinct, and the ones without examples are well-kn
 | `webgl-3d-scene` | Named in `docs/decisions.md` (3D with React); react-three-fiber. |
 | `scroll-driven-animation` | High confidence; native CSS (`animation-timeline`); the strongest CSS-only motion technique in the census. |
 
-Not chosen this round, with reason: `kinetic-typography`, `glass-refraction-shader` (too close to `liquid-glass`), `particle-effects`, `view-transitions` (a transition mechanism more than a look), `halftone`-adjacent `duotone` (kept as fallback).
+Not chosen this round, with reason: `kinetic-typography`, `glass-refraction-shader` (too close to `liquid-glass`), `particle-effects`, `view-transitions` (a transition mechanism more than a look), and `duotone` (kept as a fallback).
+
+## Phase B result (2026-11-04)
+
+All 30 entries are written in `data/styles/` as drafts; `npm run validate` passes. Every entry has at least 2 examples, each opened on 2026-11-04 with `checked_at`. Some examples are demos, generators or tutorials rather than production sites:
+
+| Evidence level | Slugs |
+|---|---|
+| At least 1 production site | bauhaus, bento-box-grid, brutalism, cyberpunk-ui, grain-noise-texture, halftone (personal portfolio), liquid-glass (Apple's own pages), memphis-design (memphis.it), neubrutalism, risograph, scroll-driven-animation, skeuomorphism, webgl-3d-scene, y2k |
+| Weak production | art-deco (esbnyc.com, light Deco cues), aurora-ui (stripe.com, ribbons rather than blobs), de-stijl (Automattic's shipped "Stijl" theme on its demo site), ukiyo-e (2 personal portfolios) |
+| Demos, generators or articles only | claymorphism, constructivism, flat-design, glassmorphism, liquid-metal, minimalism-swiss, neumorphism, op-art, pointillism, pop-art, shader-mesh-gradient, vaporwave |
+
+None of the fallbacks (`collage`, `art-nouveau`, `duotone`) has stronger evidence than the entries it would replace, so no swap was made. Keeping or swapping the weak art movements is an open question for Sergio (see the Phase B report).
