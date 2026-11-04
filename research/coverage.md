@@ -247,3 +247,19 @@ Each question has a recommended answer.
 9. **App paradigms as layout patterns.** Keep `infinite-canvas` and `chat-first-layout`, which describe product UIs more than marketing sites? **Recommended: keep both**; they are nameable, sourced and visible on live sites.
 10. **Technology entries.** Keep `webgl-3d-scene`, `lottie-animation` and `view-transitions` as `technique` entries, or move them into notes on the styles they enable? **Recommended: keep them as technique entries**; agents need the vocabulary and decisions.md lists "3D with React" as an MVP effect.
 11. **`memphis-design` seed without a production web example.** It keeps confidence high on museum sourcing, but its only web evidence is the daisyUI catalog. Leave it as is and look for an example in Phase B? **Recommended: yes**.
+
+## Answers (Sergio, 2026-11-04)
+
+Sergio accepted every recommended answer above. Applied:
+
+1. The 13 art movements stay flagged; Phase B searches examples before final selection.
+2. Material 3 Expressive stays an alias of `material-you`.
+3. Split approved. Because seed slugs must not change, `minimalism-swiss` keeps its slug and is re-scoped in Phase B to the Swiss Style / International Typographic Style; web minimalism becomes a separate future entry `minimalism` (not in the MVP 30).
+4. Era correction applied to `data/styles/minimalism-swiss.json` in Phase B.
+5. `anti-design`, `brutalism`, `dada` and `punk-zine` stay peers linked by `related`.
+6. Spanish name policy adopted. `glassmorphism` name.es is now "glassmorphism"; `parallax-scrolling` name.es is now "efecto parallax"; the previous forms are kept as Spanish aliases.
+7. `skeuomorphism` name.es is now "esqueumorfismo", with "esqueuomorfismo" and "skeumorfismo" as aliases.
+8. Generative UI, AI sparkle iconography and tactile brutalism go to a later census pass.
+9. `infinite-canvas` and `chat-first-layout` stay.
+10. `webgl-3d-scene`, `lottie-animation` and `view-transitions` stay as technique entries.
+11. `memphis-design` keeps its confidence; Phase B looks for a production example.

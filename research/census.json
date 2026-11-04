@@ -1608,7 +1608,7 @@
     "slug": "glassmorphism",
     "name": {
       "en": "Glassmorphism",
-      "es": "Glassmorfismo"
+      "es": "glassmorphism"
     },
     "aliases": {
       "en": [
@@ -1616,7 +1616,7 @@
         "frosted glass (descriptive)"
       ],
       "es": [
-        "glassmorphism"
+        "Glassmorfismo"
       ]
     },
     "kinds": [
@@ -3362,7 +3362,7 @@
     "slug": "parallax-scrolling",
     "name": {
       "en": "Parallax scrolling",
-      "es": "Desplazamiento parallax"
+      "es": "efecto parallax"
     },
     "aliases": {
       "en": [
@@ -3370,8 +3370,8 @@
         "CSS parallax"
       ],
       "es": [
-        "efecto parallax",
-        "paralaje"
+        "paralaje",
+        "Desplazamiento parallax"
       ]
     },
     "kinds": [
@@ -4083,7 +4083,7 @@
     "slug": "skeuomorphism",
     "name": {
       "en": "Skeuomorphism",
-      "es": "Esqueuomorfismo"
+      "es": "esqueumorfismo"
     },
     "aliases": {
       "en": [
@@ -4091,9 +4091,10 @@
         "realism"
       ],
       "es": [
-        "esqueumorfismo",
         "skeuomorfismo",
-        "skeumorfismo"
+        "skeumorfismo",
+        "Esqueuomorfismo",
+        "esqueuomorfismo"
       ]
     },
     "kinds": [
