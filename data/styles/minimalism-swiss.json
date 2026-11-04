@@ -1,108 +1,170 @@
 {
   "slug": "minimalism-swiss",
   "name": {
-    "en": "Minimalism & Swiss Style"
+    "en": "Swiss Style",
+    "es": "Estilo tipográfico internacional"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["International Typographic Style", "Swiss Design", "International Style"],
+    "es": ["Estilo suizo", "gráfica suiza"]
   },
-  "kinds": [
-    "visual-style",
-    "art-movement"
-  ],
-  "tags": [],
+  "kinds": ["visual-style", "art-movement"],
+  "tags": ["swiss", "modernist", "grid", "typographic", "1950s", "editorial", "monochrome", "css-only"],
   "summary": {
-    "en": "Minimalism & Swiss Style: Clean, simple, spacious, functional, white space, high contrast."
+    "en": "The post-war graphic design movement from Switzerland and Germany, also called the International Typographic Style. On the web it means a strict typographic grid, flush-left sans-serif type, asymmetric layouts, generous white space and a hierarchy built from size and weight, with no ornament.",
+    "es": "El movimiento de diseño gráfico de posguerra de Suiza y Alemania, también llamado estilo tipográfico internacional. En la web significa una retícula tipográfica estricta, texto sans serif alineado a la izquierda, composiciones asimétricas, mucho espacio en blanco y una jerarquía construida con tamaño y peso, sin ornamento."
   },
   "traits": {
     "en": [
-      "Clean",
-      "simple",
-      "spacious",
-      "functional",
-      "white space",
-      "high contrast",
-      "geometric",
-      "sans-serif",
-      "grid-based",
-      "essential"
+      "Modular typographic grid that every element snaps to",
+      "Sans-serif type (often a grotesque such as Helvetica), set flush left, ragged right",
+      "Asymmetric composition with large areas of white space",
+      "Hierarchy from scale and weight contrast, not decoration",
+      "Black-and-white photography instead of illustration",
+      "Limited palette: black, white and usually one strong accent",
+      "Zero ornamentation: no shadows, textures or rounded decoration"
+    ],
+    "es": [
+      "Retícula tipográfica modular a la que se ajusta cada elemento",
+      "Tipografía sans serif (a menudo una grotesca como Helvetica), alineada a la izquierda y en bandera",
+      "Composición asimétrica con grandes áreas de espacio en blanco",
+      "Jerarquía por contraste de tamaño y peso, no por decoración",
+      "Fotografía en blanco y negro en lugar de ilustración",
+      "Paleta limitada: negro, blanco y normalmente un acento fuerte",
+      "Cero ornamento: sin sombras, texturas ni redondeos decorativos"
     ]
   },
   "origin": {
-    "era": "1950s Swiss"
+    "era": "1950s–1970s",
+    "place": "Switzerland and Germany",
+    "year_start": 1950,
+    "notes": {
+      "en": "Swiss National Library: 'The International Style 1950-1970', 'also referred to as the International Typographic Style or the Swiss Style'; it describes 'rational composition with zero ornamentation', a typographic grid, sans-serif type and mostly black-and-white photography, names Armin Hofmann and the Basel and Zurich schools, and says the style was superseded in the 1970s and 1980s. That page places it in Switzerland only; Germany comes from Britannica ('designers in Switzerland and Germany codified Modernist graphic design ... Swiss Design, or the International Typographic Style'; opened in Phase A, returned 403 on 2026-11-04). 'International Style' alone clashes with the architectural International Style. Web minimalism, merged into this seed earlier, is out of scope here and belongs to a future `minimalism` entry."
+    }
   },
   "use_when": {
     "en": [
-      "Enterprise apps",
-      "dashboards",
-      "documentation sites",
-      "SaaS platforms",
-      "professional tools"
+      "Editorial, cultural, museum and portfolio sites where type is the main material",
+      "Documentation and information-dense pages that need a clear, objective hierarchy",
+      "Brands that want a rational, timeless, modernist voice",
+      "Posters, event pages and landing pages built around one strong headline"
+    ],
+    "es": [
+      "Sitios editoriales, culturales, de museos y portafolios donde la tipografía es el material principal",
+      "Documentación y páginas densas en información que necesitan una jerarquía clara y objetiva",
+      "Marcas que quieren una voz racional, atemporal y modernista",
+      "Carteles, páginas de eventos y landing pages construidas en torno a un titular fuerte"
     ]
   },
   "avoid_when": {
     "en": [
-      "Creative portfolios",
-      "entertainment",
-      "playful brands",
-      "artistic experiments"
+      "Playful, warm or child-oriented brands",
+      "Content without enough real typographic material to fill a grid",
+      "Teams that cannot hold the grid discipline across every page"
+    ],
+    "es": [
+      "Marcas lúdicas, cálidas o dirigidas a niños",
+      "Contenido sin suficiente material tipográfico real para llenar una retícula",
+      "Equipos que no pueden mantener la disciplina de la retícula en todas las páginas"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Monochromatic, Black #000000, White #FFFFFF. Secondary: Neutral (Beige #F5F1E8, Grey #808080, Taupe #B38B6D), Primary accent."
+      "en": "Mostly black and white (or off-white paper) with a single bold accent (red is a common choice); photography in black and white. Colour is used in flat blocks, never as gradients.",
+      "es": "Sobre todo negro y blanco (o blanco roto tipo papel) con un único acento fuerte (el rojo es una elección habitual); fotografía en blanco y negro. El color se usa en bloques planos, nunca en degradados."
     },
-    "swatches": [
-      "#000000",
-      "#808080",
-      "#B38B6D",
-      "#F5F1E8",
-      "#FFFFFF"
-    ]
+    "swatches": ["#000000", "#FFFFFF", "#E30613"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "One sans-serif family, ideally a grotesque (Helvetica, or an open alternative such as Inter), in two or three weights. Very large headlines against small body text, flush left, tight leading on display sizes, and a baseline rhythm tied to the grid.",
+      "es": "Una sola familia sans serif, idealmente grotesca (Helvetica o una alternativa abierta como Inter), en dos o tres pesos. Titulares muy grandes frente a texto de cuerpo pequeño, alineación a la izquierda, interlineado ajustado en tamaños grandes y un ritmo de línea base ligado a la retícula."
+    }
   },
   "motion": {
-    "en": "Subtle hover (200-250ms), smooth transitions, sharp shadows if any, clear type hierarchy, fast loading"
+    "en": "Sparse and mechanical: elements slide or wipe along grid lines, type and blocks reveal in sequence. Linear or ease-out timing, no bounce. Respect prefers-reduced-motion.",
+    "es": "Escaso y mecánico: los elementos se deslizan o barren siguiendo las líneas de la retícula, el texto y los bloques aparecen en secuencia. Tiempos lineales o ease-out, sin rebote. Respeta prefers-reduced-motion."
   },
   "tokens": {
-    "--spacing": "2rem",
-    "--border-radius": "0px",
-    "--font-weight": "400-700",
-    "--shadow": "none",
-    "--accent-color": "single primary only"
+    "--swiss-bg": "#ffffff",
+    "--swiss-ink": "#000000",
+    "--swiss-accent": "#e30613",
+    "--swiss-font": "\"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "--swiss-columns": "12",
+    "--swiss-gutter": "1.5rem",
+    "--swiss-margin": "clamp(1rem, 5vw, 4rem)",
+    "--swiss-display-size": "clamp(3rem, 10vw, 9rem)",
+    "--swiss-body-size": "1rem",
+    "--swiss-radius": "0"
   },
   "css_hints": [
-    "display: grid",
-    "gap: 2rem",
-    "font-family: sans-serif",
-    "color: #000 or #FFF",
-    "max-width: 1200px",
-    "clean borders",
-    "no box-shadow unless necessary"
+    "display: grid;",
+    "grid-template-columns: repeat(var(--swiss-columns), 1fr);",
+    "column-gap: var(--swiss-gutter);",
+    "font-family: var(--swiss-font);",
+    "text-align: left;",
+    "font-size: var(--swiss-display-size); line-height: 0.9; letter-spacing: -0.02em;",
+    "border-radius: 0; box-shadow: none;",
+    "Place headline and body on different column spans (e.g. grid-column: 1 / 8 and 9 / 13) for asymmetry",
+    "Use a thin rule (border-top: 2px solid var(--swiss-ink);) to mark sections instead of cards",
+    "filter: grayscale(1); on photography"
   ],
   "checklist": {
     "en": [
-      "Grid-based layout 12-16 columns",
-      "Typography hierarchy clear",
-      "No unnecessary decorations",
-      "WCAG AAA contrast verified",
-      "Mobile responsive grid"
+      "Every element aligns to one visible or implied column grid",
+      "Type is a single grotesque sans-serif, flush left",
+      "Hierarchy comes from size and weight, with a strong scale contrast",
+      "Composition is asymmetric with real white space",
+      "Palette is black, white and at most one accent",
+      "No shadows, gradients, rounded cards or ornament",
+      "Body text stays readable (at least 16px, AA contrast) even when headlines are huge"
+    ],
+    "es": [
+      "Cada elemento se alinea a una misma retícula de columnas, visible o implícita",
+      "La tipografía es una sola sans serif grotesca, alineada a la izquierda",
+      "La jerarquía viene del tamaño y el peso, con un contraste de escala fuerte",
+      "La composición es asimétrica y tiene espacio en blanco real",
+      "La paleta es negro, blanco y como mucho un acento",
+      "Sin sombras, degradados, tarjetas redondeadas ni ornamento",
+      "El texto de cuerpo sigue siendo legible (al menos 16px, contraste AA) aunque los titulares sean enormes"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS Grid is the natural tool; MDN notes that frameworks commonly use 12- or 16-column grids. Check the licence before embedding a commercial grotesque; the system stack or an open grotesque avoids the issue.",
+      "es": "CSS Grid es la herramienta natural; MDN indica que los frameworks suelen usar retículas de 12 o 16 columnas. Revisa la licencia antes de incrustar una grotesca comercial; la pila del sistema o una grotesca abierta evitan el problema."
+    }
   },
   "ratings": {
     "complexity": "low",
     "performance": "excellent",
-    "accessibility": "aaa",
-    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '✓ High'."
+    "accessibility": "aa",
+    "notes": "Black-on-white type and clear hierarchy read well; watch very tight display leading, small body sizes and accent red on black."
   },
   "prompt": {
-    "en": "Design a minimalist landing page. Use: white space, geometric layouts, sans-serif fonts, high contrast, grid-based structure, essential elements only. Avoid shadows and gradients. Focus on clarity and functionality."
+    "en": "Design this page in the Swiss Style (International Typographic Style): a strict 12-column grid with wide margins, one grotesque sans-serif such as Helvetica or Inter set flush left, a very large headline contrasted with small body text, and an asymmetric layout with plenty of white space. Use black and white with a single red accent, black-and-white photos, thin rules between sections, square corners and no shadows, gradients or decoration. Keep body text at least 16px with AA contrast.",
+    "es": "Diseña esta página en estilo suizo (estilo tipográfico internacional): una retícula estricta de 12 columnas con márgenes amplios, una sola sans serif grotesca como Helvetica o Inter alineada a la izquierda, un titular muy grande frente a texto de cuerpo pequeño y una composición asimétrica con mucho espacio en blanco. Usa negro y blanco con un único acento rojo, fotos en blanco y negro, filetes finos entre secciones, esquinas rectas y nada de sombras, degradados ni decoración. Mantén el cuerpo en al menos 16px con contraste AA."
   },
-  "examples": [],
-  "related": [
-    "flat-design",
-    "bento-box-grid"
+  "examples": [
+    {
+      "title": "Swiss in CSS (Jon Yablonski)",
+      "url": "https://swissincss.com/",
+      "type": "site",
+      "note": "CSS and JS recreations of International Typographic Style posters, e.g. Hans Neuburg's 'Konstruktive Grafik' (1958), set in Helvetica Neue with links to each pen on CodePen. A homage project, not a commercial production site.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "The International Style 1950-1970 (Swiss National Library)",
+      "url": "https://www.nb.admin.ch/en/the-international-style-1950-1970",
+      "type": "article",
+      "note": "Library page on the style with a period exhibition poster as illustration.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["bauhaus", "constructivism", "de-stijl", "flat-design", "bento-box-grid"],
   "derived_from": [],
   "sources": [
     {
@@ -110,13 +172,51 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE. The seed covered 'Minimalism & Swiss Style'; this entry keeps only the Swiss half."
+    },
+    {
+      "title": "The International Style 1950-1970 (Swiss National Library)",
+      "url": "https://www.nb.admin.ch/en/the-international-style-1950-1970",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "International Typographic Style (Encyclopaedia Britannica)",
+      "url": "https://www.britannica.com/art/International-Typographic-Style",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A; returned HTTP 403 when re-checked on 2026-11-04."
+    },
+    {
+      "title": "1.6: Estilo Tipográfico Internacional (LibreTexts Español)",
+      "url": "https://espanol.libretexts.org/Bookshelves/Vocacional/Artes_Tecnologia_Audio/Visual_y_Comunicaciones/Libro%3A_Fundamentos_de_Diseno_Grafico_y_Produccion_Impresa/01%3A_Historia_del_dise%C3%B1o/1.06%3A_Estilo_Tipogr%C3%A1fico_Internacional",
+      "type": "book",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish names 'Estilo Tipográfico Internacional' and 'Estilo Suizo'."
+    },
+    {
+      "title": "Swiss in CSS: Animating the International Typographic Style (WebdesignerDepot, 2016)",
+      "url": "https://www.webdesignerdepot.com/2016/01/swiss-in-css-animating-the-international-typographic-style/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Swiss Style UI Design Style (daisyUI UI design trends)",
+      "url": "https://trends.daisyui.com/trend/swiss-style/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Realizing common layouts using grids - CSS | MDN (12-column grid)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Common_grid_layouts",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max as 'Minimalism & Swiss Style'; re-scoped to the Swiss Style / International Typographic Style and researched in Phase B (2026-11-04), per Sergio's answers 3 and 4 in research/coverage.md. Slug unchanged. Spanish text is a draft pending review."
   },
   "status": "draft"
 }

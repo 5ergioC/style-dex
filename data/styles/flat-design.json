@@ -1,108 +1,165 @@
 {
   "slug": "flat-design",
   "name": {
-    "en": "Flat Design"
+    "en": "Flat Design",
+    "es": "Diseño plano"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["flat UI", "flat design"],
+    "es": ["flat design"]
   },
-  "kinds": [
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["flat", "clean", "2010s", "ui-era", "solid-color", "minimal", "css-only"],
   "summary": {
-    "en": "Flat Design: 2D, minimalist, bold colors, no shadows, clean lines, simple shapes."
+    "en": "A style defined by what it leaves out: no gloss, bevels, textures or realistic shadows. Interfaces are built from solid colour fields, simple shapes, icons and typography, as a reaction against skeuomorphism.",
+    "es": "Un estilo definido por lo que omite: sin brillos, biseles, texturas ni sombras realistas. Las interfaces se construyen con campos de color sólido, formas simples, iconos y tipografía, como reacción al esqueumorfismo."
   },
   "traits": {
     "en": [
-      "2D",
-      "minimalist",
-      "bold colors",
-      "no shadows",
-      "clean lines",
-      "simple shapes",
-      "typography-focused",
-      "modern",
-      "icon-heavy"
+      "Solid colour fills with no gradients or gloss",
+      "No drop shadows, bevels or embossing",
+      "Simple geometric shapes and pictographic icons",
+      "Bright, saturated accent colours on white or light backgrounds",
+      "Sans-serif type carries the hierarchy",
+      "Small or zero corner radius",
+      "Depth and clickability signalled by colour and position, not by 3D effects"
+    ],
+    "es": [
+      "Rellenos de color sólido, sin degradados ni brillos",
+      "Sin sombras, biseles ni relieves",
+      "Formas geométricas simples e iconos pictográficos",
+      "Colores de acento vivos y saturados sobre fondos blancos o claros",
+      "La tipografía sans serif lleva la jerarquía",
+      "Radio de esquina pequeño o nulo",
+      "La profundidad y lo clicable se señalan con color y posición, no con efectos 3D"
     ]
   },
   "origin": {
-    "era": "2010s Modern"
+    "era": "Early 2010s (Microsoft Metro and Windows 8; mainstream around 2012–2013)",
+    "notes": {
+      "en": "NN/g: a reaction against skeuomorphism, often seen as an offshoot of minimalism; Microsoft's Metro and Windows 8 (2011) were especially influential, Microsoft called the style 'authentically digital', and it became widely popular around 2012; Apple's homepage went flat around 2013. Wikipedia also credits Windows Phone 7 (2010) and iOS 7 (2013). No single coiner or agreed start year, so year_start is omitted."
+    }
   },
   "use_when": {
     "en": [
-      "Web apps",
-      "mobile apps",
-      "cross-platform",
-      "startup MVPs",
-      "user-friendly",
-      "SaaS",
-      "dashboards",
-      "corporate"
+      "Product UIs, dashboards and apps that need to load fast and scale across screens",
+      "Icon-led interfaces and illustration systems",
+      "Brands that want a clean, neutral, modern look",
+      "When you can add clear signifiers (colour-coded buttons, underlined links) to keep controls recognisable"
+    ],
+    "es": [
+      "Interfaces de producto, paneles y apps que deben cargar rápido y escalar entre pantallas",
+      "Interfaces guiadas por iconos y sistemas de ilustración",
+      "Marcas que buscan un aspecto limpio, neutro y moderno",
+      "Cuando puedes añadir señales claras (botones con color propio, enlaces subrayados) para que los controles sigan siendo reconocibles"
     ]
   },
   "avoid_when": {
     "en": [
-      "Complex 3D",
-      "premium/luxury",
-      "artistic portfolios",
-      "immersive experiences",
-      "high-detail"
+      "Users must spot clickable elements quickly and you cannot add signifiers (NN/g's main criticism)",
+      "Luxury or tactile brands that rely on materials, texture and depth",
+      "Immersive or 3D experiences"
+    ],
+    "es": [
+      "Los usuarios deben detectar rápido lo clicable y no puedes añadir señales (la crítica principal de NN/g)",
+      "Marcas de lujo o táctiles que dependen de materiales, textura y profundidad",
+      "Experiencias inmersivas o en 3D"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Solid bright: Red, Orange, Blue, Green, limited palette (4-6 max). Secondary: Complementary colors, muted secondaries, high saturation, clean accents."
+      "en": "A small set (about 4–6) of bright, fully saturated solid colours, such as turquoise, emerald, blue, purple, orange and red, plus a dark slate for text, on white or very light grey. Each colour is used as a flat fill; no gradients.",
+      "es": "Un conjunto pequeño (unos 4–6) de colores sólidos vivos y saturados, como turquesa, esmeralda, azul, morado, naranja y rojo, más un pizarra oscuro para el texto, sobre blanco o gris muy claro. Cada color se usa como relleno plano, sin degradados."
     },
-    "swatches": []
+    "swatches": ["#1ABC9C", "#2ECC71", "#3498DB", "#9B59B6", "#34495E", "#FFFFFF"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Clean sans-serif families at a few clear sizes and weights; bold weights for headings and buttons, regular for body. Type and colour do the work that shadows used to do.",
+      "es": "Familias sans serif limpias, con pocos tamaños y pesos bien diferenciados; negritas para títulos y botones, regular para el cuerpo. La tipografía y el color hacen el trabajo que antes hacían las sombras."
+    }
   },
   "motion": {
-    "en": "No gradients/shadows, simple hover (color/opacity shift), fast loading, clean transitions (150-200ms ease), minimal icons"
+    "en": "Minimal and quick: colour or opacity changes on hover and focus (about 150–200 ms, ease-out), simple slides or fades for panels. No bouncing 3D or depth effects.",
+    "es": "Mínimo y rápido: cambios de color u opacidad en hover y foco (unos 150–200 ms, ease-out), deslizamientos o fundidos simples en paneles. Sin rebotes 3D ni efectos de profundidad."
   },
   "tokens": {
-    "--shadow": "none",
-    "--color-palette": "4-6 solid",
-    "--border-radius": "2px",
-    "--gradient": "none",
-    "--icons": "simplified SVG",
-    "--animation": "minimal 150-200ms"
+    "--flat-bg": "#ffffff",
+    "--flat-surface": "#ecf0f1",
+    "--flat-text": "#34495e",
+    "--flat-primary": "#3498db",
+    "--flat-accent": "#1abc9c",
+    "--flat-danger": "#e74c3c",
+    "--flat-radius": "3px",
+    "--flat-shadow": "none",
+    "--flat-transition": "150ms ease-out"
   },
   "css_hints": [
-    "box-shadow: none",
-    "background: solid color",
-    "border-radius: 0-4px",
-    "color: solid (no gradients)",
-    "fill: solid",
-    "stroke: 1-2px",
-    "font: bold sans-serif",
-    "icons: simplified SVG"
+    "box-shadow: none;",
+    "background-image: none;",
+    "background-color: var(--flat-primary);",
+    "border: 0;",
+    "border-radius: var(--flat-radius);",
+    "font-family: system-ui, sans-serif;",
+    "transition: background-color var(--flat-transition);",
+    "Icons as single-colour SVG with fill: currentColor;",
+    "Show hover by darkening the fill, e.g. background-color: color-mix(in srgb, var(--flat-primary), black 15%);",
+    "Keep links underlined (text-decoration: underline;) so they stay recognisable without depth cues"
   ],
   "checklist": {
     "en": [
-      "No shadows/gradients",
-      "4-6 solid colors max",
-      "Clean lines consistent",
-      "Simple shapes used",
-      "Icon-heavy layout",
-      "High saturation colors",
-      "Fast loading verified"
+      "No gradients, gloss, bevels or drop shadows",
+      "Palette limited to about 4–6 solid colours",
+      "Every button and link has a clear signifier (distinct fill, underline or label)",
+      "Text and button colours pass WCAG AA contrast (white on bright fills often fails)",
+      "Icons share one simple, single-colour style",
+      "Focus states are visible without relying on shadows"
+    ],
+    "es": [
+      "Sin degradados, brillos, biseles ni sombras",
+      "Paleta limitada a unos 4–6 colores sólidos",
+      "Cada botón y enlace tiene una señal clara (relleno propio, subrayado o etiqueta)",
+      "Los colores de texto y botones cumplen el contraste WCAG AA (el blanco sobre rellenos vivos suele fallar)",
+      "Los iconos comparten un mismo estilo simple y de un solo color",
+      "Los estados de foco se ven sin depender de sombras"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS is enough: solid backgrounds, no shadows, SVG icons. Watch contrast: many classic flat palette colours (turquoise, orange) are too light for white text at body size.",
+      "es": "Basta con CSS simple: fondos sólidos, sin sombras, iconos SVG. Cuidado con el contraste: muchos colores clásicos de paletas planas (turquesa, naranja) son demasiado claros para texto blanco a tamaño de cuerpo."
+    }
   },
   "ratings": {
     "complexity": "low",
     "performance": "excellent",
-    "accessibility": "aaa",
-    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '✓ High'."
+    "accessibility": "needs-care",
+    "notes": "Fast and simple, but NN/g documents weak clickability signifiers in flat UIs, and bright flat fills often fail contrast with white text."
   },
   "prompt": {
-    "en": "Create a flat, 2D interface with bold colors, no shadows/gradients, clean lines, simple geometric shapes, icon-heavy, typography-focused, minimal ornamentation. Use 4-6 solid, bright colors in a limited palette with high saturation."
+    "en": "Design this interface in flat design: solid colour fills only, no gradients, no shadows, no bevels or textures. Use a white background, dark slate text and a small palette of 4–6 bright saturated colours for buttons, icons and highlights. Keep corners nearly square, use a clean sans-serif with bold headings, and single-colour SVG icons. Make every interactive element obvious through colour, labels and underlined links, and check that all text meets WCAG AA contrast.",
+    "es": "Diseña esta interfaz en diseño plano: solo rellenos de color sólido, sin degradados, sin sombras, sin biseles ni texturas. Usa fondo blanco, texto pizarra oscuro y una paleta pequeña de 4–6 colores vivos y saturados para botones, iconos y destacados. Esquinas casi rectas, una sans serif limpia con títulos en negrita e iconos SVG de un solo color. Haz que cada elemento interactivo sea evidente por color, etiquetas y enlaces subrayados, y comprueba que todo el texto cumpla el contraste WCAG AA."
   },
-  "examples": [],
-  "related": [
-    "skeuomorphism",
-    "minimalism-swiss"
+  "examples": [
+    {
+      "title": "Flat UI Colors",
+      "url": "https://flatuicolors.com/",
+      "type": "site",
+      "note": "Palette site built around flat UI colours: grids of solid turquoise, emerald, blue, purple and slate swatches (#1abc9c, #2ecc71, #3498db, #9b59b6, #34495e) with almost no gradients. Some cards carry light shadows, so it shows the flat palette more than a pure flat layout.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better for Users (NN/g)",
+      "url": "https://www.nngroup.com/articles/flat-design/",
+      "type": "article",
+      "note": "Article with screenshots comparing the glossy and flat versions of Apple's homepage (2007, 2012, 2015) and other flat UIs, and explaining the clickability problems.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["skeuomorphism", "minimalism-swiss", "neumorphism", "bento-box-grid"],
   "derived_from": [],
   "sources": [
     {
@@ -111,12 +168,37 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better for Users (NN/g, Kate Moran, 2015-09-27)",
+      "url": "https://www.nngroup.com/articles/flat-design/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "3 técnicas de diseño de apps (KeepCoding, 2022-06-13)",
+      "url": "https://keepcoding.io/blog/3-tecnicas-de-diseno-de-apps/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish name: 'flat design, también conocida como diseño plano' (opened in Phase A)."
+    },
+    {
+      "title": "Flat design - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Flat_design",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Diseño plano - Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Dise%C3%B1o_plano",
+      "type": "other",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max; researched and rewritten in Phase B (2026-11-04). Spanish text is a draft pending review."
   },
   "status": "draft"
 }

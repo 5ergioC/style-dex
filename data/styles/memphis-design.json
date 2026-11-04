@@ -1,110 +1,168 @@
 {
   "slug": "memphis-design",
   "name": {
-    "en": "Memphis Design"
+    "en": "Memphis Design",
+    "es": "Estilo Memphis"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["Memphis Group", "Memphis Milano", "Memphis style"],
+    "es": ["grupo Memphis", "Memphis Milano", "diseño Memphis"]
   },
-  "kinds": [
-    "art-movement",
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["playful", "colorful", "1980s", "postmodern", "geometric", "patterns", "retro"],
   "summary": {
-    "en": "Memphis Design: 80s, geometric, playful, postmodern, shapes, patterns."
+    "en": "The look of the Milan design collective around Ettore Sottsass (1981–1987), revived on the web as clashing bright colours, bold geometric shapes, squiggles, dot, grid and terrazzo-like patterns, black accents and playful asymmetry.",
+    "es": "La estética del colectivo de diseño milanés en torno a Ettore Sottsass (1981–1987), recuperada en la web como colores vivos que chocan, formas geométricas audaces, garabatos, patrones de puntos, retículas y terrazo, acentos negros y asimetría lúdica."
   },
   "traits": {
     "en": [
-      "80s",
-      "geometric",
-      "playful",
-      "postmodern",
-      "shapes",
-      "patterns",
-      "squiggles",
-      "triangles",
-      "neon",
-      "abstract",
-      "bold"
+      "Bright, clashing colour combinations used side by side",
+      "Bold primitive shapes: circles, triangles, half-moons, zigzags and squiggles",
+      "Busy surface patterns (dots, grids, wiggles, speckles) as backgrounds and fills",
+      "Black outlines and black-and-white pattern accents",
+      "Playful, asymmetric composition with shapes scattered and rotated",
+      "Objects and blocks that look stacked or collaged rather than aligned"
+    ],
+    "es": [
+      "Combinaciones de colores vivos que chocan, usadas una junto a otra",
+      "Formas primitivas audaces: círculos, triángulos, medias lunas, zigzags y garabatos",
+      "Patrones de superficie recargados (puntos, retículas, ondas, motas) como fondos y rellenos",
+      "Contornos negros y acentos de patrones en blanco y negro",
+      "Composición lúdica y asimétrica con formas dispersas y giradas",
+      "Objetos y bloques que parecen apilados o en collage en lugar de alineados"
     ]
   },
   "origin": {
-    "era": "1980s Postmodern"
+    "era": "1980s",
+    "place": "Milan, Italy",
+    "year_start": 1981,
+    "notes": {
+      "en": "Vitra Design Museum: the group 'emerged in the winter of 1980/81' around Ettore Sottsass, its first collection showed at Milan's Arc'74 gallery in September 1981, and the group disbanded in 1987. daisyUI gives the opening as September 19, 1981. The founding-meeting day in December 1980 differs between search snippets (6 vs 11 December) [unverified], so year_start uses 1981, the first public collection. 'Corporate Memphis' (flat corporate illustration) is a different style and is not covered here. Spanish: Neo2 uses 'grupo Memphis', 'estilo Memphis' and 'Memphis Milano'; 'diseño Memphis' was not seen in an opened Spanish source."
+    }
   },
   "use_when": {
     "en": [
-      "Creative agencies",
-      "music sites",
-      "youth brands",
-      "event promotion",
-      "artistic portfolios",
-      "entertainment"
+      "Playful brands, events, festivals and creative studios",
+      "Youth, entertainment, kids' education and lifestyle products",
+      "Hero sections, banners and campaign pages where personality matters more than density",
+      "Retro-1980s or postmodern themes"
+    ],
+    "es": [
+      "Marcas lúdicas, eventos, festivales y estudios creativos",
+      "Productos juveniles, de entretenimiento, educación infantil y estilo de vida",
+      "Secciones hero, banners y páginas de campaña donde la personalidad pesa más que la densidad",
+      "Temáticas retro de los 80 o posmodernas"
     ]
   },
   "avoid_when": {
     "en": [
-      "Corporate finance",
-      "healthcare",
-      "legal",
-      "elderly users",
-      "conservative brands"
+      "Text-heavy pages, forms and data views where busy patterns hurt reading",
+      "Serious or high-trust contexts (finance, health, legal)",
+      "Audiences sensitive to visual noise or motion"
+    ],
+    "es": [
+      "Páginas con mucho texto, formularios y vistas de datos donde los patrones recargados dificultan la lectura",
+      "Contextos serios o de alta confianza (finanzas, salud, legal)",
+      "Audiencias sensibles al ruido visual o al movimiento"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: #FF71CE (Hot Pink), #FFCE5C (Yellow), #86CCCA (Teal), #6A7BB4 (Blue Purple). Secondary: Complementary geometric colors, pattern fills, contrasting accent shapes."
+      "en": "Many bright, high-saturation colours used together without harmony rules: pinks, yellows, turquoise, cobalt blue, red, green and violet, plus black and white for patterns and outlines. Keep text areas on plain light or dark fields.",
+      "es": "Muchos colores vivos y saturados usados juntos sin reglas de armonía: rosas, amarillos, turquesa, azul cobalto, rojo, verde y violeta, más blanco y negro para patrones y contornos. Mantén las zonas de texto sobre campos lisos claros u oscuros."
     },
-    "swatches": [
-      "#6A7BB4",
-      "#86CCCA",
-      "#FF71CE",
-      "#FFCE5C"
-    ]
+    "swatches": ["#FF71CE", "#FED001", "#5CB6EB", "#214287", "#D92E1C", "#03C147", "#000000"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Bold geometric or rounded display sans-serifs for headlines, sometimes rotated or set on coloured blocks; a plain sans for body text so it stays readable against the patterns.",
+      "es": "Sans serif geométricas o redondeadas y robustas para titulares, a veces giradas o sobre bloques de color; una sans sencilla para el cuerpo para que siga siendo legible frente a los patrones."
+    }
   },
   "motion": {
-    "en": "transform: rotate(), clip-path: polygon(), mix-blend-mode, repeating patterns, bold shapes"
+    "en": "Optional and playful: shapes that float, spin slowly or wiggle, patterns that shift on hover, elements that pop in with a slight overshoot. Keep it decorative, pause it on prefers-reduced-motion.",
+    "es": "Opcional y lúdico: formas que flotan, giran despacio o se contonean, patrones que se desplazan en hover, elementos que aparecen con un leve rebote. Que sea decorativo y se detenga con prefers-reduced-motion."
   },
   "tokens": {
-    "--memphis-pink": "#FF71CE",
-    "--memphis-yellow": "#FFCE5C",
-    "--memphis-teal": "#86CCCA",
-    "--memphis-purple": "#6A7BB4",
-    "--pattern-size": "20px",
-    "--shape-rotation": "15deg"
+    "--memphis-bg": "#ffffff",
+    "--memphis-ink": "#000000",
+    "--memphis-pink": "#ff71ce",
+    "--memphis-yellow": "#fed001",
+    "--memphis-sky": "#5cb6eb",
+    "--memphis-cobalt": "#214287",
+    "--memphis-red": "#d92e1c",
+    "--memphis-green": "#03c147",
+    "--memphis-outline": "3px solid #000000",
+    "--memphis-pattern-size": "20px",
+    "--memphis-shape-rotation": "15deg"
   },
   "css_hints": [
-    "clip-path: polygon() for shapes",
-    "background: repeating patterns",
-    "transform: rotate() for tilted elements",
-    "mix-blend-mode for overlays",
-    "border: dashed/dotted patterns",
-    "bold sans-serif"
+    "background-image: radial-gradient(var(--memphis-ink) 2px, transparent 2.5px); background-size: var(--memphis-pattern-size) var(--memphis-pattern-size);",
+    "background-image: repeating-linear-gradient(45deg, var(--memphis-yellow) 0 10px, transparent 10px 20px);",
+    "clip-path: polygon(50% 0, 100% 100%, 0 100%);",
+    "border-radius: 50%;",
+    "transform: rotate(var(--memphis-shape-rotation));",
+    "border: var(--memphis-outline);",
+    "Draw squiggles and zigzags as inline SVG paths with stroke-width: 6; stroke-linecap: round; fill: none;",
+    "Place decorative shapes with position: absolute; and aria-hidden=\"true\" so they stay out of the reading order",
+    "Keep body text on a solid panel: background: var(--memphis-bg); padding: 1.5rem;"
   ],
   "checklist": {
     "en": [
-      "Geometric shapes visible",
-      "Colors bold/clashing",
-      "Patterns present",
-      "Layout asymmetric",
-      "Playful decorations",
-      "80s vibe achieved"
+      "At least three bold geometric shapes or squiggles are visible",
+      "At least one surface pattern (dots, grid, stripes or speckle)",
+      "Several bright colours clash on purpose, with black accents",
+      "Composition is asymmetric and shapes are rotated",
+      "All text sits on a plain field and passes WCAG AA",
+      "Decorative shapes are hidden from assistive technology",
+      "Any motion stops under prefers-reduced-motion"
+    ],
+    "es": [
+      "Se ven al menos tres formas geométricas audaces o garabatos",
+      "Al menos un patrón de superficie (puntos, retícula, rayas o motas)",
+      "Varios colores vivos chocan a propósito, con acentos negros",
+      "La composición es asimétrica y las formas están giradas",
+      "Todo el texto está sobre un campo liso y cumple WCAG AA",
+      "Las formas decorativas están ocultas a las tecnologías de apoyo",
+      "Cualquier movimiento se detiene con prefers-reduced-motion"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS gradients for dots and stripes, clip-path and border-radius for shapes, and small inline SVGs for squiggles. memphis.it uses SVG pattern files as backgrounds; for StyleDex samples, draw original patterns rather than copying theirs.",
+      "es": "Degradados CSS para puntos y rayas, clip-path y border-radius para las formas, y SVG en línea pequeños para los garabatos. memphis.it usa archivos SVG de patrones como fondos; para las muestras de StyleDex, dibuja patrones originales en lugar de copiar los suyos."
+    }
   },
   "ratings": {
     "complexity": "medium",
-    "performance": "excellent",
-    "notes": "Source values: performance '⚡ Excellent', accessibility '⚠ Check contrast', mobile '✓ Good'."
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": "Busy patterns and clashing colours behind text can break contrast and readability; decorative shapes need aria-hidden and motion needs a reduced-motion fallback."
   },
   "prompt": {
-    "en": "Design a Memphis style interface. Use: bold geometric shapes (triangles, squiggles, circles), bright clashing colors, 80s postmodern aesthetic, playful patterns, dotted textures, asymmetric layouts, decorative elements."
+    "en": "Design this page in Memphis style, inspired by the 1980s Milan design group: a white background scattered with bold geometric shapes (circles, triangles, half-moons), squiggles and zigzags in clashing bright colours such as pink, yellow, sky blue, cobalt, red and green, plus black-and-white dot and grid patterns. Rotate shapes, keep the layout asymmetric and playful, add thick black outlines to key blocks, and use a bold geometric sans for headlines. Keep all body text on plain panels with WCAG AA contrast, mark decorative shapes aria-hidden, and stop any animation under prefers-reduced-motion.",
+    "es": "Diseña esta página en estilo Memphis, inspirado en el grupo de diseño milanés de los años 80: un fondo blanco salpicado de formas geométricas audaces (círculos, triángulos, medias lunas), garabatos y zigzags en colores vivos que chocan, como rosa, amarillo, celeste, cobalto, rojo y verde, más patrones de puntos y retículas en blanco y negro. Gira las formas, mantén una composición asimétrica y lúdica, añade contornos negros gruesos a los bloques clave y usa una sans geométrica robusta para los titulares. Deja todo el texto de cuerpo sobre paneles lisos con contraste WCAG AA, marca las formas decorativas con aria-hidden y detén cualquier animación con prefers-reduced-motion."
   },
-  "examples": [],
-  "related": [
-    "neubrutalism",
-    "claymorphism"
+  "examples": [
+    {
+      "title": "Memphis Milano (official site)",
+      "url": "https://memphis.it/",
+      "type": "site",
+      "note": "Production site of the Memphis Milano brand ('More colorful, more joyful'). Uses SVG pattern backgrounds (files named Bacterio, Rete, Craquele, Micidial, Fantastic and others) and flat blocks in cobalt, pink, violet, yellow, green, sky blue, orange and red, with Franklin Gothic type. Default language Italian (/it/); English at /en/. www.memphis-milano.com redirects here.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Memphis Design UI Design Style (daisyUI trends)",
+      "url": "https://trends.daisyui.com/trend/memphis-design/",
+      "type": "site",
+      "note": "Catalog page with a themed daisyUI demo, principles, suggested display typefaces and history. A demo, not a production site.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["neubrutalism", "pop-art", "vaporwave"],
   "derived_from": [],
   "sources": [
     {
@@ -113,12 +171,38 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Memphis: 40 Years of Kitsch and Elegance – Vitra Design Museum",
+      "url": "https://www.design-museum.de/en/exhibitions/detailpages/memphis-40-years-of-kitsch-and-elegance.html",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Memphis Design UI Design Style – daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/memphis-design/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Grupo Memphis: diseño e historia (Neo2)",
+      "url": "https://www.neo2.com/grupo-memphis-diseno-historia/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'grupo Memphis', 'estilo Memphis', 'Memphis Milano'."
+    },
+    {
+      "title": "Memphis Milano (official site)",
+      "url": "https://memphis.it/",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": "Brand site; used as the production web example."
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max; researched and rewritten in Phase B (2026-11-04). Spanish text is a draft pending review."
   },
   "status": "draft"
 }
