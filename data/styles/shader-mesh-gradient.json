@@ -1,0 +1,271 @@
+{
+  "slug": "shader-mesh-gradient",
+  "name": {
+    "en": "Shader mesh gradient",
+    "es": "Mesh gradient con shader"
+  },
+  "aliases": {
+    "en": [
+      "mesh gradient",
+      "animated mesh gradient",
+      "Stripe gradient",
+      "animated gradient",
+      "WebGL gradient",
+      "shader gradient"
+    ],
+    "es": [
+      "mesh gradient",
+      "mesh gradient animado",
+      "degradado de malla",
+      "degradado animado"
+    ]
+  },
+  "kinds": [
+    "effect",
+    "technique"
+  ],
+  "tags": [
+    "gradient",
+    "webgl",
+    "shader",
+    "animated",
+    "colorful",
+    "soft",
+    "hero-background",
+    "2020s"
+  ],
+  "summary": {
+    "en": "A soft background in which several colour spots blend into each other and drift, warp or swirl over time, drawn live on a canvas by a WebGL fragment shader instead of a static image. It is the moving cousin of the blurred aurora gradient and is mostly used behind hero sections.",
+    "es": "Un fondo suave en el que varias manchas de color se funden y se desplazan, deforman o arremolinan con el tiempo, dibujado en vivo sobre un canvas por un fragment shader de WebGL en lugar de una imagen estática. Es el primo en movimiento del degradado aurora difuminado y se usa sobre todo detrás de los hero."
+  },
+  "traits": {
+    "en": [
+      "Three to six colour spots blended with no visible edges",
+      "Slow, organic movement: drifting, warping or swirling colour fields",
+      "Rendered in a full-bleed canvas behind content",
+      "Often tilted, waved or mapped onto a 3D plane or sphere",
+      "Optional fine grain to hide banding",
+      "Content on top kept simple: large type, a few buttons"
+    ],
+    "es": [
+      "De tres a seis manchas de color fundidas sin bordes visibles",
+      "Movimiento lento y orgánico: campos de color que se desplazan, deforman o arremolinan",
+      "Dibujado en un canvas a sangre detrás del contenido",
+      "A menudo inclinado, ondulado o proyectado sobre un plano o esfera 3D",
+      "Grano fino opcional para ocultar el banding",
+      "El contenido encima es sencillo: tipografía grande y pocos botones"
+    ]
+  },
+  "origin": {
+    "era": "2020s WebGL hero backgrounds; name taken from vector-tool gradient meshes",
+    "notes": {
+      "en": "The term 'mesh gradient' comes from design tools: Adobe's 2017-08-24 blog describes Illustrator's Mesh tool, where colour is assigned to mesh points that blend across a shape. Web shader libraries reuse the name for blob-blended backgrounds with no editable mesh. Kevin Hufnagl's tutorial (page footer '© 2020') reverse-engineers 'the Stripe website gradient' and credits the Stripe team and their minimal WebGL code; the census notes that today's stripe.com no longer shows it. 2020 is an evidence floor, not an origin, so year_start is omitted. Kept separate from aurora-ui, which is the CSS blurred-gradient visual style; this entry is the live shader technique. Spanish: Morphic ES keeps 'mesh gradient' untranslated and 'degradado de malla' was not found, so name.es keeps the English term per the Spanish name policy (draft)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Hero backgrounds for SaaS, fintech, AI and creative-tool landing pages",
+      "Brand moments where colour and motion carry the mood",
+      "Splash screens, event pages and product launches",
+      "Behind short, high-contrast headlines"
+    ],
+    "es": [
+      "Fondos de hero en landing pages de SaaS, fintech, IA y herramientas creativas",
+      "Momentos de marca donde el color y el movimiento llevan el tono",
+      "Pantallas de bienvenida, páginas de eventos y lanzamientos",
+      "Detrás de titulares cortos y de alto contraste"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind long text or dense forms",
+      "Low-end mobile audiences or battery-sensitive contexts",
+      "Pages that already have heavy animation or video",
+      "When a static gradient image would give the same effect"
+    ],
+    "es": [
+      "Detrás de textos largos o formularios densos",
+      "Públicos con móviles modestos o contextos donde importa la batería",
+      "Páginas que ya tienen mucha animación o vídeo",
+      "Cuando una imagen de degradado estática daría el mismo efecto"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Three to five harmonious hues of similar lightness work best (for example violet, pink, coral and a pale blue), plus one deep colour for depth. Avoid exact complements next to each other, which blend into muddy grey. Check headline contrast against the lightest and darkest frames of the animation.",
+      "es": "Funcionan mejor de tres a cinco tonos armónicos de luminosidad parecida (por ejemplo violeta, rosa, coral y un azul pálido) más un color profundo para dar fondo. Evita complementarios exactos juntos, que se mezclan en un gris turbio. Revisa el contraste del titular contra los fotogramas más claro y más oscuro de la animación."
+    },
+    "swatches": [
+      "#E0EAFF",
+      "#241D9A",
+      "#F75092",
+      "#9F50D3"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Large, simple sans or display type in white or near-black with enough weight to sit on a moving field. Add a subtle text-shadow or a translucent backing panel when contrast varies across the animation.",
+      "es": "Tipografía sans o display grande y sencilla, en blanco o casi negro, con peso suficiente para destacar sobre un fondo en movimiento. Añade una sombra sutil o un panel translúcido detrás cuando el contraste varíe durante la animación."
+    }
+  },
+  "motion": {
+    "en": "Continuous but slow: a full cycle should take tens of seconds, never fast pulses. Pause rendering when the canvas is off-screen or the tab is hidden, and under prefers-reduced-motion show a single static frame.",
+    "es": "Continuo pero lento: un ciclo completo debería tardar decenas de segundos, nunca pulsos rápidos. Detén el render cuando el canvas no esté en pantalla o la pestaña esté oculta, y con prefers-reduced-motion muestra un solo fotograma estático."
+  },
+  "tokens": {
+    "--mesh-color-1": "#e0eaff",
+    "--mesh-color-2": "#241d9a",
+    "--mesh-color-3": "#f75092",
+    "--mesh-color-4": "#9f50d3",
+    "--mesh-speed": "0.3",
+    "--mesh-distortion": "0.8",
+    "--mesh-grain": "0.05",
+    "--mesh-fallback": "radial-gradient(at 20% 30%, #f75092 0, transparent 55%), radial-gradient(at 80% 20%, #9f50d3 0, transparent 50%), radial-gradient(at 50% 90%, #241d9a 0, transparent 60%), #e0eaff"
+  },
+  "css_hints": [
+    "Place the canvas behind content: position: absolute; inset: 0; z-index: -1; pointer-events: none;",
+    "Static fallback and reduced-motion frame: background: var(--mesh-fallback);",
+    "Stack several radial-gradient() layers with filter: blur(40px) for a CSS-only approximation (no motion)",
+    "Animate a CSS fallback cheaply with background-position or a registered @property angle, not by re-rendering large blurs",
+    "@media (prefers-reduced-motion: reduce) { set the shader speed to 0 or swap the canvas for the static fallback }",
+    "Use IntersectionObserver and document.visibilityState to stop the render loop when the hero is not visible",
+    "Cap devicePixelRatio at about 1.5 for the canvas to save GPU time on high-density screens"
+  ],
+  "checklist": {
+    "en": [
+      "Gradient uses 3-5 harmonious colours without muddy mixes",
+      "Motion is slow; one cycle takes many seconds",
+      "Headline contrast passes WCAG AA across the whole animation",
+      "A static CSS or image fallback appears when WebGL is unavailable",
+      "prefers-reduced-motion shows a still frame",
+      "Rendering pauses off-screen and in hidden tabs",
+      "Bundle cost of the shader library is measured"
+    ],
+    "es": [
+      "El degradado usa 3-5 colores armónicos sin mezclas turbias",
+      "El movimiento es lento; un ciclo dura muchos segundos",
+      "El contraste del titular cumple WCAG AA durante toda la animación",
+      "Hay un fallback estático en CSS o imagen cuando no hay WebGL",
+      "prefers-reduced-motion muestra un fotograma quieto",
+      "El render se detiene fuera de pantalla y en pestañas ocultas",
+      "Se mide el peso de la librería de shaders"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Paper Shaders (MeshGradient)",
+        "url": "https://github.com/paper-design/shaders",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "ShaderGradient",
+        "url": "https://github.com/ruucm/shadergradient",
+        "license": "MIT"
+      },
+      {
+        "name": "three.js",
+        "url": "https://github.com/mrdoob/three.js",
+        "license": "MIT"
+      },
+      {
+        "name": "react-three-fiber",
+        "url": "https://github.com/pmndrs/react-three-fiber",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Paper Shaders (@paper-design/shaders-react 0.0.82 on npm, Apache-2.0) is a zero-dependency canvas option; its MeshGradient takes up to 10 colours plus distortion, swirl, grain and speed props. Its README warns of breaking changes under 0.0.x, so pin the version. ShaderGradient (@shadergradient/react 2.4.20, MIT on npm; the GitHub repo reports no license file) builds on three.js and react-three-fiber and adds plane, sphere and water shapes, so it is heavier. A CSS radial-gradient stack is the static fallback.",
+      "es": "Paper Shaders (@paper-design/shaders-react 0.0.82 en npm, Apache-2.0) es una opción en canvas sin dependencias; su MeshGradient acepta hasta 10 colores y props de distorsión, remolino, grano y velocidad. Su README avisa de cambios incompatibles en 0.0.x, así que fija la versión. ShaderGradient (@shadergradient/react 2.4.20, MIT en npm; el repositorio de GitHub no tiene archivo de licencia) se apoya en three.js y react-three-fiber y añade formas de plano, esfera y agua, así que pesa más. Una pila de radial-gradient en CSS sirve de fallback estático."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": "A full-screen fragment shader runs on the GPU every frame and drains battery on phones; three.js-based options also add bundle weight. Moving backgrounds can distract and change text contrast frame by frame; honour prefers-reduced-motion with a still frame and offer a static fallback when WebGL is missing."
+  },
+  "prompt": {
+    "en": "Add an animated mesh gradient behind the hero of this page. Render it on a full-bleed canvas with a WebGL shader (for example Paper Shaders' MeshGradient, version pinned) using four harmonious colours: a pale blue, a deep indigo, a pink and a violet. Make the motion slow and organic, with a full cycle of tens of seconds and a little grain to hide banding. Keep the headline large, in white or near-black, and check WCAG AA contrast against the lightest and darkest frames. Provide a static radial-gradient CSS fallback, show it under prefers-reduced-motion and when WebGL is unavailable, and pause rendering when the hero is off-screen.",
+    "es": "Añade un mesh gradient animado detrás del hero de esta página. Dibújalo en un canvas a sangre con un shader WebGL (por ejemplo MeshGradient de Paper Shaders, con la versión fijada) usando cuatro colores armónicos: un azul pálido, un índigo profundo, un rosa y un violeta. Haz que el movimiento sea lento y orgánico, con un ciclo completo de decenas de segundos y algo de grano para ocultar el banding. Deja el titular grande, en blanco o casi negro, y comprueba el contraste WCAG AA contra los fotogramas más claro y más oscuro. Incluye un fallback estático en CSS con radial-gradient, muéstralo con prefers-reduced-motion y cuando no haya WebGL, y detén el render cuando el hero no esté en pantalla."
+  },
+  "examples": [
+    {
+      "title": "ShaderGradient",
+      "url": "https://shadergradient.co/",
+      "type": "site",
+      "note": "The tool's own site: a full-screen animated gradient in orange, pink, lilac and pale blue with visible grain, drawn on WebGL canvases, promoting 'moving gradients' for Framer, Figma and React.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Mesh gradient shader (Paper Shaders docs)",
+      "url": "https://shaders.paper.design/mesh-gradient",
+      "type": "site",
+      "note": "Live, adjustable MeshGradient demo: violet, indigo, pink and pale-blue spots blending and swirling, with sliders for distortion, swirl, grain and speed. Library demo rather than a production site.",
+      "license": "Apache-2.0",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": [
+    "aurora-ui",
+    "grain-noise-texture",
+    "liquid-metal",
+    "liquid-glass",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "How To: Create the Stripe Website Gradient Effect (Kevin Hufnagl)",
+      "url": "https://kevinhufnagl.com/how-to-stripe-website-gradient-effect/",
+      "type": "article",
+      "license": "proprietary",
+      "accessed_at": "2026-11-04",
+      "note": "Page footer '© 2020 Kevin Hufnagl'; the census recorded 2020-07-22 from page metadata. Credits the Stripe team."
+    },
+    {
+      "title": "Paper Shaders: mesh gradient",
+      "url": "https://shaders.paper.design/mesh-gradient",
+      "type": "docs",
+      "license": "Apache-2.0",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "paper-design/shaders (GitHub)",
+      "url": "https://github.com/paper-design/shaders",
+      "type": "repo",
+      "license": "Apache-2.0",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "ruucm/shadergradient (GitHub)",
+      "url": "https://github.com/ruucm/shadergradient",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04",
+      "note": "MIT per the npm package @shadergradient/react 2.4.20; the GitHub API reports no license file in the repo."
+    },
+    {
+      "title": "Create Abstract Gradient Graphics With the Mesh Tool in Adobe Illustrator (Adobe blog, 2017-08-24)",
+      "url": "https://blog.adobe.com/en/publish/2017/08/24/create-abstract-gradient-graphics-with-the-mesh-tool-in-adobe-illustrator",
+      "type": "article",
+      "license": "proprietary",
+      "accessed_at": "2026-11-04",
+      "note": "Origin of the 'mesh' name: colours assigned to mesh points blend across a shape."
+    },
+    {
+      "title": "Mesh Gradient AI Images (Morphic ES)",
+      "url": "https://morphic.com/es/resources/images/mesh-gradient-images",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish-locale page that keeps 'mesh gradient' in English; no 'degradado de malla'."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "New entry written in Phase B (2026-11-04) from the census entry and re-opened sources."
+  },
+  "status": "draft"
+}

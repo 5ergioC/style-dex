@@ -1,0 +1,238 @@
+{
+  "slug": "liquid-metal",
+  "name": {
+    "en": "Liquid metal",
+    "es": "Metal líquido"
+  },
+  "aliases": {
+    "en": [
+      "liquid chrome",
+      "chrome effect",
+      "liquid logo",
+      "molten chrome"
+    ],
+    "es": [
+      "cromo líquido",
+      "efecto cromo"
+    ]
+  },
+  "kinds": [
+    "effect"
+  ],
+  "tags": [
+    "chrome",
+    "metallic",
+    "webgl",
+    "shader",
+    "animated",
+    "futuristic",
+    "logo",
+    "2020s"
+  ],
+  "summary": {
+    "en": "A shader effect that makes a logo, shape or whole background look like flowing, reflective chrome: bright and dark metallic bands slide across the form, bend at its edges and sometimes split into thin rainbow fringes.",
+    "es": "Un efecto de shader que hace que un logotipo, una forma o todo un fondo parezcan cromo fluido y reflectante: bandas metálicas claras y oscuras se deslizan por la forma, se doblan en sus bordes y a veces se separan en finos bordes de arcoíris."
+  },
+  "traits": {
+    "en": [
+      "Greyscale metallic bands with sharp highlights and deep shadows",
+      "Reflections that flow continuously across the surface",
+      "Distortion that follows the edges of a masked logo or shape",
+      "Thin red and blue fringes from channel dispersion (chromatic aberration)",
+      "Usually one hero object on a plain light-grey or dark background",
+      "Optional ripples that react to the pointer"
+    ],
+    "es": [
+      "Bandas metálicas en escala de grises con brillos nítidos y sombras profundas",
+      "Reflejos que fluyen sin parar por la superficie",
+      "Deformación que sigue los bordes de un logotipo o forma enmascarados",
+      "Finos bordes rojos y azules por dispersión de canales (aberración cromática)",
+      "Normalmente un único objeto protagonista sobre un fondo gris claro u oscuro liso",
+      "Ondas opcionales que reaccionan al puntero"
+    ]
+  },
+  "origin": {
+    "era": "Mid-2020s WebGL shader effects",
+    "notes": {
+      "en": "Evidence comes from shader libraries, not from a dated origin. Paper's liquid-logo repo ('Turn your logo into liquid metal with Paper Shaders') was created 2025-02-18 per the census; Paper Shaders ships a LiquidMetal filter; React Bits ships a 'Liquid Chrome' background. These are two independent producers, which meets the 'more than one' bar the census flagged. The older chrome look of the Y2K aesthetic is a likely visual ancestor, but no opened source makes that link, so derived_from stays empty. year_start omitted. Spanish name unsourced (draft)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "A logo reveal or hero mark on a landing page",
+      "Fashion, music, automotive and tech brands with a futuristic or Y2K tone",
+      "Splash screens and launch pages built around one object",
+      "Abstract hero backgrounds behind very little text"
+    ],
+    "es": [
+      "Una presentación de logotipo o una marca protagonista en una landing page",
+      "Marcas de moda, música, automoción y tecnología con tono futurista o Y2K",
+      "Pantallas de bienvenida y páginas de lanzamiento construidas alrededor de un objeto",
+      "Fondos abstractos de hero detrás de muy poco texto"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind body text, forms or data",
+      "Several instances on one page; one hero object is enough",
+      "Low-power devices or pages with a tight performance budget",
+      "Brands that want warmth or a hand-made feel"
+    ],
+    "es": [
+      "Detrás de texto de cuerpo, formularios o datos",
+      "Varias instancias en una página; basta con un objeto protagonista",
+      "Dispositivos de poca potencia o páginas con un presupuesto de rendimiento estricto",
+      "Marcas que buscan calidez o un aire artesanal"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Mostly greyscale: white highlights, mid greys and near-black shadows on a flat light-grey or black background. Colour enters as a faint tint over the metal or as thin red and blue edge fringes; a single accent elsewhere on the page keeps the chrome as the focus.",
+      "es": "Sobre todo escala de grises: brillos blancos, grises medios y sombras casi negras sobre un fondo liso gris claro o negro. El color entra como un tinte tenue sobre el metal o como finos bordes rojos y azules; un único acento en el resto de la página mantiene el foco en el cromo."
+    },
+    "swatches": [
+      "#AAAAAC",
+      "#FFFFFF",
+      "#1A1A1C"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Keep type quiet so the metal carries the page: a neutral grotesk or a wide, extended sans in white or black. If the effect is applied to a wordmark, use a heavy, simple letterform so the reflections have area to flow over.",
+      "es": "Mantén la tipografía discreta para que el metal lleve la página: una grotesca neutra o una sans ancha y extendida en blanco o negro. Si el efecto se aplica a un logotipo tipográfico, usa letras gruesas y simples para que los reflejos tengan superficie por donde fluir."
+    }
+  },
+  "motion": {
+    "en": "Constant, slow flow of reflections in one direction, with edge distortion that wobbles gently; pointer ripples are optional. Under prefers-reduced-motion freeze the shader on one frame or show a static chrome image.",
+    "es": "Flujo constante y lento de reflejos en una dirección, con deformación de bordes que ondula suavemente; las ondas con el puntero son opcionales. Con prefers-reduced-motion congela el shader en un fotograma o muestra una imagen estática de cromo."
+  },
+  "tokens": {
+    "--lm-bg": "#aaaaac",
+    "--lm-tint": "#ffffff",
+    "--lm-shadow": "#1a1a1c",
+    "--lm-speed": "1",
+    "--lm-repetition": "2",
+    "--lm-dispersion": "0.3",
+    "--lm-static-fallback": "linear-gradient(160deg, #ffffff 0%, #8a8a90 35%, #1a1a1c 50%, #d8d8dc 70%, #ffffff 100%)"
+  },
+  "css_hints": [
+    "Mount the shader canvas inside the logo container: position: relative; aspect-ratio: 1; with the canvas at inset: 0;",
+    "Feed the shader a logo with a transparent background; the alpha channel acts as the mask",
+    "Static fallback for no-WebGL and reduced motion: background: var(--lm-static-fallback); -webkit-mask: url(logo.svg) center / contain no-repeat; mask: url(logo.svg) center / contain no-repeat;",
+    "Keep an accessible name on the container (role=\"img\" with aria-label, or a visually hidden heading) because the canvas has no text",
+    "@media (prefers-reduced-motion: reduce) { set speed to 0 or replace the canvas with the masked static gradient }",
+    "Pause the render loop with IntersectionObserver when the logo scrolls out of view"
+  ],
+  "checklist": {
+    "en": [
+      "Only one liquid-metal object per view",
+      "The masked logo or shape is simple and heavy enough to read as chrome",
+      "The canvas has an accessible name or a text alternative",
+      "A static masked-gradient fallback exists for no-WebGL",
+      "prefers-reduced-motion freezes the effect",
+      "Rendering pauses off-screen",
+      "Library licence checked (Paper Shaders Apache-2.0; the liquid-logo demo is PolyForm Shield)"
+    ],
+    "es": [
+      "Solo un objeto de metal líquido por vista",
+      "El logotipo o forma enmascarado es simple y grueso como para leerse como cromo",
+      "El canvas tiene nombre accesible o alternativa textual",
+      "Hay un fallback estático con degradado enmascarado para cuando no hay WebGL",
+      "prefers-reduced-motion congela el efecto",
+      "El render se detiene fuera de pantalla",
+      "Licencia de la librería revisada (Paper Shaders Apache-2.0; la demo liquid-logo es PolyForm Shield)"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Paper Shaders (LiquidMetal)",
+        "url": "https://github.com/paper-design/shaders",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "React Bits (Liquid Chrome background)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      }
+    ],
+    "notes": {
+      "en": "Paper Shaders' LiquidMetal takes an image mask or a preset shape and exposes repetition, softness, red and blue dispersion, distortion, contour, angle and speed. Pin the version: the README says breaking changes ship under 0.0.x. The separate paper-design/liquid-logo demo is under PolyForm Shield 1.0.0, so link to it rather than reuse its code. React Bits' Liquid Chrome is a full-background variant that ripples under the cursor; its licence is MIT with a Commons Clause that forbids reselling or redistributing the components themselves.",
+      "es": "LiquidMetal de Paper Shaders acepta una imagen como máscara o una forma predefinida y expone repetición, suavidad, dispersión roja y azul, distorsión, contorno, ángulo y velocidad. Fija la versión: el README dice que habrá cambios incompatibles en 0.0.x. La demo aparte paper-design/liquid-logo está bajo PolyForm Shield 1.0.0, así que enlázala en vez de reutilizar su código. Liquid Chrome de React Bits es una variante de fondo completo que se ondula bajo el cursor; su licencia es MIT con una Commons Clause que prohíbe revender o redistribuir los propios componentes."
+    }
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": "A per-frame WebGL shader costs GPU time and battery, though it is usually limited to one element. The canvas carries no text, so the logo needs an accessible name; constant motion needs prefers-reduced-motion handling and a static fallback for browsers without WebGL."
+  },
+  "prompt": {
+    "en": "Turn the logo in this hero into liquid metal. Render it with a WebGL shader (for example Paper Shaders' LiquidMetal, version pinned) using the logo's transparent SVG as the mask, so bright and dark chrome bands flow slowly across it and bend at its edges, with faint red and blue fringes. Put it on a flat light-grey background and keep the surrounding type quiet and neutral. Give the canvas an accessible name, provide a static masked chrome gradient as a fallback when WebGL is missing and under prefers-reduced-motion, and pause rendering when the hero leaves the viewport.",
+    "es": "Convierte el logotipo de este hero en metal líquido. Dibújalo con un shader WebGL (por ejemplo LiquidMetal de Paper Shaders, con la versión fijada) usando el SVG transparente del logotipo como máscara, para que bandas de cromo claras y oscuras fluyan despacio por él y se doblen en sus bordes, con leves bordes rojos y azules. Colócalo sobre un fondo gris claro liso y deja la tipografía de alrededor discreta y neutra. Da al canvas un nombre accesible, incluye como fallback un degradado cromado estático enmascarado cuando no haya WebGL y con prefers-reduced-motion, y detén el render cuando el hero salga de la vista."
+  },
+  "examples": [
+    {
+      "title": "Liquid metal filter (Paper Shaders docs)",
+      "url": "https://shaders.paper.design/liquid-metal",
+      "type": "site",
+      "note": "Live demo: a diamond shape on light grey rendered as flowing chrome with red and blue edge fringes, with sliders and an 'Upload image' option for logos. Library demo rather than a production site. liquid.paper.design now redirects to a Paper app playground.",
+      "license": "Apache-2.0",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Liquid Chrome background (React Bits)",
+      "url": "https://reactbits.dev/backgrounds/liquid-chrome",
+      "type": "site",
+      "note": "Component demo from a second, independent producer: full-background grey chrome ribbons on dark that swirl and ripple under the cursor. Library demo rather than a production site.",
+      "license": "MIT + Commons Clause 1.0",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": [
+    "y2k",
+    "shader-mesh-gradient",
+    "liquid-glass",
+    "skeuomorphism",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Paper Shaders: liquid metal",
+      "url": "https://shaders.paper.design/liquid-metal",
+      "type": "docs",
+      "license": "Apache-2.0",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "paper-design/shaders (GitHub)",
+      "url": "https://github.com/paper-design/shaders",
+      "type": "repo",
+      "license": "Apache-2.0",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "paper-design/liquid-logo (GitHub)",
+      "url": "https://github.com/paper-design/liquid-logo",
+      "type": "repo",
+      "license": "PolyForm-Shield-1.0.0",
+      "accessed_at": "2026-11-04",
+      "note": "LICENSE file reads 'PolyForm Shield License 1.0.0' (the GitHub API reports NOASSERTION). Linked only; no code reused."
+    },
+    {
+      "title": "DavidHDev/react-bits (GitHub)",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "type": "repo",
+      "license": "MIT + Commons Clause 1.0",
+      "accessed_at": "2026-11-04",
+      "note": "LICENSE.md: MIT with a Commons Clause restriction on selling or redistributing the components. Source of the Liquid Chrome example."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "New entry written in Phase B (2026-11-04) from the census entry and re-opened sources; second example found (React Bits)."
+  },
+  "status": "draft"
+}

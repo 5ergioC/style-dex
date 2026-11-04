@@ -1,108 +1,177 @@
 {
   "slug": "cyberpunk-ui",
   "name": {
-    "en": "Cyberpunk UI"
+    "en": "Cyberpunk UI",
+    "es": "Interfaz cyberpunk"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["sci-fi UI", "HUD UI", "FUI (futuristic UI)", "cyberpunk interface"],
+    "es": ["interfaz ciberpunk", "UI cyberpunk", "interfaz de ciencia ficción"]
   },
-  "kinds": [
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["dark", "neon", "futuristic", "sci-fi", "hud", "glitch", "gaming", "edgy"],
   "summary": {
-    "en": "Cyberpunk UI: Neon, dark mode, terminal, HUD, sci-fi, glitch."
+    "en": "A dark interface language borrowed from cyberpunk film and game screens: panels with clipped, angled corners, thin glowing outlines, HUD-style labels and the odd glitch or scanline. The look suggests high-tech machinery in a gritty future.",
+    "es": "Un lenguaje de interfaz oscuro tomado de las pantallas del cine y los videojuegos cyberpunk: paneles con esquinas recortadas en ángulo, contornos finos que brillan, etiquetas tipo HUD y algún glitch o línea de barrido. Sugiere maquinaria de alta tecnología en un futuro sucio."
   },
   "traits": {
     "en": [
-      "Neon",
-      "dark mode",
-      "terminal",
-      "HUD",
-      "sci-fi",
-      "glitch",
-      "dystopian",
-      "futuristic",
-      "matrix",
-      "tech noir"
+      "Near-black or very dark backgrounds",
+      "One or two saturated accents (cyan, magenta, acid yellow or terminal green) used as glow",
+      "Panels and buttons with 45-degree clipped or notched corners instead of rounded ones",
+      "Thin 1-2px outlines, corner brackets and divider rules that frame content like a heads-up display",
+      "Monospace or condensed technical type, often uppercase with wide letter-spacing",
+      "Machine-style labels and prefixes (for example '///', '01_', 'MODULE')",
+      "Optional scanline overlay, chromatic offset or short glitch on hover"
+    ],
+    "es": [
+      "Fondos casi negros o muy oscuros",
+      "Uno o dos acentos saturados (cian, magenta, amarillo ácido o verde terminal) usados como brillo",
+      "Paneles y botones con esquinas recortadas a 45 grados en vez de redondeadas",
+      "Contornos finos de 1-2 px, corchetes de esquina y filetes que enmarcan el contenido como un HUD",
+      "Tipografía monoespaciada o condensada, a menudo en mayúsculas con espaciado amplio",
+      "Etiquetas y prefijos de máquina (por ejemplo '///', '01_', 'MODULE')",
+      "Opcional: líneas de barrido, desplazamiento cromático o un glitch breve al pasar el cursor"
     ]
   },
   "origin": {
-    "era": "2020s Cyberpunk"
+    "era": "Sci-fi film and game HUDs; web frameworks 2010s-2020s",
+    "notes": {
+      "en": "The genre is literary: Britannica says Bruce Bethke coined 'cyberpunk' with a 1983 story and that Gibson's Neuromancer (1984) made it a movement; it names Blade Runner (1982) as a famous film expression. No opened source defines or dates cyberpunk UI as a web style, so year_start is omitted. Web evidence is component libraries: augmented-ui (v2.0.0 released 2020-08-30, 'Cyberpunk-inspired web UI made easy') and Arwes ('Futuristic Sci-Fi UI Web Framework', now unmaintained). The 'FUI' alias is unsourced. The Spanish name is unsourced (draft); 'ciberpunk' is a Spanish spelling seen in search results only [unverified]."
+    }
   },
   "use_when": {
     "en": [
-      "Gaming platforms",
-      "tech products",
-      "crypto apps",
-      "sci-fi applications",
-      "developer tools",
-      "entertainment"
+      "Games, game launchers and esports pages",
+      "Developer tools, CLIs and security products that want a technical, hacker feel",
+      "Sci-fi entertainment, music and event sites",
+      "Dashboards where a HUD framing suits dense, data-like content"
+    ],
+    "es": [
+      "Juegos, lanzadores de juegos y páginas de esports",
+      "Herramientas para desarrolladores, CLIs y productos de seguridad que buscan un aire técnico o hacker",
+      "Sitios de entretenimiento de ciencia ficción, música y eventos",
+      "Dashboards donde un marco tipo HUD encaja con contenido denso"
     ]
   },
   "avoid_when": {
     "en": [
-      "Corporate enterprise",
-      "healthcare",
-      "family apps",
-      "conservative brands",
-      "elderly users"
+      "Healthcare, finance or public services that need calm and trust",
+      "Long-form reading, where glow and dark backgrounds tire the eyes",
+      "Audiences sensitive to flicker or motion, unless glitch effects are removed",
+      "Brands that are warm, family-oriented or conservative"
+    ],
+    "es": [
+      "Salud, finanzas o servicios públicos que necesitan calma y confianza",
+      "Lectura larga, donde el brillo y el fondo oscuro cansan la vista",
+      "Públicos sensibles al parpadeo o al movimiento, salvo que se quiten los glitches",
+      "Marcas cálidas, familiares o conservadoras"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: #00FF00 (Matrix Green), #FF00FF (Magenta), #00FFFF (Cyan), #0D0D0D (Dark). Secondary: Neon gradients, scanline overlays, glitch colors, terminal green accents."
+      "en": "Neon on dark. Start from a near-black base and pick one dominant accent plus one secondary; more than two neons turns into noise. Cyan with magenta is the classic pair, but acid yellow with cyan (as on cyberpunk.net) and terminal green also read as cyberpunk. Keep body text a light neutral, not neon, and reserve glow for headings, borders and active states.",
+      "es": "Neón sobre oscuro. Parte de una base casi negra y elige un acento dominante y uno secundario; más de dos neones se vuelve ruido. Cian con magenta es la pareja clásica, pero amarillo ácido con cian (como en cyberpunk.net) y verde terminal también se leen como cyberpunk. Deja el texto de cuerpo en un neutro claro, no en neón, y reserva el brillo para títulos, bordes y estados activos."
     },
-    "swatches": [
-      "#00FF00",
-      "#00FFFF",
-      "#0D0D0D",
-      "#FF00FF"
-    ]
+    "swatches": ["#0D0D0D", "#00FFFF", "#FF00FF", "#FCEE0A", "#00FF66"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A monospace or condensed geometric sans for labels, numbers and UI chrome, set uppercase with generous letter-spacing. A wider display face can carry headlines. Keep paragraphs in a readable sans at normal case; neon glow on small text hurts legibility.",
+      "es": "Una monoespaciada o una sans geométrica condensada para etiquetas, números y elementos de interfaz, en mayúsculas y con espaciado generoso. Una display más ancha puede llevar los titulares. Deja los párrafos en una sans legible y en caja normal; el brillo neón en texto pequeño perjudica la lectura."
+    }
   },
   "motion": {
-    "en": "Neon glow (text-shadow), glitch animations (skew/offset), scanlines (::before overlay), terminal fonts"
+    "en": "Short and mechanical: a 100-300 ms glitch (offset slices or a chromatic split) on hover, borders that draw in, text that types or scrambles in once. Scanlines stay static or move very slowly. Never loop flicker; under prefers-reduced-motion drop glitch and scramble entirely.",
+    "es": "Corto y mecánico: un glitch de 100-300 ms (franjas desplazadas o separación cromática) al pasar el cursor, bordes que se dibujan, texto que se escribe o se descifra una sola vez. Las líneas de barrido quedan quietas o se mueven muy despacio. Nunca un parpadeo en bucle; con prefers-reduced-motion se quitan glitch y descifrado."
   },
   "tokens": {
-    "--bg-dark": "#0D0D0D",
-    "--neon-green": "#00FF00",
-    "--neon-magenta": "#FF00FF",
-    "--neon-cyan": "#00FFFF",
-    "--scanline-opacity": "0.1",
-    "--glitch-duration": "0.3s"
+    "--cp-bg": "#0d0d0d",
+    "--cp-surface": "#14161a",
+    "--cp-text": "#e6f1f5",
+    "--cp-accent": "#00ffff",
+    "--cp-accent-2": "#ff00ff",
+    "--cp-border-width": "1px",
+    "--cp-corner-cut": "16px",
+    "--cp-glow": "0 0 8px rgb(0 255 255 / 0.6)",
+    "--cp-font-ui": "ui-monospace, \"JetBrains Mono\", monospace",
+    "--cp-tracking": "0.08em",
+    "--cp-scanline-opacity": "0.08",
+    "--cp-glitch-duration": "200ms"
   },
   "css_hints": [
-    "background: #0D0D0D",
-    "color: #00FF00 or #FF00FF",
-    "font-family: monospace",
-    "text-shadow: 0 0 10px neon",
-    "animation: glitch (transform skew)",
-    "::before scanlines (repeating-linear-gradient)"
+    "background-color: var(--cp-bg); color: var(--cp-text);",
+    "clip-path: polygon(0 0, calc(100% - var(--cp-corner-cut)) 0, 100% var(--cp-corner-cut), 100% 100%, var(--cp-corner-cut) 100%, 0 calc(100% - var(--cp-corner-cut)));",
+    "border: var(--cp-border-width) solid var(--cp-accent);",
+    "box-shadow: var(--cp-glow), inset 0 0 12px rgb(0 255 255 / 0.15);",
+    "text-shadow: 0 0 6px currentColor; (headings only)",
+    "font-family: var(--cp-font-ui); text-transform: uppercase; letter-spacing: var(--cp-tracking);",
+    "Scanlines: a ::after overlay with background: repeating-linear-gradient(to bottom, rgb(255 255 255 / var(--cp-scanline-opacity)) 0 1px, transparent 1px 3px); pointer-events: none;",
+    "Glitch: duplicate the text in ::before and ::after, offset each by 2px in a different accent colour and slice them with clip-path: inset(), animated for var(--cp-glitch-duration) on hover",
+    "clip-path also cuts the border, so draw the outline on a wrapper or a second clipped layer one border-width larger",
+    "@media (prefers-reduced-motion: reduce) { .glitch::before, .glitch::after { animation: none; } }"
   ],
   "checklist": {
     "en": [
-      "Dark background only",
-      "Neon accents visible",
-      "Glitch effect subtle",
-      "Scanlines optional",
-      "Monospace font",
-      "Terminal aesthetic"
+      "Background is near-black and only one or two accent colours glow",
+      "Corners are clipped or notched, not rounded",
+      "Labels use monospace or condensed uppercase type with tracking",
+      "Body text is a light neutral with at least 4.5:1 contrast",
+      "Glow is limited to headings, borders and active states",
+      "Glitch and scanlines are subtle and never loop as flicker",
+      "prefers-reduced-motion removes glitch and scramble effects",
+      "Focus states are visible against the glow"
+    ],
+    "es": [
+      "El fondo es casi negro y solo brillan uno o dos acentos",
+      "Las esquinas están recortadas, no redondeadas",
+      "Las etiquetas usan tipografía monoespaciada o condensada en mayúsculas con espaciado",
+      "El texto de cuerpo es un neutro claro con contraste de al menos 4,5:1",
+      "El brillo se limita a títulos, bordes y estados activos",
+      "Glitch y líneas de barrido son sutiles y nunca parpadean en bucle",
+      "prefers-reduced-motion quita glitch y descifrado",
+      "Los estados de foco se ven sobre el brillo"
     ]
+  },
+  "tech": {
+    "libraries": [
+      { "name": "augmented-ui", "url": "https://github.com/propjockey/augmented-ui", "license": "BSD-2-Clause" },
+      { "name": "Arwes", "url": "https://github.com/arwes/arwes", "license": "MIT" }
+    ],
+    "notes": {
+      "en": "Plain CSS is enough: clip-path polygons, borders, box-shadow glow and a repeating-linear-gradient overlay. augmented-ui packages clipped-corner shapes as CSS mixins applied with a data-augmented-ui attribute (v2.0.0). Arwes is a React sci-fi framework; its README says it is no longer maintained, so treat it as reference.",
+      "es": "Basta con CSS: polígonos con clip-path, bordes, brillo con box-shadow y una capa con repeating-linear-gradient. augmented-ui empaqueta formas con esquinas recortadas como mixins de CSS que se aplican con el atributo data-augmented-ui (v2.0.0). Arwes es un framework de React de ciencia ficción; su README dice que ya no se mantiene, así que sirve como referencia."
+    }
   },
   "ratings": {
     "complexity": "medium",
-    "performance": "moderate",
-    "notes": "Source values: performance '⚠ Moderate', accessibility '⚠ Limited (dark+neon)', mobile '◐ Medium'."
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": "Static CSS is cheap; continuous glitch animations and large blurred shadows cost more. Neon text on dark often fails contrast at small sizes, and flicker or glitch can trigger photosensitive users (keep under 3 flashes per second and honour prefers-reduced-motion). Seed dataset values: performance 'Moderate', accessibility 'Limited (dark+neon)'."
   },
   "prompt": {
-    "en": "Design a cyberpunk interface. Use: neon colors on dark (#0D0D0D), terminal/HUD aesthetic, glitch effects, scanlines overlay, matrix green accents, monospace fonts, angular shapes, dystopian tech feel."
+    "en": "Build this interface in a cyberpunk HUD style. Use a near-black background with one dominant neon accent (cyan) and one secondary (magenta or acid yellow). Give panels and buttons 45-degree clipped corners instead of rounded ones, with thin glowing outlines and small corner brackets. Set labels and numbers in an uppercase monospace with wide tracking and add machine-like prefixes such as '01_' or '///'. Keep body text a light neutral that passes WCAG AA. Add a faint static scanline overlay and a short glitch only on hover, and turn all glitch motion off under prefers-reduced-motion.",
+    "es": "Construye esta interfaz con estilo HUD cyberpunk. Usa un fondo casi negro con un acento neón dominante (cian) y uno secundario (magenta o amarillo ácido). Da a paneles y botones esquinas recortadas a 45 grados en vez de redondeadas, con contornos finos que brillan y pequeños corchetes en las esquinas. Pon etiquetas y números en una monoespaciada en mayúsculas con espaciado amplio y añade prefijos de máquina como '01_' o '///'. Deja el texto de cuerpo en un neutro claro que cumpla WCAG AA. Añade unas líneas de barrido estáticas y tenues y un glitch corto solo al pasar el cursor, y desactiva todo glitch con prefers-reduced-motion."
   },
-  "examples": [],
-  "related": [
-    "y2k",
-    "vaporwave"
+  "examples": [
+    {
+      "title": "Cyberpunk 2077 official site (CD PROJEKT RED)",
+      "url": "https://www.cyberpunk.net/",
+      "type": "site",
+      "note": "Production site. Acid-yellow and cyan palette rather than green, panels cut with clip-path (a polygon with an 18px corner cut), cyan-outlined frames and HUD-style section labels such as '/// .NEWS.MODULE_'. A cookie banner covers part of the page on load; it was not interacted with.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "augmented-ui",
+      "url": "https://augmented-ui.com/",
+      "type": "site",
+      "note": "The library's own site and docs, built with it: dark background, yellow-outlined panels with clipped and notched corners, grid backdrop. Describes itself as 'Futuristic, Sci-Fi shaping for any element'.",
+      "license": "BSD-2-Clause",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["y2k", "vaporwave", "brutalism"],
   "derived_from": [],
   "sources": [
     {
@@ -111,12 +180,35 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Cyberpunk (Britannica, Scott Spires and Britannica Editors)",
+      "url": "https://www.britannica.com/art/cyberpunk",
+      "type": "article",
+      "license": "proprietary",
+      "accessed_at": "2026-11-04",
+      "note": "Origin of the term (Bruce Bethke, 1983), Neuromancer (1984), Blade Runner (1982), the slogan 'High tech, low life'."
+    },
+    {
+      "title": "propjockey/augmented-ui (GitHub)",
+      "url": "https://github.com/propjockey/augmented-ui",
+      "type": "repo",
+      "license": "BSD-2-Clause",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "arwes/arwes (GitHub)",
+      "url": "https://github.com/arwes/arwes",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04",
+      "note": "README states the project is no longer maintained. arwes.dev refused the connection on 2026-11-04."
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): sources, examples, Spanish drafts, tokens and CSS hints."
   },
   "status": "draft"
 }

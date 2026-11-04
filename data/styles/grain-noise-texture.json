@@ -1,0 +1,248 @@
+{
+  "slug": "grain-noise-texture",
+  "name": {
+    "en": "Noise / grain overlay",
+    "es": "Textura de grano"
+  },
+  "aliases": {
+    "en": [
+      "Grainy gradients",
+      "grain gradient",
+      "film grain",
+      "noise texture",
+      "grain texture UI",
+      "noisy gradients"
+    ],
+    "es": [
+      "degradados granulados",
+      "ruido",
+      "grano",
+      "textura de ruido"
+    ]
+  },
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "texture",
+    "tactile",
+    "analog",
+    "print",
+    "film",
+    "subtle",
+    "gradient",
+    "2020s"
+  ],
+  "summary": {
+    "en": "A layer of fine random noise laid over flat colour or gradients so the surface reads as printed, filmic or tactile instead of digitally smooth. It also breaks up the colour banding that large gradients show on screens.",
+    "es": "Una capa de ruido fino y aleatorio sobre colores planos o degradados para que la superficie se lea como impresa, cinematográfica o táctil en lugar de digitalmente lisa. También rompe el banding que muestran los degradados grandes en pantalla."
+  },
+  "traits": {
+    "en": [
+      "Fine, evenly spread speckle across backgrounds, cards or gradients",
+      "Low opacity: the grain is felt more than seen at normal viewing distance",
+      "Often paired with soft gradients, where it hides banding",
+      "Blended with overlay, soft-light or multiply so it tints rather than covers",
+      "Static in most uses; an animated flicker suggests film",
+      "Heavier, coarser grain for risograph, photocopy or film-poster looks"
+    ],
+    "es": [
+      "Moteado fino y uniforme sobre fondos, tarjetas o degradados",
+      "Opacidad baja: el grano se siente más que se ve a distancia normal",
+      "Suele ir con degradados suaves, donde oculta el banding",
+      "Fusionado con overlay, soft-light o multiply para que tiña en vez de tapar",
+      "Estático en la mayoría de usos; un parpadeo animado sugiere película",
+      "Grano más grueso para looks de risografía, fotocopia o cartel de cine"
+    ]
+  },
+  "origin": {
+    "era": "2020s web, borrowing from print and film",
+    "notes": {
+      "en": "No coiner and no canonical name. The most cited web source, Jimmy Chion's 'Grainy Gradients' (CSS-Tricks, 2021-09-13), says designers on Dribbble and Behance use noise but that it was rarely used in web design, and builds it with SVG feTurbulence plus CSS filters. MDN describes feTurbulence as Perlin turbulence, widely available since July 2015. Per the census (via Wikipedia's Fluent page), Microsoft's Fluent Acrylic material includes a noise layer, a related precedent. The 2021 date is the article's, not an origin, so year_start is omitted. Merged from two census entries (see coverage.md, merge decision 9). Spanish name unsourced (draft)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Soft gradient heroes that show banding",
+      "Brands that want warmth, craft or an analog, editorial feel",
+      "Adding depth to flat colour fields and cards",
+      "Print-inspired styles such as risograph, halftone or film posters"
+    ],
+    "es": [
+      "Heros con degradados suaves que muestran banding",
+      "Marcas que buscan calidez, oficio o un aire analógico y editorial",
+      "Dar profundidad a campos de color plano y tarjetas",
+      "Estilos inspirados en impresión como risografía, semitono o carteles de cine"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind small text, where speckle lowers legibility",
+      "Clinical or ultra-clean product UIs",
+      "When animated full-screen noise would cost too much on low-end devices",
+      "Photos or illustrations that already carry their own texture"
+    ],
+    "es": [
+      "Detrás de texto pequeño, donde el moteado reduce la legibilidad",
+      "Interfaces de producto clínicas o ultralimpias",
+      "Cuando un ruido animado a pantalla completa costaría demasiado en dispositivos modestos",
+      "Fotos o ilustraciones que ya tienen su propia textura"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Works with any palette; it does most for gradients and mid-tone flat colours. Neutral (black and white) grain keeps hues intact; on dark backgrounds use light grain with screen or overlay, on light backgrounds dark grain with multiply or soft-light. Keep grain opacity roughly between 5% and 20%.",
+      "es": "Funciona con cualquier paleta; aporta más en degradados y colores planos de tono medio. El grano neutro (blanco y negro) respeta los tonos; sobre fondos oscuros usa grano claro con screen u overlay, sobre fondos claros grano oscuro con multiply o soft-light. Mantén la opacidad del grano aproximadamente entre el 5% y el 20%."
+    }
+  },
+  "typography": {
+    "guidance": {
+      "en": "No fixed type. Editorial serifs and grotesks suit the analog mood. Keep grain off text layers, or very faint, so letter edges stay crisp.",
+      "es": "Sin tipografía fija. Las serifs editoriales y las grotescas encajan con el tono analógico. Deja el grano fuera de las capas de texto, o muy tenue, para que los bordes de las letras sigan nítidos."
+    }
+  },
+  "motion": {
+    "en": "Usually static. For a film look, shift the noise tile position in a few steps per second; keep it subtle and stop it under prefers-reduced-motion, since constant flicker is tiring.",
+    "es": "Normalmente estático. Para un look de película, desplaza la posición del mosaico de ruido a pocos pasos por segundo; mantenlo sutil y detenlo con prefers-reduced-motion, porque un parpadeo constante cansa."
+  },
+  "tokens": {
+    "--grain-opacity": "0.12",
+    "--grain-size": "200px",
+    "--grain-blend": "overlay",
+    "--grain-base-frequency": "0.65",
+    "--grain-octaves": "3",
+    "--grain-contrast": "170%",
+    "--grain-brightness": "1000%"
+  },
+  "css_hints": [
+    "Overlay: .grain::after { content: \"\"; position: absolute; inset: 0; pointer-events: none; background-image: url(noise.svg); background-size: var(--grain-size); opacity: var(--grain-opacity); mix-blend-mode: var(--grain-blend); }",
+    "Make noise.svg from an SVG filter with feTurbulence type=\"fractalNoise\" baseFrequency=\"0.65\" numOctaves=\"3\" stitchTiles=\"stitch\" applied to a full-size rect",
+    "Grainy gradient: background: linear-gradient(135deg, #7300ff, transparent), url(noise.svg); then filter: contrast(var(--grain-contrast)) brightness(var(--grain-brightness)); (the filter changes the gradient colours too, so tune both)",
+    "isolation: isolate; on the parent so blend modes do not reach the page background",
+    "A pre-rendered tiling PNG or WebP of noise is cheaper than a live SVG filter on large or scrolling areas",
+    "Film flicker: animate background-position of the noise layer with steps(), and disable it in @media (prefers-reduced-motion: reduce)"
+  ],
+  "checklist": {
+    "en": [
+      "Grain opacity is subtle (about 5-20%)",
+      "The overlay has pointer-events: none and does not block clicks",
+      "Text sits above the grain or the grain is faint enough to keep 4.5:1 contrast",
+      "Blend mode suits the background (screen or overlay on dark, multiply or soft-light on light)",
+      "Large areas use a tiled noise image rather than a live filter",
+      "Any animated grain stops under prefers-reduced-motion",
+      "Checked in both Chromium and Safari, whose blend modes differ slightly"
+    ],
+    "es": [
+      "La opacidad del grano es sutil (aprox. 5-20%)",
+      "La capa tiene pointer-events: none y no bloquea clics",
+      "El texto está sobre el grano o el grano es tan tenue que mantiene contraste 4,5:1",
+      "El modo de fusión encaja con el fondo (screen u overlay en oscuro, multiply o soft-light en claro)",
+      "Las áreas grandes usan una imagen de ruido en mosaico y no un filtro en vivo",
+      "Cualquier grano animado se detiene con prefers-reduced-motion",
+      "Probado en Chromium y en Safari, cuyos modos de fusión difieren un poco"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Paper Shaders (GrainGradient)",
+        "url": "https://github.com/paper-design/shaders",
+        "license": "Apache-2.0"
+      }
+    ],
+    "notes": {
+      "en": "No library needed: SVG feTurbulence (Baseline widely available) or a small noise image plus CSS blend modes and filters. Chion's article warns that Blink and WebKit render mix-blend-mode slightly differently; a reader comment notes the live filter can hurt performance. For an animated grainy gradient, Paper Shaders' GrainGradient has a noise prop and shapes such as wave, dots, ripple and blob; its MeshGradient also has grain props. The cjimmy/grainy-gradients generator repo has no license file, so link to it only.",
+      "es": "No hace falta librería: feTurbulence de SVG (Baseline, ampliamente disponible) o una imagen pequeña de ruido con modos de fusión y filtros de CSS. El artículo de Chion avisa que Blink y WebKit dibujan mix-blend-mode de forma algo distinta; un comentario señala que el filtro en vivo puede afectar al rendimiento. Para un degradado granulado animado, GrainGradient de Paper Shaders tiene una prop de ruido y formas como wave, dots, ripple y blob; su MeshGradient también tiene props de grano. El repositorio generador cjimmy/grainy-gradients no tiene archivo de licencia, así que solo se enlaza."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "aa",
+    "notes": "A static tiled noise image at low opacity is cheap and does not affect reading when kept off text. Live SVG filters on large or scrolling areas and full-screen animated grain cost more. Animated flicker must respect prefers-reduced-motion; grain behind small text can lower contrast."
+  },
+  "prompt": {
+    "en": "Add a subtle grain texture to this design. Generate fractal noise with an SVG feTurbulence filter (or use a small tiling noise image), and lay it over the hero gradient and the large colour sections as a pointer-events: none overlay at about 10-15% opacity with mix-blend-mode: overlay, inside an isolated stacking context. The grain should hide gradient banding and give the surfaces a printed, tactile feel without being obvious at normal distance. Keep text above the grain with WCAG AA contrast. Keep the grain static; if you add a film flicker, make it slow and turn it off under prefers-reduced-motion.",
+    "es": "Añade una textura de grano sutil a este diseño. Genera ruido fractal con un filtro SVG feTurbulence (o usa una imagen pequeña de ruido en mosaico) y colócalo sobre el degradado del hero y las secciones grandes de color como una capa con pointer-events: none, a un 10-15% de opacidad y mix-blend-mode: overlay, dentro de un contexto de apilamiento aislado. El grano debe ocultar el banding de los degradados y dar a las superficies un aire impreso y táctil sin notarse a distancia normal. Deja el texto por encima del grano con contraste WCAG AA. Mantén el grano estático; si añades un parpadeo de película, que sea lento y se desactive con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Linear (product site)",
+      "url": "https://linear.app/",
+      "type": "site",
+      "note": "Production site. The dark product-screenshot panels carry a tiled grain image layer (classes named 'grain' and 'grainOverlay') at 0.6 opacity with mix-blend-mode: overlay, giving the panels a faint texture. Subtle; visible mainly on the panel surfaces.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Grainy Gradients (Jimmy Chion, CSS-Tricks)",
+      "url": "https://css-tricks.com/grainy-gradients/",
+      "type": "article",
+      "note": "Tutorial with live examples of gradients made grainy with SVG feTurbulence, contrast and brightness filters and blend modes.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Grain gradient (Paper Shaders docs)",
+      "url": "https://shaders.paper.design/grain-gradient",
+      "type": "site",
+      "note": "Live animated grain gradient: violet, pink and cyan bands on black with heavy noise, adjustable softness, intensity and noise. Library demo.",
+      "license": "Apache-2.0",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": [
+    "shader-mesh-gradient",
+    "aurora-ui",
+    "glassmorphism",
+    "vaporwave",
+    "risograph",
+    "halftone"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Grainy Gradients (Jimmy Chion, CSS-Tricks, 2021-09-13)",
+      "url": "https://css-tricks.com/grainy-gradients/",
+      "type": "article",
+      "license": "proprietary",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "<feTurbulence> (MDN)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
+      "type": "docs",
+      "accessed_at": "2026-11-04",
+      "note": "Perlin turbulence; Baseline widely available since July 2015. Footer: content available under a Creative Commons licence."
+    },
+    {
+      "title": "cjimmy/grainy-gradients (GitHub)",
+      "url": "https://github.com/cjimmy/grainy-gradients",
+      "type": "repo",
+      "license": null,
+      "accessed_at": "2026-11-04",
+      "note": "CSS noise gradient generator; the GitHub API reports no license."
+    },
+    {
+      "title": "Paper Shaders: grain gradient",
+      "url": "https://shaders.paper.design/grain-gradient",
+      "type": "docs",
+      "license": "Apache-2.0",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Acrylic material - Windows apps (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic",
+      "type": "docs",
+      "accessed_at": "2026-11-04",
+      "note": "From the census: Fluent Acrylic as a related precedent with a noise layer (not re-opened in Phase B)."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "New entry written in Phase B (2026-11-04) from the merged census entry and re-opened sources."
+  },
+  "status": "draft"
+}
