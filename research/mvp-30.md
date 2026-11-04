@@ -63,4 +63,4 @@ All 30 entries are written in `data/styles/` as drafts; `npm run validate` passe
 | Weak production | art-deco (esbnyc.com, light Deco cues), aurora-ui (stripe.com, ribbons rather than blobs), de-stijl (Automattic's shipped "Stijl" theme on its demo site), ukiyo-e (2 personal portfolios) |
 | Demos, generators or articles only | claymorphism, constructivism, flat-design, glassmorphism, liquid-metal, minimalism-swiss, neumorphism, op-art, pointillism, pop-art, shader-mesh-gradient, vaporwave |
 
-None of the fallbacks (`collage`, `art-nouveau`, `duotone`) has stronger evidence than the entries it would replace, so no swap was made. Keeping or swapping the weak art movements is an open question for Sergio (see the Phase B report).
+None of the fallbacks (`collage`, `art-nouveau`, `duotone`) has stronger evidence than the entries it would replace, so no swap was made. Sergio decided on 2026-11-04 to keep all 30, including the art movements with weak or demo-only evidence; the live samples are built in CSS regardless.
