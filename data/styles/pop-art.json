@@ -1,0 +1,205 @@
+{
+  "slug": "pop-art",
+  "name": {
+    "en": "Pop Art",
+    "es": "Arte pop"
+  },
+  "aliases": {
+    "en": ["pop art", "Pop", "comic pop", "Lichtenstein style"],
+    "es": ["pop art", "estilo pop"]
+  },
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["playful", "bold", "colorful", "comic", "halftone", "1950s", "1960s", "retro", "outlines"],
+  "summary": {
+    "en": "Pop Art on the web means flat, saturated primaries, thick black outlines, Ben-Day or halftone dot fills, comic speech bubbles and oversized slogans, and repeated product or portrait tiles in the manner of a screen print.",
+    "es": "El arte pop en la web son primarios planos y saturados, gruesos contornos negros, rellenos de puntos Ben-Day o de semitono, bocadillos de cómic y lemas enormes, y mosaicos repetidos de productos o retratos a la manera de la serigrafía."
+  },
+  "traits": {
+    "en": [
+      "Flat, saturated red, yellow, blue and magenta with black and white",
+      "Thick black outlines on cards, buttons and images",
+      "Ben-Day or halftone dot fills as texture",
+      "Speech bubbles, starbursts and onomatopoeia ('POW!')",
+      "Repeated tiles of one image in shifted colours",
+      "Heavy display type, often comic-style capitals"
+    ],
+    "es": [
+      "Rojo, amarillo, azul y magenta planos y saturados con negro y blanco",
+      "Gruesos contornos negros en tarjetas, botones e imágenes",
+      "Rellenos de puntos Ben-Day o de semitono como textura",
+      "Bocadillos, estallidos y onomatopeyas ('¡POW!')",
+      "Mosaicos repetidos de una imagen con colores cambiados",
+      "Tipografía de exhibición pesada, a menudo mayúsculas de cómic"
+    ]
+  },
+  "origin": {
+    "era": "mid-1950s Britain, late 1950s United States",
+    "place": "United Kingdom and United States",
+    "notes": {
+      "en": "Tate dates pop art to the mid 1950s in Britain and the late 1950s in the United States; it also cites Richard Hamilton's 1957 letter listing pop art's characteristics, which the census used as year_start; the key is omitted here because it is not a founding date. Spelling: Tate writes 'pop art'; Museo Thyssen uses both 'arte pop' and 'pop art'. On the web the comic (Lichtenstein) look overlaps with the halftone entry."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Consumer brands, snacks, drinks and toys with a playful voice",
+      "Event, music and festival pages",
+      "Campaign landing pages and promotions",
+      "Comics, games and entertainment"
+    ],
+    "es": [
+      "Marcas de consumo, snacks, bebidas y juguetes con voz lúdica",
+      "Páginas de eventos, música y festivales",
+      "Páginas de campaña y promociones",
+      "Cómics, juegos y entretenimiento"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Serious, regulated or sensitive topics (health, finance, legal)",
+      "Data-dense tools where dot textures add noise",
+      "Brands that want calm or understated luxury"
+    ],
+    "es": [
+      "Temas serios, regulados o sensibles (salud, finanzas, legal)",
+      "Herramientas densas en datos, donde las texturas de puntos añaden ruido",
+      "Marcas que buscan calma o lujo discreto"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Printing-press primaries at full saturation (red, yellow, cyan-blue, magenta) with pure black outlines and white. Use dots in a lighter tint of the fill colour. Keep text areas on flat white or yellow, never on dots.",
+      "es": "Primarios de imprenta a plena saturación (rojo, amarillo, azul cian, magenta) con contornos negro puro y blanco. Los puntos van en un tinte más claro del color de relleno. Deja las zonas de texto sobre blanco o amarillo planos, nunca sobre puntos."
+    },
+    "swatches": ["#FFE600", "#E4002B", "#0077C8", "#E5007E", "#111111", "#FFFFFF"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Heavy, condensed or comic-style display capitals for headlines and bursts (Bangers, Anton or Luckiest Guy as web options), often with a black stroke or offset shadow. A sturdy sans for body text.",
+      "es": "Mayúsculas de exhibición pesadas, condensadas o de cómic para titulares y estallidos (Bangers, Anton o Luckiest Guy como opciones web), a menudo con trazo negro o sombra desplazada. Una sans robusta para el texto."
+    }
+  },
+  "motion": {
+    "en": "Punchy pops: scale-bounce on starbursts, quick colour swaps on hover, tiles that flip between colourways. Keep it short and avoid flashing. Respect prefers-reduced-motion.",
+    "es": "Golpes rápidos: rebote de escala en los estallidos, cambios de color veloces al pasar el cursor, mosaicos que alternan combinaciones de color. Que sea breve y sin destellos. Respeta prefers-reduced-motion."
+  },
+  "tokens": {
+    "--pop-yellow": "#FFE600",
+    "--pop-red": "#E4002B",
+    "--pop-blue": "#0077C8",
+    "--pop-magenta": "#E5007E",
+    "--pop-ink": "#111111",
+    "--pop-paper": "#FFFFFF",
+    "--pop-outline": "4px solid #111111",
+    "--pop-shadow": "6px 6px 0 #111111",
+    "--pop-dot-size": "10px",
+    "--pop-font-display": "\"Bangers\", \"Anton\", Impact, sans-serif"
+  },
+  "css_hints": [
+    "Ben-Day dots: background-image: radial-gradient(circle, rgb(0 0 0 / 0.25) 28%, transparent 30%); background-size: var(--pop-dot-size) var(--pop-dot-size);",
+    "border: var(--pop-outline); box-shadow: var(--pop-shadow); border-radius: 0;",
+    "Starburst: clip-path: polygon() with 16-24 alternating outer and inner points.",
+    "Speech bubble: a bordered box plus a ::after triangle made with clip-path.",
+    "Headline stroke: -webkit-text-stroke: 2px var(--pop-ink); paint-order: stroke fill;",
+    "Colour-shifted tiles: repeat one image in a grid and vary filter: hue-rotate() or a mix-blend-mode colour overlay."
+  ],
+  "checklist": {
+    "en": [
+      "Black outlines are consistent in weight",
+      "At least one dot texture or comic device is present",
+      "Text never sits directly on a dot pattern",
+      "Saturated colours are limited to a print-like set",
+      "Colour pairs with text pass AA (white on yellow fails)",
+      "Animations are brief and do not flash"
+    ],
+    "es": [
+      "Los contornos negros tienen un grosor uniforme",
+      "Hay al menos una textura de puntos o un recurso de cómic",
+      "El texto nunca va directamente sobre un patrón de puntos",
+      "Los colores saturados se limitan a un juego de imprenta",
+      "Los pares de color con texto cumplen AA (blanco sobre amarillo no cumple)",
+      "Las animaciones son breves y sin destellos"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "CSS radial-gradient dots, borders, hard box-shadows and clip-path cover the look. SVG filters or canvas only if photos need a real halftone conversion.",
+      "es": "Puntos con radial-gradient, bordes, box-shadow duros y clip-path bastan. Filtros SVG o canvas solo si las fotos necesitan una conversión real a semitono."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": "Saturated pairs (red on blue, white on yellow) often fail contrast, and dot textures behind text reduce legibility. Comic display faces are hard to read in long runs."
+  },
+  "prompt": {
+    "en": "Style this page as Pop Art. Use flat, saturated primaries (yellow, red, blue, magenta) with white and pure black. Give cards, buttons and images thick black outlines and a hard offset shadow, no blur and no rounded corners. Add Ben-Day dot textures made with CSS radial gradients in background areas, never behind body text. Use one or two comic devices, such as a starburst badge or a speech-bubble callout, and a heavy comic-style display face in capitals for headlines. Keep body text in a sturdy sans on white or yellow, check WCAG AA contrast, and keep any pop animations short and non-flashing.",
+    "es": "Dale a esta página estilo arte pop. Usa primarios planos y saturados (amarillo, rojo, azul, magenta) con blanco y negro puro. Pon a tarjetas, botones e imágenes gruesos contornos negros y una sombra desplazada dura, sin desenfoque ni esquinas redondeadas. Añade texturas de puntos Ben-Day hechas con degradados radiales CSS en zonas de fondo, nunca detrás del texto. Usa uno o dos recursos de cómic, como una insignia de estallido o un bocadillo, y una tipografía de exhibición de cómic, pesada y en mayúsculas, para los titulares. Deja el texto en una sans robusta sobre blanco o amarillo, comprueba el contraste WCAG AA y que las animaciones sean breves y sin destellos."
+  },
+  "examples": [
+    {
+      "title": "daisyUI UI trends: Pop Art admin demo ('Shelf Pop')",
+      "url": "https://trends.daisyui.com/pop-art/admin/demo/",
+      "type": "site",
+      "note": "Demo, not production. Yellow sidebar, black outlines on stat cards, heavy condensed capitals ('BIG PRINTS. GOOD NUMBERS.'), a red primary button and a photo of repeated supermarket products. No Ben-Day dots in the first screen. No open license shown on the trends site.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Pop Art Website (Cody Hartleben, Behance)",
+      "url": "https://www.behance.net/gallery/7956539/Pop-Art-Website",
+      "type": "site",
+      "note": "Concept, not production: an art-history and design project published 3 Apr 2013, shown as screen mock-ups with no live link. The mock-up shows blue halftone dots, a magenta panel, a 'POP ART' wordmark, a speech bubble and a Warhol-style soup can. No license shown on the project page; treated as all rights reserved.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["memphis-design", "neubrutalism", "op-art"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Pop art – Art Term (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/p/pop-art",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Roy Lichtenstein – Museo Nacional Thyssen-Bornemisza",
+      "url": "https://www.museothyssen.org/coleccion/artistas/lichtenstein-roy",
+      "type": "museum",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'arte pop'."
+    },
+    {
+      "title": "James Rosenquist – Museo Nacional Thyssen-Bornemisza",
+      "url": "https://www.museothyssen.org/coleccion/artistas/rosenquist-james",
+      "type": "museum",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'pop art'."
+    },
+    {
+      "title": "Pop Art UI Design Style (daisyUI UI design trends)",
+      "url": "https://trends.daisyui.com/trend/pop-art/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Retro Comic Book Art: Using Ben Day Dots in Web Design (Elegant Themes)",
+      "url": "https://www.elegantthemes.com/blog/design/retro-comic-book-art-using-ben-day-dots-in-web-design",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Movimientos artísticos del siglo XX (Cultura Genial)",
+      "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A census and notes plus a new example search on 2026-11-04 (Awwwards queries for pop art, comic, warhol, lichtenstein, halftone; CSS Design Awards; Behance). No production example found: Warhol Arts and waaarhol.com take Warhol as subject (waaarhol.com is down), comic.modular.com is cartoon illustration rather than Pop Art. Spanish text is a draft."
+  },
+  "status": "draft"
+}

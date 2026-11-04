@@ -1,0 +1,202 @@
+{
+  "slug": "op-art",
+  "name": {
+    "en": "Op Art",
+    "es": "Op Art"
+  },
+  "aliases": {
+    "en": ["Optical art", "op art"],
+    "es": ["arte óptico", "op art"]
+  },
+  "kinds": ["art-movement", "visual-style", "effect"],
+  "tags": ["geometric", "high-contrast", "monochrome", "stripes", "illusion", "1960s", "hypnotic", "svg", "canvas"],
+  "summary": {
+    "en": "Op Art on the web is a hero graphic or background of high-contrast stripes, checks, circles or dots that warp, bulge or seem to vibrate, usually in black and white or two clashing colours, built with CSS gradients, SVG or canvas around otherwise plain content.",
+    "es": "El Op Art en la web es un gráfico de portada o un fondo de rayas, damero, círculos o puntos de alto contraste que se curvan, se abomban o parecen vibrar, casi siempre en blanco y negro o en dos colores enfrentados, hecho con degradados CSS, SVG o canvas alrededor de un contenido por lo demás sobrio."
+  },
+  "traits": {
+    "en": [
+      "Repeating stripes, checkerboards, concentric circles or dot grids",
+      "Warping, bulging or wave distortion that suggests depth or motion",
+      "Black and white, or two high-contrast complementary colours",
+      "Precise, hard-edged geometry with no texture",
+      "The pattern is the hero; text sits on calm, flat panels",
+      "Optional slow movement or cursor-driven distortion"
+    ],
+    "es": [
+      "Rayas, damero, círculos concéntricos o rejillas de puntos repetidos",
+      "Distorsiones en onda, abombadas o curvadas que sugieren profundidad o movimiento",
+      "Blanco y negro, o dos colores complementarios de alto contraste",
+      "Geometría precisa y de bordes nítidos, sin textura",
+      "El patrón es la portada; el texto va sobre paneles planos y tranquilos",
+      "Movimiento lento opcional o distorsión que sigue al cursor"
+    ]
+  },
+  "origin": {
+    "era": "late 1950s-1960s",
+    "notes": {
+      "en": "Tate: a major development of painting in the 1960s that used geometric forms to create optical effects, with Victor Vasarely among the originators. Britannica: the movement emerged in the late 1950s and '60s and first attracted international attention with MoMA's 1965 exhibition The Responsive Eye. No single founding year, so year_start is omitted. Spanish: Museo Thyssen writes 'Op Art' untranslated; the alias 'arte óptico' was not found on an institutional page [unverified]."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Art, music, fashion and event sites that want a striking hero",
+      "Campaign or launch pages with one memorable visual",
+      "Portfolios of generative or graphic artists",
+      "Loading or interstitial screens, used briefly"
+    ],
+    "es": [
+      "Sitios de arte, música, moda y eventos que quieren una portada impactante",
+      "Páginas de campaña o lanzamiento con un único visual memorable",
+      "Portafolios de artistas gráficos o generativos",
+      "Pantallas de carga o intermedias, usadas brevemente"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind body text, forms or data",
+      "Products for people with vestibular disorders, migraine or photosensitive epilepsy as a primary audience",
+      "Any page where users must stay for a long time on the pattern"
+    ],
+    "es": [
+      "Detrás de texto, formularios o datos",
+      "Productos cuyo público principal tenga trastornos vestibulares, migraña o epilepsia fotosensible",
+      "Cualquier página donde el usuario deba permanecer mucho tiempo frente al patrón"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Pure black and white is the classic choice. For colour, use two hues of strong contrast (for example red-orange on cream); complementary pairs such as red and green shimmer at their edges, so keep them out of text areas. Pair the pattern with a flat neutral for content.",
+      "es": "El blanco y negro puros son la opción clásica. Para color, usa dos tonos de fuerte contraste (por ejemplo naranja rojizo sobre crema); los pares complementarios como rojo y verde vibran en sus bordes, así que mantenlos fuera de las zonas de texto. Acompaña el patrón con un neutro plano para el contenido."
+    },
+    "swatches": ["#000000", "#FFFFFF", "#F04E23", "#FBE7C6"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Let the pattern carry the expression: set type in a clean geometric or grotesque sans, solid black or white, on a flat panel. Stripe-filled or distorted display lettering works only for a short logo or headline.",
+      "es": "Deja que el patrón lleve la expresión: compón el texto en una sans geométrica o grotesca limpia, en negro o blanco sólido, sobre un panel plano. Las letras rellenas de rayas o distorsionadas solo funcionan en un logotipo o titular breve."
+    }
+  },
+  "motion": {
+    "en": "Optional and slow: gentle wave phase shifts, slow rotation of concentric rings, or distortion that follows the cursor. Never flash, strobe or alternate contrast quickly. Disable animation under prefers-reduced-motion and give a pause control for anything that moves longer than five seconds.",
+    "es": "Opcional y lento: desplazamientos suaves de la onda, giro lento de anillos concéntricos o distorsión que sigue al cursor. Nunca destellos, estroboscopio ni alternancia rápida de contraste. Desactiva la animación con prefers-reduced-motion y ofrece un control de pausa para todo lo que se mueva más de cinco segundos."
+  },
+  "tokens": {
+    "--op-ink": "#000000",
+    "--op-paper": "#FFFFFF",
+    "--op-accent": "#F04E23",
+    "--op-accent-paper": "#FBE7C6",
+    "--op-stripe": "12px",
+    "--op-ring": "16px",
+    "--op-check": "40px",
+    "--op-duration": "12s"
+  },
+  "css_hints": [
+    "Stripes: background: repeating-linear-gradient(90deg, var(--op-ink) 0 var(--op-stripe), var(--op-paper) var(--op-stripe) calc(var(--op-stripe) * 2));",
+    "Concentric rings: background: repeating-radial-gradient(circle, var(--op-ink) 0 var(--op-ring), var(--op-paper) var(--op-ring) calc(var(--op-ring) * 2));",
+    "Checkerboard: background: repeating-conic-gradient(var(--op-ink) 0 25%, var(--op-paper) 0 50%) 0 0 / var(--op-check) var(--op-check);",
+    "Bulge illusion: mask a checkerboard with radial-gradient() so cells shrink toward the edge.",
+    "Wave distortion: an SVG pattern displaced with feTurbulence + feDisplacementMap, or a canvas that offsets each stripe with a sine.",
+    "@media (prefers-reduced-motion: reduce) { .op-pattern { animation: none; } }",
+    "Put text on a solid panel (background: var(--op-paper)) above the pattern, never directly on it."
+  ],
+  "checklist": {
+    "en": [
+      "The pattern is limited to a hero, band or background area",
+      "No text sits directly on the pattern",
+      "Nothing flashes more than three times per second",
+      "Motion is off under prefers-reduced-motion and can be paused",
+      "Pattern stays crisp at all device pixel ratios (no blurry scaling)",
+      "Page still works with the pattern hidden"
+    ],
+    "es": [
+      "El patrón se limita a una portada, banda o zona de fondo",
+      "Ningún texto va directamente sobre el patrón",
+      "Nada destella más de tres veces por segundo",
+      "El movimiento se desactiva con prefers-reduced-motion y se puede pausar",
+      "El patrón se ve nítido en cualquier densidad de píxeles (sin escalado borroso)",
+      "La página funciona con el patrón oculto"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "Static patterns are pure CSS gradients (repeating-linear, repeating-radial, repeating-conic). Warps and cursor distortion need SVG filters, canvas 2D or a small WebGL shader; throttle frame rate and pause off-screen. Moiré can appear when stripe width approaches the pixel grid, so test on several screens.",
+      "es": "Los patrones estáticos son degradados CSS puros (repeating-linear, repeating-radial, repeating-conic). Las deformaciones y la distorsión con el cursor necesitan filtros SVG, canvas 2D o un shader WebGL pequeño; limita los fotogramas y pausa fuera de pantalla. Puede aparecer moiré cuando el ancho de raya se acerca a la rejilla de píxeles, así que prueba en varias pantallas."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "risky",
+    "notes": "High-contrast repeating stripes can cause discomfort, visual vertigo or migraine, and animated patterns add vestibular risk; avoid flashing (WCAG 2.3.1 three-flash threshold), honour prefers-reduced-motion, give a pause control (WCAG 2.2.2), and keep the effect away from text. Static CSS patterns perform well; animated canvas or shader versions are heavier."
+  },
+  "prompt": {
+    "en": "Create an Op Art hero section for this page. Fill it with a precise, hard-edged black-and-white pattern (stripes, concentric rings or a checkerboard) that seems to bulge or wave, using CSS repeating gradients or an SVG displacement filter; no textures, no blur. Keep all text on a solid flat panel above the pattern, set in a clean geometric sans-serif, and keep the rest of the page calm and plain. If you animate it, make the motion slow, never flashing, paused off-screen, switched off under prefers-reduced-motion, and give the user a pause button.",
+    "es": "Crea una portada de Op Art para esta página. Llénala con un patrón preciso y de bordes nítidos en blanco y negro (rayas, anillos concéntricos o damero) que parezca abombarse u ondular, usando degradados CSS repetidos o un filtro SVG de desplazamiento; sin texturas ni desenfoque. Deja todo el texto sobre un panel plano y sólido encima del patrón, en una sans serif geométrica limpia, y mantén el resto de la página tranquilo y sobrio. Si lo animas, que el movimiento sea lento, sin destellos, en pausa fuera de pantalla, desactivado con prefers-reduced-motion y con un botón de pausa para el usuario."
+  },
+  "examples": [
+    {
+      "title": "Op Art Stripes BG, Framer component by Karim Saif",
+      "url": "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
+      "type": "site",
+      "note": "Demo, not production: a free Framer Marketplace component (published 16 Oct 2026) of wave-distorted red-orange stripes on cream with a cursor magnifying lens, presented for hero sections and backgrounds. Its page lists reduced-motion support. Framer marketplace license: 'Limited'. Live preview at https://opartstripes.framer.website/ (opened 2026-11-04, full-screen wavy stripes).",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "CSS Optical Illusions (Alvaro Montoro, 2026-01-22)",
+      "url": "https://alvaromontoro.com/blog/68091/css-optical-illusions",
+      "type": "article",
+      "note": "Demo, not production: 50+ live CSS optical illusions (Poggendorff, induced gradients, Cornsweet and others) with a CodePen collection. Related to Op Art perception effects rather than the Riley or Vasarely look applied to a site. License of the pens not verified.",
+      "license": null,
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["pop-art", "bauhaus"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Op art – Art Term (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/o/op-art",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Op art (Encyclopaedia Britannica)",
+      "url": "https://www.britannica.com/art/Op-art",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Victor Vasarely. El nacimiento del Op Art (Museo Nacional Thyssen-Bornemisza, 2018)",
+      "url": "https://www.museothyssen.org/exposiciones/victor-vasarely-nacimiento-op-art",
+      "type": "museum",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'Op Art'."
+    },
+    {
+      "title": "Bridget Riley Inspired Generative SVG (George Francis, DEV Community, 2021-01-31)",
+      "url": "https://dev.to/georgedoescode/bridget-riley-inspired-generative-svg-2bbb",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "CSS Optical Illusions (Alvaro Montoro, 2026-01-22)",
+      "url": "https://alvaromontoro.com/blog/68091/css-optical-illusions",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Op Art Stripes BG (Framer Marketplace, Karim Saif)",
+      "url": "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A census and notes plus a new example search on 2026-11-04 (Awwwards queries for op art, optical, illusion, moire; CSS Design Awards; Behance; web search). No production example found. Spanish text is a draft."
+  },
+  "status": "draft"
+}

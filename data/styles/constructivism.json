@@ -1,0 +1,197 @@
+{
+  "slug": "constructivism",
+  "name": {
+    "en": "Constructivism",
+    "es": "Constructivismo"
+  },
+  "aliases": {
+    "en": ["Russian Constructivism", "Soviet Constructivism", "Constructivist design"],
+    "es": ["constructivismo ruso", "diseño constructivista"]
+  },
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["bold", "poster", "diagonal", "red-black", "1920s", "avant-garde", "condensed-type", "photomontage", "high-contrast"],
+  "summary": {
+    "en": "Constructivism on the web borrows the avant-garde poster: dynamic diagonals, heavy condensed sans-serif capitals, a hard red, black and off-white palette, wedges and bars as structure, and black-and-white photomontage.",
+    "es": "El constructivismo en la web toma el cartel de vanguardia: diagonales dinámicas, mayúsculas sans serif condensadas y pesadas, una paleta dura de rojo, negro y blanco roto, cuñas y barras como estructura, y fotomontaje en blanco y negro."
+  },
+  "traits": {
+    "en": [
+      "Diagonal axes: headlines, bars and images tilted against the grid",
+      "Heavy, condensed sans-serif capitals at very large sizes",
+      "Red, black and off-white or kraft paper tones only",
+      "Wedges, circles, bars and arrows used as compositional forces",
+      "Black-and-white photomontage and cut-out imagery",
+      "Strong contrast and a sense of direction and urgency"
+    ],
+    "es": [
+      "Ejes diagonales: titulares, barras e imágenes inclinados contra la retícula",
+      "Mayúsculas sans serif condensadas y pesadas a tamaños muy grandes",
+      "Solo rojo, negro y blanco roto o tonos de papel kraft",
+      "Cuñas, círculos, barras y flechas como fuerzas de la composición",
+      "Fotomontaje y recortes en blanco y negro",
+      "Contraste fuerte y sensación de dirección y urgencia"
+    ]
+  },
+  "origin": {
+    "era": "c. 1915-1920s, Russia / USSR",
+    "place": "Russia",
+    "year_start": 1915,
+    "notes": {
+      "en": "Tate: founded by Vladimir Tatlin and Alexander Rodchenko in Russia around 1915; year_start 1915 is that approximate date. RAE: an avant-garde movement that arose in Russia after the First World War. 'Russian Constructivism' is the name practitioners usually use. The visual vocabulary used on the web comes mainly from its posters and graphic design; its political context should be handled with care in branding."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Campaigns, manifestos, festivals and protest or advocacy pages",
+      "Editorial features and posters that need urgency",
+      "Music, theatre and film promotion",
+      "Brands that want a bold, industrial, typographic voice"
+    ],
+    "es": [
+      "Campañas, manifiestos, festivales y páginas de activismo",
+      "Reportajes editoriales y carteles que necesitan urgencia",
+      "Promoción de música, teatro y cine",
+      "Marcas que buscan una voz tipográfica audaz e industrial"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Calm, wellness or care products",
+      "Long reading where tilted text hurts legibility",
+      "Contexts where Soviet visual references could offend or mislead"
+    ],
+    "es": [
+      "Productos de calma, bienestar o cuidado",
+      "Lectura larga, donde el texto inclinado perjudica la legibilidad",
+      "Contextos donde las referencias visuales soviéticas puedan ofender o confundir"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Red and black carry almost all of the colour, on off-white or kraft-paper cream. Photographs go black-and-white or red duotone. No other hues.",
+      "es": "El rojo y el negro llevan casi todo el color, sobre blanco roto o crema de papel kraft. Las fotos van en blanco y negro o en duotono rojo. Ningún otro tono."
+    },
+    "swatches": ["#F1E9DA", "#111111", "#D52B1E", "#8C1C13"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Heavy condensed grotesque capitals for headlines (Bebas Neue, Oswald or Anton as web options), set huge, tightly spaced and sometimes rotated. A plain sans for body text, kept horizontal.",
+      "es": "Mayúsculas grotescas condensadas y pesadas para titulares (Bebas Neue, Oswald o Anton como opciones web), enormes, muy apretadas y a veces giradas. Una sans sencilla para el texto, siempre en horizontal."
+    }
+  },
+  "motion": {
+    "en": "Fast, directional moves: bars and headlines that slide in along a diagonal, wedges that cut into place, snap timing. Avoid parallax that tilts body text. Respect prefers-reduced-motion.",
+    "es": "Movimientos rápidos y con dirección: barras y titulares que entran en diagonal, cuñas que encajan de golpe, tiempos secos. Evita parallax que incline el texto. Respeta prefers-reduced-motion."
+  },
+  "tokens": {
+    "--constructivist-paper": "#F1E9DA",
+    "--constructivist-ink": "#111111",
+    "--constructivist-red": "#D52B1E",
+    "--constructivist-red-dark": "#8C1C13",
+    "--constructivist-tilt": "-12deg",
+    "--constructivist-font-display": "\"Bebas Neue\", \"Oswald\", \"Anton\", Impact, sans-serif",
+    "--constructivist-bar": "24px"
+  },
+  "css_hints": [
+    "transform: rotate(var(--constructivist-tilt)); on headlines and bars, never on body text.",
+    "Red wedge: clip-path: polygon(0 0, 100% 30%, 100% 70%, 0 100%); background: var(--constructivist-red);",
+    "font-family: var(--constructivist-font-display); text-transform: uppercase; line-height: 0.9; letter-spacing: -0.01em;",
+    "Duotone photo: filter: grayscale(1) contrast(1.3); then a red overlay with mix-blend-mode: multiply;",
+    "Use thick bars (height: var(--constructivist-bar)) and circles as layout anchors.",
+    "overflow: hidden on sections so rotated elements do not cause horizontal scroll."
+  ],
+  "checklist": {
+    "en": [
+      "At least one strong diagonal drives the composition",
+      "Palette is limited to red, black and paper",
+      "Headlines are heavy condensed capitals",
+      "Body text stays horizontal and readable",
+      "Rotated elements do not create horizontal scroll on mobile",
+      "Imagery is black-and-white or red duotone"
+    ],
+    "es": [
+      "Al menos una diagonal fuerte guía la composición",
+      "La paleta se limita a rojo, negro y papel",
+      "Los titulares son mayúsculas condensadas y pesadas",
+      "El texto sigue horizontal y legible",
+      "Los elementos girados no generan scroll horizontal en móvil",
+      "Las imágenes van en blanco y negro o en duotono rojo"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "CSS transforms, clip-path and blend modes cover it. SVG for arrows and complex wedges. No libraries needed; watch overflow from rotated elements.",
+      "es": "Con transformaciones CSS, clip-path y modos de fusión basta. SVG para flechas y cuñas complejas. No hacen falta librerías; vigila el desbordamiento de los elementos girados."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": "Black on red and red on black are low-contrast pairs; use off-white text on red or black. Rotated, condensed, all-caps text is harder to read: keep it to short headlines and do not rotate interactive elements."
+  },
+  "prompt": {
+    "en": "Design this page in a Russian Constructivist poster style. Use only red, black and an off-white paper tone. Build the composition on strong diagonals: tilt the main headline, thick bars and a red wedge about 10 to 15 degrees against the grid, while body text stays horizontal. Set headlines in a heavy condensed sans-serif in capitals at very large sizes with tight leading. Treat photos as black-and-white or red duotone cut-outs. Add circles, bars and arrows as structural elements. Keep it bold but readable: AA contrast, no rotated buttons, no horizontal scroll on mobile, and respect prefers-reduced-motion.",
+    "es": "Diseña esta página con estilo de cartel constructivista ruso. Usa solo rojo, negro y un tono de papel blanco roto. Construye la composición sobre diagonales fuertes: inclina el titular principal, barras gruesas y una cuña roja unos 10 a 15 grados respecto a la retícula, y deja el texto en horizontal. Compón los titulares en una sans serif condensada y pesada, en mayúsculas, a tamaños muy grandes y con interlineado apretado. Trata las fotos como recortes en blanco y negro o en duotono rojo. Añade círculos, barras y flechas como elementos estructurales. Que sea audaz pero legible: contraste AA, sin botones girados, sin scroll horizontal en móvil, y respeta prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Online museum of constructivism (Svetlana Fochenkova, Behance)",
+      "url": "https://www.behance.net/gallery/147414847/Online-museum-of-constructivism",
+      "type": "site",
+      "note": "Concept, not production: a Behance UI/UX case study (published 4 Jul 2022) with no live link. The mock-up shows the style clearly: huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), red blocks on off-white paper, thin rules and a quote panel. Marked 'All Rights Reserved'.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "daisyUI UI trends: Constructivism admin demo ('Assembly Office')",
+      "url": "https://trends.daisyui.com/constructivism/admin/demo/",
+      "type": "site",
+      "note": "Demo, not production. Dashboard on kraft-paper cream with a black sidebar, heavy condensed capitals ('BUILD THE NEXT SHIFT.'), a red primary button and black-and-white industrial photo. No diagonals in the first screen. No open license shown on the trends site.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["bauhaus", "de-stijl", "brutalism"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Constructivism – Art Term (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/c/constructivism",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "constructivismo (Diccionario de la lengua española, RAE)",
+      "url": "https://dle.rae.es/constructivismo",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Constructivism UI Design Style (daisyUI UI design trends)",
+      "url": "https://trends.daisyui.com/trend/constructivism/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "WebVR site for The White Tower – Awwwards SOTD (2019)",
+      "url": "https://www.awwwards.com/sites/webvr-site-for-the-white-tower",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": "About constructivist architecture; the live site wtower.ru rendered almost unstyled in Phase A, so it is not an example."
+    },
+    {
+      "title": "Movimientos artísticos del siglo XX (Cultura Genial)",
+      "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'constructivismo'."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A census and notes plus a new example search on 2026-11-04 (Awwwards, CSS Design Awards, Behance). No production example found. Spanish text is a draft."
+  },
+  "status": "draft"
+}
