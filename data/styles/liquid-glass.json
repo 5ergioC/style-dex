@@ -1,0 +1,114 @@
+{
+  "slug": "liquid-glass",
+  "name": {
+    "en": "Liquid Glass"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Liquid Glass: Flowing glass, morphing, smooth transitions, fluid effects, translucent, animated blur."
+  },
+  "traits": {
+    "en": [
+      "Flowing glass",
+      "morphing",
+      "smooth transitions",
+      "fluid effects",
+      "translucent",
+      "animated blur",
+      "iridescent",
+      "chromatic aberration"
+    ]
+  },
+  "origin": {
+    "era": "2020s Modern"
+  },
+  "use_when": {
+    "en": [
+      "Premium SaaS",
+      "high-end e-commerce",
+      "creative platforms",
+      "branding experiences",
+      "luxury portfolios"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Performance-limited",
+      "critical accessibility",
+      "complex data",
+      "budget projects"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: Vibrant iridescent (rainbow spectrum), translucent base with opacity shifts, gradient fluidity. Secondary: Chromatic aberration (Red-Cyan), iridescent oil-spill, fluid gradient blends, holographic effects."
+    },
+    "swatches": []
+  },
+  "motion": {
+    "en": "Morphing elements (SVG/CSS), fluid animations (400-600ms curves), dynamic blur (backdrop-filter), color transitions"
+  },
+  "tokens": {
+    "--morph-duration": "400-600ms",
+    "--blur-amount": "15px",
+    "--chromatic-aberration": "true",
+    "--iridescent": "true",
+    "--blend-mode": "screen",
+    "--smooth-transitions": "true"
+  },
+  "css_hints": [
+    "animation: morphing SVG paths (400-600ms)",
+    "backdrop-filter: blur + saturate",
+    "filter: hue-rotate + brightness",
+    "blend-mode: screen",
+    "background: iridescent gradient"
+  ],
+  "checklist": {
+    "en": [
+      "Morphing animations 400-600ms",
+      "Chromatic aberration applied",
+      "Dynamic blur active",
+      "Iridescent gradients",
+      "Smooth color transitions",
+      "Premium feel achieved"
+    ]
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "moderate",
+    "notes": "Source values: performance '⚠ Moderate-Poor', accessibility '⚠ Text contrast', mobile '◐ Medium'."
+  },
+  "prompt": {
+    "en": "Create a premium liquid glass effect with morphing shapes, flowing animations, chromatic aberration, iridescent gradients, smooth 400-600ms transitions. Use SVG morphing for shape changes, dynamic blur, smooth color transitions creating a fluid, premium feel."
+  },
+  "examples": [],
+  "related": [
+    "glassmorphism"
+  ],
+  "derived_from": [
+    "glassmorphism"
+  ],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

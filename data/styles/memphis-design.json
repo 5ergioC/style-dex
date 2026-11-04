@@ -1,0 +1,124 @@
+{
+  "slug": "memphis-design",
+  "name": {
+    "en": "Memphis Design"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Memphis Design: 80s, geometric, playful, postmodern, shapes, patterns."
+  },
+  "traits": {
+    "en": [
+      "80s",
+      "geometric",
+      "playful",
+      "postmodern",
+      "shapes",
+      "patterns",
+      "squiggles",
+      "triangles",
+      "neon",
+      "abstract",
+      "bold"
+    ]
+  },
+  "origin": {
+    "era": "1980s Postmodern"
+  },
+  "use_when": {
+    "en": [
+      "Creative agencies",
+      "music sites",
+      "youth brands",
+      "event promotion",
+      "artistic portfolios",
+      "entertainment"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Corporate finance",
+      "healthcare",
+      "legal",
+      "elderly users",
+      "conservative brands"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: #FF71CE (Hot Pink), #FFCE5C (Yellow), #86CCCA (Teal), #6A7BB4 (Blue Purple). Secondary: Complementary geometric colors, pattern fills, contrasting accent shapes."
+    },
+    "swatches": [
+      "#6A7BB4",
+      "#86CCCA",
+      "#FF71CE",
+      "#FFCE5C"
+    ]
+  },
+  "motion": {
+    "en": "transform: rotate(), clip-path: polygon(), mix-blend-mode, repeating patterns, bold shapes"
+  },
+  "tokens": {
+    "--memphis-pink": "#FF71CE",
+    "--memphis-yellow": "#FFCE5C",
+    "--memphis-teal": "#86CCCA",
+    "--memphis-purple": "#6A7BB4",
+    "--pattern-size": "20px",
+    "--shape-rotation": "15deg"
+  },
+  "css_hints": [
+    "clip-path: polygon() for shapes",
+    "background: repeating patterns",
+    "transform: rotate() for tilted elements",
+    "mix-blend-mode for overlays",
+    "border: dashed/dotted patterns",
+    "bold sans-serif"
+  ],
+  "checklist": {
+    "en": [
+      "Geometric shapes visible",
+      "Colors bold/clashing",
+      "Patterns present",
+      "Layout asymmetric",
+      "Playful decorations",
+      "80s vibe achieved"
+    ]
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "notes": "Source values: performance '⚡ Excellent', accessibility '⚠ Check contrast', mobile '✓ Good'."
+  },
+  "prompt": {
+    "en": "Design a Memphis style interface. Use: bold geometric shapes (triangles, squiggles, circles), bright clashing colors, 80s postmodern aesthetic, playful patterns, dotted textures, asymmetric layouts, decorative elements."
+  },
+  "examples": [],
+  "related": [
+    "neubrutalism",
+    "claymorphism"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

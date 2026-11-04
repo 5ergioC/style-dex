@@ -1,0 +1,122 @@
+{
+  "slug": "minimalism-swiss",
+  "name": {
+    "en": "Minimalism & Swiss Style"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style",
+    "art-movement"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Minimalism & Swiss Style: Clean, simple, spacious, functional, white space, high contrast."
+  },
+  "traits": {
+    "en": [
+      "Clean",
+      "simple",
+      "spacious",
+      "functional",
+      "white space",
+      "high contrast",
+      "geometric",
+      "sans-serif",
+      "grid-based",
+      "essential"
+    ]
+  },
+  "origin": {
+    "era": "1950s Swiss"
+  },
+  "use_when": {
+    "en": [
+      "Enterprise apps",
+      "dashboards",
+      "documentation sites",
+      "SaaS platforms",
+      "professional tools"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Creative portfolios",
+      "entertainment",
+      "playful brands",
+      "artistic experiments"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: Monochromatic, Black #000000, White #FFFFFF. Secondary: Neutral (Beige #F5F1E8, Grey #808080, Taupe #B38B6D), Primary accent."
+    },
+    "swatches": [
+      "#000000",
+      "#808080",
+      "#B38B6D",
+      "#F5F1E8",
+      "#FFFFFF"
+    ]
+  },
+  "motion": {
+    "en": "Subtle hover (200-250ms), smooth transitions, sharp shadows if any, clear type hierarchy, fast loading"
+  },
+  "tokens": {
+    "--spacing": "2rem",
+    "--border-radius": "0px",
+    "--font-weight": "400-700",
+    "--shadow": "none",
+    "--accent-color": "single primary only"
+  },
+  "css_hints": [
+    "display: grid",
+    "gap: 2rem",
+    "font-family: sans-serif",
+    "color: #000 or #FFF",
+    "max-width: 1200px",
+    "clean borders",
+    "no box-shadow unless necessary"
+  ],
+  "checklist": {
+    "en": [
+      "Grid-based layout 12-16 columns",
+      "Typography hierarchy clear",
+      "No unnecessary decorations",
+      "WCAG AAA contrast verified",
+      "Mobile responsive grid"
+    ]
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aaa",
+    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '✓ High'."
+  },
+  "prompt": {
+    "en": "Design a minimalist landing page. Use: white space, geometric layouts, sans-serif fonts, high contrast, grid-based structure, essential elements only. Avoid shadows and gradients. Focus on clarity and functionality."
+  },
+  "examples": [],
+  "related": [
+    "flat-design",
+    "bento-box-grid"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

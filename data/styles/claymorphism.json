@@ -1,0 +1,125 @@
+{
+  "slug": "claymorphism",
+  "name": {
+    "en": "Claymorphism"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Claymorphism: Soft 3D, chunky, playful, toy-like, bubbly, thick borders (3-4px)."
+  },
+  "traits": {
+    "en": [
+      "Soft 3D",
+      "chunky",
+      "playful",
+      "toy-like",
+      "bubbly",
+      "thick borders (3-4px)",
+      "double shadows",
+      "rounded (16-24px)"
+    ]
+  },
+  "origin": {
+    "era": "2020s Modern"
+  },
+  "use_when": {
+    "en": [
+      "Educational apps",
+      "children's apps",
+      "SaaS platforms",
+      "creative tools",
+      "fun-focused",
+      "onboarding",
+      "casual games"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Formal corporate",
+      "professional services",
+      "data-critical",
+      "serious/medical",
+      "legal apps",
+      "finance"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: Pastel: Soft Peach #FDBCB4, Baby Blue #ADD8E6, Mint #98FF98, Lilac #E6E6FA, light BG. Secondary: Soft gradients (pastel-to-pastel), light/dark variations (20-30%), gradient subtle."
+    },
+    "swatches": [
+      "#98FF98",
+      "#ADD8E6",
+      "#E6E6FA",
+      "#FDBCB4"
+    ]
+  },
+  "motion": {
+    "en": "Inner+outer shadows (subtle, no hard lines), soft press (200ms ease-out), fluffy elements, smooth transitions"
+  },
+  "tokens": {
+    "--border-radius": "20px",
+    "--border-width": "3-4px",
+    "--shadow-inner": "inset -2px -2px 8px",
+    "--shadow-outer": "4px 4px 8px",
+    "--color-palette": "pastels",
+    "--animation": "bounce"
+  },
+  "css_hints": [
+    "border-radius: 16-24px",
+    "border: 3-4px solid",
+    "box-shadow: inset -2px -2px 8px",
+    "4px 4px 8px",
+    "background: pastel-gradient",
+    "animation: soft bounce (cubic-bezier 0.34",
+    "1.56)"
+  ],
+  "checklist": {
+    "en": [
+      "Border-radius 16-24px",
+      "Thick borders 3-4px",
+      "Double shadows (inner+outer)",
+      "Pastel colors used",
+      "Soft bounce animations",
+      "Playful interactions"
+    ]
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "notes": "Source values: performance '⚡ Good', accessibility '⚠ Ensure 4.5:1', mobile '✓ High'."
+  },
+  "prompt": {
+    "en": "Design a playful, toy-like interface with soft 3D, chunky elements, bubbly aesthetic, rounded edges (16-24px), thick borders (3-4px), double shadows (inner + outer), pastel colors, smooth animations. Perfect for children's apps and creative tools."
+  },
+  "examples": [],
+  "related": [
+    "neumorphism",
+    "memphis-design"
+  ],
+  "derived_from": [
+    "neumorphism"
+  ],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

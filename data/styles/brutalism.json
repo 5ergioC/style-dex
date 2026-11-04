@@ -1,0 +1,127 @@
+{
+  "slug": "brutalism",
+  "name": {
+    "en": "Brutalism"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style",
+    "art-movement"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Brutalism: Raw, unpolished, stark, high contrast, plain text, default fonts."
+  },
+  "traits": {
+    "en": [
+      "Raw",
+      "unpolished",
+      "stark",
+      "high contrast",
+      "plain text",
+      "default fonts",
+      "visible borders",
+      "asymmetric",
+      "anti-design"
+    ]
+  },
+  "origin": {
+    "era": "1950s Brutalist"
+  },
+  "use_when": {
+    "en": [
+      "Design portfolios",
+      "artistic projects",
+      "counter-culture brands",
+      "editorial/media sites",
+      "tech blogs"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Corporate environments",
+      "conservative industries",
+      "critical accessibility",
+      "customer-facing professional"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: Primary: Red #FF0000, Blue #0000FF, Yellow #FFFF00, Black #000000, White #FFFFFF. Secondary: Limited: Neon Green #00FF00, Hot Pink #FF00FF, minimal secondary."
+    },
+    "swatches": [
+      "#000000",
+      "#0000FF",
+      "#00FF00",
+      "#FF0000",
+      "#FF00FF",
+      "#FFFF00",
+      "#FFFFFF"
+    ]
+  },
+  "motion": {
+    "en": "No smooth transitions (instant), sharp corners (0px), bold typography (700+), visible grid, large blocks"
+  },
+  "tokens": {
+    "--border-radius": "0px",
+    "--transition-duration": "0s",
+    "--font-weight": "700-900",
+    "--colors": "primary only",
+    "--border-style": "visible",
+    "--grid-visible": "true"
+  },
+  "css_hints": [
+    "border-radius: 0px",
+    "transition: none or 0s",
+    "font-family: system-ui or monospace",
+    "font-weight: 700+",
+    "border: visible 2-4px",
+    "colors: #FF0000",
+    "#0000FF",
+    "#FFFF00",
+    "#000000",
+    "#FFFFFF"
+  ],
+  "checklist": {
+    "en": [
+      "No border-radius (0px)",
+      "No transitions (instant)",
+      "Bold typography (700+)",
+      "Pure primary colors used",
+      "Visible grid/borders",
+      "Asymmetric layout intentional"
+    ]
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aaa",
+    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '◐ Medium'."
+  },
+  "prompt": {
+    "en": "Create a brutalist design with raw, unpolished, stark aesthetic. Use pure primary colors (red, blue, yellow), black & white, no smooth transitions (instant), sharp corners, bold large typography, visible grid lines, default system fonts, intentional 'broken' design elements."
+  },
+  "examples": [],
+  "related": [
+    "neubrutalism"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,122 @@
+{
+  "slug": "flat-design",
+  "name": {
+    "en": "Flat Design"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Flat Design: 2D, minimalist, bold colors, no shadows, clean lines, simple shapes."
+  },
+  "traits": {
+    "en": [
+      "2D",
+      "minimalist",
+      "bold colors",
+      "no shadows",
+      "clean lines",
+      "simple shapes",
+      "typography-focused",
+      "modern",
+      "icon-heavy"
+    ]
+  },
+  "origin": {
+    "era": "2010s Modern"
+  },
+  "use_when": {
+    "en": [
+      "Web apps",
+      "mobile apps",
+      "cross-platform",
+      "startup MVPs",
+      "user-friendly",
+      "SaaS",
+      "dashboards",
+      "corporate"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Complex 3D",
+      "premium/luxury",
+      "artistic portfolios",
+      "immersive experiences",
+      "high-detail"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: Solid bright: Red, Orange, Blue, Green, limited palette (4-6 max). Secondary: Complementary colors, muted secondaries, high saturation, clean accents."
+    },
+    "swatches": []
+  },
+  "motion": {
+    "en": "No gradients/shadows, simple hover (color/opacity shift), fast loading, clean transitions (150-200ms ease), minimal icons"
+  },
+  "tokens": {
+    "--shadow": "none",
+    "--color-palette": "4-6 solid",
+    "--border-radius": "2px",
+    "--gradient": "none",
+    "--icons": "simplified SVG",
+    "--animation": "minimal 150-200ms"
+  },
+  "css_hints": [
+    "box-shadow: none",
+    "background: solid color",
+    "border-radius: 0-4px",
+    "color: solid (no gradients)",
+    "fill: solid",
+    "stroke: 1-2px",
+    "font: bold sans-serif",
+    "icons: simplified SVG"
+  ],
+  "checklist": {
+    "en": [
+      "No shadows/gradients",
+      "4-6 solid colors max",
+      "Clean lines consistent",
+      "Simple shapes used",
+      "Icon-heavy layout",
+      "High saturation colors",
+      "Fast loading verified"
+    ]
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aaa",
+    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '✓ High'."
+  },
+  "prompt": {
+    "en": "Create a flat, 2D interface with bold colors, no shadows/gradients, clean lines, simple geometric shapes, icon-heavy, typography-focused, minimal ornamentation. Use 4-6 solid, bright colors in a limited palette with high saturation."
+  },
+  "examples": [],
+  "related": [
+    "skeuomorphism",
+    "minimalism-swiss"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

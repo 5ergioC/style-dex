@@ -1,0 +1,117 @@
+{
+  "slug": "skeuomorphism",
+  "name": {
+    "en": "Skeuomorphism"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Skeuomorphism: Realistic, texture, depth, 3D appearance, real-world metaphors, shadows."
+  },
+  "traits": {
+    "en": [
+      "Realistic",
+      "texture",
+      "depth",
+      "3D appearance",
+      "real-world metaphors",
+      "shadows",
+      "gradients",
+      "tactile",
+      "detailed",
+      "material"
+    ]
+  },
+  "origin": {
+    "era": "2007-2012 iOS"
+  },
+  "use_when": {
+    "en": [
+      "Legacy apps",
+      "gaming",
+      "immersive storytelling",
+      "premium products",
+      "luxury",
+      "realistic simulations",
+      "education"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Modern enterprise",
+      "critical accessibility",
+      "low-performance",
+      "web (use Flat/Modern)"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: Rich realistic: wood, leather, metal colors, detailed gradients (8-12 stops), metallic effects. Secondary: Realistic lighting gradients, shadow variations (30-50% darker), texture overlays, material colors."
+    },
+    "swatches": []
+  },
+  "motion": {
+    "en": "Realistic shadows (layers), depth (perspective), texture details (noise, grain), realistic animations (300-500ms)"
+  },
+  "tokens": {
+    "--gradient-stops": "8-12",
+    "--texture-overlay": "noise+grain",
+    "--shadow-layers": "3+",
+    "--animation-duration": "300-500ms",
+    "--depth-effect": "pronounced",
+    "--tactile": "true"
+  },
+  "css_hints": [
+    "background: complex gradient (8-12 stops)",
+    "box-shadow: realistic multi-layer",
+    "background-image: texture overlay (noise",
+    "grain)",
+    "filter: drop-shadow",
+    "transform: scale on press (300-500ms)"
+  ],
+  "checklist": {
+    "en": [
+      "Realistic textures applied",
+      "Complex gradients 8-12 stops",
+      "Multi-layer shadows",
+      "Texture overlays present",
+      "Tactile animations smooth",
+      "Depth effect pronounced"
+    ]
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "heavy",
+    "notes": "Source values: performance '❌ Poor', accessibility '⚠ Textures reduce readability', mobile '✗ Low'."
+  },
+  "prompt": {
+    "en": "Design a realistic, textured interface with 3D depth, real-world metaphors (leather, wood, metal), complex gradients (8-12 stops), realistic shadows, grain/texture overlays, tactile press animations. Perfect for premium/luxury products."
+  },
+  "examples": [],
+  "related": [
+    "flat-design",
+    "neumorphism"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

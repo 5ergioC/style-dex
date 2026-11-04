@@ -1,0 +1,42 @@
+# Decisions
+
+Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wrong, say so in your report.
+
+## What it is
+- **StyleDex**: a catalog of web design styles with specific names, a way to browse and choose one, and a layer agents can read. Primary audience: people who want to see and pick a style in a simple UI. Secondary: agents (Claude and others) that need exact vocabulary for what a person wants.
+- Static site, no backend. It is also a portfolio piece, so it is open source with clear credit: built by Sergio with Claude (Anthropic).
+
+## Content model
+- Several kinds per style, from a controlled vocabulary: `visual-style`, `art-movement`, `effect`, `technique`, `layout-pattern`, `interaction`. A style may carry more than one (pointillism is an art movement and a technique).
+- Relationships: `related` and `derived_from` link slugs.
+- Canonical name in English; Spanish name or interpretation in `name.es`, plus aliases in both languages.
+- Palette is guidance first ("works best with pastels", "neon on dark"); exact swatches only when they add something. Most fields may be incomplete, but fill as many as honestly possible.
+- Examples: at least 1 real example per style, ideally 2. A license applies only when something licensable is shown; an art movement has none (`license: null`). Link out; never copy images or code from a site without an open license.
+- `status: draft | verified`. `verified` needs at least 1 example with a recorded check date, at least 1 source, Spanish name and summary, and English and Spanish reviewers. Sergio reviews English and Spanish.
+
+## Scope
+- MVP: about 30 styles with live samples, chosen for being distinct from each other, having at least one live real example, and being showable in CSS or a small React component.
+  - 15 seeded from the MIT `ui-ux-pro-max` dataset (already in `data/styles/` as drafts).
+  - About 10 inspired by art movements (pointillism, halftone, risograph, ukiyo-e, art deco, constructivism, De Stijl and similar; research decides).
+  - About 5 effects or techniques (liquid glass, mesh gradient, liquid metal, grain, 3D with React; see the effects catalog in the `web-effects-reference` skill).
+- Long term: every style that exists, including new ones as they appear. Finding them is the research job.
+- Research runs in two phases: A, a wide census with light entries; B, full entries for the MVP 30. Sergio checks in between.
+
+## Product
+- Samples: a shared sample template (hero, card, button, type specimen, form field) restyled per style by a sample file in `web/samples/<slug>/` (CSS, plus a small component when CSS is not enough). The data describes the style and is the spec; the chat that owns `web/` implements the samples, so the two chats share no variable contract. Each style also gets a "try this style" switch that restyles the whole site. Real examples are linked; videos are linked, not embedded.
+- Choosing: filters (mood, era, complexity, performance, accessibility, tech), compare 2 or 3 side by side, and a **Copy brief for my agent** button that outputs the prompt, tokens and checklist. Also static `styles.json`, `llms.txt` and `/styles/<slug>.md`. No MCP server for now.
+- Site shell: minimal, Swiss, light and dark, so it does not compete with the styles it shows.
+- Languages: English first, Spanish second, both reviewed by Sergio. Structure must let others contribute more languages through PRs.
+
+## Stack and hosting
+- Next.js (App Router, static export), React, TypeScript, Zod for data validation, plain CSS custom properties for style themes (no Tailwind inside style samples, so styles cannot leak into each other).
+- Vercel Hobby (personal, non-commercial, open source), repo on GitHub under `5ergioC`. Repo and project name `style-dex`. Final public name and domain are decided when the site works.
+
+## Licenses and credit
+- Code: MIT. Original content (text, data): CC BY 4.0. Entries seeded from `ui-ux-pro-max` keep their MIT notice (`provenance`). Every source is listed in `ATTRIBUTION.md` and in each entry's `sources`.
+- Respect the license of every project used; show third-party work only where its license allows it.
+- Open to PRs from anyone.
+
+## Working in the repo
+- Two Claude chats work in parallel in separate git worktrees on separate branches, with separate folders: research owns `research/` and `data/`; web owns `web/`. See `CLAUDE.md`.
+- Commits are automated and pre-authorized in this repo; pushes go to the chat's own branch only.

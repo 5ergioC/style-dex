@@ -1,0 +1,123 @@
+{
+  "slug": "vaporwave",
+  "name": {
+    "en": "Vaporwave"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Vaporwave: Synthwave, retro-futuristic, 80s-90s, neon, glitch, nostalgic."
+  },
+  "traits": {
+    "en": [
+      "Synthwave",
+      "retro-futuristic",
+      "80s-90s",
+      "neon",
+      "glitch",
+      "nostalgic",
+      "sunset gradient",
+      "dreamy",
+      "aesthetic"
+    ]
+  },
+  "origin": {
+    "era": "1980s-90s Retro"
+  },
+  "use_when": {
+    "en": [
+      "Music platforms",
+      "gaming",
+      "creative portfolios",
+      "tech startups",
+      "entertainment",
+      "artistic projects"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Business apps",
+      "e-commerce",
+      "education",
+      "healthcare",
+      "enterprise software"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: #FF71CE (Pink), #01CDFE (Cyan), #05FFA1 (Mint), #B967FF (Purple). Secondary: Sunset gradients, glitch overlays, VHS effects, neon accents, pastel variations."
+    },
+    "swatches": [
+      "#01CDFE",
+      "#05FFA1",
+      "#B967FF",
+      "#FF71CE"
+    ]
+  },
+  "motion": {
+    "en": "text-shadow glow, linear-gradient, filter: hue-rotate(), glitch animations, retro scan lines"
+  },
+  "tokens": {
+    "--vapor-pink": "#FF71CE",
+    "--vapor-cyan": "#01CDFE",
+    "--vapor-mint": "#05FFA1",
+    "--vapor-purple": "#B967FF",
+    "--grid-color": "rgba(255,255,255,0.1)",
+    "--glow-intensity": "15px"
+  },
+  "css_hints": [
+    "background: linear-gradient(180deg",
+    "#FF71CE",
+    "#01CDFE",
+    "#B967FF)",
+    "filter: hue-rotate()",
+    "text-shadow: neon glow",
+    "retro grid (perspective + linear-gradient)",
+    "VHS scanlines"
+  ],
+  "checklist": {
+    "en": [
+      "Sunset gradient present",
+      "Neon glow applied",
+      "Retro grid visible",
+      "Glitch effects subtle",
+      "Dreamy atmosphere",
+      "80s-90s aesthetic"
+    ]
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "notes": "Source values: performance '⚠ Moderate', accessibility '⚠ Poor (motion)', mobile '◐ Medium'."
+  },
+  "prompt": {
+    "en": "Design a vaporwave aesthetic interface. Use: sunset gradients (pink/cyan/purple), 80s-90s nostalgia, glitch effects, Greek statue imagery, palm trees, grid patterns, neon glow, retro-futuristic feel, dreamy atmosphere."
+  },
+  "examples": [],
+  "related": [
+    "y2k",
+    "aurora-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

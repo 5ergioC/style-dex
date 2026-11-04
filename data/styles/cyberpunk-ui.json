@@ -1,0 +1,122 @@
+{
+  "slug": "cyberpunk-ui",
+  "name": {
+    "en": "Cyberpunk UI"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Cyberpunk UI: Neon, dark mode, terminal, HUD, sci-fi, glitch."
+  },
+  "traits": {
+    "en": [
+      "Neon",
+      "dark mode",
+      "terminal",
+      "HUD",
+      "sci-fi",
+      "glitch",
+      "dystopian",
+      "futuristic",
+      "matrix",
+      "tech noir"
+    ]
+  },
+  "origin": {
+    "era": "2020s Cyberpunk"
+  },
+  "use_when": {
+    "en": [
+      "Gaming platforms",
+      "tech products",
+      "crypto apps",
+      "sci-fi applications",
+      "developer tools",
+      "entertainment"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Corporate enterprise",
+      "healthcare",
+      "family apps",
+      "conservative brands",
+      "elderly users"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: #00FF00 (Matrix Green), #FF00FF (Magenta), #00FFFF (Cyan), #0D0D0D (Dark). Secondary: Neon gradients, scanline overlays, glitch colors, terminal green accents."
+    },
+    "swatches": [
+      "#00FF00",
+      "#00FFFF",
+      "#0D0D0D",
+      "#FF00FF"
+    ]
+  },
+  "motion": {
+    "en": "Neon glow (text-shadow), glitch animations (skew/offset), scanlines (::before overlay), terminal fonts"
+  },
+  "tokens": {
+    "--bg-dark": "#0D0D0D",
+    "--neon-green": "#00FF00",
+    "--neon-magenta": "#FF00FF",
+    "--neon-cyan": "#00FFFF",
+    "--scanline-opacity": "0.1",
+    "--glitch-duration": "0.3s"
+  },
+  "css_hints": [
+    "background: #0D0D0D",
+    "color: #00FF00 or #FF00FF",
+    "font-family: monospace",
+    "text-shadow: 0 0 10px neon",
+    "animation: glitch (transform skew)",
+    "::before scanlines (repeating-linear-gradient)"
+  ],
+  "checklist": {
+    "en": [
+      "Dark background only",
+      "Neon accents visible",
+      "Glitch effect subtle",
+      "Scanlines optional",
+      "Monospace font",
+      "Terminal aesthetic"
+    ]
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "notes": "Source values: performance '⚠ Moderate', accessibility '⚠ Limited (dark+neon)', mobile '◐ Medium'."
+  },
+  "prompt": {
+    "en": "Design a cyberpunk interface. Use: neon colors on dark (#0D0D0D), terminal/HUD aesthetic, glitch effects, scanlines overlay, matrix green accents, monospace fonts, angular shapes, dystopian tech feel."
+  },
+  "examples": [],
+  "related": [
+    "y2k",
+    "vaporwave"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

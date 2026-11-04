@@ -1,0 +1,122 @@
+{
+  "slug": "y2k",
+  "name": {
+    "en": "Y2K Aesthetic"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [],
+  "summary": {
+    "en": "Y2K Aesthetic: Neon pink, chrome, metallic, bubblegum, iridescent, glossy."
+  },
+  "traits": {
+    "en": [
+      "Neon pink",
+      "chrome",
+      "metallic",
+      "bubblegum",
+      "iridescent",
+      "glossy",
+      "retro-futurism",
+      "2000s",
+      "futuristic nostalgia"
+    ]
+  },
+  "origin": {
+    "era": "Y2K 2000s"
+  },
+  "use_when": {
+    "en": [
+      "Fashion brands",
+      "music platforms",
+      "Gen Z brands",
+      "nostalgia marketing",
+      "entertainment",
+      "youth-focused"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "B2B enterprise",
+      "healthcare",
+      "finance",
+      "conservative industries",
+      "elderly users"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Primary: #FF69B4 (Hot Pink), #00FFFF (Cyan), #C0C0C0 (Silver), #9400D3 (Purple). Secondary: Metallic gradients, glossy overlays, iridescent effects, chrome textures."
+    },
+    "swatches": [
+      "#00FFFF",
+      "#9400D3",
+      "#C0C0C0",
+      "#FF69B4"
+    ]
+  },
+  "motion": {
+    "en": "linear-gradient metallic, glossy buttons, 3D chrome effects, glow animations, bubble shapes"
+  },
+  "tokens": {
+    "--neon-pink": "#FF69B4",
+    "--neon-cyan": "#00FFFF",
+    "--chrome-silver": "#C0C0C0",
+    "--glossy-gradient": "linear-gradient(180deg, white 0%, transparent 50%)",
+    "--glow-blur": "10px"
+  },
+  "css_hints": [
+    "background: linear-gradient(135deg",
+    "#FF69B4",
+    "#00FFFF)",
+    "filter: drop-shadow for glow",
+    "border-radius: 50% for bubbles",
+    "metallic gradients (silver/chrome)",
+    "text-shadow: neon glow",
+    "::before for sparkles"
+  ],
+  "checklist": {
+    "en": [
+      "Neon colors balanced",
+      "Chrome effects visible",
+      "Glossy buttons styled",
+      "Bubble shapes decorative",
+      "Sparkle animations",
+      "Retro fonts loaded"
+    ]
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "notes": "Source values: performance '⚠ Good', accessibility '⚠ Check contrast', mobile '✓ Good'."
+  },
+  "prompt": {
+    "en": "Design a Y2K aesthetic interface. Use: neon pink/cyan colors, chrome/metallic textures, bubblegum gradients, glossy buttons, iridescent effects, 2000s futurism, star/sparkle decorations, bubble shapes, tech-optimistic vibe."
+  },
+  "examples": [],
+  "related": [
+    "vaporwave",
+    "cyberpunk-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "UI/UX Pro Max Skill, styles dataset",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "type": "dataset",
+      "license": "MIT",
+      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    }
+  ],
+  "provenance": {
+    "origin": "ui-ux-pro-max",
+    "license": "MIT",
+    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+  },
+  "status": "draft"
+}

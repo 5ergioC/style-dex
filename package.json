@@ -1,0 +1,20 @@
+{
+  "name": "style-dex",
+  "private": true,
+  "type": "module",
+  "description": "StyleDex: a catalog of web design styles with names, examples and agent-readable data.",
+  "license": "MIT",
+  "scripts": {
+    "validate": "tsx scripts/validate-data.ts",
+    "schema:json": "tsx scripts/build-json-schema.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
