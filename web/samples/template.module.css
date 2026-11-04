@@ -206,6 +206,8 @@
 
 /* Mini preview used on gallery cards: decorative, not interactive. */
 .root.mini {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: auto;
   padding: 1rem;
   min-height: 8.5rem;
   align-content: end;

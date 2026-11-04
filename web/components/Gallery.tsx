@@ -173,7 +173,6 @@ export function Gallery({ locale, styles, kindLabels, labels, sampleCopy }: Prop
                 <div className="card-title">
                   <h2 style={{ fontSize: "inherit" }}>
                     <Link href={`/${locale}/styles/${style.slug}/`}>{style.name.value}</Link>
-                    {style.name.fallback ? <span className="untranslated">{labels.notTranslated}</span> : null}
                   </h2>
                   <StatusBadge status={style.status} labels={labels} />
                 </div>
