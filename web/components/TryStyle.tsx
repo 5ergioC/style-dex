@@ -1,0 +1,88 @@
+"use client";
+
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { siteClassFor } from "@/samples/registry";
+
+const STORAGE_KEY = "styledex-try";
+
+type TryState = { active: string | null; apply: (slug: string) => void; undo: () => void };
+const TryContext = createContext<TryState>({ active: null, apply: () => {}, undo: () => {} });
+
+const readStored = (): string | null => {
+  try {
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+};
+
+const writeStored = (slug: string | null) => {
+  try {
+    if (slug) window.localStorage.setItem(STORAGE_KEY, slug);
+    else window.localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    /* storage unavailable: the choice just won't persist */
+  }
+};
+
+type Labels = { active: string; undo: string; note: string };
+
+/** Applies a style's tokens to <body> so the whole site takes that style. Undo restores the shell. */
+export function TryStyleProvider({ names, labels, children }: { names: Record<string, string>; labels: Labels; children: ReactNode }) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    const stored = readStored();
+    if (stored && siteClassFor(stored)) setActive(stored);
+  }, []);
+
+  useEffect(() => {
+    const className = active ? siteClassFor(active) : undefined;
+    if (!className) {
+      delete document.body.dataset.trying;
+      return;
+    }
+    document.body.classList.add(className);
+    document.body.dataset.trying = active!;
+    return () => document.body.classList.remove(className);
+  }, [active]);
+
+  const apply = useCallback((slug: string) => {
+    if (!siteClassFor(slug)) return;
+    setActive(slug);
+    writeStored(slug);
+  }, []);
+
+  const undo = useCallback(() => {
+    setActive(null);
+    writeStored(null);
+  }, []);
+
+  const value = useMemo(() => ({ active, apply, undo }), [active, apply, undo]);
+
+  return (
+    <TryContext.Provider value={value}>
+      {children}
+      {active ? (
+        <div className="try-banner" role="status">
+          <span>{labels.active.replace("{name}", names[active] ?? active)}</span>
+          <button type="button" className="btn" onClick={undo}>
+            {labels.undo}
+          </button>
+          <span className="small">{labels.note}</span>
+        </div>
+      ) : null}
+    </TryContext.Provider>
+  );
+}
+
+export function TryButton({ slug, label }: { slug: string; label: string }) {
+  const { active, apply, undo } = useContext(TryContext);
+  if (!siteClassFor(slug)) return null;
+  const pressed = active === slug;
+  return (
+    <button type="button" className="btn btn-ghost" aria-pressed={pressed} onClick={() => (pressed ? undo() : apply(slug))}>
+      {label}
+    </button>
+  );
+}

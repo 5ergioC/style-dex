@@ -1,0 +1,97 @@
+/*
+ * Skeuomorphism: real-world materials (leather, paper, brushed metal), many-stop gradients,
+ * layered shadows, noise texture, tactile press (data: palette, css_hints, tokens).
+ * The noise is an inline SVG turbulence filter written for StyleDex, not a copied asset.
+ */
+.root,
+.site {
+  --bg: #5d3f2a;
+  --bg-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 90% at 50% 0%, #7a5538, #4a3020 80%);
+  --fg: #f6e7cf;
+  --muted: #e8d3b3;
+  --surface: #f3ead7;
+  --surface-fg: #3b2a1a;
+  --surface-muted: #5c4630;
+  --accent: #8a8f96;
+  --accent-fg: #1f2226;
+  --border: #b9a27f;
+  --border-w: 1px;
+  --radius: 10px;
+  --radius-btn: 8px;
+  --font: "Lucida Grande", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 1px 1px rgb(0 0 0 / 0.25),
+    0 6px 10px rgb(0 0 0 / 0.25),
+    0 18px 30px rgb(0 0 0 / 0.3);
+  --field-bg: #fffaf0;
+  --field-fg: #3b2a1a;
+  --field-border: #a48b66;
+  --field-shadow: inset 0 2px 4px rgb(0 0 0 / 0.25);
+  --field-placeholder: #6e5a42;
+  --focus: #f3c969;
+  --dur: 350ms;
+}
+
+.root [data-part="title"] {
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.6), 0 1px 0 rgb(255 255 255 / 0.15);
+}
+
+.root [data-part="hero"] {
+  padding: 1.5rem;
+  border: 2px dashed rgb(246 231 207 / 0.45);
+  border-radius: 14px;
+  outline: 6px solid transparent;
+  box-shadow: inset 0 0 30px rgb(0 0 0 / 0.35);
+}
+
+.root [data-part="button"] {
+  border: 1px solid #4b4f55;
+  background: linear-gradient(
+    180deg,
+    #f4f5f7 0%,
+    #e1e3e6 12%,
+    #cdd0d4 30%,
+    #b9bdc2 48%,
+    #a9adb3 52%,
+    #b5b9be 70%,
+    #c9ccd0 88%,
+    #dadde0 100%
+  );
+  color: #1f2226;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 4px 8px rgb(0 0 0 / 0.3);
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  background: linear-gradient(180deg, #9c6b45, #7a5034 50%, #6a432a 51%, #84583a);
+  color: #fbeedb;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 0.5);
+  border-color: #3d2716;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 1px 2px rgb(0 0 0 / 0.5);
+}
+
+.root [data-part="button"]:active {
+  transform: translateY(1px) scale(0.99);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 0.4);
+}
+
+.root [data-part="card"] {
+  background:
+    linear-gradient(transparent 0 calc(1.5em - 1px), rgb(120 160 200 / 0.35) calc(1.5em - 1px) 1.5em) 0 0.6rem / 100% 1.5em,
+    linear-gradient(180deg, #fbf5e6, #efe3c8);
+}
+
+.root [data-part="specimen"] {
+  background: linear-gradient(180deg, #d9dcdf, #b8bcc1 50%, #a4a9ae 51%, #c3c6ca);
+  color: #1f2226;
+}

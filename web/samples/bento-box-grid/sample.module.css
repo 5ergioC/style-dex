@@ -1,0 +1,85 @@
+/* Bento box grid: modular tiles with varied spans, 24px radius, soft shadow, hover scale 1.02 (data: tokens). */
+.root,
+.site {
+  --bg: #f5f5f7;
+  --fg: #1d1d1f;
+  --muted: #55555b;
+  --surface: #ffffff;
+  --accent: #1d1d1f;
+  --accent-fg: #ffffff;
+  --border: transparent;
+  --border-w: 0px;
+  --radius: 24px;
+  --radius-btn: 999px;
+  --font: -apple-system, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 650;
+  --display-tracking: -0.03em;
+  --shadow: 0 4px 6px rgb(0 0 0 / 0.05);
+  --field-bg: #f5f5f7;
+  --field-border: #d2d2d7;
+  --focus: #2f6fde;
+}
+
+.root {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(9rem, auto);
+  gap: 16px;
+}
+
+.root [data-part="hero"] {
+  grid-column: span 4;
+  max-width: none;
+  padding: 1.75rem;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.root [data-part="grid"] {
+  grid-column: span 4;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(9rem, auto);
+  gap: 16px;
+}
+
+.root [data-part="card"] {
+  grid-column: span 2;
+  grid-row: span 2;
+  align-content: end;
+  background: linear-gradient(160deg, #e8f0ff, #ffffff 60%);
+}
+
+.root [data-part="specimen"] {
+  grid-column: span 2;
+}
+
+.root [data-part="field"] {
+  grid-column: span 2;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    transition: transform 200ms ease;
+  }
+  .root [data-part="card"]:hover,
+  .root [data-part="specimen"]:hover {
+    transform: scale(1.02);
+  }
+}
+
+@container (max-width: 40rem) {
+  .root,
+  .root [data-part="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"],
+  .root [data-part="grid"],
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

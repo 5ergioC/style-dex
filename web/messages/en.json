@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "StyleDex",
+    "description": "A catalog of web design styles with specific names, live samples and briefs your AI agent can use."
+  },
+  "nav": {
+    "gallery": "Styles",
+    "compare": "Compare",
+    "pick": "Pick a style",
+    "skip": "Skip to content",
+    "language": "Language",
+    "theme": "Theme",
+    "themeSystem": "System",
+    "themeLight": "Light",
+    "themeDark": "Dark"
+  },
+  "common": {
+    "draft": "Draft",
+    "verified": "Verified",
+    "draftNote": "Draft entry: not yet reviewed. Details may be incomplete.",
+    "notTranslated": "Not yet translated",
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Copy failed. Select the text and copy it manually.",
+    "copyBrief": "Copy brief for my agent",
+    "none": "Not recorded yet",
+    "any": "Any",
+    "kinds": {
+      "visual-style": "Visual style",
+      "art-movement": "Art movement",
+      "effect": "Effect",
+      "technique": "Technique",
+      "layout-pattern": "Layout pattern",
+      "interaction": "Interaction"
+    },
+    "ratings": {
+      "complexity": "Complexity",
+      "performance": "Performance",
+      "accessibility": "Accessibility",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "excellent": "Excellent",
+      "good": "Good",
+      "moderate": "Moderate",
+      "heavy": "Heavy",
+      "aaa": "AAA",
+      "aa": "AA",
+      "needs-care": "Needs care",
+      "risky": "Risky"
+    },
+    "moods": {
+      "calm": "Calm",
+      "playful": "Playful",
+      "bold": "Bold",
+      "futuristic": "Futuristic",
+      "retro": "Retro",
+      "tactile": "Tactile"
+    },
+    "tech": {
+      "css": "CSS only",
+      "library": "Uses a library"
+    }
+  },
+  "gallery": {
+    "title": "Web design styles",
+    "lead": "Browse named styles, see each one live, and copy a brief for your agent.",
+    "search": "Search",
+    "searchHint": "Names and aliases, in English and Spanish",
+    "kind": "Kind",
+    "tag": "Tag",
+    "era": "Era",
+    "clear": "Clear filters",
+    "count": "{n} of {total} styles",
+    "empty": "No style matches these filters.",
+    "noTags": "No tags recorded yet"
+  },
+  "style": {
+    "back": "All styles",
+    "summary": "Summary",
+    "traits": "Traits",
+    "useWhen": "Use when",
+    "avoidWhen": "Avoid when",
+    "palette": "Palette",
+    "typography": "Typography",
+    "motion": "Motion",
+    "ratings": "Ratings",
+    "origin": "Origin",
+    "era": "Era",
+    "place": "Place",
+    "since": "Since",
+    "related": "Related styles",
+    "derivedFrom": "Derived from",
+    "examples": "Real examples",
+    "examplesEmpty": "No real example recorded yet. Research is adding them.",
+    "license": "License",
+    "noLicense": "No license applies",
+    "checked": "Checked {date}",
+    "prompt": "Prompt",
+    "tokens": "Tokens",
+    "cssHints": "CSS hints",
+    "checklist": "Checklist",
+    "sources": "Sources",
+    "liveSample": "Live sample",
+    "liveSampleNote": "Built by StyleDex from this entry's description. It is an interpretation, not a copy of any site.",
+    "try": "Try this style on the whole site",
+    "compareWith": "Compare with others",
+    "provenance": "Provenance",
+    "aliases": "Also called",
+    "machine": "Markdown for agents",
+    "noSample": "No live sample yet for this style. Showing the neutral template."
+  },
+  "try": {
+    "active": "Trying {name} on the whole site.",
+    "undo": "Undo",
+    "note": "Contrast may drop while a style is applied."
+  },
+  "compare": {
+    "title": "Compare styles",
+    "lead": "Pick two or three styles to see them side by side.",
+    "slot": "Style {n}",
+    "none": "None",
+    "needTwo": "Choose at least two styles."
+  },
+  "pick": {
+    "title": "Pick a style",
+    "lead": "Answer what matters to you. The list narrows as you go.",
+    "mood": "Mood",
+    "era": "Era",
+    "complexity": "Complexity",
+    "performance": "Performance",
+    "accessibility": "Accessibility",
+    "tech": "Tech",
+    "results": "{n} matching styles",
+    "empty": "Nothing matches every answer. Loosen one of them.",
+    "reset": "Start over",
+    "derived": "Moods are inferred from each style's traits. Ratings come from the data and may be missing."
+  },
+  "footer": {
+    "credit": "Built by Sergio Alejandro Castaño Arcila with Claude (Anthropic).",
+    "license": "Code MIT. Text and data CC BY 4.0. Seed data from UI/UX Pro Max (MIT).",
+    "machine": "For agents",
+    "source": "Source"
+  },
+  "root": {
+    "choose": "Choose a language"
+  },
+  "sample": {
+    "heroTitle": "Make the first screen count",
+    "heroLead": "A shared sample: the same hero, card, button, type and form field, restyled for each entry.",
+    "primary": "Get started",
+    "secondary": "Read more",
+    "cardTitle": "A card",
+    "cardBody": "Cards group related content. Here the style decides edges, depth and color.",
+    "specimenHeading": "Heading weight",
+    "specimenBody": "Body text at reading size.",
+    "label": "Email",
+    "placeholder": "name@example.com",
+    "helper": "Helper text sits below the field."
+  }
+}

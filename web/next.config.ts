@@ -1,0 +1,26 @@
+import path from "node:path";
+import type { NextConfig } from "next";
+
+const webRoot = process.cwd();
+const repoRoot = path.join(webRoot, "..");
+// The shared schema lives in ../schema and imports "zod". Point it at web's own copy
+// so the build works even when only web/ has node_modules (e.g. Vercel root = web).
+const zodDir = path.join(webRoot, "node_modules", "zod");
+
+const config: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  experimental: { externalDir: true },
+  turbopack: {
+    root: repoRoot,
+    // Turbopack aliases are relative to turbopack.root (the repo).
+    resolveAlias: { zod: "./web/node_modules/zod" },
+  },
+  webpack: (cfg) => {
+    cfg.resolve.alias = { ...cfg.resolve.alias, zod: zodDir };
+    return cfg;
+  },
+};
+
+export default config;

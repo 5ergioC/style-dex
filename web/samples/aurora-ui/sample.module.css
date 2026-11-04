@@ -1,0 +1,62 @@
+/* Aurora UI: large flowing gradients, screen blend, slow 8-12s drift (data: motion, css_hints). */
+.root,
+.site {
+  --bg: #0a0f24;
+  --bg-image:
+    radial-gradient(60% 50% at 15% 20%, rgb(0 128 255 / 0.55), transparent 70%),
+    radial-gradient(50% 45% at 85% 25%, rgb(255 20 147 / 0.45), transparent 70%),
+    radial-gradient(55% 50% at 55% 95%, rgb(0 255 255 / 0.35), transparent 70%);
+  --fg: #f5f7ff;
+  --muted: #cdd3f0;
+  --surface: rgb(255 255 255 / 0.08);
+  --surface-fg: #f5f7ff;
+  --accent: #f5f7ff;
+  --accent-fg: #0a0f24;
+  --border: rgb(255 255 255 / 0.22);
+  --radius: 18px;
+  --radius-btn: 999px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 650;
+  --shadow: 0 20px 60px rgb(0 0 0 / 0.25);
+  --field-bg: rgb(10 15 36 / 0.55);
+  --focus: #7fe9ff;
+  color-scheme: dark;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  background:
+    radial-gradient(40% 35% at 30% 40%, rgb(139 0 255 / 0.5), transparent 70%),
+    radial-gradient(35% 30% at 70% 60%, rgb(32 178 170 / 0.45), transparent 70%),
+    radial-gradient(30% 30% at 50% 20%, rgb(255 20 147 / 0.35), transparent 70%);
+  background-size: 200% 200%;
+  mix-blend-mode: screen;
+  filter: saturate(1.2) blur(10px);
+  pointer-events: none;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  backdrop-filter: blur(12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::before {
+    animation: drift 12s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes drift {
+  0% {
+    background-position: 0% 0%;
+    transform: rotate(0deg) scale(1);
+  }
+  100% {
+    background-position: 100% 100%;
+    transform: rotate(8deg) scale(1.1);
+  }
+}

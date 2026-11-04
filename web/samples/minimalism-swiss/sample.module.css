@@ -1,0 +1,56 @@
+/* Minimalism and Swiss style: grid, white space, sans-serif, black and white, one primary accent, no shadows (data: tokens). */
+.root,
+.site {
+  --bg: #ffffff;
+  --fg: #0a0a0a;
+  --muted: #4d4d4d;
+  --surface: #ffffff;
+  --accent: #d6001c;
+  --accent-fg: #ffffff;
+  --border: #0a0a0a;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.035em;
+  --shadow: none;
+  --btn2-border: #0a0a0a;
+  --field-border: #0a0a0a;
+  --focus: #d6001c;
+  --dur: 220ms;
+}
+
+.root {
+  gap: 2rem;
+}
+
+.root [data-part="hero"] {
+  grid-template-columns: minmax(0, 1fr);
+  border-top: 6px solid #0a0a0a;
+  padding-top: 1rem;
+  max-width: none;
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2.25rem, 8cqi, 4.5rem);
+  line-height: 0.95;
+  max-width: 12ch;
+}
+
+.root [data-part="grid"] {
+  gap: 2rem;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-width: 1px 0 0;
+  padding: 1rem 0 0;
+  background: transparent;
+}

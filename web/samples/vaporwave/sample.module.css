@@ -1,0 +1,95 @@
+/* Vaporwave: sunset gradient, perspective neon grid, striped sun, glow text, scanlines (data: palette, css_hints, tokens). */
+.root,
+.site {
+  --bg: #1a0633;
+  --bg-image: linear-gradient(180deg, #1a0633 0%, #3d1060 45%, #8a2a8f 75%, #ff71ce 100%);
+  --fg: #ffffff;
+  --muted: #f5dcff;
+  --surface: rgb(26 6 51 / 0.82);
+  --surface-fg: #ffffff;
+  --accent: #05ffa1;
+  --accent-fg: #1a0633;
+  --border: #01cdfe;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: "Trebuchet MS", "Segoe UI", Arial, system-ui, sans-serif;
+  --font-display: "Arial Black", "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 900;
+  --display-tracking: 0.08em;
+  --shadow: 0 0 15px rgb(1 205 254 / 0.45);
+  --btn2-fg: #01cdfe;
+  --btn2-border: #01cdfe;
+  --field-bg: rgb(26 6 51 / 0.9);
+  --field-border: #b967ff;
+  --focus: #05ffa1;
+  color-scheme: dark;
+}
+
+.root {
+  overflow: hidden;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 8%;
+  width: 13rem;
+  height: 13rem;
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 58%, #1a0633 58% 62%, transparent 62% 70%, #1a0633 70% 75%, transparent 75% 82%, #1a0633 82% 88%),
+    linear-gradient(180deg, #ffe66d, #ff71ce 70%);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -50%;
+  right: -50%;
+  bottom: -10%;
+  height: 55%;
+  background:
+    linear-gradient(90deg, rgb(1 205 254 / 0.7) 2px, transparent 2px) 0 0 / 48px 48px,
+    linear-gradient(180deg, rgb(1 205 254 / 0.7) 2px, transparent 2px) 0 0 / 48px 48px;
+  transform: perspective(300px) rotateX(60deg);
+  transform-origin: top;
+  mask-image: linear-gradient(180deg, transparent, #000 40%);
+  pointer-events: none;
+}
+
+.root [data-part="title"] {
+  text-transform: uppercase;
+  font-style: italic;
+  text-shadow:
+    0 0 15px #ff71ce,
+    3px 3px 0 #01cdfe;
+}
+
+.root [data-part="eyebrow"] {
+  color: #05ffa1;
+  letter-spacing: 0.3em;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::after {
+    animation: run 1.6s linear infinite;
+  }
+}
+
+@keyframes run {
+  to {
+    background-position: 0 48px, 0 48px;
+  }
+}
