@@ -1,0 +1,221 @@
+{
+  "slug": "pointillism",
+  "name": {
+    "en": "Pointillism",
+    "es": "puntillismo"
+  },
+  "aliases": {
+    "en": ["Neo-Impressionism", "Divisionism", "chromo-luminarism", "stippling (related)", "dot painting"],
+    "es": ["neoimpresionismo", "divisionismo"]
+  },
+  "kinds": ["art-movement", "technique"],
+  "tags": ["art", "19th-century", "dots", "painterly", "generative", "canvas", "webgl", "calm"],
+  "summary": {
+    "en": "Images and backgrounds built from many small dots of pure colour that mix in the eye at a distance, after Seurat and Signac. On the web it is a canvas or shader that samples an image and redraws it as coloured dots, or a scattered dot field used as texture; it shows up in demos far more than in production sites.",
+    "es": "Imágenes y fondos hechos con muchos puntos pequeños de color puro que se mezclan en el ojo a cierta distancia, a la manera de Seurat y Signac. En la web es un canvas o shader que muestrea una imagen y la vuelve a dibujar con puntos de color, o un campo de puntos dispersos usado como textura; aparece mucho más en demos que en sitios en producción."
+  },
+  "traits": {
+    "en": [
+      "Discrete dots or short dabs of unmixed colour",
+      "Complementary colours placed side by side instead of blended",
+      "Image resolves only at a distance; close up it is texture",
+      "Irregular, organic dot placement (unlike the regular halftone grid)",
+      "Light, luminous overall tone",
+      "Often animated: dots drift, gather or respond to the cursor"
+    ],
+    "es": [
+      "Puntos o toques cortos de color sin mezclar",
+      "Colores complementarios yuxtapuestos en lugar de mezclados",
+      "La imagen solo aparece a distancia; de cerca es textura",
+      "Colocación de puntos irregular y orgánica (a diferencia de la retícula del semitono)",
+      "Tono general claro y luminoso",
+      "A menudo animado: los puntos flotan, se agrupan o responden al cursor"
+    ]
+  },
+  "origin": {
+    "era": "1880s France (Neo-Impressionism)",
+    "place": "France",
+    "year_start": 1884,
+    "notes": {
+      "en": "1884: Britannica dates Seurat's Bathers at Asnières to 1884 and La Grande Jatte to 1884/86, and the group founded the Société des Artistes Indépendants in 1884; Britannica's pointillism page gives c. 1885 to c. 1910. Naming dispute: Tate calls the technique divisionism, 'often popularly but incorrectly called pointillism, a term Paul Signac repudiated'; Britannica says both terms originated in descriptions of Seurat's technique. The slug keeps 'pointillism' because it is the term web designers search for. Spanish 'puntillismo' appears only as an es.wikipedia title (supporting evidence), so it is a draft; Museo Thyssen confirms 'Neoimpresionismo'."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Art, culture, museum and education sites that want a painterly, hand-made feel",
+      "Generative hero visuals where an image dissolves into or assembles from dots",
+      "Calm, luminous brand moments (wellness, nature, travel)",
+      "Loading or transition states built from particles"
+    ],
+    "es": [
+      "Sitios de arte, cultura, museos y educación que buscan un aire pictórico y artesanal",
+      "Visuales generativos de cabecera donde una imagen se disuelve en puntos o se forma a partir de ellos",
+      "Momentos de marca tranquilos y luminosos (bienestar, naturaleza, viajes)",
+      "Estados de carga o transición hechos con partículas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind text: dot fields destroy legibility",
+      "Product imagery that must stay sharp and true to colour",
+      "Low-power devices, if thousands of dots are animated every frame",
+      "Dense UI; the effect needs space and distance to read"
+    ],
+    "es": [
+      "Detrás del texto: los campos de puntos arruinan la legibilidad",
+      "Imágenes de producto que deben mantenerse nítidas y fieles en color",
+      "Dispositivos de baja potencia, si se animan miles de puntos en cada fotograma",
+      "Interfaces densas; el efecto necesita espacio y distancia para leerse"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Pure, saturated hues placed next to their complements (orange beside blue, red beside green, violet beside yellow) on a light ground. Avoid mixing colours into flat fills; the mix should happen in the eye. For UI chrome around the effect, use a quiet off-white and one dark text colour so the dots carry the colour.",
+      "es": "Tonos puros y saturados junto a sus complementarios (naranja junto a azul, rojo junto a verde, violeta junto a amarillo) sobre un fondo claro. Evita mezclar los colores en rellenos planos; la mezcla debe ocurrir en el ojo. Para la interfaz alrededor del efecto, usa un blanco roto discreto y un solo color oscuro de texto, para que el color lo lleven los puntos."
+    },
+    "swatches": ["#F5F1E8", "#E8743B", "#2F5DA8", "#C8D94A", "#7A4FA0", "#D9483B"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Classic, light serif or a humanist sans with generous spacing; type stays solid and outside the dot field. Avoid heavy display faces that fight the texture.",
+      "es": "Serif clásica y ligera o una sans humanista con espaciado generoso; el texto se mantiene sólido y fuera del campo de puntos. Evita tipografías de display pesadas que compitan con la textura."
+    }
+  },
+  "motion": {
+    "en": "Slow and ambient: dots drift, fade in, or gather into an image on load or on scroll; optional cursor repulsion. Under prefers-reduced-motion, render the final dotted image once and stop the loop.",
+    "es": "Lento y ambiental: los puntos flotan, aparecen o se agrupan en una imagen al cargar o al hacer scroll; opcionalmente se apartan del cursor. Con prefers-reduced-motion, dibuja la imagen punteada final una vez y detén el bucle."
+  },
+  "tokens": {
+    "--pointillism-ground": "#f5f1e8",
+    "--pointillism-dot-min": "2px",
+    "--pointillism-dot-max": "6px",
+    "--pointillism-density": "0.6",
+    "--pointillism-jitter": "1.5px",
+    "--pointillism-text": "#2b2b2b"
+  },
+  "css_hints": [
+    "background-image: radial-gradient(circle, #e8743b 1.5px, transparent 2px), radial-gradient(circle, #2f5da8 1.5px, transparent 2px); background-size: 7px 9px, 11px 6px; /* offset, uneven sizes avoid a regular grid */",
+    "background-position: 0 0, 3px 4px;",
+    "Use canvas 2D or a fragment shader for image-based pointillism: sample the source pixel per cell, draw a jittered dot in a nearby pure hue",
+    "image-rendering and devicePixelRatio: size the canvas for DPR so dots stay round",
+    "@media (prefers-reduced-motion: reduce) { draw once, cancel requestAnimationFrame }",
+    "Keep a static image fallback for no-JS and no-WebGL"
+  ],
+  "checklist": {
+    "en": [
+      "Dots are irregular in placement, not a halftone grid",
+      "Colours are pure and placed side by side, not pre-mixed",
+      "The image is recognisable at normal viewing distance",
+      "No text sits on the dot field",
+      "Animation is capped (dot count, frame rate) and stops under prefers-reduced-motion",
+      "Static fallback image exists"
+    ],
+    "es": [
+      "Los puntos tienen colocación irregular, no una retícula de semitono",
+      "Los colores son puros y yuxtapuestos, no premezclados",
+      "La imagen se reconoce a la distancia normal de lectura",
+      "Ningún texto queda sobre el campo de puntos",
+      "La animación está acotada (número de puntos, fotogramas) y se detiene con prefers-reduced-motion",
+      "Existe una imagen estática de respaldo"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      { "name": "zogs/Pointiller (convert an image to pointillism, JavaScript)", "url": "https://github.com/zogs/Pointiller", "license": "MIT" },
+      { "name": "sciartio/stippling (Three.js photo-to-stippling app)", "url": "https://github.com/sciartio/stippling", "license": "MIT" },
+      { "name": "trinlol/dotfield (stipple / pointillism particle field)", "url": "https://github.com/trinlol/dotfield", "license": "MIT" }
+    ],
+    "notes": {
+      "en": "A CSS approximation with layered, offset radial-gradient dots works for backgrounds. Image-based pointillism needs canvas 2D or a WebGL shader. zogs/Pointiller dates from 2017 and has no live demo; check maintenance before use.",
+      "es": "Para fondos basta una aproximación en CSS con puntos de radial-gradient en capas desplazadas. El puntillismo a partir de una imagen necesita canvas 2D o un shader WebGL. zogs/Pointiller es de 2017 y no tiene demo en vivo; revisa su mantenimiento antes de usarlo."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": "Static CSS dots are cheap; animating thousands of canvas or WebGL dots is not. Dot fields must stay away from text, and motion must stop under prefers-reduced-motion."
+  },
+  "prompt": {
+    "en": "Create a hero in the spirit of pointillism: redraw the hero photo on a canvas as thousands of small, slightly jittered dots of pure colour, placing complementary hues side by side so they mix in the eye, on an off-white ground. On load the dots drift into place over about two seconds; under prefers-reduced-motion draw the final image at once. Keep the headline in a light serif outside the dot field, and provide a static image fallback.",
+    "es": "Crea una cabecera inspirada en el puntillismo: vuelve a dibujar la foto en un canvas como miles de puntos pequeños y ligeramente desplazados de color puro, colocando tonos complementarios uno junto a otro para que se mezclen en el ojo, sobre un fondo blanco roto. Al cargar, los puntos se colocan en su sitio durante unos dos segundos; con prefers-reduced-motion, dibuja la imagen final de inmediato. Deja el titular en una serif ligera fuera del campo de puntos y ofrece una imagen estática de respaldo."
+  },
+  "examples": [
+    {
+      "title": "Stippling, Henry Kang (sciartio)",
+      "url": "https://sciartio.github.io/stippling/",
+      "type": "site",
+      "note": "Demo, not production: a Three.js app that redraws a sample portrait as dense black dots, with live parameter controls. It shows monochrome stippling, the dot-rendering technique closest to pointillism, not colour divisionism. Code MIT (sciartio/stippling); the README links henrykang.github.io/stippling as the live address.",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Dotfield, trinlol",
+      "url": "https://trinlol.github.io/dotfield/",
+      "type": "site",
+      "note": "Demo and library gallery, not production: a full-page field of small coloured dots on a cream ground that drifts in named motion modes. Self-described as a 'stipple / pointillism particle field'; it is a dot texture, not an image resolved from dots. Code MIT.",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "A Sunday on La Grande Jatte — 1884, Georges Seurat (Art Institute of Chicago)",
+      "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+      "type": "artwork",
+      "note": "Reference artwork, not web. AIC dates it 1884–86 (border added 1888–89) and files it under the style 'Pointillism'; AIC marks the image CC0 Public Domain Designation.",
+      "license": null,
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["halftone", "grain-noise-texture"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Neo-impressionism, Art Term, Tate",
+      "url": "https://www.tate.org.uk/art/art-terms/n/neo-impressionism",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Pointillism, Britannica",
+      "url": "https://www.britannica.com/art/pointillism",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+    },
+    {
+      "title": "Neo-Impressionism, Britannica",
+      "url": "https://www.britannica.com/art/Neo-Impressionism",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+    },
+    {
+      "title": "Paul Signac, Museo Nacional Thyssen-Bornemisza (es)",
+      "url": "https://www.museothyssen.org/coleccion/artistas/signac-paul",
+      "type": "museum",
+      "accessed_at": "2026-11-04",
+      "note": "Confirms the Spanish 'Neoimpresionismo'."
+    },
+    {
+      "title": "A Sunday on La Grande Jatte — 1884, Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-04",
+      "note": "AIC API data is CC0; the description field is CC BY 4.0."
+    },
+    {
+      "title": "Puntillismo, Wikipedia (es)",
+      "url": "https://es.wikipedia.org/wiki/Puntillismo",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Supporting evidence only for the Spanish name."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry. No production web example found after a search of Awwwards, CSS Design Awards, Codrops, CodePen tags, GitHub and web search on 2026-11-04; examples are demo-grade plus one museum artwork. Fallback decision (duotone) is for the main chat."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,188 @@
+{
+  "slug": "risograph",
+  "name": {
+    "en": "Risograph",
+    "es": "risografía"
+  },
+  "aliases": {
+    "en": ["riso print", "riso grain", "riso look", "risograph grain"],
+    "es": ["riso", "efecto de risografía"]
+  },
+  "kinds": ["technique", "effect"],
+  "tags": ["print", "grain", "fluorescent", "indie", "zine", "playful", "css", "webgl"],
+  "summary": {
+    "en": "Imitates stencil-duplicator prints: two or three flat spot colours (often fluorescent pink, blue and yellow) that overprint, slightly misregistered, with visible grain. On the web it is layered shapes with multiply blending, a small offset between colour layers and a noise texture, or a grain shader in WebGL.",
+    "es": "Imita las impresiones de duplicadora por esténcil: dos o tres tintas planas (a menudo rosa fluorescente, azul y amarillo) que se sobreimprimen, un poco desregistradas y con grano visible. En la web son capas con fusión multiply, un pequeño desfase entre capas de color y una textura de ruido, o un shader de grano en WebGL."
+  },
+  "traits": {
+    "en": [
+      "Two or three flat spot colours, often fluorescent",
+      "Overprinting: where inks overlap they mix into a third colour",
+      "Slight misregistration between colour layers",
+      "Visible, uneven grain and paper texture",
+      "Halftone or stipple shading instead of smooth gradients",
+      "Hand-made, indie print-shop feel"
+    ],
+    "es": [
+      "Dos o tres tintas planas, a menudo fluorescentes",
+      "Sobreimpresión: donde las tintas se cruzan aparece un tercer color",
+      "Ligero desregistro entre capas de color",
+      "Grano visible e irregular y textura de papel",
+      "Sombreado en semitono o punteado en lugar de degradados suaves",
+      "Aire artesanal de taller de impresión independiente"
+    ]
+  },
+  "origin": {
+    "era": "Stencil-duplicator printing; web grain shaders documented from 2022",
+    "notes": {
+      "en": "[unverified] No museum or encyclopedia source for the Risograph machine, its maker or its launch date was opened, so year_start is omitted. The web technique is documented by Robin Payot's Codrops tutorial (2022-03-07). Spanish 'risografía' and 'efecto de risografía' are sourced from Envato Tuts+ ES."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Indie brands, print shops, zines, festivals, bookshops and creative studios",
+      "Illustration-led pages that want warmth and imperfection",
+      "Posters, event pages and campaign microsites",
+      "Hero illustrations and 3D scenes that should look printed, not rendered"
+    ],
+    "es": [
+      "Marcas independientes, talleres de impresión, fanzines, festivales, librerías y estudios creativos",
+      "Páginas guiadas por la ilustración que buscan calidez e imperfección",
+      "Carteles, páginas de eventos y micrositios de campaña",
+      "Ilustraciones de cabecera y escenas 3D que deben parecer impresas, no renderizadas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Corporate, financial or medical products that need a precise, trustworthy look",
+      "Data-dense UI where grain and offsets add noise",
+      "Body text in fluorescent ink on white: contrast is usually too low"
+    ],
+    "es": [
+      "Productos corporativos, financieros o médicos que necesitan un aspecto preciso y fiable",
+      "Interfaces densas en datos, donde el grano y los desfases añaden ruido",
+      "Texto corrido en tinta fluorescente sobre blanco: el contraste suele ser insuficiente"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Limit to two or three spot inks on off-white or newsprint paper. Fluorescent pink with a mid blue is the most recognisable pair; yellow, teal or green are common third inks. Let overlaps create the extra colour (multiply) instead of adding a new swatch. The swatches below are screen approximations, not official ink values. Use a dark ink, not fluorescent, for text.",
+      "es": "Limítate a dos o tres tintas planas sobre papel crudo o tipo periódico. El rosa fluorescente con un azul medio es la pareja más reconocible; amarillo, turquesa o verde son terceras tintas habituales. Deja que los cruces creen el color extra (multiply) en vez de añadir otra muestra. Las muestras son aproximaciones de pantalla, no valores oficiales de tinta. Usa una tinta oscura, no fluorescente, para el texto."
+    },
+    "swatches": ["#FF48B0", "#0078BF", "#FFE800", "#F5F0E6", "#1A1A1A"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Chunky grotesque or rounded display type, printed in one ink with a slight offset copy in a second ink. Body text in a plain sans or serif, solid and dark, with no misregistration.",
+      "es": "Tipografía de display grotesca gruesa o redondeada, impresa en una tinta con una copia ligeramente desplazada en otra. Cuerpo en una sans o serif sencilla, sólida y oscura, sin desregistro."
+    }
+  },
+  "motion": {
+    "en": "Mostly static. Optional: a subtle animated grain, layers that shift a pixel or two on hover, or a lit 3D scene rendered with a grain shader. Freeze the grain under prefers-reduced-motion.",
+    "es": "Sobre todo estático. Opcional: un grano animado sutil, capas que se desplazan uno o dos píxeles al pasar el cursor, o una escena 3D iluminada con un shader de grano. Congela el grano con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--riso-ink-1": "#ff48b0",
+    "--riso-ink-2": "#0078bf",
+    "--riso-ink-3": "#ffe800",
+    "--riso-paper": "#f5f0e6",
+    "--riso-text": "#1a1a1a",
+    "--riso-misregister": "2px",
+    "--riso-grain-opacity": "0.25"
+  },
+  "css_hints": [
+    "mix-blend-mode: multiply; /* on each ink layer so overlaps mix */",
+    "transform: translate(var(--riso-misregister), calc(var(--riso-misregister) * -1)); /* offset one colour layer */",
+    "filter: url(#riso-grain); /* SVG feTurbulence + feComposite grain */",
+    "background-image: url(grain.png); opacity: var(--riso-grain-opacity); on a pseudo-element overlay",
+    "text-shadow: var(--riso-misregister) var(--riso-misregister) 0 var(--riso-ink-1); /* offset ink copy on display type */",
+    "pointer-events: none; on grain overlays"
+  ],
+  "checklist": {
+    "en": [
+      "No more than three spot inks plus paper",
+      "Overlaps use multiply, not extra colours",
+      "Misregistration is small and consistent (1 to 3 px)",
+      "Grain overlay does not block clicks",
+      "Body text is dark, solid and at least 4.5:1 against paper",
+      "Animated grain stops under prefers-reduced-motion"
+    ],
+    "es": [
+      "No más de tres tintas planas más el papel",
+      "Los cruces usan multiply, no colores extra",
+      "El desregistro es pequeño y constante (1 a 3 px)",
+      "La capa de grano no bloquea los clics",
+      "El texto corrido es oscuro, sólido y de al menos 4.5:1 sobre el papel",
+      "El grano animado se detiene con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      { "name": "Robpayot/risograph-grain-shader (Codrops tutorial code)", "url": "https://github.com/Robpayot/risograph-grain-shader", "license": "MIT" },
+      { "name": "three.js", "url": "https://github.com/mrdoob/three.js", "license": "MIT" }
+    ],
+    "notes": {
+      "en": "Flat illustration versions need only CSS blend modes plus an SVG or PNG grain. The 3D version in the Codrops tutorial uses a custom three.js ShaderMaterial that turns lighting into grain.",
+      "es": "Las versiones de ilustración plana solo necesitan modos de fusión CSS y un grano en SVG o PNG. La versión 3D del tutorial de Codrops usa un ShaderMaterial propio de three.js que convierte la iluminación en grano."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": "Blend modes and a static grain are cheap; a full-page animated grain or a WebGL grain shader costs more. Fluorescent inks fail contrast for text; keep text dark and solid, and honour prefers-reduced-motion for animated grain."
+  },
+  "prompt": {
+    "en": "Design this page as if it were printed on a Risograph. Use only two spot inks, fluorescent pink and a mid blue, on an off-white paper tone, and let overlapping shapes mix with mix-blend-mode: multiply. Offset the blue layer by about 2px to suggest misregistration, and add a subtle static grain overlay with an SVG feTurbulence filter. Headlines in a chunky grotesque; body text dark and solid with at least 4.5:1 contrast. No gradients, no drop shadows.",
+    "es": "Diseña esta página como si estuviera impresa en una Risograph. Usa solo dos tintas planas, rosa fluorescente y un azul medio, sobre un tono papel, y deja que las formas que se cruzan se mezclen con mix-blend-mode: multiply. Desplaza la capa azul unos 2px para sugerir desregistro y añade una capa de grano estática y sutil con un filtro SVG feTurbulence. Titulares en una grotesca gruesa; texto corrido oscuro y sólido con contraste de al menos 4.5:1. Sin degradados ni sombras."
+  },
+  "examples": [
+    {
+      "title": "RISOTTO Studio (risograph print studio, Scotland)",
+      "url": "https://risottostudio.com/",
+      "type": "site",
+      "note": "Production shop site of a riso print studio: fluorescent pink and black UI chrome around riso-printed work with overprinted spot colours. Much of the riso look comes from photographed prints rather than CSS.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Risograph Grain Shader in Three.js, Robin Payot (Codrops demo)",
+      "url": "https://tympanus.net/Tutorials/RisographGrainShader/",
+      "type": "site",
+      "note": "Demo, not production: a lit 3D deer and spheres rendered as blue grain on a pale ground with live controls. Code in Robpayot/risograph-grain-shader (MIT). Was 403 to curl in Phase A; opened in a browser today.",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["halftone", "grain-noise-texture", "pop-art"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Creating a Risograph Grain Light Effect in Three.js, Robin Payot, Codrops (2022-03-07)",
+      "url": "https://tympanus.net/codrops/2022/03/07/creating-a-risograph-grain-light-effect-in-three-js/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+    },
+    {
+      "title": "Robpayot/risograph-grain-shader",
+      "url": "https://github.com/Robpayot/risograph-grain-shader",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Cómo hacer un efecto de textura de risografía, Envato Tuts+ (es)",
+      "url": "https://design.tutsplus.com/es/tutorials/how-to-make-a-risograph-texture-effect--cms-38557",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Source for the Spanish terms 'risografía' and 'efecto de risografía'."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A notes (art-movements-pop-print, emerging-and-spanish) plus examples opened on 2026-11-04."
+  },
+  "status": "draft"
+}

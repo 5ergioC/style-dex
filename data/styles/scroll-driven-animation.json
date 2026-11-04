@@ -1,0 +1,211 @@
+{
+  "slug": "scroll-driven-animation",
+  "name": {
+    "en": "Scroll-driven animation",
+    "es": "animación guiada por el scroll"
+  },
+  "aliases": {
+    "en": ["scroll-linked animation", "scroll-triggered animation", "scroll-based animation", "scrubbed animation", "ScrollTrigger", "scroll timeline", "view timeline"],
+    "es": ["animación impulsada por el scroll", "animación ligada al scroll", "animación al hacer scroll"]
+  },
+  "kinds": ["technique", "interaction"],
+  "tags": ["motion", "scroll", "css", "native", "storytelling", "2020s", "performance"],
+  "summary": {
+    "en": "An animation whose progress follows the scroll position of a container, or an element's progress through the viewport, instead of time. Native CSS does it with animation-timeline: scroll() or view() and can run off the main thread; JavaScript libraries such as GSAP ScrollTrigger cover the same ground with more control.",
+    "es": "Una animación cuyo avance sigue la posición de scroll de un contenedor, o el paso de un elemento por la ventana, en lugar del tiempo. El CSS nativo lo hace con animation-timeline: scroll() o view() y puede ejecutarse fuera del hilo principal; librerías JavaScript como GSAP ScrollTrigger cubren lo mismo con más control."
+  },
+  "traits": {
+    "en": [
+      "Progress scrubs forward and backward with the scroll",
+      "Reading progress bars and section indicators",
+      "Elements fade, slide or reveal as they enter and leave the viewport",
+      "Parallax layers and headers that shrink into sticky bars",
+      "Pinned sections whose content changes while the page scrolls",
+      "Declarative in CSS: keyframes plus a timeline and a range"
+    ],
+    "es": [
+      "El avance va hacia delante y hacia atrás con el scroll",
+      "Barras de progreso de lectura e indicadores de sección",
+      "Elementos que aparecen, se deslizan o se revelan al entrar y salir de la ventana",
+      "Capas en parallax y cabeceras que se encogen en barras fijas",
+      "Secciones fijadas cuyo contenido cambia mientras la página avanza",
+      "Declarativa en CSS: keyframes más una línea de tiempo y un rango"
+    ]
+  },
+  "origin": {
+    "era": "JavaScript scroll libraries in the 2010s; CSS specification from 2022",
+    "year_start": 2022,
+    "notes": {
+      "en": "2022 is the W3C First Public Working Draft of Scroll-driven Animations (2022-10-25); the current TR is the Working Draft of 2023-06-06. JS scroll animation is older; GSAP ScrollTrigger's first release version is [unverified]. Naming: the W3C title is 'Scroll-driven Animations'; GSAP says 'scroll-based' and separates trigger (play once at a threshold) from scrub (progress follows scroll). Spanish names are unsourced drafts; the Spanish MDN pages were empty in Phase A."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Long-form storytelling and product pages that reveal content step by step",
+      "Reading progress, carousel position and table-of-contents indicators",
+      "Subtle entrance effects for cards and images",
+      "Sticky headers that compact as the user scrolls"
+    ],
+    "es": [
+      "Relatos largos y páginas de producto que revelan el contenido paso a paso",
+      "Indicadores de progreso de lectura, posición de carrusel y tabla de contenidos",
+      "Efectos de entrada sutiles para tarjetas e imágenes",
+      "Cabeceras fijas que se compactan al hacer scroll"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content is hidden until animated in, so it breaks without support or with reduced motion",
+      "Scroll-jacking: never take over the scroll speed or direction",
+      "Forms, dashboards and task flows where motion distracts",
+      "Large parallax or zoom effects for users prone to motion sickness"
+    ],
+    "es": [
+      "El contenido queda oculto hasta que se anima, de modo que falla sin soporte o con movimiento reducido",
+      "Secuestro del scroll: nunca tomes el control de la velocidad o la dirección",
+      "Formularios, paneles y flujos de tareas donde el movimiento distrae",
+      "Grandes efectos de parallax o zoom para usuarios propensos al mareo"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Not a colour style; it inherits the site's palette. Progress bars and indicators need a clear accent against the background (at least 3:1 for UI graphics).",
+      "es": "No es un estilo de color; hereda la paleta del sitio. Las barras de progreso e indicadores necesitan un acento claro sobre el fondo (al menos 3:1 para gráficos de interfaz)."
+    }
+  },
+  "typography": {
+    "guidance": {
+      "en": "No type rules of its own. If headings animate on scroll, animate opacity and transform only, and make sure the text is fully visible at rest and without support.",
+      "es": "No tiene reglas tipográficas propias. Si los títulos se animan con el scroll, anima solo opacidad y transform, y asegúrate de que el texto sea totalmente visible en reposo y sin soporte."
+    }
+  },
+  "motion": {
+    "en": "Linear timing tied to scroll; animate transform, opacity and clip-path so the browser can composite off the main thread. Limit ranges with animation-range (entry, exit, cover, contain). Under prefers-reduced-motion, remove the timeline and show the final state.",
+    "es": "Ritmo lineal ligado al scroll; anima transform, opacidad y clip-path para que el navegador componga fuera del hilo principal. Limita los rangos con animation-range (entry, exit, cover, contain). Con prefers-reduced-motion, quita la línea de tiempo y muestra el estado final."
+  },
+  "tokens": {
+    "--scroll-reveal-distance": "2rem",
+    "--scroll-reveal-range": "entry 0% cover 30%",
+    "--scroll-progress-color": "#0a66ff",
+    "--scroll-progress-height": "4px"
+  },
+  "css_hints": [
+    "animation: reveal linear both; animation-timeline: view(); /* timeline after the shorthand */",
+    "animation-range: var(--scroll-reveal-range);",
+    "animation-timeline: scroll(root block); /* reading progress bar */",
+    "transform-origin: 0 50%; @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }",
+    "scroll-timeline: --gallery x; and timeline-scope: --gallery; for named timelines used by other elements",
+    "@supports (animation-timeline: view()) { /* only hide content before reveal when supported */ }",
+    "@media (prefers-reduced-motion: reduce) { animation: none; }"
+  ],
+  "checklist": {
+    "en": [
+      "animation-timeline is declared after the animation shorthand",
+      "Only transform, opacity, clip-path or filter are animated",
+      "Content is visible without support (@supports guard or polyfill)",
+      "prefers-reduced-motion removes the scroll animation",
+      "Scroll speed and direction are never hijacked",
+      "Tested in Chrome/Edge, Safari and Firefox"
+    ],
+    "es": [
+      "animation-timeline se declara después del atajo animation",
+      "Solo se animan transform, opacidad, clip-path o filter",
+      "El contenido es visible sin soporte (guarda @supports o polyfill)",
+      "prefers-reduced-motion elimina la animación de scroll",
+      "Nunca se secuestran la velocidad ni la dirección del scroll",
+      "Probado en Chrome/Edge, Safari y Firefox"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      { "name": "scroll-timeline polyfill (flackr)", "url": "https://github.com/flackr/scroll-timeline", "license": "Apache-2.0" },
+      { "name": "GSAP ScrollTrigger", "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/" }
+    ],
+    "notes": {
+      "en": "Browser support (read 2026-11-04): the Chrome for Developers article's support badges show Chrome 115, Edge 115, Firefox 159 and Safari 26; MDN's animation-timeline page marks it 'Baseline 2026, Newly available', since October 2026. Older browsers need the flackr/scroll-timeline polyfill or a JS library. MDN notes the animation shorthand resets animation-timeline, so declare the timeline after it. The JS APIs are ScrollTimeline and ViewTimeline, passed to element.animate().",
+      "es": "Soporte (leído el 2026-11-04): las insignias del artículo de Chrome for Developers muestran Chrome 115, Edge 115, Firefox 159 y Safari 26; la página de MDN de animation-timeline lo marca como 'Baseline 2026, Newly available', desde octubre de 2026. Los navegadores anteriores necesitan el polyfill flackr/scroll-timeline o una librería JS. MDN advierte que el atajo animation reinicia animation-timeline, así que declara la línea de tiempo después. Las APIs JS son ScrollTimeline y ViewTimeline, que se pasan a element.animate()."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": "Native CSS scroll timelines can run off the main thread when animating transform and opacity. Large motion can trigger vestibular issues: honour prefers-reduced-motion and never hide content that only appears through animation."
+  },
+  "prompt": {
+    "en": "Add scroll-driven animations with native CSS only. Give the page a 4px reading progress bar at the top driven by animation-timeline: scroll(root). Make cards fade and rise 2rem as they enter the viewport with animation-timeline: view() and animation-range: entry 0% cover 30%, declaring the timeline after the animation shorthand. Animate only transform and opacity. Wrap the hidden start state in @supports (animation-timeline: view()) so content is visible without support, and remove all scroll animations under prefers-reduced-motion.",
+    "es": "Añade animaciones guiadas por el scroll solo con CSS nativo. Pon en la parte superior una barra de progreso de lectura de 4px controlada por animation-timeline: scroll(root). Haz que las tarjetas aparezcan y suban 2rem al entrar en la ventana con animation-timeline: view() y animation-range: entry 0% cover 30%, declarando la línea de tiempo después del atajo animation. Anima solo transform y opacidad. Envuelve el estado inicial oculto en @supports (animation-timeline: view()) para que el contenido se vea sin soporte, y elimina todas las animaciones de scroll con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "redBus Malaysia, Things To Do",
+      "url": "https://www.redbus.my/things-to-do/",
+      "type": "site",
+      "note": "Production: the page's stylesheets use animation-timeline: view() with animation-range: entry on its image slider and search widget (inspected 2026-11-04). Chrome for Developers profiles redBus, Tokopedia and Policybazaar as adopters.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Scroll-driven Animations demos, Bramus",
+      "url": "https://scroll-driven-animations.style/",
+      "type": "site",
+      "note": "Demo collection, not production: reading progress indicator, carousel indicators, image reveals, cover-to-header, contact list, each in CSS and JS versions. Licence not found.",
+      "license": null,
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["webgl-3d-scene"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Scroll-driven Animations, W3C Working Draft (2023-06-06)",
+      "url": "https://www.w3.org/TR/scroll-animations-1/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Scroll-driven Animations Module Level 1, publication history (W3C)",
+      "url": "https://www.w3.org/standards/history/scroll-animations-1/",
+      "type": "docs",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A: First Public Working Draft 2022-10-25."
+    },
+    {
+      "title": "Animate elements on scroll with Scroll-driven animations, Bramus, Chrome for Developers (2023-05-05)",
+      "url": "https://developer.chrome.com/docs/css-ui/scroll-driven-animations",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Scroll-driven animations case studies, Chrome for Developers",
+      "url": "https://developer.chrome.com/blog/css-ui-ecommerce-sda",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Case studies of Tokopedia, redBus and Policybazaar; by Swetha Gopalakrishnan and Saurabh Rajpal."
+    },
+    {
+      "title": "CSS scroll-driven animations, MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "animation-timeline, MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "ScrollTrigger, GSAP docs",
+      "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A notes (effects-techniques) plus docs and examples opened on 2026-11-04."
+  },
+  "status": "draft"
+}

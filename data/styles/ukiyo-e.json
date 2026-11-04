@@ -1,0 +1,196 @@
+{
+  "slug": "ukiyo-e",
+  "name": {
+    "en": "Ukiyo-e",
+    "es": "ukiyo-e"
+  },
+  "aliases": {
+    "en": ["Japanese woodblock print style", "floating world style", "woodblock print"],
+    "es": ["estampa japonesa", "grabado japonés"]
+  },
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["art", "japanese", "edo", "illustration", "flat", "outline", "editorial", "calm"],
+  "summary": {
+    "en": "Borrowed from Edo-period Japanese woodblock prints: flat areas of colour inside bold contour lines, stylised waves, clouds and mountains, and paper texture. On the web it appears as illustrated heroes and banners with cartouche labels, vertical text and red seal marks; real examples are mostly personal and portfolio sites.",
+    "es": "Tomado de las estampas japonesas en madera del periodo Edo: zonas de color plano dentro de contornos marcados, olas, nubes y montañas estilizadas y textura de papel. En la web aparece en cabeceras y banners ilustrados con cartelas, texto vertical y sellos rojos; los ejemplos reales son sobre todo sitios personales y portafolios."
+  },
+  "traits": {
+    "en": [
+      "Flat, unmodulated colour fields",
+      "Bold, calligraphic outlines",
+      "Stylised natural motifs: waves with claw-like crests, Mount Fuji, banded clouds",
+      "Rectangular cartouches with vertical labels and red seal stamps",
+      "Washi-like paper texture and subtle woodgrain",
+      "Asymmetric composition with generous negative space"
+    ],
+    "es": [
+      "Campos de color plano, sin modelado",
+      "Contornos marcados y caligráficos",
+      "Motivos naturales estilizados: olas con crestas en garra, el monte Fuji, nubes en franjas",
+      "Cartelas rectangulares con rótulos verticales y sellos rojos",
+      "Textura de papel tipo washi y veta de madera sutil",
+      "Composición asimétrica con mucho espacio negativo"
+    ]
+  },
+  "origin": {
+    "era": "Tokugawa (Edo) period Japan, 1603–1867",
+    "place": "Japan",
+    "notes": {
+      "en": "Britannica calls ukiyo-e 'one of the most important genres of art of the Tokugawa period (1603–1867)'. It gives no start year for the genre itself, so year_start is omitted; 1603 is the period start. The Spanish name is normally kept untranslated; 'ukiyo-e' as name.es rests on the es.wikipedia title only (supporting evidence) and is a draft. 'Estampa japonesa' is an unsourced alias draft."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Japanese food, tea, sake, craft or travel brands with an illustration budget",
+      "Portfolios and personal sites that want a strong illustrated identity",
+      "Cultural, museum and festival pages",
+      "Games and entertainment with a Japanese historical setting"
+    ],
+    "es": [
+      "Marcas japonesas de comida, té, sake, artesanía o viajes con presupuesto de ilustración",
+      "Portafolios y sitios personales que buscan una identidad ilustrada fuerte",
+      "Páginas culturales, de museos y festivales",
+      "Juegos y entretenimiento ambientados en el Japón histórico"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Brands with no link to Japan, where it reads as costume or appropriation",
+      "Data-heavy or transactional UI where illustration gets in the way",
+      "Projects without original illustration; stock pastiche looks cheap",
+      "Using real historical prints without checking their image licence"
+    ],
+    "es": [
+      "Marcas sin relación con Japón, donde se lee como disfraz o apropiación",
+      "Interfaces densas en datos o transaccionales, donde la ilustración estorba",
+      "Proyectos sin ilustración original; el pastiche de stock se ve barato",
+      "Usar estampas históricas reales sin revisar la licencia de la imagen"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Muted, earthy print inks: deep indigo and mid blue, vermilion red for seals and accents, ochre, soft green, on a warm off-white paper tone, with near-black for outlines. Keep fills flat; use at most a gentle bokashi-like gradient in skies.",
+      "es": "Tintas de estampa apagadas y terrosas: índigo profundo y azul medio, rojo bermellón para sellos y acentos, ocre, verde suave, sobre un tono papel cálido, con casi negro para los contornos. Mantén los rellenos planos; como mucho, un degradado suave tipo bokashi en los cielos."
+    },
+    "swatches": ["#1F3A5F", "#3E6E9C", "#C8402E", "#D9A441", "#F2E8D5", "#1B1B1B"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Brush-like or serif display type for titles; vertical Japanese labels in cartouches as ornament (writing-mode: vertical-rl). Body text in a plain serif or sans, horizontal and solid. Use real Japanese text only when it is correct and meaningful.",
+      "es": "Tipografía de display tipo pincel o serif para los títulos; rótulos japoneses verticales en cartelas como ornamento (writing-mode: vertical-rl). Cuerpo en una serif o sans sencilla, horizontal y sólida. Usa texto japonés real solo si es correcto y tiene sentido."
+    }
+  },
+  "motion": {
+    "en": "Calm, layered parallax of illustrated planes (waves, clouds, mountains) and slow looping waves; diagonal wipes between sections. Stop loops and parallax under prefers-reduced-motion.",
+    "es": "Parallax tranquilo de planos ilustrados (olas, nubes, montañas) y olas en bucle lento; barridos diagonales entre secciones. Detén los bucles y el parallax con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--ukiyoe-paper": "#f2e8d5",
+    "--ukiyoe-indigo": "#1f3a5f",
+    "--ukiyoe-blue": "#3e6e9c",
+    "--ukiyoe-vermilion": "#c8402e",
+    "--ukiyoe-ochre": "#d9a441",
+    "--ukiyoe-outline": "#1b1b1b",
+    "--ukiyoe-stroke-width": "2.5px"
+  },
+  "css_hints": [
+    "writing-mode: vertical-rl; /* cartouche labels */",
+    "border: 2px solid var(--ukiyoe-outline); background: var(--ukiyoe-paper); /* cartouche box */",
+    "SVG illustrations with stroke: var(--ukiyoe-outline); stroke-width: var(--ukiyoe-stroke-width); stroke-linejoin: round; and flat fills",
+    "background-image: url(washi-texture.png); background-blend-mode: multiply; /* paper grain, own or licensed asset */",
+    "linear-gradient(to bottom, var(--ukiyoe-indigo), transparent 40%) for a bokashi-style sky band",
+    "@media (prefers-reduced-motion: reduce) { animation: none; } for looping waves"
+  ],
+  "checklist": {
+    "en": [
+      "Fills are flat; outlines are dark and consistent",
+      "Motifs are original drawings or properly licensed (public-domain prints checked per museum)",
+      "Japanese text, if any, is correct and meaningful",
+      "Body text sits on plain paper tone with at least 4.5:1 contrast",
+      "Parallax and wave loops stop under prefers-reduced-motion",
+      "Illustrations have text alternatives or are marked decorative"
+    ],
+    "es": [
+      "Rellenos planos; contornos oscuros y coherentes",
+      "Motivos originales o con licencia adecuada (estampas de dominio público verificadas en cada museo)",
+      "El texto japonés, si lo hay, es correcto y tiene sentido",
+      "El texto corrido va sobre el tono papel con contraste de al menos 4.5:1",
+      "El parallax y los bucles de olas se detienen con prefers-reduced-motion",
+      "Las ilustraciones tienen texto alternativo o se marcan como decorativas"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "Mostly an illustration and art-direction style: SVG or raster art plus CSS for cartouches, vertical labels and paper texture. A procedural wave can be drawn on canvas. Museum collections such as the Art Institute of Chicago mark some prints CC0, but check each image.",
+      "es": "Es sobre todo un estilo de ilustración y dirección de arte: arte SVG o raster y CSS para cartelas, rótulos verticales y textura de papel. Una ola procedural puede dibujarse en canvas. Colecciones como la del Art Institute of Chicago marcan algunas estampas como CC0, pero revisa cada imagen."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "aa",
+    "notes": "Flat illustration and CSS are light; large layered raster art and canvas waves cost more. Keep text off busy art, give illustrations alt text, and stop parallax and loops under prefers-reduced-motion."
+  },
+  "prompt": {
+    "en": "Design a homepage inspired by ukiyo-e woodblock prints. Use flat fills with dark 2–3px outlines, a palette of indigo, mid blue, vermilion and ochre on a warm paper tone, and an original SVG hero of stylised waves, banded clouds and a distant mountain. Add a small cartouche with a vertical label and a red seal mark as ornament. Body text in a plain serif on the paper tone. Waves may loop slowly, but all motion stops under prefers-reduced-motion. Do not copy historical prints.",
+    "es": "Diseña una página de inicio inspirada en las estampas ukiyo-e. Usa rellenos planos con contornos oscuros de 2 a 3px, una paleta de índigo, azul medio, bermellón y ocre sobre un tono papel cálido, y una cabecera SVG original con olas estilizadas, nubes en franjas y una montaña lejana. Añade como ornamento una pequeña cartela con un rótulo vertical y un sello rojo. Cuerpo en una serif sencilla sobre el tono papel. Las olas pueden moverse en bucle lento, pero todo movimiento se detiene con prefers-reduced-motion. No copies estampas históricas."
+  },
+  "examples": [
+    {
+      "title": "Nazar Akanov, portfolio ('Ronin')",
+      "url": "https://nazarakanov.vercel.app/",
+      "type": "site",
+      "note": "Live personal portfolio: flat posterised colour fields, outlined illustration of a ronin on a tiled roof before a large moon, gold cloud bands, plum blossoms and vertical Japanese labels. The author's README calls it 'a short ukiyo-e anime film' in the 'Animatrix Program style', so it mixes ukiyo-e with anime. Code in Akanov-Kanta/portfolios (MIT); illustration asset licences not checked.",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Edward Zhu, personal website ('Endless Waves' banner)",
+      "url": "https://eddiezhu.dev/",
+      "type": "site",
+      "note": "Live personal site: the home banner is a procedurally generated ukiyo-e sea with a Fuji silhouette, banded clouds, a vertical cartouche and a red seal on a paper tone. Only the banner carries the style; the rest of the page is plain. Repo Zhu-E/personal-website has no licence file.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Under the Wave off Kanagawa (The Great Wave), Katsushika Hokusai (Art Institute of Chicago)",
+      "url": "https://www.artic.edu/artworks/24645",
+      "type": "artwork",
+      "note": "Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain.",
+      "license": null,
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["flat-design", "grain-noise-texture"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Ukiyo-e, Britannica",
+      "url": "https://www.britannica.com/art/ukiyo-e",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+    },
+    {
+      "title": "Under the Wave off Kanagawa, Art Institute of Chicago",
+      "url": "https://www.artic.edu/artworks/24645",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-04",
+      "note": "AIC API data is CC0; the description field is CC BY 4.0."
+    },
+    {
+      "title": "Ukiyo-e, Wikipedia (es)",
+      "url": "https://es.wikipedia.org/wiki/Ukiyo-e",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Supporting evidence only for the Spanish name."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry. No commercial or award-listed production site found after a search of Awwwards, CSS Design Awards, Japanese web design galleries, CodePen tags, GitHub and web search on 2026-11-04; the two live examples are personal portfolios. The main chat decides whether this meets the bar (fallback: collage)."
+  },
+  "status": "draft"
+}
