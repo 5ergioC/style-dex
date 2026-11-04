@@ -1,112 +1,174 @@
 {
   "slug": "neumorphism",
   "name": {
-    "en": "Neumorphism"
+    "en": "Neumorphism",
+    "es": "neumorfismo"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["Neuomorphism", "New skeuomorphism", "Soft UI"],
+    "es": ["neumorphism"]
   },
-  "kinds": [
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["soft", "monochrome", "shadow", "embossed", "minimal", "2020s", "css", "low-contrast"],
   "summary": {
-    "en": "Neumorphism: Soft UI, embossed, debossed, convex, concave, light source."
+    "en": "Monochrome soft interfaces where elements look extruded from, or pressed into, a background of the same colour. The depth comes only from a pair of shadows, one light and one dark, so contrast is low by design.",
+    "es": "Interfaces suaves y monocromas donde los elementos parecen extruidos del fondo, o hundidos en él, que es del mismo color. La profundidad sale solo de un par de sombras, una clara y una oscura, así que el contraste es bajo por diseño."
   },
   "traits": {
     "en": [
-      "Soft UI",
-      "embossed",
-      "debossed",
-      "convex",
-      "concave",
-      "light source",
-      "subtle depth",
-      "rounded (12-16px)",
-      "monochromatic"
+      "Element and background share one colour; there are no borders and no distinct card fill",
+      "Two shadows from one light source: a light one on the top-left and a dark one on the bottom-right",
+      "Raised (outer shadows) and pressed (inset shadows) states, often used for toggles and buttons",
+      "Soft, rounded corners and generous padding",
+      "One accent colour at most, used for icons or active states"
+    ],
+    "es": [
+      "El elemento y el fondo comparten un mismo color; no hay bordes ni relleno de tarjeta distinto",
+      "Dos sombras desde una misma fuente de luz: una clara arriba a la izquierda y una oscura abajo a la derecha",
+      "Estados en relieve (sombras exteriores) y hundidos (sombras interiores), habituales en interruptores y botones",
+      "Esquinas suaves y redondeadas, con relleno generoso",
+      "Como mucho un color de acento, para iconos o estados activos"
     ]
   },
   "origin": {
-    "era": "2020s Modern"
+    "era": "Dribbble and Instagram UI trend, late 2019",
+    "year_start": 2019,
+    "notes": {
+      "en": "Michał Malewicz's 'Neumorphism in user interfaces' (UX Collective, 2019-12-17) says a commenter, Jason Kelley, called the 'New skeuomorphism' trend 'Neuomorphism' and that he dropped the 'o'. Wikipedia spells the name 'Jason Kelly' and traces many of the ideas to a Dribbble banking-app shot by Alexander Plyuto (not opened). NN/g says it never became mainstream because of low contrast and unclear clickability. 2026 trend reports (Figma, DesignRush) list it again as a revival; Fireart uses 'Soft UI (or Neumorphism)' as a synonym. 'Neomorphism' appears in no opened source. Spanish 'neumorfismo' is sourced (KeepCoding, es.wikipedia)."
+    }
   },
   "use_when": {
     "en": [
-      "Health/wellness apps",
-      "meditation platforms",
-      "fitness trackers",
-      "minimal interaction UIs"
+      "Small, focused interfaces with few controls: a music player, a smart-home panel, a calculator, a timer",
+      "Decorative showcases or concept work where tactility matters more than speed of use",
+      "Isolated components (a toggle, a dial) within an otherwise conventional, high-contrast UI"
+    ],
+    "es": [
+      "Interfaces pequeñas y enfocadas con pocos controles: un reproductor, un panel domótico, una calculadora, un temporizador",
+      "Escaparates decorativos o trabajos de concepto donde la tactilidad importa más que la rapidez de uso",
+      "Componentes aislados (un interruptor, un dial) dentro de una interfaz convencional de alto contraste"
     ]
   },
   "avoid_when": {
     "en": [
-      "Complex apps",
-      "critical accessibility",
-      "data-heavy dashboards",
-      "high-contrast required"
+      "Products that must meet WCAG contrast for controls and focus states",
+      "Complex apps, forms and dashboards, where users must tell buttons from surfaces quickly",
+      "Dark or saturated backgrounds, where the paired shadows stop reading",
+      "Users with low vision or screens in bright light"
+    ],
+    "es": [
+      "Productos que deben cumplir el contraste WCAG en controles y estados de foco",
+      "Apps complejas, formularios y dashboards, donde hay que distinguir rápido botones de superficies",
+      "Fondos oscuros o saturados, donde el par de sombras deja de leerse",
+      "Usuarios con baja visión o pantallas con mucha luz"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Light pastels: Soft Blue #C8E0F4, Soft Pink #F5E0E8, Soft Grey #E8E8E8. Secondary: Tints/shades (±30%), gradient subtlety, color harmony."
+      "en": "One light, slightly tinted neutral for both background and elements (soft grey, pale blue, pale pink). Derive the light shadow by lightening it toward white and the dark shadow by darkening it about 15-25%. Add a single saturated accent for state and icons, and use dark text for labels.",
+      "es": "Un único neutro claro ligeramente teñido para fondo y elementos (gris suave, azul pálido, rosa pálido). La sombra clara se obtiene aclarándolo hacia el blanco y la oscura oscureciéndolo un 15-25 % aproximadamente. Añade un solo acento saturado para estados e iconos, y usa texto oscuro en las etiquetas."
     },
-    "swatches": [
-      "#C8E0F4",
-      "#E8E8E8",
-      "#F5E0E8"
-    ]
+    "swatches": ["#E0E5EC", "#FFFFFF", "#A3B1C6", "#31344B"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Rounded or geometric sans-serif in medium weight, dark grey rather than pure black. Since the surfaces are low contrast, the text has to carry the hierarchy; do not make it light grey.",
+      "es": "Sans serif redondeada o geométrica de peso medio, en gris oscuro en lugar de negro puro. Como las superficies tienen poco contraste, el texto debe sostener la jerarquía; no lo pongas en gris claro."
+    }
   },
   "motion": {
-    "en": "Soft box-shadow (multiple: -5px -5px 15px, 5px 5px 15px), smooth press (150ms), inner subtle shadow"
+    "en": "Press feedback: on active, swap outer shadows for inset shadows over about 150ms so the element sinks into the surface. Little else moves.",
+    "es": "Respuesta al pulsar: en el estado activo, cambia las sombras exteriores por sombras interiores en unos 150 ms para que el elemento se hunda en la superficie. Poco más se mueve."
   },
   "tokens": {
-    "--border-radius": "14px",
-    "--shadow-soft-1": "-5px -5px 15px",
-    "--shadow-soft-2": "5px 5px 15px",
-    "--color-light": "#F5F5F5",
-    "--color-primary": "single pastel"
+    "--neu-bg": "#e0e5ec",
+    "--neu-light": "#ffffff",
+    "--neu-dark": "#a3b1c6",
+    "--neu-distance": "9px",
+    "--neu-blur": "16px",
+    "--neu-radius": "16px",
+    "--neu-shadow-raised": "9px 9px 16px #a3b1c6, -9px -9px 16px #ffffff",
+    "--neu-shadow-pressed": "inset 6px 6px 10px #a3b1c6, inset -6px -6px 10px #ffffff",
+    "--neu-text": "#31344b",
+    "--neu-accent": "#4a6cf7",
+    "--neu-press-duration": "150ms"
   },
   "css_hints": [
-    "border-radius: 12-16px",
-    "box-shadow: -5px -5px 15px rgba(0",
-    "0",
-    "0",
-    "0.1)",
-    "5px 5px 15px rgba(255",
-    "255",
-    "255",
-    "0.8)",
-    "background: linear-gradient(145deg",
-    "color1",
-    "color2)",
-    "transform: scale on press"
+    "background: var(--neu-bg); (the same colour on the page and the element)",
+    "border-radius: var(--neu-radius);",
+    "box-shadow: var(--neu-shadow-raised);",
+    ".neu:active, .neu[aria-pressed=\"true\"] { box-shadow: var(--neu-shadow-pressed); }",
+    "transition: box-shadow var(--neu-press-duration) ease-out;",
+    "Convex variant: background: linear-gradient(145deg, #f0f5fc, #cacfd5); concave: reverse the gradient direction.",
+    "Add a visible focus ring, for example outline: 2px solid var(--neu-accent); outline-offset: 3px; since the shadows alone do not show focus.",
+    "Keep a non-shadow cue for buttons (an icon, accent text or a subtle border) so they read as clickable."
   ],
   "checklist": {
     "en": [
-      "Rounded corners 12-16px consistent",
-      "Multiple shadow layers (2-3)",
-      "Pastel color verified",
-      "Monochromatic palette checked",
-      "Press animation smooth 150ms"
+      "Element and background are the same colour",
+      "Light and dark shadows come from one consistent light direction",
+      "Pressed state uses inset shadows",
+      "Text has at least 4.5:1 contrast against the surface",
+      "Interactive elements have a cue beyond shadow (icon, accent, border)",
+      "Focus is clearly visible"
+    ],
+    "es": [
+      "El elemento y el fondo son del mismo color",
+      "Las sombras clara y oscura vienen de una misma dirección de luz",
+      "El estado pulsado usa sombras interiores",
+      "El texto tiene un contraste de al menos 4.5:1 con la superficie",
+      "Los elementos interactivos tienen una señal además de la sombra (icono, acento, borde)",
+      "El foco se ve con claridad"
     ]
   },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Neumorphism UI (Themesberg)",
+        "url": "https://github.com/themesberg/neumorphism-ui",
+        "license": "MIT"
+      },
+      {
+        "name": "Neumorphism.io CSS shadow generator",
+        "url": "https://github.com/adamgiebl/neumorphism",
+        "license": "BSD-3-Clause"
+      }
+    ],
+    "notes": {
+      "en": "Plain CSS: two box-shadows (outer for raised, inset for pressed) on an element whose background matches the page. No images or JavaScript needed.",
+      "es": "CSS sencillo: dos box-shadow (exteriores para el relieve, interiores para lo hundido) sobre un elemento cuyo fondo coincide con la página. Sin imágenes ni JavaScript."
+    }
+  },
   "ratings": {
-    "complexity": "medium",
-    "performance": "good",
-    "notes": "Source values: performance '⚡ Good', accessibility '⚠ Low contrast', mobile '✓ Good'."
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "risky",
+    "notes": "Two shadows are cheap to render. NN/g notes low contrast hurts accessibility and makes it hard to tell what is clickable; the style needs added cues to pass WCAG."
   },
   "prompt": {
-    "en": "Create a neumorphic UI with soft 3D effects. Use light pastels, rounded corners (12-16px), subtle soft shadows (multiple layers), no hard lines, monochromatic color scheme with light/dark variations. Embossed/debossed effect on interactive elements."
+    "en": "Design the interface in neumorphism (soft UI). Use one pale neutral, such as #e0e5ec, for both the page and every element, with no borders. Give raised elements two shadows from a single top-left light: a white one up and left, a darker tint of the base down and right. Pressed or active states switch to inset shadows over about 150ms. Use rounded corners around 16px, generous padding, dark grey text in a rounded sans-serif and one accent colour for icons and active states. Keep it accessible: 4.5:1 text contrast, a visible focus ring and a non-shadow cue on every button.",
+    "es": "Diseña la interfaz en neumorfismo (soft UI). Usa un único neutro pálido, como #e0e5ec, para la página y todos los elementos, sin bordes. A los elementos en relieve dales dos sombras desde una luz arriba a la izquierda: una blanca hacia arriba y a la izquierda, y un tono más oscuro de la base hacia abajo y a la derecha. Los estados pulsados o activos pasan a sombras interiores en unos 150 ms. Usa esquinas redondeadas de unos 16 px, relleno generoso, texto gris oscuro en una sans serif redondeada y un solo color de acento para iconos y estados activos. Mantenlo accesible: contraste de texto 4.5:1, anillo de foco visible y una señal que no sea sombra en cada botón."
   },
-  "examples": [],
-  "related": [
-    "skeuomorphism",
-    "claymorphism",
-    "flat-design"
+  "examples": [
+    {
+      "title": "Neumorphism UI demo (Themesberg)",
+      "url": "https://demo.themesberg.com/neumorphism-ui/",
+      "type": "site",
+      "note": "Live UI kit: the whole page shares one pale grey-blue, and the logo tile, nav buttons and Download button are raised with paired light and dark shadows. Source repo is MIT.",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Neumorphism.io CSS shadow generator (Adam Giebl)",
+      "url": "https://neumorphism.io/",
+      "type": "site",
+      "note": "A soft square extruded from a grey page, with sliders for size, distance, intensity and blur and four shape presets; the control panel is neumorphic too. Source repo is BSD-3-Clause.",
+      "license": "BSD-3-Clause",
+      "checked_at": "2026-11-04"
+    }
   ],
-  "derived_from": [
-    "skeuomorphism"
-  ],
+  "related": ["skeuomorphism", "claymorphism", "glassmorphism", "flat-design"],
+  "derived_from": ["skeuomorphism"],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",
@@ -114,12 +176,74 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Neumorphism in user interfaces (UX Collective, Michal Malewicz, 2019-12-17)",
+      "url": "https://uxdesign.cc/neumorphism-in-user-interfaces-b47cef3bf3a6",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Skeuomorphism (NN/g, Megan Chan, 2024-03-15)",
+      "url": "https://www.nngroup.com/articles/skeuomorphism/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "themesberg/neumorphism-ui (GitHub)",
+      "url": "https://github.com/themesberg/neumorphism-ui",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "adamgiebl/neumorphism (GitHub)",
+      "url": "https://github.com/adamgiebl/neumorphism",
+      "type": "repo",
+      "license": "BSD-3-Clause",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Top Web design trends for 2026 (Figma resource library)",
+      "url": "https://www.figma.com/resource-library/web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "17 Web Design Trends for 2026 (DesignRush, Nicole Causapin, modified 2026-10-20)",
+      "url": "https://www.designrush.com/agency/website-design-development/trends/web-design-trends",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "The best web design trends (Fireart Studio, Kostia Varhatiuk, 2026-04-21)",
+      "url": "https://fireart.studio/blog/the-best-web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "¿Qué es el neumorfismo? (KeepCoding, Lucía Gómez Salgado, 2022-04-04)",
+      "url": "https://keepcoding.io/blog/que-es-neumorfismo/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Neumorphism - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Neumorphism",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Neumorfismo - Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Neumorfismo",
+      "type": "other",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints (the seed's CSV-split hints were rebuilt)."
   },
   "status": "draft"
 }

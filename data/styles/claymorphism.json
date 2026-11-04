@@ -1,112 +1,168 @@
 {
   "slug": "claymorphism",
   "name": {
-    "en": "Claymorphism"
+    "en": "Claymorphism",
+    "es": "claymorfismo"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["fluffy 3D", "Neumorphism 2.0", "clay UI"],
+    "es": ["claymorphism"]
   },
-  "kinds": [
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["soft", "3d", "playful", "rounded", "colorful", "friendly", "2020s", "css"],
   "summary": {
-    "en": "Claymorphism: Soft 3D, chunky, playful, toy-like, bubbly, thick borders (3-4px)."
+    "en": "Soft, inflated shapes that look like modelling clay or puffy plastic: very rounded, bright, and lit from inside by two inner shadows, then lifted off the page by one large outer shadow. It is friendlier and more colourful than neumorphism.",
+    "es": "Formas blandas e infladas que parecen plastilina o plástico mullido: muy redondeadas, de colores vivos, iluminadas desde dentro por dos sombras interiores y separadas de la página por una gran sombra exterior. Es más amable y colorido que el neumorfismo."
   },
   "traits": {
     "en": [
-      "Soft 3D",
-      "chunky",
-      "playful",
-      "toy-like",
-      "bubbly",
-      "thick borders (3-4px)",
-      "double shadows",
-      "rounded (16-24px)"
+      "Two inner shadows: a lighter one at the top-left and a darker one at the bottom-right, giving a puffed surface",
+      "One larger, soft outer shadow, often offset sideways, that lifts the element off the background",
+      "Very large corner radii, so cards and buttons look inflated",
+      "Bright, friendly fills (pastel or saturated), each element its own colour rather than one shared tone",
+      "Often paired with soft 3D illustrations or icons in the same clay look"
+    ],
+    "es": [
+      "Dos sombras interiores: una más clara arriba a la izquierda y otra más oscura abajo a la derecha, que dan una superficie inflada",
+      "Una sombra exterior más grande y suave, a menudo desplazada en horizontal, que despega el elemento del fondo",
+      "Radios de esquina muy grandes, para que tarjetas y botones parezcan inflados",
+      "Rellenos alegres (pastel o saturados), cada elemento con su color en lugar de un tono compartido",
+      "Suele combinarse con ilustraciones o iconos 3D suaves con el mismo aspecto de arcilla"
     ]
   },
   "origin": {
-    "era": "2020s Modern"
+    "era": "Post-neumorphism UI trend, early 2020s",
+    "notes": {
+      "en": "Michał Malewicz (HYPE4, undated) presents it under 'Neumorphism 2.0?' as an inflated evolution of neumorphism, says he calls it 'fluffy 3d', and does not claim to have coined 'Claymorphism'. He credits Pitch with popularising the look and names Amrit Pal Singh, Sam Briskar and Icons8 as others exploring it. He also says the organic, bulging shapes were not yet fully possible in pure CSS; rounded-rectangle versions are. No verified start year. Spanish 'claymorfismo' has one passing mention (KeepCoding); es name is a draft."
+    }
   },
   "use_when": {
     "en": [
-      "Educational apps",
-      "children's apps",
-      "SaaS platforms",
-      "creative tools",
-      "fun-focused",
-      "onboarding",
-      "casual games"
+      "Children's, education and onboarding products",
+      "Playful consumer apps, casual games and creative tools",
+      "Marketing pages that pair UI with soft 3D illustration",
+      "Empty states, rewards and celebratory moments inside a calmer UI"
+    ],
+    "es": [
+      "Productos infantiles, educativos y de onboarding",
+      "Apps de consumo lúdicas, juegos casuales y herramientas creativas",
+      "Páginas de marketing que combinan interfaz con ilustración 3D suave",
+      "Estados vacíos, recompensas y momentos de celebración dentro de una interfaz más sobria"
     ]
   },
   "avoid_when": {
     "en": [
-      "Formal corporate",
-      "professional services",
-      "data-critical",
-      "serious/medical",
-      "legal apps",
-      "finance"
+      "Serious or regulated contexts: finance, legal, health, government",
+      "Dense data, tables and long text",
+      "Interfaces that need a precise, technical tone",
+      "Many stacked clay elements, which make the page feel heavy and toy-like"
+    ],
+    "es": [
+      "Contextos serios o regulados: finanzas, legal, salud, administración pública",
+      "Datos densos, tablas y textos largos",
+      "Interfaces que necesitan un tono preciso y técnico",
+      "Muchos elementos de arcilla apilados, que vuelven la página pesada y de juguete"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Pastel: Soft Peach #FDBCB4, Baby Blue #ADD8E6, Mint #98FF98, Lilac #E6E6FA, light BG. Secondary: Soft gradients (pastel-to-pastel), light/dark variations (20-30%), gradient subtle."
+      "en": "Light, airy background (pale blue, cream or white) with bright, friendly element colours: soft blue, peach, mint, lilac, sunny yellow. Each card can take its own hue. Inner shadows are lighter and darker versions of the element's own colour; the outer shadow is a soft, slightly tinted dark.",
+      "es": "Fondo claro y aireado (azul pálido, crema o blanco) con elementos de colores alegres: azul suave, melocotón, menta, lila, amarillo soleado. Cada tarjeta puede tener su propio tono. Las sombras interiores son versiones más claras y más oscuras del color del elemento; la exterior es un oscuro suave y algo teñido."
     },
-    "swatches": [
-      "#98FF98",
-      "#ADD8E6",
-      "#E6E6FA",
-      "#FDBCB4"
-    ]
+    "swatches": ["#EAF2FF", "#7FB2FF", "#FDBCB4", "#98E8C1", "#C9B6FF"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Rounded, bold, friendly sans-serif for headlines; a plain rounded or humanist sans for body text. Heavy weights suit the chunky shapes.",
+      "es": "Sans serif redondeada, gruesa y amable para titulares; una sans redondeada o humanista sencilla para el texto. Los pesos gruesos van bien con las formas robustas."
+    }
   },
   "motion": {
-    "en": "Inner+outer shadows (subtle, no hard lines), soft press (200ms ease-out), fluffy elements, smooth transitions"
+    "en": "Squishy and bouncy: on press, scale down slightly (to about 0.96) and soften the outer shadow; on release, spring back with a little overshoot over 200-300ms. Respect prefers-reduced-motion.",
+    "es": "Blando y elástico: al pulsar, reduce un poco la escala (a 0,96 aprox.) y suaviza la sombra exterior; al soltar, vuelve con un pequeño rebote en 200-300 ms. Respeta prefers-reduced-motion."
   },
   "tokens": {
-    "--border-radius": "20px",
-    "--border-width": "3-4px",
-    "--shadow-inner": "inset -2px -2px 8px",
-    "--shadow-outer": "4px 4px 8px",
-    "--color-palette": "pastels",
-    "--animation": "bounce"
+    "--clay-bg": "#eaf2ff",
+    "--clay-surface": "#7fb2ff",
+    "--clay-radius": "32px",
+    "--clay-shadow-outer": "12px 16px 32px rgba(40, 60, 120, 0.25)",
+    "--clay-shadow-inner-light": "inset 6px 6px 12px rgba(255, 255, 255, 0.55)",
+    "--clay-shadow-inner-dark": "inset -6px -8px 14px rgba(0, 0, 0, 0.15)",
+    "--clay-text": "#1f2440",
+    "--clay-press-scale": "0.96",
+    "--clay-ease": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "--clay-duration": "250ms"
   },
   "css_hints": [
-    "border-radius: 16-24px",
-    "border: 3-4px solid",
-    "box-shadow: inset -2px -2px 8px",
-    "4px 4px 8px",
-    "background: pastel-gradient",
-    "animation: soft bounce (cubic-bezier 0.34",
-    "1.56)"
+    "background: var(--clay-surface);",
+    "border-radius: var(--clay-radius);",
+    "box-shadow: var(--clay-shadow-outer), var(--clay-shadow-inner-light), var(--clay-shadow-inner-dark);",
+    ".clay:active { transform: scale(var(--clay-press-scale)); }",
+    "transition: transform var(--clay-duration) var(--clay-ease), box-shadow var(--clay-duration) ease;",
+    "@media (prefers-reduced-motion: reduce) { .clay { transition: none; } }",
+    "For organic, bulging outlines use an SVG shape or a 3D render; CSS border-radius only gives inflated rounded rectangles.",
+    "Dark text on light clay colours, or white text only on the deepest fills, to keep 4.5:1."
   ],
   "checklist": {
     "en": [
-      "Border-radius 16-24px",
-      "Thick borders 3-4px",
-      "Double shadows (inner+outer)",
-      "Pastel colors used",
-      "Soft bounce animations",
-      "Playful interactions"
+      "Two inner shadows (light top-left, dark bottom-right) on each clay element",
+      "One soft outer shadow lifts it off the background",
+      "Corner radius is large enough to look inflated",
+      "Colours are bright and friendly, with text at 4.5:1",
+      "Press feedback squishes and springs back, off under reduced motion",
+      "Clay used for key elements, not every surface"
+    ],
+    "es": [
+      "Dos sombras interiores (clara arriba a la izquierda, oscura abajo a la derecha) en cada elemento de arcilla",
+      "Una sombra exterior suave lo despega del fondo",
+      "El radio de esquina es lo bastante grande para parecer inflado",
+      "Colores alegres, con texto a 4.5:1",
+      "Al pulsar se aplasta y rebota, y se desactiva con movimiento reducido",
+      "Arcilla en los elementos clave, no en todas las superficies"
     ]
   },
+  "tech": {
+    "libraries": [
+      {
+        "name": "clay.css (Adrian Bece)",
+        "url": "https://github.com/codeAdrian/clay.css"
+      }
+    ],
+    "notes": {
+      "en": "CSS box-shadow lists (one outer, two inset) and large border-radius cover rounded-rectangle claymorphism. clay.css packages this as a utility class and SASS mixin with CSS variables; its repository declares no license, so link to it but do not copy it. Organic shapes and matching illustrations usually come from SVG or 3D tools.",
+      "es": "Listas de box-shadow en CSS (una exterior, dos interiores) y un border-radius grande bastan para el claymorfismo de rectángulos redondeados. clay.css lo empaqueta como clase de utilidad y mixin de SASS con variables CSS; su repositorio no declara licencia, así que se enlaza pero no se copia. Las formas orgánicas y las ilustraciones a juego suelen venir de SVG o herramientas 3D."
+    }
+  },
   "ratings": {
-    "complexity": "medium",
+    "complexity": "low",
     "performance": "good",
-    "notes": "Source values: performance '⚡ Good', accessibility '⚠ Ensure 4.5:1', mobile '✓ High'."
+    "accessibility": "needs-care",
+    "notes": "Three shadows per element are cheap unless used on many animated items. Unlike neumorphism, elements have their own colour, so contrast is achievable, but pastel fills with white text often fail 4.5:1."
   },
   "prompt": {
-    "en": "Design a playful, toy-like interface with soft 3D, chunky elements, bubbly aesthetic, rounded edges (16-24px), thick borders (3-4px), double shadows (inner + outer), pastel colors, smooth animations. Perfect for children's apps and creative tools."
+    "en": "Design the interface in claymorphism. On a pale blue or cream background, make cards and buttons look like soft inflated clay: large corner radius (about 32px), a bright friendly fill per element (soft blue, peach, mint, lilac), two inner shadows (lighter at the top-left, darker at the bottom-right) and one large soft outer shadow offset down and to the side. Use a rounded bold sans-serif for headings and keep text at 4.5:1 contrast. On press, squish the element to about 96% and spring it back with a slight overshoot; disable this for reduced motion. Use clay for key elements only.",
+    "es": "Diseña la interfaz en claymorfismo. Sobre un fondo azul pálido o crema, haz que tarjetas y botones parezcan arcilla blanda e inflada: radio de esquina grande (unos 32 px), un relleno alegre por elemento (azul suave, melocotón, menta, lila), dos sombras interiores (más clara arriba a la izquierda, más oscura abajo a la derecha) y una gran sombra exterior suave desplazada hacia abajo y hacia un lado. Usa una sans serif redondeada y gruesa en los titulares y mantén el texto con contraste 4.5:1. Al pulsar, aplasta el elemento hasta un 96 % y haz que rebote con un ligero exceso; desactívalo con movimiento reducido. Usa la arcilla solo en los elementos clave."
   },
-  "examples": [],
-  "related": [
-    "neumorphism",
-    "memphis-design"
+  "examples": [
+    {
+      "title": "Claymorphism CSS generator (HYPE4 / SquarePlanet)",
+      "url": "https://hype4.academy/tools/claymorphism-generator",
+      "type": "site",
+      "note": "Puffy, rounded translucent cards with a chart and a 3D hand and star icons on a pale blue page, with sliders for roundness, depth, opacity and blur. Site now brands itself SquarePlanet.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "clay.css demo page (Adrian Bece)",
+      "url": "https://codeadrian.github.io/clay.css/",
+      "type": "site",
+      "note": "Inflated coral and white cards with inner highlights and soft outer shadows, a chunky Get Started button and a 3D toy-like illustration on a yellow background. The repository declares no license.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
-  "derived_from": [
-    "neumorphism"
-  ],
+  "related": ["neumorphism", "glassmorphism", "skeuomorphism", "memphis-design", "webgl-3d-scene"],
+  "derived_from": ["neumorphism"],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",
@@ -114,12 +170,33 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Claymorphism in user interfaces (HYPE4 Academy, Michał Malewicz, undated)",
+      "url": "https://hype4.academy/articles/design/claymorphism-in-user-interfaces",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "codeAdrian/clay.css (GitHub)",
+      "url": "https://github.com/codeAdrian/clay.css",
+      "type": "repo",
+      "license": null,
+      "accessed_at": "2026-11-04",
+      "note": "No LICENSE file or license statement found."
+    },
+    {
+      "title": "¿Qué es el neumorfismo? (KeepCoding, Lucía Gómez Salgado, 2022-04-04)",
+      "url": "https://keepcoding.io/blog/que-es-neumorfismo/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Passing mention of 'claymorfismo'."
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints (the seed's CSV-split hints were rebuilt; its 3-4px thick borders were dropped because the opened source describes shadows, not borders)."
   },
   "status": "draft"
 }

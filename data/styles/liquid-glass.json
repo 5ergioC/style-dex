@@ -1,101 +1,173 @@
 {
   "slug": "liquid-glass",
   "name": {
-    "en": "Liquid Glass"
+    "en": "Liquid Glass",
+    "es": "Liquid Glass"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["Apple Liquid Glass", "iOS 26 design"],
+    "es": ["cristal líquido"]
   },
-  "kinds": [
-    "visual-style",
-    "effect"
-  ],
-  "tags": [],
+  "kinds": ["visual-style", "effect"],
+  "tags": ["glass", "translucent", "refraction", "apple", "2020s", "platform", "svg-filter", "premium"],
   "summary": {
-    "en": "Liquid Glass: Flowing glass, morphing, smooth transitions, fluid effects, translucent, animated blur."
+    "en": "Apple's 2025 design language, built on a translucent material that bends (refracts) and reflects what is behind it, shows bright specular edges, and adapts its tint to the content and to light or dark mode. Controls and navigation float on it as a separate layer above the content.",
+    "es": "El lenguaje de diseño de Apple de 2025, basado en un material translúcido que curva (refracta) y refleja lo que tiene detrás, muestra cantos con brillos especulares y adapta su tinte al contenido y al modo claro u oscuro. Los controles y la navegación flotan sobre él como una capa separada por encima del contenido."
   },
   "traits": {
     "en": [
-      "Flowing glass",
-      "morphing",
-      "smooth transitions",
-      "fluid effects",
-      "translucent",
-      "animated blur",
-      "iridescent",
-      "chromatic aberration"
+      "Lens-like refraction: the backdrop is distorted near the edges of each glass shape, not just blurred",
+      "Bright specular rim highlights that suggest thickness and light",
+      "Capsule and rounded shapes that float above content as their own layer (tab bars, toolbars, buttons)",
+      "Tint and opacity that adapt to the content beneath and to light or dark appearance, from clear to fully tinted",
+      "Fluid motion: shapes morph and merge as controls expand or collapse"
+    ],
+    "es": [
+      "Refracción como de lente: el fondo se deforma cerca de los bordes de cada forma de vidrio, no solo se difumina",
+      "Brillos especulares intensos en el canto que sugieren grosor y luz",
+      "Formas de cápsula y redondeadas que flotan sobre el contenido como capa propia (barras de pestañas, barras de herramientas, botones)",
+      "Tinte y opacidad que se adaptan al contenido de abajo y al modo claro u oscuro, de transparente a totalmente teñido",
+      "Movimiento fluido: las formas se transforman y se funden cuando los controles se expanden o se contraen"
     ]
   },
   "origin": {
-    "era": "2020s Modern"
+    "era": "Apple platform design language, introduced at WWDC 2025 (iOS 26 and siblings)",
+    "place": "Cupertino, United States (Apple)",
+    "year_start": 2025,
+    "notes": {
+      "en": "Apple Newsroom (2025-06-09) describes a translucent material that reflects and refracts its surroundings across iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 and tvOS 26, inspired by visionOS. In the iOS 27 era, apple.com/os announces 'more uniform refraction and improved contrast' and a slider 'from ultraclear to fully tinted', so the style is still evolving. The style lives in Apple's operating systems; on the web it is approximated. glass refraction shaders (WebGL) and glassmorphism (CSS blur) are separate entries. Apple's Spanish newsroom keeps the English name; 'cristal líquido' appears once on pauta.cl."
+    }
   },
   "use_when": {
     "en": [
-      "Premium SaaS",
-      "high-end e-commerce",
-      "creative platforms",
-      "branding experiences",
-      "luxury portfolios"
+      "Floating navigation, tab bars, toolbars and media controls over photos or video",
+      "Products that want to feel at home next to current Apple platforms",
+      "Showcase or premium interfaces where a single hero control can carry the effect",
+      "Prototyping app UI for iOS, iPadOS or macOS on the web"
+    ],
+    "es": [
+      "Navegación flotante, barras de pestañas, barras de herramientas y controles multimedia sobre fotos o vídeo",
+      "Productos que quieren sentirse coherentes con las plataformas actuales de Apple",
+      "Interfaces de escaparate o premium donde un único control protagonista lleve el efecto",
+      "Prototipos web de interfaces para iOS, iPadOS o macOS"
     ]
   },
   "avoid_when": {
     "en": [
-      "Performance-limited",
-      "critical accessibility",
-      "complex data",
-      "budget projects"
+      "Content-heavy layers (body text, tables); Apple uses the material for the control layer, not the content",
+      "Pages that must render well on low-end devices or in every browser",
+      "Interfaces with strict contrast requirements and uncontrolled backdrops",
+      "Brands that should not look like an Apple imitation"
+    ],
+    "es": [
+      "Capas con mucho contenido (texto, tablas); Apple usa el material para la capa de controles, no para el contenido",
+      "Páginas que deben verse bien en dispositivos modestos o en cualquier navegador",
+      "Interfaces con requisitos estrictos de contraste y fondos no controlados",
+      "Marcas que no deben parecer una imitación de Apple"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Vibrant iridescent (rainbow spectrum), translucent base with opacity shifts, gradient fluidity. Secondary: Chromatic aberration (Red-Cyan), iridescent oil-spill, fluid gradient blends, holographic effects."
+      "en": "The glass has almost no colour of its own: it borrows from the content behind it. Use rich photography or colourful content underneath, white or very light tints for the glass, and let accent colour live in icons and selected states. In dark mode the glass darkens and the highlights stay bright.",
+      "es": "El vidrio casi no tiene color propio: lo toma del contenido que hay detrás. Usa fotografía rica o contenido colorido debajo, tintes blancos o muy claros para el vidrio, y deja el color de acento en iconos y estados seleccionados. En modo oscuro el vidrio se oscurece y los brillos siguen claros."
     },
     "swatches": []
   },
+  "typography": {
+    "guidance": {
+      "en": "A system sans-serif (on Apple platforms, San Francisco), semibold for labels on glass so they hold up over moving content. Keep labels short; the glass is for controls.",
+      "es": "Una sans serif de sistema (en plataformas de Apple, San Francisco), seminegrita para las etiquetas sobre vidrio para que aguanten sobre contenido en movimiento. Etiquetas cortas; el vidrio es para controles."
+    }
+  },
   "motion": {
-    "en": "Morphing elements (SVG/CSS), fluid animations (400-600ms curves), dynamic blur (backdrop-filter), color transitions"
+    "en": "Fluid and physical: controls stretch, morph and merge when they open or change state, with spring-like easing, and highlights shift as content scrolls beneath. On the web, animate transform and opacity; keep filter changes small. Respect prefers-reduced-motion.",
+    "es": "Fluido y físico: los controles se estiran, se transforman y se funden al abrirse o cambiar de estado, con easing tipo muelle, y los brillos cambian cuando el contenido se desplaza debajo. En la web, anima transform y opacity; mantén pequeños los cambios de filtro. Respeta prefers-reduced-motion."
   },
   "tokens": {
-    "--morph-duration": "400-600ms",
-    "--blur-amount": "15px",
-    "--chromatic-aberration": "true",
-    "--iridescent": "true",
-    "--blend-mode": "screen",
-    "--smooth-transitions": "true"
+    "--lg-tint": "rgba(255, 255, 255, 0.12)",
+    "--lg-tint-dark": "rgba(20, 20, 24, 0.35)",
+    "--lg-blur": "2px",
+    "--lg-saturate": "180%",
+    "--lg-radius": "999px",
+    "--lg-rim": "inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.15)",
+    "--lg-shadow": "0 6px 24px rgba(0, 0, 0, 0.18)",
+    "--lg-refraction-scale": "40",
+    "--lg-ease": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+    "--lg-duration": "450ms"
   },
   "css_hints": [
-    "animation: morphing SVG paths (400-600ms)",
-    "backdrop-filter: blur + saturate",
-    "filter: hue-rotate + brightness",
-    "blend-mode: screen",
-    "background: iridescent gradient"
+    "background: var(--lg-tint);",
+    "backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturate));",
+    "Keep blur low: the look comes from refraction and highlights more than frosting.",
+    "box-shadow: var(--lg-rim), var(--lg-shadow);",
+    "border-radius: var(--lg-radius);",
+    "Refraction approximation: an SVG <filter> with feTurbulence or a displacement map image feeding feDisplacementMap, referenced as backdrop-filter: url(#lens); browser support for url() filters in backdrop-filter is limited [unverified per browser], so keep the blur fallback.",
+    "Add a specular sheen with a ::before pseudo-element: background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 40%); mix-blend-mode: screen; pointer-events: none;",
+    "transition: transform var(--lg-duration) var(--lg-ease), border-radius var(--lg-duration) var(--lg-ease);",
+    "@media (prefers-reduced-transparency: reduce) { .liquid-glass { background: var(--lg-tint-dark); backdrop-filter: none; } }",
+    "@media (prefers-reduced-motion: reduce) { .liquid-glass { transition: none; } }"
   ],
   "checklist": {
     "en": [
-      "Morphing animations 400-600ms",
-      "Chromatic aberration applied",
-      "Dynamic blur active",
-      "Iridescent gradients",
-      "Smooth color transitions",
-      "Premium feel achieved"
+      "Glass is used for the control layer, not for content",
+      "Backdrop shows bending near edges (or a clear fallback where refraction is unsupported)",
+      "Specular rim highlight present",
+      "Labels on glass stay legible over light and dark content",
+      "Reduced transparency and reduced motion are honoured",
+      "Effect tested in Safari and Firefox, not just Chrome"
+    ],
+    "es": [
+      "El vidrio se usa en la capa de controles, no en el contenido",
+      "El fondo se curva cerca de los bordes (o hay una alternativa clara donde no hay refracción)",
+      "Hay brillo especular en el canto",
+      "Las etiquetas sobre vidrio se leen sobre contenido claro y oscuro",
+      "Se respetan la transparencia reducida y el movimiento reducido",
+      "Efecto probado en Safari y Firefox, no solo en Chrome"
     ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "liquid-glass-js",
+        "url": "https://github.com/dashersw/liquid-glass-js",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Native on Apple platforms. On the web there is no standard refraction: CSS backdrop-filter gives blur and saturation, SVG displacement filters can bend the backdrop where browsers support url() filters in backdrop-filter (support is limited; [unverified] per browser), and WebGL libraries such as liquid-glass-js (Apple-inspired, MIT, created 2025-06-11) render refraction from a snapshot of the page (see the glass refraction shader census entry).",
+      "es": "Nativo en plataformas de Apple. En la web no hay refracción estándar: backdrop-filter de CSS da desenfoque y saturación, los filtros SVG de desplazamiento pueden curvar el fondo donde el navegador admite filtros url() en backdrop-filter (soporte limitado; [sin verificar] por navegador), y librerías WebGL como liquid-glass-js (inspirada en Apple, MIT, creada el 2025-06-11) dibujan la refracción a partir de una captura de la página (ver la entrada del censo sobre shaders de refracción)."
+    }
   },
   "ratings": {
     "complexity": "high",
     "performance": "moderate",
-    "notes": "Source values: performance '⚠ Moderate-Poor', accessibility '⚠ Text contrast', mobile '◐ Medium'."
+    "accessibility": "needs-care",
+    "notes": "A faithful web version needs SVG filters or WebGL, with uneven browser support and GPU cost. Apple itself has added contrast improvements and a tint slider, a sign that legibility over clear glass needs care."
   },
   "prompt": {
-    "en": "Create a premium liquid glass effect with morphing shapes, flowing animations, chromatic aberration, iridescent gradients, smooth 400-600ms transitions. Use SVG morphing for shape changes, dynamic blur, smooth color transitions creating a fluid, premium feel."
+    "en": "Design the controls in Apple's Liquid Glass style. Keep the content (photos, cards, text) as the base layer, and float the navigation, tab bar and key buttons above it as capsule-shaped glass: a very light white tint, little blur, strong saturation, a bright 1px inner rim highlight and a soft shadow. Where the browser allows, bend the backdrop near the edges with an SVG displacement filter; elsewhere fall back to a light blur. Animate controls with spring-like easing as they expand. Use a semibold system sans-serif for labels, keep them legible over both light and dark content, and honour reduced transparency and reduced motion.",
+    "es": "Diseña los controles en el estilo Liquid Glass de Apple. Deja el contenido (fotos, tarjetas, texto) como capa base y haz flotar encima la navegación, la barra de pestañas y los botones principales como vidrio en forma de cápsula: tinte blanco muy ligero, poco desenfoque, saturación alta, brillo interior claro de 1 px en el canto y una sombra suave. Donde el navegador lo permita, curva el fondo cerca de los bordes con un filtro SVG de desplazamiento; en los demás, usa un desenfoque ligero. Anima los controles con easing tipo muelle al expandirse. Usa una sans serif de sistema en seminegrita para las etiquetas, que se lean sobre contenido claro y oscuro, y respeta la transparencia reducida y el movimiento reducido."
   },
-  "examples": [],
-  "related": [
-    "glassmorphism"
+  "examples": [
+    {
+      "title": "Apple OS overview (apple.com/os)",
+      "url": "https://www.apple.com/os/",
+      "type": "site",
+      "note": "Device screenshots show the Liquid Glass control layer across iPhone, iPad and Mac; the 'Design refinements' text describes more uniform refraction, improved contrast and a slider from ultraclear to fully tinted. Page now leads with the iOS 27-era release.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Apple iOS page (apple.com/os/ios)",
+      "url": "https://www.apple.com/os/ios/",
+      "type": "site",
+      "note": "Describes the iOS 27 update to Liquid Glass (uniform refraction, improved contrast, tint slider) with interface imagery. The style is shown in OS screenshots, not built into the web page itself.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
-  "derived_from": [
-    "glassmorphism"
-  ],
+  "related": ["glassmorphism", "aurora-ui", "liquid-metal", "skeuomorphism", "webgl-3d-scene"],
+  "derived_from": ["glassmorphism"],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",
@@ -103,12 +175,61 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Apple introduces a delightful and elegant new software design (Apple Newsroom, 2025-06-09)",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Apple elevates the iPhone experience with iOS 26 (Apple Newsroom, 2025-06-09)",
+      "url": "https://www.apple.com/newsroom/2025/06/apple-elevates-the-iphone-experience-with-ios-26/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "OS - Top OS Features - Apple",
+      "url": "https://www.apple.com/os/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "dashersw/liquid-glass-js (GitHub)",
+      "url": "https://github.com/dashersw/liquid-glass-js",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "backdrop-filter (MDN Web Docs)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Apple presenta un fabuloso y elegante nuevo diseño de software (Apple Newsroom ES)",
+      "url": "https://www.apple.com/es/newsroom/2025/06/apple-introduces-a-delightful-and-elegant-new-software-design/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "¿Qué es el Liquid Glass? La nueva interfaz de Apple para iOS 26 (Pauta)",
+      "url": "https://www.pauta.cl/tendencias/2025/06/11/que-es-el-liquid-glass-la-nueva-interfaz-de-apple-para-ios-26.html",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Nuevo iOS 26: no es un simple rediseño (Applesfera)",
+      "url": "https://www.applesfera.com/apple-1/nuevo-ios-26-no-simple-rediseno-proyecto-que-lleva-tiempo-cocinandose-laboratorio-secreto",
+      "type": "article",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04) around Apple's sources: the seed's iridescent and chromatic-aberration traits were dropped because Apple's description does not support them."
   },
   "status": "draft"
 }

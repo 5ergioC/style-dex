@@ -1,103 +1,164 @@
 {
   "slug": "aurora-ui",
   "name": {
-    "en": "Aurora UI"
+    "en": "Aurora UI",
+    "es": "Aurora UI"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["aurora gradients", "aurora background", "mesh gradient background", "blurred gradient background"],
+    "es": ["interfaz aurora", "fondo aurora"]
   },
-  "kinds": [
-    "visual-style",
-    "effect"
-  ],
-  "tags": [],
+  "kinds": ["visual-style", "effect"],
+  "tags": ["gradient", "blur", "colorful", "atmospheric", "soft", "saas", "2020s", "css"],
   "summary": {
-    "en": "Aurora UI: Vibrant gradients, smooth blend, Northern Lights effect, mesh gradient, luminous, atmospheric."
+    "en": "Large, soft, blurred colour fields that blend into each other like an aurora, placed behind an otherwise clean and legible interface. The colour does the decorating; the layout and type stay calm.",
+    "es": "Grandes campos de color suaves y difuminados que se funden entre sí como una aurora boreal, detrás de una interfaz por lo demás limpia y legible. El color decora; la composición y la tipografía se mantienen tranquilas."
   },
   "traits": {
     "en": [
-      "Vibrant gradients",
-      "smooth blend",
-      "Northern Lights effect",
-      "mesh gradient",
-      "luminous",
-      "atmospheric",
-      "abstract"
+      "Two to four large colour blobs or radial gradients, heavily blurred so no edge is visible",
+      "Neighbouring hues (blue, violet, pink, teal) that melt into each other rather than hard complementary splits",
+      "Gradient lives in the background layer; cards, text and buttons sit on top in plain, readable surfaces",
+      "Generous empty space so the colour field reads as atmosphere, not as a pattern",
+      "Optional slow drift of the blobs, or a fine grain layer to hide gradient banding"
+    ],
+    "es": [
+      "Dos a cuatro manchas de color o degradados radiales grandes, tan difuminados que no se ve ningún borde",
+      "Tonos vecinos (azul, violeta, rosa, verde azulado) que se funden en lugar de cortes duros entre complementarios",
+      "El degradado vive en la capa de fondo; tarjetas, texto y botones van encima sobre superficies sencillas y legibles",
+      "Mucho espacio vacío para que el color se lea como atmósfera y no como patrón",
+      "Opcional: deriva lenta de las manchas o una capa de grano fino que oculta el bandeado del degradado"
     ]
   },
   "origin": {
-    "era": "2020s Modern"
+    "era": "2020s UI trend, named in early 2021",
+    "year_start": 2021,
+    "notes": {
+      "en": "Named in Michał Malewicz's article 'Aurora UI — new visual trend for 2021' (UX Collective metadata gives datePublished 2021-03-07; HYPE4 republished it). Neither version claims the coinage in so many words. Albert Walicki's tutorial of 2021-03-12 cites Stripe's header as an early user. daisyUI treats 'Mesh Gradient / Aurora UI' as descriptive labels rather than a documented movement and dates the look to the late-2010s gradient rebrand cycle. Overlaps shader-mesh-gradient, the WebGL technique that can produce the same look; Aurora UI here means the CSS blur look. es name unsourced (draft)."
+    }
   },
   "use_when": {
     "en": [
-      "Modern SaaS",
-      "creative agencies",
-      "branding",
-      "music platforms",
-      "lifestyle",
-      "premium products",
-      "hero sections"
+      "Landing pages and hero sections that need warmth without illustration",
+      "SaaS, AI and creative products that want a modern, soft brand feel",
+      "Backgrounds behind sign-up, pricing or splash screens with little text",
+      "Pairing with glass cards (glassmorphism) that need something colourful to blur"
+    ],
+    "es": [
+      "Landing pages y secciones hero que necesitan calidez sin ilustración",
+      "Productos SaaS, de IA o creativos que buscan una marca moderna y suave",
+      "Fondos detrás de registro, precios o pantallas de bienvenida con poco texto",
+      "Combinado con tarjetas de vidrio (glassmorphism) que necesitan algo colorido que difuminar"
     ]
   },
   "avoid_when": {
     "en": [
-      "Data-heavy dashboards",
-      "critical accessibility",
-      "content-heavy where distraction issues"
+      "Dense dashboards, tables and reading-heavy pages, where the colour distracts",
+      "Text placed directly on the gradient with no solid backing",
+      "Brands that need a sober or institutional tone",
+      "Low-power devices, if the blobs are animated with large blur filters"
+    ],
+    "es": [
+      "Dashboards densos, tablas y páginas de lectura larga, donde el color distrae",
+      "Texto colocado directamente sobre el degradado sin un fondo sólido",
+      "Marcas que necesitan un tono sobrio o institucional",
+      "Dispositivos de baja potencia, si las manchas se animan con filtros de desenfoque grandes"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Complementary: Blue-Orange, Purple-Yellow, Electric Blue #0080FF, Magenta #FF1493, Cyan #00FFFF. Secondary: Smooth transitions (Blue→Purple→Pink→Teal), iridescent effects, blend modes (screen, multiply)."
+      "en": "Three or four saturated but neighbouring hues (for example electric blue, violet, magenta, cyan) on a dark or very light base. Keep the base neutral so the blobs glow; keep UI surfaces near-white or near-black for contrast. Avoid mixing more than one warm and one cool family, or the blend turns muddy.",
+      "es": "Tres o cuatro tonos saturados pero vecinos (por ejemplo azul eléctrico, violeta, magenta, cian) sobre una base oscura o muy clara. Mantén la base neutra para que las manchas brillen, y las superficies de la interfaz casi blancas o casi negras para el contraste. No mezcles más de una familia cálida y una fría, o la fusión se ensucia."
     },
-    "swatches": [
-      "#0080FF",
-      "#00FFFF",
-      "#FF1493"
-    ]
+    "swatches": ["#0B0B1A", "#3D5AFE", "#8B5CF6", "#EC4899", "#22D3EE"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Clean geometric or grotesque sans-serif, medium to bold weight for headlines, in solid white or near-black. The type is the calm, sharp element against the soft background.",
+      "es": "Sans serif geométrica o grotesca limpia, peso medio a negrita en titulares, en blanco o casi negro sólido. La tipografía es el elemento nítido y tranquilo frente al fondo suave."
+    }
   },
   "motion": {
-    "en": "Large flowing CSS/SVG gradients, subtle 8-12s animations, depth via color layering, smooth morph"
+    "en": "Optional and slow: blobs drift or rotate over 10 to 30 seconds with transform only, on an infinite alternate loop. Disable under prefers-reduced-motion. Never animate the blur radius.",
+    "es": "Opcional y lento: las manchas se desplazan o giran en 10 a 30 segundos solo con transform, en bucle infinito alterno. Se desactiva con prefers-reduced-motion. Nunca animes el radio de desenfoque."
   },
   "tokens": {
-    "--gradient-colors": "complementary pairs",
-    "--animation-duration": "8-12s",
-    "--blend-mode": "screen",
-    "--color-saturation": "1.2",
-    "--effect": "iridescent",
-    "--loop-smooth": "true"
+    "--aurora-base": "#0b0b1a",
+    "--aurora-color-1": "#3d5afe",
+    "--aurora-color-2": "#8b5cf6",
+    "--aurora-color-3": "#ec4899",
+    "--aurora-color-4": "#22d3ee",
+    "--aurora-blur": "80px",
+    "--aurora-blob-size": "60vmax",
+    "--aurora-blob-opacity": "0.7",
+    "--aurora-drift-duration": "20s",
+    "--surface": "rgba(255, 255, 255, 0.92)",
+    "--text": "#0b0b1a"
   },
   "css_hints": [
-    "background: conic-gradient or radial-gradient with multiple stops",
-    "animation: @keyframes gradient (8-12s)",
-    "background-size: 200% 200%",
-    "filter: saturate(1.2)",
-    "blend-mode: screen or multiply"
+    "background-color: var(--aurora-base);",
+    "background-image: radial-gradient(circle at 20% 30%, var(--aurora-color-1), transparent 60%), radial-gradient(circle at 80% 20%, var(--aurora-color-2), transparent 55%), radial-gradient(circle at 60% 80%, var(--aurora-color-3), transparent 60%);",
+    "Blob variant: position: absolute; width: var(--aurora-blob-size); aspect-ratio: 1; border-radius: 50%; filter: blur(var(--aurora-blur)); opacity: var(--aurora-blob-opacity);",
+    "Wrap the blobs in a layer with position: fixed; inset: 0; overflow: hidden; z-index: -1; pointer-events: none; so they never cover content.",
+    "animation: aurora-drift var(--aurora-drift-duration) ease-in-out infinite alternate; with @keyframes that change only transform (translate, rotate).",
+    "@media (prefers-reduced-motion: reduce) { .aurora-blob { animation: none; } }",
+    "Add a faint noise overlay (an SVG feTurbulence image at low opacity) to hide banding in large gradients.",
+    "will-change: transform; on animated blobs only, and keep the blob count low."
   ],
   "checklist": {
     "en": [
-      "Mesh/flowing gradients applied",
-      "8-12s animation loop",
-      "Complementary colors used",
-      "Smooth color transitions",
-      "Iridescent effect subtle",
-      "Text contrast verified"
+      "Gradient sits in a background layer behind all content",
+      "No hard edges visible in the colour field",
+      "Hues are neighbours, not a muddy mix",
+      "Text sits on a solid or near-solid surface and passes 4.5:1",
+      "Motion, if any, is slow, transform-only and off under reduced motion",
+      "No visible banding at large sizes"
+    ],
+    "es": [
+      "El degradado está en una capa de fondo detrás de todo el contenido",
+      "No se ven bordes duros en el campo de color",
+      "Los tonos son vecinos, no una mezcla turbia",
+      "El texto va sobre una superficie sólida o casi sólida y cumple 4.5:1",
+      "El movimiento, si existe, es lento, solo con transform y se desactiva con movimiento reducido",
+      "Sin bandeado visible en tamaños grandes"
     ]
   },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Pure CSS: layered radial-gradient backgrounds, or blurred blob elements with filter: blur(). Walicki's tutorial shows both, plus a blurred-image variant. For a live, shader-driven version see shader-mesh-gradient.",
+      "es": "CSS puro: fondos con varias capas de radial-gradient, o elementos difuminados con filter: blur(). El tutorial de Walicki muestra ambas formas y una variante con imagen difuminada. Para una versión viva con shaders, ver shader-mesh-gradient."
+    }
+  },
   "ratings": {
-    "complexity": "medium",
+    "complexity": "low",
     "performance": "good",
-    "notes": "Source values: performance '⚠ Good', accessibility '⚠ Text contrast', mobile '✓ Good'."
+    "accessibility": "needs-care",
+    "notes": "Static gradients are cheap; large animated blur filters cost GPU time. Text placed directly on the colour field often fails contrast, so it needs solid backing."
   },
   "prompt": {
-    "en": "Create a vibrant gradient interface inspired by Northern Lights with mesh gradients, smooth color blends, flowing animations. Use complementary color pairs (blue-orange, purple-yellow), flowing background gradients, subtle continuous animations (8-12s loops), iridescent effects."
+    "en": "Build the page in Aurora UI style. Behind all content, place three or four very large, heavily blurred colour blobs in neighbouring hues (blue, violet, pink, cyan) on a dark neutral base, so they melt into a soft aurora with no visible edges. Keep the layout minimal with plenty of space. Put all text and controls on solid or near-solid surfaces in a clean sans-serif, with at least 4.5:1 contrast. If you animate the blobs, drift them slowly (about 20 seconds) using transform only, and turn the animation off for prefers-reduced-motion. Add a faint grain layer to avoid banding.",
+    "es": "Construye la página en estilo Aurora UI. Detrás de todo el contenido, coloca tres o cuatro manchas de color muy grandes y muy difuminadas, en tonos vecinos (azul, violeta, rosa, cian) sobre una base oscura neutra, para que se fundan en una aurora suave sin bordes visibles. Mantén una composición mínima con mucho espacio. Pon todo el texto y los controles sobre superficies sólidas o casi sólidas, en una sans serif limpia, con contraste de al menos 4.5:1. Si animas las manchas, desplázalas lentamente (unos 20 segundos) solo con transform y desactiva la animación con prefers-reduced-motion. Añade una capa de grano tenue para evitar el bandeado."
   },
-  "examples": [],
-  "related": [
-    "glassmorphism",
-    "vaporwave"
+  "examples": [
+    {
+      "title": "Stripe homepage",
+      "url": "https://stripe.com/",
+      "type": "site",
+      "note": "The hero has a large, soft, flowing multicolour gradient (orange, pink, violet, blue) behind a clean headline and buttons. It reads as ribbons more than round blurred blobs, the gradient-wave end of the style. Cited as an early Aurora UI user by Walicki (2021). Redirected to a localised page (stripe.com/es-us) when opened.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Aurora UI - how to create with CSS (Albert Walicki, DEV Community)",
+      "url": "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g",
+      "type": "article",
+      "note": "Tutorial dated 2021-03-12 that builds the look three ways: blurred absolutely positioned shapes, layered radial gradients and a blurred image, plus an animated version.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["glassmorphism", "shader-mesh-gradient", "grain-noise-texture", "liquid-glass", "vaporwave"],
   "derived_from": [],
   "sources": [
     {
@@ -106,12 +167,38 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Aurora UI — new visual trend for 2021 (UX Collective, Michal Malewicz)",
+      "url": "https://uxdesign.cc/aurora-ui-new-visual-trend-for-2021-c763a7daa7e2",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "datePublished 2021-03-07 per page metadata; body member-only."
+    },
+    {
+      "title": "Aurora UI — new visual trend for 2021 (HYPE4 Academy, Michał Malewicz)",
+      "url": "https://hype4.academy/articles/design/aurora-ui-new-visual-trend-for-2021",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Aurora UI - how to create with CSS (Albert Walicki, DEV Community, 2021-03-12)",
+      "url": "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Mesh Gradient / Aurora UI (daisyUI design trends)",
+      "url": "https://trends.daisyui.com/trend/mesh-gradient-aurora-ui/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Calls the names descriptive labels; no license stated on the page."
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints."
   },
   "status": "draft"
 }
