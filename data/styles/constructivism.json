@@ -5,11 +5,36 @@
     "es": "Constructivismo"
   },
   "aliases": {
-    "en": ["Russian Constructivism", "Soviet Constructivism", "Constructivist design"],
-    "es": ["constructivismo ruso", "diseño constructivista"]
+    "en": [
+      "Russian Constructivism",
+      "Soviet Constructivism",
+      "Constructivist design"
+    ],
+    "es": [
+      "constructivismo ruso",
+      "diseño constructivista"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["bold", "poster", "diagonal", "red-black", "1920s", "avant-garde", "condensed-type", "photomontage", "high-contrast"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "bold",
+    "poster",
+    "diagonal",
+    "red-black",
+    "1920s",
+    "avant-garde",
+    "condensed-type",
+    "photomontage",
+    "high-contrast"
+  ],
+  "moods": [
+    "bold",
+    "energetic",
+    "serious"
+  ],
   "summary": {
     "en": "Constructivism on the web borrows the avant-garde poster: dynamic diagonals, heavy condensed sans-serif capitals, a hard red, black and off-white palette, wedges and bars as structure, and black-and-white photomontage.",
     "es": "El constructivismo en la web toma el cartel de vanguardia: diagonales dinámicas, mayúsculas sans serif condensadas y pesadas, una paleta dura de rojo, negro y blanco roto, cuñas y barras como estructura, y fotomontaje en blanco y negro."
@@ -71,7 +96,12 @@
       "en": "Red and black carry almost all of the colour, on off-white or kraft-paper cream. Photographs go black-and-white or red duotone. No other hues.",
       "es": "El rojo y el negro llevan casi todo el color, sobre blanco roto o crema de papel kraft. Las fotos van en blanco y negro o en duotono rojo. Ningún otro tono."
     },
-    "swatches": ["#F1E9DA", "#111111", "#D52B1E", "#8C1C13"]
+    "swatches": [
+      "#F1E9DA",
+      "#111111",
+      "#D52B1E",
+      "#8C1C13"
+    ]
   },
   "typography": {
     "guidance": {
@@ -152,7 +182,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["bauhaus", "de-stijl", "brutalism"],
+  "related": [
+    "bauhaus",
+    "de-stijl",
+    "brutalism"
+  ],
   "derived_from": [],
   "sources": [
     {

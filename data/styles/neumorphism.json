@@ -5,11 +5,31 @@
     "es": "neumorfismo"
   },
   "aliases": {
-    "en": ["Neuomorphism", "New skeuomorphism", "Soft UI"],
-    "es": ["neumorphism"]
+    "en": [
+      "Neuomorphism",
+      "New skeuomorphism",
+      "Soft UI"
+    ],
+    "es": [
+      "neumorphism"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["soft", "monochrome", "shadow", "embossed", "minimal", "2020s", "css", "low-contrast"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "soft",
+    "monochrome",
+    "shadow",
+    "embossed",
+    "minimal",
+    "2020s",
+    "css",
+    "low-contrast"
+  ],
+  "moods": [
+    "calm"
+  ],
   "summary": {
     "en": "Monochrome soft interfaces where elements look extruded from, or pressed into, a background of the same colour. The depth comes only from a pair of shadows, one light and one dark, so contrast is low by design.",
     "es": "Interfaces suaves y monocromas donde los elementos parecen extruidos del fondo, o hundidos en él, que es del mismo color. La profundidad sale solo de un par de sombras, una clara y una oscura, así que el contraste es bajo por diseño."
@@ -68,7 +88,12 @@
       "en": "One light, slightly tinted neutral for both background and elements (soft grey, pale blue, pale pink). Derive the light shadow by lightening it toward white and the dark shadow by darkening it about 15-25%. Add a single saturated accent for state and icons, and use dark text for labels.",
       "es": "Un único neutro claro ligeramente teñido para fondo y elementos (gris suave, azul pálido, rosa pálido). La sombra clara se obtiene aclarándolo hacia el blanco y la oscura oscureciéndolo un 15-25 % aproximadamente. Añade un solo acento saturado para estados e iconos, y usa texto oscuro en las etiquetas."
     },
-    "swatches": ["#E0E5EC", "#FFFFFF", "#A3B1C6", "#31344B"]
+    "swatches": [
+      "#E0E5EC",
+      "#FFFFFF",
+      "#A3B1C6",
+      "#31344B"
+    ]
   },
   "typography": {
     "guidance": {
@@ -167,8 +192,15 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["skeuomorphism", "claymorphism", "glassmorphism", "flat-design"],
-  "derived_from": ["skeuomorphism"],
+  "related": [
+    "skeuomorphism",
+    "claymorphism",
+    "glassmorphism",
+    "flat-design"
+  ],
+  "derived_from": [
+    "skeuomorphism"
+  ],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",

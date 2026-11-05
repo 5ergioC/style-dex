@@ -5,11 +5,36 @@
     "es": "risografía"
   },
   "aliases": {
-    "en": ["riso print", "riso grain", "riso look", "risograph grain"],
-    "es": ["riso", "efecto de risografía"]
+    "en": [
+      "riso print",
+      "riso grain",
+      "riso look",
+      "risograph grain"
+    ],
+    "es": [
+      "riso",
+      "efecto de risografía"
+    ]
   },
-  "kinds": ["technique", "effect"],
-  "tags": ["print", "grain", "fluorescent", "indie", "zine", "playful", "css", "webgl"],
+  "kinds": [
+    "technique",
+    "effect"
+  ],
+  "tags": [
+    "print",
+    "grain",
+    "fluorescent",
+    "indie",
+    "zine",
+    "playful",
+    "css",
+    "webgl"
+  ],
+  "moods": [
+    "playful",
+    "warm",
+    "raw"
+  ],
   "summary": {
     "en": "Imitates stencil-duplicator prints: two or three flat spot colours (often fluorescent pink, blue and yellow) that overprint, slightly misregistered, with visible grain. On the web it is layered shapes with multiply blending, a small offset between colour layers and a noise texture, or a grain shader in WebGL.",
     "es": "Imita las impresiones de duplicadora por esténcil: dos o tres tintas planas (a menudo rosa fluorescente, azul y amarillo) que se sobreimprimen, un poco desregistradas y con grano visible. En la web son capas con fusión multiply, un pequeño desfase entre capas de color y una textura de ruido, o un shader de grano en WebGL."
@@ -69,7 +94,13 @@
       "en": "Limit to two or three spot inks on off-white or newsprint paper. Fluorescent pink with a mid blue is the most recognisable pair; yellow, teal or green are common third inks. Let overlaps create the extra colour (multiply) instead of adding a new swatch. The swatches below are screen approximations, not official ink values. Use a dark ink, not fluorescent, for text.",
       "es": "Limítate a dos o tres tintas planas sobre papel crudo o tipo periódico. El rosa fluorescente con un azul medio es la pareja más reconocible; amarillo, turquesa o verde son terceras tintas habituales. Deja que los cruces creen el color extra (multiply) en vez de añadir otra muestra. Las muestras son aproximaciones de pantalla, no valores oficiales de tinta. Usa una tinta oscura, no fluorescente, para el texto."
     },
-    "swatches": ["#FF48B0", "#0078BF", "#FFE800", "#F5F0E6", "#1A1A1A"]
+    "swatches": [
+      "#FF48B0",
+      "#0078BF",
+      "#FFE800",
+      "#F5F0E6",
+      "#1A1A1A"
+    ]
   },
   "typography": {
     "guidance": {
@@ -118,8 +149,16 @@
   },
   "tech": {
     "libraries": [
-      { "name": "Robpayot/risograph-grain-shader (Codrops tutorial code)", "url": "https://github.com/Robpayot/risograph-grain-shader", "license": "MIT" },
-      { "name": "three.js", "url": "https://github.com/mrdoob/three.js", "license": "MIT" }
+      {
+        "name": "Robpayot/risograph-grain-shader (Codrops tutorial code)",
+        "url": "https://github.com/Robpayot/risograph-grain-shader",
+        "license": "MIT"
+      },
+      {
+        "name": "three.js",
+        "url": "https://github.com/mrdoob/three.js",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "Flat illustration versions need only CSS blend modes plus an SVG or PNG grain. The 3D version in the Codrops tutorial uses a custom three.js ShaderMaterial that turns lighting into grain.",
@@ -154,7 +193,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["halftone", "grain-noise-texture", "pop-art"],
+  "related": [
+    "halftone",
+    "grain-noise-texture",
+    "pop-art"
+  ],
   "derived_from": [],
   "sources": [
     {

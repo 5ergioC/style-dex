@@ -5,11 +5,36 @@
     "es": "De Stijl"
   },
   "aliases": {
-    "en": ["Neo-plasticism", "Neoplasticism", "Mondrian style", "Mondrianism"],
-    "es": ["neoplasticismo", "estilo Mondrian"]
+    "en": [
+      "Neo-plasticism",
+      "Neoplasticism",
+      "Mondrian style",
+      "Mondrianism"
+    ],
+    "es": [
+      "neoplasticismo",
+      "estilo Mondrian"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["modernist", "geometric", "primary-colors", "grid", "bold", "1910s", "1920s", "css-grid", "asymmetric"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "modernist",
+    "geometric",
+    "primary-colors",
+    "grid",
+    "bold",
+    "1910s",
+    "1920s",
+    "css-grid",
+    "asymmetric"
+  ],
+  "moods": [
+    "bold",
+    "serious"
+  ],
   "summary": {
     "en": "De Stijl on the web is an asymmetric layout cut only by thick black horizontal and vertical lines into rectangles of white, grey and flat red, yellow and blue. CSS Grid with unequal tracks and black gaps or borders is the natural way to build it.",
     "es": "De Stijl en la web es una composición asimétrica dividida solo por gruesas líneas negras horizontales y verticales en rectángulos blancos, grises y de rojo, amarillo y azul planos. CSS Grid con pistas desiguales y huecos o bordes negros es la forma natural de construirla."
@@ -71,7 +96,14 @@
       "en": "White and off-white for most cells, black for the rules, and flat red, yellow and blue for two to four blocks. Light grey is allowed as a neutral. Keep colours unmixed and untinted.",
       "es": "Blanco y blanco roto en la mayoría de las celdas, negro para los filetes, y rojo, amarillo y azul planos en dos a cuatro bloques. Se admite gris claro como neutro. Colores sin mezclar ni matizar."
     },
-    "swatches": ["#FFFFFF", "#111111", "#E10600", "#FFD500", "#0047AB", "#DADADA"]
+    "swatches": [
+      "#FFFFFF",
+      "#111111",
+      "#E10600",
+      "#FFD500",
+      "#0047AB",
+      "#DADADA"
+    ]
   },
   "typography": {
     "guidance": {
@@ -155,7 +187,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["bauhaus", "minimalism-swiss", "constructivism"],
+  "related": [
+    "bauhaus",
+    "minimalism-swiss",
+    "constructivism"
+  ],
   "derived_from": [],
   "sources": [
     {

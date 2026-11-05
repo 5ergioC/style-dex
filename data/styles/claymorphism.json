@@ -5,11 +5,32 @@
     "es": "claymorfismo"
   },
   "aliases": {
-    "en": ["fluffy 3D", "Neumorphism 2.0", "clay UI"],
-    "es": ["claymorphism"]
+    "en": [
+      "fluffy 3D",
+      "Neumorphism 2.0",
+      "clay UI"
+    ],
+    "es": [
+      "claymorphism"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["soft", "3d", "playful", "rounded", "colorful", "friendly", "2020s", "css"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "soft",
+    "3d",
+    "playful",
+    "rounded",
+    "colorful",
+    "friendly",
+    "2020s",
+    "css"
+  ],
+  "moods": [
+    "playful",
+    "warm"
+  ],
   "summary": {
     "en": "Soft, inflated shapes that look like modelling clay or puffy plastic: very rounded, bright, and lit from inside by two inner shadows, then lifted off the page by one large outer shadow. It is friendlier and more colourful than neumorphism.",
     "es": "Formas blandas e infladas que parecen plastilina o plástico mullido: muy redondeadas, de colores vivos, iluminadas desde dentro por dos sombras interiores y separadas de la página por una gran sombra exterior. Es más amable y colorido que el neumorfismo."
@@ -69,7 +90,13 @@
       "en": "Light, airy background (pale blue, cream or white) with bright, friendly element colours: soft blue, peach, mint, lilac, sunny yellow. Each card can take its own hue. Inner shadows are lighter and darker versions of the element's own colour; the outer shadow is a soft, slightly tinted dark.",
       "es": "Fondo claro y aireado (azul pálido, crema o blanco) con elementos de colores alegres: azul suave, melocotón, menta, lila, amarillo soleado. Cada tarjeta puede tener su propio tono. Las sombras interiores son versiones más claras y más oscuras del color del elemento; la exterior es un oscuro suave y algo teñido."
     },
-    "swatches": ["#EAF2FF", "#7FB2FF", "#FDBCB4", "#98E8C1", "#C9B6FF"]
+    "swatches": [
+      "#EAF2FF",
+      "#7FB2FF",
+      "#FDBCB4",
+      "#98E8C1",
+      "#C9B6FF"
+    ]
   },
   "typography": {
     "guidance": {
@@ -161,8 +188,16 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["neumorphism", "glassmorphism", "skeuomorphism", "memphis-design", "webgl-3d-scene"],
-  "derived_from": ["neumorphism"],
+  "related": [
+    "neumorphism",
+    "glassmorphism",
+    "skeuomorphism",
+    "memphis-design",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [
+    "neumorphism"
+  ],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",

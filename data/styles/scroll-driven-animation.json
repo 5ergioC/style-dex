@@ -5,11 +5,38 @@
     "es": "animación guiada por el scroll"
   },
   "aliases": {
-    "en": ["scroll-linked animation", "scroll-triggered animation", "scroll-based animation", "scrubbed animation", "ScrollTrigger", "scroll timeline", "view timeline"],
-    "es": ["animación impulsada por el scroll", "animación ligada al scroll", "animación al hacer scroll"]
+    "en": [
+      "scroll-linked animation",
+      "scroll-triggered animation",
+      "scroll-based animation",
+      "scrubbed animation",
+      "ScrollTrigger",
+      "scroll timeline",
+      "view timeline"
+    ],
+    "es": [
+      "animación impulsada por el scroll",
+      "animación ligada al scroll",
+      "animación al hacer scroll"
+    ]
   },
-  "kinds": ["technique", "interaction"],
-  "tags": ["motion", "scroll", "css", "native", "storytelling", "2020s", "performance"],
+  "kinds": [
+    "technique",
+    "interaction"
+  ],
+  "tags": [
+    "motion",
+    "scroll",
+    "css",
+    "native",
+    "storytelling",
+    "2020s",
+    "performance"
+  ],
+  "moods": [
+    "technical",
+    "energetic"
+  ],
   "summary": {
     "en": "An animation whose progress follows the scroll position of a container, or an element's progress through the viewport, instead of time. Native CSS does it with animation-timeline: scroll() or view() and can run off the main thread; JavaScript libraries such as GSAP ScrollTrigger cover the same ground with more control.",
     "es": "Una animación cuyo avance sigue la posición de scroll de un contenedor, o el paso de un elemento por la ventana, en lugar del tiempo. El CSS nativo lo hace con animation-timeline: scroll() o view() y puede ejecutarse fuera del hilo principal; librerías JavaScript como GSAP ScrollTrigger cubren lo mismo con más control."
@@ -118,8 +145,15 @@
   },
   "tech": {
     "libraries": [
-      { "name": "scroll-timeline polyfill (flackr)", "url": "https://github.com/flackr/scroll-timeline", "license": "Apache-2.0" },
-      { "name": "GSAP ScrollTrigger", "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/" }
+      {
+        "name": "scroll-timeline polyfill (flackr)",
+        "url": "https://github.com/flackr/scroll-timeline",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "GSAP ScrollTrigger",
+        "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+      }
     ],
     "notes": {
       "en": "Browser support (read 2026-11-04): the Chrome for Developers article's support badges show Chrome 115, Edge 115, Firefox 159 and Safari 26; MDN's animation-timeline page marks it 'Baseline 2026, Newly available', since October 2026. Older browsers need the flackr/scroll-timeline polyfill or a JS library. MDN notes the animation shorthand resets animation-timeline, so declare the timeline after it. The JS APIs are ScrollTimeline and ViewTimeline, passed to element.animate().",
@@ -154,7 +188,9 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["webgl-3d-scene"],
+  "related": [
+    "webgl-3d-scene"
+  ],
   "derived_from": [],
   "sources": [
     {

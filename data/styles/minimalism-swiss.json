@@ -5,11 +5,35 @@
     "es": "Estilo tipográfico internacional"
   },
   "aliases": {
-    "en": ["International Typographic Style", "Swiss Design", "International Style"],
-    "es": ["Estilo suizo", "gráfica suiza"]
+    "en": [
+      "International Typographic Style",
+      "Swiss Design",
+      "International Style"
+    ],
+    "es": [
+      "Estilo suizo",
+      "gráfica suiza"
+    ]
   },
-  "kinds": ["visual-style", "art-movement"],
-  "tags": ["swiss", "modernist", "grid", "typographic", "1950s", "editorial", "monochrome", "css-only"],
+  "kinds": [
+    "visual-style",
+    "art-movement"
+  ],
+  "tags": [
+    "swiss",
+    "modernist",
+    "grid",
+    "typographic",
+    "1950s",
+    "editorial",
+    "monochrome",
+    "css-only"
+  ],
+  "moods": [
+    "serious",
+    "calm",
+    "elegant"
+  ],
   "summary": {
     "en": "The post-war graphic design movement from Switzerland and Germany, also called the International Typographic Style. On the web it means a strict typographic grid, flush-left sans-serif type, asymmetric layouts, generous white space and a hierarchy built from size and weight, with no ornament.",
     "es": "El movimiento de diseño gráfico de posguerra de Suiza y Alemania, también llamado estilo tipográfico internacional. En la web significa una retícula tipográfica estricta, texto sans serif alineado a la izquierda, composiciones asimétricas, mucho espacio en blanco y una jerarquía construida con tamaño y peso, sin ornamento."
@@ -73,7 +97,11 @@
       "en": "Mostly black and white (or off-white paper) with a single bold accent (red is a common choice); photography in black and white. Colour is used in flat blocks, never as gradients.",
       "es": "Sobre todo negro y blanco (o blanco roto tipo papel) con un único acento fuerte (el rojo es una elección habitual); fotografía en blanco y negro. El color se usa en bloques planos, nunca en degradados."
     },
-    "swatches": ["#000000", "#FFFFFF", "#E30613"]
+    "swatches": [
+      "#000000",
+      "#FFFFFF",
+      "#E30613"
+    ]
   },
   "typography": {
     "guidance": {
@@ -164,7 +192,13 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["bauhaus", "constructivism", "de-stijl", "flat-design", "bento-box-grid"],
+  "related": [
+    "bauhaus",
+    "constructivism",
+    "de-stijl",
+    "flat-design",
+    "bento-box-grid"
+  ],
   "derived_from": [],
   "sources": [
     {

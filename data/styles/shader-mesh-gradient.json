@@ -34,6 +34,10 @@
     "hero-background",
     "2020s"
   ],
+  "moods": [
+    "dreamy",
+    "futuristic"
+  ],
   "summary": {
     "en": "A soft background in which several colour spots blend into each other and drift, warp or swirl over time, drawn live on a canvas by a WebGL fragment shader instead of a static image. It is the moving cousin of the blurred aurora gradient and is mostly used behind hero sections.",
     "es": "Un fondo suave en el que varias manchas de color se funden y se desplazan, deforman o arremolinan con el tiempo, dibujado en vivo sobre un canvas por un fragment shader de WebGL en lugar de una imagen estática. Es el primo en movimiento del degradado aurora difuminado y se usa sobre todo detrás de los hero."

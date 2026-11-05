@@ -5,11 +5,38 @@
     "es": "Art déco"
   },
   "aliases": {
-    "en": ["Style Moderne", "Moderne", "Jazz Moderne", "Zigzag Moderne", "Deco"],
-    "es": ["art deco", "estilo déco"]
+    "en": [
+      "Style Moderne",
+      "Moderne",
+      "Jazz Moderne",
+      "Zigzag Moderne",
+      "Deco"
+    ],
+    "es": [
+      "art deco",
+      "estilo déco"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["luxury", "geometric", "gold", "dark", "1920s", "1930s", "symmetry", "display-type", "elegant"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "luxury",
+    "geometric",
+    "gold",
+    "dark",
+    "1920s",
+    "1930s",
+    "symmetry",
+    "display-type",
+    "elegant"
+  ],
+  "moods": [
+    "elegant",
+    "bold",
+    "nostalgic"
+  ],
   "summary": {
     "en": "Art Deco on the web is symmetrical, stepped geometry with sunbursts, chevrons and fan motifs, gold or brass accents on deep dark or cream grounds, thin double frame lines and tall, high-contrast geometric display lettering.",
     "es": "El art déco en la web es geometría simétrica y escalonada con rayos de sol, cheurones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
@@ -71,7 +98,13 @@
       "en": "Deep, rich grounds (black, midnight navy, emerald, oxblood) or warm cream, with a single metallic accent (gold, brass, champagne) for lines, icons and headings. Imitate metal with a flat gold or a restrained linear gradient; avoid rainbow colour.",
       "es": "Fondos profundos y ricos (negro, azul medianoche, esmeralda, burdeos) o crema cálido, con un único acento metálico (oro, latón, champán) para líneas, iconos y titulares. Imita el metal con un dorado plano o un degradado lineal contenido; evita el arcoíris."
     },
-    "swatches": ["#0E1420", "#14342B", "#F3E9D2", "#C9A14A", "#E6C77A"]
+    "swatches": [
+      "#0E1420",
+      "#14342B",
+      "#F3E9D2",
+      "#C9A14A",
+      "#E6C77A"
+    ]
   },
   "typography": {
     "guidance": {
@@ -155,7 +188,10 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["bauhaus", "skeuomorphism"],
+  "related": [
+    "bauhaus",
+    "skeuomorphism"
+  ],
   "derived_from": [],
   "sources": [
     {

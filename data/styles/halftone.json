@@ -5,11 +5,38 @@
     "es": "semitono"
   },
   "aliases": {
-    "en": ["Ben-Day dots", "Benday dots", "halftone comic book", "comic dots", "dot screen"],
-    "es": ["puntos benday", "trama de semitonos", "puntos Ben-Day"]
+    "en": [
+      "Ben-Day dots",
+      "Benday dots",
+      "halftone comic book",
+      "comic dots",
+      "dot screen"
+    ],
+    "es": [
+      "puntos benday",
+      "trama de semitonos",
+      "puntos Ben-Day"
+    ]
   },
-  "kinds": ["technique", "effect"],
-  "tags": ["print", "retro", "comic", "dots", "pattern", "css", "webgl", "bold"],
+  "kinds": [
+    "technique",
+    "effect"
+  ],
+  "tags": [
+    "print",
+    "retro",
+    "comic",
+    "dots",
+    "pattern",
+    "css",
+    "webgl",
+    "bold"
+  ],
+  "moods": [
+    "bold",
+    "playful",
+    "nostalgic"
+  ],
   "summary": {
     "en": "Tone and image rendered as a grid of dots whose size changes with lightness, borrowed from newspaper and comic printing. On the web it is built with repeating radial gradients, masks and blend modes, or with a shader that samples an image and draws one dot per cell.",
     "es": "Tono e imagen dibujados como una retícula de puntos cuyo tamaño cambia con la luminosidad, tomada de la impresión de periódicos y cómics. En la web se construye con gradientes radiales repetidos, máscaras y modos de fusión, o con un shader que muestrea una imagen y dibuja un punto por celda."
@@ -73,7 +100,13 @@
       "en": "One dark ink (black, deep blue or red) on an off-white paper tone is the classic. For pop and comic work use process-like primaries (cyan, magenta, yellow, red) at full saturation with black outlines. Keep the ground light so dots read as ink, or invert to light dots on a dark ground for a screen look.",
       "es": "Lo clásico es una tinta oscura (negro, azul profundo o rojo) sobre un tono papel. Para pop y cómic, primarios tipo cuatricromía (cian, magenta, amarillo, rojo) a plena saturación con contornos negros. Mantén el fondo claro para que los puntos se lean como tinta, o invierte a puntos claros sobre fondo oscuro para un aire de pantalla."
     },
-    "swatches": ["#111111", "#F4EFE6", "#E63946", "#1D6FD8", "#FFD23F"]
+    "swatches": [
+      "#111111",
+      "#F4EFE6",
+      "#E63946",
+      "#1D6FD8",
+      "#FFD23F"
+    ]
   },
   "typography": {
     "guidance": {
@@ -122,7 +155,11 @@
   },
   "tech": {
     "libraries": [
-      { "name": "Interfaz-Studio/halftone (WebGL2 halftone engine)", "url": "https://github.com/Interfaz-Studio/halftone", "license": "MIT" }
+      {
+        "name": "Interfaz-Studio/halftone (WebGL2 halftone engine)",
+        "url": "https://github.com/Interfaz-Studio/halftone",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "Pure CSS covers fills and fades (radial-gradient, mask-image, filter: contrast, blend modes; Michelle Barker's css-irl article recreates Ana Tudor's patterns this way). Image halftoning or animated dots need canvas or a fragment shader. The Interfaz-Studio repo was created 2026-10-15 and has no stars yet; treat it as new.",
@@ -157,7 +194,12 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["pop-art", "risograph", "pointillism", "grain-noise-texture"],
+  "related": [
+    "pop-art",
+    "risograph",
+    "pointillism",
+    "grain-noise-texture"
+  ],
   "derived_from": [],
   "sources": [
     {

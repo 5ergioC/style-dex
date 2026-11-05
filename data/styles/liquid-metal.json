@@ -29,6 +29,10 @@
     "logo",
     "2020s"
   ],
+  "moods": [
+    "futuristic",
+    "bold"
+  ],
   "summary": {
     "en": "A shader effect that makes a logo, shape or whole background look like flowing, reflective chrome: bright and dark metallic bands slide across the form, bend at its edges and sometimes split into thin rainbow fringes.",
     "es": "Un efecto de shader que hace que un logotipo, una forma o todo un fondo parezcan cromo fluido y reflectante: bandas metálicas claras y oscuras se deslizan por la forma, se doblan en sus bordes y a veces se separan en finos bordes de arcoíris."

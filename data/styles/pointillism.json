@@ -5,11 +5,36 @@
     "es": "puntillismo"
   },
   "aliases": {
-    "en": ["Neo-Impressionism", "Divisionism", "chromo-luminarism", "stippling (related)", "dot painting"],
-    "es": ["neoimpresionismo", "divisionismo"]
+    "en": [
+      "Neo-Impressionism",
+      "Divisionism",
+      "chromo-luminarism",
+      "stippling (related)",
+      "dot painting"
+    ],
+    "es": [
+      "neoimpresionismo",
+      "divisionismo"
+    ]
   },
-  "kinds": ["art-movement", "technique"],
-  "tags": ["art", "19th-century", "dots", "painterly", "generative", "canvas", "webgl", "calm"],
+  "kinds": [
+    "art-movement",
+    "technique"
+  ],
+  "tags": [
+    "art",
+    "19th-century",
+    "dots",
+    "painterly",
+    "generative",
+    "canvas",
+    "webgl",
+    "calm"
+  ],
+  "moods": [
+    "calm",
+    "dreamy"
+  ],
   "summary": {
     "en": "Images and backgrounds built from many small dots of pure colour that mix in the eye at a distance, after Seurat and Signac. On the web it is a canvas or shader that samples an image and redraws it as coloured dots, or a scattered dot field used as texture; it shows up in demos far more than in production sites.",
     "es": "Imágenes y fondos hechos con muchos puntos pequeños de color puro que se mezclan en el ojo a cierta distancia, a la manera de Seurat y Signac. En la web es un canvas o shader que muestrea una imagen y la vuelve a dibujar con puntos de color, o un campo de puntos dispersos usado como textura; aparece mucho más en demos que en sitios en producción."
@@ -73,7 +98,14 @@
       "en": "Pure, saturated hues placed next to their complements (orange beside blue, red beside green, violet beside yellow) on a light ground. Avoid mixing colours into flat fills; the mix should happen in the eye. For UI chrome around the effect, use a quiet off-white and one dark text colour so the dots carry the colour.",
       "es": "Tonos puros y saturados junto a sus complementarios (naranja junto a azul, rojo junto a verde, violeta junto a amarillo) sobre un fondo claro. Evita mezclar los colores en rellenos planos; la mezcla debe ocurrir en el ojo. Para la interfaz alrededor del efecto, usa un blanco roto discreto y un solo color oscuro de texto, para que el color lo lleven los puntos."
     },
-    "swatches": ["#F5F1E8", "#E8743B", "#2F5DA8", "#C8D94A", "#7A4FA0", "#D9483B"]
+    "swatches": [
+      "#F5F1E8",
+      "#E8743B",
+      "#2F5DA8",
+      "#C8D94A",
+      "#7A4FA0",
+      "#D9483B"
+    ]
   },
   "typography": {
     "guidance": {
@@ -121,9 +153,21 @@
   },
   "tech": {
     "libraries": [
-      { "name": "zogs/Pointiller (convert an image to pointillism, JavaScript)", "url": "https://github.com/zogs/Pointiller", "license": "MIT" },
-      { "name": "sciartio/stippling (Three.js photo-to-stippling app)", "url": "https://github.com/sciartio/stippling", "license": "MIT" },
-      { "name": "trinlol/dotfield (stipple / pointillism particle field)", "url": "https://github.com/trinlol/dotfield", "license": "MIT" }
+      {
+        "name": "zogs/Pointiller (convert an image to pointillism, JavaScript)",
+        "url": "https://github.com/zogs/Pointiller",
+        "license": "MIT"
+      },
+      {
+        "name": "sciartio/stippling (Three.js photo-to-stippling app)",
+        "url": "https://github.com/sciartio/stippling",
+        "license": "MIT"
+      },
+      {
+        "name": "trinlol/dotfield (stipple / pointillism particle field)",
+        "url": "https://github.com/trinlol/dotfield",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "A CSS approximation with layered, offset radial-gradient dots works for backgrounds. Image-based pointillism needs canvas 2D or a WebGL shader. zogs/Pointiller dates from 2017 and has no live demo; check maintenance before use.",
@@ -166,7 +210,10 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["halftone", "grain-noise-texture"],
+  "related": [
+    "halftone",
+    "grain-noise-texture"
+  ],
   "derived_from": [],
   "sources": [
     {

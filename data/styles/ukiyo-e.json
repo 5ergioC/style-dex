@@ -5,11 +5,34 @@
     "es": "ukiyo-e"
   },
   "aliases": {
-    "en": ["Japanese woodblock print style", "floating world style", "woodblock print"],
-    "es": ["estampa japonesa", "grabado japonés"]
+    "en": [
+      "Japanese woodblock print style",
+      "floating world style",
+      "woodblock print"
+    ],
+    "es": [
+      "estampa japonesa",
+      "grabado japonés"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["art", "japanese", "edo", "illustration", "flat", "outline", "editorial", "calm"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "art",
+    "japanese",
+    "edo",
+    "illustration",
+    "flat",
+    "outline",
+    "editorial",
+    "calm"
+  ],
+  "moods": [
+    "calm",
+    "elegant"
+  ],
   "summary": {
     "en": "Borrowed from Edo-period Japanese woodblock prints: flat areas of colour inside bold contour lines, stylised waves, clouds and mountains, and paper texture. On the web it appears as illustrated heroes and banners with cartouche labels, vertical text and red seal marks; real examples are mostly personal and portfolio sites.",
     "es": "Tomado de las estampas japonesas en madera del periodo Edo: zonas de color plano dentro de contornos marcados, olas, nubes y montañas estilizadas y textura de papel. En la web aparece en cabeceras y banners ilustrados con cartelas, texto vertical y sellos rojos; los ejemplos reales son sobre todo sitios personales y portafolios."
@@ -72,7 +95,14 @@
       "en": "Muted, earthy print inks: deep indigo and mid blue, vermilion red for seals and accents, ochre, soft green, on a warm off-white paper tone, with near-black for outlines. Keep fills flat; use at most a gentle bokashi-like gradient in skies.",
       "es": "Tintas de estampa apagadas y terrosas: índigo profundo y azul medio, rojo bermellón para sellos y acentos, ocre, verde suave, sobre un tono papel cálido, con casi negro para los contornos. Mantén los rellenos planos; como mucho, un degradado suave tipo bokashi en los cielos."
     },
-    "swatches": ["#1F3A5F", "#3E6E9C", "#C8402E", "#D9A441", "#F2E8D5", "#1B1B1B"]
+    "swatches": [
+      "#1F3A5F",
+      "#3E6E9C",
+      "#C8402E",
+      "#D9A441",
+      "#F2E8D5",
+      "#1B1B1B"
+    ]
   },
   "typography": {
     "guidance": {
@@ -161,7 +191,10 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["flat-design", "grain-noise-texture"],
+  "related": [
+    "flat-design",
+    "grain-noise-texture"
+  ],
   "derived_from": [],
   "sources": [
     {

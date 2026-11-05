@@ -5,11 +5,34 @@
     "es": "esqueumorfismo"
   },
   "aliases": {
-    "en": ["skeuomorphic design", "realism", "realistic UI"],
-    "es": ["esqueuomorfismo", "skeumorfismo", "skeuomorfismo"]
+    "en": [
+      "skeuomorphic design",
+      "realism",
+      "realistic UI"
+    ],
+    "es": [
+      "esqueuomorfismo",
+      "skeumorfismo",
+      "skeuomorfismo"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["realistic", "texture", "tactile", "3d", "retro", "2010s", "hardware", "metaphor"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "realistic",
+    "texture",
+    "tactile",
+    "3d",
+    "retro",
+    "2010s",
+    "hardware",
+    "metaphor"
+  ],
+  "moods": [
+    "warm",
+    "nostalgic"
+  ],
   "summary": {
     "en": "Interfaces that imitate real objects and materials, such as leather, wood, paper, brushed metal, knobs and switches, with textures, highlights and shadows, so people can use what they already know about the physical thing.",
     "es": "Interfaces que imitan objetos y materiales reales, como cuero, madera, papel, metal cepillado, perillas e interruptores, con texturas, brillos y sombras, para que la gente aproveche lo que ya sabe del objeto físico."
@@ -157,7 +180,14 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["flat-design", "neumorphism", "claymorphism", "liquid-glass", "y2k", "grain-noise-texture"],
+  "related": [
+    "flat-design",
+    "neumorphism",
+    "claymorphism",
+    "liquid-glass",
+    "y2k",
+    "grain-noise-texture"
+  ],
   "derived_from": [],
   "sources": [
     {

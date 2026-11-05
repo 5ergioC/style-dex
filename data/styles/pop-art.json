@@ -5,11 +5,37 @@
     "es": "Arte pop"
   },
   "aliases": {
-    "en": ["pop art", "Pop", "comic pop", "Lichtenstein style"],
-    "es": ["pop art", "estilo pop"]
+    "en": [
+      "pop art",
+      "Pop",
+      "comic pop",
+      "Lichtenstein style"
+    ],
+    "es": [
+      "pop art",
+      "estilo pop"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["playful", "bold", "colorful", "comic", "halftone", "1950s", "1960s", "retro", "outlines"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "playful",
+    "bold",
+    "colorful",
+    "comic",
+    "halftone",
+    "1950s",
+    "1960s",
+    "retro",
+    "outlines"
+  ],
+  "moods": [
+    "playful",
+    "bold",
+    "energetic"
+  ],
   "summary": {
     "en": "Pop Art on the web means flat, saturated primaries, thick black outlines, Ben-Day or halftone dot fills, comic speech bubbles and oversized slogans, and repeated product or portrait tiles in the manner of a screen print.",
     "es": "El arte pop en la web son primarios planos y saturados, gruesos contornos negros, rellenos de puntos Ben-Day o de semitono, bocadillos de cómic y lemas enormes, y mosaicos repetidos de productos o retratos a la manera de la serigrafía."
@@ -70,7 +96,14 @@
       "en": "Printing-press primaries at full saturation (red, yellow, cyan-blue, magenta) with pure black outlines and white. Use dots in a lighter tint of the fill colour. Keep text areas on flat white or yellow, never on dots.",
       "es": "Primarios de imprenta a plena saturación (rojo, amarillo, azul cian, magenta) con contornos negro puro y blanco. Los puntos van en un tinte más claro del color de relleno. Deja las zonas de texto sobre blanco o amarillo planos, nunca sobre puntos."
     },
-    "swatches": ["#FFE600", "#E4002B", "#0077C8", "#E5007E", "#111111", "#FFFFFF"]
+    "swatches": [
+      "#FFE600",
+      "#E4002B",
+      "#0077C8",
+      "#E5007E",
+      "#111111",
+      "#FFFFFF"
+    ]
   },
   "typography": {
     "guidance": {
@@ -154,7 +187,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["memphis-design", "neubrutalism", "op-art"],
+  "related": [
+    "memphis-design",
+    "neubrutalism",
+    "op-art"
+  ],
   "derived_from": [],
   "sources": [
     {

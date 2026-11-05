@@ -5,11 +5,37 @@
     "es": "escena 3D WebGL"
   },
   "aliases": {
-    "en": ["Three.js scene", "react-three-fiber scene", "R3F", "interactive 3D", "3D hero", "real-time 3D"],
-    "es": ["escena 3D interactiva", "3D en tiempo real", "escena Three.js"]
+    "en": [
+      "Three.js scene",
+      "react-three-fiber scene",
+      "R3F",
+      "interactive 3D",
+      "3D hero",
+      "real-time 3D"
+    ],
+    "es": [
+      "escena 3D interactiva",
+      "3D en tiempo real",
+      "escena Three.js"
+    ]
   },
-  "kinds": ["technique"],
-  "tags": ["3d", "webgl", "three.js", "react", "immersive", "interactive", "heavy", "2010s"],
+  "kinds": [
+    "technique"
+  ],
+  "tags": [
+    "3d",
+    "webgl",
+    "three.js",
+    "react",
+    "immersive",
+    "interactive",
+    "heavy",
+    "2010s"
+  ],
+  "moods": [
+    "futuristic",
+    "technical"
+  ],
   "summary": {
     "en": "A real-time 3D scene of models, lights and a camera rendered into a canvas with WebGL, usually through three.js and, in React apps, through react-three-fiber. It can be a whole explorable world or a single interactive object in a hero; it is a technology behind many looks rather than a look of its own.",
     "es": "Una escena 3D en tiempo real con modelos, luces y una cámara, dibujada en un canvas con WebGL, normalmente con three.js y, en apps React, con react-three-fiber. Puede ser un mundo entero que se explora o un solo objeto interactivo en la cabecera; es una tecnología detrás de muchos estilos más que un estilo propio."
@@ -119,9 +145,21 @@
   },
   "tech": {
     "libraries": [
-      { "name": "three.js", "url": "https://threejs.org/", "license": "MIT" },
-      { "name": "react-three-fiber (@react-three/fiber)", "url": "https://github.com/pmndrs/react-three-fiber", "license": "MIT" },
-      { "name": "drei (@react-three/drei)", "url": "https://github.com/pmndrs/drei", "license": "MIT" }
+      {
+        "name": "three.js",
+        "url": "https://threejs.org/",
+        "license": "MIT"
+      },
+      {
+        "name": "react-three-fiber (@react-three/fiber)",
+        "url": "https://github.com/pmndrs/react-three-fiber",
+        "license": "MIT"
+      },
+      {
+        "name": "drei (@react-three/drei)",
+        "url": "https://github.com/pmndrs/drei",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Each canvas holds a GPU context, so keep one or two per page and always provide a static fallback.",
@@ -156,7 +194,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["shader-mesh-gradient", "liquid-metal", "scroll-driven-animation"],
+  "related": [
+    "shader-mesh-gradient",
+    "liquid-metal",
+    "scroll-driven-animation"
+  ],
   "derived_from": [],
   "sources": [
     {

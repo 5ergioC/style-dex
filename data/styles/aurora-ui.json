@@ -5,11 +5,36 @@
     "es": "Aurora UI"
   },
   "aliases": {
-    "en": ["aurora gradients", "aurora background", "mesh gradient background", "blurred gradient background"],
-    "es": ["interfaz aurora", "fondo aurora"]
+    "en": [
+      "aurora gradients",
+      "aurora background",
+      "mesh gradient background",
+      "blurred gradient background"
+    ],
+    "es": [
+      "interfaz aurora",
+      "fondo aurora"
+    ]
   },
-  "kinds": ["visual-style", "effect"],
-  "tags": ["gradient", "blur", "colorful", "atmospheric", "soft", "saas", "2020s", "css"],
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "gradient",
+    "blur",
+    "colorful",
+    "atmospheric",
+    "soft",
+    "saas",
+    "2020s",
+    "css"
+  ],
+  "moods": [
+    "dreamy",
+    "calm",
+    "futuristic"
+  ],
   "summary": {
     "en": "Large, soft, blurred colour fields that blend into each other like an aurora, placed behind an otherwise clean and legible interface. The colour does the decorating; the layout and type stay calm.",
     "es": "Grandes campos de color suaves y difuminados que se funden entre sí como una aurora boreal, detrás de una interfaz por lo demás limpia y legible. El color decora; la composición y la tipografía se mantienen tranquilas."
@@ -70,7 +95,13 @@
       "en": "Three or four saturated but neighbouring hues (for example electric blue, violet, magenta, cyan) on a dark or very light base. Keep the base neutral so the blobs glow; keep UI surfaces near-white or near-black for contrast. Avoid mixing more than one warm and one cool family, or the blend turns muddy.",
       "es": "Tres o cuatro tonos saturados pero vecinos (por ejemplo azul eléctrico, violeta, magenta, cian) sobre una base oscura o muy clara. Mantén la base neutra para que las manchas brillen, y las superficies de la interfaz casi blancas o casi negras para el contraste. No mezcles más de una familia cálida y una fría, o la fusión se ensucia."
     },
-    "swatches": ["#0B0B1A", "#3D5AFE", "#8B5CF6", "#EC4899", "#22D3EE"]
+    "swatches": [
+      "#0B0B1A",
+      "#3D5AFE",
+      "#8B5CF6",
+      "#EC4899",
+      "#22D3EE"
+    ]
   },
   "typography": {
     "guidance": {
@@ -158,7 +189,13 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["glassmorphism", "shader-mesh-gradient", "grain-noise-texture", "liquid-glass", "vaporwave"],
+  "related": [
+    "glassmorphism",
+    "shader-mesh-gradient",
+    "grain-noise-texture",
+    "liquid-glass",
+    "vaporwave"
+  ],
   "derived_from": [],
   "sources": [
     {

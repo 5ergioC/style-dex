@@ -5,11 +5,33 @@
     "es": "Bauhaus"
   },
   "aliases": {
-    "en": ["Bauhaus style", "Bauhaus design"],
-    "es": ["estilo Bauhaus", "diseño Bauhaus"]
+    "en": [
+      "Bauhaus style",
+      "Bauhaus design"
+    ],
+    "es": [
+      "estilo Bauhaus",
+      "diseño Bauhaus"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["modernist", "geometric", "primary-colors", "grid", "functional", "1920s", "sans-serif", "css-grid"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "modernist",
+    "geometric",
+    "primary-colors",
+    "grid",
+    "functional",
+    "1920s",
+    "sans-serif",
+    "css-grid"
+  ],
+  "moods": [
+    "bold",
+    "serious"
+  ],
   "summary": {
     "en": "Bauhaus on the web is function-first layout on a visible grid: flat blocks of red, yellow and blue, circles, squares and triangles used as structure rather than decoration, and plain geometric sans-serif type set large and tight.",
     "es": "La Bauhaus en la web es una maquetación funcional sobre una retícula visible: bloques planos de rojo, amarillo y azul, círculos, cuadrados y triángulos usados como estructura y no como adorno, y tipografía sans serif geométrica, grande y apretada."
@@ -71,7 +93,13 @@
       "en": "Off-white or white ground, black for type and rules, and one to three primaries in flat fills. Use red, yellow and blue as large blocks or single shapes, not as tints. No gradients.",
       "es": "Fondo blanco o blanco roto, negro para texto y filetes, y de uno a tres primarios en rellenos planos. Usa rojo, amarillo y azul como bloques grandes o formas sueltas, no como tintes. Sin degradados."
     },
-    "swatches": ["#F4F0E6", "#111111", "#D7261E", "#F2B705", "#1F4E9C"]
+    "swatches": [
+      "#F4F0E6",
+      "#111111",
+      "#D7261E",
+      "#F2B705",
+      "#1F4E9C"
+    ]
   },
   "typography": {
     "guidance": {
@@ -162,7 +190,12 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["de-stijl", "constructivism", "minimalism-swiss", "flat-design"],
+  "related": [
+    "de-stijl",
+    "constructivism",
+    "minimalism-swiss",
+    "flat-design"
+  ],
   "derived_from": [],
   "sources": [
     {

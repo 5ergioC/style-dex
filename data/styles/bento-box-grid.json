@@ -5,11 +5,34 @@
     "es": "Bento grid"
   },
   "aliases": {
-    "en": ["bento box grid", "bento box", "bento UI", "bento layout"],
-    "es": ["cuadrícula bento", "bento"]
+    "en": [
+      "bento box grid",
+      "bento box",
+      "bento UI",
+      "bento layout"
+    ],
+    "es": [
+      "cuadrícula bento",
+      "bento"
+    ]
   },
-  "kinds": ["visual-style", "layout-pattern"],
-  "tags": ["grid", "cards", "2020s", "product-marketing", "saas", "modular", "css-grid"],
+  "kinds": [
+    "visual-style",
+    "layout-pattern"
+  ],
+  "tags": [
+    "grid",
+    "cards",
+    "2020s",
+    "product-marketing",
+    "saas",
+    "modular",
+    "css-grid"
+  ],
+  "moods": [
+    "calm",
+    "technical"
+  ],
   "summary": {
     "en": "Content split into a modular grid of rounded rectangular cards of different sizes, like the compartments of a Japanese bento box. Each card holds one feature or idea, and the mix of spans creates rhythm and hierarchy.",
     "es": "Contenido dividido en una retícula modular de tarjetas rectangulares redondeadas de distintos tamaños, como los compartimentos de una caja bento japonesa. Cada tarjeta contiene una función o idea, y la mezcla de tamaños crea ritmo y jerarquía."
@@ -69,7 +92,11 @@
       "en": "Neutral base (white cards on a very light grey page, or dark cards on near-black) with the brand colour used in one or two feature cards. Imagery inside cards supplies most of the colour.",
       "es": "Base neutra (tarjetas blancas sobre una página gris muy clara, o tarjetas oscuras sobre casi negro) con el color de marca en una o dos tarjetas destacadas. Las imágenes dentro de las tarjetas aportan la mayor parte del color."
     },
-    "swatches": ["#F5F5F7", "#FFFFFF", "#1D1D1F"]
+    "swatches": [
+      "#F5F5F7",
+      "#FFFFFF",
+      "#1D1D1F"
+    ]
   },
   "typography": {
     "guidance": {
@@ -160,7 +187,10 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["flat-design", "minimalism-swiss"],
+  "related": [
+    "flat-design",
+    "minimalism-swiss"
+  ],
   "derived_from": [],
   "sources": [
     {

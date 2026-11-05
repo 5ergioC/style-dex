@@ -5,11 +5,36 @@
     "es": "glassmorphism"
   },
   "aliases": {
-    "en": ["glass UI", "frosted glass", "glassmorphic design", "Acrylic (Microsoft Fluent)"],
-    "es": ["glassmorfismo", "vidrio esmerilado"]
+    "en": [
+      "glass UI",
+      "frosted glass",
+      "glassmorphic design",
+      "Acrylic (Microsoft Fluent)"
+    ],
+    "es": [
+      "glassmorfismo",
+      "vidrio esmerilado"
+    ]
   },
-  "kinds": ["visual-style", "effect"],
-  "tags": ["glass", "blur", "translucent", "layered", "colorful", "2020s", "css", "backdrop-filter"],
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "glass",
+    "blur",
+    "translucent",
+    "layered",
+    "colorful",
+    "2020s",
+    "css",
+    "backdrop-filter"
+  ],
+  "moods": [
+    "dreamy",
+    "futuristic",
+    "elegant"
+  ],
   "summary": {
     "en": "Translucent panels that blur whatever sits behind them, so content seems to rest on frosted glass. It needs a colourful or detailed background to show, and a thin light edge to separate the layers.",
     "es": "Paneles translúcidos que difuminan lo que tienen detrás, de modo que el contenido parece apoyado sobre vidrio esmerilado. Necesita un fondo colorido o con detalle para lucirse, y un borde fino y claro para separar las capas."
@@ -70,7 +95,12 @@
       "en": "Vivid background (gradients or blobs in blue, violet, pink, teal) under white-tinted translucent panels. Text is usually white on dark-tinted glass or near-black on light glass; pick one per surface and test it over the busiest part of the backdrop.",
       "es": "Fondo vivo (degradados o manchas en azul, violeta, rosa, verde azulado) bajo paneles translúcidos teñidos de blanco. El texto suele ser blanco sobre vidrio oscuro o casi negro sobre vidrio claro; elige uno por superficie y pruébalo sobre la zona más cargada del fondo."
     },
-    "swatches": ["#0080FF", "#8B00FF", "#FF1493", "#20B2AA"]
+    "swatches": [
+      "#0080FF",
+      "#8B00FF",
+      "#FF1493",
+      "#20B2AA"
+    ]
   },
   "typography": {
     "guidance": {
@@ -158,7 +188,13 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["liquid-glass", "aurora-ui", "neumorphism", "claymorphism", "shader-mesh-gradient"],
+  "related": [
+    "liquid-glass",
+    "aurora-ui",
+    "neumorphism",
+    "claymorphism",
+    "shader-mesh-gradient"
+  ],
   "derived_from": [],
   "sources": [
     {

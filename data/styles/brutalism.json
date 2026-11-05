@@ -5,11 +5,32 @@
     "es": "Brutalismo web"
   },
   "aliases": {
-    "en": ["brutalism", "brutalist web design", "brutalist websites"],
-    "es": ["brutalismo", "diseño web brutalista"]
+    "en": [
+      "brutalism",
+      "brutalist web design",
+      "brutalist websites"
+    ],
+    "es": [
+      "brutalismo",
+      "diseño web brutalista"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["raw", "anti-polish", "2010s", "html", "monospace", "experimental", "lightweight"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "raw",
+    "anti-polish",
+    "2010s",
+    "html",
+    "monospace",
+    "experimental",
+    "lightweight"
+  ],
+  "moods": [
+    "raw",
+    "bold"
+  ],
   "summary": {
     "en": "A deliberately raw, unpolished web style: default-looking or monospace type, plain backgrounds, visible structure and little decoration, often hand-coded. Its best-known curator frames it as a reaction against the lightness and polish of mainstream web design.",
     "es": "Un estilo web deliberadamente crudo y sin pulir: tipografía por defecto o monoespaciada, fondos lisos, estructura visible y poca decoración, a menudo escrito a mano. Su curador más conocido lo presenta como una reacción a la ligereza y el pulido del diseño web dominante."
@@ -70,7 +91,11 @@
       "en": "Default browser colours (black text, white page, blue links) or inverted terminal colours (light text on black). If an accent appears, it is a single loud, unblended colour used sparingly.",
       "es": "Colores por defecto del navegador (texto negro, página blanca, enlaces azules) o colores de terminal invertidos (texto claro sobre negro). Si aparece un acento, es un único color estridente y sin matices, usado con moderación."
     },
-    "swatches": ["#000000", "#FFFFFF", "#0000EE"]
+    "swatches": [
+      "#000000",
+      "#FFFFFF",
+      "#0000EE"
+    ]
   },
   "typography": {
     "guidance": {
@@ -155,7 +180,10 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["neubrutalism", "flat-design"],
+  "related": [
+    "neubrutalism",
+    "flat-design"
+  ],
   "derived_from": [],
   "sources": [
     {

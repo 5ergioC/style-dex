@@ -5,11 +5,37 @@
     "es": "Interfaz cyberpunk"
   },
   "aliases": {
-    "en": ["sci-fi UI", "HUD UI", "FUI (futuristic UI)", "cyberpunk interface"],
-    "es": ["interfaz ciberpunk", "UI cyberpunk", "interfaz de ciencia ficción"]
+    "en": [
+      "sci-fi UI",
+      "HUD UI",
+      "FUI (futuristic UI)",
+      "cyberpunk interface"
+    ],
+    "es": [
+      "interfaz ciberpunk",
+      "UI cyberpunk",
+      "interfaz de ciencia ficción"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["dark", "neon", "futuristic", "sci-fi", "hud", "glitch", "gaming", "edgy"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "dark",
+    "neon",
+    "futuristic",
+    "sci-fi",
+    "hud",
+    "glitch",
+    "gaming",
+    "edgy"
+  ],
+  "moods": [
+    "futuristic",
+    "technical",
+    "bold",
+    "energetic"
+  ],
   "summary": {
     "en": "A dark interface language borrowed from cyberpunk film and game screens: panels with clipped, angled corners, thin glowing outlines, HUD-style labels and the odd glitch or scanline. The look suggests high-tech machinery in a gritty future.",
     "es": "Un lenguaje de interfaz oscuro tomado de las pantallas del cine y los videojuegos cyberpunk: paneles con esquinas recortadas en ángulo, contornos finos que brillan, etiquetas tipo HUD y algún glitch o línea de barrido. Sugiere maquinaria de alta tecnología en un futuro sucio."
@@ -73,7 +99,13 @@
       "en": "Neon on dark. Start from a near-black base and pick one dominant accent plus one secondary; more than two neons turns into noise. Cyan with magenta is the classic pair, but acid yellow with cyan (as on cyberpunk.net) and terminal green also read as cyberpunk. Keep body text a light neutral, not neon, and reserve glow for headings, borders and active states.",
       "es": "Neón sobre oscuro. Parte de una base casi negra y elige un acento dominante y uno secundario; más de dos neones se vuelve ruido. Cian con magenta es la pareja clásica, pero amarillo ácido con cian (como en cyberpunk.net) y verde terminal también se leen como cyberpunk. Deja el texto de cuerpo en un neutro claro, no en neón, y reserva el brillo para títulos, bordes y estados activos."
     },
-    "swatches": ["#0D0D0D", "#00FFFF", "#FF00FF", "#FCEE0A", "#00FF66"]
+    "swatches": [
+      "#0D0D0D",
+      "#00FFFF",
+      "#FF00FF",
+      "#FCEE0A",
+      "#00FF66"
+    ]
   },
   "typography": {
     "guidance": {
@@ -135,8 +167,16 @@
   },
   "tech": {
     "libraries": [
-      { "name": "augmented-ui", "url": "https://github.com/propjockey/augmented-ui", "license": "BSD-2-Clause" },
-      { "name": "Arwes", "url": "https://github.com/arwes/arwes", "license": "MIT" }
+      {
+        "name": "augmented-ui",
+        "url": "https://github.com/propjockey/augmented-ui",
+        "license": "BSD-2-Clause"
+      },
+      {
+        "name": "Arwes",
+        "url": "https://github.com/arwes/arwes",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "Plain CSS is enough: clip-path polygons, borders, box-shadow glow and a repeating-linear-gradient overlay. augmented-ui packages clipped-corner shapes as CSS mixins applied with a data-augmented-ui attribute (v2.0.0). Arwes is a React sci-fi framework; its README says it is no longer maintained, so treat it as reference.",
@@ -171,7 +211,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["y2k", "vaporwave", "brutalism"],
+  "related": [
+    "y2k",
+    "vaporwave",
+    "brutalism"
+  ],
   "derived_from": [],
   "sources": [
     {

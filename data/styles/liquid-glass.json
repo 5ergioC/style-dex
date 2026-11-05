@@ -5,11 +5,33 @@
     "es": "Liquid Glass"
   },
   "aliases": {
-    "en": ["Apple Liquid Glass", "iOS 26 design"],
-    "es": ["cristal líquido"]
+    "en": [
+      "Apple Liquid Glass",
+      "iOS 26 design"
+    ],
+    "es": [
+      "cristal líquido"
+    ]
   },
-  "kinds": ["visual-style", "effect"],
-  "tags": ["glass", "translucent", "refraction", "apple", "2020s", "platform", "svg-filter", "premium"],
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "glass",
+    "translucent",
+    "refraction",
+    "apple",
+    "2020s",
+    "platform",
+    "svg-filter",
+    "premium"
+  ],
+  "moods": [
+    "elegant",
+    "futuristic",
+    "calm"
+  ],
   "summary": {
     "en": "Apple's 2025 design language, built on a translucent material that bends (refracts) and reflects what is behind it, shows bright specular edges, and adapts its tint to the content and to light or dark mode. Controls and navigation float on it as a separate layer above the content.",
     "es": "El lenguaje de diseño de Apple de 2025, basado en un material translúcido que curva (refracta) y refleja lo que tiene detrás, muestra cantos con brillos especulares y adapta su tinte al contenido y al modo claro u oscuro. Los controles y la navegación flotan sobre él como una capa separada por encima del contenido."
@@ -166,8 +188,16 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["glassmorphism", "aurora-ui", "liquid-metal", "skeuomorphism", "webgl-3d-scene"],
-  "derived_from": ["glassmorphism"],
+  "related": [
+    "glassmorphism",
+    "aurora-ui",
+    "liquid-metal",
+    "skeuomorphism",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [
+    "glassmorphism"
+  ],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",

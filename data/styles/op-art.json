@@ -5,11 +5,35 @@
     "es": "Op Art"
   },
   "aliases": {
-    "en": ["Optical art", "op art"],
-    "es": ["arte óptico", "op art"]
+    "en": [
+      "Optical art",
+      "op art"
+    ],
+    "es": [
+      "arte óptico",
+      "op art"
+    ]
   },
-  "kinds": ["art-movement", "visual-style", "effect"],
-  "tags": ["geometric", "high-contrast", "monochrome", "stripes", "illusion", "1960s", "hypnotic", "svg", "canvas"],
+  "kinds": [
+    "art-movement",
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "geometric",
+    "high-contrast",
+    "monochrome",
+    "stripes",
+    "illusion",
+    "1960s",
+    "hypnotic",
+    "svg",
+    "canvas"
+  ],
+  "moods": [
+    "bold",
+    "energetic"
+  ],
   "summary": {
     "en": "Op Art on the web is a hero graphic or background of high-contrast stripes, checks, circles or dots that warp, bulge or seem to vibrate, usually in black and white or two clashing colours, built with CSS gradients, SVG or canvas around otherwise plain content.",
     "es": "El Op Art en la web es un gráfico de portada o un fondo de rayas, damero, círculos o puntos de alto contraste que se curvan, se abomban o parecen vibrar, casi siempre en blanco y negro o en dos colores enfrentados, hecho con degradados CSS, SVG o canvas alrededor de un contenido por lo demás sobrio."
@@ -69,7 +93,12 @@
       "en": "Pure black and white is the classic choice. For colour, use two hues of strong contrast (for example red-orange on cream); complementary pairs such as red and green shimmer at their edges, so keep them out of text areas. Pair the pattern with a flat neutral for content.",
       "es": "El blanco y negro puros son la opción clásica. Para color, usa dos tonos de fuerte contraste (por ejemplo naranja rojizo sobre crema); los pares complementarios como rojo y verde vibran en sus bordes, así que mantenlos fuera de las zonas de texto. Acompaña el patrón con un neutro plano para el contenido."
     },
-    "swatches": ["#000000", "#FFFFFF", "#F04E23", "#FBE7C6"]
+    "swatches": [
+      "#000000",
+      "#FFFFFF",
+      "#F04E23",
+      "#FBE7C6"
+    ]
   },
   "typography": {
     "guidance": {
@@ -152,7 +181,10 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["pop-art", "bauhaus"],
+  "related": [
+    "pop-art",
+    "bauhaus"
+  ],
   "derived_from": [],
   "sources": [
     {

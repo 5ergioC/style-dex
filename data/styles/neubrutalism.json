@@ -5,11 +5,33 @@
     "es": "Neo-brutalism"
   },
   "aliases": {
-    "en": ["neobrutalism", "neo-brutalism", "neo brutalism"],
-    "es": ["neubrutalism", "neobrutalismo"]
+    "en": [
+      "neobrutalism",
+      "neo-brutalism",
+      "neo brutalism"
+    ],
+    "es": [
+      "neubrutalism",
+      "neobrutalismo"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["bold", "playful", "2020s", "high-contrast", "saas", "retro", "css-only"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "bold",
+    "playful",
+    "2020s",
+    "high-contrast",
+    "saas",
+    "retro",
+    "css-only"
+  ],
+  "moods": [
+    "bold",
+    "playful",
+    "raw"
+  ],
   "summary": {
     "en": "A product-friendly descendant of web brutalism: flat saturated colours, thick black outlines, hard offset shadows and bold, quirky type on blocky layouts. It keeps brutalism's rawness but is more colourful and orderly.",
     "es": "Un descendiente del brutalismo web pensado para productos: colores planos saturados, contornos negros gruesos, sombras desplazadas duras y tipografía audaz y peculiar sobre composiciones en bloques. Conserva la crudeza del brutalismo pero es más colorido y ordenado."
@@ -71,7 +93,13 @@
       "en": "Black for all outlines and shadows, an off-white or cream page, and 2–3 flat, saturated accents (yellow, pink, red, blue, mint). Put dark text on bright fills; avoid light text on yellow.",
       "es": "Negro para todos los contornos y sombras, una página blanco roto o crema y 2–3 acentos planos y saturados (amarillo, rosa, rojo, azul, menta). Texto oscuro sobre los rellenos vivos; evita texto claro sobre amarillo."
     },
-    "swatches": ["#000000", "#F4F4F0", "#FFC900", "#FF90E8", "#DC341E"]
+    "swatches": [
+      "#000000",
+      "#F4F4F0",
+      "#FFC900",
+      "#FF90E8",
+      "#DC341E"
+    ]
   },
   "typography": {
     "guidance": {
@@ -169,8 +197,14 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["brutalism", "memphis-design", "flat-design"],
-  "derived_from": ["brutalism"],
+  "related": [
+    "brutalism",
+    "memphis-design",
+    "flat-design"
+  ],
+  "derived_from": [
+    "brutalism"
+  ],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",

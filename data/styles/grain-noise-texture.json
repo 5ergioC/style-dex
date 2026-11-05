@@ -34,6 +34,11 @@
     "gradient",
     "2020s"
   ],
+  "moods": [
+    "warm",
+    "nostalgic",
+    "calm"
+  ],
   "summary": {
     "en": "A layer of fine random noise laid over flat colour or gradients so the surface reads as printed, filmic or tactile instead of digitally smooth. It also breaks up the colour banding that large gradients show on screens.",
     "es": "Una capa de ruido fino y aleatorio sobre colores planos o degradados para que la superficie se lea como impresa, cinematográfica o táctil en lugar de digitalmente lisa. También rompe el banding que muestran los degradados grandes en pantalla."

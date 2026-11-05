@@ -5,11 +5,36 @@
     "es": "Estilo Memphis"
   },
   "aliases": {
-    "en": ["Memphis Group", "Memphis Milano", "Memphis style"],
-    "es": ["grupo Memphis", "Memphis Milano", "diseño Memphis"]
+    "en": [
+      "Memphis Group",
+      "Memphis Milano",
+      "Memphis style"
+    ],
+    "es": [
+      "grupo Memphis",
+      "Memphis Milano",
+      "diseño Memphis"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["playful", "colorful", "1980s", "postmodern", "geometric", "patterns", "retro"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "playful",
+    "colorful",
+    "1980s",
+    "postmodern",
+    "geometric",
+    "patterns",
+    "retro"
+  ],
+  "moods": [
+    "playful",
+    "bold",
+    "energetic",
+    "nostalgic"
+  ],
   "summary": {
     "en": "The look of the Milan design collective around Ettore Sottsass (1981–1987), revived on the web as clashing bright colours, bold geometric shapes, squiggles, dot, grid and terrazzo-like patterns, black accents and playful asymmetry.",
     "es": "La estética del colectivo de diseño milanés en torno a Ettore Sottsass (1981–1987), recuperada en la web como colores vivos que chocan, formas geométricas audaces, garabatos, patrones de puntos, retículas y terrazo, acentos negros y asimetría lúdica."
@@ -71,7 +96,15 @@
       "en": "Many bright, high-saturation colours used together without harmony rules: pinks, yellows, turquoise, cobalt blue, red, green and violet, plus black and white for patterns and outlines. Keep text areas on plain light or dark fields.",
       "es": "Muchos colores vivos y saturados usados juntos sin reglas de armonía: rosas, amarillos, turquesa, azul cobalto, rojo, verde y violeta, más blanco y negro para patrones y contornos. Mantén las zonas de texto sobre campos lisos claros u oscuros."
     },
-    "swatches": ["#FF71CE", "#FED001", "#5CB6EB", "#214287", "#D92E1C", "#03C147", "#000000"]
+    "swatches": [
+      "#FF71CE",
+      "#FED001",
+      "#5CB6EB",
+      "#214287",
+      "#D92E1C",
+      "#03C147",
+      "#000000"
+    ]
   },
   "typography": {
     "guidance": {
@@ -162,7 +195,11 @@
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["neubrutalism", "pop-art", "vaporwave"],
+  "related": [
+    "neubrutalism",
+    "pop-art",
+    "vaporwave"
+  ],
   "derived_from": [],
   "sources": [
     {
