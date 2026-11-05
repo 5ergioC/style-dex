@@ -18,30 +18,30 @@ Política vigente (coverage.md, respuesta 6): usar la forma española cuando exi
 | Bauhaus | Bauhaus | estilo Bauhaus; diseño Bauhaus | Nombre propio de la escuela; no se traduce. | con fuente |
 | Bento Grid | Bento grid | cuadrícula bento; bento | La fuente en español usa "Bento Grid" en el título y "cuadrícula bento" en el texto. | con fuente |
 | Web Brutalism | Brutalismo web | brutalismo; diseño web brutalista | Artículo revisado por pares en español usa ambas formas. | con fuente |
-| Claymorphism | claymorfismo | claymorphism | Una sola mención de paso (KeepCoding). Sigue el patrón de "neumorfismo". | con fuente (débil) |
+| Claymorphism | Claymorfismo | claymorphism | Una sola mención de paso (KeepCoding). Sigue el patrón de "neumorfismo". | con fuente (débil) |
 | Constructivism | Constructivismo | constructivismo ruso; diseño constructivista | RAE. | con fuente |
 | Cyberpunk UI | Interfaz cyberpunk | interfaz ciberpunk; UI cyberpunk | "UI" se traduce como "interfaz"; "cyberpunk" se deja en inglés porque "ciberpunk" solo se vio en resultados de búsqueda. | borrador |
 | De Stijl | De Stijl | neoplasticismo; estilo Mondrian | Nombre propio del grupo y la revista; "neoplasticismo" (RAE) es la teoría, no un sinónimo exacto, así que va como alias. | con fuente |
 | Flat Design | Diseño plano | flat design | Fuente en español: "flat design, también conocida como diseño plano". | con fuente |
-| Glassmorphism | glassmorphism | glassmorfismo; vidrio esmerilado | **Decisión** de Sergio (respuesta 6): domina la forma inglesa (KeepCoding, Platzi); Cyberclick usa "glassmorfismo". La petición de esta tanda cita "glassmorfismo" como ejemplo: si Sergio prefiere la forma castellanizada, se invierten nombre y alias. | decisión |
+| Glassmorphism | Glassmorphism | glassmorfismo; vidrio esmerilado | **Decisión** de Sergio (respuesta 6): domina la forma inglesa (KeepCoding, Platzi); Cyberclick usa "glassmorfismo". La petición de esta tanda cita "glassmorfismo" como ejemplo: si Sergio prefiere la forma castellanizada, se invierten nombre y alias. | decisión |
 | Noise / grain overlay | Textura de grano | degradados granulados; ruido; grano; textura de ruido | Descripción directa; ningún nombre consolidado ni en inglés. | borrador |
-| Halftone | semitono | trama de semitonos; puntos Ben-Day; puntos benday | "Semitono" es el término de artes gráficas para la trama; "puntos benday" tiene fuente (Museo Thyssen) pero nombra solo la variante de cómic. | borrador (alias con fuente) |
+| Halftone | Semitono | trama de semitonos; puntos Ben-Day; puntos benday | "Semitono" es el término de artes gráficas para la trama; "puntos benday" tiene fuente (Museo Thyssen) pero nombra solo la variante de cómic. | borrador (alias con fuente) |
 | Liquid Glass | Liquid Glass | cristal líquido | Nombre de producto de Apple; la sala de prensa de Apple en español no lo traduce. | con fuente |
 | Liquid metal | Metal líquido | cromo líquido; efecto cromo | Traducción literal; ningún uso en español encontrado. | borrador |
 | Memphis Design | Estilo Memphis | grupo Memphis; Memphis Milano; diseño Memphis | Neo2 usa "estilo Memphis" y "grupo Memphis"; "diseño Memphis" no se vio en fuentes abiertas. | con fuente |
 | Swiss Style | Estilo tipográfico internacional | Estilo suizo; gráfica suiza | Nombre histórico en español. | con fuente |
 | Neubrutalism | Neo-brutalism | neubrutalism; neobrutalismo | Por la política: Platzi usa "neo-brutalism"; ninguna página en español abierta usa "neobrutalismo" (búsqueda del 2026-11-05: resultados casi todos en inglés). La petición de esta tanda cita "neobrutalismo": si Sergio la prefiere, se invierten nombre y alias. | decisión |
-| Neumorphism | neumorfismo | neumorphism | KeepCoding, es.wikipedia. | con fuente |
+| Neumorphism | Neumorfismo | neumorphism | KeepCoding, es.wikipedia. | con fuente |
 | Op Art | Op Art | arte óptico; op art | El Museo Thyssen escribe "Op Art" sin traducir; "arte óptico" no apareció en una página institucional. | con fuente |
-| Pointillism | puntillismo | neoimpresionismo; divisionismo | Título de es.wikipedia (apoyo); el Museo Thyssen confirma "Neoimpresionismo" para el movimiento. | con fuente (débil) |
+| Pointillism | Puntillismo | neoimpresionismo; divisionismo | Título de es.wikipedia (apoyo); el Museo Thyssen confirma "Neoimpresionismo" para el movimiento. | con fuente (débil) |
 | Pop Art | Arte pop | pop art; estilo pop | El Museo Thyssen usa "arte pop" y "pop art". | con fuente |
-| Risograph | risografía | riso; efecto de risografía | Envato Tuts+ ES. | con fuente |
-| Scroll-driven animation | animación guiada por el scroll | animación impulsada por el scroll; animación ligada al scroll | Las páginas de MDN en español estaban vacías; "scroll" se deja sin traducir porque es lo habitual en desarrollo web en español. | borrador |
+| Risograph | Risografía | riso; efecto de risografía | Envato Tuts+ ES. | con fuente |
+| Scroll-driven animation | Animación guiada por el scroll | animación impulsada por el scroll; animación ligada al scroll | Las páginas de MDN en español estaban vacías; "scroll" se deja sin traducir porque es lo habitual en desarrollo web en español. | borrador |
 | Shader mesh gradient | Mesh gradient con shader | mesh gradient; degradado de malla | Morphic ES mantiene "mesh gradient"; "degradado de malla" no se encontró. | con fuente |
-| Skeuomorphism | esqueumorfismo | esqueuomorfismo; skeumorfismo; skeuomorfismo | **Decisión** de Sergio (respuesta 7): título de es.wikipedia. | decisión |
-| Ukiyo-e | ukiyo-e | estampa japonesa; grabado japonés | Préstamo del japonés que el español no traduce (es.wikipedia). | con fuente (débil) |
+| Skeuomorphism | Esqueumorfismo | esqueuomorfismo; skeumorfismo; skeuomorfismo | **Decisión** de Sergio (respuesta 7): título de es.wikipedia. | decisión |
+| Ukiyo-e | Ukiyo-e | estampa japonesa; grabado japonés | Préstamo del japonés que el español no traduce (es.wikipedia). | con fuente (débil) |
 | Vaporwave | Vaporwave | estética vaporwave | Título de es.wikipedia; nombre de un género musical que no se traduce. | con fuente |
-| WebGL 3D scene | escena 3D WebGL | escena 3D interactiva; 3D en tiempo real; escena Three.js | Traducción descriptiva. | borrador |
+| WebGL 3D scene | Escena 3D WebGL | escena 3D interactiva; 3D en tiempo real; escena Three.js | Traducción descriptiva. | borrador |
 | Y2K Aesthetic | Estética Y2K | Y2K; estilo Y2K; Neo-Y2K | Traducción directa; es.wikipedia no tiene página. | borrador |
 
 ### Los 6 `name.es` iguales al inglés (tanda 1)
@@ -59,9 +59,9 @@ El informe `i18n:report` marca seis nombres idénticos al inglés. Los seis se q
 
 Por eso el informe se queda en **6, no en 0**. Para llegar a 0 sin falsear un nombre, el script `scripts/i18n-report.ts` (de main) tendría que aceptar una excepción. Lo pido en "Requests".
 
-### Mayúsculas en `name.es` (propuesta, sin aplicar)
+### Mayúsculas en `name.es` (aprobado y aplicado el 2026-11-05)
 
-Hoy los nombres en español mezclan mayúscula y minúscula inicial ("Diseño plano", pero "neumorfismo", "semitono", "puntillismo"). En inglés todos llevan mayúscula. Propuesta: **mayúscula inicial en todos los `name.es`** porque son nombres de presentación (títulos de tarjeta y de página), y dejar la minúscula para el texto corrido ("el neumorfismo"; es la convención habitual para movimientos, pero no abrí una fuente que lo diga en esta sesión [sin verificar]). No lo apliqué: espero tu visto bueno.
+Hoy los nombres en español mezclan mayúscula y minúscula inicial ("Diseño plano", pero "neumorfismo", "semitono", "puntillismo"). En inglés todos llevan mayúscula. Propuesta: **mayúscula inicial en todos los `name.es`** porque son nombres de presentación (títulos de tarjeta y de página), y dejar la minúscula para el texto corrido ("el neumorfismo"; es la convención habitual para movimientos, pero no abrí una fuente que lo diga en esta sesión [sin verificar]). Sergio lo aprobó el 2026-11-05 y se aplicó a los 61 estilos.
 
 ## 2. Vocabulario técnico de las notas
 
@@ -94,12 +94,12 @@ Elecciones que usé al traducir las 198 notas (`examples[].note`, `sources[].not
 | seed data | datos semilla | Traducción directa del dataset de origen. |
 | Working Draft, First Public Working Draft | sin traducir | Nombres oficiales de etapas del W3C. |
 | stippling | stippling | En español sería "punteado"; lo dejé en inglés porque la demo citada lo nombra así. **Pregunta abierta.** |
-| dithering | dithering (alias "tramado") | El censo propone "Tramado (dithering)"; "tramado" choca con la trama de semitonos. **Pregunta abierta** para la tanda 2. |
+| dithering | dithering (alias "tramado") | El censo propone "Tramado (dithering)"; "tramado" choca con la trama de semitonos. Resuelto el 2026-11-05: nombre "Dithering", alias "tramado". |
 | Y2K bug | efecto 2000 | Nombre usual en español. |
 
 ## 3. Nombres de la tanda 2 (31 estilos)
 
-Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso mayúscula inicial en todos los `name.es` nuevos, según la propuesta de la sección 1 (aún sin aprobar); si la rechazas, los paso a minúscula.
+Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso mayúscula inicial en todos los `name.es` nuevos, según la regla de la sección 1, aprobada por Sergio el 2026-11-05 junto con los nombres de esta tabla.
 
 | Inglés | `name.es` elegido | Motivo | Evidencia |
 |---|---|---|---|
@@ -128,13 +128,13 @@ Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso
 | Art Nouveau | Art nouveau | FundéuRAE: "art nouveau", sin guion y en cursiva; alias RAE "modernismo". | con fuente |
 | Psychedelic art | Arte psicodélico | Traducción directa; alias "psicodelia". | borrador |
 | Mid-century modern | Moderno de mediados de siglo | Sin fuente en español; el término inglés va como primer alias. **Alternativa**: dejar "Mid-century modern". | borrador |
-| Collage | Collage digital | "collage" tiene fuente (Museo Thyssen); "digital" separa el estilo web de la técnica artística. **Alternativa**: "Collage". | con fuente (parcial) |
+| Collage | Collage digital | "collage" tiene fuente (Museo Thyssen); "digital" separa el estilo web de la técnica artística. Aprobado por Sergio el 2026-11-05. | decisión |
 | Glitch effect | Efecto glitch | Igual que "efecto parallax". | borrador |
 | Kinetic typography | Tipografía cinética | Traducción directa. | borrador |
 | Particle effects | Efecto de partículas | Traducción directa. | borrador |
 | Duotone | Duotono | Alias "bitono" (propuesta del censo). | borrador |
-| Dithering | Dithering | "tramado" choca con la trama de semitonos (sección 2); queda como alias. **Pregunta abierta.** | borrador |
+| Dithering | Dithering | "tramado" choca con la trama de semitonos (sección 2); queda como alias. Aprobado por Sergio el 2026-11-05. | decisión |
 
-### Nombres iguales al inglés (13)
+### Nombres iguales al inglés (15)
 
-El informe `i18n:report` marca ahora 13 nombres idénticos al inglés: los 6 de la tanda 1 más **Scrollytelling, Frutiger Aero, Material Design, Material You, Fluent Design System, Synthwave / Outrun y Dithering**. Todos son nombres propios o términos que el español usa tal cual, salvo Dithering, que depende de tu respuesta sobre "tramado".
+El informe `i18n:report` marca ahora 15 nombres idénticos al inglés: los 6 de la tanda 1, **Glassmorphism** y **Ukiyo-e** (coinciden con el inglés al pasar a mayúscula inicial; decisión 6 y préstamo del japonés) y **Scrollytelling, Frutiger Aero, Material Design, Material You, Fluent Design System, Synthwave / Outrun y Dithering**. Todos son nombres propios o términos que el español usa tal cual, por decisión de Sergio.
