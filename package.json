@@ -6,6 +6,7 @@
   "license": "MIT",
   "scripts": {
     "validate": "tsx scripts/validate-data.ts",
+    "i18n:report": "tsx scripts/i18n-report.ts",
     "schema:json": "tsx scripts/build-json-schema.ts",
     "typecheck": "tsc --noEmit"
   },
