@@ -12,7 +12,8 @@
     "theme": "Theme",
     "themeSystem": "System",
     "themeLight": "Light",
-    "themeDark": "Dark"
+    "themeDark": "Dark",
+    "main": "Main"
   },
   "common": {
     "draft": "Draft",
@@ -53,14 +54,21 @@
       "calm": "Calm",
       "playful": "Playful",
       "bold": "Bold",
+      "elegant": "Elegant",
       "futuristic": "Futuristic",
-      "retro": "Retro",
-      "tactile": "Tactile"
+      "nostalgic": "Nostalgic",
+      "raw": "Raw",
+      "warm": "Warm",
+      "technical": "Technical",
+      "dreamy": "Dreamy",
+      "energetic": "Energetic",
+      "serious": "Serious"
     },
     "tech": {
       "css": "CSS only",
       "library": "Uses a library"
-    }
+    },
+    "decade": "{decade}s"
   },
   "gallery": {
     "title": "Web design styles",
@@ -71,7 +79,10 @@
     "tag": "Tag",
     "era": "Era",
     "clear": "Clear filters",
-    "count": "{n} of {total} styles",
+    "count": {
+      "one": "{n} of {total} style",
+      "other": "{n} of {total} styles"
+    },
     "empty": "No style matches these filters.",
     "noTags": "No tags recorded yet"
   },
@@ -108,7 +119,24 @@
     "provenance": "Provenance",
     "aliases": "Also called",
     "machine": "Markdown for agents",
-    "noSample": "No live sample yet for this style. Showing the neutral template."
+    "noSample": "No live sample yet for this style. Showing the neutral template.",
+    "sourceTypes": {
+      "dataset": "Dataset",
+      "book": "Book",
+      "article": "Article",
+      "docs": "Documentation",
+      "repo": "Repository",
+      "museum": "Museum",
+      "other": "Other"
+    },
+    "origins": {
+      "ui-ux-pro-max": "UI/UX Pro Max dataset",
+      "research": "StyleDex research",
+      "original": "Original",
+      "community": "Community"
+    },
+    "proprietary": "Proprietary",
+    "accessed": "Accessed {date}"
   },
   "try": {
     "active": "Trying {name} on the whole site.",
@@ -131,16 +159,22 @@
     "performance": "Performance",
     "accessibility": "Accessibility",
     "tech": "Tech",
-    "results": "{n} matching styles",
+    "results": {
+      "one": "{n} matching style",
+      "other": "{n} matching styles"
+    },
     "empty": "Nothing matches every answer. Loosen one of them.",
     "reset": "Start over",
-    "derived": "Moods are inferred from each style's traits. Ratings come from the data and may be missing."
+    "derived": "Moods come from each entry's data. Entries that record none yet get moods inferred from their traits, marked “inferred”. Ratings come from the data and may be missing.",
+    "inferred": "inferred"
   },
   "footer": {
     "credit": "Built by Sergio Alejandro Castaño Arcila with Claude (Anthropic).",
     "license": "Code MIT. Text and data CC BY 4.0. Seed data from UI/UX Pro Max (MIT).",
     "machine": "For agents",
-    "source": "Source"
+    "source": "Source",
+    "llms": "llms.txt",
+    "json": "styles.json"
   },
   "root": {
     "choose": "Choose a language"
@@ -157,5 +191,38 @@
     "label": "Email",
     "placeholder": "name@example.com",
     "helper": "Helper text sits below the field."
+  },
+  "brief": {
+    "kinds": "Kinds",
+    "alsoCalled": "Also called",
+    "era": "Era",
+    "status": "Status",
+    "draftNote": "not yet reviewed; treat details as guidance",
+    "reference": "Reference",
+    "prompt": "Prompt",
+    "traits": "Traits",
+    "useWhen": "Use when",
+    "avoidWhen": "Avoid when",
+    "palette": "Palette guidance",
+    "swatches": "Swatches: {list}",
+    "typography": "Typography",
+    "motion": "Motion",
+    "tokens": "Tokens",
+    "cssHints": "CSS hints",
+    "checklist": "Checklist",
+    "examples": "Real examples",
+    "fallbackNote": "",
+    "optionsTitle": "Style options: {list}",
+    "optionsLead": "Pick one of these styles, or combine them deliberately."
+  },
+  "machine": {
+    "lead": "A catalog of web design styles with specific names. Each style has traits, palette guidance, motion, tokens, CSS hints, a checklist, a prompt and real examples. Use the exact style name to tell a person or another agent what look you mean.",
+    "note": "Entries marked draft are not reviewed yet. English is canonical; Spanish names and aliases are included when present.",
+    "data": "Data",
+    "styles": "Styles",
+    "json": "every style as JSON, validated against the StyleDex schema",
+    "draft": "draft",
+    "description": "A catalog of web design styles with specific names, traits, prompts, tokens and real examples.",
+    "otherLanguages": "Other languages"
   }
 }

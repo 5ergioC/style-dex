@@ -5,9 +5,10 @@ import type { ReactNode } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TryButton } from "@/components/TryStyle";
-import { SITE_URL, styleBrief } from "@/lib/brief";
+import { Local, Untranslated } from "@/components/Local";
+import { briefPath, SITE_URL, styleBrief } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
-import { format, getMessages, LOCALES, pick, type Localized } from "@/lib/i18n";
+import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
@@ -53,8 +54,8 @@ export default async function StylePage({ params }: Params) {
     return found ? pick(found.name, locale)!.value : s;
   };
 
-  const untranslated = (field: Localized<unknown> | undefined) =>
-    field?.fallback ? <span className="untranslated">{m.common.notTranslated}</span> : null;
+  const nt = m.common.notTranslated;
+  const license = (value: string | null) => (value === null ? m.style.noLicense : value === "proprietary" ? m.style.proprietary : value);
 
   const name = pick(style.name, locale)!;
   const summary = pick(style.summary, locale)!;
@@ -70,7 +71,11 @@ export default async function StylePage({ params }: Params) {
   const aliases = [...style.aliases.en, ...style.aliases.es];
   const tokens = Object.entries(style.tokens);
   const cssHints = cssHintsOf(style);
-  const brief = styleBrief(style, SITE_URL);
+  const brief = styleBrief(style, SITE_URL, locale);
+  const ratingNotes = localize(style.ratings?.notes, locale);
+  const era = englishOnly(style.origin.era, locale);
+  const place = style.origin.place ? englishOnly(style.origin.place, locale) : undefined;
+  const provenanceNote = style.provenance.note ? englishOnly(style.provenance.note, locale) : undefined;
   const copyLabels = { idle: m.common.copyBrief, done: m.common.copied, failed: m.common.copyFailed };
   const none = <p className="small">{m.common.none}</p>;
 
@@ -81,8 +86,7 @@ export default async function StylePage({ params }: Params) {
           <Link href={`/${locale}/`}>{m.style.back}</Link>
         </p>
         <h1>
-          {name.value}
-          {untranslated(name)}
+          <Local field={name} locale={locale} note={nt} />
         </h1>
         {aliases.length ? (
           <p className="small">
@@ -103,17 +107,14 @@ export default async function StylePage({ params }: Params) {
           ))}
         </div>
         {style.status === "draft" ? <p className="notice">{m.common.draftNote}</p> : null}
-        <p style={{ maxWidth: "48rem", fontSize: "1.125rem" }}>
-          {summary.value}
-          {untranslated(summary)}
-        </p>
+        <Local as="p" className="style-summary" field={summary} locale={locale} note={nt} />
         <div className="actions">
           <CopyButton text={brief} labels={copyLabels} />
           <TryButton slug={style.slug} label={m.style.try} />
           <Link className="btn btn-ghost" href={`/${locale}/compare/?s=${style.slug}`}>
             {m.style.compareWith}
           </Link>
-          <a className="small" href={`/styles/${style.slug}.md`}>
+          <a className="small" href={briefPath(style.slug, locale)}>
             {m.style.machine}
           </a>
         </div>
@@ -127,22 +128,19 @@ export default async function StylePage({ params }: Params) {
 
       <div className="sections">
         <Section title={m.style.traits}>
-          <ul className="traits">
+          <ul className="traits" lang={langAttr(traits, locale)}>
             {traits.value.map((trait) => (
               <li key={trait} className="chip">
                 {trait}
               </li>
             ))}
           </ul>
-          {untranslated(traits)}
+          <Untranslated field={traits} locale={locale} note={nt} />
         </Section>
 
         <Section title={m.style.palette}>
           {palette ? (
-            <p>
-              {palette.value}
-              {untranslated(palette)}
-            </p>
+            <Local as="p" field={palette} locale={locale} note={nt} />
           ) : (
             none
           )}
@@ -160,7 +158,7 @@ export default async function StylePage({ params }: Params) {
 
         <Section title={m.style.useWhen}>
           {useWhen ? (
-            <ul>
+            <ul lang={langAttr(useWhen, locale)}>
               {useWhen.value.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -168,12 +166,12 @@ export default async function StylePage({ params }: Params) {
           ) : (
             none
           )}
-          {untranslated(useWhen)}
+          <Untranslated field={useWhen} locale={locale} note={nt} />
         </Section>
 
         <Section title={m.style.avoidWhen}>
           {avoidWhen ? (
-            <ul>
+            <ul lang={langAttr(avoidWhen, locale)}>
               {avoidWhen.value.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -181,7 +179,7 @@ export default async function StylePage({ params }: Params) {
           ) : (
             none
           )}
-          {untranslated(avoidWhen)}
+          <Untranslated field={avoidWhen} locale={locale} note={nt} />
         </Section>
 
         <Section title={m.style.ratings} className="sec sec-third">
@@ -193,17 +191,17 @@ export default async function StylePage({ params }: Params) {
               </div>
             ))}
           </dl>
-          {style.ratings?.notes ? <p className="small">{style.ratings.notes}</p> : null}
+          <Local as="p" className="small" field={ratingNotes} locale={locale} note={nt} />
         </Section>
 
         <Section title={m.style.origin} className="sec sec-third">
           <dl className="dl">
             <dt>{m.style.era}</dt>
-            <dd>{style.origin.era}</dd>
+            <Local as="dd" field={era} locale={locale} />
             {style.origin.place ? (
               <>
                 <dt>{m.style.place}</dt>
-                <dd>{style.origin.place}</dd>
+                <Local as="dd" field={place} locale={locale} />
               </>
             ) : null}
             {style.origin.year_start ? (
@@ -213,30 +211,19 @@ export default async function StylePage({ params }: Params) {
               </>
             ) : null}
           </dl>
-          {originNotes ? (
-            <p>
-              {originNotes.value}
-              {untranslated(originNotes)}
-            </p>
-          ) : null}
+          <Local as="p" field={originNotes} locale={locale} note={nt} />
         </Section>
 
         <Section title={m.style.motion} className="sec sec-third">
           {motion ? (
-            <p>
-              {motion.value}
-              {untranslated(motion)}
-            </p>
+            <Local as="p" field={motion} locale={locale} note={nt} />
           ) : (
             none
           )}
           {typography ? (
             <>
               <h3>{m.style.typography}</h3>
-              <p>
-                {typography.value}
-                {untranslated(typography)}
-              </p>
+              <Local as="p" field={typography} locale={locale} note={nt} />
             </>
           ) : null}
         </Section>
@@ -244,10 +231,10 @@ export default async function StylePage({ params }: Params) {
         <Section title={m.style.prompt} className="sec sec-wide">
           {prompt ? (
             <div className="prompt-box">
-              <pre className="code">{prompt.value}</pre>
+              <pre className="code" lang={langAttr(prompt, locale)}>{prompt.value}</pre>
               <div className="actions">
                 <CopyButton text={prompt.value} labels={{ idle: m.common.copy, done: m.common.copied, failed: m.common.copyFailed }} className="btn btn-ghost" />
-                {untranslated(prompt)}
+                <Untranslated field={prompt} locale={locale} note={nt} />
               </div>
             </div>
           ) : (
@@ -265,7 +252,7 @@ export default async function StylePage({ params }: Params) {
 
         <Section title={m.style.checklist}>
           {checklist ? (
-            <ul>
+            <ul lang={langAttr(checklist, locale)}>
               {checklist.value.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -273,7 +260,7 @@ export default async function StylePage({ params }: Params) {
           ) : (
             none
           )}
-          {untranslated(checklist)}
+          <Untranslated field={checklist} locale={locale} note={nt} />
         </Section>
 
         <Section title={m.style.examples}>
@@ -284,10 +271,10 @@ export default async function StylePage({ params }: Params) {
                   <a href={ex.url} target="_blank" rel="noopener noreferrer">
                     {ex.title}
                   </a>
-                  {ex.note ? <span>{ex.note}</span> : null}
+                  <Local field={localize(ex.note, locale)} locale={locale} note={nt} />
                   <span className="small">
-                    {m.style.license}: {ex.license ?? m.style.noLicense}
-                    {ex.checked_at ? ` · ${format(m.style.checked, { date: ex.checked_at })}` : ""}
+                    {m.style.license}: {license(ex.license)}
+                    {ex.checked_at ? ` · ${format(m.style.checked, { date: formatDate(ex.checked_at, locale) })}` : ""}
                   </span>
                 </li>
               ))}
@@ -344,10 +331,11 @@ export default async function StylePage({ params }: Params) {
                   ) : (
                     <span>{src.title}</span>
                   )}
+                  <Local field={localize(src.note, locale)} locale={locale} note={nt} />
                   <span className="small">
-                    {src.type}
-                    {src.license ? ` · ${src.license}` : ""}
-                    {src.accessed_at ? ` · ${src.accessed_at}` : ""}
+                    {m.style.sourceTypes[src.type]}
+                    {src.license ? ` · ${license(src.license)}` : ""}
+                    {src.accessed_at ? ` · ${format(m.style.accessed, { date: formatDate(src.accessed_at, locale) })}` : ""}
                   </span>
                 </li>
               ))}
@@ -359,9 +347,9 @@ export default async function StylePage({ params }: Params) {
 
         <Section title={m.style.provenance}>
           <p className="small">
-            {style.provenance.origin} · {style.provenance.license}
-            {style.provenance.note ? `. ${style.provenance.note}` : ""}
+            {m.style.origins[style.provenance.origin]} · {style.provenance.license}
           </p>
+          <Local as="p" className="small" field={provenanceNote} locale={locale} note={nt} />
         </Section>
       </div>
     </div>

@@ -7,6 +7,7 @@ type DeepPartial<T> = { [K in keyof T]?: T[K] extends object ? DeepPartial<T[K]>
 /**
  * To add a language: add messages/<code>.json (any missing key falls back to English),
  * then add one line here. Style data falls back to English field by field.
+ * `npm run i18n:check` fails when a key exists in one file and not in the other.
  */
 const CATALOG: Record<string, { label: string; messages: DeepPartial<Messages> }> = {
   en: { label: "English", messages: en },
@@ -36,16 +37,65 @@ export function getMessages(locale: Locale): Messages {
   return locale === DEFAULT_LOCALE ? en : merge(en, CATALOG[locale]?.messages);
 }
 
-/** Replaces {name} placeholders. */
-export function format(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+/** Replaces {name} placeholders. Numbers are formatted for the locale. */
+export function format(template: string, values: Record<string, string | number>, locale: Locale = DEFAULT_LOCALE): string {
+  return template.replace(/\{(\w+)\}/g, (match, key: string) => {
+    if (!(key in values)) return match;
+    const value = values[key];
+    return typeof value === "number" ? formatNumber(value, locale) : value;
+  });
 }
 
-/** A localized field: the value plus whether it fell back to English. */
-export type Localized<T> = { value: T; fallback: boolean };
+/** Plural forms keyed by Intl.PluralRules categories; "other" is required. */
+export type PluralForms = { other: string } & Partial<Record<Intl.LDMLPluralRule, string>>;
+
+/** Picks the plural form for `n` and fills {n} and any other placeholders. */
+export function plural(forms: PluralForms, n: number, locale: Locale, values: Record<string, string | number> = {}): string {
+  const category = new Intl.PluralRules(locale).select(n);
+  return format(forms[category] ?? forms.other, { n, ...values }, locale);
+}
+
+export const formatNumber = (n: number, locale: Locale) => new Intl.NumberFormat(locale).format(n);
+
+/** ISO date (YYYY-MM-DD) as a long local date, read in UTC so the day never shifts. */
+export function formatDate(iso: string, locale: Locale): string {
+  const date = new Date(`${iso}T00:00:00Z`);
+  if (Number.isNaN(date.getTime())) return iso;
+  return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(date);
+}
+
+export const formatList = (items: string[], locale: Locale, type: Intl.ListFormatType = "conjunction") =>
+  new Intl.ListFormat(locale, { style: "long", type }).format(items);
+
+/** Locale-aware, accent-insensitive comparison for sorting names. */
+export const compareText = (locale: Locale) => new Intl.Collator(locale, { sensitivity: "base" }).compare;
+
+/** A localized field: the value, whether it fell back to English, and the language it is actually in. */
+export type Localized<T> = { value: T; fallback: boolean; lang: Locale };
 
 export function pick<T>(field: { en: T } | undefined, locale: Locale): Localized<T> | undefined {
   if (!field) return undefined;
   const local = (field as Record<string, T | undefined>)[locale];
-  return local !== undefined ? { value: local, fallback: false } : { value: field.en, fallback: locale !== DEFAULT_LOCALE };
+  return local !== undefined
+    ? { value: local, fallback: false, lang: locale }
+    : { value: field.en, fallback: locale !== DEFAULT_LOCALE, lang: DEFAULT_LOCALE };
 }
+
+/** Text that may be a plain string (English, older entries) or {en, es, ...}. */
+export type MaybeText = string | ({ en: string } & Record<string, string | undefined>);
+
+/** Picks the reader's language from a plain-or-localized text, falling back to English. */
+export function localize(text: MaybeText | undefined, locale: Locale): Localized<string> | undefined {
+  if (text === undefined) return undefined;
+  return typeof text === "string" ? pick({ en: text }, locale) : pick(text, locale);
+}
+
+/** Free text recorded only in English (era, place): marked so pages can set lang="en". */
+export const englishOnly = (value: string, locale: Locale): Localized<string> => pick({ en: value }, locale)!;
+
+/** `lang` attribute for a localized field when its language differs from the page's, else undefined. */
+export const langAttr = (field: Localized<unknown> | undefined, locale: Locale): Locale | undefined =>
+  field && field.lang !== locale ? field.lang : undefined;
+
+/** Display label for a decade value such as "1920s", from a template like "Década de {decade}". */
+export const decadeLabel = (decade: string, template: string) => template.replace("{decade}", decade.replace(/s$/, ""));

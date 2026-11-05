@@ -1,5 +1,7 @@
 /*
- * Shared sample template. Layout only, driven by tokens.
+ * Shared sample template. Part rules use :where() so any style module's `.root [data-part=…]` rule wins
+ * regardless of stylesheet order.
+ * Layout only, driven by tokens.
  * .frame resets every token so a sample never inherits the site's (or a tried style's) values.
  * Each style module sets its own tokens on its .root and may restyle [data-part] elements inside it.
  */
@@ -32,7 +34,8 @@
   border: 1px solid var(--frame-border, transparent);
 }
 
-.root {
+/* :where() keeps this at zero specificity so a style module can override padding, borders or background. */
+:where(.root) {
   position: relative;
   min-height: 100%;
   padding: clamp(1rem, 4cqi, 2.5rem);
@@ -52,20 +55,20 @@
   z-index: 1;
 }
 
-.root [data-part="hero"] {
+.root :where([data-part="hero"]) {
   display: grid;
   gap: 0.75rem;
   max-width: 44rem;
 }
 
-.root [data-part="eyebrow"] {
+.root :where([data-part="eyebrow"]) {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--muted);
 }
 
-.root [data-part="title"] {
+.root :where([data-part="title"]) {
   margin: 0;
   font-family: var(--font-display);
   font-weight: var(--display-weight);
@@ -74,20 +77,20 @@
   line-height: 1.05;
 }
 
-.root [data-part="lead"] {
+.root :where([data-part="lead"]) {
   margin: 0;
   max-width: 38rem;
   color: var(--muted);
 }
 
-.root [data-part="actions"] {
+.root :where([data-part="actions"]) {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 0.5rem;
 }
 
-.root [data-part="button"] {
+.root :where([data-part="button"]) {
   appearance: none;
   display: inline-flex;
   align-items: center;
@@ -126,15 +129,15 @@
   outline-offset: 2px;
 }
 
-.root [data-part="grid"] {
+.root :where([data-part="grid"]) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   gap: clamp(0.75rem, 2.5cqi, 1.25rem);
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
+.root :where([data-part="card"]),
+.root :where([data-part="specimen"]),
+.root :where([data-part="field"]) {
   display: grid;
   align-content: start;
   gap: 0.5rem;
@@ -146,42 +149,42 @@
   box-shadow: var(--shadow);
 }
 
-.root [data-part="card-title"] {
+.root :where([data-part="card-title"]) {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.125rem;
   font-weight: var(--display-weight);
 }
 
-.root [data-part="card-body"] {
+.root :where([data-part="card-body"]) {
   margin: 0;
   font-size: 0.9375rem;
 }
 
-.root [data-part="glyphs"] {
+.root :where([data-part="glyphs"]) {
   font-family: var(--font-display);
   font-weight: var(--display-weight);
   font-size: 3rem;
   line-height: 1;
 }
 
-.root [data-part="scale"] {
+.root :where([data-part="scale"]) {
   display: grid;
   gap: 0.25rem;
   font-size: 0.875rem;
 }
 
-.root [data-part="mono"] {
+.root :where([data-part="mono"]) {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 
-.root [data-part="label"] {
+.root :where([data-part="label"]) {
   font-weight: 600;
   font-size: 0.9375rem;
 }
 
-.root [data-part="input"] {
+.root :where([data-part="input"]) {
   appearance: none;
   width: 100%;
   min-height: 2.75rem;
@@ -194,36 +197,14 @@
   font: inherit;
 }
 
-.root [data-part="input"]::placeholder {
+.root :where([data-part="input"])::placeholder {
   color: var(--field-placeholder, var(--muted));
   opacity: 1;
 }
 
-.root [data-part="helper"] {
+.root :where([data-part="helper"]) {
   font-size: 0.8125rem;
   color: var(--surface-muted, var(--muted));
-}
-
-/* Mini preview used on gallery cards: decorative, not interactive. */
-.root.mini {
-  grid-template-columns: minmax(0, 1fr);
-  grid-auto-rows: auto;
-  padding: 1rem;
-  min-height: 8.5rem;
-  align-content: end;
-  gap: 0.75rem;
-}
-
-.root.mini [data-part="title"] {
-  font-size: 2.25rem;
-}
-
-.root.mini [data-part="button"] {
-  min-height: 2rem;
-  padding: 0.25rem 0.875rem;
-  font-size: 0.8125rem;
-  cursor: default;
-  justify-self: start;
 }
 
 @media (prefers-reduced-motion: reduce) {

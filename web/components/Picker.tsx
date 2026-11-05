@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
-import { SampleTemplate, type SampleCopy } from "@/samples/Template";
+import { Emblem } from "@/samples/Emblem";
 
-type Question = { key: Key; legend: string; options: { value: string; label: string }[] };
 type Key = "mood" | "era" | "complexity" | "performance" | "accessibility" | "tech";
+type Question = { key: Key; legend: string; options: { value: string; label: string }[] };
 type Answers = Partial<Record<Key, string>>;
 
 const matches = (style: StyleView, key: Key, value: string): boolean => {
@@ -22,22 +23,38 @@ const matches = (style: StyleView, key: Key, value: string): boolean => {
   }
 };
 
-type Labels = { any: string; results: string; empty: string; reset: string; derived: string };
+type Labels = { any: string; results: PluralForms; empty: string; reset: string; derived: string; inferred: string; moodLabels: Record<string, string> };
 
 export function Picker({
   locale,
   styles,
   questions,
   labels,
-  sampleCopy,
 }: {
   locale: string;
   styles: (StyleView & { line: string })[];
   questions: Question[];
   labels: Labels;
-  sampleCopy: SampleCopy;
 }) {
   const [answers, setAnswers] = useState<Answers>({});
+
+  // Answers live in the URL query so a shortlist can be shared and survives a language switch.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const restored: Answers = {};
+    for (const q of questions) {
+      const value = params.get(q.key);
+      if (value && q.options.some((o) => o.value === value)) restored[q.key] = value;
+    }
+    setAnswers(restored);
+  }, [questions]);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(answers)) if (value) params.set(key, value);
+    const search = params.toString();
+    window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
+  }, [answers]);
 
   const filterBy = (current: Answers) =>
     styles.filter((s) => Object.entries(current).every(([key, value]) => !value || matches(s, key as Key, value)));
@@ -70,7 +87,7 @@ export function Picker({
                     <span>
                       {option.label}
                       {count !== undefined ? <span className="visually-hidden">, </span> : null}
-                      {count !== undefined ? <small style={{ marginLeft: "0.375rem", opacity: 0.75 }}>{count}</small> : null}
+                      {count !== undefined ? <small className="option-count">{count}</small> : null}
                     </span>
                   </label>
                 );
@@ -88,18 +105,26 @@ export function Picker({
 
       <section className="shortlist" aria-labelledby="shortlist-title">
         <h2 id="shortlist-title" role="status">
-          {labels.results.replace("{n}", String(results.length))}
+          {plural(labels.results, results.length, locale)}
         </h2>
         {results.length ? (
           <ol>
             {results.map((style) => (
               <li key={style.slug}>
-                <SampleTemplate slug={style.slug} name={style.name.value} copy={sampleCopy} variant="mini" />
+                <Emblem slug={style.slug} swatches={style.swatches} traits={style.traits.value} />
                 <div>
                   <Link href={`/${locale}/styles/${style.slug}/`}>
                     <strong>{style.name.value}</strong>
                   </Link>
-                  <p className="small">{style.line}</p>
+                  <p className="small" lang={style.summary.lang !== locale ? style.summary.lang : undefined}>
+                    {style.line}
+                  </p>
+                  {style.moods.length ? (
+                    <p className="small mood-line">
+                      {style.moods.map((mood) => labels.moodLabels[mood] ?? mood).join(" · ")}
+                      {style.moodsInferred ? <span className="untranslated">{labels.inferred}</span> : null}
+                    </p>
+                  ) : null}
                 </div>
               </li>
             ))}

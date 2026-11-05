@@ -21,27 +21,14 @@ type Props = {
   copy: SampleCopy;
   /** Unique per page instance, for label/input ids. */
   idPrefix?: string;
-  variant?: "full" | "mini";
   className?: string;
 };
 
 /** The one shared sample template (hero, card, button, type specimen, form field), restyled per style. */
-export function SampleTemplate({ slug, name, copy, idPrefix = "sample", variant = "full", className }: Props) {
+export function SampleTemplate({ slug, name, copy, idPrefix = "sample", className }: Props) {
   const sample = getSample(slug);
   const Decor = sample?.Decor;
-  const rootClass = [base.root, sample?.root, variant === "mini" ? base.mini : ""].filter(Boolean).join(" ");
-
-  if (variant === "mini") {
-    return (
-      <div className={[base.frame, className].filter(Boolean).join(" ")} aria-hidden="true">
-        <div className={rootClass}>
-          {Decor ? <Decor /> : null}
-          <span data-part="title">Aa</span>
-          <span data-part="button">{copy.primary}</span>
-        </div>
-      </div>
-    );
-  }
+  const rootClass = [base.root, sample?.root].filter(Boolean).join(" ");
 
   const inputId = `${idPrefix}-${slug}-email`;
   const helperId = `${inputId}-help`;

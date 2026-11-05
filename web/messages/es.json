@@ -12,7 +12,8 @@
     "theme": "Tema",
     "themeSystem": "Sistema",
     "themeLight": "Claro",
-    "themeDark": "Oscuro"
+    "themeDark": "Oscuro",
+    "main": "Principal"
   },
   "common": {
     "draft": "Borrador",
@@ -53,14 +54,21 @@
       "calm": "Sereno",
       "playful": "Lúdico",
       "bold": "Audaz",
+      "elegant": "Elegante",
       "futuristic": "Futurista",
-      "retro": "Retro",
-      "tactile": "Táctil"
+      "nostalgic": "Nostálgico",
+      "raw": "Crudo",
+      "warm": "Cálido",
+      "technical": "Técnico",
+      "dreamy": "Onírico",
+      "energetic": "Enérgico",
+      "serious": "Serio"
     },
     "tech": {
       "css": "Solo CSS",
       "library": "Usa una librería"
-    }
+    },
+    "decade": "Década de {decade}"
   },
   "gallery": {
     "title": "Estilos de diseño web",
@@ -71,7 +79,10 @@
     "tag": "Etiqueta",
     "era": "Época",
     "clear": "Quitar filtros",
-    "count": "{n} de {total} estilos",
+    "count": {
+      "one": "{n} de {total} estilo",
+      "other": "{n} de {total} estilos"
+    },
     "empty": "Ningún estilo coincide con estos filtros.",
     "noTags": "Aún no hay etiquetas"
   },
@@ -108,7 +119,24 @@
     "provenance": "Procedencia",
     "aliases": "También llamado",
     "machine": "Markdown para agentes",
-    "noSample": "Aún no hay muestra en vivo para este estilo. Se muestra la plantilla neutra."
+    "noSample": "Aún no hay muestra en vivo para este estilo. Se muestra la plantilla neutra.",
+    "sourceTypes": {
+      "dataset": "Conjunto de datos",
+      "book": "Libro",
+      "article": "Artículo",
+      "docs": "Documentación",
+      "repo": "Repositorio",
+      "museum": "Museo",
+      "other": "Otro"
+    },
+    "origins": {
+      "ui-ux-pro-max": "Conjunto de datos UI/UX Pro Max",
+      "research": "Investigación de StyleDex",
+      "original": "Original",
+      "community": "Comunidad"
+    },
+    "proprietary": "Propietaria",
+    "accessed": "Consultado el {date}"
   },
   "try": {
     "active": "Probando {name} en todo el sitio.",
@@ -131,16 +159,22 @@
     "performance": "Rendimiento",
     "accessibility": "Accesibilidad",
     "tech": "Tecnología",
-    "results": "{n} estilos coinciden",
+    "results": {
+      "one": "{n} estilo coincide",
+      "other": "{n} estilos coinciden"
+    },
     "empty": "Nada coincide con todas las respuestas. Afloja alguna.",
     "reset": "Empezar de nuevo",
-    "derived": "El ánimo se deduce de los rasgos de cada estilo. Las valoraciones vienen de los datos y pueden faltar."
+    "derived": "El ánimo viene de los datos de cada entrada. Las que aún no lo registran reciben uno deducido de sus rasgos, marcado como «deducido». Las valoraciones vienen de los datos y pueden faltar.",
+    "inferred": "deducido"
   },
   "footer": {
     "credit": "Hecho por Sergio Alejandro Castaño Arcila con Claude (Anthropic).",
     "license": "Código MIT. Texto y datos CC BY 4.0. Datos semilla de UI/UX Pro Max (MIT).",
     "machine": "Para agentes",
-    "source": "Código fuente"
+    "source": "Código fuente",
+    "llms": "llms.txt",
+    "json": "styles.json"
   },
   "root": {
     "choose": "Elige un idioma"
@@ -157,5 +191,38 @@
     "label": "Correo",
     "placeholder": "nombre@ejemplo.com",
     "helper": "El texto de ayuda va debajo del campo."
+  },
+  "brief": {
+    "kinds": "Tipos",
+    "alsoCalled": "También llamado",
+    "era": "Época",
+    "status": "Estado",
+    "draftNote": "aún sin revisar; toma los detalles como orientación",
+    "reference": "Referencia",
+    "prompt": "Prompt",
+    "traits": "Rasgos",
+    "useWhen": "Úsalo cuando",
+    "avoidWhen": "Evítalo cuando",
+    "palette": "Guía de paleta",
+    "swatches": "Muestras de color: {list}",
+    "typography": "Tipografía",
+    "motion": "Movimiento",
+    "tokens": "Tokens",
+    "cssHints": "Pistas de CSS",
+    "checklist": "Lista de control",
+    "examples": "Ejemplos reales",
+    "fallbackNote": "Borrador en español sin revisar. Los campos que aún no tienen traducción aparecen en inglés.",
+    "optionsTitle": "Opciones de estilo: {list}",
+    "optionsLead": "Elige uno de estos estilos o combínalos a propósito."
+  },
+  "machine": {
+    "lead": "Un catálogo de estilos de diseño web con nombres precisos. Cada estilo tiene rasgos, guía de paleta, movimiento, tokens, pistas de CSS, una lista de control, un prompt y ejemplos reales. Usa el nombre exacto del estilo para decirle a una persona u otro agente qué aspecto buscas.",
+    "note": "Las entradas marcadas como borrador aún no están revisadas. El inglés es la versión canónica; el texto en español es un borrador y los campos sin traducir aparecen en inglés.",
+    "data": "Datos",
+    "styles": "Estilos",
+    "json": "todos los estilos en JSON, en español con respaldo en inglés",
+    "draft": "borrador",
+    "description": "Un catálogo de estilos de diseño web con nombres precisos, rasgos, prompts, tokens y ejemplos reales.",
+    "otherLanguages": "Otros idiomas"
   }
 }

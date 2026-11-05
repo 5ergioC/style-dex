@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { Local } from "@/components/Local";
+import { decadeLabel, plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
-import { SampleTemplate, type SampleCopy } from "@/samples/Template";
+import { Emblem } from "@/samples/Emblem";
 import { StatusBadge } from "./StatusBadge";
 
 type Labels = {
@@ -13,9 +15,10 @@ type Labels = {
   tag: string;
   era: string;
   clear: string;
-  count: string;
+  count: PluralForms;
   empty: string;
   noTags: string;
+  decade: string;
   any: string;
   draft: string;
   verified: string;
@@ -27,12 +30,11 @@ type Props = {
   styles: (StyleView & { line: string })[];
   kindLabels: Record<string, string>;
   labels: Labels;
-  sampleCopy: SampleCopy;
 };
 
 const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-export function Gallery({ locale, styles, kindLabels, labels, sampleCopy }: Props) {
+export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   const [query, setQuery] = useState("");
   const [kinds, setKinds] = useState<string[]>([]);
   const [tag, setTag] = useState("");
@@ -146,7 +148,7 @@ export function Gallery({ locale, styles, kindLabels, labels, sampleCopy }: Prop
             <option value="">{labels.any}</option>
             {allEras.map((e) => (
               <option key={e} value={e}>
-                {e}
+                {decadeLabel(e, labels.decade)}
               </option>
             ))}
           </select>
@@ -161,26 +163,25 @@ export function Gallery({ locale, styles, kindLabels, labels, sampleCopy }: Prop
 
       <div>
         <p className="results-bar" role="status">
-          {labels.count.replace("{n}", String(results.length)).replace("{total}", String(styles.length))}
+          {plural(labels.count, results.length, locale, { total: styles.length })}
         </p>
         {results.length ? (
           <ul className="cards">
             {results.map((style) => (
               <li key={style.slug} className="card">
                 <div className="card-preview">
-                  <SampleTemplate slug={style.slug} name={style.name.value} copy={sampleCopy} variant="mini" />
+                  <Emblem slug={style.slug} swatches={style.swatches} traits={style.traits.value} />
                 </div>
                 <div className="card-title">
                   <h2 style={{ fontSize: "inherit" }}>
-                    <Link href={`/${locale}/styles/${style.slug}/`}>{style.name.value}</Link>
+                    <Link href={`/${locale}/styles/${style.slug}/`} lang={style.name.lang !== locale ? style.name.lang : undefined}>
+                      {style.name.value}
+                    </Link>
                   </h2>
                   <StatusBadge status={style.status} labels={labels} />
                 </div>
                 <p className="card-kinds">{style.kinds.map((k) => kindLabels[k]).join(", ")}</p>
-                <p className="card-line">
-                  {style.line}
-                  {style.summary.fallback ? <span className="untranslated">{labels.notTranslated}</span> : null}
-                </p>
+                <Local as="p" className="card-line" field={{ ...style.summary, value: style.line }} locale={locale} note={labels.notTranslated} />
               </li>
             ))}
           </ul>

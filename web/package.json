@@ -4,9 +4,11 @@
   "license": "MIT",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/flatten-segments.mjs",
+    "build": "npm run i18n:check && next build && node scripts/flatten-segments.mjs",
     "start": "npx serve out",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:scan": "node scripts/i18n-scan.mjs"
   },
   "dependencies": {
     "next": "^16.4.5",

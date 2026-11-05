@@ -8,7 +8,9 @@ The StyleDex site: Next.js App Router, static export (`output: "export"`), React
 cd web
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # writes web/out
+npm run build      # i18n:check, then writes web/out
+npm run i18n:check # fails if en.json and es.json differ in keys or {placeholders}
+npm run i18n:scan  # after a build: English text on /es pages outside code and lang="en" passages
 npx serve out      # or any static server pointed at web/out
 ```
 
@@ -27,22 +29,31 @@ npx serve out      # or any static server pointed at web/out
 | Path | What |
 |---|---|
 | `app/(site)/[locale]/` | Gallery, `styles/[slug]`, `compare`, `pick` |
-| `app/styles.json`, `app/llms.txt`, `app/styles/[file]` | Build-time machine-readable outputs (`/styles/<slug>.md`) |
-| `lib/` | Data loading, i18n, derived fields, agent brief markdown |
+| `app/styles.json`, `app/llms.txt`, `app/styles/[file]` | English machine-readable outputs (`/styles.json`, `/llms.txt`, `/styles/<slug>.md`) |
+| `app/(site)/[locale]/{llms.txt,styles.json,briefs/[file]}` | The same per language for every non-English locale: `/es/llms.txt`, `/es/styles.json` (one-language records, English fallback per field), `/es/briefs/<slug>.md` |
+| `lib/` | Data loading, i18n (Intl plurals, dates, lists, collation, `localize()` for string-or-`{en, es}` notes), derived fields, briefs, machine outputs |
 | `messages/<locale>.json` | UI strings. Add a language: new JSON file plus one line in `lib/i18n.ts`. Missing keys fall back to English |
 | `samples/Template.tsx` | The one shared sample (hero, card, button, type specimen, form field) |
 | `samples/<slug>/sample.module.css` | One per style. `.root` restyles the template; `.site` sets the same tokens on `<body>` for "try this style" |
-| `samples/registry.ts` | Maps slugs to samples; optional `Decor` component for what CSS cannot draw |
+| `samples/registry.ts` | Maps slugs to samples; optional `Decor` component for what CSS cannot draw (`samples/decor.tsx`) |
+| `samples/Emblem.tsx`, `samples/emblems.module.css` | The flagship piece on gallery cards and picker results: one small composition per style, not the sample. Styles without one get a generic emblem from swatches and first trait |
+| `samples/gl/` | `ShaderIsland` (lazy WebGL canvas) and `programs.ts` (shaders, loaded by dynamic import only when a canvas scrolls into view) |
 
 Isolation: CSS Modules scope every sample class, and the template's `.frame` resets all tokens, so a sample never inherits the site's or a tried style's values. A style without a sample shows the neutral template and a note.
 
+Specificity: the template's own rules use `:where()` (`:where(.root)`, `.root :where([data-part=…])`), so a style module's `.root …` rule always wins regardless of stylesheet order. Before this, some sample rules (card backgrounds, root padding) lost silently depending on CSS chunk order. The secondary-button, `:active` and `:focus-visible` rules keep their old specificity.
+
+WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders an empty canvas whose CSS background is the static fallback. The shader loads on first intersection, pauses off-screen and in hidden tabs, caps devicePixelRatio, and draws one still frame under `prefers-reduced-motion`. Without WebGL the fallback stays. Shaders are written here (raw WebGL, no three.js).
+
 ## Assumptions (please review)
 
-- **Moods** (calm, playful, bold, futuristic, retro, tactile) are not in the schema. They are inferred from English traits and summary by keyword (`lib/derive.ts`). The picker says so.
+- **Moods** use the schema's `moods` when an entry records them. No entry does yet, so every style currently gets moods inferred by keyword from English traits and summary (`lib/derive.ts`), mapped to the schema vocabulary; the picker marks them "inferred".
 - **Era filter** buckets `origin.era` free text into decades ("2007-2012 iOS" becomes 2000s, "Y2K 2000s" becomes 2000s).
 - **Tech** is "CSS only" unless `tech.libraries` is non-empty. All 15 seeds are CSS only.
 - **CSS hints**: the seed split hints on commas (`rgba(255`, `255`, `0.15)`). The site rejoins fragments until parentheses balance, for display and briefs only. Data is untouched.
-- **Agent briefs** are English (canonical), with the Spanish name and aliases when present.
+- **Agent briefs** follow the page language with English fallback per field; kinds stay as slugs and era stays English (free text in the data).
+- **Example and source titles** are shown as recorded, without `lang`: about 30 of 245 are Spanish, so marking all of them `lang="en"` would be wrong. `i18n:scan` lists the English ones.
+- **Era, place, provenance note** are English-only free text and render with `lang="en"` on Spanish pages.
 - **Samples** are interpretations of each entry's traits, palette, motion, tokens and css hints. All colors, gradients and the skeuomorphism noise texture are written here; nothing is copied from a site. Specific calls:
   - Neumorphism: the data lists the shadow colors reversed (dark top-left); the sample uses light top-left, which matches the "light source" trait.
   - Liquid glass is a web approximation (blur, saturate, layered highlights, morphing blob). It is not Apple's material.
@@ -50,7 +61,7 @@ Isolation: CSS Modules scope every sample class, and the template's `.frame` res
   - Brutalism and Neubrutalism use pure `#000`/`#fff` because the data asks for it.
   - Bento brand accent is a generic blue focus ring; the data gives no brand.
   - System font stacks only: no web fonts are loaded, so type is approximate (for example Futura falls back to Century Gothic or Trebuchet).
-- No 3D or WebGL sample exists yet; none of the 15 seeds needs one. The registry's `Decor` slot is where a lazy-loaded island with a static fallback would go.
+- **New samples** (art deco, Bauhaus, constructivism, De Stijl, op art, pop art, pointillism, halftone, risograph, ukiyo-e, grain, liquid metal, mesh gradient, scroll-driven animation, WebGL 3D scene) follow the same rules. Calls: op art is static because the data rates it "risky"; the ukiyo-e wave is an original drawing, not Hokusai's, and the cartouche reads 浮世絵 (ukiyo-e); pointillism dots are seeded-random SVG; scroll-driven uses CSS scroll timelines only and stays fully visible without support.
 - While a style is tried on the whole site, contrast may drop below AA; the undo banner keeps fixed neutral colors and says so.
 
 ## Checked in a browser (local static server on web/out)
@@ -58,4 +69,5 @@ Isolation: CSS Modules scope every sample class, and the template's `.frame` res
 - Gallery filters (kind multi-select, era, search) and URL query sync; tag filter is disabled with a note because no entry has tags yet.
 - Style page, copy buttons, "try this style" (persists across pages, samples stay isolated, undo restores the shell), Compare with 2 and 3 styles, Picker counts.
 - Light and dark (system and manual), 375px phone width with no horizontal scroll, skip link and visible focus on Tab.
+- 2026-11-05: all 30 samples and emblems screenshotted (headless Chrome, SwiftShader for WebGL); Spanish pages at 375px with no horizontal scroll; language switch keeps path and query on gallery, compare, pick and style pages.
 - Not done: screen-reader pass, full automated contrast audit of every sample, Safari/Firefox.

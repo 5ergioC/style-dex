@@ -1,0 +1,68 @@
+/*
+ * Shader mesh gradient: a full-bleed, slowly drifting colour field (lazy WebGL island, "mesh") behind simple content
+ * on translucent backing panels, so contrast holds on every frame. .gl carries the static radial-gradient fallback
+ * (data: traits, tokens, css_hints).
+ */
+.root,
+.site {
+  --bg: #e0eaff;
+  --bg-image:
+    radial-gradient(at 20% 30%, #f75092 0, transparent 55%),
+    radial-gradient(at 80% 20%, #9f50d3 0, transparent 50%),
+    radial-gradient(at 50% 90%, #241d9a 0, transparent 60%);
+  --fg: #120f3a;
+  --muted: #2b2660;
+  --surface: rgb(255 255 255 / 0.62);
+  --surface-fg: #120f3a;
+  --accent: #241d9a;
+  --accent-fg: #ffffff;
+  --border: rgb(255 255 255 / 0.7);
+  --border-w: 1px;
+  --radius: 18px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.03em;
+  --btn2-bg: rgb(255 255 255 / 0.7);
+  --btn2-fg: #120f3a;
+  --btn2-border: rgb(255 255 255 / 0.9);
+  --field-bg: rgb(255 255 255 / 0.85);
+  --focus: #f75092;
+  --dur: 400ms;
+}
+
+.gl {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(at 20% 30%, #f75092 0, transparent 55%),
+    radial-gradient(at 80% 20%, #9f50d3 0, transparent 50%),
+    radial-gradient(at 50% 90%, #241d9a 0, transparent 60%),
+    #e0eaff;
+}
+
+.gl[data-ready] {
+  background: none;
+}
+
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(36rem, 72cqi);
+  padding: clamp(1rem, 3cqi, 1.75rem);
+  border-radius: var(--radius);
+  background: rgb(255 255 255 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.7);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2rem, 6.5cqi, 3.75rem);
+}

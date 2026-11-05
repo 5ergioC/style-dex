@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { combinedBrief } from "@/lib/combined-brief";
+import { format, formatList, langAttr } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
+import { Local, Untranslated } from "./Local";
 import { SampleTemplate, type SampleCopy } from "@/samples/Template";
 import { CopyButton } from "./CopyButton";
 import { StatusBadge } from "./StatusBadge";
@@ -27,18 +30,6 @@ type Labels = {
 };
 
 const MAX = 3;
-
-/** Several briefs in one document: each style's headings are demoted one level. */
-function combinedBrief(styles: StyleView[]): string {
-  const demote = (md: string) => md.replace(/^(#+) /gm, "#$1 ");
-  return [
-    `# Style options: ${styles.map((s) => s.nameEn).join(", ")}`,
-    "",
-    "Pick one of these styles, or combine them deliberately.",
-    "",
-    ...styles.map((s) => demote(s.brief)),
-  ].join("\n");
-}
 
 export function Compare({ locale, styles, labels, sampleCopy }: { locale: string; styles: StyleView[]; labels: Labels; sampleCopy: SampleCopy }) {
   const [slots, setSlots] = useState<string[]>(["", "", ""]);
@@ -69,7 +60,7 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
         {slots.map((value, index) => (
           <div key={index}>
             <label className="label" htmlFor={`compare-${index}`}>
-              {labels.slot.replace("{n}", String(index + 1))}
+              {format(labels.slot, { n: index + 1 }, locale)}
             </label>
             <select id={`compare-${index}`} className="select" style={{ width: "100%" }} value={value} onChange={(e) => setSlot(index, e.target.value)}>
               <option value="">{labels.none}</option>
@@ -86,7 +77,7 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
       {chosen.length >= 2 ? (
         <>
           <div className="actions" style={{ marginBottom: "1.5rem" }}>
-            <CopyButton text={combinedBrief(chosen)} labels={{ idle: labels.copyBrief, done: labels.copied, failed: labels.copyFailed }} />
+            <CopyButton text={combinedBrief(chosen.map((s) => s.name.value), chosen.map((s) => s.brief), locale)} labels={{ idle: labels.copyBrief, done: labels.copied, failed: labels.copyFailed }} />
           </div>
           <div className="compare-grid" data-count={chosen.length}>
             {chosen.map((style) => (
@@ -103,18 +94,18 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                 <div className="compare-table">
                   <div>
                     <h3>{labels.traits}</h3>
-                    <p>
-                      {style.traits.value.join(", ")}
-                      {style.traits.fallback ? <span className="untranslated">{labels.notTranslated}</span> : null}
+                    <p lang={langAttr(style.traits, locale)}>
+                      {formatList(style.traits.value, locale)}
+                      <Untranslated field={style.traits} locale={locale} note={labels.notTranslated} />
                     </p>
                   </div>
                   <div>
                     <h3>{labels.palette}</h3>
-                    <p>{style.palette?.value ?? labels.notRecorded}</p>
+                    {style.palette ? <Local as="p" field={style.palette} locale={locale} note={labels.notTranslated} /> : <p>{labels.notRecorded}</p>}
                   </div>
                   <div>
                     <h3>{labels.era}</h3>
-                    <p>{style.era}</p>
+                    <Local as="p" field={style.era} locale={locale} />
                   </div>
                   <div>
                     <h3>{labels.ratings}</h3>
@@ -126,7 +117,7 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                   </div>
                   <div>
                     <h3>{labels.prompt}</h3>
-                    <p>{style.prompt?.value ?? labels.notRecorded}</p>
+                    {style.prompt ? <Local as="p" field={style.prompt} locale={locale} note={labels.notTranslated} /> : <p>{labels.notRecorded}</p>}
                   </div>
                 </div>
               </article>

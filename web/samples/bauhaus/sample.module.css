@@ -1,0 +1,113 @@
+/* Bauhaus: visible grid and rules, primaries as flat blocks, circle/square/triangle, geometric sans, no shadows (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #f4f0e6;
+  --fg: #111111;
+  --muted: #333333;
+  --surface: #ffffff;
+  --surface-fg: #111111;
+  --accent: #d7261e;
+  --accent-fg: #ffffff;
+  --border: #111111;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: Jost, Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+  --btn2-bg: #f2b705;
+  --btn2-fg: #111111;
+  --btn2-border: #111111;
+  --field-bg: #ffffff;
+  --focus: #1f4e9c;
+  --dur: 140ms;
+  --ease: cubic-bezier(0.3, 0, 0, 1);
+}
+
+.root {
+  border-top: 14px solid #111;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: clamp(1rem, 5cqi, 3rem);
+  right: clamp(1rem, 6cqi, 4rem);
+  width: clamp(5rem, 22cqi, 12rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d7261e;
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: clamp(4rem, 16cqi, 9rem);
+  right: clamp(4rem, 20cqi, 12rem);
+  width: clamp(3.5rem, 14cqi, 8rem);
+  aspect-ratio: 1;
+  background: #1f4e9c;
+  mix-blend-mode: multiply;
+}
+
+.root [data-part="hero"] {
+  max-width: min(36rem, 62cqi);
+}
+
+.root [data-part="title"] {
+  text-transform: lowercase;
+  line-height: 0.95;
+  font-size: clamp(2rem, 7cqi, 3.75rem);
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #111;
+}
+
+.root [data-part="grid"] {
+  gap: 0;
+  border: 2px solid #111;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border: 0;
+  outline: 2px solid #111;
+}
+
+.root [data-part="card"] {
+  background: #f2b705;
+}
+
+.root [data-part="specimen"] {
+  background: #1f4e9c;
+  color: #ffffff;
+  --surface-muted: #e6ecf7;
+}
+
+.root [data-part="field"] {
+  position: relative;
+}
+
+.root [data-part="field"]::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  width: 1.75rem;
+  height: 1.5rem;
+  background: #d7261e;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    transform: translateX(4px);
+  }
+}
