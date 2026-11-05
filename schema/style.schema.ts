@@ -28,13 +28,15 @@ export const MOODS = [
 
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "kebab-case slug");
 const text = z.object({ en: z.string().min(1), es: z.string().min(1).optional() });
+/** A plain string is English; use {en, es} to localize. Keeps older entries valid. */
+const maybeText = z.union([z.string().min(1), text]);
 const list = z.object({ en: z.array(z.string().min(1)), es: z.array(z.string().min(1)).optional() });
 
 export const ExampleSchema = z.object({
   title: z.string().min(1),
   url: z.url(),
   type: z.enum(["site", "video", "article", "codepen", "repo", "artwork"]),
-  note: z.string().optional(),
+  note: maybeText.optional(),
   /** SPDX id or "proprietary" for what is shown; null when no license applies (e.g. an art movement). Never copy assets without an open license. */
   license: z.string().nullable(),
   /** ISO date (YYYY-MM-DD) when the link was last opened and confirmed to show the style. */
@@ -47,7 +49,7 @@ export const SourceSchema = z.object({
   type: z.enum(["dataset", "book", "article", "docs", "repo", "museum", "other"]),
   license: z.string().nullable().optional(),
   accessed_at: z.iso.date().optional(),
-  note: z.string().optional(),
+  note: maybeText.optional(),
 });
 
 export const StyleSchema = z
@@ -88,7 +90,7 @@ export const StyleSchema = z
         complexity: z.enum(["low", "medium", "high"]).optional(),
         performance: z.enum(["excellent", "good", "moderate", "heavy"]).optional(),
         accessibility: z.enum(["aaa", "aa", "needs-care", "risky"]).optional(),
-        notes: z.string().optional(),
+        notes: maybeText.optional(),
       })
       .optional(),
     /** Prompt a person can give an AI agent to get this style. */
