@@ -10,6 +10,22 @@ export const KINDS = [
   "interaction",
 ] as const;
 
+/** Controlled vocabulary for how a style feels; the "pick a style" tool filters on it. */
+export const MOODS = [
+  "calm",
+  "playful",
+  "bold",
+  "elegant",
+  "futuristic",
+  "nostalgic",
+  "raw",
+  "warm",
+  "technical",
+  "dreamy",
+  "energetic",
+  "serious",
+] as const;
+
 const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "kebab-case slug");
 const text = z.object({ en: z.string().min(1), es: z.string().min(1).optional() });
 const list = z.object({ en: z.array(z.string().min(1)), es: z.array(z.string().min(1)).optional() });
@@ -42,6 +58,7 @@ export const StyleSchema = z
     aliases: z.object({ en: z.array(z.string()).default([]), es: z.array(z.string()).default([]) }).default({ en: [], es: [] }),
     kinds: z.array(z.enum(KINDS)).min(1),
     tags: z.array(z.string()).default([]),
+    moods: z.array(z.enum(MOODS)).default([]),
     summary: text,
     traits: list,
     origin: z.object({
@@ -104,3 +121,4 @@ export const StyleSchema = z
 
 export type Style = z.infer<typeof StyleSchema>;
 export type Kind = (typeof KINDS)[number];
+export type Mood = (typeof MOODS)[number];

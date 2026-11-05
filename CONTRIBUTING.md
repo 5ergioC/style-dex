@@ -19,6 +19,8 @@ Thank you for helping. Pull requests are welcome for new styles, fixes, examples
 
 English is the canonical language. To add Spanish or another language, fill the matching language fields (`name`, `summary`, `traits`, ...) and say who reviewed the text. A native reviewer is required for a style to be `verified` in that language.
 
+To add a whole new language to the site, add `web/messages/<code>.json` (copy `en.json`) and one line in `web/lib/i18n.ts`. Missing keys fall back to English.
+
 ## License
 
 By contributing you agree that your code is released under the MIT license and your text and data under CC BY 4.0.

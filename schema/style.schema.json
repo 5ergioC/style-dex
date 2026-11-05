@@ -73,6 +73,27 @@
         "type": "string"
       }
     },
+    "moods": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "calm",
+          "playful",
+          "bold",
+          "elegant",
+          "futuristic",
+          "nostalgic",
+          "raw",
+          "warm",
+          "technical",
+          "dreamy",
+          "energetic",
+          "serious"
+        ]
+      }
+    },
     "summary": {
       "type": "object",
       "properties": {
@@ -587,6 +608,7 @@
     "aliases",
     "kinds",
     "tags",
+    "moods",
     "summary",
     "traits",
     "origin",

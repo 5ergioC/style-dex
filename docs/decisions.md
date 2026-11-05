@@ -40,3 +40,12 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 ## Working in the repo
 - Two Claude chats work in parallel in separate git worktrees on separate branches, with separate folders: research owns `research/` and `data/`; web owns `web/`. See `CLAUDE.md`.
 - Commits are automated and pre-authorized in this repo; pushes go to the chat's own branch only.
+
+## Status log
+
+### 2026-11-04: first integration
+- `research` and `web` merged into `main`. 30 styles validate (all `draft`); the site builds with all 30 (60 style pages, 30 `.md` files, `styles.json`, `llms.txt`).
+- All 30 styles have 2 or more examples and Spanish drafts; 59 of 63 example links respond 200 (the other 4 look like bot blocks: Behance 403 twice, a rate limit, a museum redirect) and need a manual check.
+- 15 styles have live samples (the seeded ones). The 15 added by research show the neutral template with a "no live sample yet" note. Writing them is the next job for the web chat.
+- Schema: added optional `moods` (controlled vocabulary `MOODS`) for the picker. `origin.year_start` already exists and is filled for 14 of 30 styles; research fills the rest.
+- Sergio still has to review English and Spanish before any style becomes `verified`.
