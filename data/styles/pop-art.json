@@ -182,7 +182,7 @@
       "title": "Pop Art Website (Cody Hartleben, Behance)",
       "url": "https://www.behance.net/gallery/7956539/Pop-Art-Website",
       "type": "site",
-      "note": "Concept, not production: an art-history and design project published 3 Apr 2013, shown as screen mock-ups with no live link. The mock-up shows blue halftone dots, a magenta panel, a 'POP ART' wordmark, a speech bubble and a Warhol-style soup can. No license shown on the project page; treated as all rights reserved.",
+      "note": "Concept, not production: an art-history and design project published 3 Apr 2013, shown as screen mock-ups with no live link. The mock-up shows blue halftone dots, a magenta panel, a 'POP ART' wordmark, a speech bubble and a Warhol-style soup can. No license shown on the project page; treated as all rights reserved. Re-checked 2026-11-04 in a browser (curl gets 403 from bot protection): still live; halftone dots, POP ART wordmark, soup can and speech bubble visible.",
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }

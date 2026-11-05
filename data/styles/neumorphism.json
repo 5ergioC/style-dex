@@ -179,7 +179,7 @@
       "title": "Neumorphism UI demo (Themesberg)",
       "url": "https://demo.themesberg.com/neumorphism-ui/",
       "type": "site",
-      "note": "Live UI kit: the whole page shares one pale grey-blue, and the logo tile, nav buttons and Download button are raised with paired light and dark shadows. Source repo is MIT.",
+      "note": "Live UI kit: the whole page shares one pale grey-blue, and the logo tile, nav buttons and Download button are raised with paired light and dark shadows. Source repo is MIT. Re-checked 2026-11-04 in a browser (curl got 429, rate limiting): 92 elements use paired shadows (rgb(184,185,190) 6px 6px 12px and #fff -6px -6px 12px) on a #E6E7EE page.",
       "license": "MIT",
       "checked_at": "2026-11-04"
     },

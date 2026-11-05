@@ -186,7 +186,7 @@
       "title": "Under the Wave off Kanagawa (The Great Wave), Katsushika Hokusai (Art Institute of Chicago)",
       "url": "https://www.artic.edu/artworks/24645",
       "type": "artwork",
-      "note": "Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain.",
+      "note": "Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain. Re-checked 2026-11-04: the page returns a Cloudflare block (403) to automated browsers; the record was confirmed through the official AIC API (api.artic.edu, artwork 24645: Hokusai, 1830/33, is_public_domain true).",
       "license": null,
       "checked_at": "2026-11-04"
     }

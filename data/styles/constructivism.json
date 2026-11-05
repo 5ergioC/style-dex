@@ -169,7 +169,7 @@
       "title": "Online museum of constructivism (Svetlana Fochenkova, Behance)",
       "url": "https://www.behance.net/gallery/147414847/Online-museum-of-constructivism",
       "type": "site",
-      "note": "Concept, not production: a Behance UI/UX case study (published 4 Jul 2022) with no live link. The mock-up shows the style clearly: huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), red blocks on off-white paper, thin rules and a quote panel. Marked 'All Rights Reserved'.",
+      "note": "Concept, not production: a Behance UI/UX case study (published 4 Jul 2022) with no live link. The mock-up shows the style clearly: huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), red blocks on off-white paper, thin rules and a quote panel. Marked 'All Rights Reserved'. Re-checked 2026-11-04 in a browser (curl gets 403 from bot protection): still live, mock-up still shows the style.",
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
