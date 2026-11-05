@@ -64,7 +64,8 @@
     "place": "Paris, France",
     "year_start": 1925,
     "notes": {
-      "en": "Tate calls it a design style of the 1920s and 1930s, named after the 1925 Paris International Exhibition of Modern Decorative and Industrial Arts; year_start 1925 is that exhibition, not the start of the style. V&A: 'Art Deco' was coined in the 1960s; at the time it was 'Style Moderne', and British and US critics said 'Moderne', 'Jazz Moderne' or 'Zigzag Moderne'. Spanish spelling: FundéuRAE recommends 'art déco' (lower case, accent, italics); the capitalised 'Art déco' is used here as a display name."
+      "en": "Tate calls it a design style of the 1920s and 1930s, named after the 1925 Paris International Exhibition of Modern Decorative and Industrial Arts; year_start 1925 is that exhibition, not the start of the style. V&A: 'Art Deco' was coined in the 1960s; at the time it was 'Style Moderne', and British and US critics said 'Moderne', 'Jazz Moderne' or 'Zigzag Moderne'. Spanish spelling: FundéuRAE recommends 'art déco' (lower case, accent, italics); the capitalised 'Art déco' is used here as a display name.",
+      "es": "Tate lo define como un estilo de diseño de los años veinte y treinta, con nombre tomado de la Exposición Internacional de Artes Decorativas e Industriales Modernas de París de 1925; year_start 1925 es esa exposición, no el inicio del estilo. V&A: 'Art Deco' se acuñó en los años sesenta; en su época se llamaba 'Style Moderne', y la crítica británica y estadounidense decía 'Moderne', 'Jazz Moderne' o 'Zigzag Moderne'. Grafía en español: FundéuRAE recomienda 'art déco' (minúscula, tilde, cursiva); aquí se usa 'Art déco' con mayúscula inicial como nombre de presentación."
     }
   },
   "use_when": {
@@ -164,7 +165,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Thin display faces with wide tracking lose legibility at small sizes; mid-tone gold on cream often fails contrast. Gradient-clipped text needs a solid fallback and must stay readable in forced-colors mode."
+    "notes": {
+      "en": "Thin display faces with wide tracking lose legibility at small sizes; mid-tone gold on cream often fails contrast. Gradient-clipped text needs a solid fallback and must stay readable in forced-colors mode.",
+      "es": "Las tipografías de exhibición finas con mucho espaciado pierden legibilidad en tamaños pequeños; el dorado de tono medio sobre crema suele no cumplir el contraste. El texto recortado con degradado necesita un color sólido de respaldo y debe seguir legible en modo forced-colors."
+    }
   },
   "prompt": {
     "en": "Design this page in an Art Deco style. Use a deep midnight or emerald background with a single gold accent for frame lines, icons and headings. Centre the layout on a strong vertical axis and mirror it. Frame key panels with thin double gold borders and stepped corners, and add one or two Deco motifs such as a sunburst behind the hero or a chevron band between sections, all in CSS or inline SVG. Set headings in a geometric Deco display face in capitals with wide tracking, and body text in a quiet, readable serif or sans. Keep motion slow and subtle, honour prefers-reduced-motion, and check that all text meets WCAG AA contrast.",
@@ -175,7 +179,10 @@
       "title": "Empire State Building (esbnyc.com)",
       "url": "https://www.esbnyc.com/",
       "type": "site",
-      "note": "Production site; Deco cues are light today: cream ticket cards, black condensed caps, stacked serif wordmark and gold-outlined buttons over a photo hero. The 2020 Blue Fountain Media redesign used Art Deco elements in backgrounds, calls to action, icons and maps (WebdesignerDepot interview); the full treatment was not seen on 2026-11-04, so it has probably been redesigned since.",
+      "note": {
+        "en": "Production site; Deco cues are light today: cream ticket cards, black condensed caps, stacked serif wordmark and gold-outlined buttons over a photo hero. The 2020 Blue Fountain Media redesign used Art Deco elements in backgrounds, calls to action, icons and maps (WebdesignerDepot interview); the full treatment was not seen on 2026-11-04, so it has probably been redesigned since.",
+        "es": "Sitio en producción; hoy los rasgos deco son leves: tarjetas tipo boleto en crema, mayúsculas negras condensadas, logotipo serif apilado y botones con contorno dorado sobre un hero fotográfico. El rediseño de Blue Fountain Media de 2020 usaba elementos art déco en fondos, llamadas a la acción, iconos y mapas (entrevista en WebdesignerDepot); ese tratamiento completo no se vio el 2026-11-04, así que probablemente se rediseñó después."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -183,7 +190,10 @@
       "title": "daisyUI UI trends: Art Deco admin demo ('Crown Theatre')",
       "url": "https://trends.daisyui.com/art-deco/admin/demo/",
       "type": "site",
-      "note": "Demo, not production. Midnight navy dashboard with Deco serif capitals ('A SEASON IN THE SPOTLIGHT'), gold-toned imagery and thin frame lines. No open license shown on the trends site.",
+      "note": {
+        "en": "Demo, not production. Midnight navy dashboard with Deco serif capitals ('A SEASON IN THE SPOTLIGHT'), gold-toned imagery and thin frame lines. No open license shown on the trends site.",
+        "es": "Demo, no producción. Panel en azul marino noche con mayúsculas serif deco ('A SEASON IN THE SPOTLIGHT'), imágenes en tonos dorados y filetes finos de marco. El sitio de tendencias no muestra licencia abierta."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -217,7 +227,10 @@
       "url": "https://videinfra.com/blog/era-premium-real-estate-website-case-study",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Case study applying Art Deco to a real-estate site; no live URL found, so not listed as an example."
+      "note": {
+        "en": "Case study applying Art Deco to a real-estate site; no live URL found, so not listed as an example.",
+        "es": "Caso de estudio que aplica el art déco a un sitio inmobiliario; no se encontró URL en vivo, así que no figura como ejemplo."
+      }
     },
     {
       "title": "Art Deco UI Design Style (daisyUI UI design trends)",

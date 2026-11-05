@@ -60,7 +60,8 @@
   "origin": {
     "era": "Stencil-duplicator printing; web grain shaders documented from 2022",
     "notes": {
-      "en": "[unverified] No museum or encyclopedia source for the Risograph machine, its maker or its launch date was opened, so year_start is omitted. The web technique is documented by Robin Payot's Codrops tutorial (2022-03-07). Spanish 'risografía' and 'efecto de risografía' are sourced from Envato Tuts+ ES. year_start 1980: Riso Kagaku's own company history says the first RISOGRAPH-brand products were launched in June 1980 (Japan release dates); this is the first release of the product named Risograph. Alternatives: 1958: 'RISO-GRAPH (a mimeograph printing device)' (https://www.riso.co.jp/english/company/history/); 1984: full-auto duplicator RISOGRAPH 007; 1986: digital duplicator RISOGRAPH 007 DIGITAL (both on s50.html). Dates are Japan-only per the page. This dates the machine; the web grain-shader technique is documented from 2022 (Codrops)."
+      "en": "year_start 1980: Riso Kagaku's own company history says the first RISOGRAPH-brand products were launched in June 1980 (Japan release dates); this is the first release of the product named Risograph. Alternatives: 1958: 'RISO-GRAPH (a mimeograph printing device)' (https://www.riso.co.jp/english/company/history/); 1984: full-auto duplicator RISOGRAPH 007; 1986: digital duplicator RISOGRAPH 007 DIGITAL (both on s50.html). Dates are Japan-only per the page. This dates the machine; the web grain-shader technique is documented from 2022 (Robin Payot's Codrops tutorial, 2022-03-07). No museum or encyclopedia source for the machine was opened [unverified]. Spanish 'risografía' and 'efecto de risografía' are sourced from Envato Tuts+ ES.",
+      "es": "year_start 1980: la historia corporativa de Riso Kagaku dice que los primeros productos de la marca RISOGRAPH salieron en junio de 1980 (fechas de lanzamiento en Japón); es el primer lanzamiento del producto llamado Risograph. Alternativas: 1958: 'RISO-GRAPH (a mimeograph printing device)' (https://www.riso.co.jp/english/company/history/); 1984: duplicadora totalmente automática RISOGRAPH 007; 1986: duplicadora digital RISOGRAPH 007 DIGITAL (ambas en s50.html). Según la página, las fechas son solo de Japón. Esto fecha la máquina; la técnica web de shader de grano está documentada desde 2022 (tutorial de Robin Payot en Codrops, 2022-03-07). Ninguna fuente de museo ni enciclopedia sobre la máquina se abrió [sin verificar]. 'Risografía' y 'efecto de risografía' en español tienen fuente en Envato Tuts+ ES."
     },
     "year_start": 1980
   },
@@ -170,7 +171,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Blend modes and a static grain are cheap; a full-page animated grain or a WebGL grain shader costs more. Fluorescent inks fail contrast for text; keep text dark and solid, and honour prefers-reduced-motion for animated grain."
+    "notes": {
+      "en": "Blend modes and a static grain are cheap; a full-page animated grain or a WebGL grain shader costs more. Fluorescent inks fail contrast for text; keep text dark and solid, and honour prefers-reduced-motion for animated grain.",
+      "es": "Los modos de fusión y un grano estático son baratos; un grano animado a página completa o un shader de grano en WebGL cuesta más. Las tintas fluorescentes no cumplen el contraste para texto; mantén el texto oscuro y sólido, y respeta prefers-reduced-motion en el grano animado."
+    }
   },
   "prompt": {
     "en": "Design this page as if it were printed on a Risograph. Use only two spot inks, fluorescent pink and a mid blue, on an off-white paper tone, and let overlapping shapes mix with mix-blend-mode: multiply. Offset the blue layer by about 2px to suggest misregistration, and add a subtle static grain overlay with an SVG feTurbulence filter. Headlines in a chunky grotesque; body text dark and solid with at least 4.5:1 contrast. No gradients, no drop shadows.",
@@ -181,7 +185,10 @@
       "title": "RISOTTO Studio (risograph print studio, Scotland)",
       "url": "https://risottostudio.com/",
       "type": "site",
-      "note": "Production shop site of a riso print studio: fluorescent pink and black UI chrome around riso-printed work with overprinted spot colours. Much of the riso look comes from photographed prints rather than CSS.",
+      "note": {
+        "en": "Production shop site of a riso print studio: fluorescent pink and black UI chrome around riso-printed work with overprinted spot colours. Much of the riso look comes from photographed prints rather than CSS.",
+        "es": "Tienda en producción de un estudio de impresión riso: interfaz en rosa fluorescente y negro alrededor de trabajos impresos en riso con colores directos sobreimpresos. Gran parte del aspecto riso viene de fotos de impresos y no de CSS."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -189,7 +196,10 @@
       "title": "Risograph Grain Shader in Three.js, Robin Payot (Codrops demo)",
       "url": "https://tympanus.net/Tutorials/RisographGrainShader/",
       "type": "site",
-      "note": "Demo, not production: a lit 3D deer and spheres rendered as blue grain on a pale ground with live controls. Code in Robpayot/risograph-grain-shader (MIT). Was 403 to curl in Phase A; opened in a browser today.",
+      "note": {
+        "en": "Demo, not production: a lit 3D deer and spheres rendered as blue grain on a pale ground with live controls. Code in Robpayot/risograph-grain-shader (MIT). Was 403 to curl in Phase A; opened in a browser today.",
+        "es": "Demo, no producción: un ciervo y esferas en 3D iluminados, renderizados como grano azul sobre fondo pálido, con controles en vivo. Código en Robpayot/risograph-grain-shader (MIT). Devolvió 403 a curl en la fase A; se abrió en un navegador hoy."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     }
@@ -206,7 +216,10 @@
       "url": "https://tympanus.net/codrops/2022/03/07/creating-a-risograph-grain-light-effect-in-three-js/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+      "note": {
+        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
+        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+      }
     },
     {
       "title": "Robpayot/risograph-grain-shader",
@@ -220,7 +233,10 @@
       "url": "https://design.tutsplus.com/es/tutorials/how-to-make-a-risograph-texture-effect--cms-38557",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Source for the Spanish terms 'risografía' and 'efecto de risografía'."
+      "note": {
+        "en": "Source for the Spanish terms 'risografía' and 'efecto de risografía'.",
+        "es": "Fuente de los términos en español 'risografía' y 'efecto de risografía'."
+      }
     },
     {
       "title": "RISO's History 1975-1988 (RISO KAGAKU CORPORATION)",

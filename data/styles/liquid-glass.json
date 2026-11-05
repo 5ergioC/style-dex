@@ -57,7 +57,8 @@
     "place": "Cupertino, United States (Apple)",
     "year_start": 2025,
     "notes": {
-      "en": "Apple Newsroom (2025-06-09) describes a translucent material that reflects and refracts its surroundings across iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 and tvOS 26, inspired by visionOS. In the iOS 27 era, apple.com/os announces 'more uniform refraction and improved contrast' and a slider 'from ultraclear to fully tinted', so the style is still evolving. The style lives in Apple's operating systems; on the web it is approximated. glass refraction shaders (WebGL) and glassmorphism (CSS blur) are separate entries. Apple's Spanish newsroom keeps the English name; 'cristal líquido' appears once on pauta.cl."
+      "en": "Apple Newsroom (2025-06-09) describes a translucent material that reflects and refracts its surroundings across iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 and tvOS 26, inspired by visionOS. In the iOS 27 era, apple.com/os announces 'more uniform refraction and improved contrast' and a slider 'from ultraclear to fully tinted', so the style is still evolving. The style lives in Apple's operating systems; on the web it is approximated. glass refraction shaders (WebGL) and glassmorphism (CSS blur) are separate entries. Apple's Spanish newsroom keeps the English name; 'cristal líquido' appears once on pauta.cl.",
+      "es": "Apple Newsroom (2025-06-09) describe un material translúcido que refleja y refracta su entorno en iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 y tvOS 26, inspirado en visionOS. En la etapa de iOS 27, apple.com/os anuncia 'refracción más uniforme y mejor contraste' y un control deslizante 'de ultratransparente a totalmente tintado', así que el estilo sigue evolucionando. El estilo vive en los sistemas operativos de Apple; en la web se aproxima. Los shaders de refracción de vidrio (WebGL) y el glassmorphism (desenfoque CSS) son entradas aparte. La sala de prensa de Apple en español mantiene el nombre en inglés; 'cristal líquido' aparece una vez en pauta.cl."
     }
   },
   "use_when": {
@@ -164,7 +165,10 @@
     "complexity": "high",
     "performance": "moderate",
     "accessibility": "needs-care",
-    "notes": "A faithful web version needs SVG filters or WebGL, with uneven browser support and GPU cost. Apple itself has added contrast improvements and a tint slider, a sign that legibility over clear glass needs care."
+    "notes": {
+      "en": "A faithful web version needs SVG filters or WebGL, with uneven browser support and GPU cost. Apple itself has added contrast improvements and a tint slider, a sign that legibility over clear glass needs care.",
+      "es": "Una versión web fiel necesita filtros SVG o WebGL, con soporte desigual entre navegadores y coste de GPU. La propia Apple añadió mejoras de contraste y un control de tinte, señal de que la legibilidad sobre vidrio transparente requiere cuidado."
+    }
   },
   "prompt": {
     "en": "Design the controls in Apple's Liquid Glass style. Keep the content (photos, cards, text) as the base layer, and float the navigation, tab bar and key buttons above it as capsule-shaped glass: a very light white tint, little blur, strong saturation, a bright 1px inner rim highlight and a soft shadow. Where the browser allows, bend the backdrop near the edges with an SVG displacement filter; elsewhere fall back to a light blur. Animate controls with spring-like easing as they expand. Use a semibold system sans-serif for labels, keep them legible over both light and dark content, and honour reduced transparency and reduced motion.",
@@ -175,7 +179,10 @@
       "title": "Apple OS overview (apple.com/os)",
       "url": "https://www.apple.com/os/",
       "type": "site",
-      "note": "Device screenshots show the Liquid Glass control layer across iPhone, iPad and Mac; the 'Design refinements' text describes more uniform refraction, improved contrast and a slider from ultraclear to fully tinted. Page now leads with the iOS 27-era release.",
+      "note": {
+        "en": "Device screenshots show the Liquid Glass control layer across iPhone, iPad and Mac; the 'Design refinements' text describes more uniform refraction, improved contrast and a slider from ultraclear to fully tinted. Page now leads with the iOS 27-era release.",
+        "es": "Las capturas de dispositivos muestran la capa de controles de Liquid Glass en iPhone, iPad y Mac; el texto 'Design refinements' describe una refracción más uniforme, mejor contraste y un control de ultratransparente a totalmente tintado. La página ahora abre con la versión de la etapa de iOS 27."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -183,7 +190,10 @@
       "title": "Apple iOS page (apple.com/os/ios)",
       "url": "https://www.apple.com/os/ios/",
       "type": "site",
-      "note": "Describes the iOS 27 update to Liquid Glass (uniform refraction, improved contrast, tint slider) with interface imagery. The style is shown in OS screenshots, not built into the web page itself.",
+      "note": {
+        "en": "Describes the iOS 27 update to Liquid Glass (uniform refraction, improved contrast, tint slider) with interface imagery. The style is shown in OS screenshots, not built into the web page itself.",
+        "es": "Describe la actualización de Liquid Glass en iOS 27 (refracción uniforme, mejor contraste, control de tinte) con imágenes de la interfaz. El estilo se muestra en capturas del sistema operativo, no está construido en la propia página web."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -204,7 +214,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Apple introduces a delightful and elegant new software design (Apple Newsroom, 2025-06-09)",

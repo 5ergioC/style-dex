@@ -62,7 +62,8 @@
     "place": "France",
     "year_start": 1884,
     "notes": {
-      "en": "1884: Britannica dates Seurat's Bathers at Asnières to 1884 and La Grande Jatte to 1884/86, and the group founded the Société des Artistes Indépendants in 1884; Britannica's pointillism page gives c. 1885 to c. 1910. Naming dispute: Tate calls the technique divisionism, 'often popularly but incorrectly called pointillism, a term Paul Signac repudiated'; Britannica says both terms originated in descriptions of Seurat's technique. The slug keeps 'pointillism' because it is the term web designers search for. Spanish 'puntillismo' appears only as an es.wikipedia title (supporting evidence), so it is a draft; Museo Thyssen confirms 'Neoimpresionismo'."
+      "en": "1884: Britannica dates Seurat's Bathers at Asnières to 1884 and La Grande Jatte to 1884/86, and the group founded the Société des Artistes Indépendants in 1884; Britannica's pointillism page gives c. 1885 to c. 1910. Naming dispute: Tate calls the technique divisionism, 'often popularly but incorrectly called pointillism, a term Paul Signac repudiated'; Britannica says both terms originated in descriptions of Seurat's technique. The slug keeps 'pointillism' because it is the term web designers search for. Spanish 'puntillismo' appears only as an es.wikipedia title (supporting evidence), so it is a draft; Museo Thyssen confirms 'Neoimpresionismo'.",
+      "es": "1884: Britannica fecha Bañistas en Asnières de Seurat en 1884 y La Grande Jatte en 1884/86, y el grupo fundó la Société des Artistes Indépendants en 1884; la página de puntillismo de Britannica da c. 1885 a c. 1910. Disputa de nombre: Tate llama a la técnica divisionismo, 'a menudo llamada popular pero incorrectamente puntillismo, un término que Paul Signac repudió'; Britannica dice que ambos términos nacieron de descripciones de la técnica de Seurat. El slug mantiene 'pointillism' porque es el término que buscan los diseñadores web. 'Puntillismo' en español aparece solo como título de es.wikipedia (evidencia de apoyo), así que es borrador; el Museo Thyssen confirma 'Neoimpresionismo'."
     }
   },
   "use_when": {
@@ -178,7 +179,10 @@
     "complexity": "medium",
     "performance": "moderate",
     "accessibility": "needs-care",
-    "notes": "Static CSS dots are cheap; animating thousands of canvas or WebGL dots is not. Dot fields must stay away from text, and motion must stop under prefers-reduced-motion."
+    "notes": {
+      "en": "Static CSS dots are cheap; animating thousands of canvas or WebGL dots is not. Dot fields must stay away from text, and motion must stop under prefers-reduced-motion.",
+      "es": "Los puntos CSS estáticos son baratos; animar miles de puntos en canvas o WebGL no lo es. Los campos de puntos deben quedar lejos del texto y el movimiento debe detenerse con prefers-reduced-motion."
+    }
   },
   "prompt": {
     "en": "Create a hero in the spirit of pointillism: redraw the hero photo on a canvas as thousands of small, slightly jittered dots of pure colour, placing complementary hues side by side so they mix in the eye, on an off-white ground. On load the dots drift into place over about two seconds; under prefers-reduced-motion draw the final image at once. Keep the headline in a light serif outside the dot field, and provide a static image fallback.",
@@ -189,7 +193,10 @@
       "title": "Stippling, Henry Kang (sciartio)",
       "url": "https://sciartio.github.io/stippling/",
       "type": "site",
-      "note": "Demo, not production: a Three.js app that redraws a sample portrait as dense black dots, with live parameter controls. It shows monochrome stippling, the dot-rendering technique closest to pointillism, not colour divisionism. Code MIT (sciartio/stippling); the README links henrykang.github.io/stippling as the live address.",
+      "note": {
+        "en": "Demo, not production: a Three.js app that redraws a sample portrait as dense black dots, with live parameter controls. It shows monochrome stippling, the dot-rendering technique closest to pointillism, not colour divisionism. Code MIT (sciartio/stippling); the README links henrykang.github.io/stippling as the live address.",
+        "es": "Demo, no producción: una app de Three.js que redibuja un retrato de muestra como puntos negros densos, con controles de parámetros en vivo. Muestra stippling monocromo, la técnica de representación con puntos más cercana al puntillismo, no el divisionismo de color. Código MIT (sciartio/stippling); el README enlaza henrykang.github.io/stippling como dirección en vivo."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     },
@@ -197,7 +204,10 @@
       "title": "Dotfield, trinlol",
       "url": "https://trinlol.github.io/dotfield/",
       "type": "site",
-      "note": "Demo and library gallery, not production: a full-page field of small coloured dots on a cream ground that drifts in named motion modes. Self-described as a 'stipple / pointillism particle field'; it is a dot texture, not an image resolved from dots. Code MIT.",
+      "note": {
+        "en": "Demo and library gallery, not production: a full-page field of small coloured dots on a cream ground that drifts in named motion modes. Self-described as a 'stipple / pointillism particle field'; it is a dot texture, not an image resolved from dots. Code MIT.",
+        "es": "Demo y galería de biblioteca, no producción: un campo a página completa de pequeños puntos de color sobre fondo crema que se desplaza en modos de movimiento con nombre. Se describe como 'stipple / pointillism particle field'; es una textura de puntos, no una imagen formada por puntos. Código MIT."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     },
@@ -205,7 +215,10 @@
       "title": "A Sunday on La Grande Jatte — 1884, Georges Seurat (Art Institute of Chicago)",
       "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
       "type": "artwork",
-      "note": "Reference artwork, not web. AIC dates it 1884–86 (border added 1888–89) and files it under the style 'Pointillism'; AIC marks the image CC0 Public Domain Designation.",
+      "note": {
+        "en": "Reference artwork, not web. AIC dates it 1884–86 (border added 1888–89) and files it under the style 'Pointillism'; AIC marks the image CC0 Public Domain Designation.",
+        "es": "Obra de referencia, no web. El AIC la fecha en 1884–86 (borde añadido en 1888–89) y la clasifica en el estilo 'Pointillism'; el AIC marca la imagen como CC0 Public Domain Designation."
+      },
       "license": null,
       "checked_at": "2026-11-04"
     }
@@ -227,21 +240,30 @@
       "url": "https://www.britannica.com/art/pointillism",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+      "note": {
+        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
+        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+      }
     },
     {
       "title": "Neo-Impressionism, Britannica",
       "url": "https://www.britannica.com/art/Neo-Impressionism",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+      "note": {
+        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
+        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+      }
     },
     {
       "title": "Paul Signac, Museo Nacional Thyssen-Bornemisza (es)",
       "url": "https://www.museothyssen.org/coleccion/artistas/signac-paul",
       "type": "museum",
       "accessed_at": "2026-11-04",
-      "note": "Confirms the Spanish 'Neoimpresionismo'."
+      "note": {
+        "en": "Confirms the Spanish 'Neoimpresionismo'.",
+        "es": "Confirma el español 'Neoimpresionismo'."
+      }
     },
     {
       "title": "A Sunday on La Grande Jatte — 1884, Art Institute of Chicago",
@@ -249,14 +271,20 @@
       "type": "museum",
       "license": "CC0-1.0",
       "accessed_at": "2026-11-04",
-      "note": "AIC API data is CC0; the description field is CC BY 4.0."
+      "note": {
+        "en": "AIC API data is CC0; the description field is CC BY 4.0.",
+        "es": "Los datos de la API del AIC son CC0; el campo de descripción es CC BY 4.0."
+      }
     },
     {
       "title": "Puntillismo, Wikipedia (es)",
       "url": "https://es.wikipedia.org/wiki/Puntillismo",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Supporting evidence only for the Spanish name."
+      "note": {
+        "en": "Supporting evidence only for the Spanish name.",
+        "es": "Solo evidencia de apoyo para el nombre en español."
+      }
     }
   ],
   "provenance": {

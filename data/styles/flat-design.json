@@ -55,7 +55,8 @@
   "origin": {
     "era": "Early 2010s (Microsoft Metro and Windows 8; mainstream around 2012–2013)",
     "notes": {
-      "en": "NN/g: a reaction against skeuomorphism, often seen as an offshoot of minimalism; Microsoft's Metro and Windows 8 (2011) were especially influential, Microsoft called the style 'authentically digital', and it became widely popular around 2012; Apple's homepage went flat around 2013. Wikipedia also credits Windows Phone 7 (2010) and iOS 7 (2013). No single coiner or agreed start year, so year_start is omitted. year_start left empty (checked 2026-11-04): NN/g gives no start year; it says Metro and Windows 8 (2011) popularized flat design and that the style became popular around 2012, so both years mark popularization, not a beginning."
+      "en": "NN/g: a reaction against skeuomorphism, often seen as an offshoot of minimalism; Microsoft's Metro and Windows 8 (2011) were especially influential, Microsoft called the style 'authentically digital', and it became widely popular around 2012; Apple's homepage went flat around 2013. Wikipedia also credits Windows Phone 7 (2010) and iOS 7 (2013). No single coiner or agreed start year, so year_start is omitted. year_start left empty (checked 2026-11-04): NN/g gives no start year; it says Metro and Windows 8 (2011) popularized flat design and that the style became popular around 2012, so both years mark popularization, not a beginning.",
+      "es": "NN/g: una reacción contra el esqueumorfismo, vista a menudo como derivación del minimalismo; Metro de Microsoft y Windows 8 (2011) fueron especialmente influyentes, Microsoft llamó al estilo 'authentically digital' y se popularizó hacia 2012; la portada de Apple pasó a plano hacia 2013. Wikipedia también menciona Windows Phone 7 (2010) e iOS 7 (2013). No hay un único autor ni un año de inicio acordado, así que se omite year_start. year_start vacío (revisado 2026-11-04): NN/g no da año de inicio; dice que Metro y Windows 8 (2011) popularizaron el diseño plano y que el estilo se hizo popular hacia 2012, así que ambos años marcan la popularización, no un comienzo."
     }
   },
   "use_when": {
@@ -160,7 +161,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "needs-care",
-    "notes": "Fast and simple, but NN/g documents weak clickability signifiers in flat UIs, and bright flat fills often fail contrast with white text."
+    "notes": {
+      "en": "Fast and simple, but NN/g documents weak clickability signifiers in flat UIs, and bright flat fills often fail contrast with white text.",
+      "es": "Rápido y sencillo, pero NN/g documenta señales débiles de clicabilidad en las interfaces planas, y los rellenos planos brillantes suelen no cumplir el contraste con texto blanco."
+    }
   },
   "prompt": {
     "en": "Design this interface in flat design: solid colour fills only, no gradients, no shadows, no bevels or textures. Use a white background, dark slate text and a small palette of 4–6 bright saturated colours for buttons, icons and highlights. Keep corners nearly square, use a clean sans-serif with bold headings, and single-colour SVG icons. Make every interactive element obvious through colour, labels and underlined links, and check that all text meets WCAG AA contrast.",
@@ -171,7 +175,10 @@
       "title": "Flat UI Colors",
       "url": "https://flatuicolors.com/",
       "type": "site",
-      "note": "Palette site built around flat UI colours: grids of solid turquoise, emerald, blue, purple and slate swatches (#1abc9c, #2ecc71, #3498db, #9b59b6, #34495e) with almost no gradients. Some cards carry light shadows, so it shows the flat palette more than a pure flat layout.",
+      "note": {
+        "en": "Palette site built around flat UI colours: grids of solid turquoise, emerald, blue, purple and slate swatches (#1abc9c, #2ecc71, #3498db, #9b59b6, #34495e) with almost no gradients. Some cards carry light shadows, so it shows the flat palette more than a pure flat layout.",
+        "es": "Sitio de paletas construido en torno a los colores flat UI: retículas de muestras sólidas turquesa, esmeralda, azul, morado y pizarra (#1abc9c, #2ecc71, #3498db, #9b59b6, #34495e) casi sin degradados. Algunas tarjetas llevan sombras ligeras, así que muestra más la paleta plana que una maquetación plana pura."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -179,7 +186,10 @@
       "title": "Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better for Users (NN/g)",
       "url": "https://www.nngroup.com/articles/flat-design/",
       "type": "article",
-      "note": "Article with screenshots comparing the glossy and flat versions of Apple's homepage (2007, 2012, 2015) and other flat UIs, and explaining the clickability problems.",
+      "note": {
+        "en": "Article with screenshots comparing the glossy and flat versions of Apple's homepage (2007, 2012, 2015) and other flat UIs, and explaining the clickability problems.",
+        "es": "Artículo con capturas que comparan las versiones brillante y plana de la portada de Apple (2007, 2012, 2015) y otras interfaces planas, y explica los problemas de clicabilidad."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -197,7 +207,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Flat Design: Its Origins, Its Problems, and Why Flat 2.0 Is Better for Users (NN/g, Kate Moran, 2015-09-27)",
@@ -210,7 +223,10 @@
       "url": "https://keepcoding.io/blog/3-tecnicas-de-diseno-de-apps/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish name: 'flat design, también conocida como diseño plano' (opened in Phase A)."
+      "note": {
+        "en": "Spanish name: 'flat design, también conocida como diseño plano' (opened in Phase A).",
+        "es": "Nombre en español: 'flat design, también conocida como diseño plano' (abierto en la fase A)."
+      }
     },
     {
       "title": "Flat design - Wikipedia",

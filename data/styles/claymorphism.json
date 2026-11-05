@@ -54,7 +54,8 @@
   "origin": {
     "era": "Post-neumorphism UI trend, early 2020s",
     "notes": {
-      "en": "Michał Malewicz (HYPE4, undated) presents it under 'Neumorphism 2.0?' as an inflated evolution of neumorphism, says he calls it 'fluffy 3d', and does not claim to have coined 'Claymorphism'. He credits Pitch with popularising the look and names Amrit Pal Singh, Sam Briskar and Icons8 as others exploring it. He also says the organic, bulging shapes were not yet fully possible in pure CSS; rounded-rectangle versions are. No verified start year. Spanish 'claymorfismo' has one passing mention (KeepCoding); es name is a draft. year_start 2021: Malewicz's dated UX Collective article (2021-12-20) announces claymorphism as a newly emerging trend, and Smashing Magazine (2022-03-16) says the term was coined by Malewicz; this is the originator's dated naming. Alternatives: Smashing Magazine (https://shop.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend, 2022-03-16): 'this term was coined by Michal Malewicz', no year given. The HYPE4 version of the article is undated and mentions a 2015 'fluffy 3d' button test, which is not an origin."
+      "en": "Michał Malewicz (HYPE4, undated) presents it under 'Neumorphism 2.0?' as an inflated evolution of neumorphism, says he calls it 'fluffy 3d', and does not claim to have coined 'Claymorphism'. He credits Pitch with popularising the look and names Amrit Pal Singh, Sam Briskar and Icons8 as others exploring it. He also says the organic, bulging shapes were not yet fully possible in pure CSS; rounded-rectangle versions are. Spanish 'claymorfismo' has one passing mention (KeepCoding); es name is a draft. year_start 2021: Malewicz's dated UX Collective article (2021-12-20) announces claymorphism as a newly emerging trend, and Smashing Magazine (2022-03-16) says the term was coined by Malewicz; this is the originator's dated naming. Alternatives: Smashing Magazine (https://shop.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend, 2022-03-16): 'this term was coined by Michal Malewicz', no year given. The HYPE4 version of the article is undated and mentions a 2015 'fluffy 3d' button test, which is not an origin.",
+      "es": "Michał Malewicz (HYPE4, sin fecha) lo presenta bajo 'Neumorphism 2.0?' como una evolución inflada del neumorfismo, dice que él lo llama 'fluffy 3d' y no afirma haber acuñado 'Claymorphism'. Atribuye a Pitch la popularización del aspecto y nombra a Amrit Pal Singh, Sam Briskar e Icons8 como otros que lo exploraban. También dice que las formas orgánicas y abultadas aún no eran del todo posibles en CSS puro; las versiones de rectángulo redondeado sí lo son. 'Claymorfismo' en español tiene una sola mención de paso (KeepCoding); el nombre en español es borrador. year_start 2021: el artículo fechado de Malewicz en UX Collective (2021-12-20) anuncia el claymorfismo como tendencia emergente, y Smashing Magazine (2022-03-16) dice que el término lo acuñó Malewicz; es la denominación fechada del autor. Alternativas: Smashing Magazine (https://shop.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend, 2022-03-16): 'this term was coined by Michal Malewicz', sin año. La versión de HYPE4 del artículo no tiene fecha y menciona una prueba de botón 'fluffy 3d' de 2015, que no es un origen."
     },
     "year_start": 2021
   },
@@ -165,7 +166,10 @@
     "complexity": "low",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Three shadows per element are cheap unless used on many animated items. Unlike neumorphism, elements have their own colour, so contrast is achievable, but pastel fills with white text often fail 4.5:1."
+    "notes": {
+      "en": "Three shadows per element are cheap unless used on many animated items. Unlike neumorphism, elements have their own colour, so contrast is achievable, but pastel fills with white text often fail 4.5:1.",
+      "es": "Tres sombras por elemento son baratas salvo en muchos elementos animados. A diferencia del neumorfismo, los elementos tienen color propio, así que el contraste es alcanzable, pero los rellenos pastel con texto blanco suelen no llegar a 4.5:1."
+    }
   },
   "prompt": {
     "en": "Design the interface in claymorphism. On a pale blue or cream background, make cards and buttons look like soft inflated clay: large corner radius (about 32px), a bright friendly fill per element (soft blue, peach, mint, lilac), two inner shadows (lighter at the top-left, darker at the bottom-right) and one large soft outer shadow offset down and to the side. Use a rounded bold sans-serif for headings and keep text at 4.5:1 contrast. On press, squish the element to about 96% and spring it back with a slight overshoot; disable this for reduced motion. Use clay for key elements only.",
@@ -176,7 +180,10 @@
       "title": "Claymorphism CSS generator (HYPE4 / SquarePlanet)",
       "url": "https://hype4.academy/tools/claymorphism-generator",
       "type": "site",
-      "note": "Puffy, rounded translucent cards with a chart and a 3D hand and star icons on a pale blue page, with sliders for roundness, depth, opacity and blur. Site now brands itself SquarePlanet.",
+      "note": {
+        "en": "Puffy, rounded translucent cards with a chart and a 3D hand and star icons on a pale blue page, with sliders for roundness, depth, opacity and blur. Site now brands itself SquarePlanet.",
+        "es": "Tarjetas abultadas, redondeadas y translúcidas con un gráfico y una mano y estrellas en 3D sobre una página azul pálido, con controles de redondez, profundidad, opacidad y desenfoque. El sitio ahora se presenta como SquarePlanet."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -184,7 +191,10 @@
       "title": "clay.css demo page (Adrian Bece)",
       "url": "https://codeadrian.github.io/clay.css/",
       "type": "site",
-      "note": "Inflated coral and white cards with inner highlights and soft outer shadows, a chunky Get Started button and a 3D toy-like illustration on a yellow background. The repository declares no license.",
+      "note": {
+        "en": "Inflated coral and white cards with inner highlights and soft outer shadows, a chunky Get Started button and a 3D toy-like illustration on a yellow background. The repository declares no license.",
+        "es": "Tarjetas infladas coral y blancas con brillos internos y sombras exteriores suaves, un botón Get Started grueso y una ilustración 3D tipo juguete sobre fondo amarillo. El repositorio no declara licencia."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -205,7 +215,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Claymorphism in user interfaces (HYPE4 Academy, Michał Malewicz, undated)",
@@ -219,14 +232,20 @@
       "type": "repo",
       "license": null,
       "accessed_at": "2026-11-04",
-      "note": "No LICENSE file or license statement found."
+      "note": {
+        "en": "No LICENSE file or license statement found.",
+        "es": "No se encontró archivo LICENSE ni declaración de licencia."
+      }
     },
     {
       "title": "¿Qué es el neumorfismo? (KeepCoding, Lucía Gómez Salgado, 2022-04-04)",
       "url": "https://keepcoding.io/blog/que-es-neumorfismo/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Passing mention of 'claymorfismo'."
+      "note": {
+        "en": "Passing mention of 'claymorfismo'.",
+        "es": "Mención de paso de 'claymorfismo'."
+      }
     },
     {
       "title": "Claymorphism in user interfaces (Michal Malewicz, UX Collective, 2021-12-20)",

@@ -58,7 +58,8 @@
   "origin": {
     "era": "2020s product-marketing web, popularised by Apple product pages and keynote graphics (origin disputed)",
     "notes": {
-      "en": "freeCodeCamp traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and credits CSS Grid for its spread; it does not claim Apple originated it. WebDesignerDepot (2023) says 'the origin is disputed', with some crediting Apple and others Microsoft's Metro UI. A 2022 start (Apple's iPhone 14 page) appears only in unopened search snippets, so year_start is omitted. 2026 trend reports (Fireart, DesignRush) treat bento as continuing; no source uses 'Bento 2.0'. year_start left empty (checked 2026-11-04): WebDesignerDepot (2023) says the origin is disputed (Apple vs Microsoft Metro) and gives no start year; no opened source dates a founding work or coinage."
+      "en": "freeCodeCamp traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and credits CSS Grid for its spread; it does not claim Apple originated it. WebDesignerDepot (2023) says 'the origin is disputed', with some crediting Apple and others Microsoft's Metro UI. A 2022 start (Apple's iPhone 14 page) appears only in unopened search snippets, so year_start is omitted. 2026 trend reports (Fireart, DesignRush) treat bento as continuing; no source uses 'Bento 2.0'. year_start left empty (checked 2026-11-04): WebDesignerDepot (2023) says the origin is disputed (Apple vs Microsoft Metro) and gives no start year; no opened source dates a founding work or coinage.",
+      "es": "freeCodeCamp atribuye el nombre a la caja bento japonesa, dice que Apple usa el patrón en videos promocionales e infografías y atribuye su difusión a CSS Grid; no afirma que Apple lo originara. WebDesignerDepot (2023) dice que 'el origen es discutido': unos lo atribuyen a Apple y otros a Metro UI de Microsoft. Un inicio en 2022 (la página del iPhone 14 de Apple) aparece solo en fragmentos de búsqueda no abiertos, así que se omite year_start. Los informes de tendencias de 2026 (Fireart, DesignRush) tratan el bento como vigente; ninguna fuente usa 'Bento 2.0'. year_start vacío (revisado 2026-11-04): WebDesignerDepot (2023) dice que el origen es discutido (Apple frente a Metro de Microsoft) y no da año de inicio; ninguna fuente abierta fecha una obra fundacional ni la acuñación."
     }
   },
   "use_when": {
@@ -163,7 +164,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "aa",
-    "notes": "Plain grid of cards; main risks are visual order differing from DOM order and text over card images."
+    "notes": {
+      "en": "Plain grid of cards; main risks are visual order differing from DOM order and text over card images.",
+      "es": "Retícula sencilla de tarjetas; los riesgos principales son que el orden visual difiera del orden del DOM y el texto sobre imágenes de las tarjetas."
+    }
   },
   "prompt": {
     "en": "Lay out this feature section as a bento grid: a 4-column CSS grid of rounded cards (about 24px radius, 16px gaps) on a light grey page, with cards of mixed sizes, one large 2x2 card for the main message, some wide 2x1 cards and some small squares. Put one idea in each card: a short bold headline plus an image, icon, chart or big number. Keep cards white with a very soft shadow, add a small lift on hover, and collapse to 2 then 1 column on mobile while keeping a logical reading order.",
@@ -174,7 +178,10 @@
       "title": "Stripe homepage",
       "url": "https://stripe.com/",
       "type": "site",
-      "note": "The 'modular solutions' section is a bento grid: cards with class names 'modular-solutions-bento-card' laid out as one wide plus one narrow card, then three equal cards, then one full-width card (payments, billing, agentic commerce, issuing, crypto, connect). Card corners are small (about 6px) rather than the typical large radius. Redirects by locale (opened as /es-us).",
+      "note": {
+        "en": "The 'modular solutions' section is a bento grid: cards with class names 'modular-solutions-bento-card' laid out as one wide plus one narrow card, then three equal cards, then one full-width card (payments, billing, agentic commerce, issuing, crypto, connect). Card corners are small (about 6px) rather than the typical large radius. Redirects by locale (opened as /es-us).",
+        "es": "La sección 'modular solutions' es una retícula bento: tarjetas con la clase 'modular-solutions-bento-card' dispuestas como una ancha y una estrecha, luego tres iguales y luego una de ancho completo (pagos, facturación, comercio agéntico, emisión, cripto, connect). Las esquinas son pequeñas (unos 6px) en lugar del radio grande habitual. Redirige según la región (se abrió como /es-us)."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -182,7 +189,10 @@
       "title": "Procreate",
       "url": "https://procreate.com/",
       "type": "site",
-      "note": "Homepage product grid ('home-grid') of rounded tiles (24px radius) with half, quarter and three-quarter width variants on a 12-column grid, one app per tile.",
+      "note": {
+        "en": "Homepage product grid ('home-grid') of rounded tiles (24px radius) with half, quarter and three-quarter width variants on a 12-column grid, one app per tile.",
+        "es": "Retícula de productos de la portada ('home-grid') con mosaicos redondeados (radio de 24px) en variantes de media, cuarta y tres cuartas partes de ancho sobre una retícula de 12 columnas, una app por mosaico."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -198,7 +208,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "How to Use Bento Grids Design in Your Web Projects (freeCodeCamp, David Jaja, 2024-04-04)",
@@ -217,7 +230,10 @@
       "url": "https://www.banani.co/es/definitions/bento-grid",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'Bento Grid' in the title, 'cuadrícula bento' in the text."
+      "note": {
+        "en": "Spanish usage: 'Bento Grid' in the title, 'cuadrícula bento' in the text.",
+        "es": "Uso en español: 'Bento Grid' en el título, 'cuadrícula bento' en el texto."
+      }
     },
     {
       "title": "17 Web Design Trends for 2026 (DesignRush, Nicole Causapin, modified 2026-10-20)",

@@ -64,7 +64,8 @@
     "place": "Europe and the United States",
     "year_start": 1879,
     "notes": {
-      "en": "1879 is the date daisyUI gives for Benjamin Day's related line-and-dot methods, not for halftone screening as a whole; it is a secondary source and no museum page for the date was opened. Halftone dots vary in size to render tone, while Ben-Day dots are uniform comic fills; web usage blurs the two, so they share one entry. 'puntos benday' is sourced (Museo Thyssen, Lichtenstein page); 'semitono' and 'trama de semitonos' are unsourced Spanish drafts. The dithering technique also lists 'halftone' as an alias."
+      "en": "1879 is the date daisyUI gives for Benjamin Day's related line-and-dot methods, not for halftone screening as a whole; it is a secondary source and no museum page for the date was opened. Halftone dots vary in size to render tone, while Ben-Day dots are uniform comic fills; web usage blurs the two, so they share one entry. 'puntos benday' is sourced (Museo Thyssen, Lichtenstein page); 'semitono' and 'trama de semitonos' are unsourced Spanish drafts. The dithering technique also lists 'halftone' as an alias.",
+      "es": "1879 es la fecha que daisyUI da para los métodos de líneas y puntos de Benjamin Day, relacionados, no para el tramado de semitonos en general; es una fuente secundaria y no se abrió ninguna página de museo para esa fecha. Los puntos de semitono varían de tamaño para representar el tono, mientras que los puntos Ben-Day son rellenos uniformes de cómic; el uso web mezcla ambos, así que comparten entrada. 'puntos benday' tiene fuente (Museo Thyssen, página de Lichtenstein); 'semitono' y 'trama de semitonos' son borradores en español sin fuente. La técnica de dithering también lista 'halftone' como alias."
     }
   },
   "use_when": {
@@ -170,7 +171,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "needs-care",
-    "notes": "CSS gradients are cheap; shader versions cost a WebGL context. Dot fields reduce text contrast and fine patterns can shimmer; keep text off the pattern and honour prefers-reduced-motion for animated dots."
+    "notes": {
+      "en": "CSS gradients are cheap; shader versions cost a WebGL context. Dot fields reduce text contrast and fine patterns can shimmer; keep text off the pattern and honour prefers-reduced-motion for animated dots.",
+      "es": "Los degradados CSS son baratos; las versiones con shader cuestan un contexto WebGL. Los campos de puntos reducen el contraste del texto y los patrones finos pueden vibrar; mantén el texto fuera del patrón y respeta prefers-reduced-motion en los puntos animados."
+    }
   },
   "prompt": {
     "en": "Style this page with a halftone print look. Build dot patterns in CSS with a repeating radial-gradient on a 10px grid, one dark ink on an off-white paper tone, and fade the dots from large to small with a mask so sections blend like a printed screen. Treat the hero portrait as a halftone image. Use a heavy condensed sans for headlines and keep all body text on solid backgrounds with at least 4.5:1 contrast. Any dot animation must stop under prefers-reduced-motion.",
@@ -181,7 +185,10 @@
       "title": "Muhammad Tanveer, developer portfolio",
       "url": "https://muhammad-tanveer-dev.vercel.app/",
       "type": "site",
-      "note": "Live personal site: the hero portrait and large headings are drawn as halftone dots in WebGL over real DOM text. The author describes the build in a DEV Community post ('Halftone type in WebGL, one draw call per headline'), including a static SVG fallback and a reduced-motion mode.",
+      "note": {
+        "en": "Live personal site: the hero portrait and large headings are drawn as halftone dots in WebGL over real DOM text. The author describes the build in a DEV Community post ('Halftone type in WebGL, one draw call per headline'), including a static SVG fallback and a reduced-motion mode.",
+        "es": "Sitio personal en vivo: el retrato del hero y los titulares grandes se dibujan como puntos de semitono en WebGL sobre texto real del DOM. El autor describe la construcción en un post de DEV Community ('Halftone type in WebGL, one draw call per headline'), con una alternativa SVG estática y un modo de movimiento reducido."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -189,7 +196,10 @@
       "title": "CSS Halftone Patterns, Michelle Barker (CSS { In Real Life }, 2022-10-07)",
       "url": "https://css-irl.info/css-halftone-patterns/",
       "type": "article",
-      "note": "Tutorial, not production: recreates Ana Tudor's halftone patterns in vanilla CSS with radial gradients, masks, a contrast filter and blend modes. Linked CodePens were not opened (CodePen previews did not render).",
+      "note": {
+        "en": "Tutorial, not production: recreates Ana Tudor's halftone patterns in vanilla CSS with radial gradients, masks, a contrast filter and blend modes. Linked CodePens were not opened (CodePen previews did not render).",
+        "es": "Tutorial, no producción: recrea los patrones de semitono de Ana Tudor en CSS puro con degradados radiales, máscaras, un filtro de contraste y modos de fusión. No se abrieron los CodePen enlazados (las vistas previas de CodePen no se mostraron)."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -213,21 +223,30 @@
       "url": "https://trends.daisyui.com/trend/halftone-comic-book/",
       "type": "other",
       "accessed_at": "2026-11-04",
-      "note": "Secondary source for the 1879 Benjamin Day date and the late-19th-century print origin."
+      "note": {
+        "en": "Secondary source for the 1879 Benjamin Day date and the late-19th-century print origin.",
+        "es": "Fuente secundaria para la fecha de 1879 de Benjamin Day y el origen en la imprenta de finales del siglo XIX."
+      }
     },
     {
       "title": "Roy Lichtenstein, Museo Nacional Thyssen-Bornemisza (es)",
       "url": "https://www.museothyssen.org/coleccion/artistas/lichtenstein-roy",
       "type": "museum",
       "accessed_at": "2026-11-04",
-      "note": "Source for the Spanish term 'puntos benday'."
+      "note": {
+        "en": "Source for the Spanish term 'puntos benday'.",
+        "es": "Fuente del término en español 'puntos benday'."
+      }
     },
     {
       "title": "Retro Comic Book Art: Using Ben Day Dots in Web Design, Elegant Themes",
       "url": "https://www.elegantthemes.com/blog/design/retro-comic-book-art-using-ben-day-dots-in-web-design",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Opened in Phase A, not re-opened in Phase B."
+      "note": {
+        "en": "Opened in Phase A, not re-opened in Phase B.",
+        "es": "Abierto en la fase A, no se volvió a abrir en la fase B."
+      }
     },
     {
       "title": "Halftone type in WebGL, one draw call per headline, Muhammad Tanveer (DEV Community)",

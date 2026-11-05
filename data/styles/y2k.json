@@ -64,7 +64,8 @@
   "origin": {
     "era": "Late 1990s to early 2000s; revival (Neo-Y2K) from the late 2010s",
     "notes": {
-      "en": "Dates are disputed. CARI's Y2K Aesthetic page gives 'Early 1990s - Late 1990s' and names the style after the Y2K bug; Wikipedia and popular usage extend it into the 2000s; daisyUI UI Trends says mid-1990s to about 2001 as a source style. Webflow's guide places Y2K web design in late-1990s to early-2000s internet culture. CARI's Neo-Y2K page describes a revival from the late 2010s. McBling (CARI: about 2000-2008) is often mislabelled as Y2K and is kept apart. No single start year, so year_start is omitted. The Spanish name is unsourced (draft); es.wikipedia has no 'Estética Y2K' page. year_start left empty (checked 2026-11-04): CARI gives only a decade-range period of relevance ('Early 1990s - Late 1990s') and other sources extend it into the 2000s, so no single start year."
+      "en": "Dates are disputed. CARI's Y2K Aesthetic page gives 'Early 1990s - Late 1990s' and names the style after the Y2K bug; Wikipedia and popular usage extend it into the 2000s; daisyUI UI Trends says mid-1990s to about 2001 as a source style. Webflow's guide places Y2K web design in late-1990s to early-2000s internet culture. CARI's Neo-Y2K page describes a revival from the late 2010s. McBling (CARI: about 2000-2008) is often mislabelled as Y2K and is kept apart. No single start year, so year_start is omitted. The Spanish name is unsourced (draft); es.wikipedia has no 'Estética Y2K' page. year_start left empty (checked 2026-11-04): CARI gives only a decade-range period of relevance ('Early 1990s - Late 1990s') and other sources extend it into the 2000s, so no single start year.",
+      "es": "Las fechas están en disputa. La página Y2K Aesthetic de CARI da 'Early 1990s - Late 1990s' y dice que el estilo toma su nombre del efecto 2000; Wikipedia y el uso popular lo extienden a los 2000; UI Trends de daisyUI dice de mediados de los noventa a cerca de 2001 como estilo de origen. La guía de Webflow sitúa el diseño web Y2K en la cultura de internet de finales de los noventa a principios de los 2000. La página Neo-Y2K de CARI describe un resurgimiento desde finales de los 2010. El McBling (CARI: hacia 2000-2008) suele etiquetarse mal como Y2K y se mantiene aparte. No hay año de inicio único, así que se omite year_start. El nombre en español no tiene fuente (borrador); es.wikipedia no tiene página 'Estética Y2K'. year_start vacío (revisado 2026-11-04): CARI solo da un periodo de relevancia por décadas ('Early 1990s - Late 1990s') y otras fuentes lo extienden a los 2000, así que no hay un año de inicio único."
     }
   },
   "use_when": {
@@ -172,7 +173,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Gradients and shadows are cheap; many backdrop-filter panels or looping sparkles cost more. Chrome and pastel-on-white text often fails contrast, and gradient-clipped text must keep a solid fallback colour; honour prefers-reduced-motion for shine and sparkle loops. Seed dataset values: performance 'Good', accessibility 'Check contrast'."
+    "notes": {
+      "en": "Gradients and shadows are cheap; many backdrop-filter panels or looping sparkles cost more. Chrome and pastel-on-white text often fails contrast, and gradient-clipped text must keep a solid fallback colour; honour prefers-reduced-motion for shine and sparkle loops. Seed dataset values: performance 'Good', accessibility 'Check contrast'.",
+      "es": "Los degradados y las sombras son baratos; muchos paneles con backdrop-filter o destellos en bucle cuestan más. El texto cromado o pastel sobre blanco suele no cumplir el contraste, y el texto recortado con degradado debe conservar un color sólido de respaldo; respeta prefers-reduced-motion en los bucles de brillo y destellos. Valores del dataset semilla: performance 'Good', accessibility 'Check contrast'."
+    }
   },
   "prompt": {
     "en": "Restyle this page with a Y2K aesthetic. Use a white or ice-blue base with bright accents (ice blue, hot pink, lime) and silver chrome as the signature: a chrome gradient clipped to the main headline and logo, glossy pill buttons with a hard highlight on the top half, a few translucent plastic panels, and soft blob shapes behind the hero. Add small sparkles and star shapes as accents only. Use a rounded futuristic display face for headings and a clean sans for body text. Keep body text at WCAG AA contrast, use chrome only at display sizes, and stop sparkle and shine animations under prefers-reduced-motion.",
@@ -183,7 +187,10 @@
       "title": "Vapor95 (online clothing store)",
       "url": "https://vapor95.com/",
       "type": "site",
-      "note": "Production store in a Neo-Y2K look: icy-blue hero with chrome 'VAPOR' lettering and four-point sparkles, and glossy pill category buttons whose CSS splits a white highlight across the top half over a light-blue gradient. The store calls itself 'Vaporwave & Aesthetic Clothing', so it also overlaps vaporwave.",
+      "note": {
+        "en": "Production store in a Neo-Y2K look: icy-blue hero with chrome 'VAPOR' lettering and four-point sparkles, and glossy pill category buttons whose CSS splits a white highlight across the top half over a light-blue gradient. The store calls itself 'Vaporwave & Aesthetic Clothing', so it also overlaps vaporwave.",
+        "es": "Tienda en producción con aspecto Neo-Y2K: hero azul hielo con letras cromadas 'VAPOR' y destellos de cuatro puntas, y botones de categoría en forma de píldora brillante cuyo CSS divide un brillo blanco en la mitad superior sobre un degradado azul claro. La tienda se llama a sí misma 'Vaporwave & Aesthetic Clothing', así que también se solapa con el vaporwave."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -191,7 +198,10 @@
       "title": "Y2K admin panel demo (daisyUI UI Trends)",
       "url": "https://trends.daisyui.com/y2k/admin/demo/",
       "type": "site",
-      "note": "Catalog demo, not a production site: ice-blue rounded panels, a hot-pink pill button, an iridescent CD image and a rounded techno display face. Trend page: https://trends.daisyui.com/trend/y2k/. No license stated on the page.",
+      "note": {
+        "en": "Catalog demo, not a production site: ice-blue rounded panels, a hot-pink pill button, an iridescent CD image and a rounded techno display face. Trend page: https://trends.daisyui.com/trend/y2k/. No license stated on the page.",
+        "es": "Demo de catálogo, no un sitio en producción: paneles redondeados azul hielo, un botón píldora rosa intenso, una imagen de CD iridiscente y una tipografía de exhibición techno redondeada. Página de tendencia: https://trends.daisyui.com/trend/y2k/. La página no indica licencia."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -211,21 +221,30 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Y2K Aesthetic (CARI)",
       "url": "https://cari.institute/aesthetics/y2k-aesthetic",
       "type": "dataset",
       "accessed_at": "2026-11-04",
-      "note": "Period 'Early 1990s - Late 1990s'; named after the Y2K bug; motifs include shiny clothing, silver and gradients, blobby electronics. Images are for reference only, not reuse."
+      "note": {
+        "en": "Period 'Early 1990s - Late 1990s'; named after the Y2K bug; motifs include shiny clothing, silver and gradients, blobby electronics. Images are for reference only, not reuse.",
+        "es": "Periodo 'Early 1990s - Late 1990s'; nombrado por el efecto 2000; los motivos incluyen ropa brillante, plateado y degradados, electrónica con formas de burbuja. Las imágenes son solo de referencia, no para reutilizar."
+      }
     },
     {
       "title": "Neo-Y2K (CARI)",
       "url": "https://cari.institute/aesthetics/neo-y2k",
       "type": "dataset",
       "accessed_at": "2026-11-04",
-      "note": "Revival 'Late 2010s - present' (from the census; not re-opened in Phase B)."
+      "note": {
+        "en": "Revival 'Late 2010s - present' (from the census; not re-opened in Phase B).",
+        "es": "Resurgimiento 'Late 2010s - present' (del censo; no se volvió a abrir en la fase B)."
+      }
     },
     {
       "title": "Y2K aesthetic for web design projects: Everything you need to know (Webflow Team)",
@@ -233,14 +252,20 @@
       "type": "article",
       "license": "proprietary",
       "accessed_at": "2026-11-04",
-      "note": "Defines Y2K web design (late 1990s to early 2000s internet culture; high-gloss UI, chunky and pixel type, bubbles and blobs, metallics and neon glows) and lists live examples."
+      "note": {
+        "en": "Defines Y2K web design (late 1990s to early 2000s internet culture; high-gloss UI, chunky and pixel type, bubbles and blobs, metallics and neon glows) and lists live examples.",
+        "es": "Define el diseño web Y2K (cultura de internet de finales de los noventa a principios de los 2000; UI muy brillante, tipografía gruesa y pixelada, burbujas y manchas, metálicos y resplandores neón) y lista ejemplos en vivo."
+      }
     },
     {
       "title": "Y2K UI design style (daisyUI UI Trends)",
       "url": "https://trends.daisyui.com/trend/y2k/",
       "type": "other",
       "accessed_at": "2026-11-04",
-      "note": "Design catalog: chrome gradients, translucent plastic, bubble lettering, lens flares; period mid-1990s to about 2001 with a revival from the late 2010s."
+      "note": {
+        "en": "Design catalog: chrome gradients, translucent plastic, bubble lettering, lens flares; period mid-1990s to about 2001 with a revival from the late 2010s.",
+        "es": "Catálogo de diseño: degradados cromados, plástico translúcido, letras de burbuja, destellos de lente; periodo de mediados de los noventa a cerca de 2001 con resurgimiento desde finales de los 2010."
+      }
     },
     {
       "title": "Y2K aesthetic (Wikipedia)",

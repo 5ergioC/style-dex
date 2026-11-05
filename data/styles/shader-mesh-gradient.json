@@ -63,7 +63,8 @@
   "origin": {
     "era": "2020s WebGL hero backgrounds; name taken from vector-tool gradient meshes",
     "notes": {
-      "en": "The term 'mesh gradient' comes from design tools: Adobe's 2017-08-24 blog describes Illustrator's Mesh tool, where colour is assigned to mesh points that blend across a shape. Web shader libraries reuse the name for blob-blended backgrounds with no editable mesh. Kevin Hufnagl's tutorial (page footer '© 2020') reverse-engineers 'the Stripe website gradient' and credits the Stripe team and their minimal WebGL code; the census notes that today's stripe.com no longer shows it. 2020 is an evidence floor, not an origin, so year_start is omitted. Kept separate from aurora-ui, which is the CSS blurred-gradient visual style; this entry is the live shader technique. Spanish: Morphic ES keeps 'mesh gradient' untranslated and 'degradado de malla' was not found, so name.es keeps the English term per the Spanish name policy (draft). year_start left empty (checked 2026-11-04): Hufnagl's tutorial calls it Stripe's 'new website' and shows only a '© 2020' footer; no opened source dates the start of the shader technique."
+      "en": "The term 'mesh gradient' comes from design tools: Adobe's 2017-08-24 blog describes Illustrator's Mesh tool, where colour is assigned to mesh points that blend across a shape. Web shader libraries reuse the name for blob-blended backgrounds with no editable mesh. Kevin Hufnagl's tutorial (page footer '© 2020') reverse-engineers 'the Stripe website gradient' and credits the Stripe team and their minimal WebGL code; the census notes that today's stripe.com no longer shows it. 2020 is an evidence floor, not an origin, so year_start is omitted. Kept separate from aurora-ui, which is the CSS blurred-gradient visual style; this entry is the live shader technique. Spanish: Morphic ES keeps 'mesh gradient' untranslated and 'degradado de malla' was not found, so name.es keeps the English term per the Spanish name policy (draft). year_start left empty (checked 2026-11-04): Hufnagl's tutorial calls it Stripe's 'new website' and shows only a '© 2020' footer; no opened source dates the start of the shader technique.",
+      "es": "El término 'mesh gradient' viene de las herramientas de diseño: el blog de Adobe del 2017-08-24 describe la herramienta Malla de Illustrator, donde el color se asigna a puntos de una malla que se funden a lo largo de una forma. Las bibliotecas de shaders web reutilizan el nombre para fondos de manchas fundidas sin malla editable. El tutorial de Kevin Hufnagl (pie de página '© 2020') hace ingeniería inversa del 'degradado del sitio web de Stripe' y da crédito al equipo de Stripe y a su código WebGL mínimo; el censo señala que stripe.com ya no lo muestra. 2020 es un piso de evidencia, no un origen, así que se omite year_start. Se mantiene separado de aurora-ui, que es el estilo visual de degradado desenfocado con CSS; esta entrada es la técnica de shader en vivo. Español: Morphic ES mantiene 'mesh gradient' sin traducir y no se encontró 'degradado de malla', así que name.es mantiene el término en inglés según la política de nombres en español (borrador). year_start vacío (revisado 2026-11-04): el tutorial de Hufnagl lo llama el 'nuevo sitio web' de Stripe y solo muestra un pie '© 2020'; ninguna fuente abierta fecha el inicio de la técnica de shader."
     }
   },
   "use_when": {
@@ -187,7 +188,10 @@
     "complexity": "medium",
     "performance": "moderate",
     "accessibility": "needs-care",
-    "notes": "A full-screen fragment shader runs on the GPU every frame and drains battery on phones; three.js-based options also add bundle weight. Moving backgrounds can distract and change text contrast frame by frame; honour prefers-reduced-motion with a still frame and offer a static fallback when WebGL is missing."
+    "notes": {
+      "en": "A full-screen fragment shader runs on the GPU every frame and drains battery on phones; three.js-based options also add bundle weight. Moving backgrounds can distract and change text contrast frame by frame; honour prefers-reduced-motion with a still frame and offer a static fallback when WebGL is missing.",
+      "es": "Un fragment shader a pantalla completa se ejecuta en la GPU en cada fotograma y gasta batería en los teléfonos; las opciones basadas en three.js también añaden peso al bundle. Los fondos en movimiento pueden distraer y cambiar el contraste del texto fotograma a fotograma; respeta prefers-reduced-motion con un fotograma fijo y ofrece una alternativa estática cuando falta WebGL."
+    }
   },
   "prompt": {
     "en": "Add an animated mesh gradient behind the hero of this page. Render it on a full-bleed canvas with a WebGL shader (for example Paper Shaders' MeshGradient, version pinned) using four harmonious colours: a pale blue, a deep indigo, a pink and a violet. Make the motion slow and organic, with a full cycle of tens of seconds and a little grain to hide banding. Keep the headline large, in white or near-black, and check WCAG AA contrast against the lightest and darkest frames. Provide a static radial-gradient CSS fallback, show it under prefers-reduced-motion and when WebGL is unavailable, and pause rendering when the hero is off-screen.",
@@ -198,7 +202,10 @@
       "title": "ShaderGradient",
       "url": "https://shadergradient.co/",
       "type": "site",
-      "note": "The tool's own site: a full-screen animated gradient in orange, pink, lilac and pale blue with visible grain, drawn on WebGL canvases, promoting 'moving gradients' for Framer, Figma and React.",
+      "note": {
+        "en": "The tool's own site: a full-screen animated gradient in orange, pink, lilac and pale blue with visible grain, drawn on WebGL canvases, promoting 'moving gradients' for Framer, Figma and React.",
+        "es": "El sitio de la propia herramienta: un degradado animado a pantalla completa en naranja, rosa, lila y azul pálido con grano visible, dibujado en canvas WebGL, que promociona 'moving gradients' para Framer, Figma y React."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -206,7 +213,10 @@
       "title": "Mesh gradient shader (Paper Shaders docs)",
       "url": "https://shaders.paper.design/mesh-gradient",
       "type": "site",
-      "note": "Live, adjustable MeshGradient demo: violet, indigo, pink and pale-blue spots blending and swirling, with sliders for distortion, swirl, grain and speed. Library demo rather than a production site.",
+      "note": {
+        "en": "Live, adjustable MeshGradient demo: violet, indigo, pink and pale-blue spots blending and swirling, with sliders for distortion, swirl, grain and speed. Library demo rather than a production site.",
+        "es": "Demo de MeshGradient en vivo y ajustable: manchas violeta, índigo, rosa y azul pálido que se funden y arremolinan, con controles de distorsión, remolino, grano y velocidad. Demo de biblioteca, no un sitio en producción."
+      },
       "license": "Apache-2.0",
       "checked_at": "2026-11-04"
     }
@@ -226,7 +236,10 @@
       "type": "article",
       "license": "proprietary",
       "accessed_at": "2026-11-04",
-      "note": "Page footer '© 2020 Kevin Hufnagl'; the census recorded 2020-07-22 from page metadata. Credits the Stripe team."
+      "note": {
+        "en": "Page footer '© 2020 Kevin Hufnagl'; the census recorded 2020-07-22 from page metadata. Credits the Stripe team.",
+        "es": "Pie de página '© 2020 Kevin Hufnagl'; el censo registró 2020-07-22 a partir de los metadatos de la página. Da crédito al equipo de Stripe."
+      }
     },
     {
       "title": "Paper Shaders: mesh gradient",
@@ -248,7 +261,10 @@
       "type": "repo",
       "license": "MIT",
       "accessed_at": "2026-11-04",
-      "note": "MIT per the npm package @shadergradient/react 2.4.20; the GitHub API reports no license file in the repo."
+      "note": {
+        "en": "MIT per the npm package @shadergradient/react 2.4.20; the GitHub API reports no license file in the repo.",
+        "es": "MIT según el paquete npm @shadergradient/react 2.4.20; la API de GitHub no reporta archivo de licencia en el repositorio."
+      }
     },
     {
       "title": "Create Abstract Gradient Graphics With the Mesh Tool in Adobe Illustrator (Adobe blog, 2017-08-24)",
@@ -256,14 +272,20 @@
       "type": "article",
       "license": "proprietary",
       "accessed_at": "2026-11-04",
-      "note": "Origin of the 'mesh' name: colours assigned to mesh points blend across a shape."
+      "note": {
+        "en": "Origin of the 'mesh' name: colours assigned to mesh points blend across a shape.",
+        "es": "Origen del nombre 'mesh': los colores asignados a puntos de la malla se funden a lo largo de una forma."
+      }
     },
     {
       "title": "Mesh Gradient AI Images (Morphic ES)",
       "url": "https://morphic.com/es/resources/images/mesh-gradient-images",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish-locale page that keeps 'mesh gradient' in English; no 'degradado de malla'."
+      "note": {
+        "en": "Spanish-locale page that keeps 'mesh gradient' in English; no 'degradado de malla'.",
+        "es": "Página en español que mantiene 'mesh gradient' en inglés; sin 'degradado de malla'."
+      }
     }
   ],
   "provenance": {

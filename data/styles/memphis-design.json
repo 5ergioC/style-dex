@@ -62,7 +62,8 @@
     "place": "Milan, Italy",
     "year_start": 1981,
     "notes": {
-      "en": "Vitra Design Museum: the group 'emerged in the winter of 1980/81' around Ettore Sottsass, its first collection showed at Milan's Arc'74 gallery in September 1981, and the group disbanded in 1987. daisyUI gives the opening as September 19, 1981. The founding-meeting day in December 1980 differs between search snippets (6 vs 11 December) [unverified], so year_start uses 1981, the first public collection. 'Corporate Memphis' (flat corporate illustration) is a different style and is not covered here. Spanish: Neo2 uses 'grupo Memphis', 'estilo Memphis' and 'Memphis Milano'; 'diseño Memphis' was not seen in an opened Spanish source."
+      "en": "Vitra Design Museum: the group 'emerged in the winter of 1980/81' around Ettore Sottsass, its first collection showed at Milan's Arc'74 gallery in September 1981, and the group disbanded in 1987. daisyUI gives the opening as September 19, 1981. The founding-meeting day in December 1980 differs between search snippets (6 vs 11 December) [unverified], so year_start uses 1981, the first public collection. 'Corporate Memphis' (flat corporate illustration) is a different style and is not covered here. Spanish: Neo2 uses 'grupo Memphis', 'estilo Memphis' and 'Memphis Milano'; 'diseño Memphis' was not seen in an opened Spanish source.",
+      "es": "Vitra Design Museum: el grupo 'surgió en el invierno de 1980/81' en torno a Ettore Sottsass, su primera colección se mostró en la galería Arc'74 de Milán en septiembre de 1981 y el grupo se disolvió en 1987. daisyUI da como inauguración el 19 de septiembre de 1981. El día de la reunión fundacional en diciembre de 1980 varía entre fragmentos de búsqueda (6 frente a 11 de diciembre) [sin verificar], así que year_start usa 1981, la primera colección pública. 'Corporate Memphis' (ilustración corporativa plana) es un estilo distinto y no se cubre aquí. Español: Neo2 usa 'grupo Memphis', 'estilo Memphis' y 'Memphis Milano'; 'diseño Memphis' no se vio en ninguna fuente en español abierta."
     }
   },
   "use_when": {
@@ -171,7 +172,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Busy patterns and clashing colours behind text can break contrast and readability; decorative shapes need aria-hidden and motion needs a reduced-motion fallback."
+    "notes": {
+      "en": "Busy patterns and clashing colours behind text can break contrast and readability; decorative shapes need aria-hidden and motion needs a reduced-motion fallback.",
+      "es": "Los patrones recargados y los colores que chocan detrás del texto pueden romper el contraste y la legibilidad; las formas decorativas necesitan aria-hidden y el movimiento necesita una alternativa de movimiento reducido."
+    }
   },
   "prompt": {
     "en": "Design this page in Memphis style, inspired by the 1980s Milan design group: a white background scattered with bold geometric shapes (circles, triangles, half-moons), squiggles and zigzags in clashing bright colours such as pink, yellow, sky blue, cobalt, red and green, plus black-and-white dot and grid patterns. Rotate shapes, keep the layout asymmetric and playful, add thick black outlines to key blocks, and use a bold geometric sans for headlines. Keep all body text on plain panels with WCAG AA contrast, mark decorative shapes aria-hidden, and stop any animation under prefers-reduced-motion.",
@@ -182,7 +186,10 @@
       "title": "Memphis Milano (official site)",
       "url": "https://memphis.it/",
       "type": "site",
-      "note": "Production site of the Memphis Milano brand ('More colorful, more joyful'). Uses SVG pattern backgrounds (files named Bacterio, Rete, Craquele, Micidial, Fantastic and others) and flat blocks in cobalt, pink, violet, yellow, green, sky blue, orange and red, with Franklin Gothic type. Default language Italian (/it/); English at /en/. www.memphis-milano.com redirects here.",
+      "note": {
+        "en": "Production site of the Memphis Milano brand ('More colorful, more joyful'). Uses SVG pattern backgrounds (files named Bacterio, Rete, Craquele, Micidial, Fantastic and others) and flat blocks in cobalt, pink, violet, yellow, green, sky blue, orange and red, with Franklin Gothic type. Default language Italian (/it/); English at /en/. www.memphis-milano.com redirects here.",
+        "es": "Sitio en producción de la marca Memphis Milano ('More colorful, more joyful'). Usa fondos de patrones SVG (archivos llamados Bacterio, Rete, Craquele, Micidial, Fantastic y otros) y bloques planos en cobalto, rosa, violeta, amarillo, verde, celeste, naranja y rojo, con tipografía Franklin Gothic. Idioma por defecto italiano (/it/); inglés en /en/. www.memphis-milano.com redirige aquí."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -190,7 +197,10 @@
       "title": "Memphis Design UI Design Style (daisyUI trends)",
       "url": "https://trends.daisyui.com/trend/memphis-design/",
       "type": "site",
-      "note": "Catalog page with a themed daisyUI demo, principles, suggested display typefaces and history. A demo, not a production site.",
+      "note": {
+        "en": "Catalog page with a themed daisyUI demo, principles, suggested display typefaces and history. A demo, not a production site.",
+        "es": "Página de catálogo con una demo temática de daisyUI, principios, tipografías de exhibición sugeridas e historia. Una demo, no un sitio en producción."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -207,7 +217,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Memphis: 40 Years of Kitsch and Elegance – Vitra Design Museum",
@@ -226,14 +239,20 @@
       "url": "https://www.neo2.com/grupo-memphis-diseno-historia/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'grupo Memphis', 'estilo Memphis', 'Memphis Milano'."
+      "note": {
+        "en": "Spanish usage: 'grupo Memphis', 'estilo Memphis', 'Memphis Milano'.",
+        "es": "Uso en español: 'grupo Memphis', 'estilo Memphis', 'Memphis Milano'."
+      }
     },
     {
       "title": "Memphis Milano (official site)",
       "url": "https://memphis.it/",
       "type": "other",
       "accessed_at": "2026-11-04",
-      "note": "Brand site; used as the production web example."
+      "note": {
+        "en": "Brand site; used as the production web example.",
+        "es": "Sitio de la marca; se usa como ejemplo web en producción."
+      }
     }
   ],
   "provenance": {
