@@ -1,109 +1,164 @@
 {
   "slug": "glassmorphism",
   "name": {
-    "en": "Glassmorphism"
+    "en": "Glassmorphism",
+    "es": "glassmorphism"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["glass UI", "frosted glass", "glassmorphic design", "Acrylic (Microsoft Fluent)"],
+    "es": ["glassmorfismo", "vidrio esmerilado"]
   },
-  "kinds": [
-    "visual-style",
-    "effect"
-  ],
-  "tags": [],
+  "kinds": ["visual-style", "effect"],
+  "tags": ["glass", "blur", "translucent", "layered", "colorful", "2020s", "css", "backdrop-filter"],
   "summary": {
-    "en": "Glassmorphism: Frosted glass, transparent, blurred background, layered, vibrant background, light source."
+    "en": "Translucent panels that blur whatever sits behind them, so content seems to rest on frosted glass. It needs a colourful or detailed background to show, and a thin light edge to separate the layers.",
+    "es": "Paneles translúcidos que difuminan lo que tienen detrás, de modo que el contenido parece apoyado sobre vidrio esmerilado. Necesita un fondo colorido o con detalle para lucirse, y un borde fino y claro para separar las capas."
   },
   "traits": {
     "en": [
-      "Frosted glass",
-      "transparent",
-      "blurred background",
-      "layered",
-      "vibrant background",
-      "light source",
-      "depth",
-      "multi-layer"
+      "Semi-transparent fill (white or tinted at roughly 10-30% opacity) with a background blur",
+      "Vivid or detailed backdrop (gradient, photo, shapes) that shows through softened",
+      "Thin 1px light border or highlight on the top edge, like the rim of a glass pane",
+      "Several stacked layers at different depths, with the most important on top",
+      "Rounded corners and soft drop shadows; little else in the way of decoration"
+    ],
+    "es": [
+      "Relleno semitransparente (blanco o teñido, aproximadamente al 10-30 % de opacidad) con desenfoque del fondo",
+      "Fondo vivo o con detalle (degradado, foto, formas) que se ve suavizado a través del panel",
+      "Borde claro de 1 px o brillo en el canto superior, como el canto de un vidrio",
+      "Varias capas apiladas a distintas profundidades, con la más importante arriba",
+      "Esquinas redondeadas y sombras suaves; poca decoración más"
     ]
   },
   "origin": {
-    "era": "2020s Modern"
+    "era": "2020s UI trend, named in late 2020 alongside macOS Big Sur's translucency",
+    "year_start": 2020,
+    "notes": {
+      "en": "Michał Malewicz's 'Glassmorphism in user interfaces' (UX Collective, datePublished 2020-11-22 per page metadata; body member-only) named the trend. Wikipedia says he coined the term in 2020; his own coining statement was not readable, though his HYPE4 generator page says it was made 'by the person who created the glassmorphism name' (a self-claim). NN/g (2024) says it gained popularity since 2020 and that Microsoft calls its version Acrylic. Wikipedia names Windows Vista/7 Aero as a precursor. Kept apart from liquid-glass (Apple's refractive material, 2025) and from glass refraction shaders. Spanish: the untranslated form dominates (KeepCoding, Platzi); Cyberclick also uses 'glassmorfismo'."
+    }
   },
   "use_when": {
     "en": [
-      "Modern SaaS",
-      "financial dashboards",
-      "high-end corporate",
-      "lifestyle apps",
-      "modal overlays",
-      "navigation"
+      "Overlays, modals, menus, toolbars and navigation that float over rich content",
+      "Cards on top of a colourful gradient or photo hero",
+      "Separating foreground controls from a busy background while keeping context",
+      "Modern SaaS, fintech or lifestyle apps that want a light, layered feel"
+    ],
+    "es": [
+      "Overlays, modales, menús, barras de herramientas y navegación que flotan sobre contenido rico",
+      "Tarjetas sobre un hero con degradado colorido o fotografía",
+      "Separar controles de primer plano de un fondo cargado sin perder el contexto",
+      "Apps SaaS, fintech o de estilo de vida que buscan una sensación ligera y en capas"
     ]
   },
   "avoid_when": {
     "en": [
-      "Low-contrast backgrounds",
-      "critical accessibility",
-      "performance-limited",
-      "dark text on dark"
+      "Long-form reading or dense data, where shifting backdrops hurt legibility",
+      "Plain or white backgrounds, where the effect is invisible",
+      "Many stacked glass layers, which turn into visual noise",
+      "Weak devices or long lists of glass elements, since backdrop blur is GPU work"
+    ],
+    "es": [
+      "Lectura larga o datos densos, donde los fondos cambiantes dañan la legibilidad",
+      "Fondos planos o blancos, donde el efecto no se ve",
+      "Muchas capas de vidrio apiladas, que se vuelven ruido visual",
+      "Dispositivos modestos o listas largas de elementos de vidrio, porque el desenfoque del fondo trabaja en la GPU"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Translucent white: rgba(255,255,255,0.1-0.3). Secondary: Vibrant: Electric Blue #0080FF, Neon Purple #8B00FF, Vivid Pink #FF1493, Teal #20B2AA."
+      "en": "Vivid background (gradients or blobs in blue, violet, pink, teal) under white-tinted translucent panels. Text is usually white on dark-tinted glass or near-black on light glass; pick one per surface and test it over the busiest part of the backdrop.",
+      "es": "Fondo vivo (degradados o manchas en azul, violeta, rosa, verde azulado) bajo paneles translúcidos teñidos de blanco. El texto suele ser blanco sobre vidrio oscuro o casi negro sobre vidrio claro; elige uno por superficie y pruébalo sobre la zona más cargada del fondo."
     },
-    "swatches": [
-      "#0080FF",
-      "#20B2AA",
-      "#8B00FF",
-      "#FF1493"
-    ]
+    "swatches": ["#0080FF", "#8B00FF", "#FF1493", "#20B2AA"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Clean sans-serif at medium weight or heavier, since thin strokes vanish on blurred backgrounds. Slightly larger body sizes than usual help legibility.",
+      "es": "Sans serif limpia de peso medio o superior, porque los trazos finos desaparecen sobre fondos difuminados. Un cuerpo de texto algo mayor de lo habitual ayuda a la legibilidad."
+    }
   },
   "motion": {
-    "en": "Backdrop blur (10-20px), subtle border (1px solid rgba white 0.2), light reflection, Z-depth"
+    "en": "Mostly static. Panels can fade and slide in over 200-300ms; the backdrop may move slowly behind the glass, which shows the blur working. Avoid animating backdrop-filter itself.",
+    "es": "Principalmente estático. Los paneles pueden aparecer con fundido y deslizamiento en 200-300 ms; el fondo puede moverse despacio detrás del vidrio, lo que deja ver el desenfoque. No animes el propio backdrop-filter."
   },
   "tokens": {
-    "--blur-amount": "15px",
-    "--glass-opacity": "0.15",
-    "--border-color": "rgba(255,255,255,0.2)",
-    "--background": "vibrant color",
-    "--text-color": "light/dark based on BG"
+    "--glass-bg": "rgba(255, 255, 255, 0.15)",
+    "--glass-bg-strong": "rgba(255, 255, 255, 0.3)",
+    "--glass-blur": "16px",
+    "--glass-saturate": "160%",
+    "--glass-border": "1px solid rgba(255, 255, 255, 0.3)",
+    "--glass-radius": "16px",
+    "--glass-shadow": "0 8px 32px rgba(0, 0, 0, 0.15)",
+    "--glass-fallback-bg": "rgba(30, 30, 50, 0.85)",
+    "--text-on-glass": "#ffffff"
   },
   "css_hints": [
-    "backdrop-filter: blur(15px)",
-    "background: rgba(255",
-    "255",
-    "255",
-    "0.15)",
-    "border: 1px solid rgba(255",
-    "255",
-    "255",
-    "0.2)",
-    "-webkit-backdrop-filter: blur(15px)",
-    "z-index layering for depth"
+    "background: var(--glass-bg);",
+    "backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));",
+    "-webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));",
+    "border: var(--glass-border);",
+    "border-radius: var(--glass-radius);",
+    "box-shadow: var(--glass-shadow);",
+    "@supports not (backdrop-filter: blur(1px)) { .glass { background: var(--glass-fallback-bg); } }",
+    "@media (prefers-reduced-transparency: reduce) { .glass { background: var(--glass-fallback-bg); backdrop-filter: none; } }",
+    "The panel's ancestors must not have opacity below 1 or a filter, or the backdrop is cut off (they become backdrop roots).",
+    "Heavier blur (20px and up) keeps busy backdrops from showing through as distracting shapes."
   ],
   "checklist": {
     "en": [
-      "Backdrop-filter blur 10-20px",
-      "Translucent white 15-30% opacity",
-      "Subtle border 1px light",
-      "Vibrant background verified",
-      "Text contrast 4.5:1 checked"
+      "A colourful or detailed backdrop sits behind the glass",
+      "Panels are translucent with a real backdrop blur, not just low opacity",
+      "Thin light border separates each layer",
+      "Text passes 4.5:1 over the busiest part of the backdrop",
+      "Opaque fallback for no backdrop-filter support and reduced transparency",
+      "Glass used sparingly, not on every surface"
+    ],
+    "es": [
+      "Hay un fondo colorido o con detalle detrás del vidrio",
+      "Los paneles son translúcidos con desenfoque real del fondo, no solo baja opacidad",
+      "Un borde fino y claro separa cada capa",
+      "El texto cumple 4.5:1 sobre la zona más cargada del fondo",
+      "Alternativa opaca sin soporte de backdrop-filter y con transparencia reducida",
+      "Vidrio usado con moderación, no en todas las superficies"
     ]
   },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS backdrop-filter does the work; MDN lists it as Baseline 2024 (newly available since September 2024), and the -webkit- prefix is kept for older Safari versions [unverified]. The element must be at least partly transparent for the effect to show. Microsoft documents its own version (Acrylic) as background, blur, exclusion blend, tint and noise layers, and notes it is GPU-intensive.",
+      "es": "El trabajo lo hace backdrop-filter de CSS; MDN lo marca como Baseline 2024 (disponible desde septiembre de 2024), y se mantiene el prefijo -webkit- para versiones antiguas de Safari [sin verificar]. El elemento debe ser al menos parcialmente transparente para que el efecto se vea. Microsoft documenta su versión (Acrylic) como capas de fondo, desenfoque, mezcla de exclusión, tinte y ruido, y advierte que exige mucho a la GPU."
+    }
+  },
   "ratings": {
-    "complexity": "medium",
+    "complexity": "low",
     "performance": "good",
-    "notes": "Source values: performance '⚠ Good', accessibility '⚠ Ensure 4.5:1', mobile '✓ Good'."
+    "accessibility": "needs-care",
+    "notes": "One CSS property, but backdrop blur is GPU work when used on many or large elements. NN/g warns that translucency often hurts text readability; contrast must be checked over every backdrop area."
   },
   "prompt": {
-    "en": "Design a glassmorphic interface with frosted glass effect. Use backdrop blur (10-20px), translucent overlays (rgba 10-30% opacity), vibrant background colors, subtle borders, light source reflection, layered depth. Perfect for modern overlays and cards."
+    "en": "Style the interface as glassmorphism. Use a vivid gradient or soft colour-blob background, and place content on translucent panels: white at about 15% opacity, backdrop-filter blur of 16-24px with a little saturation, a 1px semi-transparent white border, 16px corners and a soft shadow. Stack two or three layers at most, with the key panel on top. Use a medium-weight sans-serif and check that text keeps 4.5:1 contrast over the busiest part of the background. Provide an opaque fallback when backdrop-filter is unsupported or the user prefers reduced transparency.",
+    "es": "Diseña la interfaz en glassmorphism. Usa un fondo con degradado vivo o manchas de color suaves y coloca el contenido en paneles translúcidos: blanco a un 15 % de opacidad, backdrop-filter con desenfoque de 16-24 px y algo de saturación, borde blanco semitransparente de 1 px, esquinas de 16 px y una sombra suave. Apila como mucho dos o tres capas, con el panel principal arriba. Usa una sans serif de peso medio y comprueba que el texto mantiene contraste 4.5:1 sobre la zona más cargada del fondo. Da una alternativa opaca cuando backdrop-filter no esté disponible o el usuario prefiera transparencia reducida."
   },
-  "examples": [],
-  "related": [
-    "liquid-glass",
-    "aurora-ui"
+  "examples": [
+    {
+      "title": "Glassmorphism CSS generator (HYPE4 / SquarePlanet)",
+      "url": "https://hype4.academy/tools/glassmorphism-generator",
+      "type": "site",
+      "note": "The settings panel is itself a translucent blurred card over coloured shapes; sliders for blur, transparency and depth output CSS. The site now brands itself SquarePlanet and says it was made by the person who named the style (self-claim).",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "css.glass, glassmorphism CSS generator",
+      "url": "https://css.glass/",
+      "type": "site",
+      "note": "Frosted translucent panels and a blurred headline over a pink-orange gradient with floating glass squares; the generator panel is glass too.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["liquid-glass", "aurora-ui", "neumorphism", "claymorphism", "shader-mesh-gradient"],
   "derived_from": [],
   "sources": [
     {
@@ -112,12 +167,67 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Glassmorphism (NN/g, Megan Brown, 2024-06-07)",
+      "url": "https://www.nngroup.com/articles/glassmorphism/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Glassmorphism in user interfaces (UX Collective, Michal Malewicz)",
+      "url": "https://uxdesign.cc/glassmorphism-in-user-interfaces-1f39bb1308c9",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "datePublished 2020-11-22 per page metadata; body member-only."
+    },
+    {
+      "title": "Glassmorphism in user interfaces (HYPE4 Academy, Michał Malewicz, undated)",
+      "url": "https://hype4.academy/articles/design/glassmorphism-in-user-interfaces",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Acrylic material - Windows apps (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "backdrop-filter (MDN Web Docs)",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/backdrop-filter",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "¿Qué es el glassmorphism? (KeepCoding)",
+      "url": "https://keepcoding.io/blog/que-es-el-glassmorphism/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "¿Qué es el glassmorphism y cómo afecta a la experiencia de usuario? (Cyberclick)",
+      "url": "https://www.cyberclick.es/que-es/que-es-el-glassmorphism-y-como-afecta-a-la-experiencia-de-usuario",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Glassmorphism vs neo-brutalism en Lovable (Platzi)",
+      "url": "https://platzi.com/cursos/lovable-builder/glassmorphism-vs-neo-brutalism-en-lovabl/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Glassmorphism - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glassmorphism",
+      "type": "other",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints (the seed's CSV-split hints were rebuilt)."
   },
   "status": "draft"
 }

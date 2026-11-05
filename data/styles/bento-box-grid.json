@@ -1,107 +1,166 @@
 {
   "slug": "bento-box-grid",
   "name": {
-    "en": "Bento Box Grid"
+    "en": "Bento Grid",
+    "es": "Bento grid"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["bento box grid", "bento box", "bento UI", "bento layout"],
+    "es": ["cuadrícula bento", "bento"]
   },
-  "kinds": [
-    "layout-pattern"
-  ],
-  "tags": [],
+  "kinds": ["visual-style", "layout-pattern"],
+  "tags": ["grid", "cards", "2020s", "product-marketing", "saas", "modular", "css-grid"],
   "summary": {
-    "en": "Bento Box Grid: Modular cards, asymmetric grid, varied sizes, Apple-style, dashboard tiles, negative space."
+    "en": "Content split into a modular grid of rounded rectangular cards of different sizes, like the compartments of a Japanese bento box. Each card holds one feature or idea, and the mix of spans creates rhythm and hierarchy.",
+    "es": "Contenido dividido en una retícula modular de tarjetas rectangulares redondeadas de distintos tamaños, como los compartimentos de una caja bento japonesa. Cada tarjeta contiene una función o idea, y la mezcla de tamaños crea ritmo y jerarquía."
   },
   "traits": {
     "en": [
-      "Modular cards",
-      "asymmetric grid",
-      "varied sizes",
-      "Apple-style",
-      "dashboard tiles",
-      "negative space",
-      "clean hierarchy",
-      "cards"
+      "Cards of mixed sizes (wide, tall, square) packed into one grid with no gaps left over",
+      "Large, consistent corner radius (roughly 16–28px)",
+      "Even, fairly tight gutters between cards",
+      "One idea per card: a short headline plus an image, number, chart or illustration",
+      "Neutral page background with cards in white, light grey or brand tints",
+      "The largest card marks the most important message"
+    ],
+    "es": [
+      "Tarjetas de tamaños mezclados (anchas, altas, cuadradas) encajadas en una retícula sin huecos sobrantes",
+      "Radio de esquina grande y constante (aprox. 16–28px)",
+      "Medianiles uniformes y bastante estrechos entre tarjetas",
+      "Una idea por tarjeta: un titular breve más una imagen, cifra, gráfico o ilustración",
+      "Fondo de página neutro con tarjetas en blanco, gris claro o tintes de marca",
+      "La tarjeta más grande marca el mensaje más importante"
     ]
   },
   "origin": {
-    "era": "2020s Apple"
+    "era": "2020s product-marketing web, popularised by Apple product pages and keynote graphics (origin disputed)",
+    "notes": {
+      "en": "freeCodeCamp traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and credits CSS Grid for its spread; it does not claim Apple originated it. WebDesignerDepot (2023) says 'the origin is disputed', with some crediting Apple and others Microsoft's Metro UI. A 2022 start (Apple's iPhone 14 page) appears only in unopened search snippets, so year_start is omitted. 2026 trend reports (Fireart, DesignRush) treat bento as continuing; no source uses 'Bento 2.0'."
+    }
   },
   "use_when": {
     "en": [
-      "Dashboards",
-      "product pages",
-      "portfolios",
-      "Apple-style marketing",
-      "feature showcases",
-      "SaaS"
+      "Feature overviews on product and SaaS landing pages",
+      "Portfolios and 'about me' pages that collect many small facts",
+      "Dashboards and summary screens with several independent widgets",
+      "When content splits naturally into self-contained chunks of different weight"
+    ],
+    "es": [
+      "Resúmenes de funciones en landing pages de productos y SaaS",
+      "Portafolios y páginas personales que reúnen muchos datos pequeños",
+      "Paneles y pantallas de resumen con varios widgets independientes",
+      "Cuando el contenido se divide de forma natural en bloques autónomos de distinto peso"
     ]
   },
   "avoid_when": {
     "en": [
-      "Dense data tables",
-      "text-heavy content",
-      "real-time monitoring"
+      "Long-form reading or sequential stories where order matters",
+      "Content that does not fit into short, card-sized pieces",
+      "When every card would carry the same weight (a plain uniform grid is clearer)"
+    ],
+    "es": [
+      "Lectura larga o historias secuenciales donde el orden importa",
+      "Contenido que no cabe en piezas breves del tamaño de una tarjeta",
+      "Cuando todas las tarjetas tendrían el mismo peso (una retícula uniforme es más clara)"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Neutral base + brand accent, #FFFFFF, #F5F5F5, brand primary. Secondary: Subtle gradients, shadow variations, accent highlights for interactive cards."
+      "en": "Neutral base (white cards on a very light grey page, or dark cards on near-black) with the brand colour used in one or two feature cards. Imagery inside cards supplies most of the colour.",
+      "es": "Base neutra (tarjetas blancas sobre una página gris muy clara, o tarjetas oscuras sobre casi negro) con el color de marca en una o dos tarjetas destacadas. Las imágenes dentro de las tarjetas aportan la mayor parte del color."
     },
-    "swatches": [
-      "#F5F5F5",
-      "#FFFFFF"
-    ]
+    "swatches": ["#F5F5F7", "#FFFFFF", "#1D1D1F"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A clean sans-serif; one bold headline or big number per card and a short supporting line. Type sizes scale with card size so the largest tile reads first.",
+      "es": "Una sans serif limpia; un titular en negrita o una cifra grande por tarjeta y una línea breve de apoyo. El tamaño del texto crece con la tarjeta para que la más grande se lea primero."
+    }
   },
   "motion": {
-    "en": "grid-template with varied spans, rounded-xl (16px), subtle shadows, hover scale (1.02), smooth transitions"
+    "en": "Subtle: cards fade or rise into place as they scroll into view, a slight scale or shadow lift on hover (about 1.02), and media inside cards may play on hover. Respect prefers-reduced-motion.",
+    "es": "Sutil: las tarjetas aparecen con un fundido o un leve ascenso al entrar en pantalla, un ligero aumento de escala o de sombra en hover (aprox. 1.02), y el contenido multimedia puede reproducirse en hover. Respeta prefers-reduced-motion."
   },
   "tokens": {
-    "--grid-gap": "16px",
-    "--card-radius": "24px",
-    "--card-bg": "#FFFFFF",
-    "--page-bg": "#F5F5F7",
-    "--shadow": "0 4px 6px rgba(0,0,0,0.05)",
-    "--hover-scale": "1.02"
+    "--bento-page-bg": "#f5f5f7",
+    "--bento-card-bg": "#ffffff",
+    "--bento-text": "#1d1d1f",
+    "--bento-columns": "4",
+    "--bento-row-height": "200px",
+    "--bento-gap": "16px",
+    "--bento-radius": "24px",
+    "--bento-padding": "24px",
+    "--bento-shadow": "0 4px 6px rgba(0, 0, 0, 0.05)",
+    "--bento-hover-scale": "1.02"
   },
   "css_hints": [
-    "display: grid",
-    "grid-template-columns: repeat(4",
-    "1fr)",
-    "grid-auto-rows: 200px",
-    "gap: 16px",
-    "border-radius: 24px",
-    "background: #FFFFFF",
-    "box-shadow: 0 4px 6px rgba(0",
-    "0",
-    "0",
-    "0.05)"
+    "display: grid;",
+    "grid-template-columns: repeat(var(--bento-columns), 1fr);",
+    "grid-auto-rows: var(--bento-row-height);",
+    "grid-auto-flow: dense;",
+    "gap: var(--bento-gap);",
+    "border-radius: var(--bento-radius);",
+    "background: var(--bento-card-bg);",
+    "box-shadow: var(--bento-shadow);",
+    "overflow: hidden;",
+    "Feature cards use grid-column: span 2; and/or grid-row: span 2;",
+    "@media (max-width: 640px) { .bento { grid-template-columns: 1fr; } .bento > * { grid-column: auto; grid-row: auto; } }",
+    "transition: transform 200ms ease-out; with transform: scale(var(--bento-hover-scale)); on :hover"
   ],
   "checklist": {
     "en": [
-      "Grid responsive (4→2→1 cols)",
-      "Card spans varied",
-      "Rounded corners consistent",
-      "Shadows subtle",
-      "Content fits cards",
-      "Hover scale (1.02)"
+      "Cards vary in size and the biggest one carries the main message",
+      "Grid fills completely with no stray gaps at common widths",
+      "Corner radius and gutters are the same everywhere",
+      "Each card holds one idea and fits its content without clipping",
+      "Layout collapses to 2 then 1 column on small screens",
+      "Reading and tab order still make sense when the grid reflows (grid-auto-flow: dense can reorder visually)"
+    ],
+    "es": [
+      "Las tarjetas varían de tamaño y la más grande lleva el mensaje principal",
+      "La retícula se llena por completo, sin huecos sueltos en los anchos habituales",
+      "El radio de esquina y los medianiles son iguales en todas partes",
+      "Cada tarjeta contiene una idea y su contenido cabe sin recortes",
+      "La composición pasa a 2 y luego a 1 columna en pantallas pequeñas",
+      "El orden de lectura y de tabulación sigue teniendo sentido al recolocarse la retícula (grid-auto-flow: dense puede reordenar visualmente)"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Pure CSS Grid with column and row spans; no library needed. Dense auto-flow fills holes but changes visual order without changing DOM order, which can confuse keyboard and screen-reader users.",
+      "es": "CSS Grid puro con spans de columnas y filas; no hace falta ninguna librería. El auto-flow dense rellena huecos pero cambia el orden visual sin cambiar el del DOM, lo que puede confundir a usuarios de teclado y lector de pantalla."
+    }
   },
   "ratings": {
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "aa",
-    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AA', mobile '✓ High'."
+    "notes": "Plain grid of cards; main risks are visual order differing from DOM order and text over card images."
   },
   "prompt": {
-    "en": "Design a Bento Box grid layout. Use: modular cards with varied sizes (1x1, 2x1, 2x2), Apple-style aesthetic, rounded corners (16-24px), soft shadows, clean hierarchy, asymmetric grid, neutral backgrounds (#F5F5F7), hover effects."
+    "en": "Lay out this feature section as a bento grid: a 4-column CSS grid of rounded cards (about 24px radius, 16px gaps) on a light grey page, with cards of mixed sizes, one large 2x2 card for the main message, some wide 2x1 cards and some small squares. Put one idea in each card: a short bold headline plus an image, icon, chart or big number. Keep cards white with a very soft shadow, add a small lift on hover, and collapse to 2 then 1 column on mobile while keeping a logical reading order.",
+    "es": "Maqueta esta sección de funciones como un bento grid: una retícula CSS de 4 columnas con tarjetas redondeadas (unos 24px de radio, 16px de separación) sobre una página gris claro, con tarjetas de tamaños mezclados, una grande de 2x2 para el mensaje principal, algunas anchas de 2x1 y algunas cuadradas pequeñas. Pon una idea en cada tarjeta: un titular breve en negrita más una imagen, icono, gráfico o cifra grande. Tarjetas blancas con una sombra muy suave, un pequeño realce en hover, y que pase a 2 y luego a 1 columna en móvil manteniendo un orden de lectura lógico."
   },
-  "examples": [],
-  "related": [
-    "minimalism-swiss"
+  "examples": [
+    {
+      "title": "Stripe homepage",
+      "url": "https://stripe.com/",
+      "type": "site",
+      "note": "The 'modular solutions' section is a bento grid: cards with class names 'modular-solutions-bento-card' laid out as one wide plus one narrow card, then three equal cards, then one full-width card (payments, billing, agentic commerce, issuing, crypto, connect). Card corners are small (about 6px) rather than the typical large radius. Redirects by locale (opened as /es-us).",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Procreate",
+      "url": "https://procreate.com/",
+      "type": "site",
+      "note": "Homepage product grid ('home-grid') of rounded tiles (24px radius) with half, quarter and three-quarter width variants on a 12-column grid, one app per tile.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["flat-design", "minimalism-swiss"],
   "derived_from": [],
   "sources": [
     {
@@ -110,12 +169,43 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "How to Use Bento Grids Design in Your Web Projects (freeCodeCamp, David Jaja, 2024-04-04)",
+      "url": "https://www.freecodecamp.org/news/bento-grids-in-web-design/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "What is the Bento UI Trend, and How Can You Get Started? (WebDesignerDepot, Louise North, 2023-07-19)",
+      "url": "https://webdesignerdepot.com/what-is-the-bento-ui-trend-and-how-can-you-get-started",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Bento Grid (Banani ES definitions)",
+      "url": "https://www.banani.co/es/definitions/bento-grid",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'Bento Grid' in the title, 'cuadrícula bento' in the text."
+    },
+    {
+      "title": "17 Web Design Trends for 2026 (DesignRush, Nicole Causapin, modified 2026-10-20)",
+      "url": "https://www.designrush.com/agency/website-design-development/trends/web-design-trends",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "The best web design trends (Fireart Studio, Kostia Varhatiuk, 2026-04-21)",
+      "url": "https://fireart.studio/blog/the-best-web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max; researched and rewritten in Phase B (2026-11-04). Spanish text is a draft pending review."
   },
   "status": "draft"
 }

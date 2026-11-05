@@ -1,108 +1,176 @@
 {
   "slug": "neubrutalism",
   "name": {
-    "en": "Neubrutalism"
+    "en": "Neubrutalism",
+    "es": "Neo-brutalism"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["neobrutalism", "neo-brutalism", "neo brutalism"],
+    "es": ["neubrutalism", "neobrutalismo"]
   },
-  "kinds": [
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["bold", "playful", "2020s", "high-contrast", "saas", "retro", "css-only"],
   "summary": {
-    "en": "Neubrutalism: Bold borders, black outlines, primary colors, thick shadows, no gradients, flat colors."
+    "en": "A product-friendly descendant of web brutalism: flat saturated colours, thick black outlines, hard offset shadows and bold, quirky type on blocky layouts. It keeps brutalism's rawness but is more colourful and orderly.",
+    "es": "Un descendiente del brutalismo web pensado para productos: colores planos saturados, contornos negros gruesos, sombras desplazadas duras y tipografía audaz y peculiar sobre composiciones en bloques. Conserva la crudeza del brutalismo pero es más colorido y ordenado."
   },
   "traits": {
     "en": [
-      "Bold borders",
-      "black outlines",
-      "primary colors",
-      "thick shadows",
-      "no gradients",
-      "flat colors",
-      "45° shadows",
-      "playful",
-      "Gen Z"
+      "Thick solid black borders (about 2–4px) on cards, buttons and inputs",
+      "Hard drop shadows with no blur, offset down and right (e.g. 4px 4px 0 #000)",
+      "Flat, bright, high-contrast fills such as yellow, pink, red or blue; no gradients",
+      "Bold, expressive display type paired with plain body text",
+      "Blocky, geometric shapes and generous whitespace",
+      "Buttons that 'press' by moving into their shadow on hover or click",
+      "Retro nods such as Windows 98-style windows or monospace labels"
+    ],
+    "es": [
+      "Bordes negros sólidos y gruesos (unos 2–4px) en tarjetas, botones y campos",
+      "Sombras duras sin desenfoque, desplazadas hacia abajo y a la derecha (p. ej. 4px 4px 0 #000)",
+      "Rellenos planos, vivos y de alto contraste como amarillo, rosa, rojo o azul; sin degradados",
+      "Tipografía de titular audaz y expresiva combinada con texto de cuerpo sencillo",
+      "Formas geométricas en bloques y espacio en blanco generoso",
+      "Botones que se 'hunden' moviéndose hacia su sombra en hover o clic",
+      "Guiños retro como ventanas al estilo Windows 98 o etiquetas monoespaciadas"
     ]
   },
   "origin": {
-    "era": "2020s Modern"
+    "era": "Early 2020s UI trend",
+    "notes": {
+      "en": "NN/g (2025): 'Neobrutalism (or neubrutalism)', an evolution of brutalism that is more colourful and orderly, citing Gumroad and Figma's brand refresh. The earliest dated source opened is Michal Malewicz, UX Collective, March 2022, which is not proof of a start year, so year_start is omitted. A 2021 Gumroad redesign as the origin appears only in unopened search snippets [unverified]. Coiner unsourced. Figma's 2026 trends list groups 'Neo-brutalism/\"anti-design\"'; StyleDex keeps them separate. Spanish: Platzi uses the English 'neo-brutalism'; no opened Spanish page uses 'neobrutalismo', so name.es keeps the English form (Spanish name policy, coverage.md answer 6) and 'neobrutalismo' is an unsourced alias."
+    }
   },
   "use_when": {
     "en": [
-      "Gen Z brands",
-      "startups",
-      "creative agencies",
-      "Figma-style apps",
-      "Notion-style interfaces",
-      "tech blogs"
+      "Creator tools, SaaS and startup landing pages that want a memorable, friendly-loud identity",
+      "Design-literate audiences who read the retro, 'anti-polish' cues as intentional",
+      "Marketing pages, portfolios and component demos",
+      "When you can keep the palette to 2–3 bold colours and enforce contrast"
+    ],
+    "es": [
+      "Herramientas para creadores, SaaS y landing pages de startups que buscan una identidad memorable, amable y llamativa",
+      "Audiencias con cultura de diseño que leen los guiños retro y 'antipulido' como intencionados",
+      "Páginas de marketing, portafolios y demos de componentes",
+      "Cuando puedes limitar la paleta a 2–3 colores fuertes y asegurar el contraste"
     ]
   },
   "avoid_when": {
     "en": [
-      "Luxury brands",
-      "finance",
-      "healthcare",
-      "conservative industries (too playful)"
+      "Dense data products where heavy borders on every element create noise",
+      "Sober, high-trust contexts such as finance, health or government",
+      "When the bright pairings cannot meet text-contrast requirements (NN/g warns about pairs like yellow and cyan)"
+    ],
+    "es": [
+      "Productos con muchos datos, donde los bordes gruesos en cada elemento generan ruido",
+      "Contextos sobrios y de alta confianza como finanzas, salud o gobierno",
+      "Cuando las combinaciones vivas no pueden cumplir el contraste de texto (NN/g advierte sobre pares como amarillo y cian)"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: #FFEB3B (Yellow), #FF5252 (Red), #2196F3 (Blue), #000000 (Black borders). Secondary: Limited accent colors, high contrast combinations, no gradients allowed."
+      "en": "Black for all outlines and shadows, an off-white or cream page, and 2–3 flat, saturated accents (yellow, pink, red, blue, mint). Put dark text on bright fills; avoid light text on yellow.",
+      "es": "Negro para todos los contornos y sombras, una página blanco roto o crema y 2–3 acentos planos y saturados (amarillo, rosa, rojo, azul, menta). Texto oscuro sobre los rellenos vivos; evita texto claro sobre amarillo."
     },
-    "swatches": [
-      "#000000",
-      "#2196F3",
-      "#FF5252",
-      "#FFEB3B"
-    ]
+    "swatches": ["#000000", "#F4F4F0", "#FFC900", "#FF90E8", "#DC341E"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A chunky, characterful display face (heavy grotesque, rounded or quirky sans) for headings and buttons, with a clean neutral sans for body text. Monospace for small labels is a common retro touch.",
+      "es": "Una tipografía de titular robusta y con carácter (grotesca pesada, redondeada o peculiar) para títulos y botones, con una sans neutra y limpia para el cuerpo. La monoespaciada en etiquetas pequeñas es un guiño retro habitual."
+    }
   },
   "motion": {
-    "en": "box-shadow: 4px 4px 0 #000, border: 3px solid #000, no gradients, sharp corners (0px), bold typography"
+    "en": "Snappy and physical: on hover a card shifts up-left as its hard shadow grows, on press it drops into the shadow (translate plus shadow change, about 100–150 ms). No blur, no soft easing curves.",
+    "es": "Ágil y físico: en hover la tarjeta se desplaza arriba a la izquierda mientras crece su sombra dura, al pulsar cae sobre la sombra (translate más cambio de sombra, unos 100–150 ms). Sin desenfoque ni curvas de suavizado blandas."
   },
   "tokens": {
-    "--border-width": "3px",
-    "--shadow-offset": "4px",
-    "--shadow-color": "#000",
-    "--colors": "high saturation",
-    "--font": "bold sans"
+    "--neu-bg": "#f4f4f0",
+    "--neu-ink": "#000000",
+    "--neu-accent-1": "#ffc900",
+    "--neu-accent-2": "#ff90e8",
+    "--neu-accent-3": "#dc341e",
+    "--neu-border-width": "3px",
+    "--neu-border": "3px solid #000000",
+    "--neu-shadow": "4px 4px 0 0 #000000",
+    "--neu-shadow-hover": "6px 6px 0 0 #000000",
+    "--neu-radius": "6px",
+    "--neu-transition": "120ms ease-out"
   },
   "css_hints": [
-    "border: 3px solid black",
-    "box-shadow: 5px 5px 0px black",
-    "colors: #FFDB58 #FF6B6B #4ECDC4",
-    "font-weight: 700",
-    "no gradients"
+    "border: var(--neu-border);",
+    "box-shadow: var(--neu-shadow);",
+    "border-radius: var(--neu-radius);",
+    "background: var(--neu-accent-1); color: var(--neu-ink);",
+    "font-weight: 800;",
+    "transition: transform var(--neu-transition), box-shadow var(--neu-transition);",
+    ":hover { transform: translate(-2px, -2px); box-shadow: var(--neu-shadow-hover); }",
+    ":active { transform: translate(4px, 4px); box-shadow: none; }",
+    "background-image: none; filter: none; (no gradients or blur)",
+    ":focus-visible { outline: 3px solid var(--neu-ink); outline-offset: 3px; }"
   ],
   "checklist": {
     "en": [
-      "Hard borders (2-4px)",
-      "Hard offset shadows",
-      "High saturation colors",
-      "Bold typography",
-      "No blurs/gradients",
-      "Distinctive 'ugly-cute' look"
+      "All key elements have the same thick black border",
+      "Shadows are solid, unblurred and offset in one consistent direction",
+      "Palette is limited to 2–3 bold accents plus black and an off-white",
+      "Every text and fill pair passes WCAG AA (check yellow, cyan and pink pairings)",
+      "Body text uses a plain readable sans, not the display face",
+      "Interactive states (hover, press, focus) are clearly visible",
+      "No gradients, blur or glassy effects"
+    ],
+    "es": [
+      "Todos los elementos clave tienen el mismo borde negro grueso",
+      "Las sombras son sólidas, sin desenfoque y desplazadas en una misma dirección",
+      "La paleta se limita a 2–3 acentos fuertes más negro y un blanco roto",
+      "Cada par de texto y relleno cumple WCAG AA (revisa combinaciones con amarillo, cian y rosa)",
+      "El texto de cuerpo usa una sans sencilla y legible, no la tipografía de titular",
+      "Los estados interactivos (hover, pulsado, foco) se ven claramente",
+      "Sin degradados, desenfoques ni efectos de cristal"
     ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "neobrutalism-components (ekmas)",
+        "url": "https://github.com/ekmas/neobrutalism-components",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Pure CSS: borders, unblurred box-shadow and transforms. neobrutalism-components offers React and Tailwind v4 components built on shadcn/ui (per its site); StyleDex samples must not use Tailwind, so treat it as a reference only.",
+      "es": "CSS puro: bordes, box-shadow sin desenfoque y transforms. neobrutalism-components ofrece componentes React y Tailwind v4 sobre shadcn/ui (según su sitio); las muestras de StyleDex no deben usar Tailwind, así que tómalo solo como referencia."
+    }
   },
   "ratings": {
     "complexity": "low",
     "performance": "excellent",
-    "accessibility": "aaa",
-    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '✓ High'."
+    "accessibility": "needs-care",
+    "notes": "High contrast outlines help, but NN/g warns that bright pairings can fail contrast and that loud styling can overwhelm users or hide which elements are interactive."
   },
   "prompt": {
-    "en": "Design a neubrutalist interface. Use: high contrast, hard black borders (3px+), bright pop colors, no blur, sharp or slightly rounded corners, bold typography, hard shadows (offset 4px 4px), raw aesthetic but functional."
+    "en": "Restyle this UI in neubrutalism: an off-white page, thick 3px solid black borders on every card, button and input, hard black shadows offset 4px down and right with no blur, and flat saturated fills limited to yellow, pink and red. Use a heavy, characterful sans for headings and buttons and a plain sans for body text. On hover, nudge elements up-left and enlarge the shadow; on press, push them into the shadow. No gradients, blur or glass. Make sure every colour pair passes WCAG AA and focus states are obvious.",
+    "es": "Reestiliza esta interfaz en neo-brutalism: página blanco roto, bordes negros sólidos de 3px en cada tarjeta, botón y campo, sombras negras duras desplazadas 4px abajo y a la derecha sin desenfoque, y rellenos planos saturados limitados a amarillo, rosa y rojo. Usa una sans pesada y con carácter para títulos y botones y una sans sencilla para el cuerpo. En hover, desplaza los elementos arriba a la izquierda y agranda la sombra; al pulsar, húndelos en la sombra. Sin degradados, desenfoques ni cristal. Asegúrate de que cada par de colores cumpla WCAG AA y de que los estados de foco sean evidentes."
   },
-  "examples": [],
-  "related": [
-    "brutalism",
-    "memphis-design"
+  "examples": [
+    {
+      "title": "Gumroad",
+      "url": "https://gumroad.com/",
+      "type": "site",
+      "note": "Cited by NN/g as a neobrutalism example. The current homepage uses black 1px outlines, cream background (#f4f4f0) and flat yellow, red and gold fills, with hard unblurred black shadows (4px 4px 0, 2px 2px 0) and a translate shift appearing on hover rather than at rest. Toned down compared with the heavy-border version the style is known for.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Neobrutalism components",
+      "url": "https://www.neobrutalism.dev/",
+      "type": "site",
+      "note": "Component library site rendered in the style: 2px black borders and solid 4px 4px 0 black shadows. Source code at github.com/ekmas/neobrutalism-components (MIT).",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    }
   ],
-  "derived_from": [
-    "brutalism"
-  ],
+  "related": ["brutalism", "memphis-design", "flat-design"],
+  "derived_from": ["brutalism"],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",
@@ -110,12 +178,50 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Neobrutalism: Definition and Best Practices (Hayat Sheikh, NN/g, April 11, 2025)",
+      "url": "https://www.nngroup.com/articles/neobrutalism/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Neubrutalism is taking over the web (Michal Malewicz, UX Collective, Mar 29, 2022)",
+      "url": "https://uxdesign.cc/neubrutalism-is-taking-over-the-web-e9d09e0fe441",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Neubrutalism style in UX: a twist on the dominant modern minimalist (Maria Taneva, UX Collective, Jul 26, 2022)",
+      "url": "https://uxdesign.cc/why-im-excited-about-the-neubrutalism-style-in-web-design-4ab800c2bb80",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "ekmas/neobrutalism-components (GitHub)",
+      "url": "https://github.com/ekmas/neobrutalism-components",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Glassmorphism vs neo-brutalism en Lovable (Platzi)",
+      "url": "https://platzi.com/cursos/lovable-builder/glassmorphism-vs-neo-brutalism-en-lovabl/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: English 'neo-brutalism'."
+    },
+    {
+      "title": "Top Web design trends for 2026 (Figma resource library)",
+      "url": "https://www.figma.com/resource-library/web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max; researched and rewritten in Phase B (2026-11-04). Spanish text is a draft pending review."
   },
   "status": "draft"
 }

@@ -1,0 +1,201 @@
+{
+  "slug": "webgl-3d-scene",
+  "name": {
+    "en": "WebGL 3D scene",
+    "es": "escena 3D WebGL"
+  },
+  "aliases": {
+    "en": ["Three.js scene", "react-three-fiber scene", "R3F", "interactive 3D", "3D hero", "real-time 3D"],
+    "es": ["escena 3D interactiva", "3D en tiempo real", "escena Three.js"]
+  },
+  "kinds": ["technique"],
+  "tags": ["3d", "webgl", "three.js", "react", "immersive", "interactive", "heavy", "2010s"],
+  "summary": {
+    "en": "A real-time 3D scene of models, lights and a camera rendered into a canvas with WebGL, usually through three.js and, in React apps, through react-three-fiber. It can be a whole explorable world or a single interactive object in a hero; it is a technology behind many looks rather than a look of its own.",
+    "es": "Una escena 3D en tiempo real con modelos, luces y una cámara, dibujada en un canvas con WebGL, normalmente con three.js y, en apps React, con react-three-fiber. Puede ser un mundo entero que se explora o un solo objeto interactivo en la cabecera; es una tecnología detrás de muchos estilos más que un estilo propio."
+  },
+  "traits": {
+    "en": [
+      "A canvas element with a live 3D render loop",
+      "Models (often glTF/GLB), lights, materials and a camera",
+      "Interaction: orbit, drag, cursor parallax, scroll-driven camera paths",
+      "Post-processing such as bloom, depth of field or film grain",
+      "Loading screen while assets download",
+      "DOM text and UI layered over or beside the canvas"
+    ],
+    "es": [
+      "Un elemento canvas con un bucle de render 3D en vivo",
+      "Modelos (a menudo glTF/GLB), luces, materiales y una cámara",
+      "Interacción: órbita, arrastre, parallax con el cursor, recorridos de cámara guiados por el scroll",
+      "Posprocesado como bloom, profundidad de campo o grano de película",
+      "Pantalla de carga mientras se descargan los recursos",
+      "Texto e interfaz del DOM sobre el canvas o a su lado"
+    ]
+  },
+  "origin": {
+    "era": "2010s onward; React renderers from 2019",
+    "notes": {
+      "en": "The three.js GitHub repository was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (GitHub API, Phase A). These are repository creation dates, not first releases, so year_start is omitted. react-three-fiber docs: 'React-three-fiber is a React renderer for three.js'; v8 pairs with React 18 and v9 with React 19; v9.8.2 shown, v10 in alpha (read 2026-11-04). Kept as a technique entry by Sergio's decision (coverage.md, answer 10)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Product configurators and 3D showcases where the object is the point",
+      "Portfolios and campaign sites that want an immersive, memorable moment",
+      "Storytelling where a camera moves through a space as the user scrolls",
+      "Data or scientific visualisation that is truly spatial"
+    ],
+    "es": [
+      "Configuradores de producto y vitrinas 3D donde el objeto es lo central",
+      "Portafolios y sitios de campaña que buscan un momento inmersivo y memorable",
+      "Narrativas donde una cámara recorre un espacio mientras el usuario hace scroll",
+      "Visualización de datos o científica que es realmente espacial"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content and task pages where speed and clarity come first",
+      "Audiences on low-end phones or slow connections",
+      "When a video, image or CSS effect would say the same thing",
+      "When the team cannot maintain shaders, models and a GPU fallback"
+    ],
+    "es": [
+      "Páginas de contenido y de tareas donde mandan la velocidad y la claridad",
+      "Públicos con móviles de gama baja o conexiones lentas",
+      "Cuando un vídeo, una imagen o un efecto CSS dirían lo mismo",
+      "Cuando el equipo no puede mantener shaders, modelos y un respaldo sin GPU"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Set by the art direction of the scene, not by the technique. Light the scene to match the page: a dark UI pairs with emissive accents and bloom, a light UI with soft environment lighting and contact shadows. Match the canvas clear colour to the page background so the edge disappears.",
+      "es": "La marca la dirección de arte de la escena, no la técnica. Ilumina la escena según la página: una interfaz oscura combina con acentos emisivos y bloom; una clara, con iluminación de entorno suave y sombras de contacto. Iguala el color de fondo del canvas con el de la página para que el borde desaparezca."
+    }
+  },
+  "typography": {
+    "guidance": {
+      "en": "Keep headings and body as real DOM text over or beside the canvas, not rendered inside WebGL, so it stays selectable, searchable and readable by screen readers. Use 3D text only for decorative display.",
+      "es": "Mantén títulos y cuerpo como texto real del DOM sobre el canvas o junto a él, no dibujado dentro de WebGL, para que se pueda seleccionar, buscar y leer con lectores de pantalla. Usa texto 3D solo como display decorativo."
+    }
+  },
+  "motion": {
+    "en": "Continuous render loop with eased camera moves, idle rotation, cursor-reactive parallax or scroll-driven camera paths. Under prefers-reduced-motion, stop auto-rotation and camera flights, render on demand, or show a still.",
+    "es": "Bucle de render continuo con movimientos de cámara suavizados, rotación en reposo, parallax según el cursor o recorridos de cámara guiados por el scroll. Con prefers-reduced-motion, detén la rotación automática y los vuelos de cámara, renderiza bajo demanda o muestra una imagen fija."
+  },
+  "tokens": {
+    "--scene-bg": "#0b0b0f",
+    "--scene-canvas-height": "100svh",
+    "--scene-overlay-text": "#f5f5f7",
+    "--scene-fallback-image": "url(scene-poster.jpg)",
+    "--scene-loader-color": "#ffffff"
+  },
+  "css_hints": [
+    "canvas { display: block; width: 100%; height: var(--scene-canvas-height); }",
+    "position: fixed; inset: 0; z-index: -1; /* full-page background scene behind DOM content */",
+    "touch-action: pan-y; on the canvas so vertical page scroll still works on touch",
+    "background: var(--scene-fallback-image) center / cover; on the container, shown when WebGL is unavailable",
+    "@media (prefers-reduced-motion: reduce) { /* switch the renderer to on-demand frames, disable auto-rotate */ }",
+    "Lazy-load the 3D bundle (dynamic import) after first paint"
+  ],
+  "checklist": {
+    "en": [
+      "Static poster or fallback shown when WebGL is missing or the context is lost",
+      "3D code and models lazy-loaded; models compressed (glTF/GLB with Draco or Meshopt)",
+      "Device pixel ratio capped (for example at 2)",
+      "Render loop pauses when the canvas is off screen or the tab is hidden",
+      "Key content and navigation exist in the DOM, not only in the scene",
+      "Auto-motion stops under prefers-reduced-motion",
+      "At most one or two WebGL canvases per page"
+    ],
+    "es": [
+      "Imagen fija o respaldo cuando falta WebGL o se pierde el contexto",
+      "Código 3D y modelos con carga diferida; modelos comprimidos (glTF/GLB con Draco o Meshopt)",
+      "Densidad de píxeles limitada (por ejemplo a 2)",
+      "El bucle de render se pausa cuando el canvas no está a la vista o la pestaña está oculta",
+      "El contenido clave y la navegación están en el DOM, no solo en la escena",
+      "El movimiento automático se detiene con prefers-reduced-motion",
+      "Como mucho uno o dos canvas WebGL por página"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      { "name": "three.js", "url": "https://threejs.org/", "license": "MIT" },
+      { "name": "react-three-fiber (@react-three/fiber)", "url": "https://github.com/pmndrs/react-three-fiber", "license": "MIT" },
+      { "name": "drei (@react-three/drei)", "url": "https://github.com/pmndrs/drei", "license": "MIT" }
+    ],
+    "notes": {
+      "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Each canvas holds a GPU context, so keep one or two per page and always provide a static fallback.",
+      "es": "three.js es el renderizador base; react-three-fiber expresa la escena como componentes React y drei añade utilidades (controles, cargadores, entornos). R3F v9 necesita React 19, v8 React 18. Cada canvas ocupa un contexto de GPU, así que usa uno o dos por página y ofrece siempre un respaldo estático."
+    }
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "heavy",
+    "accessibility": "needs-care",
+    "notes": "Large bundles, model downloads and a GPU render loop. Canvas content is invisible to assistive tech, so keep content in the DOM; stop auto-motion under prefers-reduced-motion and provide a no-WebGL fallback."
+  },
+  "prompt": {
+    "en": "Add a real-time 3D hero built with react-three-fiber and drei: one GLB model on a soft studio environment with contact shadows, slow idle rotation and gentle cursor parallax. Keep the headline and call to action as DOM text over the canvas. Lazy-load the 3D bundle after first paint, cap device pixel ratio at 2, pause rendering when the hero is off screen, show a static poster image when WebGL is unavailable, and disable auto-rotation under prefers-reduced-motion.",
+    "es": "Añade una cabecera 3D en tiempo real hecha con react-three-fiber y drei: un modelo GLB en un entorno de estudio suave con sombras de contacto, rotación lenta en reposo y un ligero parallax con el cursor. Deja el titular y la llamada a la acción como texto del DOM sobre el canvas. Carga el paquete 3D después del primer pintado, limita la densidad de píxeles a 2, pausa el render cuando la cabecera no está a la vista, muestra una imagen fija cuando no haya WebGL y desactiva la rotación automática con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Bruno Simon, portfolio",
+      "url": "https://bruno-simon.com/",
+      "type": "site",
+      "note": "Production personal portfolio rendered as a real-time 3D scene in a single full-page WebGL canvas (a lit grid floor and glowing ring at load); the page reports three.js revision 187 via window.__THREE__ today.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "React Three Fiber examples (pmndrs)",
+      "url": "https://r3f.docs.pmnd.rs/getting-started/examples",
+      "type": "site",
+      "note": "Demo gallery, not production: dozens of live R3F scenes tagged by technique (soft shadows, caustics, transmission, portals, scroll, physics).",
+      "license": "MIT",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["shader-mesh-gradient", "liquid-metal", "scroll-driven-animation"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "three.js, JavaScript 3D library",
+      "url": "https://threejs.org/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Introduction, React Three Fiber docs",
+      "url": "https://r3f.docs.pmnd.rs/getting-started/introduction",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "drei documentation (Poimandres)",
+      "url": "https://drei.docs.pmnd.rs/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A notes (effects-techniques) plus docs and examples opened on 2026-11-04."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,211 @@
+{
+  "slug": "art-deco",
+  "name": {
+    "en": "Art Deco",
+    "es": "Art déco"
+  },
+  "aliases": {
+    "en": ["Style Moderne", "Moderne", "Jazz Moderne", "Zigzag Moderne", "Deco"],
+    "es": ["art deco", "estilo déco"]
+  },
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["luxury", "geometric", "gold", "dark", "1920s", "1930s", "symmetry", "display-type", "elegant"],
+  "summary": {
+    "en": "Art Deco on the web is symmetrical, stepped geometry with sunbursts, chevrons and fan motifs, gold or brass accents on deep dark or cream grounds, thin double frame lines and tall, high-contrast geometric display lettering.",
+    "es": "El art déco en la web es geometría simétrica y escalonada con rayos de sol, cheurones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
+  },
+  "traits": {
+    "en": [
+      "Strong central symmetry and stepped (ziggurat) silhouettes",
+      "Sunburst, fan, chevron and zigzag patterns",
+      "Gold, brass or champagne accents on black, navy, emerald or cream",
+      "Thin double or triple frame lines and corner ornaments",
+      "Tall, condensed or high-contrast geometric display type, often all caps with wide tracking",
+      "Arches and rounded tops on image frames"
+    ],
+    "es": [
+      "Simetría central marcada y siluetas escalonadas (zigurat)",
+      "Motivos de rayos de sol, abanico, cheurón y zigzag",
+      "Acentos dorados, de latón o champán sobre negro, azul marino, esmeralda o crema",
+      "Marcos finos de doble o triple línea y adornos en las esquinas",
+      "Tipografía de exhibición geométrica alta, condensada o de alto contraste, a menudo en mayúsculas con espaciado amplio",
+      "Arcos y remates redondeados en los marcos de imagen"
+    ]
+  },
+  "origin": {
+    "era": "1920s-1930s, France then international",
+    "place": "Paris, France",
+    "year_start": 1925,
+    "notes": {
+      "en": "Tate calls it a design style of the 1920s and 1930s, named after the 1925 Paris International Exhibition of Modern Decorative and Industrial Arts; year_start 1925 is that exhibition, not the start of the style. V&A: 'Art Deco' was coined in the 1960s; at the time it was 'Style Moderne', and British and US critics said 'Moderne', 'Jazz Moderne' or 'Zigzag Moderne'. Spanish spelling: FundéuRAE recommends 'art déco' (lower case, accent, italics); the capitalised 'Art déco' is used here as a display name."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Hotels, bars, theatres, cinemas and event venues",
+      "Luxury, jewellery, spirits and fragrance brands",
+      "Real estate and heritage buildings with a 1920s-30s identity",
+      "Gala, awards and ticketing pages"
+    ],
+    "es": [
+      "Hoteles, bares, teatros, cines y espacios de eventos",
+      "Marcas de lujo, joyería, licores y perfumería",
+      "Inmobiliarias y edificios históricos con identidad de los años 20-30",
+      "Páginas de galas, premios y venta de entradas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Tools and dashboards where ornament competes with data",
+      "Brands that want to look casual, playful or low-cost",
+      "Long-form reading set in the display face"
+    ],
+    "es": [
+      "Herramientas y paneles donde el ornamento compite con los datos",
+      "Marcas que quieren parecer informales, lúdicas o económicas",
+      "Lectura larga compuesta en la tipografía de exhibición"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Deep, rich grounds (black, midnight navy, emerald, oxblood) or warm cream, with a single metallic accent (gold, brass, champagne) for lines, icons and headings. Imitate metal with a flat gold or a restrained linear gradient; avoid rainbow colour.",
+      "es": "Fondos profundos y ricos (negro, azul medianoche, esmeralda, burdeos) o crema cálido, con un único acento metálico (oro, latón, champán) para líneas, iconos y titulares. Imita el metal con un dorado plano o un degradado lineal contenido; evita el arcoíris."
+    },
+    "swatches": ["#0E1420", "#14342B", "#F3E9D2", "#C9A14A", "#E6C77A"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Geometric display faces with Deco character for headings (daisyUI suggests Limelight, Poiret One, Cinzel, Josefin Sans and Italiana), set in caps with wide letter-spacing. Pair with a quiet serif or sans for body text, never the display face.",
+      "es": "Tipografías de exhibición geométricas con carácter déco para titulares (daisyUI sugiere Limelight, Poiret One, Cinzel, Josefin Sans e Italiana), en mayúsculas con espaciado amplio. Combínalas con una serif o sans discreta para el texto, nunca con la de exhibición."
+    }
+  },
+  "motion": {
+    "en": "Slow and ceremonial: fades, reveals of framed panels, gentle shimmer on gold lines, sunbursts that rotate very slowly. Keep shimmer subtle and off under prefers-reduced-motion.",
+    "es": "Lento y ceremonioso: fundidos, revelado de paneles enmarcados, brillo suave en las líneas doradas, rayos de sol que giran muy despacio. Mantén el brillo sutil y desactívalo con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--deco-bg": "#0E1420",
+    "--deco-surface": "#14342B",
+    "--deco-cream": "#F3E9D2",
+    "--deco-gold": "#C9A14A",
+    "--deco-gold-light": "#E6C77A",
+    "--deco-gold-gradient": "linear-gradient(135deg, #8C6A2A 0%, #E6C77A 50%, #8C6A2A 100%)",
+    "--deco-frame": "3px double #C9A14A",
+    "--deco-font-display": "\"Poiret One\", \"Limelight\", \"Josefin Sans\", sans-serif",
+    "--deco-tracking": "0.2em"
+  },
+  "css_hints": [
+    "border: 3px double var(--deco-gold);",
+    "text-transform: uppercase; letter-spacing: var(--deco-tracking);",
+    "Sunburst background: repeating-conic-gradient(from 0deg at 50% 100%, var(--deco-gold) 0 2deg, transparent 2deg 10deg);",
+    "Chevron band: a repeating-linear-gradient at 45deg and -45deg layered on a thin strip.",
+    "Arched image frame: border-radius: 50% 50% 0 0 / 30% 30% 0 0;",
+    "Gold text: background: var(--deco-gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent;",
+    "Keep layouts centred and mirror-symmetric with justify-items: center."
+  ],
+  "checklist": {
+    "en": [
+      "Composition is symmetrical around a central axis",
+      "At least one Deco motif (sunburst, fan, chevron, stepped edge) is present",
+      "Metallic accent is a single colour family",
+      "Display face is used only for headings",
+      "Gold on dark and dark on cream pass contrast for any text",
+      "Gradient text has a solid colour fallback"
+    ],
+    "es": [
+      "La composición es simétrica respecto a un eje central",
+      "Hay al menos un motivo déco (rayos, abanico, cheurón, borde escalonado)",
+      "El acento metálico es de una sola familia de color",
+      "La tipografía de exhibición solo se usa en titulares",
+      "El dorado sobre oscuro y el oscuro sobre crema cumplen el contraste en cualquier texto",
+      "El texto con degradado tiene un color sólido de respaldo"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "CSS gradients (conic, repeating-linear) cover sunbursts and chevrons; SVG is better for fans and corner ornaments. Web fonts for display faces add weight: subset them.",
+      "es": "Los degradados CSS (cónico, lineal repetido) cubren rayos y cheurones; SVG es mejor para abanicos y adornos de esquina. Las fuentes de exhibición añaden peso: usa subconjuntos."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": "Thin display faces with wide tracking lose legibility at small sizes; mid-tone gold on cream often fails contrast. Gradient-clipped text needs a solid fallback and must stay readable in forced-colors mode."
+  },
+  "prompt": {
+    "en": "Design this page in an Art Deco style. Use a deep midnight or emerald background with a single gold accent for frame lines, icons and headings. Centre the layout on a strong vertical axis and mirror it. Frame key panels with thin double gold borders and stepped corners, and add one or two Deco motifs such as a sunburst behind the hero or a chevron band between sections, all in CSS or inline SVG. Set headings in a geometric Deco display face in capitals with wide tracking, and body text in a quiet, readable serif or sans. Keep motion slow and subtle, honour prefers-reduced-motion, and check that all text meets WCAG AA contrast.",
+    "es": "Diseña esta página con estilo art déco. Usa un fondo azul medianoche o esmeralda con un único acento dorado para filetes, iconos y titulares. Centra la composición en un eje vertical fuerte y hazla simétrica. Enmarca los paneles clave con bordes dorados finos de doble línea y esquinas escalonadas, y añade uno o dos motivos déco, como rayos de sol tras la portada o una banda de cheurones entre secciones, todo en CSS o SVG en línea. Compón los titulares en una tipografía de exhibición geométrica déco, en mayúsculas y con espaciado amplio, y el texto en una serif o sans discreta y legible. Mantén el movimiento lento y sutil, respeta prefers-reduced-motion y comprueba que todo el texto cumple el contraste WCAG AA."
+  },
+  "examples": [
+    {
+      "title": "Empire State Building (esbnyc.com)",
+      "url": "https://www.esbnyc.com/",
+      "type": "site",
+      "note": "Production site; Deco cues are light today: cream ticket cards, black condensed caps, stacked serif wordmark and gold-outlined buttons over a photo hero. The 2020 Blue Fountain Media redesign used Art Deco elements in backgrounds, calls to action, icons and maps (WebdesignerDepot interview); the full treatment was not seen on 2026-11-04, so it has probably been redesigned since.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "daisyUI UI trends: Art Deco admin demo ('Crown Theatre')",
+      "url": "https://trends.daisyui.com/art-deco/admin/demo/",
+      "type": "site",
+      "note": "Demo, not production. Midnight navy dashboard with Deco serif capitals ('A SEASON IN THE SPOTLIGHT'), gold-toned imagery and thin frame lines. No open license shown on the trends site.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["bauhaus", "skeuomorphism"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Art Deco – Art Term (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/a/art-deco",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "An introduction to Art Deco (V&A)",
+      "url": "https://www.vam.ac.uk/articles/an-introduction-to-art-deco",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Interview: Redesigning the Empire State Building's Website (WebdesignerDepot, 2020)",
+      "url": "https://webdesignerdepot.com/interview-redesigning-the-empire-state-buildings-website",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "The ERA Premium Residential Quarter Website Case Study (Vide Infra, 2026)",
+      "url": "https://videinfra.com/blog/era-premium-real-estate-website-case-study",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Case study applying Art Deco to a real-estate site; no live URL found, so not listed as an example."
+    },
+    {
+      "title": "Art Deco UI Design Style (daisyUI UI design trends)",
+      "url": "https://trends.daisyui.com/trend/art-deco/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Art déco (FundéuRAE recommendation)",
+      "url": "https://www.fundeu.es/recomendacion/art-deco/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Art déco, escritura adecuada (Fundéu Guzmán Ariza, via Acento)",
+      "url": "https://acento.com.do/cultura/art-deco-escritura-adecuada-9029742.html",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A census and notes plus a new example check on 2026-11-04. Spanish text is a draft."
+  },
+  "status": "draft"
+}

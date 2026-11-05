@@ -1,103 +1,163 @@
 {
   "slug": "skeuomorphism",
   "name": {
-    "en": "Skeuomorphism"
+    "en": "Skeuomorphism",
+    "es": "esqueumorfismo"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["skeuomorphic design", "realism", "realistic UI"],
+    "es": ["esqueuomorfismo", "skeumorfismo", "skeuomorfismo"]
   },
-  "kinds": [
-    "visual-style"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["realistic", "texture", "tactile", "3d", "retro", "2010s", "hardware", "metaphor"],
   "summary": {
-    "en": "Skeuomorphism: Realistic, texture, depth, 3D appearance, real-world metaphors, shadows."
+    "en": "Interfaces that imitate real objects and materials, such as leather, wood, paper, brushed metal, knobs and switches, with textures, highlights and shadows, so people can use what they already know about the physical thing.",
+    "es": "Interfaces que imitan objetos y materiales reales, como cuero, madera, papel, metal cepillado, perillas e interruptores, con texturas, brillos y sombras, para que la gente aproveche lo que ya sabe del objeto físico."
   },
   "traits": {
     "en": [
-      "Realistic",
-      "texture",
-      "depth",
-      "3D appearance",
-      "real-world metaphors",
-      "shadows",
-      "gradients",
-      "tactile",
-      "detailed",
-      "material"
+      "Controls drawn as physical objects: knobs, toggle switches, sliders in grooves, gauges, speaker grilles",
+      "Material textures (leather, wood, paper, brushed or anodised metal, felt) rather than flat fills",
+      "One consistent light source: top highlights, bevels, cast and inner shadows",
+      "Real-world metaphors for structure: bookshelves, notepads, binders, device bodies",
+      "Small details that make the object believable: stitching, screws, labels, wear"
+    ],
+    "es": [
+      "Controles dibujados como objetos físicos: perillas, interruptores, deslizadores en ranuras, indicadores, rejillas de altavoz",
+      "Texturas de materiales (cuero, madera, papel, metal cepillado o anodizado, fieltro) en lugar de rellenos planos",
+      "Una única fuente de luz coherente: brillos superiores, biseles, sombras proyectadas e interiores",
+      "Metáforas del mundo real para la estructura: estanterías, blocs de notas, carpetas, carcasas de aparatos",
+      "Pequeños detalles que hacen creíble el objeto: costuras, tornillos, etiquetas, desgaste"
     ]
   },
   "origin": {
-    "era": "2007-2012 iOS"
+    "era": "Early graphical interfaces; peaked in early-2010s mobile UI, before iOS 7 (2013)",
+    "notes": {
+      "en": "NN/g (2024) defines skeuomorphism as designing interfaces to resemble real-world counterparts and names a visual trend popular in the early 2010s, with examples such as ereader bookshelves and a leather-bound notepad; macOS folder and document icons survive. The census also records NN/g as dating the trend to the early 2000s, which this pass did not re-confirm [unverified], so year_start is omitted. Wikipedia says skeuomorphs appear in GUIs from the 1980s and that Apple moved away from them with iOS 7 at WWDC 2013. Neumorphism later revived a soft, monochrome slice of it. Spanish spelling is disputed: 'esqueumorfismo' (es.wikipedia title, chosen by Sergio), 'esqueuomorfismo' (Linearity ES, also in es.wikipedia), 'skeumorfismo' (KeepCoding), 'skeuomorfismo' (Elementor ES); no FundéuRAE ruling found."
+    }
   },
   "use_when": {
     "en": [
-      "Legacy apps",
-      "gaming",
-      "immersive storytelling",
-      "premium products",
-      "luxury",
-      "realistic simulations",
-      "education"
+      "Products whose value is a physical metaphor: synthesizers, audio tools, cameras, calculators, journals",
+      "Playful, nostalgic or premium showcase pages where tactility is the point",
+      "Single hero objects (a device, a control panel) within a simpler page",
+      "Teaching unfamiliar digital tools through a familiar physical model"
+    ],
+    "es": [
+      "Productos cuyo valor es una metáfora física: sintetizadores, herramientas de audio, cámaras, calculadoras, diarios",
+      "Páginas lúdicas, nostálgicas o de escaparate premium donde la tactilidad es lo importante",
+      "Objetos protagonistas únicos (un aparato, un panel de control) dentro de una página más sencilla",
+      "Enseñar herramientas digitales desconocidas mediante un modelo físico conocido"
     ]
   },
   "avoid_when": {
     "en": [
-      "Modern enterprise",
-      "critical accessibility",
-      "low-performance",
-      "web (use Flat/Modern)"
+      "Data-heavy or content-heavy products, where ornament clutters the screen",
+      "Metaphors that no longer match how the feature works (the tilt-to-choose problem NN/g describes)",
+      "Tight performance budgets, if textures are large images",
+      "Brands that want a current, neutral look"
+    ],
+    "es": [
+      "Productos cargados de datos o contenido, donde el adorno satura la pantalla",
+      "Metáforas que ya no corresponden con el funcionamiento (el problema de inclinar el móvil para elegir que describe NN/g)",
+      "Presupuestos de rendimiento ajustados, si las texturas son imágenes grandes",
+      "Marcas que buscan un aspecto actual y neutro"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Rich realistic: wood, leather, metal colors, detailed gradients (8-12 stops), metallic effects. Secondary: Realistic lighting gradients, shadow variations (30-50% darker), texture overlays, material colors."
+      "en": "Colours come from the material being imitated: warm browns and tans for leather and wood, cream for paper, greys and near-blacks for metal and plastic hardware, with small saturated accents for indicator lights and labels. Use gradients that follow one light direction, never flat fills.",
+      "es": "Los colores salen del material imitado: marrones cálidos y tostados para cuero y madera, crema para papel, grises y casi negros para metal y plástico, con pequeños acentos saturados en pilotos y etiquetas. Usa degradados que sigan una sola dirección de luz, nunca rellenos planos."
     },
     "swatches": []
   },
+  "typography": {
+    "guidance": {
+      "en": "Type that belongs on the object: engraved or embossed labels on hardware, handwriting or typewriter faces on paper, small condensed caps on panels. Text-shadow can imitate a stamped or engraved look; keep body text plain and readable.",
+      "es": "Tipografía propia del objeto: rótulos grabados o en relieve en aparatos, letra manuscrita o de máquina de escribir en papel, versalitas condensadas pequeñas en paneles. text-shadow puede imitar un grabado o estampado; mantén el texto corrido sencillo y legible."
+    }
+  },
   "motion": {
-    "en": "Realistic shadows (layers), depth (perspective), texture details (noise, grain), realistic animations (300-500ms)"
+    "en": "Physical: knobs rotate with the pointer, switches snap between positions, pages turn, buttons depress with a shadow change. Short (150-300ms) and with a clear end state, like a real mechanism. Respect prefers-reduced-motion.",
+    "es": "Física: las perillas giran con el puntero, los interruptores saltan entre posiciones, las páginas pasan, los botones se hunden con un cambio de sombra. Breve (150-300 ms) y con un estado final claro, como un mecanismo real. Respeta prefers-reduced-motion."
   },
   "tokens": {
-    "--gradient-stops": "8-12",
-    "--texture-overlay": "noise+grain",
-    "--shadow-layers": "3+",
-    "--animation-duration": "300-500ms",
-    "--depth-effect": "pronounced",
-    "--tactile": "true"
+    "--skeu-light-angle": "180deg",
+    "--skeu-metal": "linear-gradient(180deg, #f4f4f4 0%, #c9c9c9 48%, #a9a9a9 52%, #d8d8d8 100%)",
+    "--skeu-leather": "#6b4a32",
+    "--skeu-paper": "#f6f0e1",
+    "--skeu-panel": "#2b2d30",
+    "--skeu-bevel": "inset 0 1px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 rgba(0, 0, 0, 0.35)",
+    "--skeu-shadow": "0 2px 3px rgba(0, 0, 0, 0.4), 0 8px 16px rgba(0, 0, 0, 0.25)",
+    "--skeu-pressed": "inset 0 2px 4px rgba(0, 0, 0, 0.5)",
+    "--skeu-engrave": "0 1px 0 rgba(255, 255, 255, 0.4)",
+    "--skeu-indicator": "#ff5a36",
+    "--skeu-radius": "6px"
   },
   "css_hints": [
-    "background: complex gradient (8-12 stops)",
-    "box-shadow: realistic multi-layer",
-    "background-image: texture overlay (noise",
-    "grain)",
-    "filter: drop-shadow",
-    "transform: scale on press (300-500ms)"
+    "background: var(--skeu-metal); for a brushed-metal button or panel lit from above.",
+    "box-shadow: var(--skeu-bevel), var(--skeu-shadow);",
+    ".skeu-button:active { box-shadow: var(--skeu-pressed); transform: translateY(1px); }",
+    "Knob: border-radius: 50%; background: conic-gradient(from 0deg, #ddd, #888, #eee, #777, #ddd); plus a small indicator line rotated with transform: rotate(var(--value-angle));",
+    "Texture: layer a small tiled texture image or an SVG feTurbulence noise over the base colour with background-blend-mode: multiply;",
+    "Engraved label: color: #4a4a4a; text-shadow: var(--skeu-engrave);",
+    "Keep every highlight on the top edge and every shadow below, so the light source stays consistent.",
+    "Prefer CSS gradients and SVG noise over large photographic textures to keep pages light."
   ],
   "checklist": {
     "en": [
-      "Realistic textures applied",
-      "Complex gradients 8-12 stops",
-      "Multi-layer shadows",
-      "Texture overlays present",
-      "Tactile animations smooth",
-      "Depth effect pronounced"
+      "Every control reads as a recognisable physical object",
+      "One light direction for all highlights and shadows",
+      "Materials have texture or gradient, not flat fills",
+      "Pressed and active states change shadow like a real button",
+      "Labels stay legible against textures (4.5:1)",
+      "Textures are light enough not to slow the page"
+    ],
+    "es": [
+      "Cada control se reconoce como un objeto físico",
+      "Una única dirección de luz para todos los brillos y sombras",
+      "Los materiales tienen textura o degradado, no rellenos planos",
+      "Los estados pulsado y activo cambian la sombra como un botón real",
+      "Las etiquetas se leen sobre las texturas (4.5:1)",
+      "Las texturas son lo bastante ligeras para no ralentizar la página"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS gradients (linear and conic), layered box-shadows, text-shadow and blend modes cover most hardware looks; SVG feTurbulence gives noise and grain without images. Photographic textures and 3D renders give the richest results at a higher weight.",
+      "es": "Los degradados CSS (lineales y cónicos), las box-shadow en capas, text-shadow y los modos de fusión cubren la mayoría de aspectos de hardware; feTurbulence de SVG da ruido y grano sin imágenes. Las texturas fotográficas y los renders 3D dan el resultado más rico con más peso."
+    }
   },
   "ratings": {
     "complexity": "high",
-    "performance": "heavy",
-    "notes": "Source values: performance '❌ Poor', accessibility '⚠ Textures reduce readability', mobile '✗ Low'."
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": "Many gradients, shadows and textures per control take effort to draw and can weigh a page down if textures are images. NN/g notes heavy ornament clutters screens; text on textures needs contrast checks."
   },
   "prompt": {
-    "en": "Design a realistic, textured interface with 3D depth, real-world metaphors (leather, wood, metal), complex gradients (8-12 stops), realistic shadows, grain/texture overlays, tactile press animations. Perfect for premium/luxury products."
+    "en": "Design the interface in skeuomorphic style, as a believable physical device. Build the main panel as dark anodised metal or plastic with a top highlight and a soft cast shadow, and draw controls as real objects: knobs with an indicator line that rotate, toggle switches that snap, buttons that sink when pressed, a speaker grille and small engraved labels. Use one light source from above for every bevel and shadow, CSS gradients and subtle SVG noise for materials, and small orange or green indicator lights as accents. Keep body text plain and legible, and honour reduced motion.",
+    "es": "Diseña la interfaz en estilo esqueumórfico, como un aparato físico creíble. Construye el panel principal en metal anodizado o plástico oscuro con brillo superior y una sombra proyectada suave, y dibuja los controles como objetos reales: perillas con una línea indicadora que giran, interruptores que saltan, botones que se hunden al pulsarlos, una rejilla de altavoz y pequeños rótulos grabados. Usa una única luz desde arriba para todos los biseles y sombras, degradados CSS y un ruido SVG sutil para los materiales, y pequeños pilotos naranjas o verdes como acentos. Mantén el texto corrido sencillo y legible, y respeta el movimiento reducido."
   },
-  "examples": [],
-  "related": [
-    "flat-design",
-    "neumorphism"
+  "examples": [
+    {
+      "title": "Arrow Dynamics, interactive animation library for Framer",
+      "url": "https://arrowdynamics.dev/",
+      "type": "site",
+      "note": "After a loading screen, the hero is a dark hardware console: rows of knobs, a speaker grille, a status bar with battery readout and a side gauge with a needle, all with textured surfaces and shadows. Found through One Page Love's skeuomorphism tag.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Skeuomorphism (NN/g, Megan Chan)",
+      "url": "https://www.nngroup.com/articles/skeuomorphism/",
+      "type": "article",
+      "note": "Illustrated explainer of the early-2010s trend: ereader bookshelves, a leather-bound notepad app and surviving macOS icons, with the usability trade-offs.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["flat-design", "neumorphism", "claymorphism", "liquid-glass", "y2k", "grain-noise-texture"],
   "derived_from": [],
   "sources": [
     {
@@ -106,12 +166,55 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Skeuomorphism (NN/g, Megan Chan, 2024-03-15)",
+      "url": "https://www.nngroup.com/articles/skeuomorphism/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Skeuomorphism websites (One Page Love tag)",
+      "url": "https://onepagelove.com/tag/skeuomorphism",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": "Curated gallery used to find live examples."
+    },
+    {
+      "title": "¿Qué es el skeuomorfismo en el diseño de experiencia de usuario? (Elementor, Bianca Belman-Adams, 2021-11-08)",
+      "url": "https://elementor.com/blog/es/que-es-el-skeuomorfismo-en-el-diseno-de-experiencia-de-usuario/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Glosario E (Linearity ES academy)",
+      "url": "https://www.linearity.io/es/academy/glosario/e",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "¿Qué es el skeumorfismo? (KeepCoding)",
+      "url": "https://keepcoding.io/blog/que-es-skeumorfismo/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Skeuomorph - Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Skeuomorph",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Esqueumorfismo - Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Esqueumorfismo",
+      "type": "other",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints."
   },
   "status": "draft"
 }

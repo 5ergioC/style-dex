@@ -1,107 +1,203 @@
 {
   "slug": "y2k",
   "name": {
-    "en": "Y2K Aesthetic"
+    "en": "Y2K Aesthetic",
+    "es": "Estética Y2K"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": [
+      "Y2K",
+      "Y2K style",
+      "Y2K web design",
+      "Neo-Y2K",
+      "Y2K revival"
+    ],
+    "es": [
+      "Y2K",
+      "estilo Y2K",
+      "Neo-Y2K"
+    ]
   },
   "kinds": [
     "visual-style"
   ],
-  "tags": [],
+  "tags": [
+    "retro",
+    "futuristic",
+    "chrome",
+    "glossy",
+    "playful",
+    "1990s",
+    "2000s",
+    "nostalgic",
+    "gen-z"
+  ],
   "summary": {
-    "en": "Y2K Aesthetic: Neon pink, chrome, metallic, bubblegum, iridescent, glossy."
+    "en": "The techno-optimist look of the turn of the millennium: chrome and silver surfaces, translucent candy-coloured plastics, glossy bubble buttons and blobby forms tied to the hopes and fears around the year 2000. Since the late 2010s it has come back as Neo-Y2K, with brighter colours and liquid chrome shapes.",
+    "es": "El aspecto tecno-optimista del cambio de milenio: superficies cromadas y plateadas, plásticos translúcidos de colores caramelo, botones de burbuja brillantes y formas blandas ligadas a las esperanzas y miedos en torno al año 2000. Desde finales de los 2010 ha vuelto como Neo-Y2K, con colores más vivos y formas de cromo líquido."
   },
   "traits": {
     "en": [
-      "Neon pink",
-      "chrome",
-      "metallic",
-      "bubblegum",
-      "iridescent",
-      "glossy",
-      "retro-futurism",
-      "2000s",
-      "futuristic nostalgia"
+      "Chrome, silver and metallic gradients on type, icons and borders",
+      "Glossy pill and bubble buttons with a hard highlight across the top half",
+      "Translucent, candy-coloured plastic surfaces and frosted panels",
+      "Blobby, inflated or liquid shapes and wraparound curves",
+      "Electric blue, ice blue, hot pink, lime and silver colour accents on white or pale backgrounds",
+      "Sparkles, stars, lens flares and orbit lines as decoration",
+      "Rounded futuristic or pixel display type; bubble lettering"
+    ],
+    "es": [
+      "Cromo, plata y degradados metálicos en tipografía, iconos y bordes",
+      "Botones de píldora y burbuja brillantes con un reflejo marcado en la mitad superior",
+      "Superficies de plástico translúcido de colores caramelo y paneles esmerilados",
+      "Formas blandas, infladas o líquidas y curvas envolventes",
+      "Acentos azul eléctrico, azul hielo, rosa intenso, lima y plata sobre fondos blancos o pálidos",
+      "Destellos, estrellas, lens flares y órbitas como decoración",
+      "Tipografía display redondeada, futurista o pixelada; letras de burbuja"
     ]
   },
   "origin": {
-    "era": "Y2K 2000s"
+    "era": "Late 1990s to early 2000s; revival (Neo-Y2K) from the late 2010s",
+    "notes": {
+      "en": "Dates are disputed. CARI's Y2K Aesthetic page gives 'Early 1990s - Late 1990s' and names the style after the Y2K bug; Wikipedia and popular usage extend it into the 2000s; daisyUI UI Trends says mid-1990s to about 2001 as a source style. Webflow's guide places Y2K web design in late-1990s to early-2000s internet culture. CARI's Neo-Y2K page describes a revival from the late 2010s. McBling (CARI: about 2000-2008) is often mislabelled as Y2K and is kept apart. No single start year, so year_start is omitted. The Spanish name is unsourced (draft); es.wikipedia has no 'Estética Y2K' page."
+    }
   },
   "use_when": {
     "en": [
-      "Fashion brands",
-      "music platforms",
-      "Gen Z brands",
-      "nostalgia marketing",
-      "entertainment",
-      "youth-focused"
+      "Fashion, beauty, music and youth brands",
+      "Campaigns built on early-2000s nostalgia",
+      "Social, creator and entertainment products aimed at Gen Z",
+      "Merch and launch microsites that can be loud and playful"
+    ],
+    "es": [
+      "Marcas de moda, belleza, música y juveniles",
+      "Campañas basadas en la nostalgia de principios de los 2000",
+      "Productos sociales, de creadores y de entretenimiento para la generación Z",
+      "Merch y micrositios de lanzamiento que pueden ser ruidosos y lúdicos"
     ]
   },
   "avoid_when": {
     "en": [
-      "B2B enterprise",
-      "healthcare",
-      "finance",
-      "conservative industries",
-      "elderly users"
+      "B2B, finance, healthcare and other trust-first products",
+      "Dense data interfaces where gloss and sparkle distract",
+      "Brands that need to look timeless rather than nostalgic",
+      "When every element would get chrome; use it as an accent"
+    ],
+    "es": [
+      "B2B, finanzas, salud y otros productos donde prima la confianza",
+      "Interfaces densas de datos donde el brillo y los destellos distraen",
+      "Marcas que deben parecer atemporales y no nostálgicas",
+      "Cuando todo llevaría cromo; úsalo como acento"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: #FF69B4 (Hot Pink), #00FFFF (Cyan), #C0C0C0 (Silver), #9400D3 (Purple). Secondary: Metallic gradients, glossy overlays, iridescent effects, chrome textures."
+      "en": "Bright, synthetic colours on white, ice-blue or silver bases: electric or ice blue, hot pink, lime and violet, with silver and chrome gradients as the signature. Pair loud colours with neutral text and give them room; chrome text is decoration, never body copy.",
+      "es": "Colores brillantes y sintéticos sobre bases blancas, azul hielo o plata: azul eléctrico o hielo, rosa intenso, lima y violeta, con degradados de plata y cromo como sello. Combina los colores fuertes con texto neutro y dales aire; el texto cromado es decoración, nunca texto de cuerpo."
     },
     "swatches": [
-      "#00FFFF",
-      "#9400D3",
       "#C0C0C0",
-      "#FF69B4"
+      "#8FE3FF",
+      "#FF69B4",
+      "#B4FF39",
+      "#9400D3"
     ]
   },
+  "typography": {
+    "guidance": {
+      "en": "A rounded, extended or techno display face for headlines, sometimes with a chrome gradient clipped to the letters; pixel fonts for small labels or badges. Keep body text in a clean modern sans so the page stays readable.",
+      "es": "Una display redondeada, extendida o techno para titulares, a veces con un degradado cromado recortado a las letras; fuentes pixeladas para etiquetas o insignias pequeñas. Deja el cuerpo en una sans moderna y limpia para que la página siga siendo legible."
+    }
+  },
   "motion": {
-    "en": "linear-gradient metallic, glossy buttons, 3D chrome effects, glow animations, bubble shapes"
+    "en": "Bouncy and shiny: a highlight that sweeps across chrome or glossy buttons, sparkles that twinkle, gentle float on blobs, springy hover scale. Keep loops short or on hover, and switch them off under prefers-reduced-motion.",
+    "es": "Elástico y brillante: un reflejo que recorre el cromo o los botones brillantes, destellos que titilan, flotación suave en las formas blandas, escala con rebote al pasar el cursor. Mantén los bucles cortos o solo al pasar el cursor, y desactívalos con prefers-reduced-motion."
   },
   "tokens": {
-    "--neon-pink": "#FF69B4",
-    "--neon-cyan": "#00FFFF",
-    "--chrome-silver": "#C0C0C0",
-    "--glossy-gradient": "linear-gradient(180deg, white 0%, transparent 50%)",
-    "--glow-blur": "10px"
+    "--y2k-bg": "#f4fbff",
+    "--y2k-ink": "#1a1f3a",
+    "--y2k-ice": "#8fe3ff",
+    "--y2k-pink": "#ff69b4",
+    "--y2k-lime": "#b4ff39",
+    "--y2k-violet": "#9400d3",
+    "--y2k-chrome": "linear-gradient(180deg, #ffffff 0%, #c0c0c0 45%, #6e7480 50%, #dfe3e8 75%, #ffffff 100%)",
+    "--y2k-gloss": "linear-gradient(180deg, rgb(255 255 255 / 0.8) 0%, rgb(255 255 255 / 0.15) 50%, rgb(255 255 255 / 0) 51%)",
+    "--y2k-radius-pill": "999px",
+    "--y2k-glow": "0 0 12px rgb(143 227 255 / 0.8)"
   },
   "css_hints": [
-    "background: linear-gradient(135deg",
-    "#FF69B4",
-    "#00FFFF)",
-    "filter: drop-shadow for glow",
-    "border-radius: 50% for bubbles",
-    "metallic gradients (silver/chrome)",
-    "text-shadow: neon glow",
-    "::before for sparkles"
+    "Chrome text: background: var(--y2k-chrome); -webkit-background-clip: text; background-clip: text; color: transparent;",
+    "Glossy pill button: border-radius: var(--y2k-radius-pill); background: var(--y2k-gloss), linear-gradient(180deg, var(--y2k-ice), #3a8bd8);",
+    "box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -2px 4px rgb(0 0 0 / 0.2), 0 2px 6px rgb(0 0 0 / 0.2);",
+    "filter: drop-shadow(var(--y2k-glow)); on icons and stickers",
+    "Blobs: border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; with a radial-gradient highlight",
+    "Translucent plastic panel: background: rgb(143 227 255 / 0.35); backdrop-filter: blur(8px); border: 1px solid rgb(255 255 255 / 0.6);",
+    "Sparkles: small four-point star SVGs placed with ::before and ::after, scaled on a slow keyframe loop",
+    "Highlight sweep: a moving linear-gradient on background-position across chrome text, run on hover only",
+    "@media (prefers-reduced-motion: reduce) { .sparkle, .sweep { animation: none; } }"
   ],
   "checklist": {
     "en": [
-      "Neon colors balanced",
-      "Chrome effects visible",
-      "Glossy buttons styled",
-      "Bubble shapes decorative",
-      "Sparkle animations",
-      "Retro fonts loaded"
+      "Chrome or metallic gradient appears on at least one headline, logo or border",
+      "Buttons are glossy pills with a visible top highlight",
+      "Palette uses bright synthetic colours with neutral text",
+      "Chrome text is used only at display sizes",
+      "Text contrast passes WCAG AA on gradients and translucent panels",
+      "Sparkles and shine are accents, not everywhere",
+      "Animations pause under prefers-reduced-motion"
+    ],
+    "es": [
+      "Hay un degradado cromado o metálico en al menos un titular, logotipo o borde",
+      "Los botones son píldoras brillantes con un reflejo superior visible",
+      "La paleta usa colores sintéticos brillantes con texto neutro",
+      "El texto cromado solo se usa en tamaños display",
+      "El contraste del texto cumple WCAG AA sobre degradados y paneles translúcidos",
+      "Destellos y brillos son acentos, no están en todas partes",
+      "Las animaciones se pausan con prefers-reduced-motion"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS only: layered linear and radial gradients, background-clip: text for chrome type, inset box-shadows for gloss, backdrop-filter for translucent plastic. For true liquid chrome shapes see the liquid-metal entry (WebGL).",
+      "es": "Solo CSS: degradados lineales y radiales superpuestos, background-clip: text para el cromo en tipografía, box-shadow interior para el brillo, backdrop-filter para el plástico translúcido. Para formas de cromo líquido reales, ver la entrada liquid-metal (WebGL)."
+    }
   },
   "ratings": {
     "complexity": "medium",
     "performance": "good",
-    "notes": "Source values: performance '⚠ Good', accessibility '⚠ Check contrast', mobile '✓ Good'."
+    "accessibility": "needs-care",
+    "notes": "Gradients and shadows are cheap; many backdrop-filter panels or looping sparkles cost more. Chrome and pastel-on-white text often fails contrast, and gradient-clipped text must keep a solid fallback colour; honour prefers-reduced-motion for shine and sparkle loops. Seed dataset values: performance 'Good', accessibility 'Check contrast'."
   },
   "prompt": {
-    "en": "Design a Y2K aesthetic interface. Use: neon pink/cyan colors, chrome/metallic textures, bubblegum gradients, glossy buttons, iridescent effects, 2000s futurism, star/sparkle decorations, bubble shapes, tech-optimistic vibe."
+    "en": "Restyle this page with a Y2K aesthetic. Use a white or ice-blue base with bright accents (ice blue, hot pink, lime) and silver chrome as the signature: a chrome gradient clipped to the main headline and logo, glossy pill buttons with a hard highlight on the top half, a few translucent plastic panels, and soft blob shapes behind the hero. Add small sparkles and star shapes as accents only. Use a rounded futuristic display face for headings and a clean sans for body text. Keep body text at WCAG AA contrast, use chrome only at display sizes, and stop sparkle and shine animations under prefers-reduced-motion.",
+    "es": "Rediseña esta página con estética Y2K. Usa una base blanca o azul hielo con acentos brillantes (azul hielo, rosa intenso, lima) y el cromo plateado como sello: un degradado cromado recortado al titular principal y al logotipo, botones de píldora brillantes con un reflejo marcado en la mitad superior, algunos paneles de plástico translúcido y formas blandas detrás del hero. Añade pequeños destellos y estrellas solo como acentos. Usa una display redondeada y futurista para títulos y una sans limpia para el cuerpo. Mantén el texto de cuerpo con contraste WCAG AA, usa el cromo solo en tamaños display y detén las animaciones de destellos y brillos con prefers-reduced-motion."
   },
-  "examples": [],
+  "examples": [
+    {
+      "title": "Vapor95 (online clothing store)",
+      "url": "https://vapor95.com/",
+      "type": "site",
+      "note": "Production store in a Neo-Y2K look: icy-blue hero with chrome 'VAPOR' lettering and four-point sparkles, and glossy pill category buttons whose CSS splits a white highlight across the top half over a light-blue gradient. The store calls itself 'Vaporwave & Aesthetic Clothing', so it also overlaps vaporwave.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Y2K admin panel demo (daisyUI UI Trends)",
+      "url": "https://trends.daisyui.com/y2k/admin/demo/",
+      "type": "site",
+      "note": "Catalog demo, not a production site: ice-blue rounded panels, a hot-pink pill button, an iridescent CD image and a rounded techno display face. Trend page: https://trends.daisyui.com/trend/y2k/. No license stated on the page.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
+  ],
   "related": [
     "vaporwave",
-    "cyberpunk-ui"
+    "cyberpunk-ui",
+    "liquid-metal",
+    "memphis-design",
+    "skeuomorphism",
+    "glassmorphism"
   ],
   "derived_from": [],
   "sources": [
@@ -111,12 +207,47 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Y2K Aesthetic (CARI)",
+      "url": "https://cari.institute/aesthetics/y2k-aesthetic",
+      "type": "dataset",
+      "accessed_at": "2026-11-04",
+      "note": "Period 'Early 1990s - Late 1990s'; named after the Y2K bug; motifs include shiny clothing, silver and gradients, blobby electronics. Images are for reference only, not reuse."
+    },
+    {
+      "title": "Neo-Y2K (CARI)",
+      "url": "https://cari.institute/aesthetics/neo-y2k",
+      "type": "dataset",
+      "accessed_at": "2026-11-04",
+      "note": "Revival 'Late 2010s - present' (from the census; not re-opened in Phase B)."
+    },
+    {
+      "title": "Y2K aesthetic for web design projects: Everything you need to know (Webflow Team)",
+      "url": "https://webflow.com/blog/y2k-aesthetic",
+      "type": "article",
+      "license": "proprietary",
+      "accessed_at": "2026-11-04",
+      "note": "Defines Y2K web design (late 1990s to early 2000s internet culture; high-gloss UI, chunky and pixel type, bubbles and blobs, metallics and neon glows) and lists live examples."
+    },
+    {
+      "title": "Y2K UI design style (daisyUI UI Trends)",
+      "url": "https://trends.daisyui.com/trend/y2k/",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": "Design catalog: chrome gradients, translucent plastic, bubble lettering, lens flares; period mid-1990s to about 2001 with a revival from the late 2010s."
+    },
+    {
+      "title": "Y2K aesthetic (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Y2K_aesthetic",
+      "type": "other",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): sources, examples, Spanish drafts, tokens and CSS hints."
   },
   "status": "draft"
 }

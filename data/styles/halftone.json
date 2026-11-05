@@ -1,0 +1,203 @@
+{
+  "slug": "halftone",
+  "name": {
+    "en": "Halftone",
+    "es": "semitono"
+  },
+  "aliases": {
+    "en": ["Ben-Day dots", "Benday dots", "halftone comic book", "comic dots", "dot screen"],
+    "es": ["puntos benday", "trama de semitonos", "puntos Ben-Day"]
+  },
+  "kinds": ["technique", "effect"],
+  "tags": ["print", "retro", "comic", "dots", "pattern", "css", "webgl", "bold"],
+  "summary": {
+    "en": "Tone and image rendered as a grid of dots whose size changes with lightness, borrowed from newspaper and comic printing. On the web it is built with repeating radial gradients, masks and blend modes, or with a shader that samples an image and draws one dot per cell.",
+    "es": "Tono e imagen dibujados como una retícula de puntos cuyo tamaño cambia con la luminosidad, tomada de la impresión de periódicos y cómics. En la web se construye con gradientes radiales repetidos, máscaras y modos de fusión, o con un shader que muestrea una imagen y dibuja un punto por celda."
+  },
+  "traits": {
+    "en": [
+      "Regular grid of round dots, often at an angle",
+      "Dot size grows in dark areas and shrinks in light areas",
+      "One or two flat ink colours on a paper-like ground",
+      "Comic and pop-print associations (Ben-Day fills)",
+      "Works as a fill, a fade between sections, or an image treatment",
+      "Crisp, high-contrast edges"
+    ],
+    "es": [
+      "Retícula regular de puntos redondos, a menudo inclinada",
+      "El punto crece en las zonas oscuras y se encoge en las claras",
+      "Una o dos tintas planas sobre un fondo tipo papel",
+      "Asociación con el cómic y el pop (rellenos Ben-Day)",
+      "Sirve como relleno, como transición entre secciones o como tratamiento de imagen",
+      "Bordes nítidos y de alto contraste"
+    ]
+  },
+  "origin": {
+    "era": "Late 19th-century commercial printing; CSS recreations documented from 2022",
+    "place": "Europe and the United States",
+    "year_start": 1879,
+    "notes": {
+      "en": "1879 is the date daisyUI gives for Benjamin Day's related line-and-dot methods, not for halftone screening as a whole; it is a secondary source and no museum page for the date was opened. Halftone dots vary in size to render tone, while Ben-Day dots are uniform comic fills; web usage blurs the two, so they share one entry. 'puntos benday' is sourced (Museo Thyssen, Lichtenstein page); 'semitono' and 'trama de semitonos' are unsourced Spanish drafts. The dithering technique also lists 'halftone' as an alias."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Editorial, music, comic or event sites that want a printed, graphic feel",
+      "Hero images or portraits that need a strong, recognisable treatment",
+      "Section backgrounds and fades that should feel textured but stay flat",
+      "Brands with a retro or pop-art direction"
+    ],
+    "es": [
+      "Sitios editoriales, de música, cómic o eventos que buscan un aire gráfico e impreso",
+      "Imágenes de cabecera o retratos que necesitan un tratamiento fuerte y reconocible",
+      "Fondos y transiciones de sección con textura pero planos",
+      "Marcas con dirección retro o pop art"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind body text: dot fields hurt legibility and contrast",
+      "Product photos where true colour and detail matter",
+      "Interfaces that must feel calm, clinical or very minimal",
+      "Small dot sizes on screens where they cause moiré"
+    ],
+    "es": [
+      "Detrás del texto corrido: los puntos reducen la legibilidad y el contraste",
+      "Fotos de producto donde importan el color real y el detalle",
+      "Interfaces que deben sentirse sobrias, clínicas o muy minimalistas",
+      "Puntos muy pequeños en pantallas donde producen moiré"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "One dark ink (black, deep blue or red) on an off-white paper tone is the classic. For pop and comic work use process-like primaries (cyan, magenta, yellow, red) at full saturation with black outlines. Keep the ground light so dots read as ink, or invert to light dots on a dark ground for a screen look.",
+      "es": "Lo clásico es una tinta oscura (negro, azul profundo o rojo) sobre un tono papel. Para pop y cómic, primarios tipo cuatricromía (cian, magenta, amarillo, rojo) a plena saturación con contornos negros. Mantén el fondo claro para que los puntos se lean como tinta, o invierte a puntos claros sobre fondo oscuro para un aire de pantalla."
+    },
+    "swatches": ["#111111", "#F4EFE6", "#E63946", "#1D6FD8", "#FFD23F"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Heavy condensed sans or comic-style display faces for headlines; plain, solid text for body copy, never set over the dot field. Halftone can also be applied to large display type itself, as long as the real text stays in the DOM.",
+      "es": "Sans condensadas y pesadas o rotulación tipo cómic para titulares; texto liso y sólido para el cuerpo, nunca sobre el campo de puntos. El semitono también puede aplicarse a tipografía grande de display, siempre que el texto real siga en el DOM."
+    }
+  },
+  "motion": {
+    "en": "Mostly static. Optional: dots that grow or shrink on hover or scroll, or a cursor-reactive shader. Draw the pattern once, at rest, under prefers-reduced-motion.",
+    "es": "Sobre todo estático. Opcional: puntos que crecen o se encogen al pasar el cursor o al hacer scroll, o un shader que reacciona al cursor. Con prefers-reduced-motion, dibuja el patrón una vez y en reposo."
+  },
+  "tokens": {
+    "--halftone-ink": "#111111",
+    "--halftone-paper": "#f4efe6",
+    "--halftone-dot-spacing": "10px",
+    "--halftone-dot-radius": "3px",
+    "--halftone-angle": "45deg",
+    "--halftone-fade": "linear-gradient(to bottom, #000, transparent)"
+  },
+  "css_hints": [
+    "background-image: radial-gradient(circle, var(--halftone-ink) var(--halftone-dot-radius), transparent calc(var(--halftone-dot-radius) + 0.5px));",
+    "background-size: var(--halftone-dot-spacing) var(--halftone-dot-spacing);",
+    "mask-image: var(--halftone-fade); /* dots appear to shrink as the mask fades */",
+    "filter: contrast(20); /* on a blurred dot layer, sharpens soft gradient dots into crisp halftone */",
+    "mix-blend-mode: multiply; /* lets dots sit on a coloured or photographic ground */",
+    "transform: rotate(var(--halftone-angle)) on an oversized pseudo-element for an angled screen",
+    "Keep text in the DOM above the pattern; never bake headings into the dot image"
+  ],
+  "checklist": {
+    "en": [
+      "Dot grid uses one spacing and one angle throughout",
+      "Dot size varies with tone (or is uniform for Ben-Day fills, on purpose)",
+      "No body text sits on top of the dot field",
+      "Text contrast measured against the darkest dot area, at least 4.5:1",
+      "Pattern checked on a high-DPI and a standard screen for moiré",
+      "Static fallback when the effect is a shader or WebGL"
+    ],
+    "es": [
+      "La retícula usa un solo espaciado y un solo ángulo",
+      "El tamaño del punto varía con el tono (o es uniforme a propósito, para rellenos Ben-Day)",
+      "Ningún texto corrido queda sobre el campo de puntos",
+      "Contraste del texto medido contra la zona de puntos más oscura, al menos 4.5:1",
+      "Patrón revisado en pantalla de alta densidad y en una normal para evitar moiré",
+      "Versión estática cuando el efecto es un shader o WebGL"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      { "name": "Interfaz-Studio/halftone (WebGL2 halftone engine)", "url": "https://github.com/Interfaz-Studio/halftone", "license": "MIT" }
+    ],
+    "notes": {
+      "en": "Pure CSS covers fills and fades (radial-gradient, mask-image, filter: contrast, blend modes; Michelle Barker's css-irl article recreates Ana Tudor's patterns this way). Image halftoning or animated dots need canvas or a fragment shader. The Interfaz-Studio repo was created 2026-10-15 and has no stars yet; treat it as new.",
+      "es": "CSS puro resuelve rellenos y transiciones (radial-gradient, mask-image, filter: contrast, modos de fusión; el artículo de Michelle Barker en css-irl recrea así los patrones de Ana Tudor). Para semitonar imágenes o animar los puntos hace falta canvas o un fragment shader. El repositorio de Interfaz-Studio se creó el 2026-10-15 y aún no tiene estrellas; trátalo como nuevo."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": "CSS gradients are cheap; shader versions cost a WebGL context. Dot fields reduce text contrast and fine patterns can shimmer; keep text off the pattern and honour prefers-reduced-motion for animated dots."
+  },
+  "prompt": {
+    "en": "Style this page with a halftone print look. Build dot patterns in CSS with a repeating radial-gradient on a 10px grid, one dark ink on an off-white paper tone, and fade the dots from large to small with a mask so sections blend like a printed screen. Treat the hero portrait as a halftone image. Use a heavy condensed sans for headlines and keep all body text on solid backgrounds with at least 4.5:1 contrast. Any dot animation must stop under prefers-reduced-motion.",
+    "es": "Dale a esta página un aire de semitono impreso. Construye los patrones de puntos en CSS con un radial-gradient repetido en una retícula de 10px, una tinta oscura sobre un tono papel, y haz que los puntos pasen de grandes a pequeños con una máscara para que las secciones se fundan como una trama impresa. Trata el retrato de la cabecera como imagen en semitono. Usa una sans condensada y pesada en los titulares y deja todo el texto corrido sobre fondos sólidos con contraste de al menos 4.5:1. Cualquier animación de puntos debe detenerse con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Muhammad Tanveer, developer portfolio",
+      "url": "https://muhammad-tanveer-dev.vercel.app/",
+      "type": "site",
+      "note": "Live personal site: the hero portrait and large headings are drawn as halftone dots in WebGL over real DOM text. The author describes the build in a DEV Community post ('Halftone type in WebGL, one draw call per headline'), including a static SVG fallback and a reduced-motion mode.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "CSS Halftone Patterns, Michelle Barker (CSS { In Real Life }, 2022-10-07)",
+      "url": "https://css-irl.info/css-halftone-patterns/",
+      "type": "article",
+      "note": "Tutorial, not production: recreates Ana Tudor's halftone patterns in vanilla CSS with radial gradients, masks, a contrast filter and blend modes. Linked CodePens were not opened (CodePen previews did not render).",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["pop-art", "risograph", "pointillism", "grain-noise-texture"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "CSS Halftone Patterns, Michelle Barker, CSS { In Real Life } (2022-10-07)",
+      "url": "https://css-irl.info/css-halftone-patterns/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Halftone Comic Book UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/halftone-comic-book/",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": "Secondary source for the 1879 Benjamin Day date and the late-19th-century print origin."
+    },
+    {
+      "title": "Roy Lichtenstein, Museo Nacional Thyssen-Bornemisza (es)",
+      "url": "https://www.museothyssen.org/coleccion/artistas/lichtenstein-roy",
+      "type": "museum",
+      "accessed_at": "2026-11-04",
+      "note": "Source for the Spanish term 'puntos benday'."
+    },
+    {
+      "title": "Retro Comic Book Art: Using Ben Day Dots in Web Design, Elegant Themes",
+      "url": "https://www.elegantthemes.com/blog/design/retro-comic-book-art-using-ben-day-dots-in-web-design",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Opened in Phase A, not re-opened in Phase B."
+    },
+    {
+      "title": "Halftone type in WebGL, one draw call per headline, Muhammad Tanveer (DEV Community)",
+      "url": "https://dev.to/tanveer_cs/halftone-type-in-webgl-one-draw-call-per-headline-1gjl",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A notes (art-movements-pop-print) plus examples opened on 2026-11-04."
+  },
+  "status": "draft"
+}

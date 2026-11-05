@@ -1,113 +1,161 @@
 {
   "slug": "brutalism",
   "name": {
-    "en": "Brutalism"
+    "en": "Web Brutalism",
+    "es": "Brutalismo web"
   },
   "aliases": {
-    "en": [],
-    "es": []
+    "en": ["brutalism", "brutalist web design", "brutalist websites"],
+    "es": ["brutalismo", "diseño web brutalista"]
   },
-  "kinds": [
-    "visual-style",
-    "art-movement"
-  ],
-  "tags": [],
+  "kinds": ["visual-style"],
+  "tags": ["raw", "anti-polish", "2010s", "html", "monospace", "experimental", "lightweight"],
   "summary": {
-    "en": "Brutalism: Raw, unpolished, stark, high contrast, plain text, default fonts."
+    "en": "A deliberately raw, unpolished web style: default-looking or monospace type, plain backgrounds, visible structure and little decoration, often hand-coded. Its best-known curator frames it as a reaction against the lightness and polish of mainstream web design.",
+    "es": "Un estilo web deliberadamente crudo y sin pulir: tipografía por defecto o monoespaciada, fondos lisos, estructura visible y poca decoración, a menudo escrito a mano. Su curador más conocido lo presenta como una reacción a la ligereza y el pulido del diseño web dominante."
   },
   "traits": {
     "en": [
-      "Raw",
-      "unpolished",
-      "stark",
-      "high contrast",
-      "plain text",
-      "default fonts",
-      "visible borders",
-      "asymmetric",
-      "anti-design"
+      "System, default serif or monospace fonts, often at browser-default sizes",
+      "Plain white or black backgrounds and raw HTML elements (blue underlined links, default buttons)",
+      "Visible structure: borders, rules and boxes instead of soft cards",
+      "No rounded corners, gradients or soft shadows",
+      "Either sparse and functional, or jarring: clashing type sizes, asymmetry, garish accent colours",
+      "Little or no imagery and very light pages"
+    ],
+    "es": [
+      "Fuentes del sistema, serif por defecto o monoespaciadas, a menudo en tamaños por defecto del navegador",
+      "Fondos lisos blancos o negros y elementos HTML en bruto (enlaces azules subrayados, botones por defecto)",
+      "Estructura visible: bordes, filetes y cajas en lugar de tarjetas suaves",
+      "Sin esquinas redondeadas, degradados ni sombras suaves",
+      "O bien escaso y funcional, o bien chocante: tamaños de letra que chocan, asimetría, colores de acento estridentes",
+      "Pocas o ninguna imagen y páginas muy ligeras"
     ]
   },
   "origin": {
-    "era": "1950s Brutalist"
+    "era": "Mid-2010s web (brutalistwebsites.com founded 2014; mainstream press 2016)",
+    "year_start": 2014,
+    "notes": {
+      "en": "The Washington Post (via Sun Journal, 2016): Pascal Deville founded brutalistwebsites.com in 2014 and the site went viral in 2016; Deville says brutalism is also about how a site is built, not only how it looks. LogRocket (2024) splits the style into a 'functional' type (bare HTML look) and a 'jarring' type (deliberate rule-breaking). The name borrows from architectural brutalism (béton brut), which is the namesake only. Anti-design is treated as a broader, older peer, linked by related rather than as a parent (Sergio, coverage.md answer 5)."
+    }
   },
   "use_when": {
     "en": [
-      "Design portfolios",
-      "artistic projects",
-      "counter-culture brands",
-      "editorial/media sites",
-      "tech blogs"
+      "Personal sites, artist and studio portfolios, zines and experimental projects",
+      "Brands that want to look independent, anti-corporate or 'alt'",
+      "Text-first tools and pages where speed and low maintenance matter",
+      "When the unconventional look is itself the message"
+    ],
+    "es": [
+      "Sitios personales, portafolios de artistas y estudios, fanzines y proyectos experimentales",
+      "Marcas que quieren parecer independientes, anticorporativas o 'alternativas'",
+      "Herramientas y páginas centradas en texto donde importan la velocidad y el poco mantenimiento",
+      "Cuando el aspecto poco convencional es en sí el mensaje"
     ]
   },
   "avoid_when": {
     "en": [
-      "Corporate environments",
-      "conservative industries",
-      "critical accessibility",
-      "customer-facing professional"
+      "E-commerce checkouts, banking, healthcare or any flow where trust and ease matter most",
+      "Broad audiences that expect familiar patterns",
+      "When the 'jarring' variant would hide the hierarchy or the user journey"
+    ],
+    "es": [
+      "Procesos de compra, banca, salud o cualquier flujo donde la confianza y la facilidad son lo primero",
+      "Audiencias amplias que esperan patrones conocidos",
+      "Cuando la variante 'chocante' ocultaría la jerarquía o el recorrido del usuario"
     ]
   },
   "palette": {
     "guidance": {
-      "en": "Primary: Primary: Red #FF0000, Blue #0000FF, Yellow #FFFF00, Black #000000, White #FFFFFF. Secondary: Limited: Neon Green #00FF00, Hot Pink #FF00FF, minimal secondary."
+      "en": "Default browser colours (black text, white page, blue links) or inverted terminal colours (light text on black). If an accent appears, it is a single loud, unblended colour used sparingly.",
+      "es": "Colores por defecto del navegador (texto negro, página blanca, enlaces azules) o colores de terminal invertidos (texto claro sobre negro). Si aparece un acento, es un único color estridente y sin matices, usado con moderación."
     },
-    "swatches": [
-      "#000000",
-      "#0000FF",
-      "#00FF00",
-      "#FF0000",
-      "#FF00FF",
-      "#FFFF00",
-      "#FFFFFF"
-    ]
+    "swatches": ["#000000", "#FFFFFF", "#0000EE"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Monospace, system or default serif fonts; often one font at one or two sizes. The jarring variant mixes oversized display type with tiny body text.",
+      "es": "Fuentes monoespaciadas, del sistema o serif por defecto; a menudo una sola fuente en uno o dos tamaños. La variante chocante mezcla tipografía gigante con texto de cuerpo diminuto."
+    }
   },
   "motion": {
-    "en": "No smooth transitions (instant), sharp corners (0px), bold typography (700+), visible grid, large blocks"
+    "en": "Mostly none: instant state changes, no easing. Where motion appears it is abrupt (hard cuts, blinking cursors, marquee-like scrolling) rather than smooth.",
+    "es": "Casi ninguno: cambios de estado instantáneos, sin suavizado. Si hay movimiento, es brusco (cortes secos, cursores que parpadean, desplazamientos tipo marquesina) en lugar de suave."
   },
   "tokens": {
-    "--border-radius": "0px",
-    "--transition-duration": "0s",
-    "--font-weight": "700-900",
-    "--colors": "primary only",
-    "--border-style": "visible",
-    "--grid-visible": "true"
+    "--brutal-bg": "#ffffff",
+    "--brutal-text": "#000000",
+    "--brutal-link": "#0000ee",
+    "--brutal-font": "ui-monospace, \"Courier New\", monospace",
+    "--brutal-border": "1px solid #000000",
+    "--brutal-radius": "0",
+    "--brutal-transition": "none"
   },
   "css_hints": [
-    "border-radius: 0px",
-    "transition: none or 0s",
-    "font-family: system-ui or monospace",
-    "font-weight: 700+",
-    "border: visible 2-4px",
-    "colors: #FF0000",
-    "#0000FF",
-    "#FFFF00",
-    "#000000",
-    "#FFFFFF"
+    "font-family: var(--brutal-font);",
+    "background: var(--brutal-bg); color: var(--brutal-text);",
+    "a { color: var(--brutal-link); text-decoration: underline; }",
+    "border-radius: 0;",
+    "box-shadow: none;",
+    "transition: none;",
+    "border: var(--brutal-border);",
+    "max-width: 70ch; for the functional variant, or no max-width at all for the jarring variant",
+    "Leave most elements unstyled so browser defaults show through"
   ],
   "checklist": {
     "en": [
-      "No border-radius (0px)",
-      "No transitions (instant)",
-      "Bold typography (700+)",
-      "Pure primary colors used",
-      "Visible grid/borders",
-      "Asymmetric layout intentional"
+      "Fonts are system, default or monospace",
+      "No rounded corners, gradients or soft shadows",
+      "Structure is visible (borders, rules, plain lists)",
+      "Links still look like links and focus outlines are kept",
+      "Text contrast passes WCAG AA, including any loud accent",
+      "Navigation and the main task stay findable despite the raw look"
+    ],
+    "es": [
+      "Las fuentes son del sistema, por defecto o monoespaciadas",
+      "Sin esquinas redondeadas, degradados ni sombras suaves",
+      "La estructura es visible (bordes, filetes, listas simples)",
+      "Los enlaces siguen pareciendo enlaces y se conservan los contornos de foco",
+      "El contraste del texto cumple WCAG AA, incluido cualquier acento estridente",
+      "La navegación y la tarea principal siguen siendo fáciles de encontrar pese al aspecto crudo"
     ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain HTML with little or no CSS; the less you override, the more brutalist it looks. Pages are usually tiny and fast.",
+      "es": "HTML simple con poco o ningún CSS; cuanto menos se sobrescribe, más brutalista se ve. Las páginas suelen ser muy ligeras y rápidas."
+    }
   },
   "ratings": {
     "complexity": "low",
     "performance": "excellent",
-    "accessibility": "aaa",
-    "notes": "Source values: performance '⚡ Excellent', accessibility '✓ WCAG AAA', mobile '◐ Medium'."
+    "accessibility": "needs-care",
+    "notes": "The functional variant keeps native HTML semantics and is very accessible; the jarring variant can lose hierarchy and contrast, which LogRocket flags as an exclusion risk."
   },
   "prompt": {
-    "en": "Create a brutalist design with raw, unpolished, stark aesthetic. Use pure primary colors (red, blue, yellow), black & white, no smooth transitions (instant), sharp corners, bold large typography, visible grid lines, default system fonts, intentional 'broken' design elements."
+    "en": "Build this page in web brutalist style: plain HTML look with a monospace or system font, black text on a white page, default blue underlined links, square boxes with thin black borders, no rounded corners, no gradients, no soft shadows and no transitions. Keep structure visible and decoration close to zero; if you add an accent, use one loud colour sparingly. Keep links recognisable, focus outlines visible and text at WCAG AA contrast.",
+    "es": "Construye esta página en estilo brutalista web: aspecto de HTML simple con una fuente monoespaciada o del sistema, texto negro sobre página blanca, enlaces azules subrayados por defecto, cajas rectas con bordes negros finos, sin esquinas redondeadas, sin degradados, sin sombras suaves y sin transiciones. Mantén la estructura visible y la decoración casi en cero; si añades un acento, usa un solo color estridente con moderación. Que los enlaces sigan siendo reconocibles, los contornos de foco visibles y el texto con contraste WCAG AA."
   },
-  "examples": [],
-  "related": [
-    "neubrutalism"
+  "examples": [
+    {
+      "title": "Brutalist Websites",
+      "url": "https://brutalistwebsites.com/",
+      "type": "site",
+      "note": "The curated catalogue of the style, itself brutalist: small monospace text on a plain white page, a short manifesto and a bare 'Submit' link.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "musicForProgramming();",
+      "url": "https://musicforprogramming.net/",
+      "type": "site",
+      "note": "Listed on brutalistwebsites.com. Terminal-like page: tiny monospace text and a thin green rule on solid black, no imagery. Redirects to /latest/.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
   ],
+  "related": ["neubrutalism", "flat-design"],
   "derived_from": [],
   "sources": [
     {
@@ -116,12 +164,43 @@
       "type": "dataset",
       "license": "MIT",
       "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+    },
+    {
+      "title": "Brutalist Websites",
+      "url": "https://brutalistwebsites.com/",
+      "type": "dataset",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Hottest trend in web design? Ugly, unusable sites (Katherine Arcement, The Washington Post, via Sun Journal, May 15, 2016)",
+      "url": "https://www.sunjournal.com/2016/05/15/hottest-trend-web-design-ugly-unusable-sites/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "What is web brutalism, and how does it challenge modern UX design? (Neel Dozome, LogRocket, Oct 29, 2024)",
+      "url": "https://blog.logrocket.com/ux-design/web-brutalism/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Lo que se lleva en Diseño es el \"brutalismo web\" (Reason Why, 10/05/2016)",
+      "url": "https://www.reasonwhy.es/actualidad/diseno/lo-que-se-lleva-en-diseno-es-el-brutalismo-web-2016-05-10",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "El lenguaje visual del diseño web brutalista (Fernando Suárez-Carballo, Doxa Comunicación nº 28, 2019, DOI 10.31921/doxacom.n28a06)",
+      "url": "https://revistascientificas.uspceu.com/doxacomunicacion/article/view/548",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Peer-reviewed; uses both 'brutalismo web' and 'diseño web brutalista'."
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Auto-seeded draft. Needs research, a Spanish translation and at least one real example."
+    "note": "Seeded from ui-ux-pro-max; researched and rewritten in Phase B (2026-11-04) as web brutalism. Spanish text is a draft pending review."
   },
   "status": "draft"
 }

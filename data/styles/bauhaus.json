@@ -1,0 +1,212 @@
+{
+  "slug": "bauhaus",
+  "name": {
+    "en": "Bauhaus",
+    "es": "Bauhaus"
+  },
+  "aliases": {
+    "en": ["Bauhaus style", "Bauhaus design"],
+    "es": ["estilo Bauhaus", "diseño Bauhaus"]
+  },
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["modernist", "geometric", "primary-colors", "grid", "functional", "1920s", "sans-serif", "css-grid"],
+  "summary": {
+    "en": "Bauhaus on the web is function-first layout on a visible grid: flat blocks of red, yellow and blue, circles, squares and triangles used as structure rather than decoration, and plain geometric sans-serif type set large and tight.",
+    "es": "La Bauhaus en la web es una maquetación funcional sobre una retícula visible: bloques planos de rojo, amarillo y azul, círculos, cuadrados y triángulos usados como estructura y no como adorno, y tipografía sans serif geométrica, grande y apretada."
+  },
+  "traits": {
+    "en": [
+      "Visible modular grid, often drawn with thin or heavy rules",
+      "Primary colours (red, yellow, blue) plus black, white and off-white",
+      "Basic geometric shapes: circle, square, triangle",
+      "Geometric sans-serif type, frequently lower case or all caps",
+      "Asymmetric but balanced composition",
+      "No ornament, gradients or soft shadows"
+    ],
+    "es": [
+      "Retícula modular visible, a menudo trazada con filetes finos o gruesos",
+      "Colores primarios (rojo, amarillo, azul) con negro, blanco y blanco roto",
+      "Formas geométricas básicas: círculo, cuadrado, triángulo",
+      "Sans serif geométrica, con frecuencia en minúsculas o en mayúsculas",
+      "Composición asimétrica pero equilibrada",
+      "Sin ornamento, degradados ni sombras suaves"
+    ]
+  },
+  "origin": {
+    "era": "1919-1933, Germany (Weimar, Dessau, Berlin)",
+    "place": "Germany",
+    "year_start": 1919,
+    "notes": {
+      "en": "Tate: the school was established by Walter Gropius at Weimar in 1919, moved to Dessau in 1925-6 and was closed in Berlin by the Nazis in 1933. On the web the label is used loosely and overlaps with De Stijl (primary colours, grid) and with the Swiss Style (grid, sans-serif)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Design studios, architecture and furniture brands",
+      "Museums, schools and cultural programmes",
+      "Portfolios that want a rational, modernist voice",
+      "Product pages where clear structure matters more than mood"
+    ],
+    "es": [
+      "Estudios de diseño, marcas de arquitectura y mobiliario",
+      "Museos, escuelas y programas culturales",
+      "Portafolios que buscan una voz racional y moderna",
+      "Páginas de producto donde la estructura clara importa más que el ambiente"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Brands that need warmth, softness or luxury",
+      "Content-heavy reading where decorative shapes would distract",
+      "When the shapes become a theme costume rather than structure"
+    ],
+    "es": [
+      "Marcas que necesitan calidez, suavidad o lujo",
+      "Lectura extensa donde las formas decorativas distraen",
+      "Cuando las formas se vuelven disfraz temático en vez de estructura"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Off-white or white ground, black for type and rules, and one to three primaries in flat fills. Use red, yellow and blue as large blocks or single shapes, not as tints. No gradients.",
+      "es": "Fondo blanco o blanco roto, negro para texto y filetes, y de uno a tres primarios en rellenos planos. Usa rojo, amarillo y azul como bloques grandes o formas sueltas, no como tintes. Sin degradados."
+    },
+    "swatches": ["#F4F0E6", "#111111", "#D7261E", "#F2B705", "#1F4E9C"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Geometric sans-serif (for example Futura-like or Jost, Josefin Sans, Inter as a neutral fallback). Large, heavy headings, tight leading, generous size contrast; lower-case or all-caps headings both fit. Avoid serif display faces.",
+      "es": "Sans serif geométrica (por ejemplo tipo Futura, o Jost, Josefin Sans, Inter como alternativa neutra). Titulares grandes y gruesos, interlineado apretado, mucho contraste de tamaños; valen titulares en minúsculas o en mayúsculas. Evita las serif de exhibición."
+    }
+  },
+  "motion": {
+    "en": "Sparse and mechanical: shapes that slide, rotate or snap into grid positions with short linear or ease-out timing. Respect prefers-reduced-motion.",
+    "es": "Escaso y mecánico: formas que se deslizan, giran o encajan en la retícula con tiempos cortos lineales o ease-out. Respeta prefers-reduced-motion."
+  },
+  "tokens": {
+    "--bauhaus-bg": "#F4F0E6",
+    "--bauhaus-ink": "#111111",
+    "--bauhaus-red": "#D7261E",
+    "--bauhaus-yellow": "#F2B705",
+    "--bauhaus-blue": "#1F4E9C",
+    "--bauhaus-rule": "2px solid #111111",
+    "--bauhaus-radius": "0",
+    "--bauhaus-font": "\"Jost\", \"Futura\", \"Century Gothic\", sans-serif",
+    "--bauhaus-grid-columns": "repeat(12, minmax(0, 1fr))"
+  },
+  "css_hints": [
+    "display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));",
+    "border-radius: 0; box-shadow: none;",
+    "Draw grid lines with borders on cells (border: 2px solid var(--bauhaus-ink)) instead of decorative dividers.",
+    "Make circles with border-radius: 50% and triangles with clip-path: polygon(50% 0, 100% 100%, 0 100%);",
+    "font-family: var(--bauhaus-font); font-weight: 700; letter-spacing: -0.02em; line-height: 1;",
+    "Use flat background-color fills for colour blocks; no gradients."
+  ],
+  "checklist": {
+    "en": [
+      "A grid is visible or clearly felt",
+      "Only flat primaries, black and white are used",
+      "Geometric shapes carry layout or navigation, not just decoration",
+      "Headings use a geometric sans-serif",
+      "No shadows, gradients or rounded cards",
+      "Text on yellow and on red meets contrast requirements"
+    ],
+    "es": [
+      "La retícula es visible o se percibe con claridad",
+      "Solo primarios planos, negro y blanco",
+      "Las formas geométricas sostienen la maquetación o la navegación, no solo decoran",
+      "Los titulares usan una sans serif geométrica",
+      "Sin sombras, degradados ni tarjetas redondeadas",
+      "El texto sobre amarillo y sobre rojo cumple el contraste"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "Pure CSS: Grid for structure, borders for rules, border-radius and clip-path for shapes. SVG for more complex compositions. No libraries needed.",
+      "es": "CSS puro: Grid para la estructura, bordes para los filetes, border-radius y clip-path para las formas. SVG para composiciones más complejas. No hacen falta librerías."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": "Flat colour and plain type are easy to make accessible. White text on yellow fails contrast; use black on yellow. Do not rely on colour alone to mark state."
+  },
+  "prompt": {
+    "en": "Build this interface in a Bauhaus style. Lay everything on a visible 12-column grid with black rules. Use an off-white background, black text and flat red, yellow and blue blocks; no gradients, shadows or rounded corners. Use circles, squares and triangles as structural elements (section markers, navigation, image masks), not as scattered decoration. Set headings in a heavy geometric sans-serif with tight leading and strong size contrast. Keep motion minimal and mechanical, and keep every text and colour pair at WCAG AA contrast.",
+    "es": "Construye esta interfaz con estilo Bauhaus. Coloca todo sobre una retícula visible de 12 columnas con filetes negros. Usa fondo blanco roto, texto negro y bloques planos rojos, amarillos y azules; sin degradados, sombras ni esquinas redondeadas. Usa círculos, cuadrados y triángulos como elementos estructurales (marcadores de sección, navegación, máscaras de imagen), no como adorno disperso. Compón los titulares en una sans serif geométrica gruesa, con interlineado apretado y fuerte contraste de tamaños. Mantén el movimiento mínimo y mecánico, y todo par de texto y color con contraste WCAG AA."
+  },
+  "examples": [
+    {
+      "title": "Bauhaus100, Bauhaus-Universität Weimar anniversary site",
+      "url": "https://bauhaus100.uni-weimar.de/",
+      "type": "site",
+      "note": "Production site. Visible grey grid of rules, large plain sans-serif headings ('Poetik / Technik / Praktik', '100'), flat colour panels. Grid and type carry the Bauhaus reference more than primary colours (palette is grey and pink today). Won the TYPO3 Award 2019 for its 'clear references to the historical Bauhaus style' (per the university's news post).",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "Nike x The Bauhaus",
+      "url": "https://nikebauhaus.vercel.app/",
+      "type": "site",
+      "note": "Awwwards Honorable Mention, 15 Jan 2024, by byfugu.com. Opens on a light ground with a yellow square, blue circle and blue and yellow wedges composed around a red swoosh. Whether it was commissioned by Nike or is a studio concept is not stated [unverified].",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "daisyUI UI trends: Bauhaus admin demo",
+      "url": "https://trends.daisyui.com/bauhaus/admin/demo/",
+      "type": "site",
+      "note": "Demo, not production. Admin dashboard with off-white ground, black rules, a red primary button, a red stat card and a blue card. No open license shown on the trends site.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["de-stijl", "constructivism", "minimalism-swiss", "flat-design"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Bauhaus – Art Term (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/b/bauhaus",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Bauhaus: from Weimar to the Web (MoMA Inside/Out, 2009)",
+      "url": "https://www.moma.org/explore/inside_out/2009/11/13/bauhaus-from-weimar-to-the-web/",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "The Anniversary Website of the Bauhaus-Universität Weimar wins the TYPO3 Award",
+      "url": "https://bauhaus100.uni-weimar.de/en/news/news-post/titel/the-anniversary-website-of-the-bauhaus-universitaet-weimar-wins-the-typo-award/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Nike x The Bauhaus – Awwwards Honorable Mention",
+      "url": "https://www.awwwards.com/sites/nike-x-the-bauhaus",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Bauhaus UI Design Style (daisyUI UI design trends)",
+      "url": "https://trends.daisyui.com/trend/bauhaus/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Movimientos artísticos del siglo XX (Cultura Genial)",
+      "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'Bauhaus' untranslated."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A census and notes plus a new example check on 2026-11-04. Spanish text is a draft."
+  },
+  "status": "draft"
+}

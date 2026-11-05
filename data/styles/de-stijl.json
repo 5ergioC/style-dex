@@ -1,0 +1,206 @@
+{
+  "slug": "de-stijl",
+  "name": {
+    "en": "De Stijl",
+    "es": "De Stijl"
+  },
+  "aliases": {
+    "en": ["Neo-plasticism", "Neoplasticism", "Mondrian style", "Mondrianism"],
+    "es": ["neoplasticismo", "estilo Mondrian"]
+  },
+  "kinds": ["art-movement", "visual-style"],
+  "tags": ["modernist", "geometric", "primary-colors", "grid", "bold", "1910s", "1920s", "css-grid", "asymmetric"],
+  "summary": {
+    "en": "De Stijl on the web is an asymmetric layout cut only by thick black horizontal and vertical lines into rectangles of white, grey and flat red, yellow and blue. CSS Grid with unequal tracks and black gaps or borders is the natural way to build it.",
+    "es": "De Stijl en la web es una composición asimétrica dividida solo por gruesas líneas negras horizontales y verticales en rectángulos blancos, grises y de rojo, amarillo y azul planos. CSS Grid con pistas desiguales y huecos o bordes negros es la forma natural de construirla."
+  },
+  "traits": {
+    "en": [
+      "Only horizontal and vertical lines; no diagonals or curves",
+      "Thick black rules dividing the page into rectangles",
+      "Unequal, asymmetric cell sizes",
+      "Flat red, yellow and blue blocks, with white, light grey and black",
+      "Most cells stay white; colour is used in a few blocks",
+      "Plain sans-serif type placed inside cells"
+    ],
+    "es": [
+      "Solo líneas horizontales y verticales; sin diagonales ni curvas",
+      "Gruesos filetes negros que dividen la página en rectángulos",
+      "Celdas de tamaños desiguales y asimétricos",
+      "Bloques planos rojos, amarillos y azules, con blanco, gris claro y negro",
+      "La mayoría de las celdas queda en blanco; el color va en pocos bloques",
+      "Tipografía sans serif sencilla colocada dentro de las celdas"
+    ]
+  },
+  "origin": {
+    "era": "1917-1931, Netherlands",
+    "place": "Netherlands",
+    "year_start": 1917,
+    "notes": {
+      "en": "Tate: founded in 1917 by Piet Mondrian and Theo van Doesburg, originally as a magazine published until 1931; 'De Stijl' means 'style' in Dutch, and Mondrian's term neo-plasticism became the name of the style. RAE defines 'neoplasticismo' as founded by Mondrian 'hacia 1917'. Group and magazine (De Stijl) and theory (neo-plasticism) are not exact synonyms. On the web it overlaps with Bauhaus (primary colours, grid)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Design journals, galleries and architecture portfolios",
+      "Editorial or archive pages built on a modular grid",
+      "Brands that want a bold, rational, primary-colour identity",
+      "Showcasing CSS Grid layouts"
+    ],
+    "es": [
+      "Revistas de diseño, galerías y portafolios de arquitectura",
+      "Páginas editoriales o de archivo sobre una retícula modular",
+      "Marcas que quieren una identidad audaz, racional y de colores primarios",
+      "Mostrar maquetaciones con CSS Grid"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content that needs flowing, variable-length text blocks",
+      "Soft, organic or luxury brands",
+      "When the grid turns into a painting pastiche with no content role"
+    ],
+    "es": [
+      "Contenido con bloques de texto largos y de longitud variable",
+      "Marcas suaves, orgánicas o de lujo",
+      "Cuando la retícula se convierte en un pastiche de cuadro sin función para el contenido"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "White and off-white for most cells, black for the rules, and flat red, yellow and blue for two to four blocks. Light grey is allowed as a neutral. Keep colours unmixed and untinted.",
+      "es": "Blanco y blanco roto en la mayoría de las celdas, negro para los filetes, y rojo, amarillo y azul planos en dos a cuatro bloques. Se admite gris claro como neutro. Colores sin mezclar ni matizar."
+    },
+    "swatches": ["#FFFFFF", "#111111", "#E10600", "#FFD500", "#0047AB", "#DADADA"]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Plain, strong sans-serif (geometric or grotesque) in black or white, aligned to cell edges. Blocky, rectilinear display faces fit headings; avoid scripts, serifs with strong contrast and italic display.",
+      "es": "Sans serif sencilla y firme (geométrica o grotesca) en negro o blanco, alineada a los bordes de las celdas. Las tipografías de exhibición rectilíneas y de bloque sirven para titulares; evita las caligráficas, las serif de alto contraste y las cursivas de exhibición."
+    }
+  },
+  "motion": {
+    "en": "Cells that resize or swap colour along the grid axes; lines that slide horizontally or vertically. Never rotate or move diagonally. Respect prefers-reduced-motion.",
+    "es": "Celdas que cambian de tamaño o de color a lo largo de los ejes de la retícula; líneas que se deslizan en horizontal o vertical. Nunca girar ni moverse en diagonal. Respeta prefers-reduced-motion."
+  },
+  "tokens": {
+    "--stijl-bg": "#FFFFFF",
+    "--stijl-line": "#111111",
+    "--stijl-red": "#E10600",
+    "--stijl-yellow": "#FFD500",
+    "--stijl-blue": "#0047AB",
+    "--stijl-grey": "#DADADA",
+    "--stijl-line-width": "10px",
+    "--stijl-grid-columns": "3fr 1fr 2fr 1fr",
+    "--stijl-grid-rows": "2fr 1fr 3fr",
+    "--stijl-font": "\"Manrope\", \"Helvetica Neue\", Arial, sans-serif"
+  },
+  "css_hints": [
+    "display: grid; grid-template-columns: var(--stijl-grid-columns); grid-template-rows: var(--stijl-grid-rows);",
+    "gap: var(--stijl-line-width); background: var(--stijl-line); so the black background shows through as the rules.",
+    "Give each cell background: var(--stijl-bg) and a few cells a primary colour.",
+    "border-radius: 0; box-shadow: none; no gradients.",
+    "Use grid-column and grid-row spans to make unequal, asymmetric cells.",
+    "On small screens, keep the rules and stack cells into one or two columns instead of dropping the grid."
+  ],
+  "checklist": {
+    "en": [
+      "Only orthogonal lines and rectangles",
+      "Black rules are thick and consistent",
+      "Cells have unequal sizes; layout is asymmetric",
+      "Colour is limited to red, yellow, blue plus white, grey and black",
+      "Most of the area is white",
+      "Text in coloured cells passes contrast (black on yellow, white on blue and red)"
+    ],
+    "es": [
+      "Solo líneas ortogonales y rectángulos",
+      "Los filetes negros son gruesos y uniformes",
+      "Las celdas tienen tamaños desiguales; la composición es asimétrica",
+      "El color se limita a rojo, amarillo y azul, más blanco, gris y negro",
+      "La mayor parte de la superficie es blanca",
+      "El texto en celdas de color cumple el contraste (negro sobre amarillo, blanco sobre azul y rojo)"
+    ]
+  },
+  "tech": {
+    "notes": {
+      "en": "CSS Grid alone builds it: unequal fr tracks plus a black gap or cell borders. No libraries or images needed.",
+      "es": "Basta con CSS Grid: pistas fr desiguales más un hueco negro o bordes en las celdas. No hacen falta librerías ni imágenes."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": "Flat colours and plain type are easy to keep accessible. White on yellow fails contrast; white on the red is borderline, so check it. Grid order must match reading order."
+  },
+  "prompt": {
+    "en": "Lay out this page in the De Stijl (neo-plasticism) style. Build it with CSS Grid using unequal column and row tracks so the cells form an asymmetric composition of rectangles. Separate every cell with thick black horizontal and vertical lines (use a black grid gap or borders). Keep most cells white, and fill two to four cells with flat red, yellow or blue. Use only right angles: no diagonals, curves, shadows, gradients or rounded corners. Set text in a plain, strong sans-serif aligned to the cell edges. On mobile, keep the black lines and stack the cells. Keep text contrast at WCAG AA.",
+    "es": "Maqueta esta página con estilo De Stijl (neoplasticismo). Constrúyela con CSS Grid usando pistas de columna y fila desiguales, de modo que las celdas formen una composición asimétrica de rectángulos. Separa cada celda con gruesas líneas negras horizontales y verticales (usa un hueco negro en la retícula o bordes). Deja la mayoría de las celdas en blanco y rellena de dos a cuatro con rojo, amarillo o azul planos. Usa solo ángulos rectos: sin diagonales, curvas, sombras, degradados ni esquinas redondeadas. Compón el texto en una sans serif sencilla y firme alineada a los bordes de las celdas. En móvil, conserva las líneas negras y apila las celdas. Mantén el contraste del texto en WCAG AA."
+  },
+  "examples": [
+    {
+      "title": "Stijl, WordPress.com theme by Automattic (demo site)",
+      "url": "https://stijldemo.wordpress.com/",
+      "type": "site",
+      "note": "Released product theme, shown on its official demo site; the closest to production found. Black frame lines divide an off-white page into a modular grid with flat red, yellow and blue blocks and a heavy sans-serif ('The Geometry of Reading'). It also uses green, which strict De Stijl excludes. Announced on ThemeShaper (https://themeshaper.com/stijl/). License not stated on the theme page [unverified]; WordPress.com is a commercial service.",
+      "license": "proprietary",
+      "checked_at": "2026-11-04"
+    },
+    {
+      "title": "CSS Grid Mondrian Challenge (Luanna Falcão)",
+      "url": "https://luannafalcao.github.io/mondrian-challenge",
+      "type": "site",
+      "note": "Demo, not production. A front-end study that recreates Mondrian's Composition No. III with Red, Blue, Yellow and Black (1929) in HTML and CSS Grid, with a black background showing through as the lines; the page also shows the original painting for comparison. Repo github.com/luannafalcao/mondrian-challenge has no license file (GitHub API, 2026-11-04).",
+      "license": null,
+      "checked_at": "2026-11-04"
+    }
+  ],
+  "related": ["bauhaus", "minimalism-swiss", "constructivism"],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "De Stijl – Art Term (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/d/de-stijl",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "neoplasticismo (Diccionario de la lengua española, RAE)",
+      "url": "https://dle.rae.es/neoplasticismo",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Stijl – ThemeShaper",
+      "url": "https://themeshaper.com/stijl/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Theme announcement: strict modular grid, high-contrast type, red, blue and yellow accents."
+    },
+    {
+      "title": "Mondrian Art in CSS From 5 Code Artists (Chris Coyier, CSS-Tricks, 2022-01-14)",
+      "url": "https://css-tricks.com/mondrian-art-in-css-from-5-code-artists/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Time for a Change: Mondrianism in Web Design (Jotform blog, 2017)",
+      "url": "https://www.jotform.com/blog/mondrianism-in-web-design/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Movimientos artísticos del siglo XX (Cultura Genial)",
+      "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": "Spanish usage: 'De Stijl'."
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Phase B entry written from the Phase A census and notes plus a new example search on 2026-11-04. Spanish text is a draft."
+  },
+  "status": "draft"
+}
