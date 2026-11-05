@@ -64,7 +64,7 @@
   "origin": {
     "era": "Late 1990s to early 2000s; revival (Neo-Y2K) from the late 2010s",
     "notes": {
-      "en": "Dates are disputed. CARI's Y2K Aesthetic page gives 'Early 1990s - Late 1990s' and names the style after the Y2K bug; Wikipedia and popular usage extend it into the 2000s; daisyUI UI Trends says mid-1990s to about 2001 as a source style. Webflow's guide places Y2K web design in late-1990s to early-2000s internet culture. CARI's Neo-Y2K page describes a revival from the late 2010s. McBling (CARI: about 2000-2008) is often mislabelled as Y2K and is kept apart. No single start year, so year_start is omitted. The Spanish name is unsourced (draft); es.wikipedia has no 'Estética Y2K' page."
+      "en": "Dates are disputed. CARI's Y2K Aesthetic page gives 'Early 1990s - Late 1990s' and names the style after the Y2K bug; Wikipedia and popular usage extend it into the 2000s; daisyUI UI Trends says mid-1990s to about 2001 as a source style. Webflow's guide places Y2K web design in late-1990s to early-2000s internet culture. CARI's Neo-Y2K page describes a revival from the late 2010s. McBling (CARI: about 2000-2008) is often mislabelled as Y2K and is kept apart. No single start year, so year_start is omitted. The Spanish name is unsourced (draft); es.wikipedia has no 'Estética Y2K' page. year_start left empty (checked 2026-11-04): CARI gives only a decade-range period of relevance ('Early 1990s - Late 1990s') and other sources extend it into the 2000s, so no single start year."
     }
   },
   "use_when": {

@@ -58,8 +58,9 @@
   "origin": {
     "era": "Early 2010s internet music microgenre and aesthetic, drawing on 1980s-1990s imagery",
     "notes": {
-      "en": "Whelan and Nowak (Open Cultural Studies, 2018) write that vaporwave was 'first emerging in the early 2010s' and that audio and visual markers of the 1980s and 1990s, office workspaces, media technology and advertising are prominent in the aesthetic. Pavan (Revista Aedos, 2025) lists Greco-Roman statues, obsolete electronics, computer graphics and corporate logos. English Wikipedia also says early 2010s; Spanish Wikipedia says mid-2010s. No opened source gives a single start year, so year_start is omitted. Readings of the style as a critique of capitalism are disputed (Whelan and Nowak). The 'vapourwave' alias is unsourced. Spanish name sourced from es.wikipedia only."
-    }
+      "en": "Whelan and Nowak (Open Cultural Studies, 2018) write that vaporwave was 'first emerging in the early 2010s' and that audio and visual markers of the 1980s and 1990s, office workspaces, media technology and advertising are prominent in the aesthetic. Pavan (Revista Aedos, 2025) lists Greco-Roman statues, obsolete electronics, computer graphics and corporate logos. English Wikipedia also says early 2010s; Spanish Wikipedia says mid-2010s. No opened source gives a single start year, so year_start is omitted. Readings of the style as a critique of capitalism are disputed (Whelan and Nowak). The 'vapourwave' alias is unsourced. Spanish name sourced from es.wikipedia only. year_start 2010: AIGA Eye on Design explicitly dates vaporwave's emergence to 2010; Pen dates the early work Eccojams Vol. 1 to 2010. Alternatives: Same page: 'really started to accelerate around 2010 and 2011'. Pen (https://pen-online.com/culture/vaporwave-an-obsession-with-the-1980s, 2021): Eccojams Vol. 1 in 2010, Floral Shoppe 2011, genre 'emerged online in the 2010s'. Whelan & Nowak 2018: early 2010s. Spanish Wikipedia: mid-2010s."
+    },
+    "year_start": 2010
   },
   "use_when": {
     "en": [
@@ -257,6 +258,12 @@
       "type": "other",
       "accessed_at": "2026-11-04",
       "note": "Source for the Spanish name; dates the style to the mid-2010s."
+    },
+    {
+      "title": "Vaporwave is Dead, Long Live Vaporwave (Emily Gosling, AIGA Eye on Design, 2020-09-30)",
+      "url": "https://eyeondesign.aiga.org/vaporwave-is-dead-long-live-vaporwave/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {

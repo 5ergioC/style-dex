@@ -58,7 +58,7 @@
   "origin": {
     "era": "Mid-2020s WebGL shader effects",
     "notes": {
-      "en": "Evidence comes from shader libraries, not from a dated origin. Paper's liquid-logo repo ('Turn your logo into liquid metal with Paper Shaders') was created 2025-02-18 per the census; Paper Shaders ships a LiquidMetal filter; React Bits ships a 'Liquid Chrome' background. These are two independent producers, which meets the 'more than one' bar the census flagged. The older chrome look of the Y2K aesthetic is a likely visual ancestor, but no opened source makes that link, so derived_from stays empty. year_start omitted. Spanish name unsourced (draft)."
+      "en": "Evidence comes from shader libraries, not from a dated origin. Paper's liquid-logo repo ('Turn your logo into liquid metal with Paper Shaders') was created 2025-02-18 per the census; Paper Shaders ships a LiquidMetal filter; React Bits ships a 'Liquid Chrome' background. These are two independent producers, which meets the 'more than one' bar the census flagged. The older chrome look of the Y2K aesthetic is a likely visual ancestor, but no opened source makes that link, so derived_from stays empty. year_start omitted. Spanish name unsourced (draft). year_start left empty (checked 2026-11-04): Paper Shaders' liquid metal page has no date; no opened source dates the start of the style or names a coiner."
     }
   },
   "use_when": {

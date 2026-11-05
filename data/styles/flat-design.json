@@ -55,7 +55,7 @@
   "origin": {
     "era": "Early 2010s (Microsoft Metro and Windows 8; mainstream around 2012–2013)",
     "notes": {
-      "en": "NN/g: a reaction against skeuomorphism, often seen as an offshoot of minimalism; Microsoft's Metro and Windows 8 (2011) were especially influential, Microsoft called the style 'authentically digital', and it became widely popular around 2012; Apple's homepage went flat around 2013. Wikipedia also credits Windows Phone 7 (2010) and iOS 7 (2013). No single coiner or agreed start year, so year_start is omitted."
+      "en": "NN/g: a reaction against skeuomorphism, often seen as an offshoot of minimalism; Microsoft's Metro and Windows 8 (2011) were especially influential, Microsoft called the style 'authentically digital', and it became widely popular around 2012; Apple's homepage went flat around 2013. Wikipedia also credits Windows Phone 7 (2010) and iOS 7 (2013). No single coiner or agreed start year, so year_start is omitted. year_start left empty (checked 2026-11-04): NN/g gives no start year; it says Metro and Windows 8 (2011) popularized flat design and that the style became popular around 2012, so both years mark popularization, not a beginning."
     }
   },
   "use_when": {

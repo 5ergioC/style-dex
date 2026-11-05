@@ -63,7 +63,7 @@
   "origin": {
     "era": "Sci-fi film and game HUDs; web frameworks 2010s-2020s",
     "notes": {
-      "en": "The genre is literary: Britannica says Bruce Bethke coined 'cyberpunk' with a 1983 story and that Gibson's Neuromancer (1984) made it a movement; it names Blade Runner (1982) as a famous film expression. No opened source defines or dates cyberpunk UI as a web style, so year_start is omitted. Web evidence is component libraries: augmented-ui (v2.0.0 released 2020-08-30, 'Cyberpunk-inspired web UI made easy') and Arwes ('Futuristic Sci-Fi UI Web Framework', now unmaintained). The 'FUI' alias is unsourced. The Spanish name is unsourced (draft); 'ciberpunk' is a Spanish spelling seen in search results only [unverified]."
+      "en": "The genre is literary: Britannica says Bruce Bethke coined 'cyberpunk' with a 1983 story and that Gibson's Neuromancer (1984) made it a movement; it names Blade Runner (1982) as a famous film expression. No opened source defines or dates cyberpunk UI as a web style, so year_start is omitted. Web evidence is component libraries: augmented-ui (v2.0.0 released 2020-08-30, 'Cyberpunk-inspired web UI made easy') and Arwes ('Futuristic Sci-Fi UI Web Framework', now unmaintained). The 'FUI' alias is unsourced. The Spanish name is unsourced (draft); 'ciberpunk' is a Spanish spelling seen in search results only [unverified]. year_start left empty (checked 2026-11-04): Britannica dates the literary genre (term coined 1983, movement from Neuromancer 1984), but no opened source dates cyberpunk UI as a web or interface style."
     }
   },
   "use_when": {

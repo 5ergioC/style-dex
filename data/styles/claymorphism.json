@@ -54,8 +54,9 @@
   "origin": {
     "era": "Post-neumorphism UI trend, early 2020s",
     "notes": {
-      "en": "Michał Malewicz (HYPE4, undated) presents it under 'Neumorphism 2.0?' as an inflated evolution of neumorphism, says he calls it 'fluffy 3d', and does not claim to have coined 'Claymorphism'. He credits Pitch with popularising the look and names Amrit Pal Singh, Sam Briskar and Icons8 as others exploring it. He also says the organic, bulging shapes were not yet fully possible in pure CSS; rounded-rectangle versions are. No verified start year. Spanish 'claymorfismo' has one passing mention (KeepCoding); es name is a draft."
-    }
+      "en": "Michał Malewicz (HYPE4, undated) presents it under 'Neumorphism 2.0?' as an inflated evolution of neumorphism, says he calls it 'fluffy 3d', and does not claim to have coined 'Claymorphism'. He credits Pitch with popularising the look and names Amrit Pal Singh, Sam Briskar and Icons8 as others exploring it. He also says the organic, bulging shapes were not yet fully possible in pure CSS; rounded-rectangle versions are. No verified start year. Spanish 'claymorfismo' has one passing mention (KeepCoding); es name is a draft. year_start 2021: Malewicz's dated UX Collective article (2021-12-20) announces claymorphism as a newly emerging trend, and Smashing Magazine (2022-03-16) says the term was coined by Malewicz; this is the originator's dated naming. Alternatives: Smashing Magazine (https://shop.smashingmagazine.com/2022/03/claymorphism-css-ui-design-trend, 2022-03-16): 'this term was coined by Michal Malewicz', no year given. The HYPE4 version of the article is undated and mentions a 2015 'fluffy 3d' button test, which is not an origin."
+    },
+    "year_start": 2021
   },
   "use_when": {
     "en": [
@@ -226,6 +227,12 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": "Passing mention of 'claymorfismo'."
+    },
+    {
+      "title": "Claymorphism in user interfaces (Michal Malewicz, UX Collective, 2021-12-20)",
+      "url": "https://uxdesign.cc/claymorphism-in-user-interfaces-1757fabaa377",
+      "type": "article",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {

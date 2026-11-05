@@ -60,8 +60,9 @@
   "origin": {
     "era": "Stencil-duplicator printing; web grain shaders documented from 2022",
     "notes": {
-      "en": "[unverified] No museum or encyclopedia source for the Risograph machine, its maker or its launch date was opened, so year_start is omitted. The web technique is documented by Robin Payot's Codrops tutorial (2022-03-07). Spanish 'risografía' and 'efecto de risografía' are sourced from Envato Tuts+ ES."
-    }
+      "en": "[unverified] No museum or encyclopedia source for the Risograph machine, its maker or its launch date was opened, so year_start is omitted. The web technique is documented by Robin Payot's Codrops tutorial (2022-03-07). Spanish 'risografía' and 'efecto de risografía' are sourced from Envato Tuts+ ES. year_start 1980: Riso Kagaku's own company history says the first RISOGRAPH-brand products were launched in June 1980 (Japan release dates); this is the first release of the product named Risograph. Alternatives: 1958: 'RISO-GRAPH (a mimeograph printing device)' (https://www.riso.co.jp/english/company/history/); 1984: full-auto duplicator RISOGRAPH 007; 1986: digital duplicator RISOGRAPH 007 DIGITAL (both on s50.html). Dates are Japan-only per the page. This dates the machine; the web grain-shader technique is documented from 2022 (Codrops)."
+    },
+    "year_start": 1980
   },
   "use_when": {
     "en": [
@@ -220,6 +221,12 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": "Source for the Spanish terms 'risografía' and 'efecto de risografía'."
+    },
+    {
+      "title": "RISO's History 1975-1988 (RISO KAGAKU CORPORATION)",
+      "url": "https://www.riso.co.jp/english/company/history/s50.html",
+      "type": "other",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {

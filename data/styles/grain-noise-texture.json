@@ -64,7 +64,7 @@
   "origin": {
     "era": "2020s web, borrowing from print and film",
     "notes": {
-      "en": "No coiner and no canonical name. The most cited web source, Jimmy Chion's 'Grainy Gradients' (CSS-Tricks, 2021-09-13), says designers on Dribbble and Behance use noise but that it was rarely used in web design, and builds it with SVG feTurbulence plus CSS filters. MDN describes feTurbulence as Perlin turbulence, widely available since July 2015. Per the census (via Wikipedia's Fluent page), Microsoft's Fluent Acrylic material includes a noise layer, a related precedent. The 2021 date is the article's, not an origin, so year_start is omitted. Merged from two census entries (see coverage.md, merge decision 9). Spanish name unsourced (draft)."
+      "en": "No coiner and no canonical name. The most cited web source, Jimmy Chion's 'Grainy Gradients' (CSS-Tricks, 2021-09-13), says designers on Dribbble and Behance use noise but that it was rarely used in web design, and builds it with SVG feTurbulence plus CSS filters. MDN describes feTurbulence as Perlin turbulence, widely available since July 2015. Per the census (via Wikipedia's Fluent page), Microsoft's Fluent Acrylic material includes a noise layer, a related precedent. The 2021 date is the article's, not an origin, so year_start is omitted. Merged from two census entries (see coverage.md, merge decision 9). Spanish name unsourced (draft). year_start left empty (checked 2026-11-04): The key web source (CSS-Tricks, 2021) gives no start year and only notes noise is rarely used in web design; no coiner or founding work found."
     }
   },
   "use_when": {

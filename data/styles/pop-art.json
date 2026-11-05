@@ -62,7 +62,7 @@
     "era": "mid-1950s Britain, late 1950s United States",
     "place": "United Kingdom and United States",
     "notes": {
-      "en": "Tate dates pop art to the mid 1950s in Britain and the late 1950s in the United States; it also cites Richard Hamilton's 1957 letter listing pop art's characteristics, which the census used as year_start; the key is omitted here because it is not a founding date. Spelling: Tate writes 'pop art'; Museo Thyssen uses both 'arte pop' and 'pop art'. On the web the comic (Lichtenstein) look overlaps with the halftone entry."
+      "en": "Tate dates pop art to the mid 1950s in Britain and the late 1950s in the United States; it also cites Richard Hamilton's 1957 letter listing pop art's characteristics, which the census used as year_start; the key is omitted here because it is not a founding date. Spelling: Tate writes 'pop art'; Museo Thyssen uses both 'arte pop' and 'pop art'. On the web the comic (Lichtenstein) look overlaps with the halftone entry. year_start left empty (checked 2026-11-04): Tate gives 'mid 1950s in Britain' and Britannica 'late 1950s', with no founding year; the 1957 Hamilton letter is a description, not a start, and accounts of the term's first use conflict."
     }
   },
   "use_when": {

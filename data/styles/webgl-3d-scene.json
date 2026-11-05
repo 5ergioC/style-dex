@@ -61,8 +61,9 @@
   "origin": {
     "era": "2010s onward; React renderers from 2019",
     "notes": {
-      "en": "The three.js GitHub repository was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (GitHub API, Phase A). These are repository creation dates, not first releases, so year_start is omitted. react-three-fiber docs: 'React-three-fiber is a React renderer for three.js'; v8 pairs with React 18 and v9 with React 19; v9.8.2 shown, v10 in alpha (read 2026-11-04). Kept as a technique entry by Sergio's decision (coverage.md, answer 10)."
-    }
+      "en": "The three.js GitHub repository was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (GitHub API, Phase A). These are repository creation dates, not first releases, so year_start is omitted. react-three-fiber docs: 'React-three-fiber is a React renderer for three.js'; v8 pairs with React 18 and v9 with React 19; v9.8.2 shown, v10 in alpha (read 2026-11-04). Kept as a technique entry by Sergio's decision (coverage.md, answer 10). year_start 2011: Khronos released the final WebGL 1.0 specification on 3 March 2011, the first spec of the web 3D API the technique rests on. Alternatives: 2010: three.js GitHub repo created 2010-03-23 (census, GitHub API, not re-opened today; repo creation, not a release). 2019: react-three-fiber repo created (census)."
+    },
+    "year_start": 2011
   },
   "use_when": {
     "en": [
@@ -230,6 +231,12 @@
     {
       "title": "drei documentation (Poimandres)",
       "url": "https://drei.docs.pmnd.rs/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Khronos Releases Final WebGL 1.0 Specification (Khronos Group press release)",
+      "url": "https://www.khronos.org/news/press/khronos-releases-final-webgl-1.0-specification",
       "type": "docs",
       "accessed_at": "2026-11-04"
     }

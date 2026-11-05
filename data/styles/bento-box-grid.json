@@ -58,7 +58,7 @@
   "origin": {
     "era": "2020s product-marketing web, popularised by Apple product pages and keynote graphics (origin disputed)",
     "notes": {
-      "en": "freeCodeCamp traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and credits CSS Grid for its spread; it does not claim Apple originated it. WebDesignerDepot (2023) says 'the origin is disputed', with some crediting Apple and others Microsoft's Metro UI. A 2022 start (Apple's iPhone 14 page) appears only in unopened search snippets, so year_start is omitted. 2026 trend reports (Fireart, DesignRush) treat bento as continuing; no source uses 'Bento 2.0'."
+      "en": "freeCodeCamp traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and credits CSS Grid for its spread; it does not claim Apple originated it. WebDesignerDepot (2023) says 'the origin is disputed', with some crediting Apple and others Microsoft's Metro UI. A 2022 start (Apple's iPhone 14 page) appears only in unopened search snippets, so year_start is omitted. 2026 trend reports (Fireart, DesignRush) treat bento as continuing; no source uses 'Bento 2.0'. year_start left empty (checked 2026-11-04): WebDesignerDepot (2023) says the origin is disputed (Apple vs Microsoft Metro) and gives no start year; no opened source dates a founding work or coinage."
     }
   },
   "use_when": {

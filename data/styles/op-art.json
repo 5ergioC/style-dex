@@ -59,8 +59,9 @@
   "origin": {
     "era": "late 1950s-1960s",
     "notes": {
-      "en": "Tate: a major development of painting in the 1960s that used geometric forms to create optical effects, with Victor Vasarely among the originators. Britannica: the movement emerged in the late 1950s and '60s and first attracted international attention with MoMA's 1965 exhibition The Responsive Eye. No single founding year, so year_start is omitted. Spanish: Museo Thyssen writes 'Op Art' untranslated; the alias 'arte óptico' was not found on an institutional page [unverified]."
-    }
+      "en": "Tate: a major development of painting in the 1960s that used geometric forms to create optical effects, with Victor Vasarely among the originators. Britannica: the movement emerged in the late 1950s and '60s and first attracted international attention with MoMA's 1965 exhibition The Responsive Eye. No single founding year, so year_start is omitted. Spanish: Museo Thyssen writes 'Op Art' untranslated; the alias 'arte óptico' was not found on an institutional page [unverified]. year_start 1955: National Galleries of Scotland says Op Art and Kinetic Art were both launched at the 1955 Le Mouvement exhibition in Paris, a founding exhibition; this agrees with Britannica's 'late 1950s'. Alternatives: 1964: term coined by Time magazine (same NGS page: 'Time Magazine coined the term in 1964'). 1965: MoMA's The Responsive Eye first drew international attention (Britannica, https://www.britannica.com/art/Op-art). Britannica: emerged 'in the late 1950s and '60s'. Tate and MoMA: 1960s, no year."
+    },
+    "year_start": 1955
   },
   "use_when": {
     "en": [
@@ -222,6 +223,12 @@
       "title": "Op Art Stripes BG (Framer Marketplace, Karim Saif)",
       "url": "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
       "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Op art (National Galleries of Scotland, glossary)",
+      "url": "https://www.nationalgalleries.org/art-and-artists/glossary-terms/op-art",
+      "type": "museum",
       "accessed_at": "2026-11-04"
     }
   ],
