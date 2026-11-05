@@ -1,0 +1,217 @@
+{
+  "slug": "maximalism-web",
+  "name": {
+    "en": "Maximalism (web)",
+    "es": "Maximalismo (web)"
+  },
+  "aliases": {
+    "en": [
+      "maximalist web design",
+      "more is more",
+      "dopamine design",
+      "dopamine UI"
+    ],
+    "es": [
+      "diseño maximalista",
+      "dopamina visual",
+      "diseño dopamínico"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "colour",
+    "pattern",
+    "texture",
+    "layering",
+    "eclectic",
+    "loud",
+    "stickers"
+  ],
+  "moods": [
+    "bold",
+    "playful",
+    "energetic",
+    "warm"
+  ],
+  "summary": {
+    "en": "A 'more is more' web style that fills the page with vivid colour, eclectic type, dense layering, patterns, stickers and rich texture instead of white space, while still guiding the eye to a clear message.",
+    "es": "Un estilo web de 'más es más' que llena la página de color intenso, tipografía ecléctica, capas densas, patrones, pegatinas y texturas ricas en lugar de espacio en blanco, sin dejar de guiar la mirada hacia un mensaje claro."
+  },
+  "traits": {
+    "en": [
+      "Saturated, many-colour palettes",
+      "Layered textures, illustrations, stickers and cut-outs",
+      "Eclectic type pairings and big display sizes",
+      "Little empty space; patterns fill backgrounds",
+      "A clear focal point despite the density"
+    ],
+    "es": [
+      "Paletas saturadas de muchos colores",
+      "Texturas, ilustraciones, pegatinas y recortes en capas",
+      "Combinaciones tipográficas eclécticas y tamaños de exhibición grandes",
+      "Poco espacio vacío; los patrones llenan los fondos",
+      "Un punto focal claro pese a la densidad"
+    ]
+  },
+  "origin": {
+    "era": "2020s web trend, as a reaction to minimalism",
+    "notes": {
+      "en": "Envato Tuts+ (Brenda Barron, 2024) contrasts maximalism's 'more is more' with 'less is more' and lists vibrant colour schemes, eclectic typography and rich textures. 'Dopamine design' is folded in: daisyUI calls it a recent popular label, not a scientific theory, so the name should not be read as a proven neurological effect. Figma, DesignRush and Webflow list maximalism or dopamine design among 2026 trends; their named sites were not opened. No dated origin was found, so year_start is empty. The example teardwn.com comes from One Page Love's 'maximalist' tag; monomono.studio from the same tag was opened and rejected (a single repeated-type pattern, not maximalism). Spanish: es.wikipedia has a 'Maximalismo' page (title only checked); the alias 'dopamina visual' is sourced (InfoNegocios).",
+      "es": "Envato Tuts+ (Brenda Barron, 2024) contrapone el 'más es más' del maximalismo al 'menos es más' y enumera esquemas de color vibrantes, tipografía ecléctica y texturas ricas. Se integra 'dopamine design': daisyUI lo llama una etiqueta popular reciente, no una teoría científica, así que el nombre no debe leerse como un efecto neurológico probado. Figma, DesignRush y Webflow incluyen el maximalismo o el dopamine design entre las tendencias de 2026; no se abrieron los sitios que citan. No se encontró un origen fechado, así que year_start queda vacío. El ejemplo teardwn.com sale de la etiqueta 'maximalist' de One Page Love; monomono.studio, de la misma etiqueta, se abrió y se descartó (un único patrón de tipografía repetida, no maximalismo). Español: es.wikipedia tiene una página 'Maximalismo' (solo se comprobó el título); el alias 'dopamina visual' tiene fuente (InfoNegocios)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Consumer brands, food and drink, fashion and entertainment",
+      "Campaigns that need to stand out in a feed of minimal sites"
+    ],
+    "es": [
+      "Marcas de consumo, comida y bebida, moda y entretenimiento",
+      "Campañas que necesitan destacar entre sitios minimalistas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Data-heavy or task-focused interfaces",
+      "Audiences who need calm, low-stimulation pages"
+    ],
+    "es": [
+      "Interfaces con muchos datos o centradas en tareas",
+      "Públicos que necesitan páginas tranquilas y con poca estimulación"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Many saturated hues at once (violet, orange, pink, sky blue, lime), often on painted or photographic textures; one dark ink for text.",
+      "es": "Muchos tonos saturados a la vez (violeta, naranja, rosa, azul cielo, lima), a menudo sobre texturas pintadas o fotográficas; una tinta oscura para el texto."
+    },
+    "swatches": [
+      "#7b5cff",
+      "#ff7a00",
+      "#ff4fa3",
+      "#4cc9f0",
+      "#c6ff00",
+      "#111111"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Two or three contrasting display faces (a fat serif, a rounded sans, hand lettering) at large sizes; body text in one readable face on solid patches.",
+      "es": "Dos o tres letras de exhibición que contrasten (una serif gruesa, una sans redondeada, rotulación a mano) a tamaños grandes; el texto corrido en una sola letra legible sobre zonas sólidas."
+    }
+  },
+  "motion": {
+    "en": "Playful: stickers that wobble, marquees, parallax layers; keep it optional under prefers-reduced-motion.",
+    "es": "Lúdico: pegatinas que se tambalean, marquesinas, capas con parallax; que sea opcional con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--max-violet": "#7b5cff",
+    "--max-orange": "#ff7a00",
+    "--max-pink": "#ff4fa3",
+    "--max-ink": "#111111",
+    "--max-sticker-shadow": "3px 3px 0 #111"
+  },
+  "css_hints": [
+    "Layer backgrounds: background: url(texture.jpg) center/cover, var(--max-violet);",
+    "Stickers: absolutely positioned SVG shapes with a slight rotate() and var(--max-sticker-shadow)",
+    "Text patches: .patch { background: #fff; padding: .5em 1em; transform: rotate(-1deg); } so copy sits on a solid fill",
+    "clip-path: polygon(...) for torn-paper edges on text blocks"
+  ],
+  "checklist": {
+    "en": [
+      "One focal point per screen",
+      "Body text on solid patches at 4.5:1",
+      "Images compressed; decorative layers lazy-loaded",
+      "Decorative motion stops under prefers-reduced-motion"
+    ],
+    "es": [
+      "Un punto focal por pantalla",
+      "El texto corrido sobre zonas sólidas a 4.5:1",
+      "Imágenes comprimidas; capas decorativas con carga diferida",
+      "El movimiento decorativo se detiene con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "HTML, CSS and SVG; the work is in art direction and asset weight.",
+      "es": "HTML, CSS y SVG; el trabajo está en la dirección de arte y en el peso de los recursos."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Many images and layers weigh more. Busy grounds hurt contrast and can overwhelm some readers.",
+      "es": "Muchas imágenes y capas pesan más. Los fondos cargados dañan el contraste y pueden abrumar a algunos lectores."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as maximalist: a painted sky texture background, saturated violet, orange and pink accents, scattered SVG stickers (stars, blobs, crosses) with slight rotations and hard shadows, two contrasting display faces at large sizes, and text set on white torn-paper patches. Keep one clear focal point per section, all body text at 4.5:1 on solid patches, and stop sticker motion under prefers-reduced-motion.",
+    "es": "Rediseña esta página en estilo maximalista: fondo de textura de cielo pintado, acentos saturados violeta, naranja y rosa, pegatinas SVG dispersas (estrellas, manchas, cruces) con leves rotaciones y sombras duras, dos letras de exhibición que contrasten a tamaños grandes y texto sobre parches blancos de papel rasgado. Mantén un punto focal claro por sección, todo el texto corrido a 4.5:1 sobre zonas sólidas y detén el movimiento de las pegatinas con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Teardwn (eCommerce copy chief, personal site)",
+      "url": "https://teardwn.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: painted blue sky texture, scattered black sticker shapes, a cut-out portrait and text set on torn pink-paper strips. Found through One Page Love's 'maximalist' tag.",
+        "es": "Abierto el 2026-11-05: textura de cielo azul pintado, pegatinas negras dispersas, un retrato recortado y texto sobre tiras de papel rosa rasgado. Encontrado con la etiqueta 'maximalist' de One Page Love."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "memphis-design",
+    "anti-design",
+    "collage",
+    "psychedelic",
+    "pop-art"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Maximalist Design Trend: What to Know for 2024, Brenda Barron, Envato Tuts+ (2024-02-28)",
+      "url": "https://webdesign.tutsplus.com/the-maximalist-design-trend-what-to-know-for-2024--cms-108482a",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Dopamine Design UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/dopamine-design/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Dopamina visual: qué es y cómo usar el diseño maximalista sin perder el mensaje, InfoNegocios (2025-05-21)",
+      "url": "https://infonegocios.com.py/default/dopamina-visual-que-es-y-como-usar-el-diseno-maximalista-sin-perder-el-mensaje",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for the Spanish alias 'dopamina visual'.",
+        "es": "Fuente del alias en español 'dopamina visual'."
+      }
+    },
+    {
+      "title": "Maximalist, One Page Love",
+      "url": "https://onepagelove.com/tag/maximalist",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Where the example was found (2026-11-05).",
+        "es": "Donde se encontró el ejemplo (2026-11-05)."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,222 @@
+{
+  "slug": "dithering",
+  "name": {
+    "en": "Dithering",
+    "es": "Dithering"
+  },
+  "aliases": {
+    "en": [
+      "ordered dithering",
+      "Bayer dithering",
+      "1-bit look",
+      "error-diffusion dithering"
+    ],
+    "es": [
+      "tramado",
+      "tramado ordenado",
+      "aspecto de 1 bit"
+    ]
+  },
+  "kinds": [
+    "effect",
+    "technique"
+  ],
+  "tags": [
+    "shader",
+    "retro",
+    "1-bit",
+    "pattern",
+    "webgl",
+    "image",
+    "print"
+  ],
+  "moods": [
+    "nostalgic",
+    "technical",
+    "raw"
+  ],
+  "summary": {
+    "en": "An image or 3D scene is reduced to a few colours and the missing tones are faked with patterns of dots (an ordered Bayer grid or error diffusion), giving a retro 1-bit or printed look. Revived on the web through real-time shaders. Distinct from halftone, which varies dot size on a regular screen.",
+    "es": "Una imagen o escena 3D se reduce a pocos colores y los tonos que faltan se simulan con patrones de puntos (una retícula Bayer ordenada o difusión de error), con un aire retro de 1 bit o impreso. Ha vuelto a la web mediante shaders en tiempo real. Es distinto del semitono, que varía el tamaño del punto sobre una trama regular."
+  },
+  "traits": {
+    "en": [
+      "Two to a few flat colours only",
+      "Tones built from patterned pixels (cross-hatch Bayer or noisy diffusion)",
+      "Visible, crisp pixels at integer scale",
+      "Often applied to 3D scenes or photos in real time"
+    ],
+    "es": [
+      "Solo dos o unos pocos colores planos",
+      "Tonos construidos con píxeles en patrón (Bayer en trama cruzada o difusión con ruido)",
+      "Píxeles visibles y nítidos a escala entera",
+      "A menudo aplicado en tiempo real a escenas 3D o fotos"
+    ]
+  },
+  "origin": {
+    "era": "Technique from early computer graphics; revived in 2020s web shaders",
+    "notes": {
+      "en": "Wikipedia (summary read 2026-11-05) defines dither as intentionally applied noise used to randomise quantisation error and prevent large-scale patterns such as banding. The census gave year_start 2025 from niccolofanton/dithering-shader (created 2025-05-10, MIT, 'Real-time ordered (Bayer) dithering post-processing effect for 3D scenes'), but that only dates one web revival while the technique is decades older, so year_start is left empty instead of misleading. Distinct from halftone; the halftone entry's note mentioning dithering as an alias should be updated. Spanish: the English term is used as name.es on purpose (no Spanish source; 'tramado' clashes with the halftone screen), with 'tramado' as an alias; see glossary-es.md.",
+      "es": "Wikipedia (resumen leído el 2026-11-05) define el dither como ruido aplicado a propósito para aleatorizar el error de cuantización y evitar patrones a gran escala como las bandas. El censo daba year_start 2025 a partir de niccolofanton/dithering-shader (creado el 2025-05-10, MIT, 'Real-time ordered (Bayer) dithering post-processing effect for 3D scenes'), pero eso solo fecha una recuperación en la web y la técnica es décadas anterior, así que year_start queda vacío para no inducir a error. Es distinto del semitono; hay que actualizar la nota de la entrada halftone que menciona el dithering como alias. Español: se usa a propósito el término inglés como name.es (no hay fuente en español; 'tramado' choca con la trama de semitonos), con 'tramado' como alias; ver glossary-es.md."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Retro, game and developer-tool aesthetics",
+      "Hero images or 3D scenes that need a distinctive, low-colour treatment",
+      "Brands with a print or 1-bit identity"
+    ],
+    "es": [
+      "Estéticas retro, de videojuegos y de herramientas para desarrolladores",
+      "Imágenes de cabecera o escenas 3D que necesitan un tratamiento distintivo y de pocos colores",
+      "Marcas con identidad impresa o de 1 bit"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Photos where detail and true colour matter",
+      "Small images, where the pattern turns to noise"
+    ],
+    "es": [
+      "Fotos donde importan el detalle y el color real",
+      "Imágenes pequeñas, donde el patrón se vuelve ruido"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Two colours (black and white, or a dark and a light brand tone) for the classic 1-bit look; four to eight for a retro computer feel.",
+      "es": "Dos colores (blanco y negro, o un tono de marca oscuro y uno claro) para el clásico aspecto de 1 bit; de cuatro a ocho para un aire de ordenador retro."
+    },
+    "swatches": [
+      "#000000",
+      "#ffffff",
+      "#0a2540",
+      "#00b4ff"
+    ]
+  },
+  "motion": {
+    "en": "Static images, or a live shader on a slowly moving 3D scene; under prefers-reduced-motion show a pre-rendered still.",
+    "es": "Imágenes estáticas, o un shader en vivo sobre una escena 3D que se mueve despacio; con prefers-reduced-motion muestra una imagen fija prerenderizada."
+  },
+  "tokens": {
+    "--dither-dark": "#0a2540",
+    "--dither-light": "#00b4ff",
+    "--dither-pixel": "2px"
+  },
+  "css_hints": [
+    "Pre-dither images at build time (Floyd-Steinberg or Bayer) and display them with image-rendering: pixelated at integer scale",
+    "CSS-only Bayer pattern: background-image: url(bayer-4x4.png); with mix-blend-mode over a grayscale image, then a contrast filter",
+    "Live: a fragment shader that compares luminance with a Bayer matrix threshold per pixel",
+    "Keep text as real DOM text above the dithered image"
+  ],
+  "checklist": {
+    "en": [
+      "Pixels displayed at integer scale (no blurry resampling)",
+      "Text not dithered; it stays in the DOM",
+      "Static fallback for the shader version",
+      "Image still recognisable at the chosen colour count"
+    ],
+    "es": [
+      "Píxeles mostrados a escala entera (sin remuestreo borroso)",
+      "El texto no se trama; se queda en el DOM",
+      "Versión estática alternativa para el shader",
+      "La imagen sigue siendo reconocible con el número de colores elegido"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Paper Shaders (dithering, image dithering)",
+        "url": "https://github.com/paper-design/shaders",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "niccolofanton/dithering-shader",
+        "url": "https://github.com/niccolofanton/dithering-shader",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Build-time dithering is cheapest. Paper Shaders' license is recorded in ATTRIBUTION.md from batch 1 (Apache-2.0); dithering-shader is a React Three Fiber post-processing effect (MIT).",
+      "es": "Tramar al compilar es lo más barato. La licencia de Paper Shaders está registrada en ATTRIBUTION.md desde la tanda 1 (Apache-2.0); dithering-shader es un efecto de posprocesado para React Three Fiber (MIT)."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Pre-dithered images are light; live shaders cost a WebGL context. Fine patterns can shimmer when scaled.",
+      "es": "Las imágenes tramadas de antemano son ligeras; los shaders en vivo cuestan un contexto WebGL. Los patrones finos pueden vibrar al escalarse."
+    }
+  },
+  "prompt": {
+    "en": "Give the hero image a two-colour dithered look: reduce it to dark navy #0a2540 and bright cyan #00b4ff with an ordered 4x4 Bayer dither, display it with image-rendering: pixelated at an integer scale, and keep the headline as real text above it. If you use a live shader, provide a pre-rendered still for prefers-reduced-motion and unsupported browsers.",
+    "es": "Dale a la imagen del hero un aspecto tramado a dos colores: redúcela a azul marino oscuro #0a2540 y cian brillante #00b4ff con un tramado Bayer ordenado de 4x4, muéstrala con image-rendering: pixelated a escala entera y deja el titular como texto real por encima. Si usas un shader en vivo, ofrece una imagen fija prerenderizada para prefers-reduced-motion y para navegadores sin soporte."
+  },
+  "examples": [
+    {
+      "title": "Paper Shaders: dithering",
+      "url": "https://shaders.paper.design/dithering",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: live shader playground showing a sphere rendered in two colours with a dithered pattern, with controls for colours, shape and pixel size.",
+        "es": "Abierto el 2026-11-05: playground de shader en vivo que muestra una esfera dibujada a dos colores con patrón tramado, con controles de color, forma y tamaño de píxel."
+      },
+      "license": "Apache-2.0",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "niccolofanton/dithering-shader (GitHub)",
+      "url": "https://github.com/niccolofanton/dithering-shader",
+      "type": "repo",
+      "note": {
+        "en": "Real-time ordered Bayer dithering for 3D scenes (React Three Fiber), MIT; repo data read from the GitHub API on 2026-11-05, page not opened.",
+        "es": "Tramado Bayer ordenado en tiempo real para escenas 3D (React Three Fiber), MIT; datos del repositorio leídos en la API de GitHub el 2026-11-05, página no abierta."
+      },
+      "license": "MIT"
+    }
+  ],
+  "related": [
+    "halftone",
+    "pixel-art-ui",
+    "classic-mac-ui",
+    "duotone",
+    "risograph"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Dither, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dither",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
+        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+      }
+    },
+    {
+      "title": "Paper Shaders",
+      "url": "https://shaders.paper.design/",
+      "type": "docs",
+      "accessed_at": "2026-11-05"
+    },
+    {
+      "title": "niccolofanton/dithering-shader (GitHub)",
+      "url": "https://github.com/niccolofanton/dithering-shader",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Creation date, description and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Fecha de creación, descripción y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

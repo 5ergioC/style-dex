@@ -1,0 +1,203 @@
+{
+  "slug": "classic-mac-ui",
+  "name": {
+    "en": "Classic Mac OS UI",
+    "es": "Interfaz clásica de Mac OS"
+  },
+  "aliases": {
+    "en": [
+      "System 7 look",
+      "System 6 look",
+      "retro Apple UI",
+      "classic Macintosh UI"
+    ],
+    "es": [
+      "estilo System 7",
+      "interfaz retro de Apple",
+      "Macintosh clásico"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "retro",
+    "1-bit",
+    "pixel",
+    "desktop-ui",
+    "nostalgia",
+    "monochrome",
+    "apple"
+  ],
+  "moods": [
+    "nostalgic",
+    "calm",
+    "technical"
+  ],
+  "summary": {
+    "en": "Interfaces that recreate the classic Macintosh desktop: black-and-white or near-monochrome windows with striped title bars, crisp one-pixel outlines, bitmap-style fonts, dithered patterns and simple rounded buttons.",
+    "es": "Interfaces que recrean el escritorio del Macintosh clásico: ventanas en blanco y negro o casi monocromas con barras de título rayadas, contornos nítidos de un píxel, letras de mapa de bits, patrones tramados y botones redondeados sencillos."
+  },
+  "traits": {
+    "en": [
+      "Horizontal-striped title bars with a close box",
+      "1px black outlines and hard drop shadows",
+      "Bitmap or Chicago-like system font",
+      "Dithered grey patterns instead of real greys",
+      "Menu bar across the top of the screen"
+    ],
+    "es": [
+      "Barras de título con rayas horizontales y casilla de cierre",
+      "Contornos negros de 1px y sombras duras",
+      "Letra de sistema de mapa de bits o tipo Chicago",
+      "Patrones grises tramados en lugar de grises reales",
+      "Barra de menús a lo ancho de la parte superior"
+    ]
+  },
+  "origin": {
+    "era": "1980s to 1990s classic Macintosh; web recreations in the 2020s",
+    "place": "Apple, Cupertino",
+    "year_start": 1991,
+    "notes": {
+      "en": "year_start 1991 refers to System 7 (initial release 13 May 1991, Wikipedia); the classic Mac look is older (1984 Macintosh), not sourced here. system.css ('A design system for building retro Apple interfaces', MIT) was created 2022-08-05 and had about 3.9k stars on 2026-11-05 (GitHub API). poolsuite.net is often cited but is JavaScript-only and was not verified. Kept separate from retro-windows-ui by editorial decision. Spanish name and aliases are drafts.",
+      "es": "year_start 1991 corresponde a System 7 (lanzamiento inicial el 13 de mayo de 1991, Wikipedia); el aspecto del Mac clásico es anterior (Macintosh de 1984), sin fuente aquí. system.css ('A design system for building retro Apple interfaces', MIT) se creó el 2022-08-05 y tenía unas 3.900 estrellas el 2026-11-05 (API de GitHub). Se suele citar poolsuite.net, pero solo funciona con JavaScript y no se verificó. Se mantiene separado de retro-windows-ui por decisión editorial. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Personal sites, indie tools and docs with a playful retro-computing angle",
+      "Apps with a calm, low-colour, keyboard-friendly feel"
+    ],
+    "es": [
+      "Sitios personales, herramientas independientes y documentación con un guiño a la informática retro",
+      "Aplicaciones con un aire tranquilo, de pocos colores y cómodo para el teclado"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Mainstream commercial products that must look current",
+      "Dense data where tiny bitmap type hurts legibility"
+    ],
+    "es": [
+      "Productos comerciales generalistas que deben parecer actuales",
+      "Datos densos donde la letra pequeña de mapa de bits dificulta la lectura"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Pure black on white, with greys only as dithered patterns. A single colour accent is allowed for later System 7 touches.",
+      "es": "Negro puro sobre blanco, con grises solo como patrones tramados. Se admite un único color de acento para los toques del System 7 posterior."
+    },
+    "swatches": [
+      "#000000",
+      "#ffffff",
+      "#aaaaaa"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Chicago-like bitmap faces for titles and menus (system.css ships pixel fonts), Geneva-like small sans for body; avoid anti-aliasing tricks on tiny text.",
+      "es": "Letras de mapa de bits tipo Chicago para títulos y menús (system.css incluye fuentes de píxel) y una sans pequeña tipo Geneva para el cuerpo; evita trucos de suavizado en el texto diminuto."
+    }
+  },
+  "motion": {
+    "en": "Essentially none: instant window changes, maybe a zoom-rect outline when a window opens.",
+    "es": "Prácticamente ninguno: cambios de ventana instantáneos, quizá un rectángulo de contorno que se amplía al abrir una ventana."
+  },
+  "tokens": {
+    "--mac-ink": "#000000",
+    "--mac-paper": "#ffffff",
+    "--mac-border": "1px solid #000",
+    "--mac-shadow": "2px 2px 0 #000"
+  },
+  "css_hints": [
+    ".title-bar { background: repeating-linear-gradient(#000 0 1px, #fff 1px 3px); } /* striped bar */",
+    ".window { border: var(--mac-border); box-shadow: var(--mac-shadow); background: var(--mac-paper); }",
+    "Dither: background-image: conic-gradient(#000 25%, #fff 0 50%, #000 0 75%, #fff 0); background-size: 2px 2px;",
+    "image-rendering: pixelated; for any bitmap icons; -webkit-font-smoothing: none for pixel fonts"
+  ],
+  "checklist": {
+    "en": [
+      "Pixel fonts used only at their designed sizes",
+      "Body text still readable at normal size",
+      "Focus outlines visible (black on white)",
+      "Works in both pointer and keyboard use"
+    ],
+    "es": [
+      "Las fuentes de píxel solo se usan en los tamaños para los que se diseñaron",
+      "El texto corrido sigue legible a tamaño normal",
+      "Los contornos de foco se ven (negro sobre blanco)",
+      "Funciona tanto con puntero como con teclado"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "system.css",
+        "url": "https://github.com/sakofchit/system.css",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "system.css styles semantic HTML in the System 6 to 7 look without JavaScript. A static sample needs only borders, a striped gradient and a pixel font.",
+      "es": "system.css estiliza HTML semántico con el aspecto de System 6 a 7 sin JavaScript. Una muestra estática solo necesita bordes, un degradado rayado y una fuente de píxel."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Black on white has excellent contrast, but small bitmap fonts and dithered patterns can be hard to read; keep body text at a readable size.",
+      "es": "El negro sobre blanco tiene un contraste excelente, pero las fuentes pequeñas de mapa de bits y los patrones tramados pueden costar de leer; mantén el texto corrido a un tamaño legible."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a classic Mac OS (System 7) desktop: white background, black 1px outlines with 2px hard shadows, windows with horizontally striped title bars and a square close box, a menu bar across the top, Chicago-like pixel font for titles and menus, and dithered patterns instead of greys. No colour, no gradients other than the stripes, no animation. Keep body text readable at 16px.",
+    "es": "Rediseña esta página como un escritorio de Mac OS clásico (System 7): fondo blanco, contornos negros de 1px con sombras duras de 2px, ventanas con barras de título de rayas horizontales y casilla de cierre cuadrada, una barra de menús arriba, fuente de píxel tipo Chicago para títulos y menús y patrones tramados en lugar de grises. Sin color, sin más degradados que las rayas, sin animación. Mantén el texto corrido legible a 16px."
+  },
+  "examples": [
+    {
+      "title": "system.css, retro Apple design system (Sakun Acharige)",
+      "url": "https://sakofchit.github.io/system.css/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: documentation page styled as a classic Mac window, with striped title bars, pixel fonts, scroll bars and buttons in black and white.",
+        "es": "Abierto el 2026-11-05: página de documentación con aspecto de ventana del Mac clásico, con barras de título rayadas, fuentes de píxel, barras de scroll y botones en blanco y negro."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "retro-windows-ui",
+    "pixel-art-ui",
+    "skeuomorphism",
+    "dithering"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "sakofchit/system.css (GitHub)",
+      "url": "https://github.com/sakofchit/system.css",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "System 7, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/System_7",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

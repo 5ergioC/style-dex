@@ -1,0 +1,235 @@
+{
+  "slug": "infinite-canvas",
+  "name": {
+    "en": "Infinite canvas",
+    "es": "Lienzo infinito"
+  },
+  "aliases": {
+    "en": [
+      "zoomable canvas",
+      "whiteboard canvas",
+      "spatial canvas"
+    ],
+    "es": [
+      "pizarra infinita",
+      "lienzo con zoom"
+    ]
+  },
+  "kinds": [
+    "layout-pattern",
+    "interaction"
+  ],
+  "tags": [
+    "whiteboard",
+    "pan",
+    "zoom",
+    "product-ui",
+    "react",
+    "canvas",
+    "collaboration"
+  ],
+  "moods": [
+    "playful",
+    "technical",
+    "calm"
+  ],
+  "summary": {
+    "en": "An unbounded 2D workspace that people pan and zoom, placing and arranging content freely instead of scrolling a linear page. Typical of whiteboards, design tools and node editors, and lately borrowed by marketing sites.",
+    "es": "Un espacio de trabajo 2D sin límites que se recorre con desplazamiento y zoom, donde el contenido se coloca y ordena libremente en lugar de hacer scroll por una página lineal. Típico de pizarras, herramientas de diseño y editores de nodos, y últimamente adoptado por sitios de marketing."
+  },
+  "traits": {
+    "en": [
+      "Pan by dragging, zoom with wheel or pinch",
+      "Dot or line grid background that scales with zoom",
+      "Objects placed by coordinates, not document flow",
+      "Floating toolbars and minimal fixed chrome",
+      "Overview at low zoom, detail at high zoom"
+    ],
+    "es": [
+      "Desplazamiento arrastrando y zoom con la rueda o con pinza",
+      "Fondo de puntos o líneas que escala con el zoom",
+      "Objetos colocados por coordenadas, no por el flujo del documento",
+      "Barras de herramientas flotantes y poco marco fijo",
+      "Vista general con poco zoom, detalle con mucho"
+    ]
+  },
+  "origin": {
+    "era": "2010s and 2020s product UI (whiteboards, design and node tools)",
+    "notes": {
+      "en": "year_start is empty: the evidence found only gives floors for specific tools (excalidraw repo created 2020-01-02, MIT; tldraw repo 2021-05-09; GitHub API, 2026-11-05), and the pattern is clearly older; the infinitecanvas.tools history page was not checked. Kept as an entry by Sergio's decision (coverage.md, answer 9): a product pattern rather than a marketing-site layout. Webflow's 2026 trend list names 'the infinite canvas' for sites. 'spatial canvas' is an inferred alias, not seen verbatim. Spanish name and aliases are drafts.",
+      "es": "year_start queda vacío: la evidencia encontrada solo da mínimos para herramientas concretas (repositorio de excalidraw creado el 2020-01-02, MIT; repositorio de tldraw, 2021-05-09; API de GitHub, 2026-11-05), y el patrón es claramente anterior; no se revisó la página de historia de infinitecanvas.tools. Se mantiene como entrada por decisión de Sergio (coverage.md, respuesta 9): es un patrón de producto más que un diseño de sitio de marketing. La lista de tendencias 2026 de Webflow incluye 'the infinite canvas' para sitios. 'spatial canvas' es un alias inferido, no visto literalmente. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Whiteboards, mind maps, diagram and node editors",
+      "Portfolios or showcases meant to be explored, not read in order",
+      "Content whose meaning lives in spatial relationships"
+    ],
+    "es": [
+      "Pizarras, mapas mentales, editores de diagramas y de nodos",
+      "Portafolios o escaparates pensados para explorarse, no para leerse en orden",
+      "Contenido cuyo sentido está en las relaciones espaciales"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content that has a natural reading order",
+      "Audiences on touch devices without clear pan and zoom affordances",
+      "Pages that must work fully without JavaScript"
+    ],
+    "es": [
+      "Contenido con un orden de lectura natural",
+      "Públicos en dispositivos táctiles sin indicaciones claras para desplazar y hacer zoom",
+      "Páginas que deben funcionar por completo sin JavaScript"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Quiet off-white or dark-grey ground with a faint dot grid; colour reserved for objects and selection states.",
+      "es": "Fondo tranquilo color hueso o gris oscuro con una retícula de puntos tenue; el color se reserva para los objetos y los estados de selección."
+    },
+    "swatches": [
+      "#f8f8f6",
+      "#d4d4d0",
+      "#1e1e1e",
+      "#4f6bed"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Plain UI sans for chrome; objects may use a hand-drawn or casual face (Excalidraw) or the product's text style. Text must stay legible at the default zoom.",
+      "es": "Sans de interfaz sencilla para el marco; los objetos pueden usar una letra a mano o informal (Excalidraw) o el estilo de texto del producto. El texto debe leerse bien con el zoom por defecto."
+    }
+  },
+  "motion": {
+    "en": "Smooth, eased pan and zoom tied to input; inertia after a drag. Avoid automatic camera moves, or make them instant under prefers-reduced-motion.",
+    "es": "Desplazamiento y zoom suaves y ligados a la entrada; inercia tras arrastrar. Evita los movimientos automáticos de cámara, o hazlos instantáneos con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--canvas-bg": "#f8f8f6",
+    "--canvas-dot": "#d4d4d0",
+    "--canvas-dot-spacing": "24px",
+    "--canvas-selection": "#4f6bed"
+  },
+  "css_hints": [
+    "background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px); background-size: var(--canvas-dot-spacing) var(--canvas-dot-spacing);",
+    ".world { transform: translate(var(--x), var(--y)) scale(var(--zoom)); transform-origin: 0 0; }",
+    "touch-action: none; on the viewport so pointer events can drive pan and pinch",
+    "Scale background-size and background-position with the camera so the grid moves with the world"
+  ],
+  "checklist": {
+    "en": [
+      "Pan and zoom work with mouse, trackpad, touch and keyboard",
+      "A visible way to reset or fit the view",
+      "Objects are reachable by keyboard and announced to screen readers",
+      "Minimum and maximum zoom are clamped"
+    ],
+    "es": [
+      "El desplazamiento y el zoom funcionan con ratón, trackpad, pantalla táctil y teclado",
+      "Hay una forma visible de restablecer o ajustar la vista",
+      "Los objetos se alcanzan con teclado y se anuncian al lector de pantalla",
+      "El zoom mínimo y máximo están limitados"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "tldraw SDK",
+        "url": "https://github.com/tldraw/tldraw",
+        "license": "tldraw license (see repo)"
+      },
+      {
+        "name": "Excalidraw",
+        "url": "https://github.com/excalidraw/excalidraw",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "A small React component can fake the pattern with a transformed container and pointer events. Full tools use canvas or SVG rendering. The GitHub API reports tldraw's license as NOASSERTION (a custom license); check it before use. Excalidraw is MIT.",
+      "es": "Un componente React pequeño puede simular el patrón con un contenedor transformado y eventos de puntero. Las herramientas completas renderizan con canvas o SVG. La API de GitHub da para tldraw la licencia NOASSERTION (una licencia propia); revísala antes de usarla. Excalidraw es MIT."
+    }
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "moderate",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Many objects at high zoom need virtualisation. Spatial layouts are hard to expose to keyboard and screen-reader users; provide a list or outline view.",
+      "es": "Muchos objetos con zoom alto requieren virtualización. Los diseños espaciales son difíciles de exponer a teclado y lector de pantalla; ofrece una vista de lista o esquema."
+    }
+  },
+  "prompt": {
+    "en": "Make this section an infinite canvas: a full-viewport area with an off-white background and a faint 24px dot grid, where cards are positioned by x/y coordinates inside a world container. Drag to pan, wheel or pinch to zoom (clamped between 0.25 and 4), with a floating toolbar for zoom in, zoom out and fit. Move the dot grid with the camera. Add keyboard controls and a list view of all cards for screen-reader users.",
+    "es": "Convierte esta sección en un lienzo infinito: un área a pantalla completa con fondo color hueso y una retícula tenue de puntos cada 24px, donde las tarjetas se colocan por coordenadas x/y dentro de un contenedor de mundo. Arrastrar desplaza, la rueda o la pinza hacen zoom (limitado entre 0,25 y 4), con una barra flotante para acercar, alejar y ajustar. Mueve la retícula con la cámara. Añade controles de teclado y una vista en lista de todas las tarjetas para lectores de pantalla."
+  },
+  "examples": [
+    {
+      "title": "Excalidraw",
+      "url": "https://excalidraw.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: open whiteboard with a floating toolbar, hand-drawn style and a pannable, zoomable canvas.",
+        "es": "Abierto el 2026-11-05: pizarra abierta con barra de herramientas flotante, estilo dibujado a mano y un lienzo que se desplaza y amplía."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "tldraw, infinite canvas SDK for React",
+      "url": "https://tldraw.dev/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05 as text: the SDK's marketing site ('Build infinite canvas apps in React'); the canvas itself was not tried on this page.",
+        "es": "Abierto el 2026-11-05 como texto: el sitio comercial del SDK ('Build infinite canvas apps in React'); el lienzo en sí no se probó en esta página."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "card-based-layout",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Infinite Canvas: Tools that work the way we think",
+      "url": "https://infinitecanvas.tools/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "What is an infinite canvas, Infinite Canvas Tutorial (Yuqi Pan)",
+      "url": "https://infinite-canvas-tutorial.pages.dev/guide/what-is-an-infinite-canvas",
+      "type": "docs",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "MIT-licensed tutorial; source for the defining traits.",
+        "es": "Tutorial con licencia MIT; fuente de los rasgos que lo definen."
+      }
+    },
+    {
+      "title": "8 web design trends to watch in 2026, Leah Retta, Webflow blog (2025-12-23)",
+      "url": "https://webflow.com/blog/web-design-trends-2026",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "excalidraw/excalidraw and tldraw/tldraw (GitHub API)",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Creation dates and licenses read on 2026-11-05.",
+        "es": "Fechas de creación y licencias leídas el 2026-11-05."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

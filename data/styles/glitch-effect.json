@@ -1,0 +1,219 @@
+{
+  "slug": "glitch-effect",
+  "name": {
+    "en": "Glitch effect",
+    "es": "Efecto glitch"
+  },
+  "aliases": {
+    "en": [
+      "digital glitch",
+      "RGB split",
+      "datamosh look",
+      "glitch art"
+    ],
+    "es": [
+      "glitch",
+      "efecto de fallo digital"
+    ]
+  },
+  "kinds": [
+    "effect"
+  ],
+  "tags": [
+    "distortion",
+    "rgb-split",
+    "clip-path",
+    "shader",
+    "cyberpunk",
+    "tech",
+    "animation"
+  ],
+  "moods": [
+    "energetic",
+    "raw",
+    "futuristic"
+  ],
+  "summary": {
+    "en": "Images or text tear, jitter and split into offset colour channels, imitating a corrupted digital signal. Built with layered clip-path slices and offsets in CSS, or with post-processing shaders in WebGL.",
+    "es": "Imágenes o textos se rasgan, tiemblan y se separan en canales de color desplazados, imitando una señal digital corrupta. Se construye con cortes de clip-path en capas y desplazamientos en CSS, o con shaders de posprocesado en WebGL."
+  },
+  "traits": {
+    "en": [
+      "Red and cyan channel offsets (RGB split)",
+      "Horizontal slices that jump sideways",
+      "Short, irregular bursts rather than constant motion",
+      "Scan lines and noise"
+    ],
+    "es": [
+      "Desplazamiento de canales rojo y cian (separación RGB)",
+      "Franjas horizontales que saltan hacia los lados",
+      "Ráfagas cortas e irregulares en lugar de movimiento constante",
+      "Líneas de escaneo y ruido"
+    ]
+  },
+  "origin": {
+    "era": "2010s web, from glitch art",
+    "year_start": 2017,
+    "notes": {
+      "en": "Wikipedia (summary read 2026-11-05) describes glitch art as a movement that uses digital or analog errors for aesthetic purposes, retrospectively traced to 20th-century practices. year_start 2017 is an evidence floor for the web effect only: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') was created 2017-12-21, with no license per the GitHub API; its demo returned a 404 page on 2026-11-05. The three.js glitch example opens behind a photosensitivity warning, which is itself a sign of the accessibility risk. Overlaps cyberpunk-ui. Spanish name is a draft.",
+      "es": "Wikipedia (resumen leído el 2026-11-05) describe el glitch art como un movimiento que usa errores digitales o analógicos con fines estéticos, rastreado retrospectivamente hasta prácticas del siglo XX. year_start 2017 es un mínimo con evidencia solo para el efecto web: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') se creó el 2017-12-21, sin licencia según la API de GitHub; su demo devolvió una página 404 el 2026-11-05. El ejemplo de glitch de three.js se abre tras un aviso de fotosensibilidad, lo que ya indica el riesgo de accesibilidad. Se solapa con cyberpunk-ui. El nombre en español es un borrador."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Gaming, electronic music, tech events and cyberpunk-themed sites",
+      "Brief hover or transition accents"
+    ],
+    "es": [
+      "Sitios de videojuegos, música electrónica, eventos tecnológicos y temática cyberpunk",
+      "Acentos breves al pasar el cursor o en transiciones"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Continuous animation on large areas",
+      "Anywhere near body text or critical information",
+      "Audiences with photosensitive epilepsy, without a strict reduced-motion path"
+    ],
+    "es": [
+      "Animación continua en zonas grandes",
+      "Cerca del texto corrido o de información crítica",
+      "Públicos con epilepsia fotosensible, sin una alternativa estricta de movimiento reducido"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Dark ground with white or neon type; red (#ff003c) and cyan (#00f0ff) for the split channels.",
+      "es": "Fondo oscuro con texto blanco o de neón; rojo (#ff003c) y cian (#00f0ff) para los canales separados."
+    },
+    "swatches": [
+      "#0a0a0a",
+      "#ffffff",
+      "#ff003c",
+      "#00f0ff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Bold sans or monospace headlines take the glitch; body text never does.",
+      "es": "Los titulares en sans gruesa o monoespaciada reciben el glitch; el texto corrido nunca."
+    }
+  },
+  "motion": {
+    "en": "Short bursts (100 to 300 ms) at irregular intervals or on hover; never more than three flashes per second (WCAG 2.3.1). Off under prefers-reduced-motion.",
+    "es": "Ráfagas cortas (100 a 300 ms) a intervalos irregulares o al pasar el cursor; nunca más de tres destellos por segundo (WCAG 2.3.1). Apagado con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--glitch-red": "#ff003c",
+    "--glitch-cyan": "#00f0ff",
+    "--glitch-offset": "3px",
+    "--glitch-duration": "300ms"
+  },
+  "css_hints": [
+    ".glitch::before, .glitch::after { content: attr(data-text); position: absolute; inset: 0; }",
+    ".glitch::before { color: var(--glitch-red); transform: translateX(calc(var(--glitch-offset) * -1)); clip-path: inset(10% 0 60% 0); }",
+    ".glitch::after { color: var(--glitch-cyan); transform: translateX(var(--glitch-offset)); clip-path: inset(55% 0 15% 0); }",
+    "Animate clip-path inset values in a few keyframes; aria-hidden on the duplicated layers",
+    "@media (prefers-reduced-motion: reduce) { .glitch::before, .glitch::after { animation: none; display: none; } }"
+  ],
+  "checklist": {
+    "en": [
+      "No more than three flashes per second",
+      "Bursts are short and not continuous",
+      "Duplicated text layers hidden from screen readers",
+      "Completely off under prefers-reduced-motion"
+    ],
+    "es": [
+      "No más de tres destellos por segundo",
+      "Las ráfagas son cortas y no continuas",
+      "Las capas de texto duplicadas quedan ocultas al lector de pantalla",
+      "Completamente apagado con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "three.js (GlitchPass)",
+        "url": "https://github.com/mrdoob/three.js",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "CSS clip-path and pseudo-elements handle text and small images; full-screen glitch uses a post-processing pass (three.js GlitchPass).",
+      "es": "clip-path y pseudoelementos de CSS resuelven texto e imágenes pequeñas; el glitch a pantalla completa usa un pase de posprocesado (GlitchPass de three.js)."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Flashing content can trigger seizures; keep bursts short, rare and optional.",
+      "es": "El contenido que destella puede provocar crisis; las ráfagas deben ser cortas, poco frecuentes y opcionales."
+    }
+  },
+  "prompt": {
+    "en": "Add a glitch effect to the hero headline only: duplicate the text in ::before and ::after (aria-hidden), offset them 3px in red and cyan, and animate clip-path slices in short 300 ms bursts on hover and every few seconds at irregular intervals. Never exceed three flashes per second, keep body text untouched, and remove the effect completely under prefers-reduced-motion.",
+    "es": "Añade un efecto glitch solo al titular del hero: duplica el texto en ::before y ::after (aria-hidden), desplázalos 3px en rojo y cian, y anima cortes de clip-path en ráfagas cortas de 300 ms al pasar el cursor y cada pocos segundos a intervalos irregulares. No superes nunca tres destellos por segundo, no toques el texto corrido y elimina el efecto por completo con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "three.js example: postprocessing / digital glitch",
+      "url": "https://threejs.org/examples/webgl_postprocessing_glitch.html",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: the page opens behind a photosensitivity warning with an 'OK' button; the effect itself was not viewed. Official three.js example.",
+        "es": "Abierto el 2026-11-05: la página se abre tras un aviso de fotosensibilidad con un botón 'OK'; no se vio el efecto en sí. Ejemplo oficial de three.js."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "codrops/CSSGlitchEffect (GitHub)",
+      "url": "https://github.com/codrops/CSSGlitchEffect",
+      "type": "repo",
+      "note": {
+        "en": "CSS-only glitch with clip-path animations (2017). No license per the GitHub API; the demo URL returned a 404 page on 2026-11-05. Not reopened.",
+        "es": "Glitch solo con CSS y animaciones de clip-path (2017). Sin licencia según la API de GitHub; la URL de la demo devolvió una página 404 el 2026-11-05. No se volvió a abrir."
+      },
+      "license": "proprietary"
+    }
+  ],
+  "related": [
+    "cyberpunk-ui",
+    "vaporwave",
+    "synthwave-outrun",
+    "kinetic-typography"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Glitch art, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Glitch_art",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
+        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+      }
+    },
+    {
+      "title": "codrops/CSSGlitchEffect (GitHub)",
+      "url": "https://github.com/codrops/CSSGlitchEffect",
+      "type": "repo",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "three.js example: postprocessing / digital glitch",
+      "url": "https://threejs.org/examples/webgl_postprocessing_glitch.html",
+      "type": "docs",
+      "accessed_at": "2026-11-05"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

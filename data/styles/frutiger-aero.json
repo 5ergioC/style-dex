@@ -1,0 +1,225 @@
+{
+  "slug": "frutiger-aero",
+  "name": {
+    "en": "Frutiger Aero",
+    "es": "Frutiger Aero"
+  },
+  "aliases": {
+    "en": [
+      "Aero",
+      "Web 2.0 Gloss",
+      "Web 2.0 aesthetic"
+    ],
+    "es": [
+      "estética Frutiger Aero",
+      "estética Web 2.0"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "glossy",
+    "y2k-adjacent",
+    "nature",
+    "skeuomorphic",
+    "nostalgia",
+    "windows-vista",
+    "web-2.0"
+  ],
+  "moods": [
+    "nostalgic",
+    "dreamy",
+    "calm",
+    "futuristic"
+  ],
+  "summary": {
+    "en": "The glossy, optimistic corporate-tech look of roughly 2004 to 2013: glassy and shiny UI, humanist sans type, sky blues and grass greens, water, bubbles, auroras and lens flares, all signalling clean technology in harmony with nature.",
+    "es": "El aspecto corporativo y tecnológico, brillante y optimista, de aproximadamente 2004 a 2013: interfaz vidriosa y reluciente, sans humanista, azules de cielo y verdes de césped, agua, burbujas, auroras y destellos de lente, todo para transmitir una tecnología limpia en armonía con la naturaleza."
+  },
+  "traits": {
+    "en": [
+      "Glossy buttons and panels with a white highlight across the top half",
+      "Translucent glass chrome (Windows Vista and 7 Aero)",
+      "Nature imagery: blue skies, green grass, water, bubbles, fish",
+      "Humanist sans type (Frutiger, Segoe, Myriad)",
+      "Soft reflections, lens flares and gradients everywhere"
+    ],
+    "es": [
+      "Botones y paneles brillantes con un reflejo blanco en la mitad superior",
+      "Marcos de vidrio translúcido (Aero de Windows Vista y 7)",
+      "Imágenes de naturaleza: cielos azules, césped verde, agua, burbujas, peces",
+      "Sans humanista (Frutiger, Segoe, Myriad)",
+      "Reflejos suaves, destellos de lente y degradados por todas partes"
+    ]
+  },
+  "origin": {
+    "era": "Mid-2000s to early 2010s; named in 2018; revival from 2023",
+    "year_start": 2004,
+    "notes": {
+      "en": "CARI (Consumer Aesthetics Research Institute) names Windows Vista's 'Aero' guidelines and Adrian Frutiger's typeface as the namesakes and dates the look to about 2005 to 2013. English Wikipedia says it was named in 2018 by Sofi Xian (formerly Sofia Lee) of CARI and that most critics date it 2004 to 2013; year_start 2004 follows Wikipedia. The look returned around 2023 as a nostalgia aesthetic. Overlaps skeuomorphism and glassmorphism. Spanish: es.wikipedia uses 'Frutiger Aero' unchanged, so name.es equals the English name on purpose (proper name).",
+      "es": "CARI (Consumer Aesthetics Research Institute) señala como origen del nombre las pautas 'Aero' de Windows Vista y la tipografía de Adrian Frutiger, y fecha el estilo entre 2005 y 2013 aproximadamente. La Wikipedia en inglés dice que lo bautizó en 2018 Sofi Xian (antes Sofia Lee), de CARI, y que la mayoría de críticos lo sitúan entre 2004 y 2013; year_start 2004 sigue a Wikipedia. El estilo volvió hacia 2023 como estética nostálgica. Se solapa con el esqueumorfismo y el glassmorphism. Español: es.wikipedia usa 'Frutiger Aero' sin traducir, así que name.es coincide a propósito con el nombre inglés (nombre propio)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Nostalgia campaigns, music and fan sites aimed at people who grew up with Vista and Wii-era tech",
+      "Eco or wellness brands that want a hopeful, techno-natural mood",
+      "Playful product pages that can carry glossy buttons and imagery"
+    ],
+    "es": [
+      "Campañas nostálgicas, sitios de música y de fans dirigidos a quien creció con la tecnología de la época de Vista y Wii",
+      "Marcas ecológicas o de bienestar que quieren un tono esperanzador, tecnológico y natural",
+      "Páginas de producto lúdicas que admiten botones brillantes e imágenes"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Serious, minimal or enterprise products",
+      "When gloss and texture behind text lower contrast"
+    ],
+    "es": [
+      "Productos serios, minimalistas o corporativos",
+      "Cuando el brillo y la textura detrás del texto bajan el contraste"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Sky blue, aqua and grass green with white highlights; deep green or navy for contrast panels. Gradients rather than flat fills.",
+      "es": "Azul cielo, aguamarina y verde césped con reflejos blancos; verde oscuro o azul marino para los paneles de contraste. Degradados en lugar de rellenos planos."
+    },
+    "swatches": [
+      "#2fa4e7",
+      "#7fd3f7",
+      "#5cb85c",
+      "#a8e063",
+      "#0b3d2e",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Humanist sans (Frutiger-like; Segoe UI or Myriad as stand-ins), medium weights, often with a soft glow or reflection on headings.",
+      "es": "Sans humanista (tipo Frutiger; Segoe UI o Myriad como sustitutas), pesos medios, a menudo con un brillo suave o reflejo en los titulares."
+    }
+  },
+  "motion": {
+    "en": "Gentle: floating bubbles, slow shimmer across glossy buttons, soft fades. Stop ambient motion under prefers-reduced-motion.",
+    "es": "Suave: burbujas que flotan, un brillo lento que recorre los botones, fundidos suaves. Detén el movimiento ambiental con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--aero-sky": "#2fa4e7",
+    "--aero-grass": "#5cb85c",
+    "--aero-gloss": "linear-gradient(to bottom, rgba(255,255,255,0.75), rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 51%)",
+    "--aero-radius": "8px",
+    "--aero-glass": "rgba(255, 255, 255, 0.35)"
+  },
+  "css_hints": [
+    ".btn { background: var(--aero-gloss), linear-gradient(var(--aero-sky), #1a6fb3); border-radius: var(--aero-radius); box-shadow: inset 0 1px 0 #fff, 0 2px 6px rgba(0,0,0,0.3); }",
+    ".panel { background: var(--aero-glass); backdrop-filter: blur(8px) saturate(140%); border: 1px solid rgba(255,255,255,0.6); }",
+    "Bubbles: radial-gradient(circle at 30% 30%, #fff, rgba(255,255,255,0.2) 40%, transparent 70%) on round elements",
+    "Use nature photography as the page background, with text on solid or strongly frosted panels"
+  ],
+  "checklist": {
+    "en": [
+      "Every text block sits on a solid or strongly frosted panel",
+      "Gloss highlight is consistent (same light direction everywhere)",
+      "Contrast checked on top of gradients, not on the flat colour",
+      "Ambient animation stops under prefers-reduced-motion"
+    ],
+    "es": [
+      "Cada bloque de texto está sobre un panel sólido o muy esmerilado",
+      "El reflejo es coherente (misma dirección de luz en todo)",
+      "Contraste medido sobre los degradados, no sobre el color plano",
+      "La animación ambiental se detiene con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "7.css (Windows 7 UI)",
+        "url": "https://github.com/khang-nd/7.css",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Plain CSS gradients, box-shadow and backdrop-filter cover the look. 7.css recreates only the Windows 7 Aero window chrome, which is one part of the style.",
+      "es": "Los degradados, box-shadow y backdrop-filter de CSS bastan para el estilo. 7.css recrea solo el marco de ventanas Aero de Windows 7, que es una parte del estilo."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "backdrop-filter over large photos costs GPU time. Gloss and busy backgrounds make contrast hard; keep text on calm panels.",
+      "es": "backdrop-filter sobre fotos grandes cuesta GPU. El brillo y los fondos cargados dificultan el contraste; deja el texto sobre paneles tranquilos."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in Frutiger Aero: a bright nature photo background (blue sky, green grass or water), content on translucent white glass panels with backdrop-filter blur and a thin white border, glossy sky-blue and grass-green buttons with a white highlight on the top half, a humanist sans like Segoe UI, and a few soft floating bubbles. Keep all text on solid or strongly frosted panels with at least 4.5:1 contrast, and stop the bubbles under prefers-reduced-motion.",
+    "es": "Rediseña esta página en estilo Frutiger Aero: fondo de foto de naturaleza luminosa (cielo azul, césped verde o agua), contenido en paneles de vidrio blanco translúcido con desenfoque de fondo y un borde blanco fino, botones brillantes azul cielo y verde césped con un reflejo blanco en la mitad superior, una sans humanista como Segoe UI y algunas burbujas suaves flotando. Deja todo el texto sobre paneles sólidos o muy esmerilados con contraste de al menos 4.5:1 y detén las burbujas con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "The Frutiger Aero Archive",
+      "url": "https://frutigeraeroarchive.org/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: fan archive built in the style itself, with a grass-and-sky photo background, glossy dark-green panels, Windows-style icons and a glassy header. Found through a web search on 2026-11-05.",
+        "es": "Abierto el 2026-11-05: archivo de fans construido en el propio estilo, con fondo de foto de césped y cielo, paneles verde oscuro brillantes, iconos al estilo Windows y una cabecera vidriosa. Encontrado con una búsqueda web el 2026-11-05."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "7.css, Windows 7 UI framework (Khang Nguyen)",
+      "url": "https://khang-nd.github.io/7.css/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: documentation page with Windows 7 Aero windows, glass title bars and glossy buttons. Shows the UI chrome only, not the nature imagery.",
+        "es": "Abierto el 2026-11-05: página de documentación con ventanas Aero de Windows 7, barras de título de vidrio y botones brillantes. Muestra solo el marco de interfaz, no las imágenes de naturaleza."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "skeuomorphism",
+    "glassmorphism",
+    "y2k",
+    "retro-windows-ui",
+    "aurora-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Frutiger Aero, CARI",
+      "url": "https://cari.institute/aesthetics/frutiger-aero",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Frutiger Aero, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Frutiger_Aero",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Frutiger Aero, Wikipedia en español",
+      "url": "https://es.wikipedia.org/wiki/Frutiger_Aero",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for keeping the name in Spanish.",
+        "es": "Fuente para mantener el nombre en español."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

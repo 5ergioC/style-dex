@@ -1,0 +1,217 @@
+{
+  "slug": "art-nouveau",
+  "name": {
+    "en": "Art Nouveau",
+    "es": "Art nouveau"
+  },
+  "aliases": {
+    "en": [
+      "Jugendstil",
+      "Sezessionstil",
+      "Vienna Secession style",
+      "Stile Liberty",
+      "Stile Floreale",
+      "Modernisme"
+    ],
+    "es": [
+      "modernismo",
+      "Jugendstil",
+      "estilo Liberty"
+    ]
+  },
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "ornament",
+    "botanical",
+    "curves",
+    "1890s",
+    "poster",
+    "decorative",
+    "serif"
+  ],
+  "moods": [
+    "elegant",
+    "warm",
+    "dreamy",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "On the web, Art Nouveau appears as flowing whiplash curves and botanical line ornament, decorative frames around content, arched shapes and elegant hand-lettered display type in muted natural colours, drawing on 1890s to 1910s posters and architecture.",
+    "es": "En la web, el art nouveau aparece como curvas en látigo y ornamento vegetal de línea, marcos decorativos alrededor del contenido, formas en arco y letras de exhibición elegantes dibujadas a mano en colores naturales apagados, a partir de los carteles y la arquitectura de 1890 a 1910."
+  },
+  "traits": {
+    "en": [
+      "Sinuous whiplash lines and plant forms",
+      "Ornamental borders and arched frames around images and text",
+      "Hand-drawn, decorative display lettering",
+      "Muted greens, ochres, golds and cream",
+      "Symmetry within frames, organic flow outside them"
+    ],
+    "es": [
+      "Líneas sinuosas en látigo y formas vegetales",
+      "Orlas ornamentales y marcos en arco alrededor de imágenes y texto",
+      "Letras de exhibición decorativas, dibujadas a mano",
+      "Verdes apagados, ocres, dorados y crema",
+      "Simetría dentro de los marcos, flujo orgánico fuera de ellos"
+    ]
+  },
+  "origin": {
+    "era": "1890s to 1910s, Europe",
+    "place": "Europe (Brussels, Paris, Vienna, Munich, Barcelona, Glasgow)",
+    "year_start": 1890,
+    "notes": {
+      "en": "Tate: emerged in the 1890s, with sinuous lines and flowing organic shapes based on plant forms, ended by the First World War. Britannica: known as Jugendstil in Germany, Sezessionstil in Austria, Modernista in Spain and Stile Liberty or Stile Floreale in Italy, with Art Nouveau as the general term. Spanish: RAE 'modernismo' (2.b) names the same current; FundéuRAE writes 'art nouveau' without hyphen and in italics, so name.es is 'Art nouveau' with a capital only as a display title. No production web example verified; the Klimt Wine site (Awwwards, 2026) shows the style mostly in its label art, not in the page, so it is not counted.",
+      "es": "Tate: surgió en la década de 1890, con líneas sinuosas y formas orgánicas basadas en las plantas, y terminó con la Primera Guerra Mundial. Britannica: se conoce como Jugendstil en Alemania, Sezessionstil en Austria, Modernista en España y Stile Liberty o Stile Floreale en Italia, con Art Nouveau como término general. Español: la RAE ('modernismo', 2.b) nombra la misma corriente; FundéuRAE escribe 'art nouveau' sin guion y en cursiva, así que name.es es 'Art nouveau' con mayúscula solo como título de presentación. No se verificó ningún ejemplo web en producción; el sitio de Klimt Wine (Awwwards, 2026) muestra el estilo sobre todo en la etiqueta, no en la página, así que no cuenta."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Wine, perfume, tea, florists and other craft or heritage brands",
+      "Museums, theatres and cultural events",
+      "Editorial pieces about the period"
+    ],
+    "es": [
+      "Vino, perfume, té, floristerías y otras marcas artesanas o de tradición",
+      "Museos, teatros y eventos culturales",
+      "Piezas editoriales sobre la época"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Tech products that need a clean, current feel",
+      "Dense interfaces where ornament competes with content"
+    ],
+    "es": [
+      "Productos tecnológicos que necesitan un aire limpio y actual",
+      "Interfaces densas donde el ornamento compite con el contenido"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Sage and olive greens, ochre, muted gold, dusty rose and cream paper; dark brown or deep green ink instead of black.",
+      "es": "Verdes salvia y oliva, ocre, dorado apagado, rosa empolvado y papel crema; tinta marrón oscura o verde profundo en lugar de negro."
+    },
+    "swatches": [
+      "#f3ead7",
+      "#7a8b5a",
+      "#b8862b",
+      "#c9a0a0",
+      "#3b4a2f",
+      "#4a3426"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Decorative period display faces for headings (many revival fonts exist; check licenses), paired with a calm book serif for body.",
+      "es": "Letras de exhibición decorativas de época para los titulares (hay muchas fuentes de recreación; comprueba sus licencias), con una serif de libro tranquila para el cuerpo."
+    }
+  },
+  "motion": {
+    "en": "Slow and organic: line ornaments drawing themselves in (stroke-dashoffset), gentle fades. Static under prefers-reduced-motion.",
+    "es": "Lento y orgánico: ornamentos de línea que se dibujan solos (stroke-dashoffset), fundidos suaves. Estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--nouveau-paper": "#f3ead7",
+    "--nouveau-ink": "#3b4a2f",
+    "--nouveau-gold": "#b8862b",
+    "--nouveau-arch": "50% 50% 0 0 / 30% 30% 0 0"
+  },
+  "css_hints": [
+    ".frame { border-radius: var(--nouveau-arch); border: 2px solid var(--nouveau-gold); padding: 2rem; }",
+    "Ornaments as inline SVG paths (whiplash curves, leaves) placed in corners with border-image or pseudo-elements",
+    "Animate ornament lines with stroke-dasharray and stroke-dashoffset",
+    "background: var(--nouveau-paper); color: var(--nouveau-ink);"
+  ],
+  "checklist": {
+    "en": [
+      "Ornament frames content; it never sits behind body text",
+      "Decorative fonts limited to headings",
+      "Ink-on-paper contrast meets 4.5:1",
+      "SVG ornaments marked aria-hidden"
+    ],
+    "es": [
+      "El ornamento enmarca el contenido; nunca queda detrás del texto corrido",
+      "Las letras decorativas se limitan a los titulares",
+      "El contraste de tinta sobre papel cumple 4.5:1",
+      "Los ornamentos SVG llevan aria-hidden"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Inline SVG ornament plus CSS. Draw original ornaments; do not trace period artworks unless they are public domain and the scan is openly licensed.",
+      "es": "Ornamento en SVG en línea más CSS. Dibuja ornamentos originales; no calques obras de época salvo que sean de dominio público y el escaneo tenga licencia abierta."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "SVG ornament is light. Decorative lettering is the main legibility risk.",
+      "es": "El ornamento SVG es ligero. La rotulación decorativa es el principal riesgo de legibilidad."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in an Art Nouveau direction: cream paper background, deep green and brown ink, muted gold accents, content framed in arched panels with thin gold borders, original SVG whiplash-curve and leaf ornaments in the corners, a decorative period display face for headings and a calm book serif for body. Ornament must never sit behind body text; animate ornament lines drawing in only when prefers-reduced-motion is not set.",
+    "es": "Rediseña esta página con dirección art nouveau: fondo de papel crema, tinta verde oscura y marrón, acentos dorados apagados, contenido enmarcado en paneles en arco con bordes dorados finos, ornamentos SVG originales de curvas en látigo y hojas en las esquinas, una letra de exhibición decorativa de época para los titulares y una serif de libro tranquila para el cuerpo. El ornamento nunca debe quedar detrás del texto corrido; anima el trazado de los ornamentos solo si no está activo prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Art Nouveau admin demo, daisyUI UI trends",
+      "url": "https://trends.daisyui.com/art-nouveau/admin/demo/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: daisyUI's shared admin-panel template recoloured for the style; cream tones, a serif display face and a botanical lily photo; no ornament or arched frames. A catalog demo, not a production site, and only a light signal of the style (accepted per batch-2 question 3).",
+        "es": "Abierto el 2026-11-05: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo; tonos crema, una letra de exhibición serif y una foto botánica de un lirio; sin ornamento ni marcos en arco. Es una demo de catálogo, no un sitio en producción, y solo una señal débil del estilo (aceptada según la pregunta 3 de la tanda 2)."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "art-deco",
+    "ukiyo-e",
+    "psychedelic"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Art Nouveau, Art Term, Tate",
+      "url": "https://www.tate.org.uk/art/art-terms/a/art-nouveau",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Western architecture: Art Nouveau, Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/art/Western-architecture/Art-Nouveau",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "modernismo, Diccionario de la lengua española (RAE)",
+      "url": "https://dle.rae.es/modernismo",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Spanish name of the movement (sense 2.b).",
+        "es": "Nombre en español del movimiento (acepción 2.b)."
+      }
+    },
+    {
+      "title": "Art Nouveau UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/art-nouveau/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

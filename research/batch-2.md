@@ -1,6 +1,6 @@
 # Tanda 2: selección propuesta
 
-**Estado: pendiente de aprobación de Sergio.** No se ha escrito ninguna entrada de esta tanda.
+**Estado: aprobada por Sergio; las 31 entradas están escritas en `data/styles/` (2026-11-05).** Las preguntas 2 y 3 se aplicaron con la respuesta recomendada; ver "Resultado" al final.
 
 Fuente de candidatos: los 62 de `research/census.json` que aún no están en `data/styles/`. Criterios (de `docs/decisions.md`): distintos entre sí, al menos un ejemplo real vivo y mostrable en CSS o en un componente React pequeño. Se partió de la semilla de 31 slugs de la petición y se confirmó o reemplazó cada uno con evidencia.
 
@@ -83,7 +83,25 @@ Todos con 2 o más ejemplos que responden 200: `terminal-crt-ui` (terminalcss.xy
 ## Fuera de esta tanda
 
 Los otros 31 candidatos del censo (62 menos los 31 elegidos) esperan a una tanda 3: `ascii-rendering`, `cassette-futurism`, `chat-first-layout`, `dada`, `dark-mode`, `editorial-layout`, `flat-2-0`, `full-bleed-layout`, `glass-refraction-shader`, `gooey-effect`, `gradient-border-glow`, `human-scribble`, `indie-web-revival`, `japanese-minimalism`, `linocut`, `lottie-animation`, `marquee`, `mcbling`, `metro`, `micro-interactions`, `punk-zine`, `scrapbook`, `spotlight-hover`, `streamline-moderne`, `surrealism`, `svg-morph`, `terminal-crt-ui`, `text-scramble`, `variable-font-animation`, `watercolor`, `webgl-image-distortion`.
-## Preguntas para Sergio
+## Resultado (2026-11-05)
+
+Ejemplos abiertos en el navegador el 2026-11-05. Cambios respecto a la tabla de arriba:
+
+- **Ningún estilo se cayó**; no hizo falta usar reservas.
+- `scrollytelling`: The Pudding se descartó (la parte abierta es un artículo con gráficos, no scrollytelling); entra la demo sticky-side de Scrollama (MIT).
+- `broken-grid-layout`: marble.com.au hoy tiene un diseño centrado convencional y se descartó. Queda **un solo ejemplo** (lmchabot.com).
+- `split-screen-layout`: sigue con **un solo ejemplo** (stoutcollective.com); la búsqueda no dio otro verificado.
+- `frutiger-aero`: entra The Frutiger Aero Archive, que muestra el estilo completo (césped, cielo, paneles brillantes).
+- `material-design`: entra m2.material.io (pautas de Material 2, aún en línea).
+- `view-transitions`: entra la colección de demos de Bramus (view-transitions.chrome.dev, Apache-2.0).
+- `anti-design`: weatherishappening.com encaja bien; superthingcoffee.com, solo en parte. bryantcodes.art no cargó y tinytracks.app no se abrió.
+- `maximalism-web`: teardwn.com encaja; monomono.studio se descartó (un único patrón de tipografía repetida). Queda **un solo ejemplo**.
+- `synthwave-outrun`, `art-nouveau`, `psychedelic`, `mid-century-modern`: solo demos de daisyUI, que son la misma plantilla recoloreada y dan una señal débil. La entrada lo dice.
+- `glitch-effect`: la demo de CSSGlitchEffect devuelve 404; el ejemplo de three.js se abre tras un aviso de fotosensibilidad y no se vio el efecto.
+- `dithering`: `year_start` queda vacío. El 2025 del censo solo fecha una recuperación en la web.
+- `masonry-layout` (2009) y `retro-windows-ui` (1995) ganan `year_start` con fuente. `psychedelic`, `kinetic-typography`, `duotone`, `card-based-layout`, `split-screen-layout`, `broken-grid-layout`, `infinite-canvas` y `maximalism-web` quedan sin año, con el motivo en `origin.notes`.
+
+## Preguntas para Sergio (respondidas)
 
 1. ¿Apruebas los 31? **Recomendado: sí**, con el cambio `surrealism` → `collage`.
 2. `anti-design` y `maximalism-web` dependen de ejemplos que aún no abrí. Si al abrirlos no muestran el estilo, ¿los cambio por reservas sin volver a preguntar? **Recomendado: sí**, por `terminal-crt-ui` y `ascii-rendering`, anotándolo en el informe.

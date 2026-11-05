@@ -1,0 +1,204 @@
+{
+  "slug": "psychedelic",
+  "name": {
+    "en": "Psychedelic art",
+    "es": "Arte psicodélico"
+  },
+  "aliases": {
+    "en": [
+      "psychedelic design",
+      "60s psychedelic posters",
+      "psychedelia"
+    ],
+    "es": [
+      "psicodelia",
+      "diseño psicodélico"
+    ]
+  },
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "1960s",
+    "poster",
+    "liquid",
+    "kaleidoscope",
+    "warped-type",
+    "saturated",
+    "shader"
+  ],
+  "moods": [
+    "dreamy",
+    "energetic",
+    "bold",
+    "playful"
+  ],
+  "summary": {
+    "en": "Inspired by 1960s concert posters and light shows: warped, swelling lettering that fills its shape, kaleidoscopic or liquid marbled patterns and vibrating complementary colours. On the web it often uses distortion shaders or SVG filters.",
+    "es": "Inspirado en los carteles de conciertos y los espectáculos de luces de los años sesenta: letras deformadas e hinchadas que llenan su forma, patrones caleidoscópicos o de mármol líquido y colores complementarios que vibran. En la web suele usar shaders de distorsión o filtros SVG."
+  },
+  "traits": {
+    "en": [
+      "Lettering warped to fill a shape, sometimes barely legible",
+      "Complementary colours side by side so edges vibrate",
+      "Swirling, marbled or kaleidoscopic patterns",
+      "Organic, melting forms"
+    ],
+    "es": [
+      "Letras deformadas para llenar una forma, a veces apenas legibles",
+      "Colores complementarios juntos para que los bordes vibren",
+      "Patrones en remolino, marmoleados o caleidoscópicos",
+      "Formas orgánicas que parecen derretirse"
+    ]
+  },
+  "origin": {
+    "era": "1960s (San Francisco, London)",
+    "place": "United States and United Kingdom",
+    "notes": {
+      "en": "Tate associates psychedelic art with the 1960s and work made under the influence of LSD. Wikipedia (summary read 2026-11-05) says the term 'psychedelic', meaning 'mind revealing', was coined by the psychologist Humphry Osmond. Neither gives a single start year, so year_start is empty; daisyUI says mid-1960s to early 1970s. No production web example verified; the only example is a daisyUI catalog demo. Spanish name and aliases are drafts.",
+      "es": "Tate asocia el arte psicodélico con los años sesenta y con obras hechas bajo la influencia del LSD. Wikipedia (resumen leído el 2026-11-05) dice que el término 'psicodélico', 'que revela la mente', lo acuñó el psicólogo Humphry Osmond. Ninguna da un único año de inicio, así que year_start queda vacío; daisyUI dice de mediados de los sesenta a principios de los setenta. No se verificó ningún ejemplo web en producción; el único ejemplo es una demo de catálogo de daisyUI. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music festivals, record releases and nightlife",
+      "Art projects and playful campaigns"
+    ],
+    "es": [
+      "Festivales de música, lanzamientos discográficos y vida nocturna",
+      "Proyectos artísticos y campañas lúdicas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Anything that needs fast, clear reading",
+      "Audiences with photosensitivity or vestibular disorders, if animated"
+    ],
+    "es": [
+      "Cualquier cosa que requiera una lectura rápida y clara",
+      "Públicos con fotosensibilidad o trastornos vestibulares, si hay animación"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Saturated complementary pairs (orange and blue, magenta and green, red and cyan) for headlines and patterns; a calm cream or deep ground for reading areas.",
+      "es": "Pares complementarios saturados (naranja y azul, magenta y verde, rojo y cian) para titulares y patrones; un fondo crema o profundo y tranquilo para las zonas de lectura."
+    },
+    "swatches": [
+      "#ff6b1a",
+      "#2843ff",
+      "#ff2bd6",
+      "#38e54d",
+      "#f6edd9",
+      "#2a0f3d"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Swelling, liquid display lettering for one headline (custom SVG or a variable font pushed to extremes); plain sans or serif for everything else.",
+      "es": "Letras de exhibición hinchadas y líquidas para un único titular (SVG a medida o una fuente variable llevada al extremo); una sans o serif sencilla para todo lo demás."
+    }
+  },
+  "motion": {
+    "en": "Slow liquid distortion or hue drift (SVG feTurbulence and feDisplacementMap, or a shader). Keep it slow, never flashing, and static under prefers-reduced-motion.",
+    "es": "Distorsión líquida lenta o deriva de tono (feTurbulence y feDisplacementMap en SVG, o un shader). Lenta, sin destellos y estática con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--psy-a": "#ff6b1a",
+    "--psy-b": "#2843ff",
+    "--psy-c": "#ff2bd6",
+    "--psy-ground": "#f6edd9"
+  },
+  "css_hints": [
+    "SVG filter: <feTurbulence baseFrequency='0.01' numOctaves='2'/> + <feDisplacementMap scale='30'/> applied with filter: url(#warp) on a headline",
+    "Kaleidoscope background: conic-gradient(from 0deg, var(--psy-a), var(--psy-c), var(--psy-b), var(--psy-a)) with repeating patterns",
+    "Animate the turbulence seed or baseFrequency slowly with SMIL or JS, and stop it under prefers-reduced-motion",
+    "Keep the real heading text in the DOM; warp a visual copy if needed"
+  ],
+  "checklist": {
+    "en": [
+      "Warped type limited to one decorative headline with real text available",
+      "No flashing; distortion slow and stoppable",
+      "Body text on a calm ground at 4.5:1",
+      "Vibrating colour pairs never used for small text"
+    ],
+    "es": [
+      "La letra deformada se limita a un titular decorativo, con el texto real disponible",
+      "Sin destellos; distorsión lenta y que se puede detener",
+      "Texto corrido sobre un fondo tranquilo a 4.5:1",
+      "Los pares de color que vibran nunca se usan en texto pequeño"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "SVG filters handle warping in plain HTML; WebGL shaders give smoother liquid motion at a higher cost.",
+      "es": "Los filtros SVG resuelven la deformación en HTML puro; los shaders WebGL dan un movimiento líquido más suave con más coste."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Animated SVG filters repaint every frame. Vibrating colour pairs and warped text are hard to read; motion can trigger vestibular symptoms.",
+      "es": "Los filtros SVG animados se repintan en cada fotograma. Los pares de color que vibran y el texto deformado cuestan de leer; el movimiento puede provocar síntomas vestibulares."
+    }
+  },
+  "prompt": {
+    "en": "Give this festival page a 1960s psychedelic look: one large headline warped with an SVG turbulence and displacement filter, a slow-drifting marbled background in orange, magenta and electric blue, and complementary colour pairs for decorative shapes only. Put all body text in a plain serif on a cream panel at 4.5:1 contrast, keep the real headline text in the DOM, and stop all distortion under prefers-reduced-motion.",
+    "es": "Dale a esta página de festival un aire psicodélico de los sesenta: un gran titular deformado con un filtro SVG de turbulencia y desplazamiento, un fondo marmoleado naranja, magenta y azul eléctrico que deriva despacio, y pares de colores complementarios solo para las formas decorativas. Pon todo el texto corrido en una serif sencilla sobre un panel crema con contraste de 4.5:1, conserva el texto real del titular en el DOM y detén toda distorsión con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Psychedelic Design admin demo, daisyUI UI trends",
+      "url": "https://trends.daisyui.com/psychedelic-design/admin/demo/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: daisyUI's shared admin-panel template recoloured for the style; warm cream ground, a heavy display serif, a magenta accent and a marbled, swirling image card. A catalog demo, not a production site, and only a light signal of the style (accepted per batch-2 question 3).",
+        "es": "Abierto el 2026-11-05: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo; fondo crema cálido, una serif de exhibición gruesa, un acento magenta y una tarjeta con una imagen marmoleada en remolino. Es una demo de catálogo, no un sitio en producción, y solo una señal débil del estilo (aceptada según la pregunta 3 de la tanda 2)."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "op-art",
+    "art-nouveau",
+    "pop-art",
+    "maximalism-web",
+    "glitch-effect"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Psychedelic art, Art Term, Tate",
+      "url": "https://www.tate.org.uk/art/art-terms/p/psychedelic-art",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Psychedelic art, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Psychedelic_art",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
+        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+      }
+    },
+    {
+      "title": "Psychedelic Design UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/psychedelic-design/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

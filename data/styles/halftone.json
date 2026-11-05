@@ -64,8 +64,8 @@
     "place": "Europe and the United States",
     "year_start": 1879,
     "notes": {
-      "en": "1879 is the date daisyUI gives for Benjamin Day's related line-and-dot methods, not for halftone screening as a whole; it is a secondary source and no museum page for the date was opened. Halftone dots vary in size to render tone, while Ben-Day dots are uniform comic fills; web usage blurs the two, so they share one entry. 'puntos benday' is sourced (Museo Thyssen, Lichtenstein page); 'semitono' and 'trama de semitonos' are unsourced Spanish drafts. The dithering technique also lists 'halftone' as an alias.",
-      "es": "1879 es la fecha que daisyUI da para los métodos de líneas y puntos de Benjamin Day, relacionados, no para el tramado de semitonos en general; es una fuente secundaria y no se abrió ninguna página de museo para esa fecha. Los puntos de semitono varían de tamaño para representar el tono, mientras que los puntos Ben-Day son rellenos uniformes de cómic; el uso web mezcla ambos, así que comparten entrada. 'puntos benday' tiene fuente (Museo Thyssen, página de Lichtenstein); 'semitono' y 'trama de semitonos' son borradores en español sin fuente. La técnica de dithering también lista 'halftone' como alias."
+      "en": "1879 is the date daisyUI gives for Benjamin Day's related line-and-dot methods, not for halftone screening as a whole; it is a secondary source and no museum page for the date was opened. Halftone dots vary in size to render tone, while Ben-Day dots are uniform comic fills; web usage blurs the two, so they share one entry. 'puntos benday' is sourced (Museo Thyssen, Lichtenstein page); 'semitono' and 'trama de semitonos' are unsourced Spanish drafts. Dithering has its own entry (patterned pixels at a few colours, not dots of varying size).",
+      "es": "1879 es la fecha que daisyUI da para los métodos de líneas y puntos de Benjamin Day, relacionados, no para el tramado de semitonos en general; es una fuente secundaria y no se abrió ninguna página de museo para esa fecha. Los puntos de semitono varían de tamaño para representar el tono, mientras que los puntos Ben-Day son rellenos uniformes de cómic; el uso web mezcla ambos, así que comparten entrada. 'puntos benday' tiene fuente (Museo Thyssen, página de Lichtenstein); 'semitono' y 'trama de semitonos' son borradores en español sin fuente. El dithering tiene su propia entrada (píxeles en patrón con pocos colores, no puntos de tamaño variable)."
     }
   },
   "use_when": {
@@ -208,7 +208,9 @@
     "pop-art",
     "risograph",
     "pointillism",
-    "grain-noise-texture"
+    "grain-noise-texture",
+    "dithering",
+    "duotone"
   ],
   "derived_from": [],
   "sources": [

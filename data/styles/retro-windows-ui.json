@@ -1,0 +1,227 @@
+{
+  "slug": "retro-windows-ui",
+  "name": {
+    "en": "Retro Windows UI",
+    "es": "Interfaz retro de Windows"
+  },
+  "aliases": {
+    "en": [
+      "Windows 95 style",
+      "Windows 98 style",
+      "98.css style",
+      "Windows XP style",
+      "retro OS UI"
+    ],
+    "es": [
+      "estilo Windows 95",
+      "estilo Windows 98",
+      "interfaz Windows 9x"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "retro",
+    "90s",
+    "desktop-ui",
+    "bevel",
+    "grey",
+    "nostalgia"
+  ],
+  "moods": [
+    "nostalgic",
+    "technical",
+    "playful"
+  ],
+  "summary": {
+    "en": "Web interfaces that recreate 1990s Windows: grey bevelled windows with navy gradient title bars, chunky 3D buttons, sunken input fields, the Start-menu look and small pixel-crisp system fonts. XP-era recreations extend it with blue rounded chrome.",
+    "es": "Interfaces web que recrean el Windows de los años noventa: ventanas grises biseladas con barras de título en degradado azul marino, botones 3D gruesos, campos hundidos, el aspecto del menú Inicio y fuentes de sistema pequeñas y nítidas. Las recreaciones de la época de XP lo amplían con marcos azules redondeados."
+  },
+  "traits": {
+    "en": [
+      "Silver-grey (#c0c0c0) surfaces with light and dark bevel edges",
+      "Navy-to-blue gradient title bars with minimise, maximise and close",
+      "Raised buttons and sunken fields",
+      "Small sans system font (MS Sans Serif-like)",
+      "Desktop metaphors: taskbar, icons, dialog boxes"
+    ],
+    "es": [
+      "Superficies gris plata (#c0c0c0) con bordes biselados claros y oscuros",
+      "Barras de título en degradado de azul marino a azul con minimizar, maximizar y cerrar",
+      "Botones en relieve y campos hundidos",
+      "Fuente de sistema sans pequeña (tipo MS Sans Serif)",
+      "Metáforas de escritorio: barra de tareas, iconos, cuadros de diálogo"
+    ]
+  },
+  "origin": {
+    "era": "1990s Windows 9x desktop; web recreations in the 2020s",
+    "place": "Microsoft",
+    "year_start": 1995,
+    "notes": {
+      "en": "year_start 1995: Windows 95 was released to manufacturing on 14 July 1995 and to retail on 24 August 1995 (Wikipedia summary, read 2026-11-05). 98.css ('A design system for building faithful recreations of old UIs', MIT) was created 2020-04-17; it uses no JavaScript and points to XP.css and 7.css as siblings. 7.css belongs to frutiger-aero. windows93.net is JavaScript-only and was not verified. Could be merged with classic-mac-ui into one retro-OS entry; kept separate by editorial decision. Spanish name and aliases are drafts.",
+      "es": "year_start 1995: Windows 95 salió a fabricación el 14 de julio de 1995 y a la venta el 24 de agosto de 1995 (resumen de Wikipedia, leído el 2026-11-05). 98.css ('A design system for building faithful recreations of old UIs', MIT) se creó el 2020-04-17; no usa JavaScript y remite a XP.css y 7.css como proyectos hermanos. 7.css pertenece a frutiger-aero. windows93.net solo funciona con JavaScript y no se verificó. Podría fusionarse con classic-mac-ui en una sola entrada de sistemas retro; se mantiene separado por decisión editorial. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Playful portfolios, games, music releases and internet-culture projects",
+      "Dev tools or docs that want a nostalgic, utilitarian skin"
+    ],
+    "es": [
+      "Portafolios lúdicos, juegos, lanzamientos musicales y proyectos de cultura de internet",
+      "Herramientas o documentación para desarrolladores que buscan una piel nostálgica y utilitaria"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Products that must look current or premium",
+      "Interfaces where tiny bitmap type and dense chrome slow reading"
+    ],
+    "es": [
+      "Productos que deben parecer actuales o de gama alta",
+      "Interfaces donde la letra diminuta y el marco denso ralentizan la lectura"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Silver grey #c0c0c0 with white and dark-grey bevels, navy title bars, teal #008080 desktop background, black text.",
+      "es": "Gris plata #c0c0c0 con biseles blancos y gris oscuro, barras de título azul marino, fondo de escritorio verde azulado #008080 y texto negro."
+    },
+    "swatches": [
+      "#c0c0c0",
+      "#ffffff",
+      "#808080",
+      "#000080",
+      "#1084d0",
+      "#008080"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Pixel or MS Sans Serif-like fonts at 11 to 12px for chrome (98.css ships a pixel font); larger plain sans for any real content.",
+      "es": "Fuentes de píxel o tipo MS Sans Serif a 11 o 12px para el marco (98.css incluye una fuente de píxel); una sans sencilla y más grande para el contenido real."
+    }
+  },
+  "motion": {
+    "en": "Instant state changes; optional window-open outline. No easing curves.",
+    "es": "Cambios de estado instantáneos; opcionalmente un contorno al abrir ventanas. Sin curvas de suavizado."
+  },
+  "tokens": {
+    "--win-face": "#c0c0c0",
+    "--win-highlight": "#ffffff",
+    "--win-shadow": "#808080",
+    "--win-title": "linear-gradient(90deg, #000080, #1084d0)",
+    "--win-desktop": "#008080"
+  },
+  "css_hints": [
+    ".btn { background: var(--win-face); box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px var(--win-highlight), inset -2px -2px var(--win-shadow), inset 2px 2px #dfdfdf; }",
+    ".title-bar { background: var(--win-title); color: #fff; font-weight: bold; }",
+    "input { box-shadow: inset 1px 1px var(--win-shadow), inset -1px -1px var(--win-highlight); } /* sunken field */",
+    ".btn:active { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px var(--win-highlight); }"
+  ],
+  "checklist": {
+    "en": [
+      "Bevels consistent: light top-left, dark bottom-right",
+      "Pressed states invert the bevel",
+      "Focus shown with the dotted focus rectangle or a clear outline",
+      "Body content set larger than the chrome font"
+    ],
+    "es": [
+      "Biseles coherentes: claro arriba a la izquierda, oscuro abajo a la derecha",
+      "Los estados pulsados invierten el bisel",
+      "El foco se muestra con el rectángulo punteado o un contorno claro",
+      "El contenido se compone más grande que la fuente del marco"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "98.css",
+        "url": "https://github.com/jdan/98.css",
+        "license": "MIT"
+      },
+      {
+        "name": "XP.css",
+        "url": "https://github.com/botoxparty/XP.css",
+        "license": null
+      }
+    ],
+    "notes": {
+      "en": "98.css styles semantic HTML with no JavaScript. XP.css covers Windows XP; its license was not checked in this batch.",
+      "es": "98.css estiliza HTML semántico sin JavaScript. XP.css cubre Windows XP; su licencia no se comprobó en esta tanda."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Black on silver passes contrast; small pixel fonts are the main risk.",
+      "es": "El negro sobre plata cumple el contraste; las fuentes de píxel pequeñas son el riesgo principal."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a Windows 98 desktop: teal background, content in silver-grey windows with navy-to-blue gradient title bars and minimise, maximise and close buttons, bevelled raised buttons that invert when pressed, sunken input fields, a taskbar with a Start button at the bottom, and a pixel system font for the chrome. Keep real content in a larger plain sans, and show a clear focus outline.",
+    "es": "Rediseña esta página como un escritorio de Windows 98: fondo verde azulado, contenido en ventanas gris plata con barras de título en degradado de azul marino a azul y botones de minimizar, maximizar y cerrar, botones biselados en relieve que se invierten al pulsar, campos hundidos, una barra de tareas con botón Inicio abajo y una fuente de sistema de píxel para el marco. Deja el contenido real en una sans sencilla más grande y muestra un contorno de foco claro."
+  },
+  "examples": [
+    {
+      "title": "98.css, a design system for faithful recreations of old UIs (Jordan Scales)",
+      "url": "https://jdan.github.io/98.css/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: documentation in the style itself, with silver-grey surfaces, a sample Windows 98 dialog with navy title bar and bevelled buttons.",
+        "es": "Abierto el 2026-11-05: documentación en el propio estilo, con superficies gris plata y un cuadro de diálogo de Windows 98 de ejemplo con barra de título azul marino y botones biselados."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "botoxparty/XP.css (GitHub)",
+      "url": "https://github.com/botoxparty/XP.css",
+      "type": "repo",
+      "note": {
+        "en": "Windows XP sibling of 98.css; listed in the census, not reopened on 2026-11-05. License not recorded.",
+        "es": "Proyecto hermano de 98.css para Windows XP; figura en el censo, no se volvió a abrir el 2026-11-05. Licencia sin registrar."
+      },
+      "license": null
+    }
+  ],
+  "related": [
+    "classic-mac-ui",
+    "pixel-art-ui",
+    "web-1-0-geocities",
+    "frutiger-aero",
+    "skeuomorphism"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "jdan/98.css (GitHub)",
+      "url": "https://github.com/jdan/98.css",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "Windows 95, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Windows_95",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary read through the Wikipedia REST API on 2026-11-05 for the release dates.",
+        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05 para las fechas de lanzamiento."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

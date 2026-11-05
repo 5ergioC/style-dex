@@ -1,0 +1,217 @@
+{
+  "slug": "particle-effects",
+  "name": {
+    "en": "Particle effects",
+    "es": "Efecto de partículas"
+  },
+  "aliases": {
+    "en": [
+      "particle background",
+      "particles.js background",
+      "particle burst",
+      "confetti"
+    ],
+    "es": [
+      "fondo de partículas",
+      "partículas",
+      "confeti"
+    ]
+  },
+  "kinds": [
+    "effect"
+  ],
+  "tags": [
+    "canvas",
+    "animation",
+    "background",
+    "interactive",
+    "javascript",
+    "webgl"
+  ],
+  "moods": [
+    "futuristic",
+    "playful",
+    "technical",
+    "dreamy"
+  ],
+  "summary": {
+    "en": "Many small animated dots or shapes, often linked by thin lines or reacting to the pointer, used as an ambient backdrop or as short bursts (confetti, sparks) on interaction. Rendered on canvas or WebGL.",
+    "es": "Muchos puntos o formas pequeñas animadas, a menudo unidas por líneas finas o que reaccionan al puntero, usadas como fondo ambiental o como ráfagas cortas (confeti, chispas) al interactuar. Se dibujan en canvas o WebGL."
+  },
+  "traits": {
+    "en": [
+      "Hundreds of small dots drifting slowly",
+      "Lines drawn between nearby particles (network look)",
+      "Particles repelled or attracted by the pointer",
+      "Short bursts on click or success"
+    ],
+    "es": [
+      "Cientos de puntos pequeños que derivan despacio",
+      "Líneas entre partículas cercanas (aspecto de red)",
+      "Partículas que el puntero repele o atrae",
+      "Ráfagas cortas al hacer clic o al completar algo"
+    ]
+  },
+  "origin": {
+    "era": "2010s canvas backgrounds",
+    "year_start": 2014,
+    "notes": {
+      "en": "year_start 2014 is an evidence floor: the VincentGarreau/particles.js repository was created 2014-09-06 (MIT), and the site describes 'a lightweight JavaScript library for creating particles'. tsParticles started 2020-02-05 (MIT); zz85/sparks.js, a three.js particle engine, dates from 2011, so particle systems on the web are older than the floor. Spanish name and aliases are drafts.",
+      "es": "year_start 2014 es un mínimo con evidencia: el repositorio VincentGarreau/particles.js se creó el 2014-09-06 (MIT), y el sitio lo describe como una librería ligera de JavaScript para crear partículas. tsParticles empezó el 2020-02-05 (MIT); zz85/sparks.js, un motor de partículas para three.js, es de 2011, así que los sistemas de partículas en la web son anteriores a ese mínimo. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Tech, AI, science and space-themed heroes",
+      "Celebrations and confirmations (confetti on success)"
+    ],
+    "es": [
+      "Heros de temática tecnológica, de IA, ciencia o espacio",
+      "Celebraciones y confirmaciones (confeti al completar algo)"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Behind body text",
+      "Battery-sensitive or low-end mobile contexts with constant animation"
+    ],
+    "es": [
+      "Detrás del texto corrido",
+      "Contextos móviles de gama baja o sensibles a la batería con animación constante"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Light particles on a dark ground (white or cyan on navy) for space and tech; brand colours for confetti bursts.",
+      "es": "Partículas claras sobre fondo oscuro (blanco o cian sobre azul marino) para espacio y tecnología; colores de marca para el confeti."
+    },
+    "swatches": [
+      "#0b1026",
+      "#ffffff",
+      "#5ce1e6",
+      "#ff5c8a",
+      "#ffd166"
+    ]
+  },
+  "motion": {
+    "en": "Slow ambient drift (a few pixels per second) and fast, short bursts; pause when off-screen or the tab is hidden, and show a static frame under prefers-reduced-motion.",
+    "es": "Deriva ambiental lenta (unos pocos píxeles por segundo) y ráfagas rápidas y cortas; pausa cuando no está en pantalla o la pestaña está oculta, y muestra un fotograma estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--particles-bg": "#0b1026",
+    "--particles-color": "#ffffff",
+    "--particles-count": "80",
+    "--particles-link-distance": "120px"
+  },
+  "css_hints": [
+    "<canvas aria-hidden='true'> positioned absolutely behind the hero, pointer-events: none unless interactive",
+    "Pause the requestAnimationFrame loop with IntersectionObserver and document.visibilitychange",
+    "Scale particle count to viewport area and devicePixelRatio",
+    "@media (prefers-reduced-motion: reduce): draw one static frame, skip the loop"
+  ],
+  "checklist": {
+    "en": [
+      "Canvas hidden from assistive technology",
+      "Loop pauses off-screen and in hidden tabs",
+      "Particle count lowered on small screens",
+      "Static under prefers-reduced-motion"
+    ],
+    "es": [
+      "El canvas queda oculto a las tecnologías de asistencia",
+      "El bucle se pausa fuera de pantalla y en pestañas ocultas",
+      "Menos partículas en pantallas pequeñas",
+      "Estático con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "tsParticles",
+        "url": "https://github.com/tsparticles/tsparticles",
+        "license": "MIT"
+      },
+      {
+        "name": "particles.js",
+        "url": "https://github.com/VincentGarreau/particles.js",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "particles.js is old and unmaintained; tsParticles is its maintained successor with React and other wrappers. A small custom canvas loop is often enough.",
+      "es": "particles.js es antigua y no se mantiene; tsParticles es su sucesora mantenida, con envoltorios para React y otros. A menudo basta un pequeño bucle propio en canvas."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "A constant animation loop drains battery; link-line checks grow with the square of the particle count.",
+      "es": "Un bucle de animación constante gasta batería; las comprobaciones de líneas crecen con el cuadrado del número de partículas."
+    }
+  },
+  "prompt": {
+    "en": "Add a particle background to the hero: a full-size canvas (aria-hidden) behind the content with about 80 white dots drifting slowly on a deep navy ground, thin lines between dots closer than 120px, and gentle repulsion from the pointer. Reduce the count on small screens, pause the loop when the hero is off-screen or the tab is hidden, and draw a single static frame under prefers-reduced-motion. Keep all text on the solid ground above the canvas.",
+    "es": "Añade un fondo de partículas al hero: un canvas a tamaño completo (aria-hidden) detrás del contenido con unos 80 puntos blancos que derivan despacio sobre azul marino profundo, líneas finas entre los puntos a menos de 120px y una repulsión suave del puntero. Reduce la cantidad en pantallas pequeñas, pausa el bucle cuando el hero no esté en pantalla o la pestaña esté oculta y dibuja un único fotograma estático con prefers-reduced-motion. Deja todo el texto sobre el fondo sólido, por encima del canvas."
+  },
+  "examples": [
+    {
+      "title": "particles.js (Vincent Garreau)",
+      "url": "https://vincentgarreau.com/particles.js/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: the library's demo page, a full-screen particle field with a live settings panel. The particles were not legible in a reduced screenshot.",
+        "es": "Abierto el 2026-11-05: la página de demo de la librería, un campo de partículas a pantalla completa con un panel de ajustes en vivo. Las partículas no se distinguían en una captura reducida."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "tsParticles",
+      "url": "https://particles.js.org/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: the library site, with a dark particle demo panel beside the headline and a cookie banner on load.",
+        "es": "Abierto el 2026-11-05: el sitio de la librería, con un panel oscuro de demo de partículas junto al titular y un aviso de cookies al cargar."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "webgl-3d-scene",
+    "aurora-ui",
+    "cyberpunk-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "VincentGarreau/particles.js (GitHub)",
+      "url": "https://github.com/VincentGarreau/particles.js",
+      "type": "repo",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "tsParticles",
+      "url": "https://particles.js.org/",
+      "type": "docs",
+      "accessed_at": "2026-11-05"
+    },
+    {
+      "title": "codrops/ParticleEffectsButtons (GitHub)",
+      "url": "https://github.com/codrops/ParticleEffectsButtons",
+      "type": "repo",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Particle bursts on buttons (2018); no license per the GitHub API.",
+        "es": "Ráfagas de partículas en botones (2018); sin licencia según la API de GitHub."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

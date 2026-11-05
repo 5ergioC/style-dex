@@ -1,0 +1,225 @@
+{
+  "slug": "synthwave-outrun",
+  "name": {
+    "en": "Synthwave / Outrun",
+    "es": "Synthwave / Outrun"
+  },
+  "aliases": {
+    "en": [
+      "synthwave",
+      "outrun",
+      "retrowave",
+      "synthwave aesthetic"
+    ],
+    "es": [
+      "retrowave",
+      "estética synthwave",
+      "outrun"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "retro",
+    "80s",
+    "neon",
+    "retrofuturism",
+    "gradient",
+    "grid",
+    "dark"
+  ],
+  "moods": [
+    "nostalgic",
+    "futuristic",
+    "energetic",
+    "dreamy"
+  ],
+  "summary": {
+    "en": "A 1980s retro-futurist look carried over from synthwave music into themes and sites: neon magenta and cyan on deep purple-black, a glowing perspective grid running to a striped sunset, chrome lettering, palm-tree silhouettes and VHS scan lines.",
+    "es": "Un aspecto retrofuturista de los ochenta trasladado de la música synthwave a temas y sitios: magenta y cian de neón sobre negro violáceo, una retícula en perspectiva brillante que corre hacia un sol rayado, letras cromadas, siluetas de palmeras y líneas de escaneo de VHS."
+  },
+  "traits": {
+    "en": [
+      "Deep purple or black background with neon pink and cyan glow",
+      "Perspective grid floor receding to a horizon",
+      "Striped gradient sun (yellow to pink)",
+      "Chrome or neon outlined display type",
+      "Scan lines, glow and slight chromatic blur"
+    ],
+    "es": [
+      "Fondo violeta oscuro o negro con brillo de neón rosa y cian",
+      "Suelo de retícula en perspectiva que se aleja hacia el horizonte",
+      "Sol en degradado rayado (de amarillo a rosa)",
+      "Tipografía de exhibición cromada o con contorno de neón",
+      "Líneas de escaneo, resplandor y un ligero desenfoque cromático"
+    ]
+  },
+  "origin": {
+    "era": "Music genre from the mid-to-late 2000s; visual 'outrun' look referencing the 1980s",
+    "year_start": 2005,
+    "notes": {
+      "en": "Wikipedia describes synthwave as an electronic music microgenre based on the soundtracks of 1970s and 1980s films, with influences from that decade's art and video games, developed in the mid-to-late 2000s; year_start 2005 approximates 'mid'. 'Outrun' is named after the 1986 arcade game Out Run. Aesthetics Wiki (low confidence) says Outrun, Retrowave and Synthwave are often used interchangeably. Evidence for web use is weak: an editor theme (synthwave-vscode) and a daisyUI catalog demo. Overlaps vaporwave and cyberpunk-ui. Spanish: es.wikipedia uses 'Synthwave', so name.es equals the English name on purpose (term used as-is).",
+      "es": "Wikipedia describe el synthwave como un microgénero de música electrónica basado en las bandas sonoras del cine de los setenta y ochenta, con influencias del arte y los videojuegos de esa década, desarrollado entre mediados y finales de los 2000; year_start 2005 aproxima ese 'mediados'. 'Outrun' toma el nombre del videojuego arcade Out Run de 1986. Aesthetics Wiki (confianza baja) dice que Outrun, Retrowave y Synthwave se usan a menudo como sinónimos. La evidencia de uso web es débil: un tema de editor (synthwave-vscode) y una demo de catálogo de daisyUI. Se solapa con vaporwave y cyberpunk-ui. Español: es.wikipedia usa 'Synthwave', así que name.es coincide a propósito con el inglés (término que se usa tal cual)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music, gaming, events and nightlife pages",
+      "Developer tools and themes with a playful retro mood"
+    ],
+    "es": [
+      "Páginas de música, videojuegos, eventos y vida nocturna",
+      "Herramientas y temas para desarrolladores con un tono retro lúdico"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content-heavy reading where glow hurts legibility",
+      "Brands that must feel calm, natural or serious"
+    ],
+    "es": [
+      "Lectura extensa, donde el resplandor dificulta leer",
+      "Marcas que deben sentirse tranquilas, naturales o serias"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Near-black purple ground, hot magenta and electric cyan for glow, a yellow-to-pink sunset gradient; white or pale text for reading.",
+      "es": "Fondo casi negro violáceo, magenta intenso y cian eléctrico para el resplandor, un degradado de atardecer de amarillo a rosa; texto blanco o pálido para leer."
+    },
+    "swatches": [
+      "#1a0b2e",
+      "#2b1055",
+      "#ff2a6d",
+      "#05d9e8",
+      "#f9c80e",
+      "#ff6c11"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Chrome or neon-outlined geometric display faces for headlines; a clean sans for body copy without glow.",
+      "es": "Letras de exhibición geométricas cromadas o con contorno de neón para los titulares; una sans limpia y sin resplandor para el cuerpo."
+    }
+  },
+  "motion": {
+    "en": "Optional slow grid scroll toward the horizon and gentle neon flicker; no fast flicker (WCAG 2.3.1), and stop under prefers-reduced-motion.",
+    "es": "Opcional: la retícula avanza despacio hacia el horizonte y un parpadeo suave del neón; nada de parpadeo rápido (WCAG 2.3.1), y se detiene con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--synth-bg": "#1a0b2e",
+    "--synth-pink": "#ff2a6d",
+    "--synth-cyan": "#05d9e8",
+    "--synth-sun": "linear-gradient(#f9c80e, #ff6c11 50%, #ff2a6d)",
+    "--synth-glow": "0 0 8px #ff2a6d, 0 0 24px #ff2a6d"
+  },
+  "css_hints": [
+    ".grid { background: linear-gradient(transparent 95%, var(--synth-cyan) 95%) 0 0 / 40px 40px, linear-gradient(90deg, transparent 95%, var(--synth-cyan) 95%) 0 0 / 40px 40px; transform: perspective(300px) rotateX(60deg); }",
+    ".sun { background: var(--synth-sun); border-radius: 50%; mask: repeating-linear-gradient(#000 0 12px, transparent 12px 16px); }",
+    "h1 { color: #fff; text-shadow: var(--synth-glow); }",
+    "Scan lines: repeating-linear-gradient(rgba(0,0,0,.2) 0 1px, transparent 1px 3px) on an overlay"
+  ],
+  "checklist": {
+    "en": [
+      "Body text has no glow and meets 4.5:1",
+      "No flicker faster than three times per second",
+      "Grid animation stops under prefers-reduced-motion",
+      "Neon accents limited to headings and key actions"
+    ],
+    "es": [
+      "El texto corrido no lleva resplandor y cumple 4.5:1",
+      "Ningún parpadeo más rápido que tres veces por segundo",
+      "La animación de la retícula se detiene con prefers-reduced-motion",
+      "Los acentos de neón se limitan a titulares y acciones clave"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Gradients, masks, text-shadow and a CSS 3D transform cover the look; three.js is only needed for a real 3D grid.",
+      "es": "Degradados, máscaras, text-shadow y una transformación 3D en CSS bastan para el estilo; three.js solo hace falta para una retícula 3D real."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Glow on text reduces legibility; animated grids should honour reduced motion.",
+      "es": "El resplandor en el texto reduce la legibilidad; las retículas animadas deben respetar el movimiento reducido."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in synthwave / outrun: a deep purple-black background, a cyan perspective grid floor receding to the horizon, a striped yellow-to-pink sunset sun, headlines in white with a hot-pink neon glow, and subtle scan lines over the hero. Keep body text plain white without glow at 4.5:1 contrast, and stop the grid animation under prefers-reduced-motion.",
+    "es": "Rediseña esta página en estilo synthwave / outrun: fondo negro violáceo, un suelo de retícula cian en perspectiva que se aleja hacia el horizonte, un sol de atardecer rayado de amarillo a rosa, titulares en blanco con resplandor de neón rosa intenso y líneas de escaneo sutiles sobre el hero. Deja el texto corrido en blanco liso sin resplandor con contraste de 4.5:1 y detén la animación de la retícula con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Synthwave / Outrun admin demo, daisyUI UI trends",
+      "url": "https://trends.daisyui.com/synthwave-outrun/admin/demo/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: daisyUI's shared admin template recoloured with a dark purple ground and hot-pink accents. A catalog demo, and only a light signal of the style (no grid or sun).",
+        "es": "Abierto el 2026-11-05: la plantilla de administración compartida de daisyUI recoloreada con fondo violeta oscuro y acentos rosa intenso. Es una demo de catálogo y solo una señal débil del estilo (sin retícula ni sol)."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "robb0wen/synthwave-vscode (GitHub)",
+      "url": "https://github.com/robb0wen/synthwave-vscode",
+      "type": "repo",
+      "note": {
+        "en": "A synthwave-inspired colour theme for VS Code, with neon glow; an editor theme, not a website. Listed in the census, not reopened on 2026-11-05; license not recorded.",
+        "es": "Un tema de color para VS Code inspirado en el synthwave, con resplandor de neón; es un tema de editor, no un sitio web. Figura en el censo, no se volvió a abrir el 2026-11-05; licencia sin registrar."
+      },
+      "license": null
+    }
+  ],
+  "related": [
+    "vaporwave",
+    "cyberpunk-ui",
+    "y2k",
+    "glitch-effect"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Synthwave, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Synthwave",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary re-read through the Wikipedia REST API on 2026-11-05.",
+        "es": "Resumen releído con la API REST de Wikipedia el 2026-11-05."
+      }
+    },
+    {
+      "title": "Synthwave, Wikipedia en español",
+      "url": "https://es.wikipedia.org/wiki/Synthwave",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for keeping the name in Spanish.",
+        "es": "Fuente para mantener el nombre en español."
+      }
+    },
+    {
+      "title": "Synthwave, Aesthetics Wiki",
+      "url": "https://aesthetics.fandom.com/wiki/Synthwave",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Low-confidence source for the interchangeable names.",
+        "es": "Fuente de baja confianza para los nombres intercambiables."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,201 @@
+{
+  "slug": "custom-cursor",
+  "name": {
+    "en": "Custom cursor",
+    "es": "Cursor personalizado"
+  },
+  "aliases": {
+    "en": [
+      "cursor follower",
+      "cursor trail",
+      "animated cursor",
+      "gooey cursor"
+    ],
+    "es": [
+      "cursor animado",
+      "seguidor del cursor"
+    ]
+  },
+  "kinds": [
+    "interaction",
+    "effect"
+  ],
+  "tags": [
+    "cursor",
+    "pointer",
+    "portfolio",
+    "agency",
+    "hover",
+    "svg-filter",
+    "javascript"
+  ],
+  "moods": [
+    "playful",
+    "energetic",
+    "elegant"
+  ],
+  "summary": {
+    "en": "The system pointer is hidden or joined by a drawn element (a dot, ring, blob or trail) that follows the mouse with a slight lag and changes shape or size over links and media.",
+    "es": "El puntero del sistema se oculta o se acompaña de un elemento dibujado (un punto, un anillo, una mancha o una estela) que sigue al ratón con un leve retraso y cambia de forma o tamaño sobre enlaces y medios."
+  },
+  "traits": {
+    "en": [
+      "A dot or ring that trails the pointer with easing",
+      "Grows, inverts colour or shows a label over interactive elements",
+      "Often uses mix-blend-mode: difference to stay visible on any ground",
+      "Hidden on touch devices"
+    ],
+    "es": [
+      "Un punto o anillo que sigue al puntero con suavizado",
+      "Crece, invierte el color o muestra una etiqueta sobre los elementos interactivos",
+      "Suele usar mix-blend-mode: difference para verse sobre cualquier fondo",
+      "Oculto en dispositivos táctiles"
+    ]
+  },
+  "origin": {
+    "era": "2020s portfolio and agency sites",
+    "year_start": 2020,
+    "notes": {
+      "en": "year_start 2020 is only an evidence floor: codrops/AnimatedCustomCursor ('interactive custom cursor animations using SVG filters', MIT) was created 2020-03-24 (GitHub API). Replacing the cursor image with CSS cursor: url() is far older, but no dated source for it was opened. codrops/GooeyCursor (2023, MIT) and fuzionix/curzr (2022, no license file per the GitHub API) are later. Spanish name and aliases are drafts.",
+      "es": "year_start 2020 es solo un mínimo con evidencia: codrops/AnimatedCustomCursor ('interactive custom cursor animations using SVG filters', MIT) se creó el 2020-03-24 (API de GitHub). Sustituir la imagen del cursor con cursor: url() en CSS es muy anterior, pero no se abrió ninguna fuente fechada. codrops/GooeyCursor (2023, MIT) y fuzionix/curzr (2022, sin archivo de licencia según la API de GitHub) son posteriores. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Portfolios, agencies and campaign sites where personality matters",
+      "Image-heavy galleries where the cursor can label actions ('view', 'drag')"
+    ],
+    "es": [
+      "Portafolios, agencias y sitios de campaña donde importa la personalidad",
+      "Galerías con muchas imágenes donde el cursor puede rotular acciones ('ver', 'arrastrar')"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Forms, dashboards and anything people use for work",
+      "When the drawn cursor hides the real hotspot or lags enough to cause misclicks",
+      "Touch-first audiences, where it does nothing"
+    ],
+    "es": [
+      "Formularios, paneles y cualquier cosa que se use para trabajar",
+      "Cuando el cursor dibujado oculta el punto real de clic o se retrasa tanto que provoca clics erróneos",
+      "Públicos sobre todo táctiles, donde no aporta nada"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "One solid colour or white with mix-blend-mode: difference so it inverts over any background.",
+      "es": "Un color sólido, o blanco con mix-blend-mode: difference para que se invierta sobre cualquier fondo."
+    },
+    "swatches": []
+  },
+  "motion": {
+    "en": "Position eased toward the pointer each frame (lerp around 0.15 to 0.25); scale up over links. Keep the native cursor, or disable the follower, under prefers-reduced-motion.",
+    "es": "La posición se acerca al puntero en cada fotograma con suavizado (lerp de 0,15 a 0,25 aprox.); crece sobre los enlaces. Con prefers-reduced-motion, conserva el cursor nativo o desactiva el seguidor."
+  },
+  "tokens": {
+    "--cursor-size": "16px",
+    "--cursor-size-hover": "56px",
+    "--cursor-color": "#ffffff",
+    "--cursor-blend": "difference"
+  },
+  "css_hints": [
+    ".cursor { position: fixed; left: 0; top: 0; width: var(--cursor-size); aspect-ratio: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: var(--cursor-blend); }",
+    "Move with transform: translate3d(x, y, 0) from a requestAnimationFrame loop, not top/left",
+    "@media (hover: none) { .cursor { display: none; } }",
+    "Only hide the native cursor (cursor: none) if the follower has no lag on the hotspot"
+  ],
+  "checklist": {
+    "en": [
+      "Disabled on touch and coarse pointers",
+      "Click hotspot matches what the user sees",
+      "Focus styles still work for keyboard users",
+      "Off or static under prefers-reduced-motion"
+    ],
+    "es": [
+      "Desactivado en pantallas táctiles y punteros imprecisos",
+      "El punto de clic coincide con lo que ve el usuario",
+      "Los estilos de foco siguen funcionando para el teclado",
+      "Apagado o estático con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "A few lines of JavaScript (pointermove plus requestAnimationFrame) and CSS; GSAP's quickTo is a common helper. Codrops demos add SVG filters for gooey shapes.",
+      "es": "Unas pocas líneas de JavaScript (pointermove más requestAnimationFrame) y CSS; quickTo de GSAP es un apoyo habitual. Las demos de Codrops añaden filtros SVG para formas viscosas."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "One element animated with transforms is cheap. Hiding the native cursor harms users who rely on it and on pointer enlargement settings.",
+      "es": "Un elemento animado con transform es barato. Ocultar el cursor nativo perjudica a quien depende de él y de los ajustes de puntero ampliado."
+    }
+  },
+  "prompt": {
+    "en": "Add a custom cursor: a 16px white circle with mix-blend-mode: difference that follows the pointer with easing (lerp 0.2 in a requestAnimationFrame loop, moved with translate3d), grows to 56px over links and buttons, and shows a small 'view' label over images. Keep the native cursor visible, hide the follower on touch devices (hover: none) and under prefers-reduced-motion.",
+    "es": "Añade un cursor personalizado: un círculo blanco de 16px con mix-blend-mode: difference que sigue al puntero con suavizado (lerp 0,2 en un bucle de requestAnimationFrame, movido con translate3d), crece a 56px sobre enlaces y botones y muestra una etiqueta pequeña 'ver' sobre las imágenes. Mantén visible el cursor nativo y oculta el seguidor en dispositivos táctiles (hover: none) y con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Animated Custom Cursor Effect, Codrops demo",
+      "url": "https://tympanus.net/Development/AnimatedCustomCursor/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: portfolio-style demo page whose cursor is a drawn element distorted with SVG filters over the large headline links. The cursor only shows while moving the mouse, so a still screenshot shows little.",
+        "es": "Abierto el 2026-11-05: página de demo tipo portafolio cuyo cursor es un elemento dibujado y deformado con filtros SVG sobre los grandes enlaces del titular. El cursor solo aparece al mover el ratón, así que una captura fija muestra poco."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "fuzionix/curzr, custom cursor library (GitHub)",
+      "url": "https://github.com/fuzionix/curzr",
+      "type": "repo",
+      "note": {
+        "en": "Repo page read 2026-11-05 ('A library of fascinating high quality custom cursor and interactive effect'). No license file per the GitHub API, so treat the code as all rights reserved.",
+        "es": "Página del repositorio leída el 2026-11-05 ('A library of fascinating high quality custom cursor and interactive effect'). Sin archivo de licencia según la API de GitHub, así que el código se considera con todos los derechos reservados."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "magnetic-button",
+    "smooth-scroll"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "cursor, MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/cursor",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "codrops/AnimatedCustomCursor (GitHub)",
+      "url": "https://github.com/codrops/AnimatedCustomCursor",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "codrops/GooeyCursor (GitHub)",
+      "url": "https://github.com/codrops/GooeyCursor",
+      "type": "repo",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

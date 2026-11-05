@@ -1,0 +1,203 @@
+{
+  "slug": "card-based-layout",
+  "name": {
+    "en": "Card-based layout",
+    "es": "Diseño de tarjetas"
+  },
+  "aliases": {
+    "en": [
+      "card UI",
+      "cards",
+      "card grid"
+    ],
+    "es": [
+      "tarjetas",
+      "interfaz de tarjetas",
+      "retícula de tarjetas"
+    ]
+  },
+  "kinds": [
+    "layout-pattern"
+  ],
+  "tags": [
+    "cards",
+    "grid",
+    "feed",
+    "responsive",
+    "material",
+    "components"
+  ],
+  "moods": [
+    "calm",
+    "serious"
+  ],
+  "summary": {
+    "en": "Content is split into self-contained rectangular cards, each a short snapshot of one item (image, title, a line of text, an action) that links to more, arranged in a responsive grid or feed.",
+    "es": "El contenido se divide en tarjetas rectangulares independientes, cada una un resumen breve de un elemento (imagen, título, una línea de texto, una acción) que enlaza a más, ordenadas en una retícula adaptable o en un feed."
+  },
+  "traits": {
+    "en": [
+      "Repeated containers with the same internal structure",
+      "Rounded corners and a border, shadow or tonal fill to separate cards",
+      "Media on top, text and actions below",
+      "Whole card often acts as one link",
+      "Grid reflows from one to several columns"
+    ],
+    "es": [
+      "Contenedores repetidos con la misma estructura interna",
+      "Esquinas redondeadas y un borde, sombra o relleno tonal para separar las tarjetas",
+      "Medio arriba, texto y acciones debajo",
+      "A menudo toda la tarjeta funciona como un único enlace",
+      "La retícula pasa de una a varias columnas"
+    ]
+  },
+  "origin": {
+    "era": "2010s tablet and mobile era; popularised by Material Design",
+    "notes": {
+      "en": "Nielsen Norman Group (Page Laubheimer, 2016) defines a card as 'a container for a few short, related pieces of information', traces the idea to 1990s hypertext 'deck of cards' models and its return with the iPad, and ties it to flat design 2.0 and Material Design. No precise year is given, so year_start is empty. Spanish: MDN es titles its cookbook page 'Tarjeta' and its common-layouts page uses 'tarjetas' (sourced); the full name 'Diseño de tarjetas' is a draft.",
+      "es": "Nielsen Norman Group (Page Laubheimer, 2016) define la tarjeta como un contenedor de unas pocas piezas de información breves y relacionadas, remonta la idea a los modelos de hipertexto de 'baraja de cartas' de los años noventa y a su regreso con el iPad, y la vincula al flat design 2.0 y a Material Design. No da un año preciso, así que year_start queda vacío. Español: MDN en español titula su página de recetas 'Tarjeta' y su página de diseños comunes usa 'tarjetas' (con fuente); el nombre completo 'Diseño de tarjetas' es un borrador."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Collections of similar items: products, articles, projects, people",
+      "Dashboards and feeds that mix content types in one grid",
+      "Responsive layouts that must work from phone to desktop"
+    ],
+    "es": [
+      "Colecciones de elementos parecidos: productos, artículos, proyectos, personas",
+      "Paneles y feeds que mezclan tipos de contenido en una misma retícula",
+      "Diseños adaptables que deben funcionar de móvil a escritorio"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content that needs comparison across many attributes (use a table)",
+      "Long-form reading",
+      "When every card is unique, so the repetition adds nothing"
+    ],
+    "es": [
+      "Contenido que necesita comparar muchos atributos (usa una tabla)",
+      "Lectura larga",
+      "Cuando cada tarjeta es única y la repetición no aporta nada"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Neutral page ground and cards one step lighter or darker (tonal elevation), or white cards with a soft shadow; accent colour only for actions and tags.",
+      "es": "Fondo de página neutro y tarjetas un paso más claras u oscuras (elevación tonal), o tarjetas blancas con sombra suave; el color de acento solo para acciones y etiquetas."
+    },
+    "swatches": []
+  },
+  "typography": {
+    "guidance": {
+      "en": "Clear hierarchy inside each card: one title style, one supporting-text style, one label style. Clamp long titles to two or three lines.",
+      "es": "Jerarquía clara dentro de cada tarjeta: un estilo de título, uno de texto de apoyo y uno de etiqueta. Limita los títulos largos a dos o tres líneas."
+    }
+  },
+  "motion": {
+    "en": "Subtle hover lift or shadow change; optional shared-element transition from card to detail page (see view-transitions).",
+    "es": "Una leve elevación o cambio de sombra al pasar el cursor; opcionalmente, transición de elemento compartido de la tarjeta a la página de detalle (ver view-transitions)."
+  },
+  "tokens": {
+    "--card-radius": "12px",
+    "--card-padding": "16px",
+    "--card-gap": "24px",
+    "--card-min": "16rem",
+    "--card-shadow": "0 1px 3px rgba(0, 0, 0, 0.12)"
+  },
+  "css_hints": [
+    ".cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr)); gap: var(--card-gap); }",
+    ".card { display: grid; grid-template-rows: auto 1fr auto; border-radius: var(--card-radius); box-shadow: var(--card-shadow); }",
+    "Stretch the title link over the card with a ::after { content: ''; position: absolute; inset: 0; } instead of wrapping the whole card in <a>",
+    ".card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }"
+  ],
+  "checklist": {
+    "en": [
+      "All cards share one structure and spacing",
+      "One link per card, with a meaningful accessible name",
+      "Secondary buttons inside a card stay clickable above the stretched link",
+      "Grid reflows to one column on narrow screens"
+    ],
+    "es": [
+      "Todas las tarjetas comparten estructura y espaciado",
+      "Un enlace por tarjeta, con un nombre accesible con sentido",
+      "Los botones secundarios dentro de la tarjeta siguen siendo pulsables sobre el enlace extendido",
+      "La retícula pasa a una columna en pantallas estrechas"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS Grid with auto-fill and minmax; MDN's layout cookbook has a reference card recipe.",
+      "es": "CSS Grid puro con auto-fill y minmax; el recetario de diseño de MDN tiene una receta de tarjeta de referencia."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Cheap and robust. The usual accessibility bug is nesting several links or a whole card wrapped in one long link.",
+      "es": "Barato y robusto. El fallo de accesibilidad habitual es anidar varios enlaces o envolver toda la tarjeta en un enlace largo."
+    }
+  },
+  "prompt": {
+    "en": "Lay out these items as a responsive card grid: repeat(auto-fill, minmax(16rem, 1fr)) with a 24px gap. Each card has an image on top, a two-line clamped title, one line of supporting text and a small tag row, with a 12px radius and a soft shadow on a light neutral page. Make the title the only link and stretch it over the card; lift the card slightly on hover.",
+    "es": "Maqueta estos elementos como una retícula de tarjetas adaptable: repeat(auto-fill, minmax(16rem, 1fr)) con 24px de separación. Cada tarjeta lleva una imagen arriba, un título limitado a dos líneas, una línea de texto de apoyo y una fila de etiquetas pequeña, con radio de 12px y sombra suave sobre una página neutra clara. Haz que el título sea el único enlace y extiéndelo sobre la tarjeta; eleva un poco la tarjeta al pasar el cursor."
+  },
+  "examples": [
+    {
+      "title": "Cards, Material Design 3 (Google)",
+      "url": "https://m3.material.io/components/cards/overview",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: Google's component documentation, with card examples (elevated, filled, outlined) in its hero illustration. Documentation, not a production product.",
+        "es": "Abierto el 2026-11-05: documentación de componentes de Google, con ejemplos de tarjeta (elevada, rellena, con contorno) en la ilustración de cabecera. Es documentación, no un producto en producción."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Card, MDN CSS layout cookbook",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
+      "type": "article",
+      "note": {
+        "en": "Reference recipe with a live example; listed in the census, not reopened on 2026-11-05.",
+        "es": "Receta de referencia con un ejemplo en vivo; figura en el censo, no se volvió a abrir el 2026-11-05."
+      },
+      "license": "CC-BY-SA-2.5"
+    }
+  ],
+  "related": [
+    "material-design",
+    "masonry-layout",
+    "bento-box-grid",
+    "flat-design"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Cards: UI-Component Definition, Page Laubheimer, Nielsen Norman Group (2016-11-06)",
+      "url": "https://www.nngroup.com/articles/cards-component/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Tarjeta, MDN (es)",
+      "url": "https://developer.mozilla.org/es/docs/Web/CSS/How_to/Layout_cookbook/Card",
+      "type": "docs",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for the Spanish term 'tarjeta'.",
+        "es": "Fuente del término en español 'tarjeta'."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "duotone",
+  "name": {
+    "en": "Duotone",
+    "es": "Duotono"
+  },
+  "aliases": {
+    "en": [
+      "two-tone image",
+      "Spotify duotone",
+      "screen-print look"
+    ],
+    "es": [
+      "bitono",
+      "imagen a dos tintas",
+      "duotono"
+    ]
+  },
+  "kinds": [
+    "technique",
+    "effect"
+  ],
+  "tags": [
+    "image",
+    "photo",
+    "blend-mode",
+    "svg-filter",
+    "brand",
+    "colour"
+  ],
+  "moods": [
+    "bold",
+    "energetic",
+    "serious"
+  ],
+  "summary": {
+    "en": "Photos remapped to two contrasting colours, one for shadows and one for highlights, with CSS blend modes or an SVG feColorMatrix filter. Ties mixed photography to a brand palette, often as a hero or hover treatment.",
+    "es": "Fotos reasignadas a dos colores contrastados, uno para las sombras y otro para las luces, con modos de fusión CSS o un filtro SVG feColorMatrix. Une fotografías dispares bajo una paleta de marca, a menudo como tratamiento del hero o al pasar el cursor."
+  },
+  "traits": {
+    "en": [
+      "Two flat colours replace the photo's full colour",
+      "Dark tone in shadows, bright tone in highlights",
+      "Consistent pairs across all images on a site",
+      "High-contrast, poster-like look"
+    ],
+    "es": [
+      "Dos colores planos sustituyen al color completo de la foto",
+      "Tono oscuro en las sombras, tono claro en las luces",
+      "Pares coherentes en todas las imágenes de un sitio",
+      "Aspecto de cartel, de alto contraste"
+    ]
+  },
+  "origin": {
+    "era": "Print reproduction technique; web trend in the 2010s",
+    "notes": {
+      "en": "Wikipedia (summary read 2026-11-05) defines duotone as a halftone reproduction using one contrasting colour halftone superimposed on another, traditionally black plus blue, yellow, brown or red. No dated print-history source was opened, so year_start is empty. On the web, José M. Pérez (2017) shows the technique with blend modes, credits Una Kravets' approach and links an earlier SVG feColorMatrix version; the census's 'c. 2015 to 2017 trend' is inference. Spanish name and aliases are drafts ('bitono' is a census proposal).",
+      "es": "Wikipedia (resumen leído el 2026-11-05) define el duotono como una reproducción en semitono que superpone una trama de un color contrastado sobre otra, tradicionalmente negro más azul, amarillo, marrón o rojo. No se abrió ninguna fuente fechada de historia de la impresión, así que year_start queda vacío. En la web, José M. Pérez (2017) muestra la técnica con modos de fusión, atribuye el enfoque a Una Kravets y enlaza una versión anterior con feColorMatrix en SVG; la 'tendencia hacia 2015 a 2017' del censo es una inferencia. El nombre y los alias en español son borradores ('bitono' es una propuesta del censo)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Unifying mixed stock or user photos under a brand palette",
+      "Music, event and campaign heroes",
+      "Hover states on image grids"
+    ],
+    "es": [
+      "Unificar fotos de banco o de usuarios dispares bajo una paleta de marca",
+      "Heros de música, eventos y campañas",
+      "Estados al pasar el cursor en retículas de imágenes"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Product photos where real colour matters",
+      "Portraits where skin tones must stay natural"
+    ],
+    "es": [
+      "Fotos de producto donde importa el color real",
+      "Retratos donde los tonos de piel deben quedar naturales"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "One deep shadow colour and one bright highlight colour with strong lightness contrast: navy and hot pink, deep purple and yellow, dark green and mint.",
+      "es": "Un color de sombra profundo y uno de luz brillante con fuerte contraste de luminosidad: azul marino y rosa intenso, violeta profundo y amarillo, verde oscuro y menta."
+    },
+    "swatches": [
+      "#1e2a5a",
+      "#f0245b",
+      "#2d1b69",
+      "#ffd60a"
+    ]
+  },
+  "motion": {
+    "en": "Optional cross-fade from duotone to full colour on hover (opacity of the overlay layers).",
+    "es": "Opcional: fundido de duotono a color completo al pasar el cursor (opacidad de las capas superpuestas)."
+  },
+  "tokens": {
+    "--duotone-dark": "#1e2a5a",
+    "--duotone-light": "#f0245b"
+  },
+  "css_hints": [
+    ".duotone { position: relative; filter: grayscale(1) contrast(1.2); }",
+    ".duotone::before { content: ''; position: absolute; inset: 0; background: var(--duotone-light); mix-blend-mode: darken; }",
+    ".duotone::after { content: ''; position: absolute; inset: 0; background: var(--duotone-dark); mix-blend-mode: lighten; }",
+    "SVG alternative: <feColorMatrix type='matrix'> mapping luminance to the two colours, applied with filter: url(#duotone)"
+  ],
+  "checklist": {
+    "en": [
+      "Same colour pair on every duotone image",
+      "Text over duotone images checked for contrast",
+      "Alt text still describes the photo",
+      "Fallback to the original image if blend modes fail"
+    ],
+    "es": [
+      "El mismo par de colores en todas las imágenes en duotono",
+      "Contraste comprobado en el texto sobre imágenes en duotono",
+      "El texto alternativo sigue describiendo la foto",
+      "Se muestra la imagen original si fallan los modos de fusión"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS blend modes on pseudo-elements or an SVG feColorMatrix filter; can also be baked at build time with an image pipeline.",
+      "es": "Modos de fusión CSS en pseudoelementos o un filtro SVG feColorMatrix; también se puede generar al compilar con una cadena de procesado de imágenes."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Blend modes are cheap. Contrast depends on the chosen pair; check any text placed on top.",
+      "es": "Los modos de fusión son baratos. El contraste depende del par elegido; comprueba cualquier texto que vaya encima."
+    }
+  },
+  "prompt": {
+    "en": "Apply a duotone treatment to every photo on this page: grayscale the image, then map shadows to deep navy #1e2a5a and highlights to hot pink #f0245b with ::before (darken) and ::after (lighten) colour layers, falling back to the original photo. Use the same pair everywhere, keep alt text descriptive, and on hover fade the overlays out to reveal full colour.",
+    "es": "Aplica un tratamiento en duotono a todas las fotos de esta página: pasa la imagen a escala de grises y asigna las sombras a azul marino profundo #1e2a5a y las luces a rosa intenso #f0245b con capas de color en ::before (darken) y ::after (lighten), con la foto original como alternativa. Usa el mismo par en todas partes, mantén un texto alternativo descriptivo y, al pasar el cursor, desvanece las capas para mostrar el color completo."
+  },
+  "examples": [
+    {
+      "title": "Duotone using CSS blend modes, José M. Pérez (2017-10-26)",
+      "url": "https://jmperezperez.com/blog/duotone-using-css-blend-modes",
+      "type": "article",
+      "note": {
+        "en": "Opened 2026-11-05: article with an embedded CodePen showing a portrait remapped to navy and red-pink; explains the pseudo-element and blend-mode method. A tutorial, not a production site.",
+        "es": "Abierto el 2026-11-05: artículo con un CodePen incrustado que muestra un retrato reasignado a azul marino y rosa rojizo; explica el método con pseudoelementos y modos de fusión. Es un tutorial, no un sitio en producción."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "halftone",
+    "risograph",
+    "pop-art",
+    "dithering"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Duotone using CSS blend modes, José M. Pérez (2017-10-26)",
+      "url": "https://jmperezperez.com/blog/duotone-using-css-blend-modes",
+      "type": "article",
+      "accessed_at": "2026-11-05"
+    },
+    {
+      "title": "Duotone, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Duotone",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
+        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

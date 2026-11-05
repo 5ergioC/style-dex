@@ -1,0 +1,201 @@
+{
+  "slug": "pixel-art-ui",
+  "name": {
+    "en": "Pixel art UI",
+    "es": "Interfaz pixel art"
+  },
+  "aliases": {
+    "en": [
+      "8-bit UI",
+      "NES style",
+      "retro game UI"
+    ],
+    "es": [
+      "estilo 8 bits",
+      "interfaz de 8 bits",
+      "estilo pixelado"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "retro",
+    "games",
+    "8-bit",
+    "pixel",
+    "bitmap-font",
+    "playful"
+  ],
+  "moods": [
+    "playful",
+    "nostalgic",
+    "energetic"
+  ],
+  "summary": {
+    "en": "Interfaces built from visible pixels: bitmap fonts, chunky stepped borders, sprite-like icons and limited palettes recalling 8-bit consoles and early home computers.",
+    "es": "Interfaces construidas con píxeles visibles: fuentes de mapa de bits, bordes gruesos escalonados, iconos tipo sprite y paletas limitadas que recuerdan a las consolas de 8 bits y a los primeros ordenadores domésticos."
+  },
+  "traits": {
+    "en": [
+      "Pixel fonts (Press Start 2P-like) for UI text",
+      "Stepped, notched borders built from square pixels",
+      "Sprite icons scaled with nearest-neighbour",
+      "Limited palette, flat fills, no anti-aliasing"
+    ],
+    "es": [
+      "Fuentes de píxel (tipo Press Start 2P) para el texto de interfaz",
+      "Bordes escalonados con muescas, hechos de píxeles cuadrados",
+      "Iconos tipo sprite escalados con vecino más cercano",
+      "Paleta limitada, rellenos planos, sin suavizado"
+    ]
+  },
+  "origin": {
+    "era": "Late-1970s and 1980s video games and early computers; web UI kits from the 2010s",
+    "year_start": 1982,
+    "notes": {
+      "en": "year_start 1982 is when, per Wikipedia, the term 'pixel art' was first published (Adele Goldberg and Robert Flegal, Xerox PARC); the practice is older (SuperPaint, 1972) and the year is not the start of the UI style. NES.css ('NES-style CSS Framework', MIT) was created 2018-09-24 and had about 21.9k stars on 2026-11-05 (GitHub API). Spanish name and aliases are drafts.",
+      "es": "year_start 1982 es, según Wikipedia, cuando se publicó por primera vez el término 'pixel art' (Adele Goldberg y Robert Flegal, Xerox PARC); la práctica es anterior (SuperPaint, 1972) y el año no marca el inicio del estilo de interfaz. NES.css ('NES-style CSS Framework', MIT) se creó el 2018-09-24 y tenía unas 21.900 estrellas el 2026-11-05 (API de GitHub). El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Game sites, game jams, indie studios and gaming communities",
+      "Playful landing pages and personal sites"
+    ],
+    "es": [
+      "Sitios de videojuegos, game jams, estudios independientes y comunidades de jugadores",
+      "Landing pages lúdicas y sitios personales"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Long-form reading in pixel fonts",
+      "Serious, regulated or enterprise products"
+    ],
+    "es": [
+      "Lectura larga en fuentes de píxel",
+      "Productos serios, regulados o corporativos"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "A small console-like palette: a dark ground, white, and three or four saturated colours (blue, green, yellow, red) for states.",
+      "es": "Una paleta pequeña tipo consola: un fondo oscuro, blanco y tres o cuatro colores saturados (azul, verde, amarillo, rojo) para los estados."
+    },
+    "swatches": [
+      "#212529",
+      "#ffffff",
+      "#209cee",
+      "#92cc41",
+      "#f7d51d",
+      "#e76e55"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A pixel font only for headings, buttons and labels, at multiples of its native size; body text in a readable monospace or sans.",
+      "es": "Una fuente de píxel solo para titulares, botones y etiquetas, en múltiplos de su tamaño nativo; el texto corrido en una monoespaciada o sans legible."
+    }
+  },
+  "motion": {
+    "en": "Stepped animation (steps() timing) for sprites and blinking cursors; keep it optional under prefers-reduced-motion.",
+    "es": "Animación por pasos (steps()) para sprites y cursores que parpadean; que sea opcional con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--pixel-size": "4px",
+    "--pixel-ink": "#212529",
+    "--pixel-primary": "#209cee",
+    "--pixel-font": "'Press Start 2P', monospace"
+  },
+  "css_hints": [
+    "image-rendering: pixelated; on sprites and icons",
+    "Notched border: box-shadow with four offsets of var(--pixel-size), or border-image with a 3x3 pixel SVG",
+    "font-size in multiples of the font's native pixel height (8px, 16px, 24px)",
+    "animation-timing-function: steps(4); for sprite sheets"
+  ],
+  "checklist": {
+    "en": [
+      "Pixel font used for short UI text only",
+      "Icons scaled by whole numbers with pixelated rendering",
+      "Colour states also differ by icon or text",
+      "Animated sprites stop under prefers-reduced-motion"
+    ],
+    "es": [
+      "La fuente de píxel solo se usa en textos cortos de interfaz",
+      "Iconos escalados por números enteros con renderizado pixelado",
+      "Los estados de color también se distinguen por icono o texto",
+      "Los sprites animados se detienen con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "NES.css",
+        "url": "https://github.com/nostalgic-css/NES.css",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "NES.css provides components only, not layout. Check each pixel font's license (many are OFL).",
+      "es": "NES.css ofrece solo componentes, no maquetación. Comprueba la licencia de cada fuente de píxel (muchas son OFL)."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Pixel fonts are hard to read at length and at small sizes.",
+      "es": "Las fuentes de píxel cuestan de leer en textos largos y a tamaños pequeños."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as an 8-bit pixel-art UI: dark background, NES-like palette (blue, green, yellow, red), notched pixel borders on buttons and containers, Press Start 2P for headings and buttons at 16px multiples, sprite icons with image-rendering: pixelated, and stepped animations. Keep body text in a readable monospace at 16px or more and stop sprite animation under prefers-reduced-motion.",
+    "es": "Rediseña esta página como una interfaz pixel art de 8 bits: fondo oscuro, paleta tipo NES (azul, verde, amarillo, rojo), bordes de píxel con muescas en botones y contenedores, Press Start 2P para titulares y botones en múltiplos de 16px, iconos tipo sprite con image-rendering: pixelated y animaciones por pasos. Deja el texto corrido en una monoespaciada legible de 16px o más y detén la animación de sprites con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "NES.css, NES-style CSS framework",
+      "url": "https://nostalgic-css.github.io/NES.css/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: documentation page in the style itself, with pixel font, notched-border containers and coloured pixel buttons.",
+        "es": "Abierto el 2026-11-05: página de documentación en el propio estilo, con fuente de píxel, contenedores con bordes de muescas y botones de píxel de colores."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "retro-windows-ui",
+    "classic-mac-ui",
+    "web-1-0-geocities",
+    "dithering"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "nostalgic-css/NES.css (GitHub)",
+      "url": "https://github.com/nostalgic-css/NES.css",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "Pixel art, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Pixel_art",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

@@ -946,3 +946,38 @@ Every source, example URL and notes URL cited in `research/census.json`, grouped
 | source | Y2K aesthetic (Wikipedia) | https://en.wikipedia.org/wiki/Y2K_aesthetic | other | 2026-11-04 | not recorded |
 
 Total distinct URLs: 362.
+
+## Batch 2 additions (2026-11-05)
+
+URLs cited in the batch-2 entries in `data/styles/` that are not listed above. Examples were opened in a browser on 2026-11-05 unless their entry has no `checked_at`.
+
+| Style | Kind | Title | URL | Accessed |
+|---|---|---|---|---|
+| scrollytelling | example | Scrollama sticky-side demo (Russell Samora) | https://russellsamora.github.io/scrollama/sticky-side/ | 2026-11-05 |
+| scrollytelling | source | russellsamora/scrollama (GitHub) | https://github.com/russellsamora/scrollama | 2026-11-05 |
+| masonry-layout | source | desandro/masonry (GitHub) | https://github.com/desandro/masonry | 2026-11-05 |
+| infinite-canvas | source | excalidraw/excalidraw and tldraw/tldraw (GitHub API) | https://github.com/excalidraw/excalidraw | 2026-11-05 |
+| custom-cursor | example | Animated Custom Cursor Effect, Codrops demo | https://tympanus.net/Development/AnimatedCustomCursor/ | 2026-11-05 |
+| view-transitions | example | View Transitions demos, Bramus (Chrome DevRel) | https://view-transitions.chrome.dev/ | 2026-11-05 |
+| view-transitions | source | View Transitions demos, Bramus | https://view-transitions.chrome.dev/ | 2026-11-05 |
+| magnetic-button | example | Magnetic Buttons, Codrops demo | https://tympanus.net/Development/MagneticButtons/ | 2026-11-05 |
+| smooth-scroll | source | Lenis, Smooth Scroll | https://lenis.dev/ | 2026-11-05 |
+| parallax-scrolling | example | Pure CSS Parallax Websites, demo 3 (Keith Clark) | https://keithclark.co.uk/articles/pure-css-parallax-websites/demo3/ | 2026-11-05 |
+| frutiger-aero | example | The Frutiger Aero Archive | https://frutigeraeroarchive.org/ | 2026-11-05 |
+| frutiger-aero | example | 7.css, Windows 7 UI framework (Khang Nguyen) | https://khang-nd.github.io/7.css/ | 2026-11-05 |
+| material-design | example | Material Design 2 guidelines (m2.material.io) | https://m2.material.io/ | 2026-11-05 |
+| retro-windows-ui | source | Windows 95, Wikipedia | https://en.wikipedia.org/wiki/Windows_95 | 2026-11-05 |
+| synthwave-outrun | example | Synthwave / Outrun admin demo, daisyUI UI trends | https://trends.daisyui.com/synthwave-outrun/admin/demo/ | 2026-11-05 |
+| anti-design | example | Weather Is Happening (Boston weather site) | https://weatherishappening.com/ | 2026-11-05 |
+| anti-design | example | Superthing Coffee | https://superthingcoffee.com/ | 2026-11-05 |
+| anti-design | source | Anti-Design, Design Styles Showcase | https://design-styles.enlighten-media.net/pages/anti-design/ | 2026-11-05 |
+| maximalism-web | example | Teardwn (eCommerce copy chief, personal site) | https://teardwn.com/ | 2026-11-05 |
+| maximalism-web | source | Maximalist, One Page Love | https://onepagelove.com/tag/maximalist | 2026-11-05 |
+| psychedelic | example | Psychedelic Design admin demo, daisyUI UI trends | https://trends.daisyui.com/psychedelic-design/admin/demo/ | 2026-11-05 |
+| psychedelic | source | Psychedelic art, Wikipedia | https://en.wikipedia.org/wiki/Psychedelic_art | 2026-11-05 |
+| glitch-effect | source | Glitch art, Wikipedia | https://en.wikipedia.org/wiki/Glitch_art | 2026-11-05 |
+| kinetic-typography | example | Kinetic Type Page Transition, Codrops demo | https://tympanus.net/Development/KineticTypePageTransition/ | 2026-11-05 |
+| kinetic-typography | source | Kinetic typography, Wikipedia | https://en.wikipedia.org/wiki/Kinetic_typography | 2026-11-05 |
+| duotone | source | Duotone, Wikipedia | https://en.wikipedia.org/wiki/Duotone | 2026-11-05 |
+| dithering | example | Paper Shaders: dithering | https://shaders.paper.design/dithering | 2026-11-05 |
+| dithering | source | Dither, Wikipedia | https://en.wikipedia.org/wiki/Dither | 2026-11-05 |

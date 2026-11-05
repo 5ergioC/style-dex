@@ -44,7 +44,7 @@ Política vigente (coverage.md, respuesta 6): usar la forma española cuando exi
 | WebGL 3D scene | escena 3D WebGL | escena 3D interactiva; 3D en tiempo real; escena Three.js | Traducción descriptiva. | borrador |
 | Y2K Aesthetic | Estética Y2K | Y2K; estilo Y2K; Neo-Y2K | Traducción directa; es.wikipedia no tiene página. | borrador |
 
-### Los 6 `name.es` iguales al inglés
+### Los 6 `name.es` iguales al inglés (tanda 1)
 
 El informe `i18n:report` marca seis nombres idénticos al inglés. Los seis se quedan así a propósito:
 
@@ -97,6 +97,44 @@ Elecciones que usé al traducir las 198 notas (`examples[].note`, `sources[].not
 | dithering | dithering (alias "tramado") | El censo propone "Tramado (dithering)"; "tramado" choca con la trama de semitonos. **Pregunta abierta** para la tanda 2. |
 | Y2K bug | efecto 2000 | Nombre usual en español. |
 
-## 3. Términos de la tanda 2 (para cuando se escriban las entradas)
+## 3. Nombres de la tanda 2 (31 estilos)
 
-Solo como avance; se decidirán con fuente al escribir cada entrada. Las formas vienen del censo (`research/census.json`), casi todas sin fuente en español: masonry ("diseño masonry"), split screen ("pantalla dividida"), scrollytelling (sin traducir, por la política), infinite canvas ("lienzo infinito"), card-based layout ("diseño de tarjetas"), broken grid ("retícula rota"), custom cursor ("cursor personalizado"), view transitions ("transiciones de vista"), magnetic button ("botón magnético"), smooth scroll ("scroll suave"), parallax ("efecto parallax", decisión 6), glitch ("efecto glitch"), kinetic typography ("tipografía cinética"), particle effects ("efecto de partículas"), duotone ("duotono").
+Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso mayúscula inicial en todos los `name.es` nuevos, según la propuesta de la sección 1 (aún sin aprobar); si la rechazas, los paso a minúscula.
+
+| Inglés | `name.es` elegido | Motivo | Evidencia |
+|---|---|---|---|
+| Scrollytelling | Scrollytelling | Cyberclick lo deja sin traducir; política de la respuesta 6. | con fuente |
+| Masonry layout | Diseño masonry | "masonry" se usa sin traducir en desarrollo; alias "retícula en cascada". | borrador |
+| Split-screen layout | Pantalla dividida | Traducción directa. | borrador |
+| Infinite canvas | Lienzo infinito | Traducción directa. | borrador |
+| Card-based layout | Diseño de tarjetas | MDN es usa "tarjeta" y "tarjetas"; el nombre completo es mío. | con fuente (parcial) |
+| Broken grid layout | Retícula rota | Sigue "grid = retícula" de la sección 2. | borrador |
+| Custom cursor | Cursor personalizado | Traducción directa. | borrador |
+| View transitions | Transiciones de vista | Traducción directa del nombre de la API. | borrador |
+| Magnetic button | Botón magnético | Traducción directa. | borrador |
+| Smooth scroll | Scroll suave | "scroll" sin traducir (sección 2). | borrador |
+| Parallax scrolling | Efecto parallax | Decisión de Sergio (respuesta 6); Thepower e IONOS. | decisión |
+| Frutiger Aero | Frutiger Aero | Nombre propio; es.wikipedia. | con fuente |
+| Material Design | Material Design | Nombre propio; Xataka Móvil, es.wikipedia. | con fuente |
+| Material You | Material You | Nombre de marca. | borrador |
+| Fluent Design System | Fluent Design System | Nombre de producto de Microsoft. | borrador |
+| Classic Mac OS UI | Interfaz clásica de Mac OS | "UI" = "interfaz", como en "Interfaz cyberpunk". | borrador |
+| Early web / GeoCities style | Estética web 1.0 / GeoCities | Propuesta del censo. | borrador |
+| Retro Windows UI | Interfaz retro de Windows | Igual que la anterior. | borrador |
+| Synthwave / Outrun | Synthwave / Outrun | es.wikipedia usa "Synthwave". | con fuente |
+| Pixel art UI | Interfaz pixel art | "pixel art" se usa tal cual. | borrador |
+| Anti-design | Antidiseño | Prefijo "anti-" soldado, según la norma general de la RAE (no se abrió una fuente en esta sesión). | borrador |
+| Maximalism (web) | Maximalismo (web) | es.wikipedia tiene la página "Maximalismo" (solo título). | con fuente (débil) |
+| Art Nouveau | Art nouveau | FundéuRAE: "art nouveau", sin guion y en cursiva; alias RAE "modernismo". | con fuente |
+| Psychedelic art | Arte psicodélico | Traducción directa; alias "psicodelia". | borrador |
+| Mid-century modern | Moderno de mediados de siglo | Sin fuente en español; el término inglés va como primer alias. **Alternativa**: dejar "Mid-century modern". | borrador |
+| Collage | Collage digital | "collage" tiene fuente (Museo Thyssen); "digital" separa el estilo web de la técnica artística. **Alternativa**: "Collage". | con fuente (parcial) |
+| Glitch effect | Efecto glitch | Igual que "efecto parallax". | borrador |
+| Kinetic typography | Tipografía cinética | Traducción directa. | borrador |
+| Particle effects | Efecto de partículas | Traducción directa. | borrador |
+| Duotone | Duotono | Alias "bitono" (propuesta del censo). | borrador |
+| Dithering | Dithering | "tramado" choca con la trama de semitonos (sección 2); queda como alias. **Pregunta abierta.** | borrador |
+
+### Nombres iguales al inglés (13)
+
+El informe `i18n:report` marca ahora 13 nombres idénticos al inglés: los 6 de la tanda 1 más **Scrollytelling, Frutiger Aero, Material Design, Material You, Fluent Design System, Synthwave / Outrun y Dithering**. Todos son nombres propios o términos que el español usa tal cual, salvo Dithering, que depende de tu respuesta sobre "tramado".

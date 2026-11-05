@@ -1,0 +1,218 @@
+{
+  "slug": "web-1-0-geocities",
+  "name": {
+    "en": "Early web / GeoCities style",
+    "es": "Estética web 1.0 / GeoCities"
+  },
+  "aliases": {
+    "en": [
+      "Web 1.0 aesthetic",
+      "90s web",
+      "old web",
+      "GeoCities look",
+      "Webcore"
+    ],
+    "es": [
+      "web de los 90",
+      "estilo GeoCities",
+      "webcore"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "retro",
+    "90s",
+    "gif",
+    "tables",
+    "homepage",
+    "nostalgia",
+    "maximal"
+  ],
+  "moods": [
+    "nostalgic",
+    "playful",
+    "raw"
+  ],
+  "summary": {
+    "en": "The amateur, hand-made look of 1990s personal homepages: tiled starfield or pattern backgrounds, animated GIFs, under-construction banners, hit counters, guestbooks, table layouts, centred Times or Comic Sans text and default blue links.",
+    "es": "El aspecto amateur y hecho a mano de las páginas personales de los años noventa: fondos de estrellas o patrones en mosaico, GIF animados, carteles de 'en construcción', contadores de visitas, libros de visitas, maquetación con tablas, texto centrado en Times o Comic Sans y enlaces azules por defecto."
+  },
+  "traits": {
+    "en": [
+      "Tiled background images (stars, clouds, textures)",
+      "Animated GIFs, blinking or marquee text",
+      "Table-based layouts, centred content, horizontal rules",
+      "Default browser fonts and blue/purple links",
+      "Badges, counters, webrings and guestbook links"
+    ],
+    "es": [
+      "Imágenes de fondo en mosaico (estrellas, nubes, texturas)",
+      "GIF animados, texto que parpadea o se desplaza",
+      "Maquetación con tablas, contenido centrado, líneas horizontales",
+      "Fuentes por defecto del navegador y enlaces azules y morados",
+      "Insignias, contadores, anillos web (webrings) y enlaces al libro de visitas"
+    ]
+  },
+  "origin": {
+    "era": "Mid-1990s to 2000s personal homepages; revival as webcore and the indie web",
+    "year_start": 1994,
+    "notes": {
+      "en": "No originator source names the style; it is a retrospective label, so the canonical name is a proposal. year_start 1994 is tied to GeoCities, which launched in November 1994 and closed in October 2009 (Wikipedia). Space Jam's 1996 site is an original that is still online. Webcore is folded in as the revival form (Aesthetics Wiki, weak source); indie-web-revival stays a separate community movement. Spanish name and aliases are drafts.",
+      "es": "Ninguna fuente de origen nombra el estilo; es una etiqueta retrospectiva, así que el nombre canónico es una propuesta. year_start 1994 va ligado a GeoCities, que abrió en noviembre de 1994 y cerró en octubre de 2009 (Wikipedia). El sitio de Space Jam de 1996 es un original que sigue en línea. Webcore se integra como la forma de recuperación del estilo (Aesthetics Wiki, fuente débil); indie-web-revival sigue siendo un movimiento comunitario aparte. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Personal sites, fan pages, zines and art projects",
+      "Ironic or nostalgic campaigns and event pages"
+    ],
+    "es": [
+      "Sitios personales, páginas de fans, fanzines y proyectos artísticos",
+      "Campañas o páginas de eventos irónicas o nostálgicas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Anything that must feel trustworthy or professional",
+      "Audiences sensitive to flashing and moving content"
+    ],
+    "es": [
+      "Cualquier cosa que deba inspirar confianza o profesionalidad",
+      "Públicos sensibles a destellos y contenido en movimiento"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Saturated web-safe colours on black or tiled backgrounds: lime, yellow, red, cyan and magenta text; default link blue #0000ee and visited purple #551a8b.",
+      "es": "Colores web-safe saturados sobre fondo negro o en mosaico: texto lima, amarillo, rojo, cian y magenta; azul de enlace por defecto #0000ee y morado de visitado #551a8b."
+    },
+    "swatches": [
+      "#000000",
+      "#00ff00",
+      "#ffff00",
+      "#ff0000",
+      "#0000ee",
+      "#551a8b"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Browser defaults: Times New Roman, Arial, Comic Sans, Courier; big centred headings, sometimes WordArt-like images.",
+      "es": "Los valores por defecto del navegador: Times New Roman, Arial, Comic Sans, Courier; grandes titulares centrados, a veces imágenes tipo WordArt."
+    }
+  },
+  "motion": {
+    "en": "GIF loops, marquees and blinking text are part of the look; replace blinking with static text and pause GIFs under prefers-reduced-motion (WCAG 2.2.2, 2.3.1).",
+    "es": "Los bucles de GIF, las marquesinas y el texto que parpadea forman parte del estilo; sustituye el parpadeo por texto fijo y pausa los GIF con prefers-reduced-motion (WCAG 2.2.2, 2.3.1)."
+  },
+  "tokens": {
+    "--web1-bg": "#000000",
+    "--web1-text": "#00ff00",
+    "--web1-link": "#0000ee",
+    "--web1-visited": "#551a8b",
+    "--web1-font": "'Times New Roman', Times, serif"
+  },
+  "css_hints": [
+    "body { background: #000 url(stars.gif) repeat; color: var(--web1-text); font-family: var(--web1-font); text-align: center; }",
+    "hr { border: 0; height: 4px; background: linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta); }",
+    "Use CSS animation instead of <marquee> and <blink>, and stop it under prefers-reduced-motion",
+    "Keep real semantic HTML underneath; fake the table look with borders: table { border: 3px outset #c0c0c0; }"
+  ],
+  "checklist": {
+    "en": [
+      "No content flashes more than three times per second",
+      "Text contrast checked over the tiled background",
+      "Motion pauses under prefers-reduced-motion",
+      "Semantic HTML, not real layout tables"
+    ],
+    "es": [
+      "Ningún contenido destella más de tres veces por segundo",
+      "Contraste del texto comprobado sobre el fondo en mosaico",
+      "El movimiento se pausa con prefers-reduced-motion",
+      "HTML semántico, no tablas de maquetación reales"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain HTML and CSS. Period GIFs can be found through the Internet Archive's GifCities; check rights before reusing any image.",
+      "es": "HTML y CSS puros. Los GIF de época se pueden buscar en GifCities del Internet Archive; comprueba los derechos antes de reutilizar cualquier imagen."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Lightweight, but busy backgrounds, low contrast and blinking content fail WCAG unless tamed.",
+      "es": "Ligero, pero los fondos cargados, el bajo contraste y el contenido que parpadea incumplen WCAG si no se moderan."
+    }
+  },
+  "prompt": {
+    "en": "Make this page look like a 1996 GeoCities homepage: black tiled starfield background, centred layout, Times New Roman headings in yellow and lime, a rainbow horizontal rule, default blue and purple links, a fake hit counter and an 'under construction' banner. Build it with semantic HTML and CSS, keep every text block at 4.5:1 contrast, and use CSS animations for any blinking or scrolling text that stop under prefers-reduced-motion.",
+    "es": "Haz que esta página parezca una página de GeoCities de 1996: fondo negro de estrellas en mosaico, diseño centrado, titulares en Times New Roman amarillos y lima, una línea horizontal arcoíris, enlaces azules y morados por defecto, un contador de visitas falso y un cartel de 'en construcción'. Constrúyela con HTML semántico y CSS, mantén cada bloque de texto en 4.5:1 de contraste y usa animaciones CSS para cualquier texto que parpadee o se desplace, que se detengan con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Space Jam (1996 site, Warner Bros.)",
+      "url": "https://www.spacejam.com/1996/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: the original 1996 site, still live, with a tiled starfield background and planet-shaped GIF navigation around the logo.",
+        "es": "Abierto el 2026-11-05: el sitio original de 1996, todavía en línea, con fondo de estrellas en mosaico y navegación de GIF con forma de planetas alrededor del logotipo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "The Geocities Gallery (Restorativland)",
+      "url": "https://geocities.restorativland.org/",
+      "type": "site",
+      "note": {
+        "en": "Restored archive of GeoCities pages sorted by neighbourhood; listed in the census and answered HTTP 200, not reopened visually on 2026-11-05.",
+        "es": "Archivo restaurado de páginas de GeoCities ordenado por barrios; figura en el censo y respondió HTTP 200, no se volvió a abrir visualmente el 2026-11-05."
+      },
+      "license": "proprietary"
+    }
+  ],
+  "related": [
+    "y2k",
+    "pixel-art-ui",
+    "retro-windows-ui",
+    "anti-design",
+    "maximalism-web"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "GeoCities, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/GeoCities",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "GifCities (Internet Archive GeoCities GIF search)",
+      "url": "https://gifcities.org/",
+      "type": "dataset",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Webcore, Aesthetics Wiki",
+      "url": "https://aesthetics.fandom.com/wiki/Webcore",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Weak source; only used for the webcore revival alias.",
+        "es": "Fuente débil; solo se usa para el alias webcore."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}
