@@ -1,0 +1,193 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import type { StyleView } from "@/lib/view";
+import { SampleTemplate, type SampleCopy } from "@/samples/Template";
+import { StatusBadge } from "./StatusBadge";
+
+type Labels = {
+  search: string;
+  searchHint: string;
+  kind: string;
+  tag: string;
+  era: string;
+  clear: string;
+  count: string;
+  empty: string;
+  noTags: string;
+  any: string;
+  draft: string;
+  verified: string;
+  notTranslated: string;
+};
+
+type Props = {
+  locale: string;
+  styles: (StyleView & { line: string })[];
+  kindLabels: Record<string, string>;
+  labels: Labels;
+  sampleCopy: SampleCopy;
+};
+
+const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+export function Gallery({ locale, styles, kindLabels, labels, sampleCopy }: Props) {
+  const [query, setQuery] = useState("");
+  const [kinds, setKinds] = useState<string[]>([]);
+  const [tag, setTag] = useState("");
+  const [era, setEra] = useState("");
+
+  const allKinds = useMemo(() => Object.keys(kindLabels).filter((k) => styles.some((s) => s.kinds.includes(k as never))), [kindLabels, styles]);
+  const allTags = useMemo(() => [...new Set(styles.flatMap((s) => s.tags))].sort(), [styles]);
+  const allEras = useMemo(() => [...new Set(styles.map((s) => s.decade).filter(Boolean) as string[])].sort(), [styles]);
+
+  // Filters live in the URL query so a filtered gallery can be shared.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setQuery(params.get("q") ?? "");
+    setKinds(params.get("kind")?.split(",").filter(Boolean) ?? []);
+    setTag(params.get("tag") ?? "");
+    setEra(params.get("era") ?? "");
+  }, []);
+
+  useEffect(() => {
+    const params = new URLSearchParams();
+    if (query) params.set("q", query);
+    if (kinds.length) params.set("kind", kinds.join(","));
+    if (tag) params.set("tag", tag);
+    if (era) params.set("era", era);
+    const search = params.toString();
+    window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
+  }, [query, kinds, tag, era]);
+
+  const results = useMemo(() => {
+    const q = normalize(query.trim());
+    return styles.filter(
+      (s) =>
+        (!q || normalize(s.search).includes(q)) &&
+        (!kinds.length || kinds.some((k) => s.kinds.includes(k as never))) &&
+        (!tag || s.tags.includes(tag)) &&
+        (!era || s.decade === era),
+    );
+  }, [styles, query, kinds, tag, era]);
+
+  const filtered = Boolean(query || kinds.length || tag || era);
+  const toggleKind = (kind: string) => setKinds((current) => (current.includes(kind) ? current.filter((k) => k !== kind) : [...current, kind]));
+  const clear = () => {
+    setQuery("");
+    setKinds([]);
+    setTag("");
+    setEra("");
+  };
+
+  return (
+    <div className="gallery-layout">
+      <div className="filters" role="search" aria-label={labels.search}>
+        <div>
+          <label className="label" htmlFor="gallery-search">
+            {labels.search}
+          </label>
+          <input
+            id="gallery-search"
+            className="input"
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-describedby="gallery-search-hint"
+            autoComplete="off"
+          />
+          <p id="gallery-search-hint" className="hint">
+            {labels.searchHint}
+          </p>
+        </div>
+
+        <fieldset>
+          <legend>{labels.kind}</legend>
+          {allKinds.map((kind) => (
+            <label key={kind} className="check">
+              <input type="checkbox" checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
+              {kindLabels[kind]}
+            </label>
+          ))}
+        </fieldset>
+
+        <div>
+          <label className="label" htmlFor="gallery-tag">
+            {labels.tag}
+          </label>
+          <select
+            id="gallery-tag"
+            className="select"
+            value={tag}
+            onChange={(e) => setTag(e.target.value)}
+            disabled={!allTags.length}
+            aria-describedby={allTags.length ? undefined : "gallery-tag-hint"}
+          >
+            <option value="">{labels.any}</option>
+            {allTags.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+          {!allTags.length ? (
+            <p id="gallery-tag-hint" className="hint">
+              {labels.noTags}
+            </p>
+          ) : null}
+        </div>
+
+        <div>
+          <label className="label" htmlFor="gallery-era">
+            {labels.era}
+          </label>
+          <select id="gallery-era" className="select" value={era} onChange={(e) => setEra(e.target.value)}>
+            <option value="">{labels.any}</option>
+            {allEras.map((e) => (
+              <option key={e} value={e}>
+                {e}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {filtered ? (
+          <button type="button" className="btn btn-ghost" onClick={clear}>
+            {labels.clear}
+          </button>
+        ) : null}
+      </div>
+
+      <div>
+        <p className="results-bar" role="status">
+          {labels.count.replace("{n}", String(results.length)).replace("{total}", String(styles.length))}
+        </p>
+        {results.length ? (
+          <ul className="cards">
+            {results.map((style) => (
+              <li key={style.slug} className="card">
+                <div className="card-preview">
+                  <SampleTemplate slug={style.slug} name={style.name.value} copy={sampleCopy} variant="mini" />
+                </div>
+                <div className="card-title">
+                  <h2 style={{ fontSize: "inherit" }}>
+                    <Link href={`/${locale}/styles/${style.slug}/`}>{style.name.value}</Link>
+                  </h2>
+                  <StatusBadge status={style.status} labels={labels} />
+                </div>
+                <p className="card-kinds">{style.kinds.map((k) => kindLabels[k]).join(", ")}</p>
+                <p className="card-line">
+                  {style.line}
+                  {style.summary.fallback ? <span className="untranslated">{labels.notTranslated}</span> : null}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty">{labels.empty}</p>
+        )}
+      </div>
+    </div>
+  );
+}

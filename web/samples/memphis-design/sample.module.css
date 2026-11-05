@@ -1,0 +1,83 @@
+/* Memphis design: playful geometric shapes, dot patterns, tilted blocks, dashed borders, bold sans (data: tokens, css_hints). */
+.root,
+.site {
+  --bg: #fffaf2;
+  --bg-image: radial-gradient(#6a7bb4 1.6px, transparent 1.8px);
+  --fg: #1f1a3d;
+  --muted: #3b3561;
+  --surface: #ffce5c;
+  --surface-fg: #1f1a3d;
+  --accent: #ff71ce;
+  --accent-fg: #1f1a3d;
+  --border: #1f1a3d;
+  --border-w: 3px;
+  --radius: 0px;
+  --radius-btn: 999px;
+  --font: Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.01em;
+  --shadow: 6px 6px 0 #86ccca;
+  --btn-shadow: 4px 4px 0 #1f1a3d;
+  --btn2-bg: #86ccca;
+  --btn2-fg: #1f1a3d;
+  --btn2-border: #1f1a3d;
+  --field-bg: #ffffff;
+  --focus: #6a7bb4;
+}
+
+.root {
+  background-size: 20px 20px;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 6%;
+  top: 8%;
+  width: 7rem;
+  height: 7rem;
+  background: #ffce5c;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: rotate(15deg);
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 22%;
+  top: 30%;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  background: repeating-linear-gradient(45deg, #ff71ce 0 6px, transparent 6px 12px);
+  border: 3px solid #1f1a3d;
+}
+
+.root [data-part="title"] {
+  display: inline;
+  background: linear-gradient(transparent 60%, #86ccca 60%);
+}
+
+.root [data-part="card"] {
+  transform: rotate(-2deg);
+}
+
+.root [data-part="specimen"] {
+  background: #ffffff;
+  border-style: dashed;
+  transform: rotate(1.5deg);
+  --shadow: 6px 6px 0 #ff71ce;
+}
+
+.root [data-part="field"] {
+  background: #c9d1f0;
+  border-style: dotted;
+  --shadow: 6px 6px 0 #ffce5c;
+}
+
+.root [data-part="glyphs"] {
+  color: #6a7bb4;
+  -webkit-text-stroke: 1px #1f1a3d;
+}

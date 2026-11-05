@@ -1,0 +1,59 @@
+/* Flat design: 2D, solid bright fills, no shadows or gradients, 2px radius, fast 150-200ms color shifts (data: tokens). */
+.root,
+.site {
+  --bg: #ffffff;
+  --fg: #2c3e50;
+  --muted: #4a5d70;
+  --surface: #ecf0f1;
+  --accent: #c0392b;
+  --accent-fg: #ffffff;
+  --border: transparent;
+  --border-w: 0px;
+  --radius: 2px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 800;
+  --shadow: none;
+  --btn2-bg: #2c7a4b;
+  --btn2-fg: #ffffff;
+  --btn2-border: #2c7a4b;
+  --field-bg: #ffffff;
+  --field-border: #95a5a6;
+  --focus: #2471a3;
+  --dur: 150ms;
+}
+
+.root [data-part="hero"] {
+  max-width: none;
+  padding: 1.5rem;
+  background: #f1c40f;
+  color: #2c3e50;
+}
+
+.root [data-part="lead"] {
+  color: #2c3e50;
+}
+
+.root [data-part="card"] {
+  background: #2471a3;
+  color: #ffffff;
+}
+
+.root [data-part="specimen"] {
+  background: #ecf0f1;
+}
+
+.root [data-part="field"] {
+  background: #ecf0f1;
+}
+
+.root [data-part="field"] [data-part="input"] {
+  border-width: 2px;
+}
+
+.root [data-part="button"]:hover {
+  background: #a93226;
+}
+
+.root [data-part="button"][data-variant="secondary"]:hover {
+  background: #23633d;
+}

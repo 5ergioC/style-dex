@@ -1,0 +1,53 @@
+import type { ComponentType } from "react";
+import auroraUi from "./aurora-ui/sample.module.css";
+import bentoBoxGrid from "./bento-box-grid/sample.module.css";
+import brutalism from "./brutalism/sample.module.css";
+import claymorphism from "./claymorphism/sample.module.css";
+import cyberpunkUi from "./cyberpunk-ui/sample.module.css";
+import flatDesign from "./flat-design/sample.module.css";
+import glassmorphism from "./glassmorphism/sample.module.css";
+import liquidGlass from "./liquid-glass/sample.module.css";
+import memphisDesign from "./memphis-design/sample.module.css";
+import minimalismSwiss from "./minimalism-swiss/sample.module.css";
+import neubrutalism from "./neubrutalism/sample.module.css";
+import neumorphism from "./neumorphism/sample.module.css";
+import skeuomorphism from "./skeuomorphism/sample.module.css";
+import vaporwave from "./vaporwave/sample.module.css";
+import y2k from "./y2k/sample.module.css";
+
+/**
+ * One entry per style in web/samples/<slug>/.
+ * `root` restyles the shared template (scoped by CSS Modules, so samples never leak into each other).
+ * `site` sets the same tokens on <body> for "try this style on the whole site".
+ * `Decor` is an optional small component for what CSS alone cannot draw. It must be static under
+ * prefers-reduced-motion, and heavy (3D/WebGL) decor must be lazy-loaded with a static fallback.
+ */
+export type Sample = { root: string; site: string; Decor?: ComponentType };
+
+/** Builds an entry from a CSS module, failing the build if it lacks the .root or .site class. */
+function css(module: Readonly<Record<string, string>>, Decor?: ComponentType): Sample {
+  if (!module.root || !module.site) throw new Error("sample.module.css must define .root and .site");
+  return { root: module.root, site: module.site, Decor };
+}
+
+const SAMPLES: Record<string, Sample> = {
+  "aurora-ui": css(auroraUi),
+  "bento-box-grid": css(bentoBoxGrid),
+  brutalism: css(brutalism),
+  claymorphism: css(claymorphism),
+  "cyberpunk-ui": css(cyberpunkUi),
+  "flat-design": css(flatDesign),
+  glassmorphism: css(glassmorphism),
+  "liquid-glass": css(liquidGlass),
+  "memphis-design": css(memphisDesign),
+  "minimalism-swiss": css(minimalismSwiss),
+  neubrutalism: css(neubrutalism),
+  neumorphism: css(neumorphism),
+  skeuomorphism: css(skeuomorphism),
+  vaporwave: css(vaporwave),
+  y2k: css(y2k),
+};
+
+export const getSample = (slug: string): Sample | undefined => SAMPLES[slug];
+export const hasSample = (slug: string): boolean => slug in SAMPLES;
+export const siteClassFor = (slug: string): string | undefined => SAMPLES[slug]?.site;

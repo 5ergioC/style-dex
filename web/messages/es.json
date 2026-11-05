@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "StyleDex",
+    "description": "Un catálogo de estilos de diseño web con nombres precisos, muestras en vivo y briefs para tu agente de IA."
+  },
+  "nav": {
+    "gallery": "Estilos",
+    "compare": "Comparar",
+    "pick": "Elegir un estilo",
+    "skip": "Saltar al contenido",
+    "language": "Idioma",
+    "theme": "Tema",
+    "themeSystem": "Sistema",
+    "themeLight": "Claro",
+    "themeDark": "Oscuro"
+  },
+  "common": {
+    "draft": "Borrador",
+    "verified": "Verificado",
+    "draftNote": "Entrada en borrador: aún sin revisar. Puede estar incompleta.",
+    "notTranslated": "Aún sin traducir",
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo a mano.",
+    "copyBrief": "Copiar brief para mi agente",
+    "none": "Aún sin registrar",
+    "any": "Cualquiera",
+    "kinds": {
+      "visual-style": "Estilo visual",
+      "art-movement": "Movimiento artístico",
+      "effect": "Efecto",
+      "technique": "Técnica",
+      "layout-pattern": "Patrón de maquetación",
+      "interaction": "Interacción"
+    },
+    "ratings": {
+      "complexity": "Complejidad",
+      "performance": "Rendimiento",
+      "accessibility": "Accesibilidad",
+      "low": "Baja",
+      "medium": "Media",
+      "high": "Alta",
+      "excellent": "Excelente",
+      "good": "Bueno",
+      "moderate": "Moderado",
+      "heavy": "Pesado",
+      "aaa": "AAA",
+      "aa": "AA",
+      "needs-care": "Requiere cuidado",
+      "risky": "Riesgosa"
+    },
+    "moods": {
+      "calm": "Sereno",
+      "playful": "Lúdico",
+      "bold": "Audaz",
+      "futuristic": "Futurista",
+      "retro": "Retro",
+      "tactile": "Táctil"
+    },
+    "tech": {
+      "css": "Solo CSS",
+      "library": "Usa una librería"
+    }
+  },
+  "gallery": {
+    "title": "Estilos de diseño web",
+    "lead": "Explora estilos con nombre, mira cada uno en vivo y copia un brief para tu agente.",
+    "search": "Buscar",
+    "searchHint": "Nombres y alias, en inglés y español",
+    "kind": "Tipo",
+    "tag": "Etiqueta",
+    "era": "Época",
+    "clear": "Quitar filtros",
+    "count": "{n} de {total} estilos",
+    "empty": "Ningún estilo coincide con estos filtros.",
+    "noTags": "Aún no hay etiquetas"
+  },
+  "style": {
+    "back": "Todos los estilos",
+    "summary": "Resumen",
+    "traits": "Rasgos",
+    "useWhen": "Úsalo cuando",
+    "avoidWhen": "Evítalo cuando",
+    "palette": "Paleta",
+    "typography": "Tipografía",
+    "motion": "Movimiento",
+    "ratings": "Valoraciones",
+    "origin": "Origen",
+    "era": "Época",
+    "place": "Lugar",
+    "since": "Desde",
+    "related": "Estilos relacionados",
+    "derivedFrom": "Deriva de",
+    "examples": "Ejemplos reales",
+    "examplesEmpty": "Aún no hay ejemplos reales. La investigación los está añadiendo.",
+    "license": "Licencia",
+    "noLicense": "No aplica licencia",
+    "checked": "Revisado el {date}",
+    "prompt": "Prompt",
+    "tokens": "Tokens",
+    "cssHints": "Pistas de CSS",
+    "checklist": "Lista de control",
+    "sources": "Fuentes",
+    "liveSample": "Muestra en vivo",
+    "liveSampleNote": "Hecha por StyleDex a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
+    "try": "Probar este estilo en todo el sitio",
+    "compareWith": "Comparar con otros",
+    "provenance": "Procedencia",
+    "aliases": "También llamado",
+    "machine": "Markdown para agentes",
+    "noSample": "Aún no hay muestra en vivo para este estilo. Se muestra la plantilla neutra."
+  },
+  "try": {
+    "active": "Probando {name} en todo el sitio.",
+    "undo": "Deshacer",
+    "note": "El contraste puede bajar mientras se aplica un estilo."
+  },
+  "compare": {
+    "title": "Comparar estilos",
+    "lead": "Elige dos o tres estilos para verlos lado a lado.",
+    "slot": "Estilo {n}",
+    "none": "Ninguno",
+    "needTwo": "Elige al menos dos estilos."
+  },
+  "pick": {
+    "title": "Elegir un estilo",
+    "lead": "Responde lo que te importa. La lista se reduce a medida que avanzas.",
+    "mood": "Ánimo",
+    "era": "Época",
+    "complexity": "Complejidad",
+    "performance": "Rendimiento",
+    "accessibility": "Accesibilidad",
+    "tech": "Tecnología",
+    "results": "{n} estilos coinciden",
+    "empty": "Nada coincide con todas las respuestas. Afloja alguna.",
+    "reset": "Empezar de nuevo",
+    "derived": "El ánimo se deduce de los rasgos de cada estilo. Las valoraciones vienen de los datos y pueden faltar."
+  },
+  "footer": {
+    "credit": "Hecho por Sergio Alejandro Castaño Arcila con Claude (Anthropic).",
+    "license": "Código MIT. Texto y datos CC BY 4.0. Datos semilla de UI/UX Pro Max (MIT).",
+    "machine": "Para agentes",
+    "source": "Código fuente"
+  },
+  "root": {
+    "choose": "Elige un idioma"
+  },
+  "sample": {
+    "heroTitle": "Haz que la primera pantalla cuente",
+    "heroLead": "Una muestra compartida: el mismo hero, tarjeta, botón, tipografía y campo, con el estilo de cada entrada.",
+    "primary": "Empezar",
+    "secondary": "Leer más",
+    "cardTitle": "Una tarjeta",
+    "cardBody": "Las tarjetas agrupan contenido relacionado. Aquí el estilo decide bordes, profundidad y color.",
+    "specimenHeading": "Peso del título",
+    "specimenBody": "Texto a tamaño de lectura.",
+    "label": "Correo",
+    "placeholder": "nombre@ejemplo.com",
+    "helper": "El texto de ayuda va debajo del campo."
+  }
+}
