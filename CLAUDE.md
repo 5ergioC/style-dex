@@ -2,6 +2,17 @@
 
 Read `docs/decisions.md` first. Then read your brief in `briefs/` if you have one.
 
+## First thing, every session
+
+Run `pwd` and `git branch --show-current`. You must be in your own folder on your own branch:
+
+| Chat | Folder | Branch |
+|---|---|---|
+| research | `D:\Proyectos\style-dex-research` | `research` |
+| web | `D:\Proyectos\style-dex-web` | `web` |
+
+If you are in `D:\Proyectos\style-dex` (branch `main`), or the branch does not match, stop before editing, committing or running `git checkout`, and tell Sergio. Never switch branches inside someone else's folder. Use absolute paths inside your own folder.
+
 ## Who owns what
 
 | Path | Owner | Others may |
