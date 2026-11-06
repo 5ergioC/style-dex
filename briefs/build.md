@@ -1,6 +1,6 @@
 # Build brief
 
-Open Claude Code in `D:\Proyectos\style-dex-web` (branch `web`) and paste this as the first message.
+Open Claude Code in the `style-dex-web` folder (branch `web`) and paste this as the first message.
 
 ---
 

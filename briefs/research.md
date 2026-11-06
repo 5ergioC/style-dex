@@ -1,6 +1,6 @@
 # Research brief
 
-Open Claude Code in `D:\Proyectos\style-dex-research` (branch `research`) and paste this as the first message.
+Open Claude Code in the `style-dex-research` folder (branch `research`) and paste this as the first message.
 
 ---
 

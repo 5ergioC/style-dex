@@ -4,14 +4,14 @@ Read `docs/decisions.md` first. Then read your brief in `briefs/` if you have on
 
 ## First thing, every session
 
-Run `pwd` and `git branch --show-current`. You must be in your own folder on your own branch:
+Run `pwd` and `git branch --show-current`. You must be in your own folder (its name ends in `-research` or `-web`) on your own branch:
 
 | Chat | Folder | Branch |
 |---|---|---|
-| research | `D:\Proyectos\style-dex-research` | `research` |
-| web | `D:\Proyectos\style-dex-web` | `web` |
+| research | `style-dex-research` (a sibling of the main folder) | `research` |
+| web | `style-dex-web` (a sibling of the main folder) | `web` |
 
-If you are in `D:\Proyectos\style-dex` (branch `main`), or the branch does not match, stop before editing, committing or running `git checkout`, and tell Sergio. Never switch branches inside someone else's folder. Use absolute paths inside your own folder.
+If you are in the main folder `style-dex` (branch `main`), or the branch does not match, stop before editing, committing or running `git checkout`, and tell Sergio. Never switch branches inside someone else's folder. Use absolute paths inside your own folder.
 
 ## Who owns what
 
@@ -25,7 +25,7 @@ Two chats must never edit the same file. If you need a change in a path you do n
 
 ## Git
 
-- Each chat works in its own worktree, on its own branch: research in `D:\Proyectos\style-dex-research` (branch `research`), web in `D:\Proyectos\style-dex-web` (branch `web`). Sergio merges into `main`.
+- Each chat works in its own worktree, on its own branch: research in the `style-dex-research` folder (branch `research`), web in the `style-dex-web` folder (branch `web`), both created with `git worktree add ../style-dex-<name> <branch>`. Sergio merges into `main`.
 - Commits are pre-authorized in this repo, for both research and code. Commit in small, coherent steps with messages like `data: add pointillism` or `web: gallery filters`.
 - Push only your own branch. Never push to `main`, never force-push, never rewrite history.
 - Run `npm run validate` before committing anything under `data/`. A web change must pass `npm run build` inside `web/` before it is committed.
