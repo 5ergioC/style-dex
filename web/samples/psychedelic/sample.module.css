@@ -1,0 +1,62 @@
+/*
+ * Psychedelic: vibrating complementary colours, swirling wavy bands (the emblem drawing as decor), lettering
+ * warped to a shape for the short headline only; reading stays on a calm cream panel. Slow hue drift, never
+ * flashing, off under reduced motion (data: traits, palette, tokens, ratings "risky").
+ */
+.root,
+.site {
+  --bg: #2a0f3d;
+  --fg: #2a0f3d;
+  --muted: #3e1d55;
+  --surface: #f6edd9;
+  --surface-fg: #2a0f3d;
+  --accent: #2843ff;
+  --accent-fg: #ffffff;
+  --border: #2a0f3d;
+  --border-w: 2px;
+  --radius: 24px;
+  --radius-btn: 999px;
+  --font: Georgia, "Times New Roman", serif;
+  --font-display: "Cooper Black", "Bookman Old Style", Georgia, serif;
+  --display-weight: 900;
+  --display-tracking: -0.02em;
+  --btn2-bg: #ff6b1a;
+  --btn2-fg: #2a0f3d;
+  --btn2-border: #2a0f3d;
+  --field-bg: #ffffff;
+  --focus: #38e54d;
+}
+
+.art {
+  inset: 0;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(36rem, 70cqi);
+  padding: 1.25rem 1.5rem;
+  background: #f6edd9;
+  border-radius: 40px 72px 40px 72px;
+  border: 3px solid #2a0f3d;
+}
+
+/* Warped headline: bulged with a skew and a wavy stretch, short text only. */
+.root [data-part="title"] {
+  font-size: clamp(2rem, 7cqi, 4rem);
+  color: #ff2bd6;
+  -webkit-text-stroke: 1px #2a0f3d;
+  text-shadow: 2px 2px 0 #38e54d;
+  transform: perspective(300px) rotateX(10deg) skewX(-6deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art {
+    animation: drift 24s linear infinite;
+  }
+}
+
+@keyframes drift {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}

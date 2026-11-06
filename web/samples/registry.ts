@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import type { SampleCopy } from "./Template";
 import artDeco from "./art-deco/sample.module.css";
 import bauhaus from "./bauhaus/sample.module.css";
 import constructivism from "./constructivism/sample.module.css";
@@ -14,7 +15,50 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { PointillismDecor, PopArtDecor, shader, UkiyoeDecor } from "./decor";
+import { art, PointillismDecor, PopArtDecor, shader, UkiyoeDecor } from "./decor";
+import antiDesign from "./anti-design/sample.module.css";
+import artNouveau from "./art-nouveau/sample.module.css";
+import brokenGridLayout from "./broken-grid-layout/sample.module.css";
+import cardBasedLayout from "./card-based-layout/sample.module.css";
+import classicMacUi from "./classic-mac-ui/sample.module.css";
+import collage from "./collage/sample.module.css";
+import customCursor from "./custom-cursor/sample.module.css";
+import dithering from "./dithering/sample.module.css";
+import duotone from "./duotone/sample.module.css";
+import fluentDesign from "./fluent-design/sample.module.css";
+import frutigerAero from "./frutiger-aero/sample.module.css";
+import glitchEffect from "./glitch-effect/sample.module.css";
+import infiniteCanvas from "./infinite-canvas/sample.module.css";
+import kineticTypography from "./kinetic-typography/sample.module.css";
+import magneticButton from "./magnetic-button/sample.module.css";
+import masonryLayout from "./masonry-layout/sample.module.css";
+import materialDesign from "./material-design/sample.module.css";
+import materialYou from "./material-you/sample.module.css";
+import maximalismWeb from "./maximalism-web/sample.module.css";
+import midCenturyModern from "./mid-century-modern/sample.module.css";
+import parallaxScrolling from "./parallax-scrolling/sample.module.css";
+import particleEffects from "./particle-effects/sample.module.css";
+import pixelArtUi from "./pixel-art-ui/sample.module.css";
+import psychedelic from "./psychedelic/sample.module.css";
+import retroWindowsUi from "./retro-windows-ui/sample.module.css";
+import scrollytelling from "./scrollytelling/sample.module.css";
+import smoothScroll from "./smooth-scroll/sample.module.css";
+import splitScreenLayout from "./split-screen-layout/sample.module.css";
+import synthwaveOutrun from "./synthwave-outrun/sample.module.css";
+import viewTransitions from "./view-transitions/sample.module.css";
+import web10Geocities from "./web-1-0-geocities/sample.module.css";
+import { Dither, Nouveau, Psychedelic, Synthwave } from "./emblem-art";
+import {
+  CustomCursorDecor,
+  InfiniteCanvasDecor,
+  MagneticDecor,
+  ParallaxDecor,
+  ParticlesDecor,
+  ScrollytellingDecor,
+  SmoothScrollDecor,
+  ViewTransitionDecor,
+} from "./interactive";
+
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
 import brutalism from "./brutalism/sample.module.css";
@@ -38,15 +82,48 @@ import y2k from "./y2k/sample.module.css";
  * `Decor` is an optional small component for what CSS alone cannot draw. It must be static under
  * prefers-reduced-motion, and heavy (3D/WebGL) decor must be lazy-loaded with a static fallback.
  */
-export type Sample = { root: string; site: string; Decor?: ComponentType };
+export type Sample = { root: string; site: string; Decor?: DecorComponent };
+/** Decor gets the sample copy so interactive hints and labels are localized. */
+export type DecorComponent = ComponentType<{ copy: SampleCopy }>;
 
 /** Builds an entry from a CSS module, failing the build if it lacks the .root or .site class. */
-function css(module: Readonly<Record<string, string>>, Decor?: ComponentType): Sample {
+function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent): Sample {
   if (!module.root || !module.site) throw new Error("sample.module.css must define .root and .site");
   return { root: module.root, site: module.site, Decor };
 }
 
 const SAMPLES: Record<string, Sample> = {
+  "anti-design": css(antiDesign),
+  "art-nouveau": css(artNouveau, art(Nouveau, artNouveau.art)),
+  "broken-grid-layout": css(brokenGridLayout),
+  "card-based-layout": css(cardBasedLayout),
+  "classic-mac-ui": css(classicMacUi),
+  "collage": css(collage),
+  "custom-cursor": css(customCursor, CustomCursorDecor),
+  "dithering": css(dithering, art(Dither, dithering.art)),
+  "duotone": css(duotone),
+  "fluent-design": css(fluentDesign),
+  "frutiger-aero": css(frutigerAero),
+  "glitch-effect": css(glitchEffect),
+  "infinite-canvas": css(infiniteCanvas, InfiniteCanvasDecor),
+  "kinetic-typography": css(kineticTypography),
+  "magnetic-button": css(magneticButton, MagneticDecor),
+  "masonry-layout": css(masonryLayout),
+  "material-design": css(materialDesign),
+  "material-you": css(materialYou),
+  "maximalism-web": css(maximalismWeb),
+  "mid-century-modern": css(midCenturyModern),
+  "parallax-scrolling": css(parallaxScrolling, ParallaxDecor),
+  "particle-effects": css(particleEffects, ParticlesDecor),
+  "pixel-art-ui": css(pixelArtUi),
+  "psychedelic": css(psychedelic, art(Psychedelic, psychedelic.art)),
+  "retro-windows-ui": css(retroWindowsUi),
+  "scrollytelling": css(scrollytelling, ScrollytellingDecor),
+  "smooth-scroll": css(smoothScroll, SmoothScrollDecor),
+  "split-screen-layout": css(splitScreenLayout),
+  "synthwave-outrun": css(synthwaveOutrun, art(Synthwave, synthwaveOutrun.art)),
+  "view-transitions": css(viewTransitions, ViewTransitionDecor),
+  "web-1-0-geocities": css(web10Geocities),
   "art-deco": css(artDeco),
   bauhaus: css(bauhaus),
   constructivism: css(constructivism),

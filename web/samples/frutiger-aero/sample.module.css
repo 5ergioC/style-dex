@@ -1,0 +1,88 @@
+/* Frutiger Aero: glossy panels with a white top-half highlight, translucent glass chrome, sky, grass and bubbles, humanist sans (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #7fd3f7;
+  --bg-image: linear-gradient(#2fa4e7, #7fd3f7 55%, #e8f8ff);
+  --fg: #0b3d2e;
+  --muted: #134e3c;
+  --surface: rgb(255 255 255 / 0.55);
+  --surface-fg: #0b3d2e;
+  --accent: #1188cc;
+  --accent-fg: #ffffff;
+  --border: rgb(255 255 255 / 0.85);
+  --border-w: 1px;
+  --radius: 8px;
+  --radius-btn: 999px;
+  --font: Frutiger, "Segoe UI", "Myriad Pro", Calibri, system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --shadow: 0 6px 18px rgb(0 60 90 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
+  --btn-bg: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12) 50%, transparent 51%), linear-gradient(#5ed0ff, #1188cc);
+  --btn-border: #0a6aa8;
+  --btn2-bg: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.15) 50%, transparent 51%), linear-gradient(#a8e063, #5cb85c);
+  --btn2-fg: #0b3d2e;
+  --btn2-border: #3c8f3c;
+  --field-bg: rgb(255 255 255 / 0.9);
+  --focus: #0b3d2e;
+}
+
+/* Grass hill. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -20%;
+  right: -20%;
+  bottom: -40%;
+  height: 70%;
+  border-radius: 50%;
+  background: linear-gradient(#a8e063, #5cb85c 45%, #2e8b3e);
+  box-shadow: inset 0 10px 18px rgb(255 255 255 / 0.5);
+}
+
+/* Bubbles. */
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: 8%;
+  width: clamp(4rem, 14cqi, 7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.95) 0 10%, rgb(255 255 255 / 0.12) 40%, rgb(127 211 247 / 0.3) 70%, rgb(255 255 255 / 0.65));
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: -5rem 3rem 0 -1.5rem rgb(255 255 255 / 0.35);
+}
+
+.root [data-part="title"] {
+  color: #ffffff;
+  text-shadow: 0 1px 0 #0a6aa8, 0 2px 8px rgb(0 60 90 / 0.5);
+}
+
+.root [data-part="lead"],
+.root [data-part="eyebrow"] {
+  color: #0b3d2e;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background:
+    linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.15) 50%, rgb(255 255 255 / 0.05) 51%),
+    rgb(255 255 255 / 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::after {
+    animation: float 8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes float {
+  to {
+    translate: 0 -12px;
+  }
+}

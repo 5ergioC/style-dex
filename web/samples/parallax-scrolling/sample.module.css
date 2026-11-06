@@ -1,0 +1,50 @@
+/*
+ * Parallax scrolling: three cut-out planes (ParallaxDecor) move at 90/45/10px per viewport of scroll, so
+ * depth is felt while the page scrolls. Transform only; no movement under reduced motion (WCAG 2.3.3)
+ * (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #ffd9b0;
+  --bg-image: linear-gradient(#ffc38f, #ffe6c9 60%);
+  --fg: #2a1b36;
+  --muted: #3d2a4f;
+  --surface: rgb(255 248 240 / 0.92);
+  --surface-fg: #2a1b36;
+  --accent: #3d2a4f;
+  --accent-fg: #fff4e0;
+  --border: rgb(61 42 79 / 0.2);
+  --border-w: 1px;
+  --radius: 14px;
+  --radius-btn: 999px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 750;
+  --display-tracking: -0.03em;
+  --btn2-bg: rgb(255 248 240 / 0.7);
+  --btn2-fg: #2a1b36;
+  --btn2-border: #3d2a4f;
+  --field-bg: #ffffff;
+  --focus: #a35d7a;
+}
+
+.root {
+  min-height: clamp(26rem, 70cqi, 38rem);
+}
+
+/* The sun sits on the farthest plane: it does not move. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 10%;
+  right: 14%;
+  width: clamp(4rem, 14cqi, 7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff4e0;
+  box-shadow: 0 0 40px rgb(255 244 224 / 0.9);
+}
+
+.root [data-part="grid"] {
+  align-self: end;
+}

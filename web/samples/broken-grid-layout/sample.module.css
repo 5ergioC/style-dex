@@ -1,0 +1,96 @@
+/* Broken grid: parts offset from a visible 12-column grid, overlapping image and text, big type crossing edges, uneven white space (data: traits, tokens). */
+.root,
+.site {
+  --bg: #f5f3ef;
+  --bg-image: linear-gradient(90deg, rgb(0 0 0 / 0.06) 1px, transparent 1px);
+  --fg: #111111;
+  --muted: #3a3632;
+  --surface: #ffffff;
+  --surface-fg: #111111;
+  --accent: #e2462b;
+  --accent-fg: #ffffff;
+  --border: #111111;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.05em;
+  --btn2-fg: #111111;
+  --field-bg: #ffffff;
+  --focus: #e2462b;
+}
+
+.root {
+  background-size: calc(100% / 12) 100%;
+}
+
+/* An "image" block the headline crosses. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: 6%;
+  width: 46%;
+  height: clamp(9rem, 34cqi, 18rem);
+  background: linear-gradient(160deg, #b9a68f, #6f5e4c);
+}
+
+.root [data-part="title"] {
+  position: relative;
+  z-index: 2;
+  font-size: clamp(2.25rem, 9cqi, 5.5rem);
+  line-height: 0.88;
+  max-width: 80cqi;
+  mix-blend-mode: multiply;
+}
+
+.root [data-part="lead"] {
+  margin-left: 16cqi;
+  max-width: 30rem;
+  background: var(--bg);
+  padding: 0.5rem 0.75rem;
+}
+
+.root [data-part="actions"] {
+  margin-left: 16cqi;
+}
+
+.root [data-part="grid"] {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0;
+}
+
+.root [data-part="card"] {
+  grid-column: 1 / span 5;
+  margin-top: 2.5rem;
+}
+
+.root [data-part="specimen"] {
+  grid-column: 5 / span 4;
+  margin-top: -1rem;
+  z-index: 2;
+  background: #111;
+  color: #f5f3ef;
+}
+
+.root [data-part="field"] {
+  grid-column: 9 / span 4;
+  margin-top: 4rem;
+}
+
+@container (max-width: 40rem) {
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
+  .root [data-part="specimen"] {
+    margin-inline: 2rem -0.5rem;
+  }
+  .root [data-part="lead"],
+  .root [data-part="actions"] {
+    margin-left: 0;
+  }
+}

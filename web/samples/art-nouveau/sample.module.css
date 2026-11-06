@@ -1,0 +1,72 @@
+/* Art Nouveau: whiplash plant lines, arched ornamental frames, decorative lettering, sage, ochre, gold and cream (data: traits, palette, tokens). The ornament is the emblem drawing (decor). */
+.root,
+.site {
+  --bg: #f3ead7;
+  --fg: #3b4a2f;
+  --muted: #4a3426;
+  --surface: #faf4e6;
+  --surface-fg: #3b4a2f;
+  --accent: #3b4a2f;
+  --accent-fg: #f3ead7;
+  --border: #b8862b;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: Georgia, "Book Antiqua", serif;
+  --font-display: "Papyrus", "Luminari", "Palatino Linotype", Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: 0.04em;
+  --btn2-fg: #4a3426;
+  --btn2-border: #b8862b;
+  --field-bg: #fffaf0;
+  --focus: #b8862b;
+}
+
+.art {
+  top: 0;
+  right: 0;
+  width: clamp(12rem, 40cqi, 22rem);
+  height: clamp(8rem, 24cqi, 13rem);
+}
+
+.root [data-part="hero"] {
+  max-width: min(34rem, 60cqi);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
+  font-style: italic;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-radius: 50% 50% 0 0 / 2.5rem 2.5rem 0 0;
+  padding-top: 2rem;
+  outline: 1px solid #7a8b5a;
+  outline-offset: -7px;
+}
+
+.root [data-part="button"] {
+  border-radius: 999px 999px 4px 4px;
+}
+
+.root [data-part="glyphs"] {
+  font-family: var(--font-display);
+  color: #b8862b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art path {
+    stroke-dasharray: 300;
+    animation: draw 3s ease-out both;
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 300;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

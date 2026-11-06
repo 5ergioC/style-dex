@@ -926,3 +926,17 @@ kbd {
 .mood-line {
   margin-top: 0.25rem;
 }
+
+/* View transitions sample: keep the morph short, and drop it under reduced motion. */
+::view-transition-group(*) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

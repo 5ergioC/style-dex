@@ -1,0 +1,36 @@
+/*
+ * Custom cursor: a follower ring (samples/interactive.tsx, CustomCursorDecor) that eases toward the pointer,
+ * inverts with mix-blend-mode: difference and grows over interactive parts. The native cursor is kept;
+ * the follower is off on touch devices and under reduced motion (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #121212;
+  --fg: #f2f2f2;
+  --muted: #b5b5b5;
+  --surface: #1e1e1e;
+  --surface-fg: #f2f2f2;
+  --accent: #ff5a36;
+  --accent-fg: #121212;
+  --border: #333333;
+  --border-w: 1px;
+  --radius: 4px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.04em;
+  --btn2-fg: #f2f2f2;
+  --btn2-border: #555555;
+  --field-bg: #121212;
+  --focus: #ff5a36;
+  color-scheme: dark;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2rem, 7cqi, 4.25rem);
+  font-weight: 300;
+}
+
+.root [data-part="title"]::first-line {
+  font-weight: 700;
+}

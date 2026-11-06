@@ -1,12 +1,26 @@
-import type { ComponentType } from "react";
 import css from "./decor.module.css";
 import { ShaderIsland } from "./gl/ShaderIsland";
 import type { ProgramName } from "./gl/programs";
 import { random } from "./random";
+import type { ReactNode } from "react";
+import type { DecorComponent } from "./registry";
 
 /** Decor components: what a sample's CSS cannot draw. All decorative (aria-hidden) and static. */
 
 const cx = (...names: string[]) => names.join(" ");
+
+/** Reuses an emblem drawing as a static decor layer, positioned and sized by the sample's own class. */
+export const art = (Art: () => ReactNode, className: string): DecorComponent => {
+  function ArtLayer() {
+    return (
+      <div className={cx(css.layer, className)} aria-hidden="true">
+        <Art />
+      </div>
+    );
+  }
+  ArtLayer.displayName = "ArtLayer";
+  return ArtLayer;
+};
 
 /** Ukiyo-e: an original wave band along the bottom and a vertical cartouche with a seal. */
 export function UkiyoeDecor() {
@@ -74,7 +88,7 @@ export function PopArtDecor() {
 }
 
 /** A lazy WebGL island positioned by the sample's own class (static CSS fallback lives on that class). */
-export const shader = (program: ProgramName, className: string): ComponentType => {
+export const shader = (program: ProgramName, className: string): DecorComponent => {
   function Shader() {
     return <ShaderIsland program={program} className={cx(css.layer, className)} />;
   }

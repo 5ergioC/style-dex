@@ -1,0 +1,62 @@
+/* Card-based layout: repeated containers with the same structure, media on top, rounded corners, soft shadow, reflowing grid (data: traits, tokens). */
+.root,
+.site {
+  --bg: #eef0f3;
+  --fg: #1d2430;
+  --muted: #4b5566;
+  --surface: #ffffff;
+  --surface-fg: #1d2430;
+  --accent: #2f5fe0;
+  --accent-fg: #ffffff;
+  --border: #dfe3ea;
+  --border-w: 1px;
+  --radius: 12px;
+  --radius-btn: 8px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+  --btn2-fg: #1d2430;
+  --field-bg: #f7f8fa;
+  --focus: #2f5fe0;
+}
+
+.root [data-part="grid"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: 24px;
+}
+
+/* Every card gets the same media slot on top. */
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: "";
+  display: block;
+  margin: -1.25rem -1.25rem 0.75rem;
+  aspect-ratio: 16 / 7;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(135deg, #cfd8e3, #a9b7c9);
+}
+
+.root [data-part="specimen"]::before {
+  background: linear-gradient(135deg, #e4d4c3, #c4a88d);
+}
+
+.root [data-part="field"]::before {
+  background: linear-gradient(135deg, #cfe3d8, #95bba6);
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  transition: box-shadow 200ms var(--ease), transform 200ms var(--ease);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="card"]:hover,
+  .root [data-part="specimen"]:hover,
+  .root [data-part="field"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+  }
+}

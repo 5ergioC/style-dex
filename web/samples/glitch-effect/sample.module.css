@@ -1,0 +1,87 @@
+/*
+ * Glitch: red/cyan channel split, horizontal slices jumping sideways in short irregular bursts, scan lines.
+ * Bursts run 240ms on hover and once every 7s, far under three flashes per second (WCAG 2.3.1); none under
+ * reduced motion (data: traits, motion, tokens, ratings "risky").
+ */
+.root,
+.site {
+  --bg: #0a0a0a;
+  --bg-image: repeating-linear-gradient(rgb(255 255 255 / 0.04) 0 1px, transparent 1px 3px);
+  --fg: #ffffff;
+  --muted: #c8c8c8;
+  --surface: #141414;
+  --surface-fg: #ffffff;
+  --accent: #ffffff;
+  --accent-fg: #0a0a0a;
+  --border: #333333;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Arial Black", Impact, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.02em;
+  --btn2-fg: #ffffff;
+  --btn2-border: #00f0ff;
+  --field-bg: #000000;
+  --focus: #00f0ff;
+  color-scheme: dark;
+}
+
+.root [data-part="title"] {
+  text-transform: uppercase;
+  text-shadow: -3px 0 #ff003c, 3px 0 #00f0ff;
+}
+
+.root [data-part="eyebrow"] {
+  color: #00f0ff;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  box-shadow: -2px 0 0 #ff003c, 2px 0 0 #00f0ff;
+}
+
+.root [data-part="card"] {
+  border-left: 3px solid #ff003c;
+}
+
+.root [data-part="glyphs"] {
+  text-shadow: -2px 0 #ff003c, 2px 0 #00f0ff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="title"] {
+    animation: burst 7s steps(1) infinite;
+  }
+  .root [data-part="hero"]:hover [data-part="title"],
+  .root [data-part="specimen"]:hover [data-part="glyphs"] {
+    animation: slice 240ms steps(3) 1;
+  }
+}
+
+/* Mostly still; one 240ms slice burst near the end of each 7s cycle. */
+@keyframes burst {
+  0%,
+  96% {
+    clip-path: none;
+    translate: 0 0;
+  }
+  97% {
+    clip-path: polygon(0 0, 100% 0, 100% 38%, 0 38%, 0 58%, 100% 58%, 100% 100%, 0 100%);
+    translate: 6px 0;
+  }
+  98.5% {
+    clip-path: polygon(0 20%, 100% 20%, 100% 100%, 0 100%);
+    translate: -4px 0;
+  }
+}
+
+@keyframes slice {
+  33% {
+    clip-path: polygon(0 0, 100% 0, 100% 42%, 0 42%, 0 60%, 100% 60%, 100% 100%, 0 100%);
+    translate: 5px 0;
+  }
+  66% {
+    clip-path: polygon(0 10%, 100% 10%, 100% 100%, 0 100%);
+    translate: -3px 0;
+  }
+}

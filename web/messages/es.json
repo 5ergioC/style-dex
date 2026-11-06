@@ -190,7 +190,18 @@
     "specimenBody": "Texto a tamaño de lectura.",
     "label": "Correo",
     "placeholder": "nombre@ejemplo.com",
-    "helper": "El texto de ayuda va debajo del campo."
+    "helper": "El texto de ayuda va debajo del campo.",
+    "cursorHint": "Mueve el puntero sobre esta muestra.",
+    "magnetHint": "Acerca el puntero a los botones.",
+    "scrollHint": "Desplázate dentro de esta muestra con la rueda del ratón.",
+    "parallaxHint": "Desplaza la página: las capas se mueven a distinta velocidad.",
+    "panHint": "Arrastra el tablero vacío para moverlo.",
+    "reduced": "El movimiento está reducido, así que esta muestra queda quieta.",
+    "swap": "Cambiar disposición",
+    "scrollyLabel": "Pasos de la historia (desplazable)",
+    "step1": "Cada barra es un año de la historia.",
+    "step2": "Aquí destaca el tercer año.",
+    "step3": "Y el cuarto año es el máximo."
   },
   "brief": {
     "kinds": "Tipos",

@@ -37,6 +37,7 @@ npx serve out      # or any static server pointed at web/out
 | `samples/<slug>/sample.module.css` | One per style. `.root` restyles the template; `.site` sets the same tokens on `<body>` for "try this style" |
 | `samples/registry.ts` | Maps slugs to samples; optional `Decor` component for what CSS cannot draw (`samples/decor.tsx`) |
 | `samples/Emblem.tsx`, `samples/emblems.module.css` | The flagship piece on gallery cards and picker results: one small composition per style, not the sample. Styles without one get a generic emblem from swatches and first trait |
+| `samples/interactive.tsx`, `samples/emblem-art.tsx` | Interactive decor for the interaction samples, and SVG emblem drawings (some reused as sample decor via `art()` in `decor.tsx`) |
 | `samples/gl/` | `ShaderIsland` (lazy WebGL canvas) and `programs.ts` (shaders, loaded by dynamic import only when a canvas scrolls into view) |
 
 Isolation: CSS Modules scope every sample class, and the template's `.frame` resets all tokens, so a sample never inherits the site's or a tried style's values. A style without a sample shows the neutral template and a note.
@@ -52,7 +53,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
 - **Tech** is "CSS only" unless `tech.libraries` is non-empty. All 15 seeds are CSS only.
 - **CSS hints**: the seed split hints on commas (`rgba(255`, `255`, `0.15)`). The site rejoins fragments until parentheses balance, for display and briefs only. Data is untouched.
 - **Agent briefs** follow the page language with English fallback per field; kinds stay as slugs and era stays English (free text in the data).
-- **Example and source titles** are shown as recorded, without `lang`: about 30 of 245 are Spanish, so marking all of them `lang="en"` would be wrong. `i18n:scan` lists the English ones.
+- **Example and source titles** get `lang` from the entry's `lang` field when it differs from the page language; with no recorded `lang` they get none (never assumed English). As of 2026-11-06 no entry records it yet, so `i18n:scan` still lists the English titles.
 - **Era, place, provenance note** are English-only free text and render with `lang="en"` on Spanish pages.
 - **Samples** are interpretations of each entry's traits, palette, motion, tokens and css hints. All colors, gradients and the skeuomorphism noise texture are written here; nothing is copied from a site. Specific calls:
   - Neumorphism: the data lists the shadow colors reversed (dark top-left); the sample uses light top-left, which matches the "light source" trait.
@@ -61,6 +62,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
   - Brutalism and Neubrutalism use pure `#000`/`#fff` because the data asks for it.
   - Bento brand accent is a generic blue focus ring; the data gives no brand.
   - System font stacks only: no web fonts are loaded, so type is approximate (for example Futura falls back to Century Gothic or Trebuchet).
+- **Interaction samples** (custom cursor, magnetic button, smooth scroll, view transitions, parallax, scrollytelling, plus infinite-canvas pan and particles) live in `samples/interactive.tsx`. The native cursor is never hidden. Smooth scroll is scoped to the sample's own scroll box and passes the wheel to the page at either end, so it never traps the reader. Emblem fix on the way: `cqi` on an emblem itself resolved against the viewport, so emblem-level padding, gaps and patterned grounds now use `%` or `::before`.
 - **New samples** (art deco, Bauhaus, constructivism, De Stijl, op art, pop art, pointillism, halftone, risograph, ukiyo-e, grain, liquid metal, mesh gradient, scroll-driven animation, WebGL 3D scene) follow the same rules. Calls: op art is static because the data rates it "risky"; the ukiyo-e wave is an original drawing, not Hokusai's, and the cartouche reads 浮世絵 (ukiyo-e); pointillism dots are seeded-random SVG; scroll-driven uses CSS scroll timelines only and stays fully visible without support.
 - While a style is tried on the whole site, contrast may drop below AA; the undo banner keeps fixed neutral colors and says so.
 
@@ -69,5 +71,6 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
 - Gallery filters (kind multi-select, era, search) and URL query sync; tag filter is disabled with a note because no entry has tags yet.
 - Style page, copy buttons, "try this style" (persists across pages, samples stay isolated, undo restores the shell), Compare with 2 and 3 styles, Picker counts.
 - Light and dark (system and manual), 375px phone width with no horizontal scroll, skip link and visible focus on Tab.
+- 2026-11-06: 31 more samples and emblems (61 total). Interaction samples checked with real input through the Chrome DevTools Protocol: the cursor follows and grows over buttons, magnetic buttons lean 0.4 of the offset, smooth scroll eases 300px of wheel input, the layout swap runs as a view transition, parallax updates on scroll, scrollytelling activates the step in view, particles animate, the canvas pans. Under reduced motion the follower, magnet, parallax and particle loop are off, the wheel scrolls natively and the swap is instant; panning stays (direct manipulation). Gallery checked for look-alike neighbours in English and Spanish order.
 - 2026-11-05: all 30 samples and emblems screenshotted (headless Chrome, SwiftShader for WebGL); Spanish pages at 375px with no horizontal scroll; language switch keeps path and query on gallery, compare, pick and style pages.
 - Not done: screen-reader pass, full automated contrast audit of every sample, Safari/Firefox.

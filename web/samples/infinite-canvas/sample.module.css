@@ -1,0 +1,77 @@
+/*
+ * Infinite canvas: a dot-grid board you pan by dragging (InfiniteCanvasDecor), notes placed by coordinates,
+ * a floating toolbar, minimal fixed chrome. Panning is direct manipulation, so it stays on under reduced
+ * motion; nothing animates on its own (data: traits, tokens, ratings).
+ */
+.root,
+.site {
+  --bg: #f8f8f6;
+  --bg-image: radial-gradient(#d4d4d0 1.5px, transparent 1.8px);
+  --fg: #1e1e1e;
+  --muted: #4a4a48;
+  --surface: #ffffff;
+  --surface-fg: #1e1e1e;
+  --accent: #4f6bed;
+  --accent-fg: #ffffff;
+  --border: #e4e4e0;
+  --border-w: 1px;
+  --radius: 10px;
+  --radius-btn: 8px;
+  --font: Inter, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 650;
+  --display-tracking: -0.02em;
+  --shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  --btn2-fg: #1e1e1e;
+  --field-bg: #ffffff;
+  --focus: #4f6bed;
+}
+
+.root {
+  background-size: 24px 24px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.root[data-panning] {
+  cursor: grabbing;
+}
+
+.root [data-part="hero"],
+.root [data-part="grid"] {
+  user-select: text;
+  cursor: auto;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(30rem, 56cqi);
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* Floating toolbar. */
+.root [data-part="grid"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3.5rem;
+  width: 10rem;
+  height: 2.5rem;
+  translate: -50% 0;
+  border-radius: 10px;
+  background:
+    radial-gradient(circle, #4f6bed 0 6px, transparent 7px) 18% 50% / 2.5rem 2.5rem no-repeat,
+    radial-gradient(circle, #9a9a96 0 5px, transparent 6px) 50% 50% / 2.5rem 2.5rem no-repeat,
+    radial-gradient(circle, #9a9a96 0 5px, transparent 6px) 82% 50% / 2.5rem 2.5rem no-repeat,
+    #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
+}
+
+.root [data-part="grid"] {
+  position: relative;
+  margin-bottom: 4rem;
+}

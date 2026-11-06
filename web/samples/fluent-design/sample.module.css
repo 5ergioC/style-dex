@@ -1,0 +1,65 @@
+/* Fluent Design: Acrylic translucent blurred material over a wallpaper, soft layered shadows, 4-8px radii, Segoe UI Variable, neutral greys with one accent (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #dfe7f2;
+  --bg-image:
+    radial-gradient(60% 80% at 10% 10%, #6aa6e8, transparent 70%),
+    radial-gradient(60% 80% at 95% 95%, #7d5cc9, transparent 70%);
+  --fg: #242424;
+  --muted: #424242;
+  --surface: rgb(252 252 252 / 0.72);
+  --surface-fg: #242424;
+  --accent: #0f6cbd;
+  --accent-fg: #ffffff;
+  --border: rgb(255 255 255 / 0.7);
+  --border-w: 1px;
+  --radius: 8px;
+  --radius-btn: 4px;
+  --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --shadow: 0 4px 8px rgb(0 0 0 / 0.14), 0 0 2px rgb(0 0 0 / 0.12);
+  --btn2-bg: rgb(255 255 255 / 0.7);
+  --btn2-fg: #242424;
+  --btn2-border: rgb(0 0 0 / 0.1);
+  --field-bg: rgb(255 255 255 / 0.85);
+  --field-border: rgb(0 0 0 / 0.14);
+  --focus: #0f6cbd;
+  --dur: 167ms;
+  --ease: cubic-bezier(0.33, 0, 0.1, 1);
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background-image: var(--noise);
+  backdrop-filter: blur(30px) saturate(125%);
+  -webkit-backdrop-filter: blur(30px) saturate(125%);
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  background-color: rgb(252 252 252 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.14), 0 0 2px rgb(0 0 0 / 0.12);
+}
+
+.root [data-part="input"] {
+  border-bottom: 2px solid #616161;
+}
+
+.root [data-part="input"]:focus-visible {
+  outline: none;
+  border-bottom-color: #0f6cbd;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    filter: brightness(1.06);
+  }
+}

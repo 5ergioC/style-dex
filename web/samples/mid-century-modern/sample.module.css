@@ -1,0 +1,84 @@
+/* Mid-century modern: mustard, teal, burnt orange, olive and walnut on cream; boomerang, kidney and starburst shapes; flat print look (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #f2e8d5;
+  --fg: #4a3022;
+  --muted: #5e4434;
+  --surface: #fbf4e6;
+  --surface-fg: #4a3022;
+  --accent: #2a7f7f;
+  --accent-fg: #ffffff;
+  --border: #4a3022;
+  --border-w: 2px;
+  --radius: 4px;
+  --radius-btn: 999px;
+  --font: Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --font-display: Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: 0.01em;
+  --btn2-bg: #e0a526;
+  --btn2-fg: #4a3022;
+  --btn2-border: #e0a526;
+  --field-bg: #ffffff;
+  --focus: #c8552b;
+}
+
+/* Starburst. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 6%;
+  right: 8%;
+  width: clamp(5rem, 18cqi, 9rem);
+  aspect-ratio: 1;
+  background: #e0a526;
+  clip-path: polygon(50% 0, 55% 40%, 85% 15%, 60% 45%, 100% 50%, 60% 55%, 85% 85%, 55% 60%, 50% 100%, 45% 60%, 15% 85%, 40% 55%, 0 50%, 40% 45%, 15% 15%, 45% 40%);
+}
+
+/* Kidney (boomerang) table top. */
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 30%;
+  right: 22%;
+  width: clamp(6rem, 24cqi, 12rem);
+  aspect-ratio: 2 / 1;
+  border-radius: 60% 40% 55% 45% / 70% 60% 40% 30%;
+  background: #2a7f7f;
+  rotate: -14deg;
+  opacity: 0.9;
+}
+
+.root [data-part="hero"] {
+  max-width: min(34rem, 60cqi);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
+  color: #c8552b;
+}
+
+.root [data-part="card"] {
+  background: #6b7a3a;
+  color: #fbf4e6;
+  border-radius: 40px 4px 40px 4px;
+}
+
+.root [data-part="specimen"] {
+  background: #e0a526;
+  border-radius: 4px 40px 4px 40px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::before {
+    animation: turn 40s linear infinite;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
+}

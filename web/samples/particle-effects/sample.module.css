@@ -1,0 +1,46 @@
+/*
+ * Particle effects: a 2D canvas (ParticlesDecor) of slowly drifting particles linked when close, nudged away
+ * by the pointer; paused off-screen or in a hidden tab, one still frame under reduced motion. Without
+ * script the CSS dot field below shows (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #0b1026;
+  --bg-image:
+    radial-gradient(circle at 20% 30%, #ffffff 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 60%, #5ce1e6 1px, transparent 1.5px),
+    radial-gradient(circle at 45% 80%, #ffffff 0.8px, transparent 1.3px);
+  --fg: #f2f5ff;
+  --muted: #b9c2e6;
+  --surface: rgb(18 26 58 / 0.82);
+  --surface-fg: #f2f5ff;
+  --accent: #5ce1e6;
+  --accent-fg: #0b1026;
+  --border: #2a3668;
+  --border-w: 1px;
+  --radius: 10px;
+  --radius-btn: 8px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-fg: #f2f5ff;
+  --btn2-border: #ff5c8a;
+  --field-bg: #0b1026;
+  --focus: #ffd166;
+  color-scheme: dark;
+}
+
+.root {
+  background-size: 90px 70px, 130px 110px, 70px 90px;
+}
+
+.root:has(canvas[data-ready]) {
+  background-image: none;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
