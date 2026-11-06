@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "StyleDex",
-    "description": "A catalog of web design styles with specific names, live samples and briefs your AI agent can use."
+    "description": "A catalog of web design styles with specific names, live samples and briefs your AI agent can use.",
+    "ogAlt": "StyleDex logo: a fan of three index cards, the same card restyled."
   },
   "nav": {
     "gallery": "Styles",
@@ -13,7 +14,8 @@
     "themeSystem": "System",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "main": "Main"
+    "main": "Main",
+    "home": "StyleDex, home"
   },
   "common": {
     "draft": "Draft",

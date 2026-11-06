@@ -4,6 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { THEME_KEY } from "@/lib/theme";
+import { Logo, skinFor } from "./Logo";
+import { useTriedStyle } from "./TryStyle";
 
 type Props = {
   locale: string;
@@ -18,7 +20,10 @@ type Props = {
     themeLight: string;
     themeDark: string;
     main: string;
+    home: string;
   };
+  /** Inline brand mark markup (brandMark() on the server). */
+  markSvg: string;
 };
 
 type Theme = "system" | "light" | "dark";
@@ -73,7 +78,8 @@ function LanguageSelect({ locale, locales, label }: { locale: string; locales: P
   );
 }
 
-export function Header({ locale, locales, labels }: Props) {
+export function Header({ locale, locales, labels, markSvg }: Props) {
+  const tried = useTriedStyle();
   const pathname = usePathname();
   const links = [
     { href: `/${locale}/`, label: labels.gallery, match: (p: string) => p === `/${locale}/` || p.startsWith(`/${locale}/styles/`) },
@@ -85,8 +91,9 @@ export function Header({ locale, locales, labels }: Props) {
   return (
     <header className="site-header">
       <div className="wrap">
-        <Link href={`/${locale}/`} className="brand">
-          StyleDex
+        <Link href={`/${locale}/`} className="brand" aria-label={labels.home}>
+          <Logo svg={markSvg} skin={skinFor(tried)} size="2rem" />
+          <span aria-hidden="true">StyleDex</span>
         </Link>
         <nav className="site-nav" aria-label={labels.main}>
           <ul>

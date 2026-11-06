@@ -7,6 +7,7 @@ import { Header } from "@/components/Header";
 import { TryStyleProvider } from "@/components/TryStyle";
 import { DEFAULT_LOCALE, getMessages, isLocale, localeLabel, LOCALES } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
+import { brandMark, brandMetadata } from "@/lib/brand";
 import { themeScript } from "@/lib/theme";
 
 export const dynamicParams = false;
@@ -18,6 +19,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const m = getMessages(locale);
   return {
+    ...brandMetadata(locale, m.meta.title, m.meta.description, m.meta.ogAlt),
     title: { default: m.meta.title, template: `%s · ${m.meta.title}` },
     description: m.meta.description,
     alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/`])) },
@@ -45,6 +47,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
             locale={locale}
             locales={LOCALES.map((code) => ({ code, label: localeLabel(code) }))}
             labels={m.nav}
+            markSvg={brandMark()}
           />
           <main id="main" tabIndex={-1}>
             {children}

@@ -51,7 +51,7 @@ export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_
       b.examples,
       bullets(
         style.examples.map((ex) => {
-          const note = localize(ex.note, locale)?.value;
+          const note = localize(ex.note, locale, ex.lang)?.value;
           return `[${ex.title}](${ex.url})${note ? `: ${note}` : ""}`;
         }),
       ),

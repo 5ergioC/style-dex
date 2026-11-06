@@ -1,7 +1,8 @@
 {
   "meta": {
     "title": "StyleDex",
-    "description": "Un catálogo de estilos de diseño web con nombres precisos, muestras en vivo y briefs para tu agente de IA."
+    "description": "Un catálogo de estilos de diseño web con nombres precisos, muestras en vivo y briefs para tu agente de IA.",
+    "ogAlt": "Logotipo de StyleDex: un abanico de tres fichas, la misma ficha con distintos estilos."
   },
   "nav": {
     "gallery": "Estilos",
@@ -13,7 +14,8 @@
     "themeSystem": "Sistema",
     "themeLight": "Claro",
     "themeDark": "Oscuro",
-    "main": "Principal"
+    "main": "Principal",
+    "home": "StyleDex, página de inicio"
   },
   "common": {
     "draft": "Borrador",

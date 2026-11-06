@@ -59,8 +59,8 @@ function localizedStyle(style: Style, locale: Locale) {
     origin: { ...style.origin, notes: t(style.origin.notes) },
     tech: style.tech && { ...style.tech, notes: t(style.tech.notes) },
     ratings: style.ratings && { ...style.ratings, notes: localize(style.ratings.notes, locale)?.value },
-    examples: style.examples.map((ex) => ({ ...ex, note: localize(ex.note, locale)?.value })),
-    sources: style.sources.map((src) => ({ ...src, note: localize(src.note, locale)?.value })),
+    examples: style.examples.map((ex) => ({ ...ex, note: localize(ex.note, locale, ex.lang)?.value })),
+    sources: style.sources.map((src) => ({ ...src, note: localize(src.note, locale, src.lang)?.value })),
   };
 }
 
