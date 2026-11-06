@@ -1,0 +1,230 @@
+{
+  "slug": "ascii-rendering",
+  "name": {
+    "en": "ASCII rendering",
+    "es": "Renderizado ASCII"
+  },
+  "aliases": {
+    "en": [
+      "ASCII art",
+      "ASCII effect",
+      "text-mode graphics",
+      "character rendering"
+    ],
+    "es": [
+      "arte ASCII",
+      "efecto ASCII",
+      "gráficos de caracteres"
+    ]
+  },
+  "kinds": [
+    "effect",
+    "technique"
+  ],
+  "tags": [
+    "ascii",
+    "monospace",
+    "retro",
+    "terminal",
+    "canvas",
+    "webgl",
+    "generative"
+  ],
+  "moods": [
+    "technical",
+    "nostalgic",
+    "raw"
+  ],
+  "summary": {
+    "en": "Images, 3D scenes or animations drawn with text characters: each cell of a monospace grid gets a character whose density matches the brightness underneath, so a figure appears out of letters and symbols. Live versions sample a canvas or WebGL scene every frame.",
+    "es": "Imágenes, escenas 3D o animaciones dibujadas con caracteres de texto: cada celda de una retícula monoespaciada recibe un carácter cuya densidad corresponde al brillo de debajo, de modo que una figura surge de letras y símbolos. Las versiones en vivo muestrean un canvas o una escena WebGL en cada fotograma."
+  },
+  "traits": {
+    "en": [
+      "Monospace character grid as the only drawing medium",
+      "Brightness mapped to a ramp such as ' .:-=+*#%@'",
+      "Usually light characters on black, or green-on-black terminal colours",
+      "Often animated or reactive to the pointer"
+    ],
+    "es": [
+      "Una retícula de caracteres monoespaciados como único medio de dibujo",
+      "El brillo se asigna a una rampa como ' .:-=+*#%@'",
+      "Normalmente caracteres claros sobre negro, o colores de terminal verde sobre negro",
+      "A menudo animado o reactivo al puntero"
+    ]
+  },
+  "origin": {
+    "era": "Text-mode computer art; live web renderers in the 2010s and 2020s",
+    "notes": {
+      "en": "ASCII art predates the web by decades, but no dated source for its history was opened, so year_start is empty. play.core ('ASCII play, a project by ertdfgcvb', Apache-2.0) was created 2020-08-26 (census). three.js ships AsciiEffect as an official example (examples/jsm/effects/AsciiEffect.js, 323 lines on 2026-11-06). React Bits has ASCII Text and Gradient ASCII components (reference only, MIT + Commons Clause). Overlaps terminal-crt-ui (census, not yet an entry) and dithering. Spanish name and aliases are drafts.",
+      "es": "El arte ASCII es décadas anterior a la web, pero no se abrió ninguna fuente fechada sobre su historia, así que year_start queda vacío. play.core ('ASCII play, a project by ertdfgcvb', Apache-2.0) se creó el 2020-08-26 (censo). three.js incluye AsciiEffect como ejemplo oficial (examples/jsm/effects/AsciiEffect.js, 323 líneas el 2026-11-06). React Bits tiene los componentes ASCII Text y Gradient ASCII (solo como referencia, MIT + Commons Clause). Se solapa con terminal-crt-ui (censo, aún sin entrada) y con dithering. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Developer tools, hacker or terminal-themed brands",
+      "Creative-coding portfolios and generative art",
+      "Hero visuals that should feel technical and low-fi"
+    ],
+    "es": [
+      "Herramientas para desarrolladores, marcas con temática hacker o de terminal",
+      "Portafolios de programación creativa y arte generativo",
+      "Visuales de cabecera que deben sentirse técnicos y de baja fidelidad"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content images that must be recognisable in detail",
+      "As the only carrier of information: screen readers read the characters"
+    ],
+    "es": [
+      "Imágenes de contenido que deben reconocerse en detalle",
+      "Como único soporte de información: los lectores de pantalla leen los caracteres"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Black ground with white, green (#00ff66) or amber characters; or ink on paper for a printed look. One or two colours only.",
+      "es": "Fondo negro con caracteres blancos, verdes (#00ff66) o ámbar; o tinta sobre papel para un aire impreso. Solo uno o dos colores."
+    },
+    "swatches": [
+      "#000000",
+      "#f0f0f0",
+      "#00ff66",
+      "#ffb000"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A monospace face with even glyph widths and tight line height (about 1) for the render; normal readable type for real content.",
+      "es": "Una letra monoespaciada con anchos de glifo iguales e interlineado ajustado (cerca de 1) para el render; tipografía normal y legible para el contenido real."
+    }
+  },
+  "motion": {
+    "en": "Live renders update every frame from a scene or noise field; pause off-screen and show a static frame under prefers-reduced-motion.",
+    "es": "Los renders en vivo se actualizan en cada fotograma a partir de una escena o un campo de ruido; pausa fuera de pantalla y muestra un fotograma estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--ascii-bg": "#000000",
+    "--ascii-fg": "#f0f0f0",
+    "--ascii-cell": "10px",
+    "--ascii-ramp": "' .:-=+*#%@'"
+  },
+  "css_hints": [
+    "pre.ascii { font-family: ui-monospace, monospace; font-size: var(--ascii-cell); line-height: 1; letter-spacing: 0; white-space: pre; }",
+    "Wrap the art in role='img' with an aria-label describing it, so screen readers do not read every character",
+    "Live: draw the scene to an offscreen canvas, read luminance per cell, write characters to a <pre> or a text canvas",
+    "three.js: new AsciiEffect(renderer, ' .:-+*=%@#', { invert: true }) from examples/jsm/effects"
+  ],
+  "checklist": {
+    "en": [
+      "ASCII art is exposed as one image with a text alternative",
+      "Cell size and line height stay fixed so the grid does not drift",
+      "Animation pauses off-screen and under reduced motion",
+      "Contrast between characters and ground is high"
+    ],
+    "es": [
+      "El arte ASCII se expone como una sola imagen con alternativa textual",
+      "El tamaño de celda y el interlineado son fijos para que la retícula no se desplace",
+      "La animación se pausa fuera de pantalla y con movimiento reducido",
+      "El contraste entre caracteres y fondo es alto"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "play.core (ertdfgcvb)",
+        "url": "https://github.com/ertdfgcvb/play.core",
+        "license": "Apache-2.0"
+      },
+      {
+        "name": "three.js (AsciiEffect)",
+        "url": "https://github.com/mrdoob/three.js",
+        "license": "MIT"
+      },
+      {
+        "name": "React Bits (ASCII Text, Gradient ASCII)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      }
+    ],
+    "notes": {
+      "en": "Static ASCII art is just a <pre>. Live versions need canvas or WebGL sampling. React Bits is MIT + Commons Clause; it is listed as a reference, not reused.",
+      "es": "El arte ASCII estático es solo un <pre>. Las versiones en vivo necesitan muestrear un canvas o WebGL. React Bits tiene licencia MIT + Commons Clause; figura como referencia y no se reutiliza."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Rewriting thousands of characters per frame is costly; a text canvas is faster than DOM updates. Screen readers must not read the character soup.",
+      "es": "Reescribir miles de caracteres por fotograma es costoso; un canvas de texto es más rápido que actualizar el DOM. Los lectores de pantalla no deben leer la sopa de caracteres."
+    }
+  },
+  "prompt": {
+    "en": "Add an ASCII-rendered hero: render a slowly rotating 3D shape and draw it as white monospace characters on black using the ramp ' .:-=+*#%@' on a 10px grid with line-height 1. Expose it as role='img' with an aria-label, pause it when off-screen, and show one static frame under prefers-reduced-motion. Keep the headline as normal text above it.",
+    "es": "Añade un hero renderizado en ASCII: dibuja una forma 3D que gira despacio como caracteres monoespaciados blancos sobre negro usando la rampa ' .:-=+*#%@' en una retícula de 10px con interlineado 1. Exponlo como role='img' con aria-label, páusalo fuera de pantalla y muestra un solo fotograma estático con prefers-reduced-motion. Deja el titular como texto normal encima."
+  },
+  "examples": [
+    {
+      "title": "Play, ASCII play by ertdfgcvb",
+      "url": "https://play.ertdfgcvb.xyz/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: a live-coding environment where animated programs render as fields of ASCII characters beside the source code.",
+        "es": "Abierto el 2026-11-06: un entorno de programación en vivo donde los programas animados se dibujan como campos de caracteres ASCII junto al código fuente."
+      },
+      "license": "Apache-2.0",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "three.js example: effects / ascii",
+      "url": "https://threejs.org/examples/webgl_effects_ascii.html",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: a 3D sphere and plane rendered entirely as rows of ASCII characters on black.",
+        "es": "Abierto el 2026-11-06: una esfera y un plano 3D dibujados por completo como filas de caracteres ASCII sobre negro."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-06"
+    }
+  ],
+  "related": [
+    "dithering",
+    "pixel-art-ui",
+    "glitch-effect",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "ertdfgcvb/play.core (GitHub)",
+      "url": "https://github.com/ertdfgcvb/play.core",
+      "type": "repo",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "three.js AsciiEffect.js source (GitHub)",
+      "url": "https://github.com/mrdoob/three.js/blob/dev/examples/jsm/effects/AsciiEffect.js",
+      "type": "repo",
+      "accessed_at": "2026-11-06"
+    },
+    {
+      "title": "ASCII Text, React Bits",
+      "url": "https://reactbits.dev/text-animations/ascii-text",
+      "type": "docs",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Description read 2026-11-06: waving ASCII text that reacts to the pointer.",
+        "es": "Descripción leída el 2026-11-06: texto ASCII ondulante que reacciona al puntero."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+  },
+  "status": "draft"
+}

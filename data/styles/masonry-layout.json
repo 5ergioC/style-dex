@@ -131,11 +131,16 @@
         "name": "Masonry (David DeSandro)",
         "url": "https://masonry.desandro.com/",
         "license": "MIT"
+      },
+      {
+        "name": "React Bits (Masonry)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "Native: display: grid-lanes (CSS Grid Level 3, Editor's Draft), Experimental on MDN. On 2026-11-05 Chrome showed the WebKit demo's 'not supported' banner, so a fallback is still needed. The Masonry library README says it is released under the MIT license.",
-      "es": "Nativo: display: grid-lanes (CSS Grid nivel 3, Editor's Draft), experimental según MDN. El 2026-11-05 Chrome mostró el aviso de 'no soportado' en la demo de WebKit, así que aún hace falta una alternativa. El README de la librería Masonry dice que se publica con licencia MIT."
+      "en": "Native: display: grid-lanes (CSS Grid Level 3, Editor's Draft), Experimental on MDN. On 2026-11-05 Chrome showed the WebKit demo's 'not supported' banner, so a fallback is still needed. The Masonry library README says it is released under the MIT license. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "Nativo: display: grid-lanes (CSS Grid nivel 3, Editor's Draft), experimental según MDN. El 2026-11-05 Chrome mostró el aviso de 'no soportado' en la demo de WebKit, así que aún hace falta una alternativa. El README de la librería Masonry dice que se publica con licencia MIT. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

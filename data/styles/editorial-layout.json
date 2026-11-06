@@ -1,0 +1,232 @@
+{
+  "slug": "editorial-layout",
+  "name": {
+    "en": "Editorial layout",
+    "es": "Diseño editorial"
+  },
+  "aliases": {
+    "en": [
+      "magazine layout",
+      "editorial design",
+      "newspaper layout"
+    ],
+    "es": [
+      "maquetación editorial",
+      "diseño de revista"
+    ]
+  },
+  "kinds": [
+    "layout-pattern"
+  ],
+  "tags": [
+    "magazine",
+    "columns",
+    "typography",
+    "pull-quote",
+    "art-direction",
+    "css-grid",
+    "publishing"
+  ],
+  "moods": [
+    "serious",
+    "elegant",
+    "bold"
+  ],
+  "summary": {
+    "en": "Pages paced like a printed magazine: dramatic display headlines, multi-column reading, art-directed images, pull quotes and caption rails, with full-bleed spreads alternating with quieter text pages.",
+    "es": "Páginas con el ritmo de una revista impresa: titulares de exhibición rotundos, lectura en varias columnas, imágenes con dirección de arte, citas destacadas y columnas de pies de foto, alternando dobles páginas a sangre con páginas de texto más tranquilas."
+  },
+  "traits": {
+    "en": [
+      "Large display headlines with strong contrast to body text",
+      "Multi-column text and narrow caption rails",
+      "Pull quotes and drop caps as pacing devices",
+      "Full-bleed image spreads between reading sections",
+      "Layout varies from page to page instead of repeating one template"
+    ],
+    "es": [
+      "Titulares de exhibición grandes con fuerte contraste frente al texto corrido",
+      "Texto en varias columnas y columnas estrechas para los pies de foto",
+      "Citas destacadas y capitulares para marcar el ritmo",
+      "Dobles páginas de imagen a sangre entre secciones de lectura",
+      "La maquetación cambia de una página a otra en lugar de repetir una plantilla"
+    ]
+  },
+  "origin": {
+    "era": "Print lineage from early periodicals; digital adaptation since the 1990s",
+    "notes": {
+      "en": "daisyUI (Editorial Design, read 2026-11-06) calls editorial design a professional field rather than one visual movement, with systems of columns, headlines, captions and image hierarchy built in books, newspapers and magazines and carried to the web; it cites MoMA and the Swiss National Library, which were not opened. No single start year exists, so year_start is empty. Jen Simmons' Experimental Layout Lab shows magazine-cover and Vignelli-inspired CSS Grid layouts; she does not define 'editorial layout' as a term. Overlaps minimalism-swiss (grids) and quiet-luxury (typography). The Spanish 'Diseño editorial' is the usual name of the profession but no source was opened; draft.",
+      "es": "daisyUI (Editorial Design, leído el 2026-11-06) define el diseño editorial como un campo profesional y no como un movimiento visual, con sistemas de columnas, titulares, pies de foto y jerarquía de imágenes construidos en libros, periódicos y revistas y llevados a la web; cita al MoMA y a la Biblioteca Nacional Suiza, que no se abrieron. No hay un año de inicio único, así que year_start queda vacío. El Experimental Layout Lab de Jen Simmons muestra diseños con CSS Grid inspirados en portadas de revista y en Vignelli; ella no define 'editorial layout' como término. Se solapa con minimalism-swiss (retículas) y quiet-luxury (tipografía). 'Diseño editorial' es el nombre habitual del oficio en español, pero no se abrió ninguna fuente; borrador."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Magazines, journals, long-form features and cultural institutions",
+      "Fashion and premium brands that tell stories with photography",
+      "Portfolios and case studies that need pacing"
+    ],
+    "es": [
+      "Revistas, publicaciones, reportajes largos e instituciones culturales",
+      "Marcas de moda y de gama alta que cuentan historias con fotografía",
+      "Portafolios y casos de estudio que necesitan ritmo"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Dashboards and task-focused apps",
+      "Content managed by templates with no art direction per page"
+    ],
+    "es": [
+      "Paneles y aplicaciones centradas en tareas",
+      "Contenido gestionado con plantillas, sin dirección de arte por página"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Mostly ink on paper (near-black on off-white) with one accent colour per issue or section; photography carries the rest.",
+      "es": "Sobre todo tinta sobre papel (casi negro sobre blanco roto) con un color de acento por número o sección; la fotografía pone el resto."
+    },
+    "swatches": [
+      "#111111",
+      "#f6f3ee",
+      "#c8102e"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A high-contrast display serif or a bold condensed sans for headlines, a readable text serif for body at 60 to 75 characters per line, small caps or italics for captions.",
+      "es": "Una serif de exhibición de alto contraste o una sans condensada y gruesa para los titulares, una serif de texto legible para el cuerpo con 60 a 75 caracteres por línea, versalitas o cursiva para los pies de foto."
+    }
+  },
+  "motion": {
+    "en": "Restrained: images that fade or settle in, sticky captions, optional scroll-linked reveals. Static under prefers-reduced-motion.",
+    "es": "Contenido: imágenes que aparecen o se asientan con suavidad, pies de foto fijos, revelados opcionales ligados al scroll. Estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--editorial-measure": "65ch",
+    "--editorial-gutter": "clamp(1rem, 3vw, 2.5rem)",
+    "--editorial-ink": "#111111",
+    "--editorial-paper": "#f6f3ee",
+    "--editorial-accent": "#c8102e"
+  },
+  "css_hints": [
+    ".article { display: grid; grid-template-columns: [full-start] 1fr [text-start] minmax(0, var(--editorial-measure)) [text-end] 1fr [full-end]; }",
+    ".spread { grid-column: full; } /* full-bleed image */",
+    ".columns { column-count: 2; column-gap: var(--editorial-gutter); } on wide screens only",
+    "p:first-of-type::first-letter { initial-letter: 3; } with a float fallback",
+    "blockquote.pull { font-size: 2rem; border-block: 1px solid currentColor; }"
+  ],
+  "checklist": {
+    "en": [
+      "Body text stays at a readable measure on every screen",
+      "Multi-column text collapses to one column on small screens",
+      "Pull quotes repeat text that is also in the body, marked aria-hidden",
+      "Every image has a caption or alt text"
+    ],
+    "es": [
+      "El texto corrido mantiene una medida legible en todas las pantallas",
+      "El texto en varias columnas pasa a una sola en pantallas pequeñas",
+      "Las citas destacadas repiten texto del cuerpo y llevan aria-hidden",
+      "Cada imagen tiene pie de foto o texto alternativo"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS Grid, multi-column layout and initial-letter. Grid lanes (see masonry-layout) can pack mixed article cards, as in WebKit's newspaper demo.",
+      "es": "CSS Grid, varias columnas e initial-letter, sin librerías. Grid lanes (ver masonry-layout) puede empaquetar tarjetas de artículos mezcladas, como en la demo de periódico de WebKit."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "No runtime cost. Risks are long lines, tiny captions and multi-column text that forces vertical back-and-forth reading.",
+      "es": "Sin coste en ejecución. Los riesgos son líneas demasiado largas, pies de foto diminutos y texto en columnas que obliga a subir y bajar para leer."
+    }
+  },
+  "prompt": {
+    "en": "Lay out this article like a print magazine: a huge display-serif headline over a full-bleed opening photo, then body text in a 65ch column with a three-line drop cap, a pull quote breaking the column, captions in small italics in a narrow side rail, and a second full-bleed image spread midway. Off-white paper ground, near-black ink, one red accent. Collapse to a single column on mobile.",
+    "es": "Maqueta este artículo como una revista impresa: un titular enorme en serif de exhibición sobre una foto de apertura a sangre, después el texto corrido en una columna de 65ch con una capitular de tres líneas, una cita destacada que rompe la columna, pies de foto en cursiva pequeña en un carril lateral estrecho y una segunda doble página de imagen a sangre hacia la mitad. Fondo blanco roto, tinta casi negra y un acento rojo. Pasa a una sola columna en móvil."
+  },
+  "examples": [
+    {
+      "title": "Visions, a literary science fiction magazine",
+      "url": "https://www.readvisions.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: a magazine site with a page-wide display wordmark, an intro set like a deck and illustrated issue covers. Found through One Page Love's 'magazine' tag.",
+        "es": "Abierto el 2026-11-06: el sitio de una revista con un logotipo de exhibición a todo el ancho, una entradilla compuesta como un sumario y portadas ilustradas de cada número. Encontrado con la etiqueta 'magazine' de One Page Love."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "The Experimental Layout Lab of Jen Simmons",
+      "url": "https://labs.jensimmons.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: rotated poster-like type with a red rule; the lab's experiments recreate magazine covers and print layouts with CSS Grid.",
+        "es": "Abierto el 2026-11-06: tipografía girada tipo cartel con un filete rojo; los experimentos del laboratorio recrean portadas de revista y maquetas impresas con CSS Grid."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "CSS Grid Lanes, newspaper demo (WebKit)",
+      "url": "https://webkit.org/demos/grid3/newspaper/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06 as text: a newspaper-style page of WebKit blog articles packed with grid lanes; the native layout needs a browser with grid-lanes support.",
+        "es": "Abierto el 2026-11-06 como texto: una página tipo periódico con artículos del blog de WebKit empaquetados con grid lanes; el diseño nativo requiere un navegador compatible con grid-lanes."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    }
+  ],
+  "related": [
+    "minimalism-swiss",
+    "quiet-luxury",
+    "broken-grid-layout",
+    "scrollytelling",
+    "masonry-layout"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Editorial Design UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/editorial-design/",
+      "type": "other",
+      "accessed_at": "2026-11-06"
+    },
+    {
+      "title": "The Experimental Layout Lab of Jen Simmons",
+      "url": "https://labs.jensimmons.com/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Introducing CSS Grid Lanes, WebKit blog (2025-12-19)",
+      "url": "https://webkit.org/blog/17660/introducing-css-grid-lanes/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Magazine, One Page Love",
+      "url": "https://onepagelove.com/tag/magazine",
+      "type": "other",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Where the first example was found.",
+        "es": "Donde se encontró el primer ejemplo."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+  },
+  "status": "draft"
+}

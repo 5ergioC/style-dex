@@ -1,0 +1,212 @@
+{
+  "slug": "quiet-luxury",
+  "name": {
+    "en": "Quiet luxury",
+    "es": "Lujo silencioso"
+  },
+  "aliases": {
+    "en": [
+      "stealth wealth",
+      "luxury typography",
+      "understated luxury",
+      "old money aesthetic"
+    ],
+    "es": [
+      "quiet luxury",
+      "tipografía de lujo",
+      "lujo discreto"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "luxury",
+    "fashion",
+    "serif",
+    "whitespace",
+    "neutral",
+    "premium",
+    "photography"
+  ],
+  "moods": [
+    "elegant",
+    "calm",
+    "serious"
+  ],
+  "summary": {
+    "en": "Restraint as the luxury signal: muted neutral palettes, refined serif or fine grotesque type set small and widely spaced, generous white space, premium photography and almost no ornament or logo, so the product and material speak for themselves.",
+    "es": "La contención como señal de lujo: paletas neutras y apagadas, serif refinada o grotesca fina en cuerpo pequeño y muy espaciada, mucho espacio en blanco, fotografía de gran calidad y casi nada de ornamento ni logotipos, para que el producto y el material hablen solos."
+  },
+  "traits": {
+    "en": [
+      "Muted neutrals: ivory, stone, taupe, charcoal, black",
+      "Small, widely tracked capitals for navigation and labels",
+      "High-contrast serif (Didot or Bodoni style) or a very fine sans for headings",
+      "Large photography with lots of empty space around it",
+      "Hairline rules instead of boxes, slow and subtle motion"
+    ],
+    "es": [
+      "Neutros apagados: marfil, piedra, topo, carbón, negro",
+      "Mayúsculas pequeñas y muy espaciadas para la navegación y las etiquetas",
+      "Serif de alto contraste (tipo Didot o Bodoni) o una sans muy fina para los titulares",
+      "Fotografía grande con mucho espacio vacío alrededor",
+      "Filetes finos en lugar de cajas, movimiento lento y sutil"
+    ]
+  },
+  "origin": {
+    "era": "Long-standing discreet-luxury dressing; trend label surged in 2023",
+    "place": "European and American fashion media",
+    "year_start": 2023,
+    "notes": {
+      "en": "year_start 2023 dates the label, not the practice. Euronews (Saskia O'Donoghue, published 26 June 2023) says the trend, also called 'stealth wealth', grew especially popular in 2023 and cites Google Trends data showing searches for 'quiet luxury' up 614% over the previous year. daisyUI (Quiet Luxury, read 2026-11-06) agrees: understated luxury is much older, the label surged in 2023 and then moved into branding and UI. Vogue, cited by daisyUI, was not opened. This entry absorbs the proposed 'luxury typography' (high-contrast serifs), which is a trait of the style rather than a style of its own. Calling therow.com quiet luxury is my reading; search snippets (Hypebeast 2023, not opened) link the brand to the trend. Spanish 'Lujo silencioso' appears in a Forbes España headline seen only in search results, so it stays a draft.",
+      "es": "year_start 2023 fecha la etiqueta, no la práctica. Euronews (Saskia O'Donoghue, publicado el 26 de junio de 2023) dice que la tendencia, también llamada 'stealth wealth', se volvió especialmente popular en 2023 y cita datos de Google Trends con un aumento del 614% en las búsquedas de 'quiet luxury' respecto al año anterior. daisyUI (Quiet Luxury, leído el 2026-11-06) coincide: el lujo discreto es mucho más antiguo, la etiqueta se disparó en 2023 y luego pasó a la identidad de marca y a las interfaces. No se abrió Vogue, que daisyUI cita. Esta entrada absorbe la propuesta 'luxury typography' (serifs de alto contraste), que es un rasgo del estilo y no un estilo propio. Considerar therow.com un ejemplo de lujo silencioso es lectura mía; fragmentos de búsqueda (Hypebeast 2023, sin abrir) vinculan la marca con la tendencia. 'Lujo silencioso' en español aparece en un titular de Forbes España visto solo en resultados de búsqueda, así que sigue siendo borrador."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Luxury fashion, jewellery, beauty and hospitality",
+      "Architecture, interiors and high-end professional services",
+      "Brands that want calm confidence instead of hype"
+    ],
+    "es": [
+      "Moda de lujo, joyería, belleza y hostelería",
+      "Arquitectura, interiorismo y servicios profesionales de gama alta",
+      "Marcas que quieren una seguridad tranquila en lugar de estridencia"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Mass-market promotions that need urgency and clear prices",
+      "Interfaces where tiny, light type would fail contrast or legibility"
+    ],
+    "es": [
+      "Promociones de mercado masivo que necesitan urgencia y precios claros",
+      "Interfaces donde la letra pequeña y fina fallaría en contraste o legibilidad"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Ivory or warm white grounds, stone and taupe neutrals, charcoal or black text; no saturated accent, or one deep muted tone (oxblood, navy, forest).",
+      "es": "Fondos marfil o blanco cálido, neutros piedra y topo, texto carbón o negro; sin acentos saturados, o un único tono profundo y apagado (burdeos, azul marino, verde bosque)."
+    },
+    "swatches": [
+      "#f7f4ee",
+      "#d9d2c5",
+      "#8a8073",
+      "#2b2b2b",
+      "#000000"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A high-contrast serif for large headings, or a fine neo-grotesque throughout; small uppercase labels with generous letter-spacing (0.1em or more); body text no smaller than 16px despite the minimal look.",
+      "es": "Una serif de alto contraste para los titulares grandes, o una neogrotesca fina en todo; etiquetas pequeñas en mayúsculas con espaciado generoso (0.1em o más); el texto corrido nunca por debajo de 16px pese al aire minimalista."
+    }
+  },
+  "motion": {
+    "en": "Slow cross-fades between images and gentle reveals on scroll; nothing bouncy. Off under prefers-reduced-motion.",
+    "es": "Fundidos lentos entre imágenes y revelados suaves al hacer scroll; nada con rebote. Apagado con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--lux-ground": "#f7f4ee",
+    "--lux-ink": "#2b2b2b",
+    "--lux-muted": "#8a8073",
+    "--lux-tracking": "0.12em",
+    "--lux-rule": "1px solid #d9d2c5"
+  },
+  "css_hints": [
+    "nav a { text-transform: uppercase; font-size: 0.75rem; letter-spacing: var(--lux-tracking); }",
+    "h1 { font-family: 'Bodoni Moda', 'Didot', serif; font-weight: 400; font-size: clamp(2.5rem, 6vw, 5rem); }",
+    "section { padding-block: clamp(4rem, 12vw, 10rem); } /* generous white space */",
+    "hr { border: 0; border-top: var(--lux-rule); }"
+  ],
+  "checklist": {
+    "en": [
+      "Small labels still meet 4.5:1 contrast",
+      "Body text is at least 16px",
+      "Prices and key actions remain easy to find",
+      "Images are optimised despite their size"
+    ],
+    "es": [
+      "Las etiquetas pequeñas siguen cumpliendo 4.5:1 de contraste",
+      "El texto corrido es de al menos 16px",
+      "Los precios y las acciones clave siguen siendo fáciles de encontrar",
+      "Las imágenes están optimizadas pese a su tamaño"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS and good photography. Free high-contrast serifs such as Bodoni Moda or Playfair Display exist; check each font's license.",
+      "es": "CSS sin más y buena fotografía. Existen serifs de alto contraste gratuitas como Bodoni Moda o Playfair Display; comprueba la licencia de cada fuente."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Light code, heavy images. Grey-on-ivory and tiny tracked labels often fail contrast.",
+      "es": "Código ligero, imágenes pesadas. El gris sobre marfil y las etiquetas diminutas y espaciadas suelen fallar en contraste."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as quiet luxury: an ivory background, charcoal text, a high-contrast serif like Bodoni Moda for large headings, small uppercase navigation with 0.12em letter-spacing, very generous section spacing, large full-width photography, hairline rules instead of boxes, and no logos or saturated colours. Use slow cross-fades only. Keep body text at 16px or more and every label at 4.5:1 contrast.",
+    "es": "Rediseña esta página como lujo silencioso: fondo marfil, texto carbón, una serif de alto contraste como Bodoni Moda para los titulares grandes, navegación pequeña en mayúsculas con 0.12em de espaciado, separación muy generosa entre secciones, fotografía grande a todo el ancho, filetes finos en lugar de cajas y nada de logotipos ni colores saturados. Usa solo fundidos lentos. Mantén el texto corrido en 16px o más y cada etiqueta con 4.5:1 de contraste."
+  },
+  "examples": [
+    {
+      "title": "The Row, clothing and accessories",
+      "url": "https://www.therow.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06 (redirected to a regional store): a black-and-white portrait filling the page, tiny widely spaced navigation, a centred small wordmark and almost no other elements. Calling it quiet luxury is my reading; no source opened labels the site.",
+        "es": "Abierto el 2026-11-06 (redirigió a una tienda regional): un retrato en blanco y negro que llena la página, navegación diminuta y muy espaciada, un logotipo pequeño centrado y casi ningún otro elemento. Considerarlo lujo silencioso es lectura mía; ninguna fuente abierta etiqueta así el sitio."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "Quiet Luxury UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/quiet-luxury/",
+      "type": "site",
+      "note": {
+        "en": "Read 2026-11-06: catalog page with the style's signature elements (generous whitespace, muted neutrals, refined serif type, hairlines, restrained motion) and its history. A catalog page, not a production site.",
+        "es": "Leído el 2026-11-06: página de catálogo con los elementos característicos del estilo (mucho espacio en blanco, neutros apagados, serif refinada, filetes finos, movimiento contenido) y su historia. Es una página de catálogo, no un sitio en producción."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    }
+  ],
+  "related": [
+    "editorial-layout",
+    "minimalism-swiss",
+    "art-deco"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "What's behind the 'quiet luxury' trend and how long can it last?, Saskia O'Donoghue, Euronews (2023-06-26)",
+      "url": "https://www.euronews.com/2023/06/28/whats-behind-the-quiet-luxury-trend-and-how-long-can-it-last",
+      "type": "article",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Source for year_start 2023 and the 614% search increase.",
+        "es": "Fuente de year_start 2023 y del aumento del 614% en las búsquedas."
+      }
+    },
+    {
+      "title": "Quiet Luxury UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/quiet-luxury/",
+      "type": "other",
+      "accessed_at": "2026-11-06"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+  },
+  "status": "draft"
+}

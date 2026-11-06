@@ -155,11 +155,16 @@
         "name": "GSAP ScrollTrigger",
         "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
         "license": "GSAP Standard License (no charge); see gsap.com"
+      },
+      {
+        "name": "React Bits (Scroll Reveal, Scroll Stack)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "Browser support (read 2026-11-04): the Chrome for Developers article's support badges show Chrome 115, Edge 115, Firefox 159 and Safari 26; MDN's animation-timeline page marks it 'Baseline 2026, Newly available', since October 2026. Older browsers need the flackr/scroll-timeline polyfill or a JS library. MDN notes the animation shorthand resets animation-timeline, so declare the timeline after it. The JS APIs are ScrollTimeline and ViewTimeline, passed to element.animate().",
-      "es": "Soporte (leído el 2026-11-04): las insignias del artículo de Chrome for Developers muestran Chrome 115, Edge 115, Firefox 159 y Safari 26; la página de MDN de animation-timeline lo marca como 'Baseline 2026, Newly available', desde octubre de 2026. Los navegadores anteriores necesitan el polyfill flackr/scroll-timeline o una librería JS. MDN advierte que el atajo animation reinicia animation-timeline, así que declara la línea de tiempo después. Las APIs JS son ScrollTimeline y ViewTimeline, que se pasan a element.animate()."
+      "en": "Browser support (read 2026-11-04): the Chrome for Developers article's support badges show Chrome 115, Edge 115, Firefox 159 and Safari 26; MDN's animation-timeline page marks it 'Baseline 2026, Newly available', since October 2026. Older browsers need the flackr/scroll-timeline polyfill or a JS library. MDN notes the animation shorthand resets animation-timeline, so declare the timeline after it. The JS APIs are ScrollTimeline and ViewTimeline, passed to element.animate(). React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "Soporte (leído el 2026-11-04): las insignias del artículo de Chrome for Developers muestran Chrome 115, Edge 115, Firefox 159 y Safari 26; la página de MDN de animation-timeline lo marca como 'Baseline 2026, Newly available', desde octubre de 2026. Los navegadores anteriores necesitan el polyfill flackr/scroll-timeline o una librería JS. MDN advierte que el atajo animation reinicia animation-timeline, así que declara la línea de tiempo después. Las APIs JS son ScrollTimeline y ViewTimeline, que se pasan a element.animate(). Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

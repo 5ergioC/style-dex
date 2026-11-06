@@ -156,10 +156,21 @@
     ]
   },
   "tech": {
-    "libraries": [],
+    "libraries": [
+      {
+        "name": "React Bits (Aurora)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      },
+      {
+        "name": "Vanta.js (FOG)",
+        "url": "https://github.com/tengbao/vanta",
+        "license": "MIT"
+      }
+    ],
     "notes": {
-      "en": "Pure CSS: layered radial-gradient backgrounds, or blurred blob elements with filter: blur(). Walicki's tutorial shows both, plus a blurred-image variant. For a live, shader-driven version see shader-mesh-gradient.",
-      "es": "CSS puro: fondos con varias capas de radial-gradient, o elementos difuminados con filter: blur(). El tutorial de Walicki muestra ambas formas y una variante con imagen difuminada. Para una versión viva con shaders, ver shader-mesh-gradient."
+      "en": "Pure CSS: layered radial-gradient backgrounds, or blurred blob elements with filter: blur(). Walicki's tutorial shows both, plus a blurred-image variant. For a live, shader-driven version see shader-mesh-gradient. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
+      "es": "CSS puro: fondos con varias capas de radial-gradient, o elementos difuminados con filter: blur(). El tutorial de Walicki muestra ambas formas y una variante con imagen difuminada. Para una versión viva con shaders, ver shader-mesh-gradient. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
     }
   },
   "ratings": {
@@ -248,6 +259,16 @@
       "note": {
         "en": "Calls the names descriptive labels; no license stated on the page.",
         "es": "Llama a los nombres etiquetas descriptivas; la página no indica licencia."
+      }
+    },
+    {
+      "title": "Vanta.js, animated 3D backgrounds",
+      "url": "https://www.vantajs.com/",
+      "type": "docs",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Effect list and usage caveats read 2026-11-06.",
+        "es": "Lista de efectos y advertencias de uso leídas el 2026-11-06."
       }
     }
   ],

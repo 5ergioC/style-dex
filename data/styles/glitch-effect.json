@@ -136,11 +136,16 @@
         "name": "three.js (GlitchPass)",
         "url": "https://github.com/mrdoob/three.js",
         "license": "MIT"
+      },
+      {
+        "name": "React Bits (Glitch Text, Letter Glitch)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "CSS clip-path and pseudo-elements handle text and small images; full-screen glitch uses a post-processing pass (three.js GlitchPass).",
-      "es": "clip-path y pseudoelementos de CSS resuelven texto e imágenes pequeñas; el glitch a pantalla completa usa un pase de posprocesado (GlitchPass de three.js)."
+      "en": "CSS clip-path and pseudo-elements handle text and small images; full-screen glitch uses a post-processing pass (three.js GlitchPass). React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "clip-path y pseudoelementos de CSS resuelven texto e imágenes pequeñas; el glitch a pantalla completa usa un pase de posprocesado (GlitchPass de three.js). Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

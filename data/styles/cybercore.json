@@ -1,0 +1,206 @@
+{
+  "slug": "cybercore",
+  "name": {
+    "en": "Cybercore",
+    "es": "Cybercore"
+  },
+  "aliases": {
+    "en": [
+      "cyber core",
+      "cyber Y2K",
+      "NeoY2K"
+    ],
+    "es": [
+      "estética cybercore",
+      "cyber Y2K"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "y2k",
+    "internet-aesthetic",
+    "chrome",
+    "anime",
+    "blue",
+    "nostalgia",
+    "early-web"
+  ],
+  "moods": [
+    "nostalgic",
+    "futuristic",
+    "energetic",
+    "dreamy"
+  ],
+  "summary": {
+    "en": "A 2020s remix of late-1990s and early-2000s digital culture: saturated electric blue and silver chrome, glowing edges, retro anime and virtual-idol imagery, legacy software windows, flip phones and floating celestial symbols, layered like a desktop collage.",
+    "es": "Una mezcla de los años 2020 de la cultura digital de finales de los noventa y principios de los 2000: azul eléctrico saturado y cromo plateado, bordes que brillan, imágenes de anime retro y de ídolos virtuales, ventanas de software antiguo, teléfonos de tapa y símbolos celestes flotando, superpuestos como un collage de escritorio."
+  },
+  "traits": {
+    "en": [
+      "Cobalt and electric blue with chrome silver and white",
+      "Glowing outlines and scan-line light",
+      "Retro anime crops, angels, butterflies, planets",
+      "Overlapping legacy windows and pixel UI chrome",
+      "Futuristic wide or techno display type"
+    ],
+    "es": [
+      "Azul cobalto y eléctrico con cromo plateado y blanco",
+      "Contornos que brillan y luz de líneas de escaneo",
+      "Recortes de anime retro, ángeles, mariposas, planetas",
+      "Ventanas de software antiguo superpuestas y marcos de interfaz pixelados",
+      "Tipografía de exhibición ancha, futurista o tecno"
+    ]
+  },
+  "origin": {
+    "era": "Early-2020s revival of late-1990s and early-2000s sources",
+    "place": "Pinterest, TikTok and online nostalgia communities",
+    "year_start": 2020,
+    "notes": {
+      "en": "year_start 2020 is approximate and rests on a secondary source: daisyUI (Cybercore, read 2026-11-06) says the aesthetic emerged around 2020 as a revival, was not a term used in the original Y2K period, and has unstable boundaries because the name is also used for original Y2K futurism; it cites Aesthetics Wiki and CARI, which were not opened. Sergio's rule for this batch (approved 2026-11-06): the entry exists only with a live site, and rei-music.neocities.org was found and opened; it calls itself 'NeoY2K', which shows how close this style is to y2k. Spanish keeps the internet-aesthetic name, like Vaporwave; aliases are drafts.",
+      "es": "year_start 2020 es aproximado y se apoya en una fuente secundaria: daisyUI (Cybercore, leído el 2026-11-06) dice que la estética surgió hacia 2020 como recuperación, que no era un término usado en el periodo Y2K original y que sus límites son inestables porque el nombre también se usa para el futurismo Y2K original; cita Aesthetics Wiki y CARI, que no se abrieron. Regla de Sergio para esta tanda (aprobada el 2026-11-06): la entrada solo existe con un sitio vivo, y se encontró y abrió rei-music.neocities.org; el sitio se llama a sí mismo 'NeoY2K', lo que muestra lo cerca que está este estilo de y2k. En español se mantiene el nombre de estética de internet, como Vaporwave; los alias son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music, virtual creators, games and fan communities",
+      "Fashion and youth brands playing with Y2K nostalgia",
+      "Personal sites and Neocities-style homepages"
+    ],
+    "es": [
+      "Música, creadores virtuales, videojuegos y comunidades de fans",
+      "Marcas de moda y juveniles que juegan con la nostalgia Y2K",
+      "Sitios personales y páginas al estilo Neocities"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Serious, corporate or regulated products",
+      "Long reading over busy imagery and glow"
+    ],
+    "es": [
+      "Productos serios, corporativos o regulados",
+      "Lectura larga sobre imágenes cargadas y resplandor"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Electric cobalt and cyan on deep navy or black, chrome silver gradients, harsh white highlights and an occasional pastel pink.",
+      "es": "Cobalto eléctrico y cian sobre azul marino profundo o negro, degradados de cromo plateado, reflejos blancos intensos y algún rosa pastel."
+    },
+    "swatches": [
+      "#0a0f2c",
+      "#1f3cff",
+      "#00e5ff",
+      "#c0c7d1",
+      "#ffffff",
+      "#ffb3d9"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Wide techno or futuristic display faces with glow for headings, pixel fonts for UI chrome, and a plain sans for body text.",
+      "es": "Letras de exhibición anchas, tecno o futuristas con resplandor para los titulares, fuentes de píxel para el marco de la interfaz y una sans sencilla para el texto corrido."
+    }
+  },
+  "motion": {
+    "en": "Gentle glow pulses, floating symbols and scan-line drift; no fast flicker, and static under prefers-reduced-motion.",
+    "es": "Pulsos suaves de resplandor, símbolos flotando y deriva de líneas de escaneo; sin parpadeo rápido y estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--cyber-bg": "#0a0f2c",
+    "--cyber-blue": "#1f3cff",
+    "--cyber-cyan": "#00e5ff",
+    "--cyber-chrome": "linear-gradient(180deg, #ffffff, #c0c7d1 45%, #7d8794 55%, #e6eaf0)",
+    "--cyber-glow": "0 0 6px #00e5ff, 0 0 18px #1f3cff"
+  },
+  "css_hints": [
+    ".window { border: 1px solid var(--cyber-cyan); box-shadow: var(--cyber-glow); background: rgba(10, 15, 44, 0.85); }",
+    "h1 { background: var(--cyber-chrome); -webkit-background-clip: text; color: transparent; text-shadow: none; }",
+    "Overlay scan lines: repeating-linear-gradient(rgba(255,255,255,0.05) 0 1px, transparent 1px 3px)",
+    "Layer decorative images in a CSS grid collage, but keep one solid reading panel"
+  ],
+  "checklist": {
+    "en": [
+      "One stable, high-contrast panel holds the main content",
+      "Glow and chrome are not applied to body text",
+      "No flicker faster than three times per second",
+      "Image rights checked for any anime or idol imagery"
+    ],
+    "es": [
+      "Un panel estable y de alto contraste contiene el contenido principal",
+      "El resplandor y el cromo no se aplican al texto corrido",
+      "Ningún parpadeo más rápido que tres veces por segundo",
+      "Derechos comprobados para cualquier imagen de anime o de ídolos"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS gradients, box-shadow glow and background-clip text cover the look; the work is mostly in imagery, which must be original or licensed.",
+      "es": "Los degradados CSS, el resplandor con box-shadow y el texto con background-clip bastan para el estilo; el trabajo está sobre todo en las imágenes, que deben ser originales o tener licencia."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Light code; busy layered imagery and glowing text lower legibility.",
+      "es": "Código ligero; las imágenes superpuestas y el texto con resplandor reducen la legibilidad."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in a cybercore direction: deep navy background, electric blue and cyan glowing window frames, a chrome-gradient display headline, faint scan lines over the hero, and decorative original artwork (stars, butterflies, planets) layered around a single solid, high-contrast content panel. Use a pixel font for UI chrome and a plain sans for body text. No fast flicker, and stop all glow animation under prefers-reduced-motion.",
+    "es": "Rediseña esta página con dirección cybercore: fondo azul marino profundo, marcos de ventana con resplandor azul eléctrico y cian, un titular de exhibición con degradado cromado, líneas de escaneo tenues sobre el hero e ilustraciones originales decorativas (estrellas, mariposas, planetas) superpuestas alrededor de un único panel de contenido sólido y de alto contraste. Usa una fuente de píxel para el marco de la interfaz y una sans sencilla para el texto corrido. Sin parpadeo rápido, y detén toda animación de resplandor con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "NeoY2K (rei-music, Neocities)",
+      "url": "https://rei-music.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: a personal music site with glowing cyan window frames on deep blue, a glowing 'NEOY2K' title over a chrome-and-blue anime-style illustration, and pixel-style navigation buttons. The site calls itself NeoY2K.",
+        "es": "Abierto el 2026-11-06: un sitio musical personal con marcos de ventana cian brillantes sobre azul profundo, un título 'NEOY2K' con resplandor sobre una ilustración de estilo anime en cromo y azul, y botones de navegación de aire pixelado. El sitio se llama a sí mismo NeoY2K."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "Cybercore UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/cybercore/",
+      "type": "site",
+      "note": {
+        "en": "Read 2026-11-06: catalog page with the style's signature elements and history. A catalog page, not a production site.",
+        "es": "Leído el 2026-11-06: página de catálogo con los elementos característicos y la historia del estilo. Es una página de catálogo, no un sitio en producción."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    }
+  ],
+  "related": [
+    "y2k",
+    "frutiger-aero",
+    "web-1-0-geocities",
+    "vaporwave",
+    "pixel-art-ui"
+  ],
+  "derived_from": [
+    "y2k"
+  ],
+  "sources": [
+    {
+      "title": "Cybercore UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/cybercore/",
+      "type": "other",
+      "accessed_at": "2026-11-06"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+  },
+  "status": "draft"
+}

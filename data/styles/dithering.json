@@ -134,11 +134,16 @@
         "name": "niccolofanton/dithering-shader",
         "url": "https://github.com/niccolofanton/dithering-shader",
         "license": "MIT"
+      },
+      {
+        "name": "React Bits (Dither)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "Build-time dithering is cheapest. Paper Shaders' license is recorded in ATTRIBUTION.md from batch 1 (Apache-2.0); dithering-shader is a React Three Fiber post-processing effect (MIT).",
-      "es": "Tramar al compilar es lo más barato. La licencia de Paper Shaders está registrada en ATTRIBUTION.md desde la tanda 1 (Apache-2.0); dithering-shader es un efecto de posprocesado para React Three Fiber (MIT)."
+      "en": "Build-time dithering is cheapest. Paper Shaders' license is recorded in ATTRIBUTION.md from batch 1 (Apache-2.0); dithering-shader is a React Three Fiber post-processing effect (MIT). React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "Tramar al compilar es lo más barato. La licencia de Paper Shaders está registrada en ATTRIBUTION.md desde la tanda 1 (Apache-2.0); dithering-shader es un efecto de posprocesado para React Three Fiber (MIT). Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

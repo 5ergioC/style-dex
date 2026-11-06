@@ -981,3 +981,42 @@ URLs cited in the batch-2 entries in `data/styles/` that are not listed above. E
 | duotone | source | Duotone, Wikipedia | https://en.wikipedia.org/wiki/Duotone | 2026-11-05 |
 | dithering | example | Paper Shaders: dithering | https://shaders.paper.design/dithering | 2026-11-05 |
 | dithering | source | Dither, Wikipedia | https://en.wikipedia.org/wiki/Dither | 2026-11-05 |
+
+## Batch 3 and example fixes (2026-11-06)
+
+URLs cited in the batch-3 entries and in the example fixes of 2026-11-06 that are not listed above.
+
+| Style | Kind | Title | URL | Accessed |
+|---|---|---|---|---|
+| editorial-layout | example | Visions, a literary science fiction magazine | https://www.readvisions.com/ | 2026-11-06 |
+| editorial-layout | source | Editorial Design UI Design Style, daisyUI trends | https://trends.daisyui.com/trend/editorial-design/ | 2026-11-06 |
+| editorial-layout | source | Magazine, One Page Love | https://onepagelove.com/tag/magazine | 2026-11-06 |
+| quiet-luxury | example | The Row, clothing and accessories | https://www.therow.com/ | 2026-11-06 |
+| quiet-luxury | example | Quiet Luxury UI Design Style, daisyUI trends | https://trends.daisyui.com/trend/quiet-luxury/ | 2026-11-06 |
+| quiet-luxury | source | What's behind the 'quiet luxury' trend and how long can it last?, Saskia O'Donoghue, Euronews (2023-06-26) | https://www.euronews.com/2023/06/28/whats-behind-the-quiet-luxury-trend-and-how-long-can-it-last | 2026-11-06 |
+| hand-drawn-ui | example | Drawably, hand-drawn UI controls | https://www.drawably.dev/ | 2026-11-06 |
+| hand-drawn-ui | example | Make Garden (digital garden) | https://www.makegarden.uk/ | 2026-11-06 |
+| hand-drawn-ui | source | Hand-Drawn UI Design Style, daisyUI trends | https://trends.daisyui.com/trend/hand-drawn-ui/ | 2026-11-06 |
+| ascii-rendering | source | ASCII Text, React Bits | https://reactbits.dev/text-animations/ascii-text | 2026-11-06 |
+| webgl-image-distortion | example | Liquid Distortion Effects, Codrops demo | https://tympanus.net/Development/LiquidDistortion/ | 2026-11-06 |
+| webgl-image-distortion | example | Hover interaction from 14islands V4, Awwwards element | https://www.awwwards.com/inspiration/hover-interaction-14islands-v4 | 2026-11-06 |
+| webgl-image-distortion | source | Ripple Distortion, React Bits | https://reactbits.dev/animations/ripple-distortion | 2026-11-06 |
+| cybercore | example | NeoY2K (rei-music, Neocities) | https://rei-music.neocities.org/ | 2026-11-06 |
+| cybercore | example | Cybercore UI Design Style, daisyUI trends | https://trends.daisyui.com/trend/cybercore/ | 2026-11-06 |
+| split-screen-layout | example | Jeanda (web agency) | https://jeanda.agency/ | 2026-11-06 |
+| split-screen-layout | source | Centrally divided layout, One Page Love | https://onepagelove.com/tag/centrally-divided-layout | 2026-11-06 |
+| psychedelic | example | RHIANNIN, official website (musician) | https://www.rhiannin.com/ | 2026-11-06 |
+| psychedelic | source | Psychedelic, One Page Love | https://onepagelove.com/tag/psychedelic | 2026-11-06 |
+| glitch-effect | example | Image Glitch Effect, Codrops demo (CSSGlitchEffect) | https://tympanus.net/Tutorials/CSSGlitchEffect/ | 2026-11-06 |
+| magnetic-button | example | 3D Grid Interaction with Content Preview, Codrops demo | https://tympanus.net/Development/3DGridContentPreview/ | 2026-11-06 |
+| kinetic-typography | example | Repetitive Typography Animation, Manoela Ilic, Codrops (2021-10-20) | https://tympanus.net/codrops/2021/10/20/repetitive-typography-animation/ | 2026-11-06 |
+| retro-windows-ui | example | XP.css, Windows XP design system | https://botoxparty.github.io/XP.css/ | 2026-11-06 |
+| particle-effects | source | Vanta.js, animated 3D backgrounds | https://www.vantajs.com/ | 2026-11-06 |
+| webgl-3d-scene | example | Bruno Simon, portfolio | https://bruno-simon.com/ | 2026-11-04 |
+| webgl-3d-scene | example | React Three Fiber examples (pmndrs) | https://r3f.docs.pmnd.rs/getting-started/examples | 2026-11-04 |
+| webgl-3d-scene | source | Khronos Releases Final WebGL 1.0 Specification (Khronos Group press release) | https://www.khronos.org/news/press/khronos-releases-final-webgl-1.0-specification | 2026-11-04 |
+| webgl-3d-scene | source | Vanta.js, animated 3D backgrounds | https://www.vantajs.com/ | 2026-11-06 |
+| aurora-ui | example | Aurora UI - how to create with CSS (Albert Walicki, DEV Community) | https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g | 2026-11-04 |
+| aurora-ui | source | UI/UX Pro Max Skill, styles dataset | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |  |
+| aurora-ui | source | Mesh Gradient / Aurora UI (daisyUI design trends) | https://trends.daisyui.com/trend/mesh-gradient-aurora-ui/ | 2026-11-04 |
+| aurora-ui | source | Vanta.js, animated 3D backgrounds | https://www.vantajs.com/ | 2026-11-06 |

@@ -155,11 +155,16 @@
         "name": "Paper Shaders (GrainGradient)",
         "url": "https://github.com/paper-design/shaders",
         "license": "Apache-2.0"
+      },
+      {
+        "name": "React Bits (Noise, Grainient)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "No library needed: SVG feTurbulence (Baseline widely available) or a small noise image plus CSS blend modes and filters. Chion's article warns that Blink and WebKit render mix-blend-mode slightly differently; a reader comment notes the live filter can hurt performance. For an animated grainy gradient, Paper Shaders' GrainGradient has a noise prop and shapes such as wave, dots, ripple and blob; its MeshGradient also has grain props. The cjimmy/grainy-gradients generator repo has no license file, so link to it only.",
-      "es": "No hace falta librería: feTurbulence de SVG (Baseline, ampliamente disponible) o una imagen pequeña de ruido con modos de fusión y filtros de CSS. El artículo de Chion avisa que Blink y WebKit dibujan mix-blend-mode de forma algo distinta; un comentario señala que el filtro en vivo puede afectar al rendimiento. Para un degradado granulado animado, GrainGradient de Paper Shaders tiene una prop de ruido y formas como wave, dots, ripple y blob; su MeshGradient también tiene props de grano. El repositorio generador cjimmy/grainy-gradients no tiene archivo de licencia, así que solo se enlaza."
+      "en": "No library needed: SVG feTurbulence (Baseline widely available) or a small noise image plus CSS blend modes and filters. Chion's article warns that Blink and WebKit render mix-blend-mode slightly differently; a reader comment notes the live filter can hurt performance. For an animated grainy gradient, Paper Shaders' GrainGradient has a noise prop and shapes such as wave, dots, ripple and blob; its MeshGradient also has grain props. The cjimmy/grainy-gradients generator repo has no license file, so link to it only. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "No hace falta librería: feTurbulence de SVG (Baseline, ampliamente disponible) o una imagen pequeña de ruido con modos de fusión y filtros de CSS. El artículo de Chion avisa que Blink y WebKit dibujan mix-blend-mode de forma algo distinta; un comentario señala que el filtro en vivo puede afectar al rendimiento. Para un degradado granulado animado, GrainGradient de Paper Shaders tiene una prop de ruido y formas como wave, dots, ripple y blob; su MeshGradient también tiene props de grano. El repositorio generador cjimmy/grainy-gradients no tiene archivo de licencia, así que solo se enlaza. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

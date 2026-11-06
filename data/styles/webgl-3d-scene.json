@@ -161,11 +161,16 @@
         "name": "drei (@react-three/drei)",
         "url": "https://github.com/pmndrs/drei",
         "license": "MIT"
+      },
+      {
+        "name": "Vanta.js (WAVES, GLOBE, RINGS, HALO)",
+        "url": "https://github.com/tengbao/vanta",
+        "license": "MIT"
       }
     ],
     "notes": {
-      "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Each canvas holds a GPU context, so keep one or two per page and always provide a static fallback.",
-      "es": "three.js es el renderizador base; react-three-fiber expresa la escena como componentes React y drei añade utilidades (controles, cargadores, entornos). R3F v9 necesita React 19, v8 React 18. Cada canvas ocupa un contexto de GPU, así que usa uno o dos por página y ofrece siempre un respaldo estático."
+      "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Each canvas holds a GPU context, so keep one or two per page and always provide a static fallback. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
+      "es": "three.js es el renderizador base; react-three-fiber expresa la escena como componentes React y drei añade utilidades (controles, cargadores, entornos). R3F v9 necesita React 19, v8 React 18. Cada canvas ocupa un contexto de GPU, así que usa uno o dos por página y ofrece siempre un respaldo estático. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
     }
   },
   "ratings": {
@@ -249,6 +254,16 @@
       "url": "https://www.khronos.org/news/press/khronos-releases-final-webgl-1.0-specification",
       "type": "docs",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Vanta.js, animated 3D backgrounds",
+      "url": "https://www.vantajs.com/",
+      "type": "docs",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Effect list and usage caveats read 2026-11-06.",
+        "es": "Lista de efectos y advertencias de uso leídas el 2026-11-06."
+      }
     }
   ],
   "provenance": {
