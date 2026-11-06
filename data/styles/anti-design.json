@@ -1,0 +1,224 @@
+{
+  "slug": "anti-design",
+  "name": {
+    "en": "Anti-design",
+    "es": "Antidiseño"
+  },
+  "aliases": {
+    "en": [
+      "anti design",
+      "antidesign",
+      "ugly design"
+    ],
+    "es": [
+      "anti-diseño",
+      "anti design"
+    ]
+  },
+  "kinds": [
+    "visual-style",
+    "art-movement"
+  ],
+  "tags": [
+    "chaos",
+    "asymmetry",
+    "clashing",
+    "experimental",
+    "rule-breaking",
+    "loud"
+  ],
+  "moods": [
+    "raw",
+    "bold",
+    "playful",
+    "energetic"
+  ],
+  "summary": {
+    "en": "An approach that rejects conventional design rules (grids, symmetry, restraint, harmony) in favour of chaos, asymmetry, clashing type and colour, distortion and noise. On the web it returned as a reaction to templated, polished sites. A wider peer of web brutalism, not its parent.",
+    "es": "Un enfoque que rechaza las reglas convencionales del diseño (retícula, simetría, contención, armonía) a favor del caos, la asimetría, la tipografía y el color en choque, la distorsión y el ruido. En la web volvió como reacción a los sitios pulidos y de plantilla. Es un par más amplio del brutalismo web, no su padre."
+  },
+  "traits": {
+    "en": [
+      "Clashing colours and textures side by side",
+      "Many typefaces, sizes and distortions at once",
+      "Crowded, overlapping or deliberately awkward layout",
+      "Visible borders, boxes and raw default elements",
+      "Humour and provocation over polish"
+    ],
+    "es": [
+      "Colores y texturas que chocan lado a lado",
+      "Muchas tipografías, tamaños y deformaciones a la vez",
+      "Diseño abarrotado, solapado o torpe a propósito",
+      "Bordes, cajas y elementos por defecto visibles y en bruto",
+      "Humor y provocación por encima del acabado"
+    ]
+  },
+  "origin": {
+    "era": "1960s Italian anti-design and radical design; web revival late 2010s to 2020s",
+    "place": "Italy (historical); global web",
+    "year_start": 1960,
+    "notes": {
+      "en": "Built In (2024) says anti-design 'appears to have started sometime in the 1960s' in Italy, mainly in furniture, as a reaction to modernism; year_start 1960 is approximate ('1960s'). Creative Bloq (2025) calls it a philosophy that rejects design rules and embraces chaos, asymmetry and noise. Figma's 2026 trends pair neo-brutalism with 'anti-design'. Relation to brutalism: peer, not parent (coverage.md, answer 5). The two examples come from the Design Styles Showcase anti-design page (no author or license stated) and were opened on 2026-11-05; no source labels them anti-design on their own sites. Spanish 'Antidiseño' is a draft.",
+      "es": "Built In (2024) dice que el antidiseño parece haber empezado en algún momento de los años sesenta en Italia, sobre todo en el mobiliario, como reacción al movimiento moderno; year_start 1960 es aproximado ('años sesenta'). Creative Bloq (2025) lo define como una filosofía que rechaza las reglas del diseño y abraza el caos, la asimetría y el ruido. Las tendencias 2026 de Figma emparejan el neobrutalismo con el 'anti-design'. Relación con el brutalismo: par, no padre (coverage.md, respuesta 5). Los dos ejemplos salen de la página de antidiseño de Design Styles Showcase (sin autor ni licencia declarados) y se abrieron el 2026-11-05; ninguna fuente los etiqueta como antidiseño en sus propios sitios. 'Antidiseño' en español es un borrador."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music, fashion, art and youth brands that want to provoke",
+      "Experimental portfolios and event or campaign microsites"
+    ],
+    "es": [
+      "Marcas de música, moda, arte y públicos jóvenes que quieren provocar",
+      "Portafolios experimentales y micrositios de eventos o campañas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Products where trust, clarity or speed of task matter",
+      "Content that must be accessible to a broad public without care"
+    ],
+    "es": [
+      "Productos donde importan la confianza, la claridad o la rapidez de la tarea",
+      "Contenido que debe ser accesible para un público amplio sin cuidados extra"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Deliberate clashes: saturated reds against teal, pink against acid green, photographic textures behind flat boxes. Keep at least one high-contrast pair for reading.",
+      "es": "Choques deliberados: rojos saturados contra verde azulado, rosa contra verde ácido, texturas fotográficas detrás de cajas planas. Conserva al menos un par de alto contraste para leer."
+    },
+    "swatches": [
+      "#ff1f1f",
+      "#00a3a3",
+      "#ff8fab",
+      "#c6ff00",
+      "#000000",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Mix faces freely: stretched or condensed display type, system defaults, serif and monospace together, with uneven sizes. Body text still needs one plain, readable face.",
+      "es": "Mezcla tipografías sin miedo: letras de exhibición estiradas o condensadas, fuentes por defecto del sistema, serif y monoespaciada juntas, con tamaños desiguales. El texto corrido sigue necesitando una letra sencilla y legible."
+    }
+  },
+  "motion": {
+    "en": "Jarring is allowed (abrupt cuts, marquees, jitter) but avoid flashing and give a reduced-motion path.",
+    "es": "Se permite lo brusco (cortes abruptos, marquesinas, temblores), pero evita los destellos y ofrece una alternativa de movimiento reducido."
+  },
+  "tokens": {
+    "--anti-a": "#ff1f1f",
+    "--anti-b": "#00a3a3",
+    "--anti-border": "3px solid #000",
+    "--anti-rotate": "-2deg"
+  },
+  "css_hints": [
+    "Rotate a few blocks slightly: transform: rotate(var(--anti-rotate));",
+    "Stretch display type: transform: scaleY(1.6); or font-stretch with a variable font",
+    "Mix font-family per element on purpose; keep one readable family for paragraphs",
+    "Use mix-blend-mode and photographic backgrounds behind boxed content with solid fills"
+  ],
+  "checklist": {
+    "en": [
+      "Navigation is findable despite the chaos",
+      "Body text meets 4.5:1 on a solid fill",
+      "Nothing flashes more than three times per second",
+      "Reading order in the DOM is still logical"
+    ],
+    "es": [
+      "La navegación se encuentra pese al caos",
+      "El texto corrido cumple 4.5:1 sobre un relleno sólido",
+      "Nada destella más de tres veces por segundo",
+      "El orden de lectura en el DOM sigue siendo lógico"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain HTML and CSS; the effect is in art direction, not tooling.",
+      "es": "HTML y CSS puros; el efecto está en la dirección de arte, no en las herramientas."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Usually light, but clashing colour, distorted type and motion easily fail WCAG; keep a readable core.",
+      "es": "Suele ser ligero, pero el color en choque, la tipografía deformada y el movimiento incumplen WCAG con facilidad; conserva un núcleo legible."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in an anti-design direction: clashing red and teal over a photographic texture, boxed content blocks with thick black borders at slightly different rotations, a mix of stretched condensed display type, a serif and a monospace at uneven sizes, and a crowded, overlapping layout. Keep paragraphs in one plain face on solid fills with 4.5:1 contrast, keep navigation obvious, and avoid any flashing.",
+    "es": "Rediseña esta página con dirección de antidiseño: rojo y verde azulado en choque sobre una textura fotográfica, bloques de contenido en cajas con bordes negros gruesos y rotaciones ligeramente distintas, una mezcla de letra de exhibición condensada y estirada, una serif y una monoespaciada a tamaños desiguales, y un diseño abarrotado y solapado. Deja los párrafos en una sola letra sencilla sobre rellenos sólidos con contraste de 4.5:1, mantén la navegación evidente y evita cualquier destello."
+  },
+  "examples": [
+    {
+      "title": "Weather Is Happening (Boston weather site)",
+      "url": "https://weatherishappening.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: red text and boxes over a teal water texture, crowded boxed widgets, mixed type and a hurricane-logo header. Strong match for the style.",
+        "es": "Abierto el 2026-11-05: texto y cajas rojas sobre una textura de agua verde azulada, widgets en cajas abarrotadas, tipografía mezclada y una cabecera con logotipo de huracán. Encaja claramente con el estilo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Superthing Coffee",
+      "url": "https://superthingcoffee.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: huge, vertically stretched condensed wordmark over a flat pink ground with a wavy shape; a partial match (loud type, little chaos elsewhere). A newsletter pop-up covers part of the page.",
+        "es": "Abierto el 2026-11-05: un enorme logotipo condensado y estirado en vertical sobre un fondo rosa plano con una forma ondulada; coincide en parte (tipografía estridente, poco caos en lo demás). Una ventana emergente de boletín tapa parte de la página."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "brutalism",
+    "neubrutalism",
+    "maximalism-web",
+    "web-1-0-geocities",
+    "collage",
+    "broken-grid-layout"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Anti-Design Is Intentionally Loud and Messy, Ellen Glover, updated by Matthew Urwin, Built In (2024-03-13)",
+      "url": "https://builtin.com/articles/anti-design",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "What is anti-design, the rising trend that tears up the rule book?, Joe Foley, Creative Bloq (2025-05-02)",
+      "url": "https://www.creativebloq.com/design/graphic-design/what-is-anti-design-the-trend-that-tears-up-the-rule-book",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Top Web design trends for 2026, Figma resource library",
+      "url": "https://www.figma.com/resource-library/web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Anti-Design, Design Styles Showcase",
+      "url": "https://design-styles.enlighten-media.net/pages/anti-design/",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Where both examples were found (2026-11-05); no author or license stated.",
+        "es": "Donde se encontraron los dos ejemplos (2026-11-05); sin autor ni licencia declarados."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

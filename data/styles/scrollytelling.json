@@ -1,0 +1,237 @@
+{
+  "slug": "scrollytelling",
+  "name": {
+    "en": "Scrollytelling",
+    "es": "Scrollytelling"
+  },
+  "aliases": {
+    "en": [
+      "scroll-driven storytelling",
+      "scrolly",
+      "sticky graphic story"
+    ],
+    "es": [
+      "narrativa con scroll",
+      "relato guiado por el scroll"
+    ]
+  },
+  "kinds": [
+    "layout-pattern",
+    "interaction"
+  ],
+  "tags": [
+    "storytelling",
+    "editorial",
+    "data-visualization",
+    "long-form",
+    "sticky",
+    "scroll"
+  ],
+  "moods": [
+    "serious",
+    "calm",
+    "technical"
+  ],
+  "summary": {
+    "en": "A long-form story in which scrolling drives the narrative: a graphic, map or media panel stays pinned while text steps scroll past and each step changes what the panel shows.",
+    "es": "Un relato largo en el que el scroll conduce la narración: un gráfico, mapa o panel de medios queda fijo mientras los pasos de texto avanzan, y cada paso cambia lo que muestra el panel."
+  },
+  "traits": {
+    "en": [
+      "A sticky graphic beside or behind a column of text steps",
+      "Each step triggers a change: a highlighted data point, a zoom, a new layer",
+      "Full-bleed media sections between reading passages",
+      "Reading order and visual order stay in sync",
+      "Progress follows the reader's own scroll pace"
+    ],
+    "es": [
+      "Un gráfico fijo (sticky) junto a o detrás de una columna de pasos de texto",
+      "Cada paso dispara un cambio: un dato resaltado, un zoom, una capa nueva",
+      "Secciones de medios a sangre entre pasajes de lectura",
+      "El orden de lectura y el orden visual van sincronizados",
+      "El avance sigue el ritmo de scroll del propio lector"
+    ]
+  },
+  "origin": {
+    "era": "2010s digital long-form journalism",
+    "place": "United States (newsrooms)",
+    "year_start": 2012,
+    "notes": {
+      "en": "year_start 2012 is the date of The New York Times' Snow Fall (John Branch), which Nightingale (Bill Shander, 2020) credits with popularising the form, not with coining the word; Nightingale says only that by 2015 the term was in wide use, and the coiner is unknown. Mike Bostock's 'How To Scroll' (2014) is an early practitioner essay; Robert Kosara's 'The Scrollytelling Scourge' (2016) is an early critique. Spanish: Cyberclick keeps 'scrollytelling' untranslated, which matches the naming policy (coverage.md, answer 6). The Spanish aliases are drafts.",
+      "es": "year_start 2012 es la fecha de Snow Fall, de The New York Times (John Branch), que Nightingale (Bill Shander, 2020) señala como la pieza que popularizó la forma, no como la que acuñó la palabra; Nightingale solo dice que hacia 2015 el término ya se usaba mucho, y se desconoce quién lo acuñó. 'How To Scroll' de Mike Bostock (2014) es un ensayo temprano de práctica; 'The Scrollytelling Scourge' de Robert Kosara (2016) es una crítica temprana. Español: Cyberclick deja 'scrollytelling' sin traducir, lo que coincide con la política de nombres (coverage.md, respuesta 6). Los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Data journalism and explainers where a chart changes as the argument unfolds",
+      "Reports, annual reviews and case studies with a clear sequence",
+      "Maps or diagrams that need to be revealed one layer at a time"
+    ],
+    "es": [
+      "Periodismo de datos y piezas explicativas donde un gráfico cambia a medida que avanza el argumento",
+      "Informes, memorias anuales y casos de estudio con una secuencia clara",
+      "Mapas o diagramas que conviene revelar capa a capa"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Reference content people scan or search rather than read in order",
+      "Task-focused pages (checkout, forms, dashboards)",
+      "When the steps cannot also be read as plain text without the graphic"
+    ],
+    "es": [
+      "Contenido de consulta que se recorre o busca en lugar de leerse en orden",
+      "Páginas centradas en una tarea (pago, formularios, paneles)",
+      "Cuando los pasos no se pueden leer también como texto plano sin el gráfico"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Driven by the content, not the style: a quiet neutral reading ground with one or two accent colours reserved for the data being highlighted at each step.",
+      "es": "La marca el contenido, no el estilo: un fondo de lectura neutro y tranquilo con uno o dos colores de acento reservados para el dato que se resalta en cada paso."
+    },
+    "swatches": []
+  },
+  "typography": {
+    "guidance": {
+      "en": "Editorial serif or sans for long reading at a comfortable measure (60 to 75 characters); step boxes in a slightly smaller size with solid backgrounds so they stay legible over the graphic.",
+      "es": "Serif o sans editorial para lectura larga con una medida cómoda (60 a 75 caracteres); las cajas de cada paso en un cuerpo algo menor y con fondo sólido para que se lean sobre el gráfico."
+    }
+  },
+  "motion": {
+    "en": "Transitions in the pinned graphic are triggered when a step crosses a threshold (IntersectionObserver), not tied pixel by pixel to scroll. Under prefers-reduced-motion, swap states without animation.",
+    "es": "Las transiciones del gráfico fijo se disparan cuando un paso cruza un umbral (IntersectionObserver), no van ligadas píxel a píxel al scroll. Con prefers-reduced-motion, cambia de estado sin animación."
+  },
+  "tokens": {
+    "--scrolly-graphic-width": "60%",
+    "--scrolly-step-gap": "80vh",
+    "--scrolly-step-bg": "rgba(255, 255, 255, 0.92)",
+    "--scrolly-accent": "#d1495b"
+  },
+  "css_hints": [
+    ".graphic { position: sticky; top: 0; height: 100vh; }",
+    ".step { margin-block: var(--scrolly-step-gap); background: var(--scrolly-step-bg); }",
+    "Use IntersectionObserver (or Scrollama) to set data-step on the graphic; style each state from CSS",
+    "Stack graphic and steps in one column on narrow screens; keep the sticky graphic behind the steps"
+  ],
+  "checklist": {
+    "en": [
+      "Every step's text makes sense on its own, without the graphic",
+      "The pinned graphic never covers the step text on mobile",
+      "Keyboard and screen-reader users get the same content in the same order",
+      "State changes respect prefers-reduced-motion"
+    ],
+    "es": [
+      "El texto de cada paso se entiende por sí solo, sin el gráfico",
+      "El gráfico fijo nunca tapa el texto de los pasos en móvil",
+      "Quien usa teclado o lector de pantalla recibe el mismo contenido en el mismo orden",
+      "Los cambios de estado respetan prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Scrollama (Russell Samora)",
+        "url": "https://github.com/russellsamora/scrollama",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Pure CSS covers the sticky layout; step detection needs IntersectionObserver or a small library such as Scrollama ('Scrollytelling with IntersectionObserver', MIT, repo created 2017-10-20). Scroll-driven animations (see scroll-driven-animation) can drive continuous effects but are not required.",
+      "es": "CSS puro resuelve la maquetación sticky; detectar los pasos requiere IntersectionObserver o una librería pequeña como Scrollama ('Scrollytelling with IntersectionObserver', MIT, repositorio creado el 2017-10-20). Las animaciones guiadas por el scroll (ver scroll-driven-animation) pueden mover efectos continuos, pero no son necesarias."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Cheap when steps only toggle states; heavy when every step loads video or WebGL. Kosara's critique applies: forcing scroll to reveal content can frustrate readers, so keep the text readable without the effects.",
+      "es": "Es barato cuando los pasos solo alternan estados; pesado cuando cada paso carga vídeo o WebGL. La crítica de Kosara se aplica: obligar a hacer scroll para revelar contenido puede frustrar, así que el texto debe leerse sin los efectos."
+    }
+  },
+  "prompt": {
+    "en": "Build this page as a scrollytelling story. Pin a chart in a sticky panel on the right (60% width, full viewport height) and scroll a column of short text steps past it on the left. When each step reaches the middle of the viewport, update the chart state (highlight, zoom or add a layer) with a short transition. On mobile, put the chart behind the steps and give each step a solid card background. Every step must read on its own, and state changes must be instant under prefers-reduced-motion.",
+    "es": "Construye esta página como un relato de scrollytelling. Fija un gráfico en un panel sticky a la derecha (60% de ancho, alto de pantalla completo) y haz pasar a su izquierda una columna de pasos de texto cortos. Cuando cada paso llegue al centro de la pantalla, actualiza el estado del gráfico (resaltar, hacer zoom o añadir una capa) con una transición corta. En móvil, pon el gráfico detrás de los pasos y dale a cada paso una tarjeta de fondo sólido. Cada paso debe leerse por sí solo, y los cambios de estado deben ser instantáneos con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Snow Fall: The Avalanche at Tunnel Creek, The New York Times (2012)",
+      "url": "https://www.nytimes.com/projects/2012/snow-fall/index.html",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: still live, with chapter navigation, full-bleed media and long-form text. It is the historical reference for the form; its media sections were not inspected step by step.",
+        "es": "Abierto el 2026-11-05: sigue en línea, con navegación por capítulos, medios a sangre y texto largo. Es la referencia histórica de la forma; sus secciones multimedia no se revisaron paso a paso."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Scrollama sticky-side demo (Russell Samora)",
+      "url": "https://russellsamora.github.io/scrollama/sticky-side/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: minimal demo of the pattern, a sticky panel whose number changes as text steps scroll past. A teaching demo, not a production story.",
+        "es": "Abierto el 2026-11-05: demo mínima del patrón, un panel fijo cuyo número cambia al pasar los pasos de texto. Es una demo didáctica, no un relato en producción."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "scroll-driven-animation",
+    "parallax-scrolling",
+    "kinetic-typography"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "The Past, Present, and Future of Scrollytelling, Bill Shander, Nightingale (2020-08-25)",
+      "url": "https://nightingaledvs.com/the-past-present-and-future-of-scrollytelling/",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Opened in Phase A; source for Snow Fall's role and the 2015 wide use of the term.",
+        "es": "Abierto en la fase A; fuente del papel de Snow Fall y del uso extendido del término hacia 2015."
+      }
+    },
+    {
+      "title": "How To Scroll, Mike Bostock (2014-11-03)",
+      "url": "https://bost.ocks.org/mike/scroll/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "The Scrollytelling Scourge, Robert Kosara, eagereyes (2016-05-25)",
+      "url": "https://eagereyes.org/blog/2016/the-scrollytelling-scourge",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Scrollytelling: qué es y cómo ayuda a visualizar el contenido, Cyberclick",
+      "url": "https://www.cyberclick.es/numerical-blog/scrollytelling-que-es-y-como-ayuda-a-visualizar-el-contenido",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for keeping the English term in Spanish.",
+        "es": "Fuente para mantener el término inglés en español."
+      }
+    },
+    {
+      "title": "russellsamora/scrollama (GitHub)",
+      "url": "https://github.com/russellsamora/scrollama",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,181 @@
+{
+  "slug": "split-screen-layout",
+  "name": {
+    "en": "Split-screen layout",
+    "es": "Pantalla dividida"
+  },
+  "aliases": {
+    "en": [
+      "split screen",
+      "vertical split-screen",
+      "two-panel layout"
+    ],
+    "es": [
+      "diseño de pantalla dividida",
+      "diseño a dos paneles"
+    ]
+  },
+  "kinds": [
+    "layout-pattern"
+  ],
+  "tags": [
+    "hero",
+    "landing-page",
+    "two-column",
+    "full-viewport",
+    "responsive"
+  ],
+  "moods": [
+    "bold",
+    "elegant"
+  ],
+  "summary": {
+    "en": "The viewport is divided into two vertical panels side by side, each carrying its own content (an image, a message, a call to action), so two things get equal or deliberately unequal weight. The panels stack on small screens.",
+    "es": "La pantalla se divide en dos paneles verticales lado a lado, cada uno con su propio contenido (una imagen, un mensaje, una llamada a la acción), para dar a dos cosas el mismo peso o un peso desigual a propósito. En pantallas pequeñas los paneles se apilan."
+  },
+  "traits": {
+    "en": [
+      "Two full-height panels, usually 50/50 or about 40/60",
+      "Strong contrast between the halves (image against text, dark against light)",
+      "One panel may stay fixed while the other scrolls",
+      "Each half has one clear job"
+    ],
+    "es": [
+      "Dos paneles a toda altura, normalmente 50/50 o cerca de 40/60",
+      "Fuerte contraste entre las mitades (imagen frente a texto, oscuro frente a claro)",
+      "Un panel puede quedar fijo mientras el otro hace scroll",
+      "Cada mitad tiene una sola función clara"
+    ]
+  },
+  "origin": {
+    "era": "2010s landing-page pattern",
+    "notes": {
+      "en": "No source opened gives an origin year, so year_start is empty. Nick Babich (2017) describes it as a best practice for presenting two equal choices; htmlBurger collects examples. Only one live example was confirmed (stoutcollective.com); three other census candidates failed in Phase A. Spanish name and aliases are drafts.",
+      "es": "Ninguna fuente abierta da un año de origen, así que year_start queda vacío. Nick Babich (2017) lo describe como buena práctica para presentar dos opciones del mismo peso; htmlBurger recoge ejemplos. Solo se confirmó un ejemplo vivo (stoutcollective.com); otros tres candidatos del censo fallaron en la fase A. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Two audiences or two offers that deserve equal weight",
+      "A hero pairing a strong photo with a short message",
+      "Portfolio or studio sites that want an editorial, poster-like opening"
+    ],
+    "es": [
+      "Dos públicos u ofertas que merecen el mismo peso",
+      "Un hero que combina una foto potente con un mensaje corto",
+      "Sitios de portafolio o estudio que buscan una apertura editorial, tipo cartel"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Long reading content that needs a single comfortable column",
+      "More than two primary messages",
+      "When the image half adds nothing on mobile, where it just pushes content down"
+    ],
+    "es": [
+      "Contenido de lectura larga que necesita una sola columna cómoda",
+      "Más de dos mensajes principales",
+      "Cuando la mitad de imagen no aporta nada en móvil, donde solo empuja el contenido hacia abajo"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Contrast the halves: a full-bleed photo against a flat light or dark panel, or two flat brand colours. Keep text on the flat side.",
+      "es": "Contrasta las mitades: una foto a sangre frente a un panel plano claro u oscuro, o dos colores de marca planos. El texto, en el lado plano."
+    },
+    "swatches": []
+  },
+  "typography": {
+    "guidance": {
+      "en": "A confident display heading and a short paragraph in the text panel; keep line length comfortable even though the panel is wide.",
+      "es": "Un titular de exhibición seguro y un párrafo corto en el panel de texto; mantén una longitud de línea cómoda aunque el panel sea ancho."
+    }
+  },
+  "motion": {
+    "en": "Optional: the text half scrolls while the image half stays pinned, or panels slide in on load. Disable non-essential motion under prefers-reduced-motion.",
+    "es": "Opcional: la mitad de texto hace scroll mientras la de imagen queda fija, o los paneles entran deslizándose al cargar. Desactiva el movimiento no esencial con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--split-ratio": "1fr 1fr",
+    "--split-breakpoint": "48rem",
+    "--split-padding": "clamp(1.5rem, 5vw, 5rem)"
+  },
+  "css_hints": [
+    ".split { display: grid; grid-template-columns: var(--split-ratio); min-height: 100svh; }",
+    "@media (max-width: 48rem) { .split { grid-template-columns: 1fr; } }",
+    ".split__media { position: sticky; top: 0; height: 100svh; } /* pinned half */",
+    ".split__media img { width: 100%; height: 100%; object-fit: cover; }"
+  ],
+  "checklist": {
+    "en": [
+      "Panels stack in a sensible order on small screens",
+      "Text never sits on the busy part of a photo",
+      "Each panel has one heading and at most one main action",
+      "Uses svh/dvh so mobile browser bars do not cut the panels"
+    ],
+    "es": [
+      "Los paneles se apilan en un orden lógico en pantallas pequeñas",
+      "El texto nunca queda sobre la parte cargada de una foto",
+      "Cada panel tiene un titular y como mucho una acción principal",
+      "Usa svh/dvh para que las barras del navegador móvil no corten los paneles"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS Grid or Flexbox; no library needed.",
+      "es": "CSS Grid o Flexbox puros; no hace falta librería."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "No runtime cost. Main risks are text over images and a poor stacking order on mobile.",
+      "es": "Sin coste en ejecución. Los riesgos principales son texto sobre imágenes y un mal orden al apilar en móvil."
+    }
+  },
+  "prompt": {
+    "en": "Build the hero as a split screen: two full-height panels side by side (50/50), a full-bleed photo with object-fit: cover on the left and a flat off-white text panel on the right with one display heading, one short paragraph and one button. Below 48rem, stack the panels with the text first. Keep text off the photo and use 100svh for height.",
+    "es": "Construye el hero como pantalla dividida: dos paneles a toda altura lado a lado (50/50), una foto a sangre con object-fit: cover a la izquierda y un panel de texto plano color hueso a la derecha con un titular de exhibición, un párrafo corto y un botón. Por debajo de 48rem, apila los paneles con el texto primero. No pongas texto sobre la foto y usa 100svh para la altura."
+  },
+  "examples": [
+    {
+      "title": "Stout Collective (brand studio for breweries)",
+      "url": "https://stoutcollective.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: home page split into a narrow white text panel on the left and a large product photo panel on the right. Only live example confirmed so far.",
+        "es": "Abierto el 2026-11-05: la portada se divide en un panel blanco estrecho de texto a la izquierda y un gran panel de foto de producto a la derecha. Es el único ejemplo vivo confirmado por ahora."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "minimalism-swiss",
+    "broken-grid-layout"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Best Practices for Split Screen Design, Nick Babich (2017-02-25)",
+      "url": "https://babich.biz/blog/best-practices-for-split-screen-design/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "14 Dynamic Vertical Split Screen Websites, htmlBurger",
+      "url": "https://htmlburger.com/blog/vertical-split-screen-websites-examples/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

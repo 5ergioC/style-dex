@@ -5,11 +5,36 @@
     "es": "Constructivismo"
   },
   "aliases": {
-    "en": ["Russian Constructivism", "Soviet Constructivism", "Constructivist design"],
-    "es": ["constructivismo ruso", "diseño constructivista"]
+    "en": [
+      "Russian Constructivism",
+      "Soviet Constructivism",
+      "Constructivist design"
+    ],
+    "es": [
+      "constructivismo ruso",
+      "diseño constructivista"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["bold", "poster", "diagonal", "red-black", "1920s", "avant-garde", "condensed-type", "photomontage", "high-contrast"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "bold",
+    "poster",
+    "diagonal",
+    "red-black",
+    "1920s",
+    "avant-garde",
+    "condensed-type",
+    "photomontage",
+    "high-contrast"
+  ],
+  "moods": [
+    "bold",
+    "energetic",
+    "serious"
+  ],
   "summary": {
     "en": "Constructivism on the web borrows the avant-garde poster: dynamic diagonals, heavy condensed sans-serif capitals, a hard red, black and off-white palette, wedges and bars as structure, and black-and-white photomontage.",
     "es": "El constructivismo en la web toma el cartel de vanguardia: diagonales dinámicas, mayúsculas sans serif condensadas y pesadas, una paleta dura de rojo, negro y blanco roto, cuñas y barras como estructura, y fotomontaje en blanco y negro."
@@ -37,7 +62,8 @@
     "place": "Russia",
     "year_start": 1915,
     "notes": {
-      "en": "Tate: founded by Vladimir Tatlin and Alexander Rodchenko in Russia around 1915; year_start 1915 is that approximate date. RAE: an avant-garde movement that arose in Russia after the First World War. 'Russian Constructivism' is the name practitioners usually use. The visual vocabulary used on the web comes mainly from its posters and graphic design; its political context should be handled with care in branding."
+      "en": "Tate: founded by Vladimir Tatlin and Alexander Rodchenko in Russia around 1915; year_start 1915 is that approximate date. RAE: an avant-garde movement that arose in Russia after the First World War. 'Russian Constructivism' is the name practitioners usually use. The visual vocabulary used on the web comes mainly from its posters and graphic design; its political context should be handled with care in branding.",
+      "es": "Tate: fundado por Vladímir Tatlin y Aleksandr Ródchenko en Rusia hacia 1915; year_start 1915 es esa fecha aproximada. RAE: movimiento de vanguardia surgido en Rusia tras la Primera Guerra Mundial. 'Constructivismo ruso' es el nombre que suelen usar los profesionales. El vocabulario visual que se usa en la web viene sobre todo de sus carteles y su diseño gráfico; su contexto político debe tratarse con cuidado en el branding."
     }
   },
   "use_when": {
@@ -71,7 +97,12 @@
       "en": "Red and black carry almost all of the colour, on off-white or kraft-paper cream. Photographs go black-and-white or red duotone. No other hues.",
       "es": "El rojo y el negro llevan casi todo el color, sobre blanco roto o crema de papel kraft. Las fotos van en blanco y negro o en duotono rojo. Ningún otro tono."
     },
-    "swatches": ["#F1E9DA", "#111111", "#D52B1E", "#8C1C13"]
+    "swatches": [
+      "#F1E9DA",
+      "#111111",
+      "#D52B1E",
+      "#8C1C13"
+    ]
   },
   "typography": {
     "guidance": {
@@ -128,7 +159,10 @@
     "complexity": "medium",
     "performance": "excellent",
     "accessibility": "needs-care",
-    "notes": "Black on red and red on black are low-contrast pairs; use off-white text on red or black. Rotated, condensed, all-caps text is harder to read: keep it to short headlines and do not rotate interactive elements."
+    "notes": {
+      "en": "Black on red and red on black are low-contrast pairs; use off-white text on red or black. Rotated, condensed, all-caps text is harder to read: keep it to short headlines and do not rotate interactive elements.",
+      "es": "Negro sobre rojo y rojo sobre negro son pares de bajo contraste; usa texto blanco roto sobre rojo o negro. El texto girado, condensado y en mayúsculas es más difícil de leer: resérvalo para titulares cortos y no gires elementos interactivos."
+    }
   },
   "prompt": {
     "en": "Design this page in a Russian Constructivist poster style. Use only red, black and an off-white paper tone. Build the composition on strong diagonals: tilt the main headline, thick bars and a red wedge about 10 to 15 degrees against the grid, while body text stays horizontal. Set headlines in a heavy condensed sans-serif in capitals at very large sizes with tight leading. Treat photos as black-and-white or red duotone cut-outs. Add circles, bars and arrows as structural elements. Keep it bold but readable: AA contrast, no rotated buttons, no horizontal scroll on mobile, and respect prefers-reduced-motion.",
@@ -139,7 +173,10 @@
       "title": "Online museum of constructivism (Svetlana Fochenkova, Behance)",
       "url": "https://www.behance.net/gallery/147414847/Online-museum-of-constructivism",
       "type": "site",
-      "note": "Concept, not production: a Behance UI/UX case study (published 4 Jul 2022) with no live link. The mock-up shows the style clearly: huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), red blocks on off-white paper, thin rules and a quote panel. Marked 'All Rights Reserved'.",
+      "note": {
+        "en": "Concept, not production: a Behance UI/UX case study (published 4 Jul 2022) with no live link. The mock-up shows the style clearly: huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), red blocks on off-white paper, thin rules and a quote panel. Marked 'All Rights Reserved'. Re-checked 2026-11-04 in a browser (curl gets 403 from bot protection): still live, mock-up still shows the style.",
+        "es": "Concepto, no producción: un caso de estudio UI/UX en Behance (publicado el 4 de julio de 2022) sin enlace en vivo. La maqueta muestra el estilo con claridad: enormes mayúsculas geométricas negras ('МУЗЕЙ КОНСТРУКТИВИЗМА'), bloques rojos sobre papel blanco roto, filetes finos y un panel de cita. Marcado 'All Rights Reserved'. Revisado de nuevo el 2026-11-04 en un navegador (curl recibe 403 por protección antibots): sigue en línea y la maqueta sigue mostrando el estilo."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -147,12 +184,19 @@
       "title": "daisyUI UI trends: Constructivism admin demo ('Assembly Office')",
       "url": "https://trends.daisyui.com/constructivism/admin/demo/",
       "type": "site",
-      "note": "Demo, not production. Dashboard on kraft-paper cream with a black sidebar, heavy condensed capitals ('BUILD THE NEXT SHIFT.'), a red primary button and black-and-white industrial photo. No diagonals in the first screen. No open license shown on the trends site.",
+      "note": {
+        "en": "Demo, not production. Dashboard on kraft-paper cream with a black sidebar, heavy condensed capitals ('BUILD THE NEXT SHIFT.'), a red primary button and black-and-white industrial photo. No diagonals in the first screen. No open license shown on the trends site.",
+        "es": "Demo, no producción. Panel sobre crema de papel kraft con barra lateral negra, mayúsculas condensadas pesadas ('BUILD THE NEXT SHIFT.'), un botón principal rojo y una foto industrial en blanco y negro. Sin diagonales en la primera pantalla. El sitio de tendencias no muestra licencia abierta."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["bauhaus", "de-stijl", "brutalism"],
+  "related": [
+    "bauhaus",
+    "de-stijl",
+    "brutalism"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -178,14 +222,20 @@
       "url": "https://www.awwwards.com/sites/webvr-site-for-the-white-tower",
       "type": "other",
       "accessed_at": "2026-11-04",
-      "note": "About constructivist architecture; the live site wtower.ru rendered almost unstyled in Phase A, so it is not an example."
+      "note": {
+        "en": "About constructivist architecture; the live site wtower.ru rendered almost unstyled in Phase A, so it is not an example.",
+        "es": "Sobre arquitectura constructivista; el sitio wtower.ru se mostró casi sin estilos en la fase A, así que no es un ejemplo."
+      }
     },
     {
       "title": "Movimientos artísticos del siglo XX (Cultura Genial)",
       "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'constructivismo'."
+      "note": {
+        "en": "Spanish usage: 'constructivismo'.",
+        "es": "Uso en español: 'constructivismo'."
+      }
     }
   ],
   "provenance": {

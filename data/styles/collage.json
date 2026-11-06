@@ -1,0 +1,229 @@
+{
+  "slug": "collage",
+  "name": {
+    "en": "Collage",
+    "es": "Collage digital"
+  },
+  "aliases": {
+    "en": [
+      "cut-paper",
+      "papier collé",
+      "digital collage",
+      "mixed media",
+      "cut and paste"
+    ],
+    "es": [
+      "collage",
+      "papier collé",
+      "técnica mixta"
+    ]
+  },
+  "kinds": [
+    "technique",
+    "visual-style"
+  ],
+  "tags": [
+    "layers",
+    "cut-out",
+    "paper",
+    "texture",
+    "editorial",
+    "handmade",
+    "scans"
+  ],
+  "moods": [
+    "playful",
+    "raw",
+    "warm",
+    "energetic"
+  ],
+  "summary": {
+    "en": "In web UI: layered cut-out photos, torn paper edges, tape and scanned textures, hand-drawn marks and type at clashing scales, placed off-grid around a clear focal cut-out, so the page feels assembled by hand.",
+    "es": "En interfaces web: fotos recortadas en capas, bordes de papel rasgado, cinta adhesiva y texturas escaneadas, trazos a mano y tipografía a escalas que chocan, colocados fuera de retícula alrededor de un recorte focal claro, para que la página parezca montada a mano."
+  },
+  "traits": {
+    "en": [
+      "Cut-out images with paper edges and drop shadows",
+      "Overlapping fragments at slight rotations",
+      "Scans of paper, tape, stamps and handwriting",
+      "Mixed type sizes and faces, like cut letters",
+      "One clear focal cut-out holds the composition"
+    ],
+    "es": [
+      "Imágenes recortadas con bordes de papel y sombras",
+      "Fragmentos solapados con leves rotaciones",
+      "Escaneos de papel, cinta, sellos y escritura a mano",
+      "Tamaños y tipografías mezclados, como letras recortadas",
+      "Un recorte focal claro sostiene la composición"
+    ]
+  },
+  "origin": {
+    "era": "About 1912, Paris (Cubism); web revival in the 2020s",
+    "place": "Paris",
+    "year_start": 1912,
+    "notes": {
+      "en": "Tate: 'collage' derives from the French 'papiers collés' (pasted papers). year_start 1912 (Picasso and Braque) comes from daisyUI; the Tate page opened did not give the year, so the date rests on a secondary source. Figma's 2026 trends list collage. SEATED (Awwwards Honorable Mention) is described there as a website built using collage, hand-drawn elements and typography; the live site URL was not found, so the Awwwards page is the example. Replaces surrealism in batch 2. Spanish: the Museo Thyssen uses 'collage'; name.es 'Collage digital' adds 'digital' to separate the web style from the art technique and is a draft (plain 'collage' is kept as the first alias).",
+      "es": "Tate: 'collage' viene del francés 'papiers collés' (papeles pegados). year_start 1912 (Picasso y Braque) viene de daisyUI; la página de Tate que se abrió no daba el año, así que la fecha se apoya en una fuente secundaria. Las tendencias 2026 de Figma incluyen el collage. SEATED (mención de honor de Awwwards) se describe allí como un sitio construido con collage, elementos dibujados a mano y tipografía; no se encontró la URL del sitio en vivo, así que el ejemplo es la página de Awwwards. Sustituye al surrealismo en la tanda 2. Español: el Museo Thyssen usa 'collage'; name.es 'Collage digital' añade 'digital' para separar el estilo web de la técnica artística y es un borrador ('collage' a secas se mantiene como primer alias)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Creative agencies, food and culture brands, zines and editorial features",
+      "Campaigns that want a handmade, tactile feel"
+    ],
+    "es": [
+      "Agencias creativas, marcas de comida y cultura, fanzines y reportajes editoriales",
+      "Campañas que buscan un aire hecho a mano y táctil"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Clean product UI and dense data",
+      "When cut-outs and textures cover the text people need"
+    ],
+    "es": [
+      "Interfaces de producto limpias y datos densos",
+      "Cuando los recortes y las texturas tapan el texto que se necesita"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Paper tones (kraft, newsprint, off-white) as the base, black ink, one or two saturated accents; colour comes mostly from the photos.",
+      "es": "Tonos de papel (kraft, papel de periódico, blanco roto) como base, tinta negra y uno o dos acentos saturados; el color sale sobre todo de las fotos."
+    },
+    "swatches": [
+      "#efe9dc",
+      "#c8a97e",
+      "#1a1a1a",
+      "#e63946",
+      "#2a9d8f"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Mix a bold grotesque, a typewriter face and hand-drawn lettering for headings and labels; keep body text in one plain face on a paper patch.",
+      "es": "Mezcla una grotesca gruesa, una letra de máquina de escribir y rotulación a mano para titulares y etiquetas; deja el texto corrido en una sola letra sencilla sobre un trozo de papel."
+    }
+  },
+  "motion": {
+    "en": "Small: pieces that settle with a slight rotation on load, or parallax between layers. Static under prefers-reduced-motion.",
+    "es": "Poco: piezas que se asientan con una ligera rotación al cargar, o parallax entre capas. Estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--collage-paper": "#efe9dc",
+    "--collage-ink": "#1a1a1a",
+    "--collage-shadow": "2px 4px 8px rgba(0,0,0,0.25)",
+    "--collage-tilt": "-3deg"
+  },
+  "css_hints": [
+    ".cutout { filter: drop-shadow(var(--collage-shadow)); transform: rotate(var(--collage-tilt)); } /* on transparent PNG or WebP cut-outs */",
+    "Torn edge: mask-image: url(torn-edge.svg); or clip-path: polygon() with irregular points",
+    ".tape { background: rgba(255,255,240,.6); transform: rotate(8deg); } /* translucent tape strip */",
+    "Use CSS grid with overlapping areas and z-index instead of absolute positioning"
+  ],
+  "checklist": {
+    "en": [
+      "All images are original or licensed for reuse",
+      "Text is real text, not baked into images",
+      "Body text on a solid paper patch at 4.5:1",
+      "Mobile view simplifies layers"
+    ],
+    "es": [
+      "Todas las imágenes son originales o tienen licencia para reutilizarse",
+      "El texto es texto real, no está dentro de imágenes",
+      "El texto corrido va sobre un trozo de papel sólido a 4.5:1",
+      "La vista móvil simplifica las capas"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS grid overlap, masks, drop-shadow filters and transparent images; asset weight is the main cost.",
+      "es": "Solape con CSS grid, máscaras, filtros drop-shadow e imágenes transparentes; el peso de los recursos es el coste principal."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Many transparent images weigh more. Text over textures and rotated text hurt legibility.",
+      "es": "Muchas imágenes transparentes pesan más. El texto sobre texturas y el texto girado dificultan la lectura."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a digital collage: a newsprint paper background, cut-out photos with drop shadows at slight rotations, torn-paper edges made with SVG masks, translucent tape strips, and headings mixing a bold grotesque, a typewriter face and hand lettering. Overlap pieces with CSS grid around one clear focal cut-out. Keep body text as real text on solid paper patches at 4.5:1 contrast, use only original or licensed images, and simplify the layers on mobile.",
+    "es": "Rediseña esta página como un collage digital: fondo de papel de periódico, fotos recortadas con sombras y leves rotaciones, bordes de papel rasgado hechos con máscaras SVG, tiras de cinta translúcida y titulares que mezclan una grotesca gruesa, una letra de máquina de escribir y rotulación a mano. Solapa las piezas con CSS grid alrededor de un recorte focal claro. Deja el texto corrido como texto real sobre trozos de papel sólidos con contraste de 4.5:1, usa solo imágenes originales o con licencia y simplifica las capas en móvil."
+  },
+  "examples": [
+    {
+      "title": "SEATED, Awwwards Honorable Mention (Valeriia Babichova)",
+      "url": "https://www.awwwards.com/sites/seated",
+      "type": "article",
+      "note": {
+        "en": "Opened 2026-11-05: Awwwards' page for the site, with a screenshot and credits; Awwwards describes it as built with collage, hand-drawn elements and typography. The live site URL was not found.",
+        "es": "Abierto el 2026-11-05: la página de Awwwards del sitio, con captura y créditos; Awwwards lo describe como construido con collage, elementos dibujados a mano y tipografía. No se encontró la URL del sitio en vivo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Collage UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/collage/",
+      "type": "site",
+      "note": {
+        "en": "Catalog page for the style; listed in the census, not reopened on 2026-11-05.",
+        "es": "Página de catálogo del estilo; figura en el censo, no se volvió a abrir el 2026-11-05."
+      },
+      "license": "proprietary"
+    }
+  ],
+  "related": [
+    "anti-design",
+    "maximalism-web",
+    "risograph",
+    "grain-noise-texture",
+    "pop-art"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Collage, Art Term, Tate",
+      "url": "https://www.tate.org.uk/art/art-terms/c/collage",
+      "type": "museum",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Collage UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/collage/",
+      "type": "other",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Secondary source for the 1912 date.",
+        "es": "Fuente secundaria para la fecha de 1912."
+      }
+    },
+    {
+      "title": "Max Ernst, Museo Nacional Thyssen-Bornemisza (es)",
+      "url": "https://www.museothyssen.org/coleccion/artistas/ernst-max",
+      "type": "museum",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for 'collage' in Spanish.",
+        "es": "Fuente de 'collage' en español."
+      }
+    },
+    {
+      "title": "Top Web design trends for 2026, Figma resource library",
+      "url": "https://www.figma.com/resource-library/web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

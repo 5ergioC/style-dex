@@ -5,11 +5,36 @@
     "es": "De Stijl"
   },
   "aliases": {
-    "en": ["Neo-plasticism", "Neoplasticism", "Mondrian style", "Mondrianism"],
-    "es": ["neoplasticismo", "estilo Mondrian"]
+    "en": [
+      "Neo-plasticism",
+      "Neoplasticism",
+      "Mondrian style",
+      "Mondrianism"
+    ],
+    "es": [
+      "neoplasticismo",
+      "estilo Mondrian"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["modernist", "geometric", "primary-colors", "grid", "bold", "1910s", "1920s", "css-grid", "asymmetric"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "modernist",
+    "geometric",
+    "primary-colors",
+    "grid",
+    "bold",
+    "1910s",
+    "1920s",
+    "css-grid",
+    "asymmetric"
+  ],
+  "moods": [
+    "bold",
+    "serious"
+  ],
   "summary": {
     "en": "De Stijl on the web is an asymmetric layout cut only by thick black horizontal and vertical lines into rectangles of white, grey and flat red, yellow and blue. CSS Grid with unequal tracks and black gaps or borders is the natural way to build it.",
     "es": "De Stijl en la web es una composición asimétrica dividida solo por gruesas líneas negras horizontales y verticales en rectángulos blancos, grises y de rojo, amarillo y azul planos. CSS Grid con pistas desiguales y huecos o bordes negros es la forma natural de construirla."
@@ -37,7 +62,8 @@
     "place": "Netherlands",
     "year_start": 1917,
     "notes": {
-      "en": "Tate: founded in 1917 by Piet Mondrian and Theo van Doesburg, originally as a magazine published until 1931; 'De Stijl' means 'style' in Dutch, and Mondrian's term neo-plasticism became the name of the style. RAE defines 'neoplasticismo' as founded by Mondrian 'hacia 1917'. Group and magazine (De Stijl) and theory (neo-plasticism) are not exact synonyms. On the web it overlaps with Bauhaus (primary colours, grid)."
+      "en": "Tate: founded in 1917 by Piet Mondrian and Theo van Doesburg, originally as a magazine published until 1931; 'De Stijl' means 'style' in Dutch, and Mondrian's term neo-plasticism became the name of the style. RAE defines 'neoplasticismo' as founded by Mondrian 'hacia 1917'. Group and magazine (De Stijl) and theory (neo-plasticism) are not exact synonyms. On the web it overlaps with Bauhaus (primary colours, grid).",
+      "es": "Tate: fundado en 1917 por Piet Mondrian y Theo van Doesburg, en origen como una revista publicada hasta 1931; 'De Stijl' significa 'el estilo' en neerlandés, y el término de Mondrian, neoplasticismo, pasó a nombrar el estilo. La RAE define 'neoplasticismo' como fundado por Mondrian 'hacia 1917'. El grupo y la revista (De Stijl) y la teoría (neoplasticismo) no son sinónimos exactos. En la web se solapa con la Bauhaus (colores primarios, retícula)."
     }
   },
   "use_when": {
@@ -71,7 +97,14 @@
       "en": "White and off-white for most cells, black for the rules, and flat red, yellow and blue for two to four blocks. Light grey is allowed as a neutral. Keep colours unmixed and untinted.",
       "es": "Blanco y blanco roto en la mayoría de las celdas, negro para los filetes, y rojo, amarillo y azul planos en dos a cuatro bloques. Se admite gris claro como neutro. Colores sin mezclar ni matizar."
     },
-    "swatches": ["#FFFFFF", "#111111", "#E10600", "#FFD500", "#0047AB", "#DADADA"]
+    "swatches": [
+      "#FFFFFF",
+      "#111111",
+      "#E10600",
+      "#FFD500",
+      "#0047AB",
+      "#DADADA"
+    ]
   },
   "typography": {
     "guidance": {
@@ -131,7 +164,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "aa",
-    "notes": "Flat colours and plain type are easy to keep accessible. White on yellow fails contrast; white on the red is borderline, so check it. Grid order must match reading order."
+    "notes": {
+      "en": "Flat colours and plain type are easy to keep accessible. White on yellow fails contrast; white on the red is borderline, so check it. Grid order must match reading order.",
+      "es": "Los colores planos y la tipografía sencilla facilitan la accesibilidad. El blanco sobre amarillo no cumple el contraste; el blanco sobre el rojo queda al límite, así que compruébalo. El orden de la retícula debe coincidir con el orden de lectura."
+    }
   },
   "prompt": {
     "en": "Lay out this page in the De Stijl (neo-plasticism) style. Build it with CSS Grid using unequal column and row tracks so the cells form an asymmetric composition of rectangles. Separate every cell with thick black horizontal and vertical lines (use a black grid gap or borders). Keep most cells white, and fill two to four cells with flat red, yellow or blue. Use only right angles: no diagonals, curves, shadows, gradients or rounded corners. Set text in a plain, strong sans-serif aligned to the cell edges. On mobile, keep the black lines and stack the cells. Keep text contrast at WCAG AA.",
@@ -142,7 +178,10 @@
       "title": "Stijl, WordPress.com theme by Automattic (demo site)",
       "url": "https://stijldemo.wordpress.com/",
       "type": "site",
-      "note": "Released product theme, shown on its official demo site; the closest to production found. Black frame lines divide an off-white page into a modular grid with flat red, yellow and blue blocks and a heavy sans-serif ('The Geometry of Reading'). It also uses green, which strict De Stijl excludes. Announced on ThemeShaper (https://themeshaper.com/stijl/). License not stated on the theme page [unverified]; WordPress.com is a commercial service.",
+      "note": {
+        "en": "Released product theme, shown on its official demo site; the closest to production found. Black frame lines divide an off-white page into a modular grid with flat red, yellow and blue blocks and a heavy sans-serif ('The Geometry of Reading'). It also uses green, which strict De Stijl excludes. Announced on ThemeShaper (https://themeshaper.com/stijl/). License not stated on the theme page [unverified]; WordPress.com is a commercial service.",
+        "es": "Tema de producto publicado, mostrado en su sitio demo oficial; lo más cercano a producción que se encontró. Filetes negros dividen una página blanco roto en una retícula modular con bloques planos rojos, amarillos y azules y una sans serif pesada ('The Geometry of Reading'). También usa verde, que De Stijl estricto excluye. Anunciado en ThemeShaper (https://themeshaper.com/stijl/). La página del tema no indica licencia [sin verificar]; WordPress.com es un servicio comercial."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -150,12 +189,19 @@
       "title": "CSS Grid Mondrian Challenge (Luanna Falcão)",
       "url": "https://luannafalcao.github.io/mondrian-challenge",
       "type": "site",
-      "note": "Demo, not production. A front-end study that recreates Mondrian's Composition No. III with Red, Blue, Yellow and Black (1929) in HTML and CSS Grid, with a black background showing through as the lines; the page also shows the original painting for comparison. Repo github.com/luannafalcao/mondrian-challenge has no license file (GitHub API, 2026-11-04).",
+      "note": {
+        "en": "Demo, not production. A front-end study that recreates Mondrian's Composition No. III with Red, Blue, Yellow and Black (1929) in HTML and CSS Grid, with a black background showing through as the lines; the page also shows the original painting for comparison. Repo github.com/luannafalcao/mondrian-challenge has no license file (GitHub API, 2026-11-04).",
+        "es": "Demo, no producción. Un ejercicio de front-end que recrea Composición n.º III con rojo, azul, amarillo y negro (1929) de Mondrian en HTML y CSS Grid, con un fondo negro que asoma como las líneas; la página también muestra el cuadro original para comparar. El repositorio github.com/luannafalcao/mondrian-challenge no tiene archivo de licencia (API de GitHub, 2026-11-04)."
+      },
       "license": null,
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["bauhaus", "minimalism-swiss", "constructivism"],
+  "related": [
+    "bauhaus",
+    "minimalism-swiss",
+    "constructivism"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -175,7 +221,10 @@
       "url": "https://themeshaper.com/stijl/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Theme announcement: strict modular grid, high-contrast type, red, blue and yellow accents."
+      "note": {
+        "en": "Theme announcement: strict modular grid, high-contrast type, red, blue and yellow accents.",
+        "es": "Anuncio del tema: retícula modular estricta, tipografía de alto contraste, acentos rojos, azules y amarillos."
+      }
     },
     {
       "title": "Mondrian Art in CSS From 5 Code Artists (Chris Coyier, CSS-Tricks, 2022-01-14)",
@@ -194,7 +243,10 @@
       "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'De Stijl'."
+      "note": {
+        "en": "Spanish usage: 'De Stijl'.",
+        "es": "Uso en español: 'De Stijl'."
+      }
     }
   ],
   "provenance": {

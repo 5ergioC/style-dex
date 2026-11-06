@@ -5,11 +5,32 @@
     "es": "Brutalismo web"
   },
   "aliases": {
-    "en": ["brutalism", "brutalist web design", "brutalist websites"],
-    "es": ["brutalismo", "diseño web brutalista"]
+    "en": [
+      "brutalism",
+      "brutalist web design",
+      "brutalist websites"
+    ],
+    "es": [
+      "brutalismo",
+      "diseño web brutalista"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["raw", "anti-polish", "2010s", "html", "monospace", "experimental", "lightweight"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "raw",
+    "anti-polish",
+    "2010s",
+    "html",
+    "monospace",
+    "experimental",
+    "lightweight"
+  ],
+  "moods": [
+    "raw",
+    "bold"
+  ],
   "summary": {
     "en": "A deliberately raw, unpolished web style: default-looking or monospace type, plain backgrounds, visible structure and little decoration, often hand-coded. Its best-known curator frames it as a reaction against the lightness and polish of mainstream web design.",
     "es": "Un estilo web deliberadamente crudo y sin pulir: tipografía por defecto o monoespaciada, fondos lisos, estructura visible y poca decoración, a menudo escrito a mano. Su curador más conocido lo presenta como una reacción a la ligereza y el pulido del diseño web dominante."
@@ -36,7 +57,8 @@
     "era": "Mid-2010s web (brutalistwebsites.com founded 2014; mainstream press 2016)",
     "year_start": 2014,
     "notes": {
-      "en": "The Washington Post (via Sun Journal, 2016): Pascal Deville founded brutalistwebsites.com in 2014 and the site went viral in 2016; Deville says brutalism is also about how a site is built, not only how it looks. LogRocket (2024) splits the style into a 'functional' type (bare HTML look) and a 'jarring' type (deliberate rule-breaking). The name borrows from architectural brutalism (béton brut), which is the namesake only. Anti-design is treated as a broader, older peer, linked by related rather than as a parent (Sergio, coverage.md answer 5)."
+      "en": "The Washington Post (via Sun Journal, 2016): Pascal Deville founded brutalistwebsites.com in 2014 and the site went viral in 2016; Deville says brutalism is also about how a site is built, not only how it looks. LogRocket (2024) splits the style into a 'functional' type (bare HTML look) and a 'jarring' type (deliberate rule-breaking). The name borrows from architectural brutalism (béton brut), which is the namesake only. Anti-design is treated as a broader, older peer, linked by related rather than as a parent (Sergio, coverage.md answer 5).",
+      "es": "The Washington Post (vía Sun Journal, 2016): Pascal Deville fundó brutalistwebsites.com en 2014 y el sitio se hizo viral en 2016; Deville dice que el brutalismo también tiene que ver con cómo se construye un sitio, no solo con cómo se ve. LogRocket (2024) divide el estilo en un tipo 'funcional' (aspecto de HTML desnudo) y uno 'chocante' (ruptura deliberada de reglas). El nombre viene del brutalismo arquitectónico (béton brut), que es solo el epónimo. El antidiseño se trata como un par más amplio y antiguo, enlazado con related y no como padre (Sergio, respuesta 5 en coverage.md)."
     }
   },
   "use_when": {
@@ -70,7 +92,11 @@
       "en": "Default browser colours (black text, white page, blue links) or inverted terminal colours (light text on black). If an accent appears, it is a single loud, unblended colour used sparingly.",
       "es": "Colores por defecto del navegador (texto negro, página blanca, enlaces azules) o colores de terminal invertidos (texto claro sobre negro). Si aparece un acento, es un único color estridente y sin matices, usado con moderación."
     },
-    "swatches": ["#000000", "#FFFFFF", "#0000EE"]
+    "swatches": [
+      "#000000",
+      "#FFFFFF",
+      "#0000EE"
+    ]
   },
   "typography": {
     "guidance": {
@@ -131,7 +157,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "needs-care",
-    "notes": "The functional variant keeps native HTML semantics and is very accessible; the jarring variant can lose hierarchy and contrast, which LogRocket flags as an exclusion risk."
+    "notes": {
+      "en": "The functional variant keeps native HTML semantics and is very accessible; the jarring variant can lose hierarchy and contrast, which LogRocket flags as an exclusion risk.",
+      "es": "La variante funcional conserva la semántica nativa de HTML y es muy accesible; la variante chocante puede perder jerarquía y contraste, lo que LogRocket señala como riesgo de exclusión."
+    }
   },
   "prompt": {
     "en": "Build this page in web brutalist style: plain HTML look with a monospace or system font, black text on a white page, default blue underlined links, square boxes with thin black borders, no rounded corners, no gradients, no soft shadows and no transitions. Keep structure visible and decoration close to zero; if you add an accent, use one loud colour sparingly. Keep links recognisable, focus outlines visible and text at WCAG AA contrast.",
@@ -142,7 +171,10 @@
       "title": "Brutalist Websites",
       "url": "https://brutalistwebsites.com/",
       "type": "site",
-      "note": "The curated catalogue of the style, itself brutalist: small monospace text on a plain white page, a short manifesto and a bare 'Submit' link.",
+      "note": {
+        "en": "The curated catalogue of the style, itself brutalist: small monospace text on a plain white page, a short manifesto and a bare 'Submit' link.",
+        "es": "El catálogo curado del estilo, brutalista en sí mismo: texto monoespaciado pequeño sobre una página blanca lisa, un manifiesto breve y un enlace 'Submit' desnudo."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -150,12 +182,18 @@
       "title": "musicForProgramming();",
       "url": "https://musicforprogramming.net/",
       "type": "site",
-      "note": "Listed on brutalistwebsites.com. Terminal-like page: tiny monospace text and a thin green rule on solid black, no imagery. Redirects to /latest/.",
+      "note": {
+        "en": "Listed on brutalistwebsites.com. Terminal-like page: tiny monospace text and a thin green rule on solid black, no imagery. Redirects to /latest/.",
+        "es": "Listado en brutalistwebsites.com. Página tipo terminal: texto monoespaciado diminuto y un filete verde fino sobre negro sólido, sin imágenes. Redirige a /latest/."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["neubrutalism", "flat-design"],
+  "related": [
+    "neubrutalism",
+    "flat-design"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -163,7 +201,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Brutalist Websites",
@@ -194,7 +235,10 @@
       "url": "https://revistascientificas.uspceu.com/doxacomunicacion/article/view/548",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Peer-reviewed; uses both 'brutalismo web' and 'diseño web brutalista'."
+      "note": {
+        "en": "Peer-reviewed; uses both 'brutalismo web' and 'diseño web brutalista'.",
+        "es": "Revisado por pares; usa tanto 'brutalismo web' como 'diseño web brutalista'."
+      }
     }
   ],
   "provenance": {

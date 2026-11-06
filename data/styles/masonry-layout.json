@@ -1,0 +1,220 @@
+{
+  "slug": "masonry-layout",
+  "name": {
+    "en": "Masonry layout",
+    "es": "Diseño masonry"
+  },
+  "aliases": {
+    "en": [
+      "grid lanes",
+      "waterfall layout",
+      "cascading grid layout",
+      "Pinterest-style grid"
+    ],
+    "es": [
+      "retícula en cascada",
+      "diseño en mampostería",
+      "grid lanes"
+    ]
+  },
+  "kinds": [
+    "layout-pattern"
+  ],
+  "tags": [
+    "grid",
+    "gallery",
+    "portfolio",
+    "images",
+    "css-grid",
+    "responsive"
+  ],
+  "moods": [
+    "calm",
+    "playful"
+  ],
+  "summary": {
+    "en": "Items sit in strict columns while each column packs them tightly from the top, like bricks in a wall, so cards of unequal height leave no gaps between rows. Long done with JavaScript; CSS now has a native form, grid lanes.",
+    "es": "Los elementos se ordenan en columnas estrictas y cada columna los apila sin huecos desde arriba, como ladrillos en un muro, de modo que tarjetas de alto desigual no dejan espacios entre filas. Durante años se hizo con JavaScript; CSS tiene ahora una forma nativa, grid lanes."
+  },
+  "traits": {
+    "en": [
+      "Fixed column widths, variable item heights",
+      "No horizontal row lines: items stagger vertically",
+      "Even gutters on both axes",
+      "Best with images or cards of mixed aspect ratio",
+      "Column count changes with viewport width"
+    ],
+    "es": [
+      "Ancho de columna fijo y alto de elemento variable",
+      "Sin líneas de fila horizontales: los elementos quedan escalonados",
+      "Medianiles iguales en los dos ejes",
+      "Funciona mejor con imágenes o tarjetas de proporciones mezcladas",
+      "El número de columnas cambia con el ancho de pantalla"
+    ]
+  },
+  "origin": {
+    "era": "Late 2000s JavaScript library pattern; native CSS in the 2020s",
+    "year_start": 2009,
+    "notes": {
+      "en": "year_start 2009 is an evidence floor: the desandro/masonry GitHub repository ('Cascading grid layout plugin') was created on 2009-11-21 (GitHub API, read 2026-11-05). It is a repository creation date, not a proven first use of the layout. MDN: the layout is 'often referred to as masonry layout, because it resembles the way bricks are laid in a wall'; the native syntax is display: grid-lanes, marked Experimental. WebKit's 2024 post asked developers to help design it and its 2025 post introduced CSS Grid Lanes. Spanish: no source opened; MDN es returned 404 for this page, so the Spanish name and aliases are drafts.",
+      "es": "year_start 2009 es un mínimo con evidencia: el repositorio desandro/masonry de GitHub ('Cascading grid layout plugin') se creó el 2009-11-21 (API de GitHub, leída el 2026-11-05). Es la fecha de creación de un repositorio, no un primer uso probado del diseño. MDN: se le suele llamar 'masonry layout' porque se parece a cómo se colocan los ladrillos en un muro; la sintaxis nativa es display: grid-lanes, marcada como experimental. La entrada de WebKit de 2024 pidió ayuda para diseñarla y la de 2025 presentó CSS Grid Lanes. Español: no se abrió ninguna fuente; MDN en español devolvió 404 para esta página, así que el nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Photo galleries, portfolios and moodboards with mixed aspect ratios",
+      "Feeds of cards whose text length varies",
+      "Browsing interfaces where order matters less than density"
+    ],
+    "es": [
+      "Galerías de fotos, portafolios y moodboards con proporciones mezcladas",
+      "Feeds de tarjetas cuyo texto tiene largo variable",
+      "Interfaces de exploración donde importa más la densidad que el orden"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content that must be read in a strict sequence: visual order drifts from source order",
+      "Comparisons where items should align in rows",
+      "Very few items, where the stagger just looks broken"
+    ],
+    "es": [
+      "Contenido que debe leerse en un orden estricto: el orden visual se aleja del orden del código",
+      "Comparaciones donde los elementos deben alinearse en filas",
+      "Muy pocos elementos, donde el escalonado parece un error"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Neutral ground and thin gutters so the images carry the colour; avoid heavy card borders that make the stagger look noisy.",
+      "es": "Fondo neutro y medianiles finos para que el color lo pongan las imágenes; evita bordes pesados en las tarjetas, que vuelven ruidoso el escalonado."
+    },
+    "swatches": []
+  },
+  "typography": {
+    "guidance": {
+      "en": "Short captions in a small, plain sans under each item; headings outside the grid.",
+      "es": "Pies breves en una sans pequeña y sencilla bajo cada elemento; los titulares fuera de la retícula."
+    }
+  },
+  "motion": {
+    "en": "Usually static. Libraries can animate items into place on resize or filter; keep that short and skip it under prefers-reduced-motion.",
+    "es": "Normalmente estático. Las librerías pueden animar la recolocación al redimensionar o filtrar; que sea breve y se omita con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--masonry-column-width": "240px",
+    "--masonry-gap": "16px"
+  },
+  "css_hints": [
+    "display: grid-lanes; grid-template-columns: repeat(auto-fill, minmax(var(--masonry-column-width), 1fr)); gap: var(--masonry-gap); /* experimental, check support */",
+    "Fallback: columns: var(--masonry-column-width); column-gap: var(--masonry-gap); with break-inside: avoid on items (orders top to bottom per column)",
+    "@supports (display: grid-lanes) { ... } to switch from the fallback to the native layout",
+    "Keep DOM order meaningful: CSS columns read down each column, grid lanes read across"
+  ],
+  "checklist": {
+    "en": [
+      "Works with a fallback where grid-lanes is unsupported",
+      "Tab order still follows a sensible reading order",
+      "Images reserve their space (width and height set) so the layout does not jump",
+      "Column count adapts from 1 on phones upward"
+    ],
+    "es": [
+      "Funciona con una alternativa donde grid-lanes no está soportado",
+      "El orden de tabulación sigue un orden de lectura sensato",
+      "Las imágenes reservan su espacio (width y height) para que el diseño no salte",
+      "El número de columnas se adapta desde 1 en móvil hacia arriba"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Masonry (David DeSandro)",
+        "url": "https://masonry.desandro.com/",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Native: display: grid-lanes (CSS Grid Level 3, Editor's Draft), Experimental on MDN. On 2026-11-05 Chrome showed the WebKit demo's 'not supported' banner, so a fallback is still needed. The Masonry library README says it is released under the MIT license.",
+      "es": "Nativo: display: grid-lanes (CSS Grid nivel 3, Editor's Draft), experimental según MDN. El 2026-11-05 Chrome mostró el aviso de 'no soportado' en la demo de WebKit, así que aún hace falta una alternativa. El README de la librería Masonry dice que se publica con licencia MIT."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Native CSS is cheap; JS libraries cost a layout pass on load and resize. Visual order can differ from DOM order, which matters for keyboard and screen-reader users.",
+      "es": "El CSS nativo es barato; las librerías JS cuestan un cálculo de diseño al cargar y al redimensionar. El orden visual puede diferir del orden del DOM, lo que afecta a quien usa teclado o lector de pantalla."
+    }
+  },
+  "prompt": {
+    "en": "Lay out this gallery as a masonry grid: equal-width columns (minimum 240px) with a 16px gap, items packed tightly from the top so images of different heights leave no row gaps. Use display: grid-lanes inside @supports, with a CSS multi-column fallback. Set width and height on every image, keep captions short, and make sure the tab order still reads sensibly.",
+    "es": "Maqueta esta galería como una retícula masonry: columnas de igual ancho (mínimo 240px) con 16px de separación y elementos apilados desde arriba para que imágenes de distinto alto no dejen huecos entre filas. Usa display: grid-lanes dentro de @supports, con una alternativa de varias columnas en CSS. Fija width y height en cada imagen, mantén los pies breves y comprueba que el orden de tabulación siga siendo lógico."
+  },
+  "examples": [
+    {
+      "title": "Masonry, cascading grid layout library (David DeSandro)",
+      "url": "https://masonry.desandro.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: the library's own site, laid out as a masonry grid of demo tiles of different heights.",
+        "es": "Abierto el 2026-11-05: el sitio de la propia librería, maquetado como una retícula masonry de bloques de distinto alto."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "CSS Grid Lanes photo demo (WebKit)",
+      "url": "https://webkit.org/demos/grid3/photos/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05 in Chrome: the page loads with a switcher between layouts, but shows a 'not supported' banner; the native layout needs a browser with grid-lanes support.",
+        "es": "Abierto el 2026-11-05 en Chrome: la página carga con un selector de diseños, pero muestra un aviso de 'no soportado'; el diseño nativo requiere un navegador compatible con grid-lanes."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "card-based-layout",
+    "bento-box-grid",
+    "broken-grid-layout"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Grid lanes layout, MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Grid_lanes",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Help us invent CSS Grid Level 3, aka Masonry layout, Jen Simmons, WebKit blog (2024-04-19)",
+      "url": "https://webkit.org/blog/15269/help-us-invent-masonry-layouts-for-css-grid-level-3/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Introducing CSS Grid Lanes, WebKit blog (2025-12-19)",
+      "url": "https://webkit.org/blog/17660/introducing-css-grid-lanes/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "desandro/masonry (GitHub)",
+      "url": "https://github.com/desandro/masonry",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Repository creation date (2009-11-21) and README license section read on 2026-11-05.",
+        "es": "Fecha de creación del repositorio (2009-11-21) y sección de licencia del README leídas el 2026-11-05."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

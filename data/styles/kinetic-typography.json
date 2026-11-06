@@ -1,0 +1,218 @@
+{
+  "slug": "kinetic-typography",
+  "name": {
+    "en": "Kinetic typography",
+    "es": "Tipografía cinética"
+  },
+  "aliases": {
+    "en": [
+      "kinetic type",
+      "motion typography",
+      "animated typography",
+      "split-text animation"
+    ],
+    "es": [
+      "tipografía en movimiento",
+      "tipografía animada"
+    ]
+  },
+  "kinds": [
+    "effect"
+  ],
+  "tags": [
+    "type",
+    "animation",
+    "gsap",
+    "splittext",
+    "hero",
+    "editorial",
+    "motion"
+  ],
+  "moods": [
+    "energetic",
+    "bold",
+    "playful"
+  ],
+  "summary": {
+    "en": "Type that moves: letters and words animate, split, repeat, stretch or reflow as the main visual element instead of sitting still, often filling the screen in large display sizes.",
+    "es": "Tipografía que se mueve: letras y palabras se animan, se dividen, se repiten, se estiran o se recolocan como elemento visual principal en lugar de quedarse quietas, a menudo llenando la pantalla en tamaños de exhibición grandes."
+  },
+  "traits": {
+    "en": [
+      "Very large display type as the hero",
+      "Words or letters animated individually (split text)",
+      "Repetition, stacking and outline versions of the same word",
+      "Motion tied to scroll, hover or page transitions"
+    ],
+    "es": [
+      "Tipografía de exhibición muy grande como hero",
+      "Palabras o letras animadas una a una (texto dividido)",
+      "Repetición, apilado y versiones en contorno de la misma palabra",
+      "Movimiento ligado al scroll, al cursor o a las transiciones de página"
+    ]
+  },
+  "origin": {
+    "era": "Film and motion graphics before the web; web demos 2010s to 2020s",
+    "notes": {
+      "en": "Wikipedia (summary read 2026-11-05) calls kinetic typography the technical name for 'moving text', an animation technique mixing motion and text. The term predates the web and no source for its origin was opened, so year_start is empty. Codrops repos: LetterEffects (2016, no license), KineticTypePageTransition (2021-09-29, MIT) and RepetitiveTypography (2021, MIT, after a kinetic type design by Domagoj Štrok). GSAP's 3.13 post (2025-04-29) says GSAP, including SplitText, is now free, even for commercial use; its license is GreenSock's own 'no charge' standard license, not an OSI one. Spanish name and aliases are drafts.",
+      "es": "Wikipedia (resumen leído el 2026-11-05) llama a la tipografía cinética el nombre técnico del 'texto en movimiento', una técnica de animación que mezcla movimiento y texto. El término es anterior a la web y no se abrió ninguna fuente sobre su origen, así que year_start queda vacío. Repositorios de Codrops: LetterEffects (2016, sin licencia), KineticTypePageTransition (2021-09-29, MIT) y RepetitiveTypography (2021, MIT, a partir de un diseño de tipografía cinética de Domagoj Štrok). La entrada de la versión 3.13 de GSAP (2025-04-29) dice que GSAP, SplitText incluido, es ahora gratuito, también para uso comercial; su licencia es la licencia estándar 'sin coste' de GreenSock, no una licencia OSI. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Campaign heroes, event sites, portfolios and title sequences",
+      "Brands whose voice is mostly typographic"
+    ],
+    "es": [
+      "Heros de campaña, sitios de eventos, portafolios y secuencias de título",
+      "Marcas cuya voz es sobre todo tipográfica"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Body text and anything people must read quickly",
+      "Pages with many competing animations"
+    ],
+    "es": [
+      "Texto corrido y cualquier cosa que haya que leer rápido",
+      "Páginas con muchas animaciones que compiten entre sí"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "High contrast and few colours (black and white, or one bold colour and its tint) so motion and shape carry the design.",
+      "es": "Alto contraste y pocos colores (blanco y negro, o un color intenso y su tono claro) para que el movimiento y la forma lleven el diseño."
+    },
+    "swatches": [
+      "#e84a1b",
+      "#f6d6c8",
+      "#111111",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Variable fonts with wide weight or width axes, condensed grotesques and outline styles; animate width, weight or position, not just opacity.",
+      "es": "Fuentes variables con ejes amplios de peso o anchura, grotescas condensadas y estilos de contorno; anima la anchura, el peso o la posición, no solo la opacidad."
+    }
+  },
+  "motion": {
+    "en": "Staggered per-letter or per-word entrances, looping marquees of repeated words, scroll-scrubbed stretching. Under prefers-reduced-motion, show the final text statically.",
+    "es": "Entradas escalonadas por letra o por palabra, marquesinas en bucle de palabras repetidas, estiramientos ligados al scroll. Con prefers-reduced-motion, muestra el texto final estático."
+  },
+  "tokens": {
+    "--kinetic-size": "clamp(3rem, 12vw, 12rem)",
+    "--kinetic-stagger": "40ms",
+    "--kinetic-ease": "cubic-bezier(0.65, 0, 0.35, 1)"
+  },
+  "css_hints": [
+    "Split text into spans with aria-hidden and keep an accessible copy: <h1 aria-label='Full text'>",
+    ".char { display: inline-block; animation: rise 600ms var(--kinetic-ease) both; animation-delay: calc(var(--i) * var(--kinetic-stagger)); }",
+    "Variable font: font-variation-settings: 'wght' var(--w); animated with @property --w",
+    "-webkit-text-stroke: 1px currentColor; color: transparent; for outline repetitions"
+  ],
+  "checklist": {
+    "en": [
+      "Screen readers get the full text once, not letter by letter",
+      "Final state is readable and static",
+      "Loops can be paused (WCAG 2.2.2) or stop by themselves",
+      "Off under prefers-reduced-motion"
+    ],
+    "es": [
+      "El lector de pantalla recibe el texto completo una vez, no letra a letra",
+      "El estado final es legible y estático",
+      "Los bucles se pueden pausar (WCAG 2.2.2) o se detienen solos",
+      "Apagado con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "GSAP SplitText",
+        "url": "https://gsap.com/docs/v3/Plugins/SplitText/",
+        "license": "GreenSock standard license (no charge)"
+      }
+    ],
+    "notes": {
+      "en": "CSS animations with per-letter custom properties cover simple cases; GSAP SplitText handles splitting, masks and reflow.",
+      "es": "Las animaciones CSS con propiedades personalizadas por letra cubren los casos simples; GSAP SplitText resuelve la división, las máscaras y la recolocación."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Many animated spans cost layout work; split text can break screen-reader output if not handled.",
+      "es": "Muchos spans animados cuestan trabajo de maquetación; el texto dividido puede romper la lectura en pantalla si no se gestiona."
+    }
+  },
+  "prompt": {
+    "en": "Make the hero typographic and kinetic: a single word set very large (clamp(3rem, 12vw, 12rem)) in a condensed variable sans, split into letters that rise in with a 40 ms stagger, repeated behind itself as outlined copies that drift slowly. Keep the accessible name on the heading (aria-label) and hide the split letters from screen readers. Show the final static word under prefers-reduced-motion and stop the drift after a few cycles.",
+    "es": "Haz el hero tipográfico y cinético: una sola palabra muy grande (clamp(3rem, 12vw, 12rem)) en una sans variable condensada, dividida en letras que suben con un escalonado de 40 ms y repetida detrás de sí misma en copias de contorno que derivan despacio. Mantén el nombre accesible en el titular (aria-label) y oculta las letras divididas al lector de pantalla. Muestra la palabra final estática con prefers-reduced-motion y detén la deriva tras unos ciclos."
+  },
+  "examples": [
+    {
+      "title": "Kinetic Type Page Transition, Codrops demo",
+      "url": "https://tympanus.net/Development/KineticTypePageTransition/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: huge repeated outlined serif type fills the orange background behind a row of portrait cards; the type animates during page transitions.",
+        "es": "Abierto el 2026-11-05: una enorme tipografía serif repetida en contorno llena el fondo naranja detrás de una fila de tarjetas con retratos; la tipografía se anima en las transiciones de página."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "codrops/RepetitiveTypography (GitHub)",
+      "url": "https://github.com/codrops/RepetitiveTypography",
+      "type": "repo",
+      "note": {
+        "en": "Repetitive kinetic type experiments (2021, MIT) after a design by Domagoj Štrok; listed in the census, not reopened on 2026-11-05.",
+        "es": "Experimentos de tipografía cinética repetitiva (2021, MIT) a partir de un diseño de Domagoj Štrok; figura en el censo, no se volvió a abrir el 2026-11-05."
+      },
+      "license": "MIT"
+    }
+  ],
+  "related": [
+    "scroll-driven-animation",
+    "glitch-effect",
+    "scrollytelling",
+    "view-transitions"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Kinetic typography, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Kinetic_typography",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
+        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+      }
+    },
+    {
+      "title": "codrops/KineticTypePageTransition (GitHub)",
+      "url": "https://github.com/codrops/KineticTypePageTransition",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "SplitText, GSAP docs",
+      "url": "https://gsap.com/docs/v3/Plugins/SplitText/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

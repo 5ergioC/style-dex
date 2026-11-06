@@ -1,0 +1,225 @@
+{
+  "slug": "material-you",
+  "name": {
+    "en": "Material You",
+    "es": "Material You"
+  },
+  "aliases": {
+    "en": [
+      "Material 3",
+      "Material Design 3",
+      "M3",
+      "Material 3 Expressive",
+      "M3 Expressive"
+    ],
+    "es": [
+      "Material 3",
+      "Material Design 3"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "google",
+    "android",
+    "design-system",
+    "dynamic-color",
+    "rounded",
+    "personalization"
+  ],
+  "moods": [
+    "playful",
+    "warm",
+    "calm"
+  ],
+  "summary": {
+    "en": "Google's personalised evolution of Material, introduced with Android 12: dynamic colour themes derived from the user's wallpaper, tonal surfaces instead of heavy shadows, larger rounded shapes and pill buttons. The 2025 Expressive update adds springy motion and shape morphing.",
+    "es": "La evolución personalizada de Material de Google, presentada con Android 12: temas de color dinámico derivados del fondo de pantalla del usuario, superficies tonales en lugar de sombras marcadas, formas más redondeadas y botones en forma de píldora. La actualización Expressive de 2025 añade movimiento con rebote y transformación de formas."
+  },
+  "traits": {
+    "en": [
+      "Tonal palettes generated from one seed colour",
+      "Surfaces separated by tone more than by shadow",
+      "Large corner radii, pill-shaped buttons and chips",
+      "Bigger, friendlier type and controls",
+      "Spring-based motion and morphing shapes (Expressive)"
+    ],
+    "es": [
+      "Paletas tonales generadas a partir de un color semilla",
+      "Superficies separadas más por el tono que por la sombra",
+      "Radios de esquina grandes, botones y chips en forma de píldora",
+      "Tipografía y controles más grandes y amables",
+      "Movimiento basado en muelles y formas que se transforman (Expressive)"
+    ]
+  },
+  "origin": {
+    "era": "Google design language introduced with Android 12 (2021); Material 3 Expressive update in 2025",
+    "place": "Google",
+    "year_start": 2021,
+    "notes": {
+      "en": "Google's 2021 Android 12 beta post (Sameer Samat) announces 'a single design language called Material You'. Wikipedia treats Material Design 3 and Material You as one version. The 2025-05-13 Google post (Mindy Brooks) presents Material 3 Expressive as an update that builds on it, so Expressive is an alias here rather than its own entry. The m3.material.io pages render only with JavaScript; the cards page was opened in a browser on 2026-11-05. All examples are Google's own sites; no third-party site was verified. Spanish keeps the brand name, so name.es equals the English name on purpose (proper name); 'Material 3 expresivo' was seen only in an unopened URL slug.",
+      "es": "La entrada de Google sobre la beta de Android 12 (Sameer Samat, 2021) anuncia un único lenguaje de diseño llamado Material You. Wikipedia trata Material Design 3 y Material You como una sola versión. La entrada de Google del 2025-05-13 (Mindy Brooks) presenta Material 3 Expressive como una actualización que se apoya en él, así que aquí Expressive es un alias y no una entrada propia. Las páginas de m3.material.io solo se muestran con JavaScript; la página de tarjetas se abrió en un navegador el 2026-11-05. Todos los ejemplos son sitios de Google; no se verificó ningún sitio de terceros. En español se mantiene el nombre de marca, así que name.es coincide a propósito con el inglés (nombre propio); 'Material 3 expresivo' solo apareció en la URL de una página que no se abrió."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Android apps and companion web apps that should feel native",
+      "Products that offer user theming or brand-seeded palettes"
+    ],
+    "es": [
+      "Aplicaciones Android y aplicaciones web complementarias que deben sentirse nativas",
+      "Productos que ofrecen temas personalizables o paletas a partir del color de marca"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Brands that need a sharp, high-contrast or editorial identity",
+      "When the generated palette drops below contrast minimums for brand colours"
+    ],
+    "es": [
+      "Marcas que necesitan una identidad afilada, de alto contraste o editorial",
+      "Cuando la paleta generada baja de los mínimos de contraste con los colores de marca"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Generate tonal palettes (primary, secondary, tertiary, neutral) from one seed colour with Material's colour utilities; use container tones for surfaces and on-colour tokens for text.",
+      "es": "Genera paletas tonales (primaria, secundaria, terciaria, neutra) a partir de un color semilla con las utilidades de color de Material; usa los tonos de contenedor para las superficies y los tokens 'on-' para el texto."
+    },
+    "swatches": [
+      "#6750a4",
+      "#eaddff",
+      "#625b71",
+      "#fef7ff",
+      "#1d1b20"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Roboto Flex or Google Sans-like rounded sans with the M3 type scale (Display, Headline, Title, Body, Label); sentence-case buttons.",
+      "es": "Roboto Flex o una sans redondeada tipo Google Sans con la escala tipográfica de M3 (Display, Headline, Title, Body, Label); botones en minúsculas con mayúscula inicial."
+    }
+  },
+  "motion": {
+    "en": "Spring physics for components and shape morphing in Expressive; keep durations short and offer reduced motion.",
+    "es": "Física de muelles en los componentes y transformación de formas en Expressive; mantén duraciones cortas y ofrece movimiento reducido."
+  },
+  "tokens": {
+    "--md-sys-color-primary": "#6750a4",
+    "--md-sys-color-primary-container": "#eaddff",
+    "--md-sys-color-surface": "#fef7ff",
+    "--md-sys-color-on-surface": "#1d1b20",
+    "--md-sys-shape-corner-large": "16px",
+    "--md-sys-shape-corner-full": "9999px"
+  },
+  "css_hints": [
+    ".btn { border-radius: var(--md-sys-shape-corner-full); background: var(--md-sys-color-primary); color: #fff; padding: 10px 24px; }",
+    ".card { border-radius: var(--md-sys-shape-corner-large); background: var(--md-sys-color-primary-container); box-shadow: none; }",
+    "Derive tones with color-mix(in oklch, var(--seed) N%, white) when the official generator is not available",
+    "Use the --md-sys-* custom property names so @material/web components pick them up"
+  ],
+  "checklist": {
+    "en": [
+      "Every on-colour and container pair meets 4.5:1",
+      "Surfaces differ by tone, not only by shadow",
+      "Shapes use the shared radius scale",
+      "Spring motion reduced under prefers-reduced-motion"
+    ],
+    "es": [
+      "Cada par de color 'on-' y contenedor cumple 4.5:1",
+      "Las superficies se diferencian por el tono, no solo por la sombra",
+      "Las formas usan la escala de radios compartida",
+      "El movimiento con muelles se reduce con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Material Web (@material/web)",
+        "url": "https://github.com/material-components/material-web",
+        "license": null
+      }
+    ],
+    "notes": {
+      "en": "License of Material Web not checked in this batch. Dynamic colour comes from the Material Color Utilities; a static sample can hard-code one generated palette.",
+      "es": "No se comprobó la licencia de Material Web en esta tanda. El color dinámico sale de Material Color Utilities; una muestra estática puede fijar una paleta generada."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "The tonal system is built around contrast pairs; custom seeds still need checking.",
+      "es": "El sistema tonal se construye en torno a pares de contraste; las semillas propias siguen necesitando comprobación."
+    }
+  },
+  "prompt": {
+    "en": "Style this app in Material You (Material 3): generate a tonal palette from the seed colour #6750a4, use tinted surface and container tones instead of heavy shadows, pill-shaped buttons and chips, 16px card corners, Roboto Flex with the M3 type scale and sentence-case labels. Name tokens with the --md-sys-* convention and check every on-colour pair for 4.5:1 contrast.",
+    "es": "Estiliza esta aplicación en Material You (Material 3): genera una paleta tonal a partir del color semilla #6750a4, usa tonos de superficie y de contenedor teñidos en lugar de sombras marcadas, botones y chips en forma de píldora, esquinas de tarjeta de 16px, Roboto Flex con la escala tipográfica de M3 y etiquetas con mayúscula inicial. Nombra los tokens con la convención --md-sys-* y comprueba que cada par de color 'on-' llegue a 4.5:1 de contraste."
+  },
+  "examples": [
+    {
+      "title": "Material Design 3 (m3.material.io), Cards page",
+      "url": "https://m3.material.io/components/cards/overview",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05 in a browser: Google's M3 documentation, with tonal lavender surfaces, a pill-shaped navigation rail and large rounded cards. Official documentation.",
+        "es": "Abierto el 2026-11-05 en un navegador: documentación de M3 de Google, con superficies tonales lavanda, un riel de navegación con forma de píldora y tarjetas grandes y redondeadas. Documentación oficial."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Material 3 Expressive design language, Wear OS (Android Developers)",
+      "url": "https://developer.android.com/design/ui/wear/guides/get-started/design-language",
+      "type": "article",
+      "note": {
+        "en": "Google's page on Expressive for Wear OS; listed in the census, not reopened on 2026-11-05.",
+        "es": "Página de Google sobre Expressive en Wear OS; figura en el censo, no se volvió a abrir el 2026-11-05."
+      },
+      "license": "proprietary"
+    }
+  ],
+  "related": [
+    "material-design",
+    "flat-design",
+    "claymorphism"
+  ],
+  "derived_from": [
+    "material-design"
+  ],
+  "sources": [
+    {
+      "title": "Android 12 Beta: Designed for you, Sameer Samat, Google blog (2021-05-18)",
+      "url": "https://blog.google/products/android/android-12-beta/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Android and Wear OS are getting a big refresh, Mindy Brooks, Google blog (2025-05-13)",
+      "url": "https://blog.google/products/android/material-3-expressive-android-wearos-launch/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Inside M3 Expressive, Google Design (Liam Spradlin)",
+      "url": "https://design.google/library/design-notes-material-3-expressive-liam-spradlin",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Material Design, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Material_Design",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

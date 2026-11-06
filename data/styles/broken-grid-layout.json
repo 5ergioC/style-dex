@@ -1,0 +1,192 @@
+{
+  "slug": "broken-grid-layout",
+  "name": {
+    "en": "Broken grid layout",
+    "es": "Retícula rota"
+  },
+  "aliases": {
+    "en": [
+      "broken grid",
+      "asymmetric layout",
+      "overlapping layers layout",
+      "anti-grid layout"
+    ],
+    "es": [
+      "diseño asimétrico",
+      "retícula quebrada"
+    ]
+  },
+  "kinds": [
+    "layout-pattern"
+  ],
+  "tags": [
+    "asymmetry",
+    "overlap",
+    "editorial",
+    "portfolio",
+    "css-grid",
+    "art-direction"
+  ],
+  "moods": [
+    "bold",
+    "elegant",
+    "energetic"
+  ],
+  "summary": {
+    "en": "An underlying grid is deliberately broken: images and text overlap, shift off their columns or vary in width and offset, creating tension and depth while still resting on a hidden structure.",
+    "es": "Una retícula de base se rompe a propósito: imágenes y textos se solapan, se salen de sus columnas o varían de ancho y desplazamiento, creando tensión y profundidad sin dejar de apoyarse en una estructura oculta."
+  },
+  "traits": {
+    "en": [
+      "Elements offset from column lines at different heights",
+      "Overlapping image and text layers",
+      "Generous, uneven white space",
+      "Large type that crosses image edges",
+      "Hidden grid still governs alignment"
+    ],
+    "es": [
+      "Elementos desplazados de las líneas de columna a distintas alturas",
+      "Capas de imagen y texto que se solapan",
+      "Espacio en blanco amplio y desigual",
+      "Tipografía grande que cruza los bordes de las imágenes",
+      "Una retícula oculta sigue gobernando la alineación"
+    ]
+  },
+  "origin": {
+    "era": "Late-2010s web design trend, enabled by CSS Grid",
+    "notes": {
+      "en": "HubSpot (Jamie Juviler, updated 2025) defines it as a layout that 'defies some standard of a traditional grid layout' and lists varied alignment, layering, containers, white space and gutters; this entry merges the census's 'asymmetric' and 'overlapping layers' candidates. A search snippet suggested a 2018 trend peak (a Japanese article) that was not opened, so year_start is empty. DesignRush's 2026 'anti-grid layouts' trend is listed as an alias. marble.com.au, one of HubSpot's examples, was opened on 2026-11-05 and now uses a conventional centred layout, so it was dropped. Spanish name is a draft.",
+      "es": "HubSpot (Jamie Juviler, actualizado en 2025) lo define como un diseño que desafía alguna norma de la retícula tradicional y enumera alineación variada, capas, contenedores, espacio en blanco y medianiles; esta entrada fusiona los candidatos 'asymmetric' y 'overlapping layers' del censo. Un fragmento de búsqueda apuntaba a un pico de la tendencia en 2018 (un artículo japonés) que no se abrió, así que year_start queda vacío. La tendencia 'anti-grid layouts' de DesignRush para 2026 figura como alias. marble.com.au, uno de los ejemplos de HubSpot, se abrió el 2026-11-05 y hoy usa un diseño centrado convencional, así que se descartó. El nombre en español es un borrador."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Portfolios, studios and fashion or photography sites",
+      "Editorial features that want a magazine feel",
+      "Brands that need to look art-directed rather than templated"
+    ],
+    "es": [
+      "Portafolios, estudios y sitios de moda o fotografía",
+      "Reportajes editoriales que buscan un aire de revista",
+      "Marcas que necesitan parecer dirigidas por un director de arte y no salidas de una plantilla"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Dense, task-focused interfaces",
+      "Content edited by many people without an art director",
+      "When overlaps put text on top of busy images"
+    ],
+    "es": [
+      "Interfaces densas centradas en tareas",
+      "Contenido editado por muchas personas sin director de arte",
+      "Cuando los solapes ponen texto sobre imágenes cargadas"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Restrained palettes work best: a neutral ground, black type and one accent, so the composition carries the energy.",
+      "es": "Funcionan mejor las paletas contenidas: un fondo neutro, texto negro y un acento, para que la energía la ponga la composición."
+    },
+    "swatches": []
+  },
+  "typography": {
+    "guidance": {
+      "en": "Large display type, often a serif or wide grotesque, allowed to overlap images; body text stays on a calm column.",
+      "es": "Tipografía de exhibición grande, a menudo serif o grotesca ancha, que puede solaparse con las imágenes; el texto corrido queda en una columna tranquila."
+    }
+  },
+  "motion": {
+    "en": "Optional subtle parallax between layers or staggered reveals; never essential to read the content.",
+    "es": "Opcional: un parallax sutil entre capas o apariciones escalonadas; nunca imprescindible para leer el contenido."
+  },
+  "tokens": {
+    "--grid-columns": "12",
+    "--grid-gap": "clamp(1rem, 2vw, 2rem)",
+    "--overlap-offset": "-4rem"
+  },
+  "css_hints": [
+    ".layout { display: grid; grid-template-columns: repeat(var(--grid-columns), 1fr); gap: var(--grid-gap); }",
+    ".img-a { grid-column: 1 / 7; grid-row: 1 / 3; } .title { grid-column: 5 / 13; grid-row: 2; z-index: 1; } /* overlap by sharing cells */",
+    "margin-top: var(--overlap-offset); or translate to push an element off its row",
+    "Collapse to a single column on mobile and drop most overlaps"
+  ],
+  "checklist": {
+    "en": [
+      "A real grid exists underneath; offsets are deliberate",
+      "Overlapped text keeps at least 4.5:1 contrast",
+      "DOM order is the reading order regardless of placement",
+      "Mobile layout simplifies the overlaps"
+    ],
+    "es": [
+      "Debajo existe una retícula real; los desplazamientos son deliberados",
+      "El texto solapado mantiene un contraste de al menos 4.5:1",
+      "El orden del DOM es el orden de lectura, sea cual sea la colocación",
+      "El diseño móvil simplifica los solapes"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS Grid with explicit line placement and z-index; overlapping cells replace absolute positioning.",
+      "es": "CSS Grid con colocación explícita por líneas y z-index; las celdas solapadas sustituyen al posicionamiento absoluto."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "No runtime cost. Risks are text over images and a visual order that no longer matches the DOM.",
+      "es": "Sin coste en ejecución. Los riesgos son texto sobre imágenes y un orden visual que ya no coincide con el DOM."
+    }
+  },
+  "prompt": {
+    "en": "Compose this page as a broken grid: a 12-column CSS grid where images span uneven columns at different heights, the large serif headline overlaps the edge of the main photo, and blocks of text sit offset from the column lines with generous, uneven white space. Keep a neutral background, black type and one accent colour. Collapse to one column on mobile, and keep DOM order equal to reading order.",
+    "es": "Compón esta página como una retícula rota: una retícula CSS de 12 columnas donde las imágenes ocupan columnas desiguales a distintas alturas, el gran titular serif se solapa con el borde de la foto principal y los bloques de texto quedan desplazados de las líneas de columna con un espacio en blanco amplio y desigual. Mantén un fondo neutro, texto negro y un color de acento. Pasa a una columna en móvil y mantén el orden del DOM igual al de lectura."
+  },
+  "examples": [
+    {
+      "title": "LM Chabot (photography duo, Montreal)",
+      "url": "https://lmchabot.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: images of different sizes scattered at uneven heights and offsets across a white page, with a wordmark and filters above. One of HubSpot's examples; still matches.",
+        "es": "Abierto el 2026-11-05: imágenes de distintos tamaños repartidas a alturas y desplazamientos desiguales sobre una página blanca, con logotipo y filtros arriba. Es uno de los ejemplos de HubSpot y sigue coincidiendo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "split-screen-layout",
+    "masonry-layout",
+    "anti-design",
+    "brutalism"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Broken Grid Layouts, Jamie Juviler, HubSpot (updated 2025-05-01)",
+      "url": "https://blog.hubspot.com/website/broken-grid-layouts",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "17 Web Design Trends for 2026, Nicole Causapin, DesignRush (modified 2026-10-20)",
+      "url": "https://www.designrush.com/agency/website-design-development/trends/web-design-trends",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for the 'anti-grid layouts' alias.",
+        "es": "Fuente del alias 'anti-grid layouts'."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

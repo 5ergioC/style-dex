@@ -29,6 +29,10 @@
     "logo",
     "2020s"
   ],
+  "moods": [
+    "futuristic",
+    "bold"
+  ],
   "summary": {
     "en": "A shader effect that makes a logo, shape or whole background look like flowing, reflective chrome: bright and dark metallic bands slide across the form, bend at its edges and sometimes split into thin rainbow fringes.",
     "es": "Un efecto de shader que hace que un logotipo, una forma o todo un fondo parezcan cromo fluido y reflectante: bandas metálicas claras y oscuras se deslizan por la forma, se doblan en sus bordes y a veces se separan en finos bordes de arcoíris."
@@ -54,7 +58,8 @@
   "origin": {
     "era": "Mid-2020s WebGL shader effects",
     "notes": {
-      "en": "Evidence comes from shader libraries, not from a dated origin. Paper's liquid-logo repo ('Turn your logo into liquid metal with Paper Shaders') was created 2025-02-18 per the census; Paper Shaders ships a LiquidMetal filter; React Bits ships a 'Liquid Chrome' background. These are two independent producers, which meets the 'more than one' bar the census flagged. The older chrome look of the Y2K aesthetic is a likely visual ancestor, but no opened source makes that link, so derived_from stays empty. year_start omitted. Spanish name unsourced (draft)."
+      "en": "Evidence comes from shader libraries, not from a dated origin. Paper's liquid-logo repo ('Turn your logo into liquid metal with Paper Shaders') was created 2025-02-18 per the census; Paper Shaders ships a LiquidMetal filter; React Bits ships a 'Liquid Chrome' background. These are two independent producers, which meets the 'more than one' bar the census flagged. The older chrome look of the Y2K aesthetic is a likely visual ancestor, but no opened source makes that link, so derived_from stays empty. year_start omitted. Spanish name unsourced (draft). year_start left empty (checked 2026-11-04): Paper Shaders' liquid metal page has no date; no opened source dates the start of the style or names a coiner.",
+      "es": "La evidencia viene de bibliotecas de shaders, no de un origen fechado. El repositorio liquid-logo de Paper ('Turn your logo into liquid metal with Paper Shaders') se creó el 2025-02-18 según el censo; Paper Shaders incluye un filtro LiquidMetal; React Bits incluye un fondo 'Liquid Chrome'. Son dos productores independientes, lo que cumple el umbral de 'más de uno' que señaló el censo. El aspecto cromado más antiguo de la estética Y2K es un probable antecesor visual, pero ninguna fuente abierta establece ese vínculo, así que derived_from queda vacío. Se omite year_start. Nombre en español sin fuente (borrador). year_start vacío (revisado 2026-11-04): la página de metal líquido de Paper Shaders no tiene fecha; ninguna fuente abierta fecha el inicio del estilo ni nombra a quien lo acuñó."
     }
   },
   "use_when": {
@@ -165,7 +170,10 @@
     "complexity": "high",
     "performance": "moderate",
     "accessibility": "needs-care",
-    "notes": "A per-frame WebGL shader costs GPU time and battery, though it is usually limited to one element. The canvas carries no text, so the logo needs an accessible name; constant motion needs prefers-reduced-motion handling and a static fallback for browsers without WebGL."
+    "notes": {
+      "en": "A per-frame WebGL shader costs GPU time and battery, though it is usually limited to one element. The canvas carries no text, so the logo needs an accessible name; constant motion needs prefers-reduced-motion handling and a static fallback for browsers without WebGL.",
+      "es": "Un shader WebGL por fotograma cuesta GPU y batería, aunque suele limitarse a un elemento. El canvas no contiene texto, así que el logo necesita un nombre accesible; el movimiento constante necesita manejo de prefers-reduced-motion y una alternativa estática para navegadores sin WebGL."
+    }
   },
   "prompt": {
     "en": "Turn the logo in this hero into liquid metal. Render it with a WebGL shader (for example Paper Shaders' LiquidMetal, version pinned) using the logo's transparent SVG as the mask, so bright and dark chrome bands flow slowly across it and bend at its edges, with faint red and blue fringes. Put it on a flat light-grey background and keep the surrounding type quiet and neutral. Give the canvas an accessible name, provide a static masked chrome gradient as a fallback when WebGL is missing and under prefers-reduced-motion, and pause rendering when the hero leaves the viewport.",
@@ -176,7 +184,10 @@
       "title": "Liquid metal filter (Paper Shaders docs)",
       "url": "https://shaders.paper.design/liquid-metal",
       "type": "site",
-      "note": "Live demo: a diamond shape on light grey rendered as flowing chrome with red and blue edge fringes, with sliders and an 'Upload image' option for logos. Library demo rather than a production site. liquid.paper.design now redirects to a Paper app playground.",
+      "note": {
+        "en": "Live demo: a diamond shape on light grey rendered as flowing chrome with red and blue edge fringes, with sliders and an 'Upload image' option for logos. Library demo rather than a production site. liquid.paper.design now redirects to a Paper app playground.",
+        "es": "Demo en vivo: un rombo sobre gris claro renderizado como cromo fluido con flecos rojos y azules en los bordes, con controles deslizantes y una opción 'Upload image' para logos. Demo de biblioteca, no un sitio en producción. liquid.paper.design ahora redirige a un playground de la app Paper."
+      },
       "license": "Apache-2.0",
       "checked_at": "2026-11-04"
     },
@@ -184,7 +195,10 @@
       "title": "Liquid Chrome background (React Bits)",
       "url": "https://reactbits.dev/backgrounds/liquid-chrome",
       "type": "site",
-      "note": "Component demo from a second, independent producer: full-background grey chrome ribbons on dark that swirl and ripple under the cursor. Library demo rather than a production site.",
+      "note": {
+        "en": "Component demo from a second, independent producer: full-background grey chrome ribbons on dark that swirl and ripple under the cursor. Library demo rather than a production site.",
+        "es": "Demo de componente de un segundo productor independiente: cintas de cromo gris a fondo completo sobre oscuro que giran y ondulan bajo el cursor. Demo de biblioteca, no un sitio en producción."
+      },
       "license": "MIT + Commons Clause 1.0",
       "checked_at": "2026-11-04"
     }
@@ -218,7 +232,10 @@
       "type": "repo",
       "license": "PolyForm-Shield-1.0.0",
       "accessed_at": "2026-11-04",
-      "note": "LICENSE file reads 'PolyForm Shield License 1.0.0' (the GitHub API reports NOASSERTION). Linked only; no code reused."
+      "note": {
+        "en": "LICENSE file reads 'PolyForm Shield License 1.0.0' (the GitHub API reports NOASSERTION). Linked only; no code reused.",
+        "es": "El archivo LICENSE dice 'PolyForm Shield License 1.0.0' (la API de GitHub reporta NOASSERTION). Solo enlazado; no se reutilizó código."
+      }
     },
     {
       "title": "DavidHDev/react-bits (GitHub)",
@@ -226,7 +243,10 @@
       "type": "repo",
       "license": "MIT + Commons Clause 1.0",
       "accessed_at": "2026-11-04",
-      "note": "LICENSE.md: MIT with a Commons Clause restriction on selling or redistributing the components. Source of the Liquid Chrome example."
+      "note": {
+        "en": "LICENSE.md: MIT with a Commons Clause restriction on selling or redistributing the components. Source of the Liquid Chrome example.",
+        "es": "LICENSE.md: MIT con una restricción Commons Clause sobre vender o redistribuir los componentes. Fuente del ejemplo Liquid Chrome."
+      }
     }
   ],
   "provenance": {

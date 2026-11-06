@@ -2,14 +2,40 @@
   "slug": "webgl-3d-scene",
   "name": {
     "en": "WebGL 3D scene",
-    "es": "escena 3D WebGL"
+    "es": "Escena 3D WebGL"
   },
   "aliases": {
-    "en": ["Three.js scene", "react-three-fiber scene", "R3F", "interactive 3D", "3D hero", "real-time 3D"],
-    "es": ["escena 3D interactiva", "3D en tiempo real", "escena Three.js"]
+    "en": [
+      "Three.js scene",
+      "react-three-fiber scene",
+      "R3F",
+      "interactive 3D",
+      "3D hero",
+      "real-time 3D"
+    ],
+    "es": [
+      "escena 3D interactiva",
+      "3D en tiempo real",
+      "escena Three.js"
+    ]
   },
-  "kinds": ["technique"],
-  "tags": ["3d", "webgl", "three.js", "react", "immersive", "interactive", "heavy", "2010s"],
+  "kinds": [
+    "technique"
+  ],
+  "tags": [
+    "3d",
+    "webgl",
+    "three.js",
+    "react",
+    "immersive",
+    "interactive",
+    "heavy",
+    "2010s"
+  ],
+  "moods": [
+    "futuristic",
+    "technical"
+  ],
   "summary": {
     "en": "A real-time 3D scene of models, lights and a camera rendered into a canvas with WebGL, usually through three.js and, in React apps, through react-three-fiber. It can be a whole explorable world or a single interactive object in a hero; it is a technology behind many looks rather than a look of its own.",
     "es": "Una escena 3D en tiempo real con modelos, luces y una cámara, dibujada en un canvas con WebGL, normalmente con three.js y, en apps React, con react-three-fiber. Puede ser un mundo entero que se explora o un solo objeto interactivo en la cabecera; es una tecnología detrás de muchos estilos más que un estilo propio."
@@ -35,8 +61,10 @@
   "origin": {
     "era": "2010s onward; React renderers from 2019",
     "notes": {
-      "en": "The three.js GitHub repository was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (GitHub API, Phase A). These are repository creation dates, not first releases, so year_start is omitted. react-three-fiber docs: 'React-three-fiber is a React renderer for three.js'; v8 pairs with React 18 and v9 with React 19; v9.8.2 shown, v10 in alpha (read 2026-11-04). Kept as a technique entry by Sergio's decision (coverage.md, answer 10)."
-    }
+      "en": "The three.js GitHub repository was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (GitHub API, Phase A); these are repository creation dates, not first releases. react-three-fiber docs: 'React-three-fiber is a React renderer for three.js'; v8 pairs with React 18 and v9 with React 19; v9.8.2 shown, v10 in alpha (read 2026-11-04). Kept as a technique entry by Sergio's decision (coverage.md, answer 10). year_start 2011: Khronos released the final WebGL 1.0 specification on 3 March 2011, the first spec of the web 3D API the technique rests on. Alternatives: 2010: three.js GitHub repo created 2010-03-23 (census, GitHub API, not re-opened today; repo creation, not a release). 2019: react-three-fiber repo created (census).",
+      "es": "El repositorio de three.js en GitHub se creó el 2010-03-23 y el de react-three-fiber el 2019-02-25 (API de GitHub, fase A); son fechas de creación de repositorios, no primeros lanzamientos. Documentación de react-three-fiber: 'React-three-fiber is a React renderer for three.js'; v8 va con React 18 y v9 con React 19; se muestra v9.8.2, v10 en alfa (leído el 2026-11-04). Se mantiene como entrada de técnica por decisión de Sergio (coverage.md, respuesta 10). year_start 2011: Khronos publicó la especificación final de WebGL 1.0 el 3 de marzo de 2011, la primera especificación de la API 3D web sobre la que se apoya la técnica. Alternativas: 2010: repositorio de three.js creado el 2010-03-23 (censo, API de GitHub, no reabierto hoy; creación del repositorio, no un lanzamiento). 2019: repositorio de react-three-fiber creado (censo)."
+    },
+    "year_start": 2011
   },
   "use_when": {
     "en": [
@@ -119,9 +147,21 @@
   },
   "tech": {
     "libraries": [
-      { "name": "three.js", "url": "https://threejs.org/", "license": "MIT" },
-      { "name": "react-three-fiber (@react-three/fiber)", "url": "https://github.com/pmndrs/react-three-fiber", "license": "MIT" },
-      { "name": "drei (@react-three/drei)", "url": "https://github.com/pmndrs/drei", "license": "MIT" }
+      {
+        "name": "three.js",
+        "url": "https://threejs.org/",
+        "license": "MIT"
+      },
+      {
+        "name": "react-three-fiber (@react-three/fiber)",
+        "url": "https://github.com/pmndrs/react-three-fiber",
+        "license": "MIT"
+      },
+      {
+        "name": "drei (@react-three/drei)",
+        "url": "https://github.com/pmndrs/drei",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Each canvas holds a GPU context, so keep one or two per page and always provide a static fallback.",
@@ -132,7 +172,10 @@
     "complexity": "high",
     "performance": "heavy",
     "accessibility": "needs-care",
-    "notes": "Large bundles, model downloads and a GPU render loop. Canvas content is invisible to assistive tech, so keep content in the DOM; stop auto-motion under prefers-reduced-motion and provide a no-WebGL fallback."
+    "notes": {
+      "en": "Large bundles, model downloads and a GPU render loop. Canvas content is invisible to assistive tech, so keep content in the DOM; stop auto-motion under prefers-reduced-motion and provide a no-WebGL fallback.",
+      "es": "Bundles grandes, descargas de modelos y un bucle de render en la GPU. El contenido del canvas es invisible para las tecnologías de asistencia, así que mantén el contenido en el DOM; detén el movimiento automático con prefers-reduced-motion y ofrece una alternativa sin WebGL."
+    }
   },
   "prompt": {
     "en": "Add a real-time 3D hero built with react-three-fiber and drei: one GLB model on a soft studio environment with contact shadows, slow idle rotation and gentle cursor parallax. Keep the headline and call to action as DOM text over the canvas. Lazy-load the 3D bundle after first paint, cap device pixel ratio at 2, pause rendering when the hero is off screen, show a static poster image when WebGL is unavailable, and disable auto-rotation under prefers-reduced-motion.",
@@ -143,7 +186,10 @@
       "title": "Bruno Simon, portfolio",
       "url": "https://bruno-simon.com/",
       "type": "site",
-      "note": "Production personal portfolio rendered as a real-time 3D scene in a single full-page WebGL canvas (a lit grid floor and glowing ring at load); the page reports three.js revision 187 via window.__THREE__ today.",
+      "note": {
+        "en": "Production personal portfolio rendered as a real-time 3D scene in a single full-page WebGL canvas (a lit grid floor and glowing ring at load); the page reports three.js revision 187 via window.__THREE__ today.",
+        "es": "Portafolio personal en producción renderizado como escena 3D en tiempo real en un único canvas WebGL a página completa (un suelo de retícula iluminado y un anillo brillante al cargar); hoy la página reporta la revisión 187 de three.js vía window.__THREE__."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -151,12 +197,19 @@
       "title": "React Three Fiber examples (pmndrs)",
       "url": "https://r3f.docs.pmnd.rs/getting-started/examples",
       "type": "site",
-      "note": "Demo gallery, not production: dozens of live R3F scenes tagged by technique (soft shadows, caustics, transmission, portals, scroll, physics).",
+      "note": {
+        "en": "Demo gallery, not production: dozens of live R3F scenes tagged by technique (soft shadows, caustics, transmission, portals, scroll, physics).",
+        "es": "Galería de demos, no producción: decenas de escenas R3F en vivo etiquetadas por técnica (sombras suaves, cáusticas, transmisión, portales, scroll, física)."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["shader-mesh-gradient", "liquid-metal", "scroll-driven-animation"],
+  "related": [
+    "shader-mesh-gradient",
+    "liquid-metal",
+    "scroll-driven-animation"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -188,6 +241,12 @@
     {
       "title": "drei documentation (Poimandres)",
       "url": "https://drei.docs.pmnd.rs/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Khronos Releases Final WebGL 1.0 Specification (Khronos Group press release)",
+      "url": "https://www.khronos.org/news/press/khronos-releases-final-webgl-1.0-specification",
       "type": "docs",
       "accessed_at": "2026-11-04"
     }

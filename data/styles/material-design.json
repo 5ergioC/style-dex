@@ -1,0 +1,211 @@
+{
+  "slug": "material-design",
+  "name": {
+    "en": "Material Design",
+    "es": "Material Design"
+  },
+  "aliases": {
+    "en": [
+      "Material",
+      "Material Design 1",
+      "Material Design 2",
+      "Quantum Paper (codename)"
+    ],
+    "es": [
+      "diseño Material",
+      "Material 2"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "google",
+    "android",
+    "design-system",
+    "elevation",
+    "flat",
+    "cards",
+    "grid"
+  ],
+  "moods": [
+    "calm",
+    "serious",
+    "playful"
+  ],
+  "summary": {
+    "en": "Google's 2014 design language built on a 'digital paper' metaphor: flat colour surfaces with real edges, elevation shadows that show what sits above what, bold primary and accent colours, a baseline grid and responsive motion. Covers versions 1 and 2; Material You (version 3) has its own entry.",
+    "es": "El lenguaje de diseño de Google de 2014, basado en la metáfora del 'papel digital': superficies de color plano con bordes reales, sombras de elevación que muestran qué está encima de qué, colores primario y de acento intensos, una retícula base y movimiento con respuesta. Abarca las versiones 1 y 2; Material You (versión 3) tiene su propia entrada."
+  },
+  "traits": {
+    "en": [
+      "Flat surfaces with consistent elevation shadows (dp levels)",
+      "Bold primary colour plus one accent; floating action button",
+      "8dp baseline grid and keylines",
+      "Roboto type scale",
+      "Ripple feedback on touch"
+    ],
+    "es": [
+      "Superficies planas con sombras de elevación coherentes (niveles en dp)",
+      "Un color primario intenso más un acento; botón de acción flotante",
+      "Retícula base de 8dp y líneas clave",
+      "Escala tipográfica con Roboto",
+      "Respuesta en onda (ripple) al tocar"
+    ]
+  },
+  "origin": {
+    "era": "Google design language announced at Google I/O 2014 (Android L)",
+    "place": "Google, Mountain View",
+    "year_start": 2014,
+    "notes": {
+      "en": "Announced on 2014-06-25 at Google I/O, with Matías Duarte leading the redesign (Xataka Móvil, same day; Wikipedia). es.wikipedia gives the codename 'Quantum Paper'. A Duarte quote about digital material is only known through Wikipedia, so it is not reproduced. Kept separate from material-you by Sergio's decision (coverage.md, answer 6). m2.material.io, opened 2026-11-05, still hosts the Material 2 guidelines with a banner pointing to Material 3. Spanish practitioners keep the English name (Xataka Móvil, es.wikipedia), so name.es equals the English name on purpose (proper name).",
+      "es": "Se anunció el 2014-06-25 en Google I/O, con Matías Duarte al frente del rediseño (Xataka Móvil, el mismo día; Wikipedia). es.wikipedia da el nombre en clave 'Quantum Paper'. Una cita de Duarte sobre el material digital solo se conoce a través de Wikipedia, así que no se reproduce. Se mantiene separado de material-you por decisión de Sergio (coverage.md, respuesta 6). m2.material.io, abierto el 2026-11-05, sigue alojando las pautas de Material 2 con un aviso que remite a Material 3. En español se mantiene el nombre inglés (Xataka Móvil, es.wikipedia), así que name.es coincide a propósito con el inglés (nombre propio)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Android-adjacent apps and admin tools that want a familiar, documented system",
+      "Products that need clear hierarchy through elevation"
+    ],
+    "es": [
+      "Aplicaciones cercanas a Android y herramientas de administración que quieren un sistema conocido y documentado",
+      "Productos que necesitan una jerarquía clara mediante la elevación"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Brands that must not look like a Google product",
+      "When a newer Material You look is expected on current Android"
+    ],
+    "es": [
+      "Marcas que no deben parecer un producto de Google",
+      "Cuando en Android actual se espera el aspecto más reciente de Material You"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "One saturated primary (indigo, teal, red) with a darker variant for the app bar and a contrasting accent for the floating action button, on white or light grey surfaces.",
+      "es": "Un primario saturado (índigo, verde azulado, rojo) con una variante más oscura para la barra superior y un acento contrastante para el botón de acción flotante, sobre superficies blancas o gris claro."
+    },
+    "swatches": [
+      "#3f51b5",
+      "#303f9f",
+      "#ff4081",
+      "#fafafa",
+      "#212121"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Roboto with the Material type scale (Headline, Title, Subheading, Body, Caption); medium weight for buttons in all caps (Material 1 and 2).",
+      "es": "Roboto con la escala tipográfica de Material (Headline, Title, Subheading, Body, Caption); peso medio y mayúsculas en los botones (Material 1 y 2)."
+    }
+  },
+  "motion": {
+    "en": "Responsive and continuous: ripples from the touch point, surfaces that grow from their source, standard easing curves. Reduce under prefers-reduced-motion.",
+    "es": "Con respuesta y continuidad: ondas desde el punto de contacto, superficies que crecen desde su origen y curvas de suavizado estándar. Redúcelo con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--md-primary": "#3f51b5",
+    "--md-primary-dark": "#303f9f",
+    "--md-accent": "#ff4081",
+    "--md-elevation-2": "0 3px 1px -2px rgba(0,0,0,.2), 0 2px 2px 0 rgba(0,0,0,.14), 0 1px 5px 0 rgba(0,0,0,.12)",
+    "--md-radius": "4px"
+  },
+  "css_hints": [
+    ".card { border-radius: var(--md-radius); box-shadow: var(--md-elevation-2); background: #fff; }",
+    ".fab { width: 56px; height: 56px; border-radius: 50%; background: var(--md-accent); box-shadow: 0 6px 10px rgba(0,0,0,.3); }",
+    ".btn { text-transform: uppercase; letter-spacing: 0.089em; font-weight: 500; }",
+    "Spacing in multiples of 8px; app bar 56 to 64px tall"
+  ],
+  "checklist": {
+    "en": [
+      "Elevation levels used consistently (higher means more important or temporary)",
+      "One floating action button per screen at most",
+      "Spacing on an 8px grid",
+      "Ripple and motion reduced under prefers-reduced-motion"
+    ],
+    "es": [
+      "Los niveles de elevación se usan con coherencia (más alto es más importante o más temporal)",
+      "Como mucho un botón de acción flotante por pantalla",
+      "Espaciado en una retícula de 8px",
+      "Las ondas y el movimiento se reducen con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Material Components for the web",
+        "url": "https://github.com/material-components/material-components-web",
+        "license": null
+      }
+    ],
+    "notes": {
+      "en": "The library's license was not checked in this batch; MUI (React) implements Material 2 as well. Plain CSS shadows and an 8px grid cover a static sample.",
+      "es": "No se comprobó la licencia de la librería en esta tanda; MUI (React) también implementa Material 2. Las sombras CSS y una retícula de 8px bastan para una muestra estática."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Well documented with contrast guidance; accent-on-white combinations still need checking.",
+      "es": "Bien documentado y con pautas de contraste; las combinaciones de acento sobre blanco aún deben comprobarse."
+    }
+  },
+  "prompt": {
+    "en": "Style this app in Material Design 2: white and light-grey surfaces, an indigo primary app bar with a darker status strip, a pink accent floating action button, cards with 4px radius and Material elevation shadows, Roboto with the Material type scale, uppercase medium-weight buttons, and spacing on an 8px grid. Add ripple feedback on press, reduced under prefers-reduced-motion.",
+    "es": "Estiliza esta aplicación en Material Design 2: superficies blancas y gris claro, una barra superior en índigo primario con una franja de estado más oscura, un botón de acción flotante rosa de acento, tarjetas con radio de 4px y sombras de elevación de Material, Roboto con la escala tipográfica de Material, botones en mayúsculas y peso medio, y espaciado en una retícula de 8px. Añade la respuesta en onda al pulsar, reducida con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Material Design 2 guidelines (m2.material.io)",
+      "url": "https://m2.material.io/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: Google's Material 2 documentation site, still online, now opening with a banner and hero that promote Material 3. Official documentation, not a third-party product.",
+        "es": "Abierto el 2026-11-05: sitio de documentación de Material 2 de Google, todavía en línea, que ahora abre con un aviso y un hero que promocionan Material 3. Documentación oficial, no un producto de terceros."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "material-you",
+    "flat-design",
+    "card-based-layout",
+    "fluent-design"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Material Design es el nuevo diseño de Google para Android, Xataka Móvil (2014-06-25)",
+      "url": "https://www.xatakamovil.com/sistemas-operativos/material-design-es-el-nuevo-diseno-de-google-para-android-y-el-resto-de-sus-plataformas",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Launch date and Spanish usage of the name.",
+        "es": "Fecha de lanzamiento y uso del nombre en español."
+      }
+    },
+    {
+      "title": "Material Design, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Material_Design",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Material Design, Wikipedia en español",
+      "url": "https://es.wikipedia.org/wiki/Material_Design",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

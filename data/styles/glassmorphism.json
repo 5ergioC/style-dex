@@ -2,14 +2,39 @@
   "slug": "glassmorphism",
   "name": {
     "en": "Glassmorphism",
-    "es": "glassmorphism"
+    "es": "Glassmorphism"
   },
   "aliases": {
-    "en": ["glass UI", "frosted glass", "glassmorphic design", "Acrylic (Microsoft Fluent)"],
-    "es": ["glassmorfismo", "vidrio esmerilado"]
+    "en": [
+      "glass UI",
+      "frosted glass",
+      "glassmorphic design",
+      "Acrylic (Microsoft Fluent)"
+    ],
+    "es": [
+      "glassmorfismo",
+      "vidrio esmerilado"
+    ]
   },
-  "kinds": ["visual-style", "effect"],
-  "tags": ["glass", "blur", "translucent", "layered", "colorful", "2020s", "css", "backdrop-filter"],
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "glass",
+    "blur",
+    "translucent",
+    "layered",
+    "colorful",
+    "2020s",
+    "css",
+    "backdrop-filter"
+  ],
+  "moods": [
+    "dreamy",
+    "futuristic",
+    "elegant"
+  ],
   "summary": {
     "en": "Translucent panels that blur whatever sits behind them, so content seems to rest on frosted glass. It needs a colourful or detailed background to show, and a thin light edge to separate the layers.",
     "es": "Paneles translúcidos que difuminan lo que tienen detrás, de modo que el contenido parece apoyado sobre vidrio esmerilado. Necesita un fondo colorido o con detalle para lucirse, y un borde fino y claro para separar las capas."
@@ -34,7 +59,8 @@
     "era": "2020s UI trend, named in late 2020 alongside macOS Big Sur's translucency",
     "year_start": 2020,
     "notes": {
-      "en": "Michał Malewicz's 'Glassmorphism in user interfaces' (UX Collective, datePublished 2020-11-22 per page metadata; body member-only) named the trend. Wikipedia says he coined the term in 2020; his own coining statement was not readable, though his HYPE4 generator page says it was made 'by the person who created the glassmorphism name' (a self-claim). NN/g (2024) says it gained popularity since 2020 and that Microsoft calls its version Acrylic. Wikipedia names Windows Vista/7 Aero as a precursor. Kept apart from liquid-glass (Apple's refractive material, 2025) and from glass refraction shaders. Spanish: the untranslated form dominates (KeepCoding, Platzi); Cyberclick also uses 'glassmorfismo'."
+      "en": "Michał Malewicz's 'Glassmorphism in user interfaces' (UX Collective, datePublished 2020-11-22 per page metadata; body member-only) named the trend. Wikipedia says he coined the term in 2020; his own coining statement was not readable, though his HYPE4 generator page says it was made 'by the person who created the glassmorphism name' (a self-claim). NN/g (2024) says it gained popularity since 2020 and that Microsoft calls its version Acrylic. Wikipedia names Windows Vista/7 Aero as a precursor. Kept apart from liquid-glass (Apple's refractive material, 2025) and from glass refraction shaders. Spanish: the untranslated form dominates (KeepCoding, Platzi); Cyberclick also uses 'glassmorfismo'.",
+      "es": "'Glassmorphism in user interfaces' de Michał Malewicz (UX Collective, datePublished 2020-11-22 según los metadatos de la página; cuerpo solo para miembros) dio nombre a la tendencia. Wikipedia dice que él acuñó el término en 2020; su propia declaración no se pudo leer, aunque su generador en HYPE4 dice que lo hizo 'la persona que creó el nombre glassmorphism' (afirmación propia). NN/g (2024) dice que ganó popularidad desde 2020 y que Microsoft llama Acrylic a su versión. Wikipedia nombra Aero de Windows Vista/7 como precursor. Se mantiene separado de liquid-glass (el material refractivo de Apple, 2025) y de los shaders de refracción de vidrio. Español: domina la forma sin traducir (KeepCoding, Platzi); Cyberclick también usa 'glassmorfismo'."
     }
   },
   "use_when": {
@@ -70,7 +96,12 @@
       "en": "Vivid background (gradients or blobs in blue, violet, pink, teal) under white-tinted translucent panels. Text is usually white on dark-tinted glass or near-black on light glass; pick one per surface and test it over the busiest part of the backdrop.",
       "es": "Fondo vivo (degradados o manchas en azul, violeta, rosa, verde azulado) bajo paneles translúcidos teñidos de blanco. El texto suele ser blanco sobre vidrio oscuro o casi negro sobre vidrio claro; elige uno por superficie y pruébalo sobre la zona más cargada del fondo."
     },
-    "swatches": ["#0080FF", "#8B00FF", "#FF1493", "#20B2AA"]
+    "swatches": [
+      "#0080FF",
+      "#8B00FF",
+      "#FF1493",
+      "#20B2AA"
+    ]
   },
   "typography": {
     "guidance": {
@@ -134,7 +165,10 @@
     "complexity": "low",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "One CSS property, but backdrop blur is GPU work when used on many or large elements. NN/g warns that translucency often hurts text readability; contrast must be checked over every backdrop area."
+    "notes": {
+      "en": "One CSS property, but backdrop blur is GPU work when used on many or large elements. NN/g warns that translucency often hurts text readability; contrast must be checked over every backdrop area.",
+      "es": "Una sola propiedad CSS, pero el desenfoque de fondo es trabajo de GPU si se usa en muchos elementos o en elementos grandes. NN/g advierte que la translucidez suele perjudicar la legibilidad del texto; hay que comprobar el contraste sobre cada zona del fondo."
+    }
   },
   "prompt": {
     "en": "Style the interface as glassmorphism. Use a vivid gradient or soft colour-blob background, and place content on translucent panels: white at about 15% opacity, backdrop-filter blur of 16-24px with a little saturation, a 1px semi-transparent white border, 16px corners and a soft shadow. Stack two or three layers at most, with the key panel on top. Use a medium-weight sans-serif and check that text keeps 4.5:1 contrast over the busiest part of the background. Provide an opaque fallback when backdrop-filter is unsupported or the user prefers reduced transparency.",
@@ -145,7 +179,10 @@
       "title": "Glassmorphism CSS generator (HYPE4 / SquarePlanet)",
       "url": "https://hype4.academy/tools/glassmorphism-generator",
       "type": "site",
-      "note": "The settings panel is itself a translucent blurred card over coloured shapes; sliders for blur, transparency and depth output CSS. The site now brands itself SquarePlanet and says it was made by the person who named the style (self-claim).",
+      "note": {
+        "en": "The settings panel is itself a translucent blurred card over coloured shapes; sliders for blur, transparency and depth output CSS. The site now brands itself SquarePlanet and says it was made by the person who named the style (self-claim).",
+        "es": "El panel de ajustes es en sí una tarjeta translúcida desenfocada sobre formas de color; los controles de desenfoque, transparencia y profundidad generan CSS. El sitio ahora se presenta como SquarePlanet y dice que lo hizo la persona que nombró el estilo (afirmación propia)."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -153,12 +190,21 @@
       "title": "css.glass, glassmorphism CSS generator",
       "url": "https://css.glass/",
       "type": "site",
-      "note": "Frosted translucent panels and a blurred headline over a pink-orange gradient with floating glass squares; the generator panel is glass too.",
+      "note": {
+        "en": "Frosted translucent panels and a blurred headline over a pink-orange gradient with floating glass squares; the generator panel is glass too.",
+        "es": "Paneles translúcidos esmerilados y un titular desenfocado sobre un degradado rosa-naranja con cuadrados de vidrio flotantes; el panel del generador también es de vidrio."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["liquid-glass", "aurora-ui", "neumorphism", "claymorphism", "shader-mesh-gradient"],
+  "related": [
+    "liquid-glass",
+    "aurora-ui",
+    "neumorphism",
+    "claymorphism",
+    "shader-mesh-gradient"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -166,7 +212,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Glassmorphism (NN/g, Megan Brown, 2024-06-07)",
@@ -179,7 +228,10 @@
       "url": "https://uxdesign.cc/glassmorphism-in-user-interfaces-1f39bb1308c9",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "datePublished 2020-11-22 per page metadata; body member-only."
+      "note": {
+        "en": "datePublished 2020-11-22 per page metadata; body member-only.",
+        "es": "datePublished 2020-11-22 según los metadatos de la página; cuerpo solo para miembros."
+      }
     },
     {
       "title": "Glassmorphism in user interfaces (HYPE4 Academy, Michał Malewicz, undated)",

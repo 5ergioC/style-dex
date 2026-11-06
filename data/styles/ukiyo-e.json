@@ -2,14 +2,37 @@
   "slug": "ukiyo-e",
   "name": {
     "en": "Ukiyo-e",
-    "es": "ukiyo-e"
+    "es": "Ukiyo-e"
   },
   "aliases": {
-    "en": ["Japanese woodblock print style", "floating world style", "woodblock print"],
-    "es": ["estampa japonesa", "grabado japonés"]
+    "en": [
+      "Japanese woodblock print style",
+      "floating world style",
+      "woodblock print"
+    ],
+    "es": [
+      "estampa japonesa",
+      "grabado japonés"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["art", "japanese", "edo", "illustration", "flat", "outline", "editorial", "calm"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "art",
+    "japanese",
+    "edo",
+    "illustration",
+    "flat",
+    "outline",
+    "editorial",
+    "calm"
+  ],
+  "moods": [
+    "calm",
+    "elegant"
+  ],
   "summary": {
     "en": "Borrowed from Edo-period Japanese woodblock prints: flat areas of colour inside bold contour lines, stylised waves, clouds and mountains, and paper texture. On the web it appears as illustrated heroes and banners with cartouche labels, vertical text and red seal marks; real examples are mostly personal and portfolio sites.",
     "es": "Tomado de las estampas japonesas en madera del periodo Edo: zonas de color plano dentro de contornos marcados, olas, nubes y montañas estilizadas y textura de papel. En la web aparece en cabeceras y banners ilustrados con cartelas, texto vertical y sellos rojos; los ejemplos reales son sobre todo sitios personales y portafolios."
@@ -36,7 +59,8 @@
     "era": "Tokugawa (Edo) period Japan, 1603–1867",
     "place": "Japan",
     "notes": {
-      "en": "Britannica calls ukiyo-e 'one of the most important genres of art of the Tokugawa period (1603–1867)'. It gives no start year for the genre itself, so year_start is omitted; 1603 is the period start. The Spanish name is normally kept untranslated; 'ukiyo-e' as name.es rests on the es.wikipedia title only (supporting evidence) and is a draft. 'Estampa japonesa' is an unsourced alias draft."
+      "en": "Britannica calls ukiyo-e 'one of the most important genres of art of the Tokugawa period (1603–1867)'. It gives no start year for the genre itself, so year_start is omitted; 1603 is the period start. The Spanish name is normally kept untranslated; 'ukiyo-e' as name.es rests on the es.wikipedia title only (supporting evidence) and is a draft. 'Estampa japonesa' is an unsourced alias draft. year_start left empty (checked 2026-11-04): Britannica and the Met give the Tokugawa period and the Kanbun era (1661-72) but no single year the genre began.",
+      "es": "Britannica llama al ukiyo-e 'uno de los géneros artísticos más importantes del periodo Tokugawa (1603–1867)'. No da año de inicio para el género en sí, así que se omite year_start; 1603 es el inicio del periodo. El nombre en español normalmente se deja sin traducir; 'ukiyo-e' como name.es se apoya solo en el título de es.wikipedia (evidencia de apoyo) y es borrador. 'Estampa japonesa' es un alias borrador sin fuente. year_start vacío (revisado 2026-11-04): Britannica y el Met dan el periodo Tokugawa y la era Kanbun (1661-72), pero ningún año único de inicio del género."
     }
   },
   "use_when": {
@@ -72,7 +96,14 @@
       "en": "Muted, earthy print inks: deep indigo and mid blue, vermilion red for seals and accents, ochre, soft green, on a warm off-white paper tone, with near-black for outlines. Keep fills flat; use at most a gentle bokashi-like gradient in skies.",
       "es": "Tintas de estampa apagadas y terrosas: índigo profundo y azul medio, rojo bermellón para sellos y acentos, ocre, verde suave, sobre un tono papel cálido, con casi negro para los contornos. Mantén los rellenos planos; como mucho, un degradado suave tipo bokashi en los cielos."
     },
-    "swatches": ["#1F3A5F", "#3E6E9C", "#C8402E", "#D9A441", "#F2E8D5", "#1B1B1B"]
+    "swatches": [
+      "#1F3A5F",
+      "#3E6E9C",
+      "#C8402E",
+      "#D9A441",
+      "#F2E8D5",
+      "#1B1B1B"
+    ]
   },
   "typography": {
     "guidance": {
@@ -129,7 +160,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "aa",
-    "notes": "Flat illustration and CSS are light; large layered raster art and canvas waves cost more. Keep text off busy art, give illustrations alt text, and stop parallax and loops under prefers-reduced-motion."
+    "notes": {
+      "en": "Flat illustration and CSS are light; large layered raster art and canvas waves cost more. Keep text off busy art, give illustrations alt text, and stop parallax and loops under prefers-reduced-motion.",
+      "es": "La ilustración plana y el CSS son ligeros; el arte raster grande en capas y las olas en canvas cuestan más. Mantén el texto fuera del arte recargado, da texto alternativo a las ilustraciones y detén el parallax y los bucles con prefers-reduced-motion."
+    }
   },
   "prompt": {
     "en": "Design a homepage inspired by ukiyo-e woodblock prints. Use flat fills with dark 2–3px outlines, a palette of indigo, mid blue, vermilion and ochre on a warm paper tone, and an original SVG hero of stylised waves, banded clouds and a distant mountain. Add a small cartouche with a vertical label and a red seal mark as ornament. Body text in a plain serif on the paper tone. Waves may loop slowly, but all motion stops under prefers-reduced-motion. Do not copy historical prints.",
@@ -140,7 +174,10 @@
       "title": "Nazar Akanov, portfolio ('Ronin')",
       "url": "https://nazarakanov.vercel.app/",
       "type": "site",
-      "note": "Live personal portfolio: flat posterised colour fields, outlined illustration of a ronin on a tiled roof before a large moon, gold cloud bands, plum blossoms and vertical Japanese labels. The author's README calls it 'a short ukiyo-e anime film' in the 'Animatrix Program style', so it mixes ukiyo-e with anime. Code in Akanov-Kanta/portfolios (MIT); illustration asset licences not checked.",
+      "note": {
+        "en": "Live personal portfolio: flat posterised colour fields, outlined illustration of a ronin on a tiled roof before a large moon, gold cloud bands, plum blossoms and vertical Japanese labels. The author's README calls it 'a short ukiyo-e anime film' in the 'Animatrix Program style', so it mixes ukiyo-e with anime. Code in Akanov-Kanta/portfolios (MIT); illustration asset licences not checked.",
+        "es": "Portafolio personal en vivo: campos de color planos posterizados, ilustración contorneada de un ronin sobre un tejado de tejas ante una gran luna, bandas de nubes doradas, flores de ciruelo y etiquetas verticales en japonés. El README del autor lo llama 'a short ukiyo-e anime film' en el 'Animatrix Program style', así que mezcla ukiyo-e con anime. Código en Akanov-Kanta/portfolios (MIT); licencias de las ilustraciones sin revisar."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     },
@@ -148,7 +185,10 @@
       "title": "Edward Zhu, personal website ('Endless Waves' banner)",
       "url": "https://eddiezhu.dev/",
       "type": "site",
-      "note": "Live personal site: the home banner is a procedurally generated ukiyo-e sea with a Fuji silhouette, banded clouds, a vertical cartouche and a red seal on a paper tone. Only the banner carries the style; the rest of the page is plain. Repo Zhu-E/personal-website has no licence file.",
+      "note": {
+        "en": "Live personal site: the home banner is a procedurally generated ukiyo-e sea with a Fuji silhouette, banded clouds, a vertical cartouche and a red seal on a paper tone. Only the banner carries the style; the rest of the page is plain. Repo Zhu-E/personal-website has no licence file.",
+        "es": "Sitio personal en vivo: el banner de inicio es un mar ukiyo-e generado por procedimiento con la silueta del Fuji, nubes en bandas, un cartucho vertical y un sello rojo sobre tono de papel. Solo el banner lleva el estilo; el resto de la página es sencillo. El repositorio Zhu-E/personal-website no tiene archivo de licencia."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -156,12 +196,18 @@
       "title": "Under the Wave off Kanagawa (The Great Wave), Katsushika Hokusai (Art Institute of Chicago)",
       "url": "https://www.artic.edu/artworks/24645",
       "type": "artwork",
-      "note": "Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain.",
+      "note": {
+        "en": "Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain. Re-checked 2026-11-04: the page returns a Cloudflare block (403) to automated browsers; the record was confirmed through the official AIC API (api.artic.edu, artwork 24645: Hokusai, 1830/33, is_public_domain true).",
+        "es": "Obra de referencia, no web. El AIC la fecha en 1830/33 y marca la imagen como dominio público. Revisado de nuevo el 2026-11-04: la página devuelve un bloqueo de Cloudflare (403) a navegadores automatizados; el registro se confirmó con la API oficial del AIC (api.artic.edu, obra 24645: Hokusai, 1830/33, is_public_domain true)."
+      },
       "license": null,
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["flat-design", "grain-noise-texture"],
+  "related": [
+    "flat-design",
+    "grain-noise-texture"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -169,7 +215,10 @@
       "url": "https://www.britannica.com/art/ukiyo-e",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Opened in Phase A; returned 403 to curl in Phase B."
+      "note": {
+        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
+        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+      }
     },
     {
       "title": "Under the Wave off Kanagawa, Art Institute of Chicago",
@@ -177,14 +226,20 @@
       "type": "museum",
       "license": "CC0-1.0",
       "accessed_at": "2026-11-04",
-      "note": "AIC API data is CC0; the description field is CC BY 4.0."
+      "note": {
+        "en": "AIC API data is CC0; the description field is CC BY 4.0.",
+        "es": "Los datos de la API del AIC son CC0; el campo de descripción es CC BY 4.0."
+      }
     },
     {
       "title": "Ukiyo-e, Wikipedia (es)",
       "url": "https://es.wikipedia.org/wiki/Ukiyo-e",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Supporting evidence only for the Spanish name."
+      "note": {
+        "en": "Supporting evidence only for the Spanish name.",
+        "es": "Solo evidencia de apoyo para el nombre en español."
+      }
     }
   ],
   "provenance": {

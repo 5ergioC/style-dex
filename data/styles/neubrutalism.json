@@ -5,11 +5,33 @@
     "es": "Neo-brutalism"
   },
   "aliases": {
-    "en": ["neobrutalism", "neo-brutalism", "neo brutalism"],
-    "es": ["neubrutalism", "neobrutalismo"]
+    "en": [
+      "neobrutalism",
+      "neo-brutalism",
+      "neo brutalism"
+    ],
+    "es": [
+      "neubrutalism",
+      "neobrutalismo"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["bold", "playful", "2020s", "high-contrast", "saas", "retro", "css-only"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "bold",
+    "playful",
+    "2020s",
+    "high-contrast",
+    "saas",
+    "retro",
+    "css-only"
+  ],
+  "moods": [
+    "bold",
+    "playful",
+    "raw"
+  ],
   "summary": {
     "en": "A product-friendly descendant of web brutalism: flat saturated colours, thick black outlines, hard offset shadows and bold, quirky type on blocky layouts. It keeps brutalism's rawness but is more colourful and orderly.",
     "es": "Un descendiente del brutalismo web pensado para productos: colores planos saturados, contornos negros gruesos, sombras desplazadas duras y tipografía audaz y peculiar sobre composiciones en bloques. Conserva la crudeza del brutalismo pero es más colorido y ordenado."
@@ -37,7 +59,8 @@
   "origin": {
     "era": "Early 2020s UI trend",
     "notes": {
-      "en": "NN/g (2025): 'Neobrutalism (or neubrutalism)', an evolution of brutalism that is more colourful and orderly, citing Gumroad and Figma's brand refresh. The earliest dated source opened is Michal Malewicz, UX Collective, March 2022, which is not proof of a start year, so year_start is omitted. A 2021 Gumroad redesign as the origin appears only in unopened search snippets [unverified]. Coiner unsourced. Figma's 2026 trends list groups 'Neo-brutalism/\"anti-design\"'; StyleDex keeps them separate. Spanish: Platzi uses the English 'neo-brutalism'; no opened Spanish page uses 'neobrutalismo', so name.es keeps the English form (Spanish name policy, coverage.md answer 6) and 'neobrutalismo' is an unsourced alias."
+      "en": "NN/g (2025): 'Neobrutalism (or neubrutalism)', an evolution of brutalism that is more colourful and orderly, citing Gumroad and Figma's brand refresh. The earliest dated source opened is Michal Malewicz, UX Collective, March 2022, which is not proof of a start year, so year_start is omitted. A 2021 Gumroad redesign as the origin appears only in unopened search snippets [unverified]. Coiner unsourced. Figma's 2026 trends list groups 'Neo-brutalism/\"anti-design\"'; StyleDex keeps them separate. Spanish: Platzi uses the English 'neo-brutalism'; no opened Spanish page uses 'neobrutalismo', so name.es keeps the English form (Spanish name policy, coverage.md answer 6) and 'neobrutalismo' is an unsourced alias. year_start left empty (checked 2026-11-04): The earliest dated originator-type article (Malewicz, 2022-03-29) says the style is already 'taking over the web', so it reports an existing trend rather than its start or coinage.",
+      "es": "NN/g (2025): 'Neobrutalism (or neubrutalism)', una evolución del brutalismo más colorida y ordenada, con Gumroad y el rediseño de marca de Figma como ejemplos. La fuente fechada más antigua que se abrió es de Michal Malewicz, UX Collective, marzo de 2022, que no prueba un año de inicio, así que se omite year_start. Un rediseño de Gumroad en 2021 como origen aparece solo en fragmentos de búsqueda no abiertos [sin verificar]. Sin fuente sobre quién lo acuñó. La lista de tendencias 2026 de Figma agrupa 'Neo-brutalism/\"anti-design\"'; StyleDex los mantiene separados. Español: Platzi usa el inglés 'neo-brutalism'; ninguna página en español abierta usa 'neobrutalismo', así que name.es mantiene la forma inglesa (política de nombres en español, respuesta 6 en coverage.md) y 'neobrutalismo' es un alias sin fuente. year_start vacío (revisado 2026-11-04): el artículo fechado más antiguo de tipo autor (Malewicz, 2022-03-29) dice que el estilo ya está 'taking over the web', así que informa de una tendencia existente y no de su inicio o acuñación."
     }
   },
   "use_when": {
@@ -71,7 +94,13 @@
       "en": "Black for all outlines and shadows, an off-white or cream page, and 2–3 flat, saturated accents (yellow, pink, red, blue, mint). Put dark text on bright fills; avoid light text on yellow.",
       "es": "Negro para todos los contornos y sombras, una página blanco roto o crema y 2–3 acentos planos y saturados (amarillo, rosa, rojo, azul, menta). Texto oscuro sobre los rellenos vivos; evita texto claro sobre amarillo."
     },
-    "swatches": ["#000000", "#F4F4F0", "#FFC900", "#FF90E8", "#DC341E"]
+    "swatches": [
+      "#000000",
+      "#F4F4F0",
+      "#FFC900",
+      "#FF90E8",
+      "#DC341E"
+    ]
   },
   "typography": {
     "guidance": {
@@ -145,7 +174,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "needs-care",
-    "notes": "High contrast outlines help, but NN/g warns that bright pairings can fail contrast and that loud styling can overwhelm users or hide which elements are interactive."
+    "notes": {
+      "en": "High contrast outlines help, but NN/g warns that bright pairings can fail contrast and that loud styling can overwhelm users or hide which elements are interactive.",
+      "es": "Los contornos de alto contraste ayudan, pero NN/g advierte que las combinaciones brillantes pueden no cumplir el contraste y que el estilo estridente puede abrumar o esconder qué elementos son interactivos."
+    }
   },
   "prompt": {
     "en": "Restyle this UI in neubrutalism: an off-white page, thick 3px solid black borders on every card, button and input, hard black shadows offset 4px down and right with no blur, and flat saturated fills limited to yellow, pink and red. Use a heavy, characterful sans for headings and buttons and a plain sans for body text. On hover, nudge elements up-left and enlarge the shadow; on press, push them into the shadow. No gradients, blur or glass. Make sure every colour pair passes WCAG AA and focus states are obvious.",
@@ -156,7 +188,10 @@
       "title": "Gumroad",
       "url": "https://gumroad.com/",
       "type": "site",
-      "note": "Cited by NN/g as a neobrutalism example. The current homepage uses black 1px outlines, cream background (#f4f4f0) and flat yellow, red and gold fills, with hard unblurred black shadows (4px 4px 0, 2px 2px 0) and a translate shift appearing on hover rather than at rest. Toned down compared with the heavy-border version the style is known for.",
+      "note": {
+        "en": "Cited by NN/g as a neobrutalism example. The current homepage uses black 1px outlines, cream background (#f4f4f0) and flat yellow, red and gold fills, with hard unblurred black shadows (4px 4px 0, 2px 2px 0) and a translate shift appearing on hover rather than at rest. Toned down compared with the heavy-border version the style is known for.",
+        "es": "NN/g lo cita como ejemplo de neobrutalismo. La portada actual usa contornos negros de 1px, fondo crema (#f4f4f0) y rellenos planos amarillos, rojos y dorados, con sombras negras duras sin desenfoque (4px 4px 0, 2px 2px 0) y un desplazamiento translate que aparece al pasar el cursor y no en reposo. Más suave que la versión de bordes gruesos por la que se conoce el estilo."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -164,20 +199,32 @@
       "title": "Neobrutalism components",
       "url": "https://www.neobrutalism.dev/",
       "type": "site",
-      "note": "Component library site rendered in the style: 2px black borders and solid 4px 4px 0 black shadows. Source code at github.com/ekmas/neobrutalism-components (MIT).",
+      "note": {
+        "en": "Component library site rendered in the style: 2px black borders and solid 4px 4px 0 black shadows. Source code at github.com/ekmas/neobrutalism-components (MIT).",
+        "es": "Sitio de biblioteca de componentes hecho en el estilo: bordes negros de 2px y sombras negras sólidas de 4px 4px 0. Código fuente en github.com/ekmas/neobrutalism-components (MIT)."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["brutalism", "memphis-design", "flat-design"],
-  "derived_from": ["brutalism"],
+  "related": [
+    "brutalism",
+    "memphis-design",
+    "flat-design"
+  ],
+  "derived_from": [
+    "brutalism"
+  ],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Neobrutalism: Definition and Best Practices (Hayat Sheikh, NN/g, April 11, 2025)",
@@ -209,7 +256,10 @@
       "url": "https://platzi.com/cursos/lovable-builder/glassmorphism-vs-neo-brutalism-en-lovabl/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: English 'neo-brutalism'."
+      "note": {
+        "en": "Spanish usage: English 'neo-brutalism'.",
+        "es": "Uso en español: el inglés 'neo-brutalism'."
+      }
     },
     {
       "title": "Top Web design trends for 2026 (Figma resource library)",

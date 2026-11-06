@@ -5,11 +5,36 @@
     "es": "Aurora UI"
   },
   "aliases": {
-    "en": ["aurora gradients", "aurora background", "mesh gradient background", "blurred gradient background"],
-    "es": ["interfaz aurora", "fondo aurora"]
+    "en": [
+      "aurora gradients",
+      "aurora background",
+      "mesh gradient background",
+      "blurred gradient background"
+    ],
+    "es": [
+      "interfaz aurora",
+      "fondo aurora"
+    ]
   },
-  "kinds": ["visual-style", "effect"],
-  "tags": ["gradient", "blur", "colorful", "atmospheric", "soft", "saas", "2020s", "css"],
+  "kinds": [
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "gradient",
+    "blur",
+    "colorful",
+    "atmospheric",
+    "soft",
+    "saas",
+    "2020s",
+    "css"
+  ],
+  "moods": [
+    "dreamy",
+    "calm",
+    "futuristic"
+  ],
   "summary": {
     "en": "Large, soft, blurred colour fields that blend into each other like an aurora, placed behind an otherwise clean and legible interface. The colour does the decorating; the layout and type stay calm.",
     "es": "Grandes campos de color suaves y difuminados que se funden entre sí como una aurora boreal, detrás de una interfaz por lo demás limpia y legible. El color decora; la composición y la tipografía se mantienen tranquilas."
@@ -34,7 +59,8 @@
     "era": "2020s UI trend, named in early 2021",
     "year_start": 2021,
     "notes": {
-      "en": "Named in Michał Malewicz's article 'Aurora UI — new visual trend for 2021' (UX Collective metadata gives datePublished 2021-03-07; HYPE4 republished it). Neither version claims the coinage in so many words. Albert Walicki's tutorial of 2021-03-12 cites Stripe's header as an early user. daisyUI treats 'Mesh Gradient / Aurora UI' as descriptive labels rather than a documented movement and dates the look to the late-2010s gradient rebrand cycle. Overlaps shader-mesh-gradient, the WebGL technique that can produce the same look; Aurora UI here means the CSS blur look. es name unsourced (draft)."
+      "en": "Named in Michał Malewicz's article 'Aurora UI — new visual trend for 2021' (UX Collective metadata gives datePublished 2021-03-07; HYPE4 republished it). Neither version claims the coinage in so many words. Albert Walicki's tutorial of 2021-03-12 cites Stripe's header as an early user. daisyUI treats 'Mesh Gradient / Aurora UI' as descriptive labels rather than a documented movement and dates the look to the late-2010s gradient rebrand cycle. Overlaps shader-mesh-gradient, the WebGL technique that can produce the same look; Aurora UI here means the CSS blur look. es name unsourced (draft).",
+      "es": "Nombrado en el artículo de Michał Malewicz 'Aurora UI — new visual trend for 2021' (los metadatos de UX Collective dan datePublished 2021-03-07; HYPE4 lo republicó). Ninguna de las dos versiones afirma de forma explícita haber acuñado el término. El tutorial de Albert Walicki del 2021-03-12 cita la cabecera de Stripe como uno de los primeros usos. daisyUI trata 'Mesh Gradient / Aurora UI' como etiquetas descriptivas y no como un movimiento documentado, y sitúa el aspecto en el ciclo de rediseños con degradados de finales de la década de 2010. Se solapa con shader-mesh-gradient, la técnica WebGL que puede producir el mismo aspecto; aquí Aurora UI se refiere al aspecto de desenfoque con CSS. Nombre en español sin fuente (borrador)."
     }
   },
   "use_when": {
@@ -70,7 +96,13 @@
       "en": "Three or four saturated but neighbouring hues (for example electric blue, violet, magenta, cyan) on a dark or very light base. Keep the base neutral so the blobs glow; keep UI surfaces near-white or near-black for contrast. Avoid mixing more than one warm and one cool family, or the blend turns muddy.",
       "es": "Tres o cuatro tonos saturados pero vecinos (por ejemplo azul eléctrico, violeta, magenta, cian) sobre una base oscura o muy clara. Mantén la base neutra para que las manchas brillen, y las superficies de la interfaz casi blancas o casi negras para el contraste. No mezcles más de una familia cálida y una fría, o la fusión se ensucia."
     },
-    "swatches": ["#0B0B1A", "#3D5AFE", "#8B5CF6", "#EC4899", "#22D3EE"]
+    "swatches": [
+      "#0B0B1A",
+      "#3D5AFE",
+      "#8B5CF6",
+      "#EC4899",
+      "#22D3EE"
+    ]
   },
   "typography": {
     "guidance": {
@@ -134,7 +166,10 @@
     "complexity": "low",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Static gradients are cheap; large animated blur filters cost GPU time. Text placed directly on the colour field often fails contrast, so it needs solid backing."
+    "notes": {
+      "en": "Static gradients are cheap; large animated blur filters cost GPU time. Text placed directly on the colour field often fails contrast, so it needs solid backing.",
+      "es": "Los degradados estáticos son baratos; los filtros de desenfoque grandes y animados consumen GPU. El texto puesto directamente sobre el campo de color suele no cumplir el contraste, así que necesita un fondo sólido."
+    }
   },
   "prompt": {
     "en": "Build the page in Aurora UI style. Behind all content, place three or four very large, heavily blurred colour blobs in neighbouring hues (blue, violet, pink, cyan) on a dark neutral base, so they melt into a soft aurora with no visible edges. Keep the layout minimal with plenty of space. Put all text and controls on solid or near-solid surfaces in a clean sans-serif, with at least 4.5:1 contrast. If you animate the blobs, drift them slowly (about 20 seconds) using transform only, and turn the animation off for prefers-reduced-motion. Add a faint grain layer to avoid banding.",
@@ -145,7 +180,10 @@
       "title": "Stripe homepage",
       "url": "https://stripe.com/",
       "type": "site",
-      "note": "The hero has a large, soft, flowing multicolour gradient (orange, pink, violet, blue) behind a clean headline and buttons. It reads as ribbons more than round blurred blobs, the gradient-wave end of the style. Cited as an early Aurora UI user by Walicki (2021). Redirected to a localised page (stripe.com/es-us) when opened.",
+      "note": {
+        "en": "The hero has a large, soft, flowing multicolour gradient (orange, pink, violet, blue) behind a clean headline and buttons. It reads as ribbons more than round blurred blobs, the gradient-wave end of the style. Cited as an early Aurora UI user by Walicki (2021). Redirected to a localised page (stripe.com/es-us) when opened.",
+        "es": "El hero tiene un degradado grande, suave y fluido de varios colores (naranja, rosa, violeta, azul) detrás de un titular limpio y botones. Se lee más como cintas que como manchas redondas desenfocadas: el extremo de onda degradada del estilo. Walicki (2021) lo cita como uno de los primeros usos de Aurora UI. Al abrirlo redirigió a una página localizada (stripe.com/es-us)."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -153,12 +191,21 @@
       "title": "Aurora UI - how to create with CSS (Albert Walicki, DEV Community)",
       "url": "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g",
       "type": "article",
-      "note": "Tutorial dated 2021-03-12 that builds the look three ways: blurred absolutely positioned shapes, layered radial gradients and a blurred image, plus an animated version.",
+      "note": {
+        "en": "Tutorial dated 2021-03-12 that builds the look three ways: blurred absolutely positioned shapes, layered radial gradients and a blurred image, plus an animated version.",
+        "es": "Tutorial fechado el 2021-03-12 que construye el aspecto de tres maneras: formas desenfocadas con posición absoluta, degradados radiales superpuestos y una imagen desenfocada, más una versión animada."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["glassmorphism", "shader-mesh-gradient", "grain-noise-texture", "liquid-glass", "vaporwave"],
+  "related": [
+    "glassmorphism",
+    "shader-mesh-gradient",
+    "grain-noise-texture",
+    "liquid-glass",
+    "vaporwave"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -166,14 +213,20 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Aurora UI — new visual trend for 2021 (UX Collective, Michal Malewicz)",
       "url": "https://uxdesign.cc/aurora-ui-new-visual-trend-for-2021-c763a7daa7e2",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "datePublished 2021-03-07 per page metadata; body member-only."
+      "note": {
+        "en": "datePublished 2021-03-07 per page metadata; body member-only.",
+        "es": "datePublished 2021-03-07 según los metadatos de la página; cuerpo solo para miembros."
+      }
     },
     {
       "title": "Aurora UI — new visual trend for 2021 (HYPE4 Academy, Michał Malewicz)",
@@ -192,7 +245,10 @@
       "url": "https://trends.daisyui.com/trend/mesh-gradient-aurora-ui/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Calls the names descriptive labels; no license stated on the page."
+      "note": {
+        "en": "Calls the names descriptive labels; no license stated on the page.",
+        "es": "Llama a los nombres etiquetas descriptivas; la página no indica licencia."
+      }
     }
   ],
   "provenance": {

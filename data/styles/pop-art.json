@@ -5,11 +5,37 @@
     "es": "Arte pop"
   },
   "aliases": {
-    "en": ["pop art", "Pop", "comic pop", "Lichtenstein style"],
-    "es": ["pop art", "estilo pop"]
+    "en": [
+      "pop art",
+      "Pop",
+      "comic pop",
+      "Lichtenstein style"
+    ],
+    "es": [
+      "pop art",
+      "estilo pop"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["playful", "bold", "colorful", "comic", "halftone", "1950s", "1960s", "retro", "outlines"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "playful",
+    "bold",
+    "colorful",
+    "comic",
+    "halftone",
+    "1950s",
+    "1960s",
+    "retro",
+    "outlines"
+  ],
+  "moods": [
+    "playful",
+    "bold",
+    "energetic"
+  ],
   "summary": {
     "en": "Pop Art on the web means flat, saturated primaries, thick black outlines, Ben-Day or halftone dot fills, comic speech bubbles and oversized slogans, and repeated product or portrait tiles in the manner of a screen print.",
     "es": "El arte pop en la web son primarios planos y saturados, gruesos contornos negros, rellenos de puntos Ben-Day o de semitono, bocadillos de cómic y lemas enormes, y mosaicos repetidos de productos o retratos a la manera de la serigrafía."
@@ -36,7 +62,8 @@
     "era": "mid-1950s Britain, late 1950s United States",
     "place": "United Kingdom and United States",
     "notes": {
-      "en": "Tate dates pop art to the mid 1950s in Britain and the late 1950s in the United States; it also cites Richard Hamilton's 1957 letter listing pop art's characteristics, which the census used as year_start; the key is omitted here because it is not a founding date. Spelling: Tate writes 'pop art'; Museo Thyssen uses both 'arte pop' and 'pop art'. On the web the comic (Lichtenstein) look overlaps with the halftone entry."
+      "en": "Tate dates pop art to the mid 1950s in Britain and the late 1950s in the United States; it also cites Richard Hamilton's 1957 letter listing pop art's characteristics, which the census used as year_start; the key is omitted here because it is not a founding date. Spelling: Tate writes 'pop art'; Museo Thyssen uses both 'arte pop' and 'pop art'. On the web the comic (Lichtenstein) look overlaps with the halftone entry. year_start left empty (checked 2026-11-04): Tate gives 'mid 1950s in Britain' and Britannica 'late 1950s', with no founding year; the 1957 Hamilton letter is a description, not a start, and accounts of the term's first use conflict.",
+      "es": "Tate fecha el pop art a mediados de los cincuenta en Gran Bretaña y a finales de los cincuenta en Estados Unidos; también cita la carta de Richard Hamilton de 1957 que enumera las características del pop art, que el censo usó como year_start; aquí se omite la clave porque no es una fecha fundacional. Grafía: Tate escribe 'pop art'; el Museo Thyssen usa tanto 'arte pop' como 'pop art'. En la web el aspecto de cómic (Lichtenstein) se solapa con la entrada de halftone. year_start vacío (revisado 2026-11-04): Tate da 'mediados de los cincuenta en Gran Bretaña' y Britannica 'finales de los cincuenta', sin año fundacional; la carta de Hamilton de 1957 es una descripción, no un inicio, y los relatos sobre el primer uso del término se contradicen."
     }
   },
   "use_when": {
@@ -70,7 +97,14 @@
       "en": "Printing-press primaries at full saturation (red, yellow, cyan-blue, magenta) with pure black outlines and white. Use dots in a lighter tint of the fill colour. Keep text areas on flat white or yellow, never on dots.",
       "es": "Primarios de imprenta a plena saturación (rojo, amarillo, azul cian, magenta) con contornos negro puro y blanco. Los puntos van en un tinte más claro del color de relleno. Deja las zonas de texto sobre blanco o amarillo planos, nunca sobre puntos."
     },
-    "swatches": ["#FFE600", "#E4002B", "#0077C8", "#E5007E", "#111111", "#FFFFFF"]
+    "swatches": [
+      "#FFE600",
+      "#E4002B",
+      "#0077C8",
+      "#E5007E",
+      "#111111",
+      "#FFFFFF"
+    ]
   },
   "typography": {
     "guidance": {
@@ -130,7 +164,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "needs-care",
-    "notes": "Saturated pairs (red on blue, white on yellow) often fail contrast, and dot textures behind text reduce legibility. Comic display faces are hard to read in long runs."
+    "notes": {
+      "en": "Saturated pairs (red on blue, white on yellow) often fail contrast, and dot textures behind text reduce legibility. Comic display faces are hard to read in long runs.",
+      "es": "Los pares saturados (rojo sobre azul, blanco sobre amarillo) suelen no cumplir el contraste, y las texturas de puntos detrás del texto reducen la legibilidad. Las tipografías de exhibición tipo cómic son difíciles de leer en textos largos."
+    }
   },
   "prompt": {
     "en": "Style this page as Pop Art. Use flat, saturated primaries (yellow, red, blue, magenta) with white and pure black. Give cards, buttons and images thick black outlines and a hard offset shadow, no blur and no rounded corners. Add Ben-Day dot textures made with CSS radial gradients in background areas, never behind body text. Use one or two comic devices, such as a starburst badge or a speech-bubble callout, and a heavy comic-style display face in capitals for headlines. Keep body text in a sturdy sans on white or yellow, check WCAG AA contrast, and keep any pop animations short and non-flashing.",
@@ -141,7 +178,10 @@
       "title": "daisyUI UI trends: Pop Art admin demo ('Shelf Pop')",
       "url": "https://trends.daisyui.com/pop-art/admin/demo/",
       "type": "site",
-      "note": "Demo, not production. Yellow sidebar, black outlines on stat cards, heavy condensed capitals ('BIG PRINTS. GOOD NUMBERS.'), a red primary button and a photo of repeated supermarket products. No Ben-Day dots in the first screen. No open license shown on the trends site.",
+      "note": {
+        "en": "Demo, not production. Yellow sidebar, black outlines on stat cards, heavy condensed capitals ('BIG PRINTS. GOOD NUMBERS.'), a red primary button and a photo of repeated supermarket products. No Ben-Day dots in the first screen. No open license shown on the trends site.",
+        "es": "Demo, no producción. Barra lateral amarilla, contornos negros en las tarjetas de estadística, mayúsculas condensadas pesadas ('BIG PRINTS. GOOD NUMBERS.'), un botón principal rojo y una foto de productos de supermercado repetidos. Sin puntos Ben-Day en la primera pantalla. El sitio de tendencias no muestra licencia abierta."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -149,12 +189,19 @@
       "title": "Pop Art Website (Cody Hartleben, Behance)",
       "url": "https://www.behance.net/gallery/7956539/Pop-Art-Website",
       "type": "site",
-      "note": "Concept, not production: an art-history and design project published 3 Apr 2013, shown as screen mock-ups with no live link. The mock-up shows blue halftone dots, a magenta panel, a 'POP ART' wordmark, a speech bubble and a Warhol-style soup can. No license shown on the project page; treated as all rights reserved.",
+      "note": {
+        "en": "Concept, not production: an art-history and design project published 3 Apr 2013, shown as screen mock-ups with no live link. The mock-up shows blue halftone dots, a magenta panel, a 'POP ART' wordmark, a speech bubble and a Warhol-style soup can. No license shown on the project page; treated as all rights reserved. Re-checked 2026-11-04 in a browser (curl gets 403 from bot protection): still live; halftone dots, POP ART wordmark, soup can and speech bubble visible.",
+        "es": "Concepto, no producción: un proyecto de historia del arte y diseño publicado el 3 de abril de 2013, mostrado como maquetas de pantalla sin enlace en vivo. La maqueta muestra puntos de semitono azules, un panel magenta, un logotipo 'POP ART', un globo de diálogo y una lata de sopa al estilo Warhol. La página del proyecto no muestra licencia; se trata como todos los derechos reservados. Revisado de nuevo el 2026-11-04 en un navegador (curl recibe 403 por protección antibots): sigue en línea; se ven los puntos de semitono, el logotipo POP ART, la lata de sopa y el globo de diálogo."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["memphis-design", "neubrutalism", "op-art"],
+  "related": [
+    "memphis-design",
+    "neubrutalism",
+    "op-art"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -168,14 +215,20 @@
       "url": "https://www.museothyssen.org/coleccion/artistas/lichtenstein-roy",
       "type": "museum",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'arte pop'."
+      "note": {
+        "en": "Spanish usage: 'arte pop'.",
+        "es": "Uso en español: 'arte pop'."
+      }
     },
     {
       "title": "James Rosenquist – Museo Nacional Thyssen-Bornemisza",
       "url": "https://www.museothyssen.org/coleccion/artistas/rosenquist-james",
       "type": "museum",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'pop art'."
+      "note": {
+        "en": "Spanish usage: 'pop art'.",
+        "es": "Uso en español: 'pop art'."
+      }
     },
     {
       "title": "Pop Art UI Design Style (daisyUI UI design trends)",

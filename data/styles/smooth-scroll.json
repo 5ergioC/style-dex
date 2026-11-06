@@ -1,0 +1,180 @@
+{
+  "slug": "smooth-scroll",
+  "name": {
+    "en": "Smooth scroll",
+    "es": "Scroll suave"
+  },
+  "aliases": {
+    "en": [
+      "inertia scroll",
+      "Lenis scroll",
+      "scroll smoothing"
+    ],
+    "es": [
+      "desplazamiento suave",
+      "scroll con inercia"
+    ]
+  },
+  "kinds": [
+    "interaction",
+    "technique"
+  ],
+  "tags": [
+    "scroll",
+    "javascript",
+    "agency",
+    "inertia",
+    "gsap",
+    "lenis"
+  ],
+  "moods": [
+    "elegant",
+    "calm"
+  ],
+  "summary": {
+    "en": "JavaScript interpolates native scrolling so the page glides with easing and inertia instead of jumping by wheel steps, often as the base for scroll-linked effects. Different from scroll-driven animation, which animates elements from the scroll position; this changes the feel of the scroll itself.",
+    "es": "JavaScript interpola el scroll nativo para que la página se deslice con suavizado e inercia en lugar de saltar a golpes de rueda, a menudo como base de efectos ligados al scroll. Es distinto de la animación guiada por el scroll, que anima elementos según la posición; esto cambia la sensación del propio scroll."
+  },
+  "traits": {
+    "en": [
+      "Wheel input eased over a few hundred milliseconds",
+      "Inertia after the user stops",
+      "Keeps native scrollbars and anchors when done well",
+      "Pairs with parallax and pinned sections"
+    ],
+    "es": [
+      "La entrada de la rueda se suaviza a lo largo de unos cientos de milisegundos",
+      "Inercia cuando el usuario se detiene",
+      "Conserva las barras de scroll y los anclajes nativos cuando está bien hecho",
+      "Se combina con parallax y secciones fijadas"
+    ]
+  },
+  "origin": {
+    "era": "2020s agency sites",
+    "year_start": 2022,
+    "notes": {
+      "en": "year_start 2022 is an evidence floor: the darkroomengineering/lenis repository ('Smooth scroll as it should be', MIT) was created 2022-02-21 (GitHub API). The Lenis site, which now redirects to lenis.dev, calls itself 'The smooth scroll library by darkroom.engineering' and says smooth scroll 'used to be a hard sell'. GSAP ScrollSmoother exists but its docs were not opened. The pejorative 'scrolljacking' has no opened source. Spanish name and aliases are drafts.",
+      "es": "year_start 2022 es un mínimo con evidencia: el repositorio darkroomengineering/lenis ('Smooth scroll as it should be', MIT) se creó el 2022-02-21 (API de GitHub). El sitio de Lenis, que ahora redirige a lenis.dev, se presenta como la librería de scroll suave de darkroom.engineering y dice que el scroll suave antes costaba vender. Existe GSAP ScrollSmoother, pero no se abrió su documentación. El término peyorativo 'scrolljacking' no tiene fuente abierta. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Visual storytelling and agency sites built around scroll effects",
+      "When pinned sections or parallax stutter with stepped wheel input"
+    ],
+    "es": [
+      "Sitios de agencia y relatos visuales construidos alrededor de efectos de scroll",
+      "Cuando las secciones fijadas o el parallax tiemblan con la rueda a saltos"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Content and reference sites where native scroll is expected",
+      "When it breaks find-in-page, anchors, keyboard scrolling or nested scroll areas"
+    ],
+    "es": [
+      "Sitios de contenido y consulta donde se espera el scroll nativo",
+      "Cuando rompe la búsqueda en página, los anclajes, el scroll con teclado o las zonas de scroll anidadas"
+    ]
+  },
+  "motion": {
+    "en": "Short easing (lerp around 0.1, or about 1 s duration); never change scroll distance. Turn off under prefers-reduced-motion and leave touch scrolling native.",
+    "es": "Suavizado corto (lerp de 0,1 aprox., o cerca de 1 s de duración); nunca cambies la distancia recorrida. Apágalo con prefers-reduced-motion y deja nativo el scroll táctil."
+  },
+  "tokens": {
+    "--smooth-lerp": "0.1",
+    "--smooth-duration": "1.2s"
+  },
+  "css_hints": [
+    "html { scroll-behavior: smooth; } /* native, only for anchor jumps */",
+    "With Lenis: keep html height auto and let the library drive window scroll (no fake transformed wrapper)",
+    "@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } } and skip initialising the library"
+  ],
+  "checklist": {
+    "en": [
+      "Native scrollbar, keyboard, anchors and find-in-page still work",
+      "Touch devices keep native momentum",
+      "Disabled under prefers-reduced-motion",
+      "Nested scrollable areas still scroll"
+    ],
+    "es": [
+      "La barra de scroll nativa, el teclado, los anclajes y la búsqueda en página siguen funcionando",
+      "Los dispositivos táctiles conservan su inercia nativa",
+      "Desactivado con prefers-reduced-motion",
+      "Las zonas con scroll anidado siguen funcionando"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Lenis (darkroom.engineering)",
+        "url": "https://github.com/darkroomengineering/lenis",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "CSS scroll-behavior: smooth only affects programmatic and anchor scrolling; wheel smoothing needs JavaScript (Lenis, GSAP ScrollSmoother).",
+      "es": "scroll-behavior: smooth en CSS solo afecta al scroll programático y de anclajes; suavizar la rueda requiere JavaScript (Lenis, GSAP ScrollSmoother)."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "A rAF loop on every frame while scrolling. Taking over the scroll can cause motion sickness and break expectations; respect reduced motion.",
+      "es": "Un bucle de rAF en cada fotograma mientras se hace scroll. Tomar el control del scroll puede marear y romper expectativas; respeta el movimiento reducido."
+    }
+  },
+  "prompt": {
+    "en": "Add smooth scrolling with Lenis: initialise it only when prefers-reduced-motion is not set and the pointer is fine, use lerp 0.1, keep the native scrollbar and anchors, and leave touch scrolling native. Sync any scroll-driven effects to Lenis's scroll event instead of a second loop.",
+    "es": "Añade scroll suave con Lenis: inicialízalo solo si no está activo prefers-reduced-motion y el puntero es preciso, usa lerp 0,1, conserva la barra de scroll y los anclajes nativos y deja nativo el scroll táctil. Sincroniza los efectos guiados por el scroll con el evento de scroll de Lenis en lugar de un segundo bucle."
+  },
+  "examples": [
+    {
+      "title": "Lenis, smooth scroll library (darkroom.engineering)",
+      "url": "https://lenis.darkroom.engineering/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: redirects to lenis.dev; an animated intro, then a long scroll page that uses the library itself. Site design is proprietary; the library is MIT.",
+        "es": "Abierto el 2026-11-05: redirige a lenis.dev; una intro animada y luego una página larga que usa la propia librería. El diseño del sitio es propietario; la librería es MIT."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "scroll-driven-animation",
+    "parallax-scrolling",
+    "scrollytelling"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Lenis, Smooth Scroll",
+      "url": "https://lenis.dev/",
+      "type": "docs",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Read 2026-11-05.",
+        "es": "Leído el 2026-11-05."
+      }
+    },
+    {
+      "title": "darkroomengineering/lenis (GitHub)",
+      "url": "https://github.com/darkroomengineering/lenis",
+      "type": "repo",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Creation date and MIT license read from the GitHub API on 2026-11-05.",
+        "es": "Fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

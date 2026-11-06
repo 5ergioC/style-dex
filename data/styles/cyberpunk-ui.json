@@ -5,11 +5,37 @@
     "es": "Interfaz cyberpunk"
   },
   "aliases": {
-    "en": ["sci-fi UI", "HUD UI", "FUI (futuristic UI)", "cyberpunk interface"],
-    "es": ["interfaz ciberpunk", "UI cyberpunk", "interfaz de ciencia ficción"]
+    "en": [
+      "sci-fi UI",
+      "HUD UI",
+      "FUI (futuristic UI)",
+      "cyberpunk interface"
+    ],
+    "es": [
+      "interfaz ciberpunk",
+      "UI cyberpunk",
+      "interfaz de ciencia ficción"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["dark", "neon", "futuristic", "sci-fi", "hud", "glitch", "gaming", "edgy"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "dark",
+    "neon",
+    "futuristic",
+    "sci-fi",
+    "hud",
+    "glitch",
+    "gaming",
+    "edgy"
+  ],
+  "moods": [
+    "futuristic",
+    "technical",
+    "bold",
+    "energetic"
+  ],
   "summary": {
     "en": "A dark interface language borrowed from cyberpunk film and game screens: panels with clipped, angled corners, thin glowing outlines, HUD-style labels and the odd glitch or scanline. The look suggests high-tech machinery in a gritty future.",
     "es": "Un lenguaje de interfaz oscuro tomado de las pantallas del cine y los videojuegos cyberpunk: paneles con esquinas recortadas en ángulo, contornos finos que brillan, etiquetas tipo HUD y algún glitch o línea de barrido. Sugiere maquinaria de alta tecnología en un futuro sucio."
@@ -37,7 +63,8 @@
   "origin": {
     "era": "Sci-fi film and game HUDs; web frameworks 2010s-2020s",
     "notes": {
-      "en": "The genre is literary: Britannica says Bruce Bethke coined 'cyberpunk' with a 1983 story and that Gibson's Neuromancer (1984) made it a movement; it names Blade Runner (1982) as a famous film expression. No opened source defines or dates cyberpunk UI as a web style, so year_start is omitted. Web evidence is component libraries: augmented-ui (v2.0.0 released 2020-08-30, 'Cyberpunk-inspired web UI made easy') and Arwes ('Futuristic Sci-Fi UI Web Framework', now unmaintained). The 'FUI' alias is unsourced. The Spanish name is unsourced (draft); 'ciberpunk' is a Spanish spelling seen in search results only [unverified]."
+      "en": "The genre is literary: Britannica says Bruce Bethke coined 'cyberpunk' with a 1983 story and that Gibson's Neuromancer (1984) made it a movement; it names Blade Runner (1982) as a famous film expression. No opened source defines or dates cyberpunk UI as a web style, so year_start is omitted. Web evidence is component libraries: augmented-ui (v2.0.0 released 2020-08-30, 'Cyberpunk-inspired web UI made easy') and Arwes ('Futuristic Sci-Fi UI Web Framework', now unmaintained). The 'FUI' alias is unsourced. The Spanish name is unsourced (draft); 'ciberpunk' is a Spanish spelling seen in search results only [unverified]. year_start left empty (checked 2026-11-04): Britannica dates the literary genre (term coined 1983, movement from Neuromancer 1984), but no opened source dates cyberpunk UI as a web or interface style.",
+      "es": "El género es literario: Britannica dice que Bruce Bethke acuñó 'cyberpunk' con un relato de 1983 y que Neuromante (1984) de Gibson lo convirtió en movimiento; cita Blade Runner (1982) como su expresión cinematográfica más famosa. Ninguna fuente abierta define ni fecha la UI cyberpunk como estilo web, así que se omite year_start. La evidencia web son bibliotecas de componentes: augmented-ui (v2.0.0 publicada el 2020-08-30, 'Cyberpunk-inspired web UI made easy') y Arwes ('Futuristic Sci-Fi UI Web Framework', ya sin mantenimiento). El alias 'FUI' no tiene fuente. El nombre en español no tiene fuente (borrador); 'ciberpunk' es una grafía en español vista solo en resultados de búsqueda [sin verificar]. year_start vacío (revisado 2026-11-04): Britannica fecha el género literario (término acuñado en 1983, movimiento desde Neuromante en 1984), pero ninguna fuente abierta fecha la UI cyberpunk como estilo web o de interfaz."
     }
   },
   "use_when": {
@@ -73,7 +100,13 @@
       "en": "Neon on dark. Start from a near-black base and pick one dominant accent plus one secondary; more than two neons turns into noise. Cyan with magenta is the classic pair, but acid yellow with cyan (as on cyberpunk.net) and terminal green also read as cyberpunk. Keep body text a light neutral, not neon, and reserve glow for headings, borders and active states.",
       "es": "Neón sobre oscuro. Parte de una base casi negra y elige un acento dominante y uno secundario; más de dos neones se vuelve ruido. Cian con magenta es la pareja clásica, pero amarillo ácido con cian (como en cyberpunk.net) y verde terminal también se leen como cyberpunk. Deja el texto de cuerpo en un neutro claro, no en neón, y reserva el brillo para títulos, bordes y estados activos."
     },
-    "swatches": ["#0D0D0D", "#00FFFF", "#FF00FF", "#FCEE0A", "#00FF66"]
+    "swatches": [
+      "#0D0D0D",
+      "#00FFFF",
+      "#FF00FF",
+      "#FCEE0A",
+      "#00FF66"
+    ]
   },
   "typography": {
     "guidance": {
@@ -135,8 +168,16 @@
   },
   "tech": {
     "libraries": [
-      { "name": "augmented-ui", "url": "https://github.com/propjockey/augmented-ui", "license": "BSD-2-Clause" },
-      { "name": "Arwes", "url": "https://github.com/arwes/arwes", "license": "MIT" }
+      {
+        "name": "augmented-ui",
+        "url": "https://github.com/propjockey/augmented-ui",
+        "license": "BSD-2-Clause"
+      },
+      {
+        "name": "Arwes",
+        "url": "https://github.com/arwes/arwes",
+        "license": "MIT"
+      }
     ],
     "notes": {
       "en": "Plain CSS is enough: clip-path polygons, borders, box-shadow glow and a repeating-linear-gradient overlay. augmented-ui packages clipped-corner shapes as CSS mixins applied with a data-augmented-ui attribute (v2.0.0). Arwes is a React sci-fi framework; its README says it is no longer maintained, so treat it as reference.",
@@ -147,7 +188,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Static CSS is cheap; continuous glitch animations and large blurred shadows cost more. Neon text on dark often fails contrast at small sizes, and flicker or glitch can trigger photosensitive users (keep under 3 flashes per second and honour prefers-reduced-motion). Seed dataset values: performance 'Moderate', accessibility 'Limited (dark+neon)'."
+    "notes": {
+      "en": "Static CSS is cheap; continuous glitch animations and large blurred shadows cost more. Neon text on dark often fails contrast at small sizes, and flicker or glitch can trigger photosensitive users (keep under 3 flashes per second and honour prefers-reduced-motion). Seed dataset values: performance 'Moderate', accessibility 'Limited (dark+neon)'.",
+      "es": "El CSS estático es barato; las animaciones glitch continuas y las sombras grandes desenfocadas cuestan más. El texto neón sobre oscuro suele no cumplir el contraste en tamaños pequeños, y el parpadeo o el glitch pueden afectar a personas fotosensibles (menos de 3 destellos por segundo y respetar prefers-reduced-motion). Valores del dataset semilla: performance 'Moderate', accessibility 'Limited (dark+neon)'."
+    }
   },
   "prompt": {
     "en": "Build this interface in a cyberpunk HUD style. Use a near-black background with one dominant neon accent (cyan) and one secondary (magenta or acid yellow). Give panels and buttons 45-degree clipped corners instead of rounded ones, with thin glowing outlines and small corner brackets. Set labels and numbers in an uppercase monospace with wide tracking and add machine-like prefixes such as '01_' or '///'. Keep body text a light neutral that passes WCAG AA. Add a faint static scanline overlay and a short glitch only on hover, and turn all glitch motion off under prefers-reduced-motion.",
@@ -158,7 +202,10 @@
       "title": "Cyberpunk 2077 official site (CD PROJEKT RED)",
       "url": "https://www.cyberpunk.net/",
       "type": "site",
-      "note": "Production site. Acid-yellow and cyan palette rather than green, panels cut with clip-path (a polygon with an 18px corner cut), cyan-outlined frames and HUD-style section labels such as '/// .NEWS.MODULE_'. A cookie banner covers part of the page on load; it was not interacted with.",
+      "note": {
+        "en": "Production site. Acid-yellow and cyan palette rather than green, panels cut with clip-path (a polygon with an 18px corner cut), cyan-outlined frames and HUD-style section labels such as '/// .NEWS.MODULE_'. A cookie banner covers part of the page on load; it was not interacted with.",
+        "es": "Sitio en producción. Paleta amarillo ácido y cian en lugar de verde, paneles recortados con clip-path (un polígono con una esquina cortada de 18px), marcos con contorno cian y etiquetas de sección tipo HUD como '/// .NEWS.MODULE_'. Un banner de cookies tapa parte de la página al cargar; no se interactuó con él."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -166,12 +213,19 @@
       "title": "augmented-ui",
       "url": "https://augmented-ui.com/",
       "type": "site",
-      "note": "The library's own site and docs, built with it: dark background, yellow-outlined panels with clipped and notched corners, grid backdrop. Describes itself as 'Futuristic, Sci-Fi shaping for any element'.",
+      "note": {
+        "en": "The library's own site and docs, built with it: dark background, yellow-outlined panels with clipped and notched corners, grid backdrop. Describes itself as 'Futuristic, Sci-Fi shaping for any element'.",
+        "es": "El sitio y la documentación de la propia biblioteca, hechos con ella: fondo oscuro, paneles con contorno amarillo y esquinas recortadas y con muescas, fondo de retícula. Se describe como 'Futuristic, Sci-Fi shaping for any element'."
+      },
       "license": "BSD-2-Clause",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["y2k", "vaporwave", "brutalism"],
+  "related": [
+    "y2k",
+    "vaporwave",
+    "brutalism"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -179,7 +233,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Cyberpunk (Britannica, Scott Spires and Britannica Editors)",
@@ -187,7 +244,10 @@
       "type": "article",
       "license": "proprietary",
       "accessed_at": "2026-11-04",
-      "note": "Origin of the term (Bruce Bethke, 1983), Neuromancer (1984), Blade Runner (1982), the slogan 'High tech, low life'."
+      "note": {
+        "en": "Origin of the term (Bruce Bethke, 1983), Neuromancer (1984), Blade Runner (1982), the slogan 'High tech, low life'.",
+        "es": "Origen del término (Bruce Bethke, 1983), Neuromante (1984), Blade Runner (1982), el lema 'High tech, low life'."
+      }
     },
     {
       "title": "propjockey/augmented-ui (GitHub)",
@@ -202,7 +262,10 @@
       "type": "repo",
       "license": "MIT",
       "accessed_at": "2026-11-04",
-      "note": "README states the project is no longer maintained. arwes.dev refused the connection on 2026-11-04."
+      "note": {
+        "en": "README states the project is no longer maintained. arwes.dev refused the connection on 2026-11-04.",
+        "es": "El README indica que el proyecto ya no se mantiene. arwes.dev rechazó la conexión el 2026-11-04."
+      }
     }
   ],
   "provenance": {

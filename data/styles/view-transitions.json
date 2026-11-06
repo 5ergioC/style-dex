@@ -1,0 +1,204 @@
+{
+  "slug": "view-transitions",
+  "name": {
+    "en": "View transitions",
+    "es": "Transiciones de vista"
+  },
+  "aliases": {
+    "en": [
+      "View Transition API",
+      "page transitions",
+      "shared-element transition",
+      "cross-document view transition",
+      "morphing page transition"
+    ],
+    "es": [
+      "API de View Transitions",
+      "transiciones entre páginas",
+      "transición de elemento compartido"
+    ]
+  },
+  "kinds": [
+    "technique",
+    "interaction"
+  ],
+  "tags": [
+    "navigation",
+    "animation",
+    "browser-api",
+    "css",
+    "spa",
+    "mpa",
+    "morph"
+  ],
+  "moods": [
+    "elegant",
+    "calm",
+    "technical"
+  ],
+  "summary": {
+    "en": "The browser snapshots the old and new state of a page and animates between them, so a navigation or DOM change morphs (a thumbnail grows into a hero, a list reorders) instead of cutting. Works within a page and, in supporting browsers, across pages.",
+    "es": "El navegador captura el estado anterior y el nuevo de una página y anima entre ambos, de modo que una navegación o un cambio del DOM se transforma (una miniatura crece hasta ser el hero, una lista se reordena) en lugar de cortar. Funciona dentro de una página y, en los navegadores compatibles, entre páginas."
+  },
+  "traits": {
+    "en": [
+      "Cross-fade of the whole page by default",
+      "Named elements morph between their old and new position and size",
+      "Directional slides for back and forward navigation",
+      "Styled entirely with CSS pseudo-elements and animations"
+    ],
+    "es": [
+      "Fundido cruzado de toda la página por defecto",
+      "Los elementos con nombre se transforman entre su posición y tamaño anterior y nuevo",
+      "Deslizamientos con dirección para navegar atrás y adelante",
+      "Se estiliza por completo con pseudoelementos y animaciones CSS"
+    ]
+  },
+  "origin": {
+    "era": "2020s browser-native API",
+    "year_start": 2022,
+    "notes": {
+      "en": "year_start 2022: the W3C publication history gives the First Public Working Draft of CSS View Transitions Module Level 1 as 2022-10-25. Chrome docs: same-document transitions from Chrome 111, cross-document from Chrome 126. The demo collection by Bramus (Chrome DevRel), read 2026-11-05, lists support per demo across Chrome, Safari and Firefox. Pre-API JavaScript page transitions are older (codrops/PageTransitions, 2013; MorphingPageTransition, 2017). Kept as a technique entry by Sergio's decision (coverage.md, answer 10). Spanish name and aliases are drafts.",
+      "es": "year_start 2022: el historial de publicación del W3C da el 2022-10-25 como First Public Working Draft de CSS View Transitions Module Level 1. Documentación de Chrome: transiciones dentro del mismo documento desde Chrome 111 y entre documentos desde Chrome 126. La colección de demos de Bramus (Chrome DevRel), leída el 2026-11-05, indica la compatibilidad de cada demo en Chrome, Safari y Firefox. Las transiciones de página con JavaScript anteriores a la API son más antiguas (codrops/PageTransitions, 2013; MorphingPageTransition, 2017). Se mantiene como entrada de técnica por decisión de Sergio (coverage.md, respuesta 10). El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "List-to-detail navigation (shop grids, galleries, profiles)",
+      "Multi-page sites that want app-like continuity without a SPA framework",
+      "Reordering, filtering or adding and removing items"
+    ],
+    "es": [
+      "Navegación de lista a detalle (tiendas, galerías, perfiles)",
+      "Sitios de varias páginas que quieren continuidad de aplicación sin un framework SPA",
+      "Reordenar, filtrar o añadir y quitar elementos"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Slow pages, where the transition waits on the network and feels sluggish",
+      "Long or bouncy animations on every click",
+      "When it is the only cue for a state change"
+    ],
+    "es": [
+      "Páginas lentas, donde la transición espera a la red y se siente pesada",
+      "Animaciones largas o con rebote en cada clic",
+      "Cuando es la única señal de un cambio de estado"
+    ]
+  },
+  "motion": {
+    "en": "Short (200 to 400 ms), eased, and meaningful: the morph shows where an item went. Disable or reduce to a cross-fade under prefers-reduced-motion.",
+    "es": "Corta (200 a 400 ms), con suavizado y con sentido: la transformación muestra adónde fue un elemento. Desactívala o redúcela a un fundido con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--vt-duration": "300ms",
+    "--vt-easing": "cubic-bezier(0.2, 0, 0, 1)"
+  },
+  "css_hints": [
+    "@view-transition { navigation: auto; } /* opt in to cross-document transitions */",
+    ".card img { view-transition-name: product-42; } /* same name on the detail page hero */",
+    "::view-transition-group(*) { animation-duration: var(--vt-duration); animation-timing-function: var(--vt-easing); }",
+    "document.startViewTransition(() => updateDOM()); for same-document changes",
+    "@media (prefers-reduced-motion: reduce) { ::view-transition-group(*) { animation: none; } }"
+  ],
+  "checklist": {
+    "en": [
+      "Works without the API (feature-detect; navigation still happens)",
+      "Each view-transition-name is unique on the page",
+      "Durations under about 400 ms",
+      "Reduced-motion users get no movement"
+    ],
+    "es": [
+      "Funciona sin la API (detección de soporte; la navegación sigue ocurriendo)",
+      "Cada view-transition-name es único en la página",
+      "Duraciones por debajo de unos 400 ms",
+      "Quien pide movimiento reducido no recibe movimiento"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Native API, no library. Astro and other frameworks wrap it. Progressive enhancement: unsupported browsers just navigate.",
+      "es": "API nativa, sin librería. Astro y otros frameworks la envuelven. Mejora progresiva: los navegadores sin soporte simplemente navegan."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Snapshots are composited by the browser and are cheap. The risk is motion sickness from large morphs; honour prefers-reduced-motion.",
+      "es": "Las capturas las compone el navegador y son baratas. El riesgo es el mareo por transformaciones grandes; respeta prefers-reduced-motion."
+    }
+  },
+  "prompt": {
+    "en": "Add view transitions to this site. Opt in to cross-document transitions with @view-transition { navigation: auto; }, give each product thumbnail and its detail-page hero the same view-transition-name so the image morphs between pages, and keep the default cross-fade for everything else at 300 ms with a smooth ease-out. Feature-detect for same-document updates with document.startViewTransition, and remove all animation under prefers-reduced-motion.",
+    "es": "Añade transiciones de vista a este sitio. Activa las transiciones entre documentos con @view-transition { navigation: auto; }, da a cada miniatura de producto y al hero de su página de detalle el mismo view-transition-name para que la imagen se transforme entre páginas, y deja el fundido por defecto para todo lo demás en 300 ms con un ease-out suave. Detecta el soporte para las actualizaciones dentro del documento con document.startViewTransition y elimina toda animación con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "View Transitions demos, Bramus (Chrome DevRel)",
+      "url": "https://view-transitions.chrome.dev/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: collection of same- and cross-document demos (pagination, stack navigator, cards, video zoom, circle reveal) with per-browser support notes. Source on GitHub under Apache-2.0, per the page footer.",
+        "es": "Abierto el 2026-11-05: colección de demos dentro del documento y entre documentos (paginación, navegador en pila, tarjetas, zoom de vídeo, revelado circular) con notas de compatibilidad por navegador. Código en GitHub con licencia Apache-2.0, según el pie de la página."
+      },
+      "license": "Apache-2.0",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "codrops/astro-shop-view-transitions (GitHub)",
+      "url": "https://github.com/codrops/astro-shop-view-transitions",
+      "type": "repo",
+      "note": {
+        "en": "README read 2026-11-05: a minimalist shop built with Astro and the View Transitions API, with a demo video and a live demo link; MIT.",
+        "es": "README leído el 2026-11-05: una tienda minimalista hecha con Astro y la API de View Transitions, con vídeo y enlace a una demo en vivo; MIT."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "scroll-driven-animation",
+    "card-based-layout",
+    "smooth-scroll"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "CSS View Transitions Module Level 1, publication history (W3C)",
+      "url": "https://www.w3.org/standards/history/css-view-transitions-1/",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Smooth transitions with the View Transition API, Chrome for Developers",
+      "url": "https://developer.chrome.com/docs/web-platform/view-transitions",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "View Transition API, MDN",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "View Transitions demos, Bramus",
+      "url": "https://view-transitions.chrome.dev/",
+      "type": "docs",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Read 2026-11-05 for per-demo browser support.",
+        "es": "Leído el 2026-11-05 para la compatibilidad de cada demo."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

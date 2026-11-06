@@ -2,14 +2,34 @@
   "slug": "neumorphism",
   "name": {
     "en": "Neumorphism",
-    "es": "neumorfismo"
+    "es": "Neumorfismo"
   },
   "aliases": {
-    "en": ["Neuomorphism", "New skeuomorphism", "Soft UI"],
-    "es": ["neumorphism"]
+    "en": [
+      "Neuomorphism",
+      "New skeuomorphism",
+      "Soft UI"
+    ],
+    "es": [
+      "neumorphism"
+    ]
   },
-  "kinds": ["visual-style"],
-  "tags": ["soft", "monochrome", "shadow", "embossed", "minimal", "2020s", "css", "low-contrast"],
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "soft",
+    "monochrome",
+    "shadow",
+    "embossed",
+    "minimal",
+    "2020s",
+    "css",
+    "low-contrast"
+  ],
+  "moods": [
+    "calm"
+  ],
   "summary": {
     "en": "Monochrome soft interfaces where elements look extruded from, or pressed into, a background of the same colour. The depth comes only from a pair of shadows, one light and one dark, so contrast is low by design.",
     "es": "Interfaces suaves y monocromas donde los elementos parecen extruidos del fondo, o hundidos en él, que es del mismo color. La profundidad sale solo de un par de sombras, una clara y una oscura, así que el contraste es bajo por diseño."
@@ -34,7 +54,8 @@
     "era": "Dribbble and Instagram UI trend, late 2019",
     "year_start": 2019,
     "notes": {
-      "en": "Michał Malewicz's 'Neumorphism in user interfaces' (UX Collective, 2019-12-17) says a commenter, Jason Kelley, called the 'New skeuomorphism' trend 'Neuomorphism' and that he dropped the 'o'. Wikipedia spells the name 'Jason Kelly' and traces many of the ideas to a Dribbble banking-app shot by Alexander Plyuto (not opened). NN/g says it never became mainstream because of low contrast and unclear clickability. 2026 trend reports (Figma, DesignRush) list it again as a revival; Fireart uses 'Soft UI (or Neumorphism)' as a synonym. 'Neomorphism' appears in no opened source. Spanish 'neumorfismo' is sourced (KeepCoding, es.wikipedia)."
+      "en": "Michał Malewicz's 'Neumorphism in user interfaces' (UX Collective, 2019-12-17) says a commenter, Jason Kelley, called the 'New skeuomorphism' trend 'Neuomorphism' and that he dropped the 'o'. Wikipedia spells the name 'Jason Kelly' and traces many of the ideas to a Dribbble banking-app shot by Alexander Plyuto (not opened). NN/g says it never became mainstream because of low contrast and unclear clickability. 2026 trend reports (Figma, DesignRush) list it again as a revival; Fireart uses 'Soft UI (or Neumorphism)' as a synonym. 'Neomorphism' appears in no opened source. Spanish 'neumorfismo' is sourced (KeepCoding, es.wikipedia).",
+      "es": "'Neumorphism in user interfaces' de Michał Malewicz (UX Collective, 2019-12-17) dice que un comentarista, Jason Kelley, llamó 'Neuomorphism' a la tendencia 'New skeuomorphism' y que él quitó la 'o'. Wikipedia escribe el nombre 'Jason Kelly' y atribuye muchas de las ideas a un shot de Dribbble de una app bancaria de Alexander Plyuto (no abierto). NN/g dice que nunca llegó a ser mayoritario por el bajo contraste y la clicabilidad poco clara. Los informes de tendencias de 2026 (Figma, DesignRush) lo vuelven a listar como resurgimiento; Fireart usa 'Soft UI (or Neumorphism)' como sinónimo. 'Neomorphism' no aparece en ninguna fuente abierta. 'Neumorfismo' en español tiene fuente (KeepCoding, es.wikipedia)."
     }
   },
   "use_when": {
@@ -68,7 +89,12 @@
       "en": "One light, slightly tinted neutral for both background and elements (soft grey, pale blue, pale pink). Derive the light shadow by lightening it toward white and the dark shadow by darkening it about 15-25%. Add a single saturated accent for state and icons, and use dark text for labels.",
       "es": "Un único neutro claro ligeramente teñido para fondo y elementos (gris suave, azul pálido, rosa pálido). La sombra clara se obtiene aclarándolo hacia el blanco y la oscura oscureciéndolo un 15-25 % aproximadamente. Añade un solo acento saturado para estados e iconos, y usa texto oscuro en las etiquetas."
     },
-    "swatches": ["#E0E5EC", "#FFFFFF", "#A3B1C6", "#31344B"]
+    "swatches": [
+      "#E0E5EC",
+      "#FFFFFF",
+      "#A3B1C6",
+      "#31344B"
+    ]
   },
   "typography": {
     "guidance": {
@@ -143,7 +169,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "risky",
-    "notes": "Two shadows are cheap to render. NN/g notes low contrast hurts accessibility and makes it hard to tell what is clickable; the style needs added cues to pass WCAG."
+    "notes": {
+      "en": "Two shadows are cheap to render. NN/g notes low contrast hurts accessibility and makes it hard to tell what is clickable; the style needs added cues to pass WCAG.",
+      "es": "Dos sombras son baratas de renderizar. NN/g señala que el bajo contraste perjudica la accesibilidad y dificulta saber qué es clicable; el estilo necesita señales añadidas para cumplir WCAG."
+    }
   },
   "prompt": {
     "en": "Design the interface in neumorphism (soft UI). Use one pale neutral, such as #e0e5ec, for both the page and every element, with no borders. Give raised elements two shadows from a single top-left light: a white one up and left, a darker tint of the base down and right. Pressed or active states switch to inset shadows over about 150ms. Use rounded corners around 16px, generous padding, dark grey text in a rounded sans-serif and one accent colour for icons and active states. Keep it accessible: 4.5:1 text contrast, a visible focus ring and a non-shadow cue on every button.",
@@ -154,7 +183,10 @@
       "title": "Neumorphism UI demo (Themesberg)",
       "url": "https://demo.themesberg.com/neumorphism-ui/",
       "type": "site",
-      "note": "Live UI kit: the whole page shares one pale grey-blue, and the logo tile, nav buttons and Download button are raised with paired light and dark shadows. Source repo is MIT.",
+      "note": {
+        "en": "Live UI kit: the whole page shares one pale grey-blue, and the logo tile, nav buttons and Download button are raised with paired light and dark shadows. Source repo is MIT. Re-checked 2026-11-04 in a browser (curl got 429, rate limiting): 92 elements use paired shadows (rgb(184,185,190) 6px 6px 12px and #fff -6px -6px 12px) on a #E6E7EE page.",
+        "es": "Kit de UI en vivo: toda la página comparte un gris azulado pálido, y el mosaico del logo, los botones de navegación y el botón Download se elevan con pares de sombras claras y oscuras. El repositorio es MIT. Revisado de nuevo el 2026-11-04 en un navegador (curl recibió 429, límite de peticiones): 92 elementos usan sombras en pareja (rgb(184,185,190) 6px 6px 12px y #fff -6px -6px 12px) sobre una página #E6E7EE."
+      },
       "license": "MIT",
       "checked_at": "2026-11-04"
     },
@@ -162,20 +194,33 @@
       "title": "Neumorphism.io CSS shadow generator (Adam Giebl)",
       "url": "https://neumorphism.io/",
       "type": "site",
-      "note": "A soft square extruded from a grey page, with sliders for size, distance, intensity and blur and four shape presets; the control panel is neumorphic too. Source repo is BSD-3-Clause.",
+      "note": {
+        "en": "A soft square extruded from a grey page, with sliders for size, distance, intensity and blur and four shape presets; the control panel is neumorphic too. Source repo is BSD-3-Clause.",
+        "es": "Un cuadrado suave extruido de una página gris, con controles de tamaño, distancia, intensidad y desenfoque y cuatro formas predefinidas; el panel de control también es neumórfico. El repositorio es BSD-3-Clause."
+      },
       "license": "BSD-3-Clause",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["skeuomorphism", "claymorphism", "glassmorphism", "flat-design"],
-  "derived_from": ["skeuomorphism"],
+  "related": [
+    "skeuomorphism",
+    "claymorphism",
+    "glassmorphism",
+    "flat-design"
+  ],
+  "derived_from": [
+    "skeuomorphism"
+  ],
   "sources": [
     {
       "title": "UI/UX Pro Max Skill, styles dataset",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Neumorphism in user interfaces (UX Collective, Michal Malewicz, 2019-12-17)",

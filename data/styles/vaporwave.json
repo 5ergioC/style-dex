@@ -26,6 +26,11 @@
     "internet-culture",
     "music"
   ],
+  "moods": [
+    "nostalgic",
+    "dreamy",
+    "playful"
+  ],
   "summary": {
     "en": "An internet aesthetic that grew alongside the vaporwave music microgenre in the early 2010s. It collages the consumer culture and computer graphics of the 1980s and 1990s (Greco-Roman busts, old operating-system windows, palm trees, Japanese text) in pastel pink, cyan and violet, with a tone that sits between nostalgia and irony.",
     "es": "Una estética de internet que creció junto al microgénero musical vaporwave a principios de los años 2010. Hace collage con la cultura de consumo y los gráficos de computadora de los años 80 y 90 (bustos grecorromanos, ventanas de sistemas operativos antiguos, palmeras, texto japonés) en rosa, cian y violeta pastel, con un tono entre la nostalgia y la ironía."
@@ -53,8 +58,10 @@
   "origin": {
     "era": "Early 2010s internet music microgenre and aesthetic, drawing on 1980s-1990s imagery",
     "notes": {
-      "en": "Whelan and Nowak (Open Cultural Studies, 2018) write that vaporwave was 'first emerging in the early 2010s' and that audio and visual markers of the 1980s and 1990s, office workspaces, media technology and advertising are prominent in the aesthetic. Pavan (Revista Aedos, 2025) lists Greco-Roman statues, obsolete electronics, computer graphics and corporate logos. English Wikipedia also says early 2010s; Spanish Wikipedia says mid-2010s. No opened source gives a single start year, so year_start is omitted. Readings of the style as a critique of capitalism are disputed (Whelan and Nowak). The 'vapourwave' alias is unsourced. Spanish name sourced from es.wikipedia only."
-    }
+      "en": "Whelan and Nowak (Open Cultural Studies, 2018) write that vaporwave was 'first emerging in the early 2010s' and that audio and visual markers of the 1980s and 1990s, office workspaces, media technology and advertising are prominent in the aesthetic. Pavan (Revista Aedos, 2025) lists Greco-Roman statues, obsolete electronics, computer graphics and corporate logos. English Wikipedia also says early 2010s; Spanish Wikipedia says mid-2010s. Readings of the style as a critique of capitalism are disputed (Whelan and Nowak). The 'vapourwave' alias is unsourced. Spanish name sourced from es.wikipedia only. year_start 2010: AIGA Eye on Design explicitly dates vaporwave's emergence to 2010; Pen dates the early work Eccojams Vol. 1 to 2010. Alternatives: Same page: 'really started to accelerate around 2010 and 2011'. Pen (https://pen-online.com/culture/vaporwave-an-obsession-with-the-1980s, 2021): Eccojams Vol. 1 in 2010, Floral Shoppe 2011, genre 'emerged online in the 2010s'. Whelan & Nowak 2018: early 2010s. Spanish Wikipedia: mid-2010s.",
+      "es": "Whelan y Nowak (Open Cultural Studies, 2018) escriben que el vaporwave fue 'first emerging in the early 2010s' y que en la estética destacan marcas sonoras y visuales de los años ochenta y noventa, espacios de oficina, tecnología de medios y publicidad. Pavan (Revista Aedos, 2025) enumera estatuas grecorromanas, electrónica obsoleta, gráficos por computadora y logotipos corporativos. Wikipedia en inglés también dice principios de los 2010; Wikipedia en español dice mediados de los 2010. Las lecturas del estilo como crítica del capitalismo están en disputa (Whelan y Nowak). El alias 'vapourwave' no tiene fuente. Nombre en español con fuente solo en es.wikipedia. year_start 2010: AIGA Eye on Design fecha explícitamente el surgimiento del vaporwave en 2010; Pen fecha la obra temprana Eccojams Vol. 1 en 2010. Alternativas: la misma página: 'really started to accelerate around 2010 and 2011'. Pen (https://pen-online.com/culture/vaporwave-an-obsession-with-the-1980s, 2021): Eccojams Vol. 1 en 2010, Floral Shoppe 2011, el género 'emerged online in the 2010s'. Whelan y Nowak 2018: principios de los 2010. Wikipedia en español: mediados de los 2010."
+    },
+    "year_start": 2010
   },
   "use_when": {
     "en": [
@@ -162,7 +169,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "needs-care",
-    "notes": "Mostly static CSS, so cheap; large animated gradients and blend modes cost more on low-end devices. Pastel text often fails contrast, decorative Japanese and full-width text can confuse screen readers, and looping grids or glitches need prefers-reduced-motion. Seed dataset values: performance 'Moderate', accessibility 'Poor (motion)'."
+    "notes": {
+      "en": "Mostly static CSS, so cheap; large animated gradients and blend modes cost more on low-end devices. Pastel text often fails contrast, decorative Japanese and full-width text can confuse screen readers, and looping grids or glitches need prefers-reduced-motion. Seed dataset values: performance 'Moderate', accessibility 'Poor (motion)'.",
+      "es": "Sobre todo CSS estático, así que barato; los degradados grandes animados y los modos de fusión cuestan más en equipos modestos. El texto pastel suele no cumplir el contraste, el texto decorativo en japonés y de ancho completo puede confundir a los lectores de pantalla, y las retículas en bucle o los glitches necesitan prefers-reduced-motion. Valores del dataset semilla: performance 'Moderate', accessibility 'Poor (motion)'."
+    }
   },
   "prompt": {
     "en": "Design this page in a vaporwave style. Use a pastel-neon palette of pink, cyan, mint and violet with a pink-to-violet sunset gradient behind the hero, and a perspective grid that recedes to a horizon. Add retro operating-system windows with bevelled grey frames and gradient title bars, and decorative cut-out objects such as a marble bust or a palm tree (use placeholders I can replace with licensed images). Pair a classical serif display with a plain sans, and space a few display words widely. Keep all text at WCAG AA contrast, keep glitch and VHS lines subtle, and stop every loop under prefers-reduced-motion.",
@@ -173,7 +183,10 @@
       "title": "Feelin'Good WordPress theme demo (Automattic)",
       "url": "https://wp-themes.com/feelingood/",
       "type": "site",
-      "note": "Live theme demo described by its authors as 'a blog theme with a bold vaporwave aesthetic': pink-violet sunset photo of a pool with palm trees, translucent pink post cards, brush-script logo with a Japanese subtitle. Theme page: https://wordpress.org/themes/feelingood/ (v1.0.2, last updated 2024-04-30).",
+      "note": {
+        "en": "Live theme demo described by its authors as 'a blog theme with a bold vaporwave aesthetic': pink-violet sunset photo of a pool with palm trees, translucent pink post cards, brush-script logo with a Japanese subtitle. Theme page: https://wordpress.org/themes/feelingood/ (v1.0.2, last updated 2024-04-30).",
+        "es": "Demo de tema en vivo que sus autores describen como 'a blog theme with a bold vaporwave aesthetic': foto de atardecer rosa-violeta de una piscina con palmeras, tarjetas de entradas rosas translúcidas, logotipo en letra de pincel con subtítulo en japonés. Página del tema: https://wordpress.org/themes/feelingood/ (v1.0.2, última actualización 2024-04-30)."
+      },
       "license": "GPL-2.0-or-later",
       "checked_at": "2026-11-04"
     },
@@ -181,7 +194,10 @@
       "title": "Vaporwave admin panel demo (daisyUI UI Trends)",
       "url": "https://trends.daisyui.com/vaporwave/admin/demo/",
       "type": "site",
-      "note": "Catalog demo, not a production site: a record-label dashboard themed with pink, violet and cyan on a lavender base, Zen Dots and Monoton display fonts. The linked trend page (https://trends.daisyui.com/trend/vaporwave/) explains the style. No license stated on the page.",
+      "note": {
+        "en": "Catalog demo, not a production site: a record-label dashboard themed with pink, violet and cyan on a lavender base, Zen Dots and Monoton display fonts. The linked trend page (https://trends.daisyui.com/trend/vaporwave/) explains the style. No license stated on the page.",
+        "es": "Demo de catálogo, no un sitio en producción: un panel de sello discográfico con rosa, violeta y cian sobre base lavanda, tipografías de exhibición Zen Dots y Monoton. La página de tendencia enlazada (https://trends.daisyui.com/trend/vaporwave/) explica el estilo. La página no indica licencia."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
@@ -200,7 +216,10 @@
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "type": "dataset",
       "license": "MIT",
-      "note": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE."
+      "note": {
+        "en": "Seed data; see ATTRIBUTION.md and third_party/ui-ux-pro-max/LICENSE.",
+        "es": "Datos semilla; ver ATTRIBUTION.md y third_party/ui-ux-pro-max/LICENSE."
+      }
     },
     {
       "title": "Whelan, A. & Nowak, R. (2018). \"Vaporwave Is (Not) a Critique of Capitalism\": Genre Work in An Online Music Scene. Open Cultural Studies 2(1), 451-462 (University of Wollongong repository record)",
@@ -208,7 +227,10 @@
       "type": "article",
       "license": "All rights reserved (per repository record)",
       "accessed_at": "2026-11-04",
-      "note": "Peer-reviewed. Abstract read: 'first emerging in the early 2010s'; 1980s-1990s audio and visual markers, office workspaces, media technology and advertising. DOI 10.1515/culture-2018-0041. Full text not read."
+      "note": {
+        "en": "Peer-reviewed. Abstract read: 'first emerging in the early 2010s'; 1980s-1990s audio and visual markers, office workspaces, media technology and advertising. DOI 10.1515/culture-2018-0041. Full text not read.",
+        "es": "Revisado por pares. Resumen leído: 'first emerging in the early 2010s'; marcas sonoras y visuales de los ochenta y noventa, espacios de oficina, tecnología de medios y publicidad. DOI 10.1515/culture-2018-0041. Texto completo no leído."
+      }
     },
     {
       "title": "Pavan, I. M. Retrô, futurista, greco-romano: representações estéticas no gênero musical vaporwave. Revista Aedos 16(38), 2025 (UFRGS)",
@@ -216,7 +238,10 @@
       "type": "article",
       "license": "CC-BY-4.0",
       "accessed_at": "2026-11-04",
-      "note": "Peer-reviewed journal, in Portuguese. Abstract read: Greco-Roman statues, obsolete electronics, computer graphics, corporate logos; past and future blended into a nostalgic space."
+      "note": {
+        "en": "Peer-reviewed journal, in Portuguese. Abstract read: Greco-Roman statues, obsolete electronics, computer graphics, corporate logos; past and future blended into a nostalgic space.",
+        "es": "Revista revisada por pares, en portugués. Resumen leído: estatuas grecorromanas, electrónica obsoleta, gráficos por computadora, logotipos corporativos; pasado y futuro fundidos en un espacio nostálgico."
+      }
     },
     {
       "title": "What is vaporwave? (Adobe Express, 2025-04-16)",
@@ -224,21 +249,30 @@
       "type": "article",
       "license": "proprietary",
       "accessed_at": "2026-11-04",
-      "note": "Practical description of palette (pinks, aqua blues, purples), imagery (Greek statues, palm trees, old computer graphics), VHS texture and type."
+      "note": {
+        "en": "Practical description of palette (pinks, aqua blues, purples), imagery (Greek statues, palm trees, old computer graphics), VHS texture and type.",
+        "es": "Descripción práctica de la paleta (rosas, azules aguamarina, morados), las imágenes (estatuas griegas, palmeras, gráficos de computadora antiguos), la textura VHS y la tipografía."
+      }
     },
     {
       "title": "Vaporwave UI design style (daisyUI UI Trends)",
       "url": "https://trends.daisyui.com/trend/vaporwave/",
       "type": "other",
       "accessed_at": "2026-11-04",
-      "note": "Design catalog; palette and font suggestions. Says early 2010s and names Ramona Andra Xavier's Macintosh Plus project as emblematic (not independently verified here)."
+      "note": {
+        "en": "Design catalog; palette and font suggestions. Says early 2010s and names Ramona Andra Xavier's Macintosh Plus project as emblematic (not independently verified here).",
+        "es": "Catálogo de diseño; sugerencias de paleta y tipografía. Dice principios de los 2010 y nombra el proyecto Macintosh Plus de Ramona Andra Xavier como emblemático (no verificado aquí de forma independiente)."
+      }
     },
     {
       "title": "Corporate Vaporwave (CARI)",
       "url": "https://cari.institute/aesthetics/corporate-vaporwave",
       "type": "dataset",
       "accessed_at": "2026-11-04",
-      "note": "Period 'Early 2010s - Late 2010s'; name derived from 'vaporware'. Description and gallery are empty."
+      "note": {
+        "en": "Period 'Early 2010s - Late 2010s'; name derived from 'vaporware'. Description and gallery are empty.",
+        "es": "Periodo 'Early 2010s - Late 2010s'; nombre derivado de 'vaporware'. La descripción y la galería están vacías."
+      }
     },
     {
       "title": "Vaporwave (Wikipedia)",
@@ -251,7 +285,16 @@
       "url": "https://es.wikipedia.org/wiki/Vaporwave",
       "type": "other",
       "accessed_at": "2026-11-04",
-      "note": "Source for the Spanish name; dates the style to the mid-2010s."
+      "note": {
+        "en": "Source for the Spanish name; dates the style to the mid-2010s.",
+        "es": "Fuente del nombre en español; fecha el estilo a mediados de los 2010."
+      }
+    },
+    {
+      "title": "Vaporwave is Dead, Long Live Vaporwave (Emily Gosling, AIGA Eye on Design, 2020-09-30)",
+      "url": "https://eyeondesign.aiga.org/vaporwave-is-dead-long-live-vaporwave/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
     }
   ],
   "provenance": {

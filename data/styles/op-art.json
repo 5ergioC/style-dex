@@ -5,11 +5,35 @@
     "es": "Op Art"
   },
   "aliases": {
-    "en": ["Optical art", "op art"],
-    "es": ["arte óptico", "op art"]
+    "en": [
+      "Optical art",
+      "op art"
+    ],
+    "es": [
+      "arte óptico",
+      "op art"
+    ]
   },
-  "kinds": ["art-movement", "visual-style", "effect"],
-  "tags": ["geometric", "high-contrast", "monochrome", "stripes", "illusion", "1960s", "hypnotic", "svg", "canvas"],
+  "kinds": [
+    "art-movement",
+    "visual-style",
+    "effect"
+  ],
+  "tags": [
+    "geometric",
+    "high-contrast",
+    "monochrome",
+    "stripes",
+    "illusion",
+    "1960s",
+    "hypnotic",
+    "svg",
+    "canvas"
+  ],
+  "moods": [
+    "bold",
+    "energetic"
+  ],
   "summary": {
     "en": "Op Art on the web is a hero graphic or background of high-contrast stripes, checks, circles or dots that warp, bulge or seem to vibrate, usually in black and white or two clashing colours, built with CSS gradients, SVG or canvas around otherwise plain content.",
     "es": "El Op Art en la web es un gráfico de portada o un fondo de rayas, damero, círculos o puntos de alto contraste que se curvan, se abomban o parecen vibrar, casi siempre en blanco y negro o en dos colores enfrentados, hecho con degradados CSS, SVG o canvas alrededor de un contenido por lo demás sobrio."
@@ -35,8 +59,10 @@
   "origin": {
     "era": "late 1950s-1960s",
     "notes": {
-      "en": "Tate: a major development of painting in the 1960s that used geometric forms to create optical effects, with Victor Vasarely among the originators. Britannica: the movement emerged in the late 1950s and '60s and first attracted international attention with MoMA's 1965 exhibition The Responsive Eye. No single founding year, so year_start is omitted. Spanish: Museo Thyssen writes 'Op Art' untranslated; the alias 'arte óptico' was not found on an institutional page [unverified]."
-    }
+      "en": "Tate: a major development of painting in the 1960s that used geometric forms to create optical effects, with Victor Vasarely among the originators. Britannica: the movement emerged in the late 1950s and '60s and first attracted international attention with MoMA's 1965 exhibition The Responsive Eye. Spanish: Museo Thyssen writes 'Op Art' untranslated; the alias 'arte óptico' was not found on an institutional page [unverified]. year_start 1955: National Galleries of Scotland says Op Art and Kinetic Art were both launched at the 1955 Le Mouvement exhibition in Paris, a founding exhibition; this agrees with Britannica's 'late 1950s'. Alternatives: 1964: term coined by Time magazine (same NGS page: 'Time Magazine coined the term in 1964'). 1965: MoMA's The Responsive Eye first drew international attention (Britannica, https://www.britannica.com/art/Op-art). Britannica: emerged 'in the late 1950s and '60s'. Tate and MoMA: 1960s, no year.",
+      "es": "Tate: un desarrollo importante de la pintura de los años sesenta que usó formas geométricas para crear efectos ópticos, con Victor Vasarely entre sus iniciadores. Britannica: el movimiento surgió a finales de los cincuenta y en los sesenta y atrajo atención internacional por primera vez con la exposición The Responsive Eye del MoMA en 1965. Español: el Museo Thyssen escribe 'Op Art' sin traducir; el alias 'arte óptico' no se encontró en una página institucional [sin verificar]. year_start 1955: National Galleries of Scotland dice que el Op Art y el arte cinético se lanzaron ambos en la exposición Le Mouvement de París en 1955, una exposición fundacional; concuerda con el 'finales de los cincuenta' de Britannica. Alternativas: 1964: término acuñado por la revista Time (misma página de NGS: 'Time Magazine coined the term in 1964'). 1965: The Responsive Eye del MoMA atrajo por primera vez atención internacional (Britannica, https://www.britannica.com/art/Op-art). Britannica: surgió 'in the late 1950s and '60s'. Tate y MoMA: años sesenta, sin año."
+    },
+    "year_start": 1955
   },
   "use_when": {
     "en": [
@@ -69,7 +95,12 @@
       "en": "Pure black and white is the classic choice. For colour, use two hues of strong contrast (for example red-orange on cream); complementary pairs such as red and green shimmer at their edges, so keep them out of text areas. Pair the pattern with a flat neutral for content.",
       "es": "El blanco y negro puros son la opción clásica. Para color, usa dos tonos de fuerte contraste (por ejemplo naranja rojizo sobre crema); los pares complementarios como rojo y verde vibran en sus bordes, así que mantenlos fuera de las zonas de texto. Acompaña el patrón con un neutro plano para el contenido."
     },
-    "swatches": ["#000000", "#FFFFFF", "#F04E23", "#FBE7C6"]
+    "swatches": [
+      "#000000",
+      "#FFFFFF",
+      "#F04E23",
+      "#FBE7C6"
+    ]
   },
   "typography": {
     "guidance": {
@@ -128,7 +159,10 @@
     "complexity": "medium",
     "performance": "good",
     "accessibility": "risky",
-    "notes": "High-contrast repeating stripes can cause discomfort, visual vertigo or migraine, and animated patterns add vestibular risk; avoid flashing (WCAG 2.3.1 three-flash threshold), honour prefers-reduced-motion, give a pause control (WCAG 2.2.2), and keep the effect away from text. Static CSS patterns perform well; animated canvas or shader versions are heavier."
+    "notes": {
+      "en": "High-contrast repeating stripes can cause discomfort, visual vertigo or migraine, and animated patterns add vestibular risk; avoid flashing (WCAG 2.3.1 three-flash threshold), honour prefers-reduced-motion, give a pause control (WCAG 2.2.2), and keep the effect away from text. Static CSS patterns perform well; animated canvas or shader versions are heavier.",
+      "es": "Las franjas repetidas de alto contraste pueden causar molestias, vértigo visual o migraña, y los patrones animados añaden riesgo vestibular; evita los destellos (umbral de tres destellos de WCAG 2.3.1), respeta prefers-reduced-motion, ofrece un control de pausa (WCAG 2.2.2) y mantén el efecto lejos del texto. Los patrones CSS estáticos rinden bien; las versiones animadas en canvas o shader pesan más."
+    }
   },
   "prompt": {
     "en": "Create an Op Art hero section for this page. Fill it with a precise, hard-edged black-and-white pattern (stripes, concentric rings or a checkerboard) that seems to bulge or wave, using CSS repeating gradients or an SVG displacement filter; no textures, no blur. Keep all text on a solid flat panel above the pattern, set in a clean geometric sans-serif, and keep the rest of the page calm and plain. If you animate it, make the motion slow, never flashing, paused off-screen, switched off under prefers-reduced-motion, and give the user a pause button.",
@@ -139,7 +173,10 @@
       "title": "Op Art Stripes BG, Framer component by Karim Saif",
       "url": "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
       "type": "site",
-      "note": "Demo, not production: a free Framer Marketplace component (published 16 Oct 2026) of wave-distorted red-orange stripes on cream with a cursor magnifying lens, presented for hero sections and backgrounds. Its page lists reduced-motion support. Framer marketplace license: 'Limited'. Live preview at https://opartstripes.framer.website/ (opened 2026-11-04, full-screen wavy stripes).",
+      "note": {
+        "en": "Demo, not production: a free Framer Marketplace component (published 16 Oct 2026) of wave-distorted red-orange stripes on cream with a cursor magnifying lens, presented for hero sections and backgrounds. Its page lists reduced-motion support. Framer marketplace license: 'Limited'. Live preview at https://opartstripes.framer.website/ (opened 2026-11-04, full-screen wavy stripes).",
+        "es": "Demo, no producción: un componente gratuito del Framer Marketplace (publicado el 16 de octubre de 2026) de franjas rojo-naranja deformadas en ondas sobre crema con una lupa que sigue al cursor, presentado para heros y fondos. Su página indica soporte de movimiento reducido. Licencia del Framer Marketplace: 'Limited'. Vista previa en vivo en https://opartstripes.framer.website/ (abierta el 2026-11-04, franjas onduladas a pantalla completa)."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -147,12 +184,18 @@
       "title": "CSS Optical Illusions (Alvaro Montoro, 2026-01-22)",
       "url": "https://alvaromontoro.com/blog/68091/css-optical-illusions",
       "type": "article",
-      "note": "Demo, not production: 50+ live CSS optical illusions (Poggendorff, induced gradients, Cornsweet and others) with a CodePen collection. Related to Op Art perception effects rather than the Riley or Vasarely look applied to a site. License of the pens not verified.",
+      "note": {
+        "en": "Demo, not production: 50+ live CSS optical illusions (Poggendorff, induced gradients, Cornsweet and others) with a CodePen collection. Related to Op Art perception effects rather than the Riley or Vasarely look applied to a site. License of the pens not verified.",
+        "es": "Demo, no producción: más de 50 ilusiones ópticas en CSS en vivo (Poggendorff, degradados inducidos, Cornsweet y otras) con una colección en CodePen. Relacionado con los efectos de percepción del Op Art más que con el aspecto de Riley o Vasarely aplicado a un sitio. Licencia de los pens sin verificar."
+      },
       "license": null,
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["pop-art", "bauhaus"],
+  "related": [
+    "pop-art",
+    "bauhaus"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -172,7 +215,10 @@
       "url": "https://www.museothyssen.org/exposiciones/victor-vasarely-nacimiento-op-art",
       "type": "museum",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'Op Art'."
+      "note": {
+        "en": "Spanish usage: 'Op Art'.",
+        "es": "Uso en español: 'Op Art'."
+      }
     },
     {
       "title": "Bridget Riley Inspired Generative SVG (George Francis, DEV Community, 2021-01-31)",
@@ -190,6 +236,12 @@
       "title": "Op Art Stripes BG (Framer Marketplace, Karim Saif)",
       "url": "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
       "type": "other",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Op art (National Galleries of Scotland, glossary)",
+      "url": "https://www.nationalgalleries.org/art-and-artists/glossary-terms/op-art",
+      "type": "museum",
       "accessed_at": "2026-11-04"
     }
   ],

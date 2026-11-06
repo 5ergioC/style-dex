@@ -1,0 +1,204 @@
+{
+  "slug": "parallax-scrolling",
+  "name": {
+    "en": "Parallax scrolling",
+    "es": "Efecto parallax"
+  },
+  "aliases": {
+    "en": [
+      "parallax",
+      "CSS parallax"
+    ],
+    "es": [
+      "parallax",
+      "paralaje",
+      "desplazamiento parallax"
+    ]
+  },
+  "kinds": [
+    "effect",
+    "technique"
+  ],
+  "tags": [
+    "scroll",
+    "depth",
+    "layers",
+    "hero",
+    "css",
+    "javascript"
+  ],
+  "moods": [
+    "dreamy",
+    "playful",
+    "energetic"
+  ],
+  "summary": {
+    "en": "Layers move at different speeds as the page scrolls, faking depth between foreground and background. Done with JavaScript scroll handlers, CSS 3D perspective, or scroll-driven animations.",
+    "es": "Las capas se mueven a velocidades distintas al hacer scroll, simulando profundidad entre primer plano y fondo. Se hace con manejadores de scroll en JavaScript, con perspectiva 3D en CSS o con animaciones guiadas por el scroll."
+  },
+  "traits": {
+    "en": [
+      "Background layers move slower than the foreground",
+      "Layered illustrations or photos cut into planes",
+      "Often in a full-height hero",
+      "Depth is felt during scroll, not at rest"
+    ],
+    "es": [
+      "Las capas de fondo se mueven más despacio que el primer plano",
+      "Ilustraciones o fotos en capas recortadas en planos",
+      "A menudo en un hero a toda altura",
+      "La profundidad se percibe al hacer scroll, no en reposo"
+    ]
+  },
+  "origin": {
+    "era": "Early 2010s single-page sites",
+    "year_start": 2012,
+    "notes": {
+      "en": "year_start 2012 is an evidence floor: Prinzhorn/skrollr ('Stand-alone parallax scrolling library', MIT) was created 2012-03-18. Parallax in video games is older, unsourced here. Keith Clark's 'Pure CSS Parallax Websites' (2014-08-04) does it with perspective and translateZ alone. Spanish: 'paralaje' is the correct word, but web-design sources overwhelmingly use 'parallax' (Thepower, IONOS), and 'efecto parallax' is the usual phrase; name.es follows Sergio's decision (coverage.md, answer 6).",
+      "es": "year_start 2012 es un mínimo con evidencia: Prinzhorn/skrollr ('Stand-alone parallax scrolling library', MIT) se creó el 2012-03-18. El parallax en videojuegos es anterior, sin fuente aquí. 'Pure CSS Parallax Websites' de Keith Clark (2014-08-04) lo consigue solo con perspective y translateZ. Español: 'paralaje' es la palabra correcta, pero las fuentes de diseño web usan sobre todo 'parallax' (Thepower, IONOS), y 'efecto parallax' es la expresión habitual; name.es sigue la decisión de Sergio (coverage.md, respuesta 6)."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Story-led landing pages and campaign heroes",
+      "Illustrated scenes that can be split into depth layers"
+    ],
+    "es": [
+      "Landing pages narrativas y heros de campaña",
+      "Escenas ilustradas que se pueden separar en capas de profundidad"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Text-heavy pages: moving backgrounds hurt reading",
+      "Audiences prone to motion sickness without a reduced-motion path",
+      "Low-end mobile, if built on scroll handlers"
+    ],
+    "es": [
+      "Páginas con mucho texto: los fondos en movimiento dificultan la lectura",
+      "Públicos propensos al mareo sin una alternativa de movimiento reducido",
+      "Móviles de gama baja, si se construye con manejadores de scroll"
+    ]
+  },
+  "motion": {
+    "en": "Speed ratios between about 0.2 and 0.8 for background layers; transform only. Remove all layer movement under prefers-reduced-motion (WCAG 2.3.3).",
+    "es": "Proporciones de velocidad de 0,2 a 0,8 aprox. para las capas de fondo; solo transform. Elimina todo movimiento de capas con prefers-reduced-motion (WCAG 2.3.3)."
+  },
+  "tokens": {
+    "--parallax-perspective": "1px",
+    "--parallax-back-depth": "-2px",
+    "--parallax-back-scale": "3"
+  },
+  "css_hints": [
+    ".parallax { height: 100vh; overflow-x: hidden; overflow-y: auto; perspective: var(--parallax-perspective); }",
+    ".layer--back { transform: translateZ(var(--parallax-back-depth)) scale(var(--parallax-back-scale)); } /* scale = 1 + (-z / perspective) */",
+    "Modern alternative: animation-timeline: scroll(); with a translateY keyframe per layer",
+    "@media (prefers-reduced-motion: reduce) { .layer { transform: none; animation: none; } }"
+  ],
+  "checklist": {
+    "en": [
+      "Text sits on stable layers, not moving ones",
+      "Transforms only; no top/background-position animation",
+      "No movement under prefers-reduced-motion",
+      "Tested on mobile Safari and Chrome"
+    ],
+    "es": [
+      "El texto está en capas estables, no en las que se mueven",
+      "Solo transform; nada de animar top ni background-position",
+      "Sin movimiento con prefers-reduced-motion",
+      "Probado en Safari y Chrome de móvil"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "skrollr",
+        "url": "https://github.com/Prinzhorn/skrollr",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "skrollr is old and unmaintained; today use CSS perspective (Keith Clark) or scroll-driven animations, with a small JS fallback. lax.js (2019, MIT) is a newer option.",
+      "es": "skrollr es antigua y no se mantiene; hoy conviene usar perspective en CSS (Keith Clark) o animaciones guiadas por el scroll, con una pequeña alternativa en JS. lax.js (2019, MIT) es una opción más reciente."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "CSS-only and scroll-timeline versions run on the compositor; scroll-handler versions can jank. Vestibular disorders: provide reduced motion.",
+      "es": "Las versiones solo CSS y con scroll-timeline corren en el compositor; las de manejador de scroll pueden dar tirones. Trastornos vestibulares: ofrece movimiento reducido."
+    }
+  },
+  "prompt": {
+    "en": "Give the hero a parallax effect: split the illustration into three layers (sky, hills, foreground) and move them at 0.2, 0.5 and 1.0 of the scroll speed using animation-timeline: scroll() with translateY keyframes, falling back to a static image where unsupported. Keep the headline on a stable layer and remove all layer motion under prefers-reduced-motion.",
+    "es": "Dale al hero un efecto parallax: separa la ilustración en tres capas (cielo, colinas, primer plano) y muévelas a 0,2, 0,5 y 1,0 de la velocidad del scroll con animation-timeline: scroll() y keyframes de translateY, con una imagen estática donde no haya soporte. Deja el titular en una capa estable y elimina todo movimiento de capas con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Pure CSS Parallax Websites, demo 3 (Keith Clark)",
+      "url": "https://keithclark.co.uk/articles/pure-css-parallax-websites/demo3/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: debug demo with labelled base, back and deep layers moving at different speeds using only CSS perspective. The accompanying article (2014-08-04) explains the technique.",
+        "es": "Abierto el 2026-11-05: demo de depuración con capas base, trasera y profunda rotuladas que se mueven a distintas velocidades solo con perspective en CSS. El artículo que la acompaña (2014-08-04) explica la técnica."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Prinzhorn/skrollr (GitHub)",
+      "url": "https://github.com/Prinzhorn/skrollr",
+      "type": "repo",
+      "note": {
+        "en": "Repo page read 2026-11-05: 'Stand-alone parallax scrolling library for mobile (Android + iOS) and desktop'. Historical; unmaintained.",
+        "es": "Página del repositorio leída el 2026-11-05: 'Stand-alone parallax scrolling library for mobile (Android + iOS) and desktop'. Histórica; sin mantenimiento."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "scroll-driven-animation",
+    "smooth-scroll",
+    "scrollytelling"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Pure CSS Parallax Websites, Keith Clark (2014-08-04)",
+      "url": "https://keithclark.co.uk/articles/pure-css-parallax-websites/",
+      "type": "article",
+      "accessed_at": "2026-11-05"
+    },
+    {
+      "title": "Efecto Parallax, Thepower Education",
+      "url": "https://thepower.education/blog/tech/efecto-parallax",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Source for 'efecto parallax' in Spanish.",
+        "es": "Fuente de 'efecto parallax' en español."
+      }
+    },
+    {
+      "title": "Efecto parallax: qué es y cómo puede conseguirse, IONOS (es)",
+      "url": "https://www.ionos.com/es-us/digitalguide/paginas-web/diseno-web/efecto-parallax-que-es-y-como-puede-conseguirse/",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "alexfoxy/lax.js (GitHub)",
+      "url": "https://github.com/alexfoxy/lax.js",
+      "type": "repo",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

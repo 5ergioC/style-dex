@@ -5,11 +5,33 @@
     "es": "Bauhaus"
   },
   "aliases": {
-    "en": ["Bauhaus style", "Bauhaus design"],
-    "es": ["estilo Bauhaus", "diseño Bauhaus"]
+    "en": [
+      "Bauhaus style",
+      "Bauhaus design"
+    ],
+    "es": [
+      "estilo Bauhaus",
+      "diseño Bauhaus"
+    ]
   },
-  "kinds": ["art-movement", "visual-style"],
-  "tags": ["modernist", "geometric", "primary-colors", "grid", "functional", "1920s", "sans-serif", "css-grid"],
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "modernist",
+    "geometric",
+    "primary-colors",
+    "grid",
+    "functional",
+    "1920s",
+    "sans-serif",
+    "css-grid"
+  ],
+  "moods": [
+    "bold",
+    "serious"
+  ],
   "summary": {
     "en": "Bauhaus on the web is function-first layout on a visible grid: flat blocks of red, yellow and blue, circles, squares and triangles used as structure rather than decoration, and plain geometric sans-serif type set large and tight.",
     "es": "La Bauhaus en la web es una maquetación funcional sobre una retícula visible: bloques planos de rojo, amarillo y azul, círculos, cuadrados y triángulos usados como estructura y no como adorno, y tipografía sans serif geométrica, grande y apretada."
@@ -37,7 +59,8 @@
     "place": "Germany",
     "year_start": 1919,
     "notes": {
-      "en": "Tate: the school was established by Walter Gropius at Weimar in 1919, moved to Dessau in 1925-6 and was closed in Berlin by the Nazis in 1933. On the web the label is used loosely and overlaps with De Stijl (primary colours, grid) and with the Swiss Style (grid, sans-serif)."
+      "en": "Tate: the school was established by Walter Gropius at Weimar in 1919, moved to Dessau in 1925-6 and was closed in Berlin by the Nazis in 1933. On the web the label is used loosely and overlaps with De Stijl (primary colours, grid) and with the Swiss Style (grid, sans-serif).",
+      "es": "Tate: Walter Gropius fundó la escuela en Weimar en 1919; se trasladó a Dessau en 1925-26 y los nazis la cerraron en Berlín en 1933. En la web la etiqueta se usa de forma laxa y se solapa con De Stijl (colores primarios, retícula) y con el estilo suizo (retícula, sans serif)."
     }
   },
   "use_when": {
@@ -71,7 +94,13 @@
       "en": "Off-white or white ground, black for type and rules, and one to three primaries in flat fills. Use red, yellow and blue as large blocks or single shapes, not as tints. No gradients.",
       "es": "Fondo blanco o blanco roto, negro para texto y filetes, y de uno a tres primarios en rellenos planos. Usa rojo, amarillo y azul como bloques grandes o formas sueltas, no como tintes. Sin degradados."
     },
-    "swatches": ["#F4F0E6", "#111111", "#D7261E", "#F2B705", "#1F4E9C"]
+    "swatches": [
+      "#F4F0E6",
+      "#111111",
+      "#D7261E",
+      "#F2B705",
+      "#1F4E9C"
+    ]
   },
   "typography": {
     "guidance": {
@@ -130,7 +159,10 @@
     "complexity": "low",
     "performance": "excellent",
     "accessibility": "aa",
-    "notes": "Flat colour and plain type are easy to make accessible. White text on yellow fails contrast; use black on yellow. Do not rely on colour alone to mark state."
+    "notes": {
+      "en": "Flat colour and plain type are easy to make accessible. White text on yellow fails contrast; use black on yellow. Do not rely on colour alone to mark state.",
+      "es": "El color plano y la tipografía sencilla facilitan la accesibilidad. El texto blanco sobre amarillo no cumple el contraste; usa negro sobre amarillo. No dependas solo del color para marcar estados."
+    }
   },
   "prompt": {
     "en": "Build this interface in a Bauhaus style. Lay everything on a visible 12-column grid with black rules. Use an off-white background, black text and flat red, yellow and blue blocks; no gradients, shadows or rounded corners. Use circles, squares and triangles as structural elements (section markers, navigation, image masks), not as scattered decoration. Set headings in a heavy geometric sans-serif with tight leading and strong size contrast. Keep motion minimal and mechanical, and keep every text and colour pair at WCAG AA contrast.",
@@ -141,7 +173,10 @@
       "title": "Bauhaus100, Bauhaus-Universität Weimar anniversary site",
       "url": "https://bauhaus100.uni-weimar.de/",
       "type": "site",
-      "note": "Production site. Visible grey grid of rules, large plain sans-serif headings ('Poetik / Technik / Praktik', '100'), flat colour panels. Grid and type carry the Bauhaus reference more than primary colours (palette is grey and pink today). Won the TYPO3 Award 2019 for its 'clear references to the historical Bauhaus style' (per the university's news post).",
+      "note": {
+        "en": "Production site. Visible grey grid of rules, large plain sans-serif headings ('Poetik / Technik / Praktik', '100'), flat colour panels. Grid and type carry the Bauhaus reference more than primary colours (palette is grey and pink today). Won the TYPO3 Award 2019 for its 'clear references to the historical Bauhaus style' (per the university's news post).",
+        "es": "Sitio en producción. Retícula visible de filetes grises, titulares grandes en sans serif sencilla ('Poetik / Technik / Praktik', '100') y paneles de color plano. La referencia Bauhaus la llevan la retícula y la tipografía más que los colores primarios (hoy la paleta es gris y rosa). Ganó el TYPO3 Award 2019 por sus 'claras referencias al estilo Bauhaus histórico' (según la noticia de la universidad)."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -149,7 +184,10 @@
       "title": "Nike x The Bauhaus",
       "url": "https://nikebauhaus.vercel.app/",
       "type": "site",
-      "note": "Awwwards Honorable Mention, 15 Jan 2024, by byfugu.com. Opens on a light ground with a yellow square, blue circle and blue and yellow wedges composed around a red swoosh. Whether it was commissioned by Nike or is a studio concept is not stated [unverified].",
+      "note": {
+        "en": "Awwwards Honorable Mention, 15 Jan 2024, by byfugu.com. Opens on a light ground with a yellow square, blue circle and blue and yellow wedges composed around a red swoosh. Whether it was commissioned by Nike or is a studio concept is not stated [unverified].",
+        "es": "Mención honorífica de Awwwards, 15 de enero de 2024, de byfugu.com. Abre sobre un fondo claro con un cuadrado amarillo, un círculo azul y cuñas azules y amarillas compuestas alrededor de un trazo rojo. No consta si fue un encargo de Nike o un concepto del estudio [sin verificar]."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     },
@@ -157,12 +195,20 @@
       "title": "daisyUI UI trends: Bauhaus admin demo",
       "url": "https://trends.daisyui.com/bauhaus/admin/demo/",
       "type": "site",
-      "note": "Demo, not production. Admin dashboard with off-white ground, black rules, a red primary button, a red stat card and a blue card. No open license shown on the trends site.",
+      "note": {
+        "en": "Demo, not production. Admin dashboard with off-white ground, black rules, a red primary button, a red stat card and a blue card. No open license shown on the trends site.",
+        "es": "Demo, no producción. Panel de administración con fondo blanco roto, filetes negros, un botón principal rojo, una tarjeta de estadística roja y una tarjeta azul. El sitio de tendencias no muestra licencia abierta."
+      },
       "license": "proprietary",
       "checked_at": "2026-11-04"
     }
   ],
-  "related": ["de-stijl", "constructivism", "minimalism-swiss", "flat-design"],
+  "related": [
+    "de-stijl",
+    "constructivism",
+    "minimalism-swiss",
+    "flat-design"
+  ],
   "derived_from": [],
   "sources": [
     {
@@ -200,7 +246,10 @@
       "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
       "type": "article",
       "accessed_at": "2026-11-04",
-      "note": "Spanish usage: 'Bauhaus' untranslated."
+      "note": {
+        "en": "Spanish usage: 'Bauhaus' untranslated.",
+        "es": "Uso en español: 'Bauhaus' sin traducir."
+      }
     }
   ],
   "provenance": {

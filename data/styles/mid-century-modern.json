@@ -1,0 +1,196 @@
+{
+  "slug": "mid-century-modern",
+  "name": {
+    "en": "Mid-century modern",
+    "es": "Moderno de mediados de siglo"
+  },
+  "aliases": {
+    "en": [
+      "Mid-Century Modern",
+      "MCM",
+      "Midcentury modern"
+    ],
+    "es": [
+      "mid-century modern",
+      "diseño de mediados de siglo",
+      "estilo mid-century"
+    ]
+  },
+  "kinds": [
+    "art-movement",
+    "visual-style"
+  ],
+  "tags": [
+    "1950s",
+    "retro",
+    "illustration",
+    "geometric",
+    "organic-shapes",
+    "warm",
+    "print"
+  ],
+  "moods": [
+    "warm",
+    "nostalgic",
+    "playful",
+    "calm"
+  ],
+  "summary": {
+    "en": "On the web, mid-century modern appears as warm muted palettes (mustard, teal, burnt orange, walnut), clean geometry mixed with organic blob and boomerang shapes, flat optimistic illustration and friendly, functional layouts.",
+    "es": "En la web, el moderno de mediados de siglo aparece como paletas cálidas y apagadas (mostaza, verde azulado, naranja tostado, nogal), geometría limpia mezclada con formas orgánicas de mancha y bumerán, ilustración plana y optimista y diseños amables y funcionales."
+  },
+  "traits": {
+    "en": [
+      "Mustard, teal, burnt orange, olive and walnut on cream",
+      "Simple geometric and organic shapes (circles, kidneys, boomerangs, starbursts)",
+      "Flat illustration with slight print texture",
+      "Clean grids and functional layouts"
+    ],
+    "es": [
+      "Mostaza, verde azulado, naranja tostado, oliva y nogal sobre crema",
+      "Formas geométricas y orgánicas sencillas (círculos, riñones, bumeranes, estallidos)",
+      "Ilustración plana con una ligera textura de impresión",
+      "Retículas limpias y diseños funcionales"
+    ]
+  },
+  "origin": {
+    "era": "About 1933 to 1965, United States and Europe; term popularised in 1984",
+    "place": "United States and Europe",
+    "year_start": 1933,
+    "notes": {
+      "en": "Britannica: design defined by clean lines, organic shapes and functionality, made from about 1933 to 1965; the term is often said to have been coined by Cara Greenberg for her 1984 book, but Merriam-Webster indicates it first appeared in print in 1953. A retrospective label, not a self-declared movement. No production web example verified; the only example is a daisyUI catalog demo. Spanish: no source found. name.es is a draft translation ('Moderno de mediados de siglo'); the English term, which may be what Spanish design writing actually uses, is kept as the first alias [unverified].",
+      "es": "Britannica: diseño definido por líneas limpias, formas orgánicas y funcionalidad, producido aproximadamente entre 1933 y 1965; se suele decir que el término lo acuñó Cara Greenberg para su libro de 1984, pero Merriam-Webster indica que apareció impreso por primera vez en 1953. Es una etiqueta retrospectiva, no un movimiento que se declarase como tal. No se verificó ningún ejemplo web en producción; el único ejemplo es una demo de catálogo de daisyUI. Español: no se encontró fuente. name.es es una traducción en borrador ('Moderno de mediados de siglo'); el término inglés, que puede ser el que realmente usa la escritura sobre diseño en español, se mantiene como primer alias [sin verificar]."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Furniture, interiors, architecture and home brands",
+      "Coffee shops, travel, hospitality and lifestyle sites"
+    ],
+    "es": [
+      "Marcas de mobiliario, interiorismo, arquitectura y hogar",
+      "Cafeterías, viajes, hostelería y sitios de estilo de vida"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Futuristic or hard-tech products",
+      "When warm muted colours drop below text contrast"
+    ],
+    "es": [
+      "Productos futuristas o de tecnología dura",
+      "Cuando los colores cálidos y apagados bajan del contraste necesario para el texto"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Mustard, teal, burnt orange and olive on cream or warm white, with walnut brown or charcoal for text.",
+      "es": "Mostaza, verde azulado, naranja tostado y oliva sobre crema o blanco cálido, con marrón nogal o carbón para el texto."
+    },
+    "swatches": [
+      "#f2e8d5",
+      "#e0a526",
+      "#2a7f7f",
+      "#c8552b",
+      "#6b7a3a",
+      "#4a3022"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Geometric or grotesque sans for headings (Futura-like), sometimes a casual script for accents; plain sans for body.",
+      "es": "Sans geométrica o grotesca para los titulares (tipo Futura), a veces una caligráfica informal para los acentos; sans sencilla para el cuerpo."
+    }
+  },
+  "motion": {
+    "en": "Minimal; gentle rotations of starbursts or shapes, static under prefers-reduced-motion.",
+    "es": "Mínimo; rotaciones suaves de estallidos o formas, estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--mcm-cream": "#f2e8d5",
+    "--mcm-mustard": "#e0a526",
+    "--mcm-teal": "#2a7f7f",
+    "--mcm-orange": "#c8552b",
+    "--mcm-walnut": "#4a3022"
+  },
+  "css_hints": [
+    "Organic shapes: border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; on decorative blocks",
+    "Starburst: clip-path: polygon(...) with 16 points, or an inline SVG",
+    "Print texture: a faint noise overlay at low opacity (see grain-noise-texture)",
+    "background: var(--mcm-cream); color: var(--mcm-walnut);"
+  ],
+  "checklist": {
+    "en": [
+      "Text uses the darkest ink (walnut or charcoal), not mustard or orange",
+      "Decorative shapes stay out of the reading column",
+      "Palette limited to four or five colours",
+      "Illustrations are original or properly licensed"
+    ],
+    "es": [
+      "El texto usa la tinta más oscura (nogal o carbón), no mostaza ni naranja",
+      "Las formas decorativas quedan fuera de la columna de lectura",
+      "Paleta limitada a cuatro o cinco colores",
+      "Las ilustraciones son originales o tienen licencia adecuada"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS and SVG shapes.",
+      "es": "CSS y formas SVG puras."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Light. Mustard and orange on cream fail as text colours; keep them for shapes.",
+      "es": "Ligero. La mostaza y el naranja sobre crema no sirven como color de texto; resérvalos para las formas."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in a mid-century modern direction: cream background, walnut-brown text, mustard, teal and burnt-orange organic blob and boomerang shapes as decoration, a Futura-like geometric sans for headings, flat illustrations with a faint print grain, and a clean, functional grid. Keep all text in the dark ink at 4.5:1 and the shapes out of the reading column.",
+    "es": "Rediseña esta página con dirección moderna de mediados de siglo: fondo crema, texto marrón nogal, formas orgánicas de mancha y bumerán en mostaza, verde azulado y naranja tostado como decoración, una sans geométrica tipo Futura para los titulares, ilustraciones planas con un ligero grano de impresión y una retícula limpia y funcional. Deja todo el texto en la tinta oscura a 4.5:1 y las formas fuera de la columna de lectura."
+  },
+  "examples": [
+    {
+      "title": "Mid-Century Modern admin demo, daisyUI UI trends",
+      "url": "https://trends.daisyui.com/mid-century-modern/admin/demo/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: daisyUI's shared admin-panel template recoloured for the style; warm beige surfaces, a burnt-orange button and a photo of a wooden lounge chair; no organic shapes or illustration. A catalog demo, not a production site, and only a light signal of the style (accepted per batch-2 question 3).",
+        "es": "Abierto el 2026-11-05: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo; superficies beige cálidas, un botón naranja tostado y una foto de una butaca de madera; sin formas orgánicas ni ilustración. Es una demo de catálogo, no un sitio en producción, y solo una señal débil del estilo (aceptada según la pregunta 3 de la tanda 2)."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "flat-design",
+    "bauhaus",
+    "minimalism-swiss",
+    "grain-noise-texture"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "What Is Mid-Century Modern Design?, Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/story/what-is-mid-century-modern-design",
+      "type": "article",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Mid-Century Modern UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/mid-century-modern/",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}

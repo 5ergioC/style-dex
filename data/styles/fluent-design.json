@@ -1,0 +1,208 @@
+{
+  "slug": "fluent-design",
+  "name": {
+    "en": "Fluent Design System",
+    "es": "Fluent Design System"
+  },
+  "aliases": {
+    "en": [
+      "Fluent",
+      "Fluent 2",
+      "Fluent UI",
+      "Project Neon (codename)",
+      "Microsoft Fluent Design System"
+    ],
+    "es": [
+      "Fluent",
+      "sistema de diseño Fluent"
+    ]
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "microsoft",
+    "windows",
+    "acrylic",
+    "mica",
+    "design-system",
+    "translucency",
+    "depth"
+  ],
+  "moods": [
+    "calm",
+    "serious",
+    "futuristic"
+  ],
+  "summary": {
+    "en": "Microsoft's successor to Metro, built on light, depth, motion, material and scale: a quiet flat base with translucent, blurred Acrylic and wallpaper-tinted Mica surfaces, soft shadows, rounded corners and reveal-style highlights. Fluent 2 extends it across Windows, web, iOS and Android.",
+    "es": "El sucesor de Metro de Microsoft, basado en luz, profundidad, movimiento, material y escala: una base plana y tranquila con superficies Acrylic translúcidas y desenfocadas y Mica teñida por el fondo de escritorio, sombras suaves, esquinas redondeadas y resaltados de luz. Fluent 2 lo extiende a Windows, web, iOS y Android."
+  },
+  "traits": {
+    "en": [
+      "Acrylic: translucent blurred material with slight noise",
+      "Mica: opaque material tinted by the desktop wallpaper",
+      "Soft layered shadows and 4 to 8px corner radii",
+      "Segoe UI Variable type",
+      "Calm neutral greys with one accent colour"
+    ],
+    "es": [
+      "Acrylic: material translúcido y desenfocado con un ligero ruido",
+      "Mica: material opaco teñido por el fondo de escritorio",
+      "Sombras suaves en capas y radios de esquina de 4 a 8px",
+      "Tipografía Segoe UI Variable",
+      "Grises neutros y tranquilos con un solo color de acento"
+    ]
+  },
+  "origin": {
+    "era": "Microsoft, 2017 (Windows 10), succeeding Metro; Fluent 2 cross-platform",
+    "place": "Microsoft",
+    "year_start": 2017,
+    "notes": {
+      "en": "Wikipedia: developed in 2017, codename 'Project Neon', a revamp of Microsoft Design Language 2 (Metro). Microsoft Learn: Fluent 'incorporates light, depth, motion, material, and scale'; Acrylic is 'a type of Brush that creates a translucent texture'; Mica is 'an opaque, dynamic material that incorporates theme and desktop wallpaper'. Acrylic is Microsoft's form of frosted glass (see glassmorphism) and its noise overlaps grain-noise-texture. The microsoft/fluentui repository dates from 2016-06-06 (GitHub API), before the 2017 name. Spanish keeps the product name, so name.es equals the English name on purpose (proper name); Spanish aliases are drafts.",
+      "es": "Wikipedia: desarrollado en 2017, nombre en clave 'Project Neon', una renovación de Microsoft Design Language 2 (Metro). Microsoft Learn: Fluent incorpora luz, profundidad, movimiento, material y escala; Acrylic es un tipo de pincel que crea una textura translúcida; Mica es un material opaco y dinámico que incorpora el tema y el fondo de escritorio. Acrylic es la versión de Microsoft del vidrio esmerilado (ver glassmorphism) y su ruido se solapa con grain-noise-texture. El repositorio microsoft/fluentui data del 2016-06-06 (API de GitHub), antes del nombre de 2017. En español se mantiene el nombre del producto, así que name.es coincide a propósito con el inglés (nombre propio); los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Windows apps, Microsoft 365 add-ins and Teams apps",
+      "Enterprise web apps that want calm, familiar productivity UI"
+    ],
+    "es": [
+      "Aplicaciones de Windows, complementos de Microsoft 365 y aplicaciones de Teams",
+      "Aplicaciones web corporativas que buscan una interfaz de productividad tranquila y conocida"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Expressive consumer brands that need a distinct look",
+      "Heavy Acrylic on low-power devices or behind long text"
+    ],
+    "es": [
+      "Marcas de consumo expresivas que necesitan un aspecto propio",
+      "Mucho Acrylic en dispositivos de poca potencia o detrás de textos largos"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Neutral greys from near-white to near-black, one brand accent (Microsoft blue by default), translucent white or dark layers for Acrylic.",
+      "es": "Grises neutros del casi blanco al casi negro, un acento de marca (azul de Microsoft por defecto) y capas translúcidas blancas u oscuras para Acrylic."
+    },
+    "swatches": [
+      "#0f6cbd",
+      "#f5f5f5",
+      "#ffffff",
+      "#242424",
+      "#616161"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Segoe UI Variable (or Segoe UI) with the Fluent type ramp; regular for body, semibold for titles.",
+      "es": "Segoe UI Variable (o Segoe UI) con la escala tipográfica de Fluent; regular para el cuerpo y seminegrita para los títulos."
+    }
+  },
+  "motion": {
+    "en": "Purposeful and quick: connected animations between views, subtle fades and slides with Fluent easing curves. Reduce under prefers-reduced-motion.",
+    "es": "Con propósito y rápido: animaciones conectadas entre vistas, fundidos y deslizamientos sutiles con las curvas de Fluent. Redúcelo con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--fluent-brand": "#0f6cbd",
+    "--fluent-neutral-bg": "#f5f5f5",
+    "--fluent-acrylic": "rgba(252, 252, 252, 0.72)",
+    "--fluent-radius": "8px",
+    "--fluent-shadow-8": "0 4px 8px rgba(0,0,0,0.14), 0 0 2px rgba(0,0,0,0.12)"
+  },
+  "css_hints": [
+    ".flyout { background: var(--fluent-acrylic); backdrop-filter: blur(30px) saturate(125%); border-radius: var(--fluent-radius); box-shadow: var(--fluent-shadow-8); }",
+    "Add a faint noise layer (an SVG feTurbulence or a tiny PNG at about 2% opacity) for true Acrylic",
+    "Mica on the web: a blurred, heavily tinted copy of the page background behind the app shell",
+    "font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;"
+  ],
+  "checklist": {
+    "en": [
+      "Acrylic only on transient surfaces (menus, flyouts, panes)",
+      "A solid fallback when backdrop-filter is unsupported or transparency is reduced",
+      "Text contrast checked on the blurred surface",
+      "Corner radius and shadows follow one scale"
+    ],
+    "es": [
+      "Acrylic solo en superficies temporales (menús, desplegables, paneles)",
+      "Un fondo sólido alternativo cuando no hay backdrop-filter o se reduce la transparencia",
+      "Contraste del texto medido sobre la superficie desenfocada",
+      "Radios y sombras siguen una única escala"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Fluent UI (React and web components)",
+        "url": "https://github.com/microsoft/fluentui",
+        "license": null
+      }
+    ],
+    "notes": {
+      "en": "The GitHub API reports the fluentui repository license as NOASSERTION (a license file not matched to one SPDX id); the README is commonly read as MIT but was not checked here. Fluent 2 ships components for web (React), iOS, Android and Windows.",
+      "es": "La API de GitHub da para el repositorio fluentui la licencia NOASSERTION (un archivo de licencia que no coincide con un único identificador SPDX); se suele leer como MIT, pero aquí no se comprobó. Fluent 2 ofrece componentes para web (React), iOS, Android y Windows."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "aa",
+    "notes": {
+      "en": "backdrop-filter costs GPU time; Windows itself falls back to solid colours in power-saving and high-contrast modes, and the web version should too.",
+      "es": "backdrop-filter cuesta GPU; Windows pasa a colores sólidos en modos de ahorro de energía y de alto contraste, y la versión web debería hacer lo mismo."
+    }
+  },
+  "prompt": {
+    "en": "Style this app with Microsoft Fluent 2: neutral grey background, Segoe UI Variable, Fluent's blue brand accent, 8px corners and soft layered shadows. Use an Acrylic material on menus and side panes (translucent white, 30px backdrop blur, a faint noise layer) with a solid fallback for unsupported browsers and prefers-reduced-transparency. Keep motion short and purposeful.",
+    "es": "Estiliza esta aplicación con Microsoft Fluent 2: fondo gris neutro, Segoe UI Variable, el acento azul de marca de Fluent, esquinas de 8px y sombras suaves en capas. Usa un material Acrylic en menús y paneles laterales (blanco translúcido, desenfoque de fondo de 30px y una capa tenue de ruido) con un fondo sólido para navegadores sin soporte y para prefers-reduced-transparency. Que el movimiento sea corto y con propósito."
+  },
+  "examples": [
+    {
+      "title": "Fluent 2 Design System (Microsoft)",
+      "url": "https://fluent2.microsoft.design/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-05: Microsoft's Fluent 2 site, with a neutral side navigation, rounded white cards and translucent, glassy 3D hero shapes. Official documentation.",
+        "es": "Abierto el 2026-11-05: el sitio de Fluent 2 de Microsoft, con navegación lateral neutra, tarjetas blancas redondeadas y formas 3D translúcidas y vidriosas en el hero. Documentación oficial."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-05"
+    }
+  ],
+  "related": [
+    "glassmorphism",
+    "material-design",
+    "flat-design",
+    "grain-noise-texture"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Acrylic material, Windows apps (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Mica material, Windows apps (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/mica",
+      "type": "docs",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Fluent Design System, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Fluent_Design_System",
+      "type": "other",
+      "accessed_at": "2026-11-04"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+  },
+  "status": "draft"
+}
