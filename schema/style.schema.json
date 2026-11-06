@@ -470,6 +470,10 @@
             "type": "string",
             "minLength": 1
           },
+          "lang": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+          },
           "url": {
             "type": "string",
             "format": "uri"
@@ -556,6 +560,10 @@
           "title": {
             "type": "string",
             "minLength": 1
+          },
+          "lang": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
           },
           "url": {
             "type": "string",

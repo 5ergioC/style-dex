@@ -34,6 +34,8 @@ const list = z.object({ en: z.array(z.string().min(1)), es: z.array(z.string().m
 
 export const ExampleSchema = z.object({
   title: z.string().min(1),
+  /** Language of `title` (and a plain-string `note`), as a BCP 47 code. Defaults to English; set it when a title is Spanish so the site can mark it. */
+  lang: z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]+)*$/).optional(),
   url: z.url(),
   type: z.enum(["site", "video", "article", "codepen", "repo", "artwork"]),
   note: maybeText.optional(),
@@ -45,6 +47,8 @@ export const ExampleSchema = z.object({
 
 export const SourceSchema = z.object({
   title: z.string().min(1),
+  /** Language of `title` (and a plain-string `note`), as a BCP 47 code. Defaults to English; set it when a title is Spanish so the site can mark it. */
+  lang: z.string().regex(/^[a-z]{2,3}(-[A-Za-z0-9]+)*$/).optional(),
   url: z.url().optional(),
   type: z.enum(["dataset", "book", "article", "docs", "repo", "museum", "other"]),
   license: z.string().nullable().optional(),

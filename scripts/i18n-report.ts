@@ -26,7 +26,7 @@ for (const s of styles) {
     cover[label][1]++;
     if (present(v.es)) {
       cover[label][0]++;
-      if (JSON.stringify(v.es) === JSON.stringify(v.en)) problems.push(`${s.slug}: ${label}.es is identical to English`);
+      if (label !== "name" && JSON.stringify(v.es) === JSON.stringify(v.en)) problems.push(`${s.slug}: ${label}.es is identical to English`);
     } else problems.push(`${s.slug}: ${label}.es missing`);
   }
   if (!present(s.aliases?.es)) problems.push(`${s.slug}: aliases.es empty`);

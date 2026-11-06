@@ -12,35 +12,59 @@ StyleDex was built by Sergio Alejandro Castaño Arcila with Claude (Anthropic). 
 
 Listed from the `tech.libraries` field of each style; licenses are as recorded when the entry was researched. Re-check a license before relying on it.
 
+<!-- libraries:start -->
 | Project | License | Styles |
 |---|---|---|
+| [7.css](https://github.com/khang-nd/7.css) | MIT | frutiger-aero |
+| [98.css](https://github.com/jdan/98.css) | MIT | retro-windows-ui |
 | [Arwes](https://github.com/arwes/arwes) | MIT | cyberpunk-ui |
 | [augmented-ui](https://github.com/propjockey/augmented-ui) | BSD-2-Clause | cyberpunk-ui |
-| [clay.css (Adrian Bece)](https://github.com/codeAdrian/clay.css) | not recorded; see its site | claymorphism |
-| [drei (@react-three/drei)](https://github.com/pmndrs/drei) | MIT | webgl-3d-scene |
+| [clay.css](https://github.com/codeAdrian/clay.css) | not recorded; see its site | claymorphism |
+| [drei](https://github.com/pmndrs/drei) | MIT | webgl-3d-scene |
+| [Excalidraw](https://github.com/excalidraw/excalidraw) | MIT | infinite-canvas |
+| [Fluent UI](https://github.com/microsoft/fluentui) | not recorded; see its site | fluent-design |
 | [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) | not recorded; see its site | scroll-driven-animation |
-| [Interfaz-Studio/halftone (WebGL2 halftone engine)](https://github.com/Interfaz-Studio/halftone) | MIT | halftone |
+| [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) | GreenSock standard license (no charge) | kinetic-typography |
+| [Interfaz-Studio/halftone](https://github.com/Interfaz-Studio/halftone) | MIT | halftone |
+| [Lenis](https://github.com/darkroomengineering/lenis) | MIT | smooth-scroll |
 | [liquid-glass-js](https://github.com/dashersw/liquid-glass-js) | MIT | liquid-glass |
-| [neobrutalism-components (ekmas)](https://github.com/ekmas/neobrutalism-components) | MIT | neubrutalism |
-| [Neumorphism UI (Themesberg)](https://github.com/themesberg/neumorphism-ui) | MIT | neumorphism |
+| [Masonry](https://masonry.desandro.com/) | MIT | masonry-layout |
+| [Material Components for the web](https://github.com/material-components/material-components-web) | not recorded; see its site | material-design |
+| [Material Web](https://github.com/material-components/material-web) | not recorded; see its site | material-you |
+| [neobrutalism-components](https://github.com/ekmas/neobrutalism-components) | MIT | neubrutalism |
+| [NES.css](https://github.com/nostalgic-css/NES.css) | MIT | pixel-art-ui |
+| [Neumorphism UI](https://github.com/themesberg/neumorphism-ui) | MIT | neumorphism |
 | [Neumorphism.io CSS shadow generator](https://github.com/adamgiebl/neumorphism) | BSD-3-Clause | neumorphism |
-| [Paper Shaders (GrainGradient)](https://github.com/paper-design/shaders) | Apache-2.0 | grain-noise-texture, liquid-metal, shader-mesh-gradient |
-| [React Bits (Liquid Chrome background)](https://github.com/DavidHDev/react-bits) | MIT + Commons Clause 1.0 | liquid-metal |
+| [niccolofanton/dithering-shader](https://github.com/niccolofanton/dithering-shader) | MIT | dithering |
+| [Paper Shaders](https://github.com/paper-design/shaders) | Apache-2.0 | dithering, grain-noise-texture, liquid-metal, shader-mesh-gradient |
+| [particles.js](https://github.com/VincentGarreau/particles.js) | MIT | particle-effects |
+| [React Bits](https://github.com/DavidHDev/react-bits) | MIT + Commons Clause 1.0 | liquid-metal |
 | [react-three-fiber](https://github.com/pmndrs/react-three-fiber) | MIT | shader-mesh-gradient, webgl-3d-scene |
-| [Robpayot/risograph-grain-shader (Codrops tutorial code)](https://github.com/Robpayot/risograph-grain-shader) | MIT | risograph |
-| [sciartio/stippling (Three.js photo-to-stippling app)](https://github.com/sciartio/stippling) | MIT | pointillism |
-| [scroll-timeline polyfill (flackr)](https://github.com/flackr/scroll-timeline) | Apache-2.0 | scroll-driven-animation |
+| [Robpayot/risograph-grain-shader](https://github.com/Robpayot/risograph-grain-shader) | MIT | risograph |
+| [sciartio/stippling](https://github.com/sciartio/stippling) | MIT | pointillism |
+| [scroll-timeline polyfill](https://github.com/flackr/scroll-timeline) | Apache-2.0 | scroll-driven-animation |
+| [Scrollama](https://github.com/russellsamora/scrollama) | MIT | scrollytelling |
 | [ShaderGradient](https://github.com/ruucm/shadergradient) | MIT | shader-mesh-gradient |
-| [three.js](https://github.com/mrdoob/three.js) | MIT | risograph, shader-mesh-gradient |
-| [three.js](https://threejs.org/) | MIT | webgl-3d-scene |
-| [trinlol/dotfield (stipple / pointillism particle field)](https://github.com/trinlol/dotfield) | MIT | pointillism |
-| [zogs/Pointiller (convert an image to pointillism, JavaScript)](https://github.com/zogs/Pointiller) | MIT | pointillism |
+| [skrollr](https://github.com/Prinzhorn/skrollr) | MIT | parallax-scrolling |
+| [system.css](https://github.com/sakofchit/system.css) | MIT | classic-mac-ui |
+| [three.js](https://github.com/mrdoob/three.js) | MIT | glitch-effect, risograph, shader-mesh-gradient, webgl-3d-scene |
+| [tldraw SDK](https://github.com/tldraw/tldraw) | tldraw license (see repo) | infinite-canvas |
+| [trinlol/dotfield](https://github.com/trinlol/dotfield) | MIT | pointillism |
+| [tsParticles](https://github.com/tsparticles/tsparticles) | MIT | particle-effects |
+| [XP.css](https://github.com/botoxparty/XP.css) | not recorded; see its site | retro-windows-ui |
+| [zogs/Pointiller](https://github.com/zogs/Pointiller) | MIT | pointillism |
+<!-- libraries:end -->
 
 License notes:
 
 - **MIT + Commons Clause** (React Bits) restricts selling the software and is not an OSI open-source license. Linked only.
 - **PolyForm Shield 1.0.0** (`paper-design/liquid-logo`, cited as a source) forbids using it to build a competing product. Linked only; its code is not reused.
 - **GSAP** is distributed under its own license; see gsap.com before use.
+- **tldraw** uses its own "tldraw license" with commercial restrictions. Linked only.
+- **clay.css** has no license file in its repository, so all rights are reserved by default. Linked only; never reused.
+- Checked by hand on 2026-11-05 because the data does not record them yet: Fluent UI is MIT, Material Web is Apache-2.0, Material Components for the web is MIT, XP.css is MIT.
+
+The libraries table above is generated: run `npm run attribution` after changing `tech.libraries` in `data/styles/`.
 
 ## Sources cited in entries
 

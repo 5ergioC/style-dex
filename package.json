@@ -7,6 +7,7 @@
   "scripts": {
     "validate": "tsx scripts/validate-data.ts",
     "i18n:report": "tsx scripts/i18n-report.ts",
+    "attribution": "tsx scripts/gen-attribution.ts",
     "schema:json": "tsx scripts/build-json-schema.ts",
     "typecheck": "tsc --noEmit"
   },
