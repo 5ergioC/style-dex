@@ -1,7 +1,7 @@
 import type { Kind, Style } from "@schema/style.schema";
 import { styleBrief, SITE_URL } from "./brief";
 import { allAliases, decadeOf, moodsOf, techOf, type Mood, type Tech } from "./derive";
-import { pick, type Locale, type Localized } from "./i18n";
+import { compareText, pick, type Locale, type Localized } from "./i18n";
 
 /** Serializable, localized summary of a style for client components (gallery, compare, picker). */
 export type StyleView = {
@@ -12,9 +12,11 @@ export type StyleView = {
   tags: string[];
   summary: Localized<string>;
   traits: Localized<string[]>;
-  era: string;
+  era: Localized<string>;
   decade: string | null;
   moods: Mood[];
+  /** True when moods were inferred from traits because the entry records none. */
+  moodsInferred: boolean;
   complexity?: string;
   performance?: string;
   accessibility?: string;
@@ -39,9 +41,10 @@ export function toView(style: Style, locale: Locale): StyleView {
     tags: style.tags,
     summary: pick(style.summary, locale)!,
     traits: pick(style.traits, locale)!,
-    era: style.origin.era,
+    era: pick({ en: style.origin.era }, locale)!,
     decade: decadeOf(style.origin.era),
-    moods: moodsOf(style),
+    moods: moodsOf(style).moods,
+    moodsInferred: moodsOf(style).inferred,
     complexity: style.ratings?.complexity,
     performance: style.ratings?.performance,
     accessibility: style.ratings?.accessibility,
@@ -51,7 +54,7 @@ export function toView(style: Style, locale: Locale): StyleView {
     palette: pick(style.palette?.guidance, locale),
     prompt: pick(style.prompt, locale),
     related: style.related,
-    brief: styleBrief(style, SITE_URL),
+    brief: styleBrief(style, SITE_URL, locale),
     search: names.join(" | ").toLowerCase(),
   };
 }
@@ -64,3 +67,14 @@ export function oneLine(view: Pick<StyleView, "summary" | "nameEn" | "name">): s
 }
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Views of every style in the locale, sorted by their name in that locale. */
+export function viewsOf(styles: Style[], locale: Locale): (StyleView & { line: string })[] {
+  const compare = compareText(locale);
+  return styles
+    .map((style) => {
+      const view = toView(style, locale);
+      return { ...view, line: oneLine(view) };
+    })
+    .sort((a, b) => compare(a.name.value, b.name.value));
+}

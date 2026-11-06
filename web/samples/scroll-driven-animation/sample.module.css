@@ -1,0 +1,109 @@
+/*
+ * Scroll-driven animation: a progress bar scrubbed by the sample's own trip through the viewport, and parts that
+ * reveal as they enter (CSS scroll timelines only, no JS). Content is fully visible without support and under
+ * reduced motion; only transform and opacity animate (data: traits, tokens, css_hints).
+ */
+.root,
+.site {
+  --bg: #f6f7fb;
+  --fg: #121826;
+  --muted: #424b5e;
+  --surface: #ffffff;
+  --surface-fg: #121826;
+  --accent: #0a66ff;
+  --accent-fg: #ffffff;
+  --border: #dfe3ee;
+  --border-w: 1px;
+  --radius: 12px;
+  --radius-btn: 8px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-fg: #121826;
+  --btn2-border: #c4cbdb;
+  --field-bg: #ffffff;
+  --focus: #0a66ff;
+  --reveal-distance: 2rem;
+}
+
+.root {
+  view-timeline: --sample block;
+  padding-top: calc(clamp(1rem, 4cqi, 2.5rem) + 6px);
+}
+
+/* The progress bar: static at a third when timelines are unsupported, scrubbed by the sample's view timeline otherwise. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: #0a66ff;
+  transform-origin: 0 50%;
+  transform: scaleX(0.33);
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: #dfe3ee;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .root::before {
+      animation: progress linear both;
+      animation-timeline: --sample;
+      animation-range: contain 0% contain 100%;
+    }
+
+    .root [data-part="card"],
+    .root [data-part="specimen"],
+    .root [data-part="field"] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .root [data-part="specimen"] {
+      animation-range: entry 10% cover 35%;
+    }
+
+    .root [data-part="field"] {
+      animation-range: entry 20% cover 40%;
+    }
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.root [data-part="eyebrow"] {
+  color: #0a4fc4;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  box-shadow: 0 8px 24px rgb(20 30 60 / 0.06);
+}

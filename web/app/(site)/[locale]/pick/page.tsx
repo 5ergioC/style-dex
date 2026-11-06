@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Picker } from "@/components/Picker";
 import { MOODS } from "@/lib/derive";
-import { getMessages } from "@/lib/i18n";
+import { decadeLabel, getMessages } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
-import { oneLine, toView } from "@/lib/view";
+import { viewsOf } from "@/lib/view";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -14,16 +14,13 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const m = getMessages(locale);
   const r = m.common.ratings as Record<string, string>;
-  const styles = getStyles().map((s) => {
-    const view = toView(s, locale);
-    return { ...view, line: oneLine(view) };
-  });
+  const styles = viewsOf(getStyles(), locale);
   const present = <T extends string>(values: (T | undefined | null)[]) => [...new Set(values.filter(Boolean) as T[])];
   const ordered = (order: string[], values: string[]) => order.filter((v) => values.includes(v));
 
   const questions = [
     { key: "mood" as const, legend: m.pick.mood, options: MOODS.filter((mood) => styles.some((s) => s.moods.includes(mood))).map((v) => ({ value: v, label: m.common.moods[v] })) },
-    { key: "era" as const, legend: m.pick.era, options: present(styles.map((s) => s.decade)).sort().map((v) => ({ value: v, label: v })) },
+    { key: "era" as const, legend: m.pick.era, options: present(styles.map((s) => s.decade)).sort().map((v) => ({ value: v, label: decadeLabel(v, m.common.decade) })) },
     { key: "complexity" as const, legend: m.pick.complexity, options: ordered(["low", "medium", "high"], present(styles.map((s) => s.complexity))).map((v) => ({ value: v, label: r[v] })) },
     { key: "performance" as const, legend: m.pick.performance, options: ordered(["excellent", "good", "moderate", "heavy"], present(styles.map((s) => s.performance))).map((v) => ({ value: v, label: r[v] })) },
     { key: "accessibility" as const, legend: m.pick.accessibility, options: ordered(["aaa", "aa", "needs-care", "risky"], present(styles.map((s) => s.accessibility))).map((v) => ({ value: v, label: r[v] })) },
@@ -36,7 +33,7 @@ export default async function PickPage({ params }: { params: Promise<{ locale: s
         <h1>{m.pick.title}</h1>
         <p className="lead">{m.pick.lead}</p>
       </div>
-      <Picker locale={locale} styles={styles} questions={questions} sampleCopy={m.sample} labels={{ ...m.pick, any: m.common.any }} />
+      <Picker locale={locale} styles={styles} questions={questions} labels={{ ...m.pick, any: m.common.any, moodLabels: m.common.moods }} />
     </div>
   );
 }

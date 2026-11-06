@@ -1,0 +1,56 @@
+/* Ukiyo-e: flat colour fields, bold outlines, banded bokashi sky, wave, cartouche and red seal on warm paper (data: traits, tokens, css_hints). The wave and cartouche are in samples/decor.tsx. */
+.root,
+.site {
+  --bg: #f2e8d5;
+  --bg-image: linear-gradient(to bottom, rgb(62 110 156 / 0.55), rgb(62 110 156 / 0.15) 14%, transparent 30%);
+  --fg: #1b1b1b;
+  --muted: #3a342c;
+  --surface: #f8f1e3;
+  --surface-fg: #1b1b1b;
+  --accent: #c8402e;
+  --accent-fg: #ffffff;
+  --border: #1b1b1b;
+  --border-w: 2.5px;
+  --radius: 0px;
+  --font: Georgia, "Times New Roman", serif;
+  --font-display: "Yu Mincho", "Hiragino Mincho ProN", Georgia, "Times New Roman", serif;
+  --display-weight: 700;
+  --display-tracking: 0.01em;
+  --btn2-bg: #f8f1e3;
+  --btn2-fg: #1f3a5f;
+  --btn2-border: #1f3a5f;
+  --field-bg: #ffffff;
+  --focus: #1f3a5f;
+}
+
+.root {
+  padding-bottom: clamp(6rem, 24cqi, 12rem);
+}
+
+.root [data-part="hero"] {
+  max-width: min(36rem, 70cqi);
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font-display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #a5321f;
+}
+
+.root [data-part="title"] {
+  color: #1f3a5f;
+}
+
+.root [data-part="card"] {
+  background: #1f3a5f;
+  color: #f2e8d5;
+}
+
+.root [data-part="specimen"] {
+  background: #d9a441;
+}
+
+.root [data-part="specimen"] [data-part="glyphs"] {
+  color: #1f3a5f;
+}

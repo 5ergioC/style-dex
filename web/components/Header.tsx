@@ -17,6 +17,7 @@ type Props = {
     themeSystem: string;
     themeLight: string;
     themeDark: string;
+    main: string;
   };
 };
 
@@ -87,7 +88,7 @@ export function Header({ locale, locales, labels }: Props) {
         <Link href={`/${locale}/`} className="brand">
           StyleDex
         </Link>
-        <nav className="site-nav" aria-label="Main">
+        <nav className="site-nav" aria-label={labels.main}>
           <ul>
             {links.map((link) => (
               <li key={link.href}>

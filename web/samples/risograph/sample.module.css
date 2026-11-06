@@ -1,0 +1,80 @@
+/* Risograph: two fluorescent spot inks overprinting (multiply), slight misregistration and visible grain; dark solid text (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #f5f0e6;
+  --fg: #1a1a1a;
+  --muted: #333030;
+  --surface: #fbf7ef;
+  --surface-fg: #1a1a1a;
+  --accent: #ff48b0;
+  --accent-fg: #1a1a1a;
+  --border: #0078bf;
+  --border-w: 2px;
+  --radius: 4px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Arial Rounded MT Bold", "Arial Black", "Helvetica Neue", sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.02em;
+  --btn-border: #1a1a1a;
+  --btn2-fg: #1a1a1a;
+  --btn2-border: #0078bf;
+  --field-bg: #ffffff;
+  --focus: #0078bf;
+}
+
+/* Two ink layers on one element, blended with each other (background-blend-mode) and with the paper. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 4%;
+  top: 6%;
+  width: clamp(10rem, 46cqi, 26rem);
+  aspect-ratio: 5 / 4;
+  background:
+    radial-gradient(circle at 34% 46%, #ff48b0 0 32%, transparent 32.5%),
+    linear-gradient(#0078bf, #0078bf) 62% 58% / 52% 56% no-repeat;
+  background-blend-mode: multiply;
+  mix-blend-mode: multiply;
+  transform: rotate(-6deg);
+}
+
+/* Paper-coloured speckle over the inks: gaps where the ink did not take. Text sits above it, solid. */
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.94 0 0 0 0 0.9 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.root [data-part="title"] {
+  max-width: 70cqi;
+  font-size: clamp(2rem, 7cqi, 3.75rem);
+  text-shadow: 3px -2px 0 rgb(255 72 176 / 0.8), -2px 2px 0 rgb(0 120 191 / 0.45);
+}
+
+.root [data-part="card"] {
+  border-color: #ff48b0;
+  box-shadow: 4px -3px 0 rgb(0 120 191 / 0.5);
+}
+
+.root [data-part="specimen"] {
+  box-shadow: -3px 3px 0 rgb(255 72 176 / 0.6);
+}
+
+.root [data-part="glyphs"] {
+  color: #0078bf;
+  text-shadow: 3px -2px 0 rgb(255 72 176 / 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    transform: translate(2px, -1px);
+    box-shadow: -2px 2px 0 #0078bf;
+  }
+}

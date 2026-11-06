@@ -1,5 +1,6 @@
 import type { Style } from "@schema/style.schema";
 import { cssHintsOf } from "./derive";
+import { DEFAULT_LOCALE, format, getMessages, localize, pick, type Locale } from "./i18n";
 
 const bullets = (items: string[] | undefined) => (items?.length ? items.map((item) => `- ${item}`).join("\n") : "");
 
@@ -7,44 +8,55 @@ function section(title: string, body: string | undefined): string {
   return body && body.trim() ? `## ${title}\n\n${body.trim()}\n` : "";
 }
 
+/** Path of a style's brief file. English keeps the original /styles/<slug>.md. */
+export const briefPath = (slug: string, locale: Locale) => (locale === DEFAULT_LOCALE ? `/styles/${slug}.md` : `/${locale}/briefs/${slug}.md`);
+
 /**
- * Markdown brief for an AI agent. English is canonical; Spanish name and aliases are added when present.
- * Used by the copy buttons and by the static /styles/<slug>.md files.
+ * Markdown brief for an AI agent, in the reader's language with English fallback per field.
+ * Used by the copy buttons and by the static /styles/<slug>.md (English) and /<locale>/briefs/<slug>.md files.
  */
-export function styleBrief(style: Style, siteUrl = ""): string {
+export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_LOCALE): string {
+  const m = getMessages(locale);
+  const b = m.brief;
+  const t = <T,>(field: { en: T } | undefined) => pick(field, locale)?.value;
+  const name = t(style.name)!;
   const aliases = [...style.aliases.en, ...style.aliases.es];
   const facts = [
-    `- Kinds: ${style.kinds.join(", ")}`,
-    aliases.length ? `- Also called: ${aliases.join(", ")}` : "",
-    `- Era: ${style.origin.era}`,
-    `- Status: ${style.status}${style.status === "draft" ? " (not yet reviewed; treat details as guidance)" : ""}`,
-    siteUrl ? `- Reference: ${siteUrl}/en/styles/${style.slug}/` : "",
+    `- ${b.kinds}: ${style.kinds.join(", ")}`,
+    aliases.length ? `- ${b.alsoCalled}: ${aliases.join(", ")}` : "",
+    `- ${b.era}: ${style.origin.era}`,
+    `- ${b.status}: ${m.common[style.status]}${style.status === "draft" ? ` (${b.draftNote})` : ""}`,
+    siteUrl ? `- ${b.reference}: ${siteUrl}/${locale}/styles/${style.slug}/` : "",
   ].filter(Boolean);
-  const title = `# ${style.name.en}${style.name.es && style.name.es !== style.name.en ? ` (es: ${style.name.es})` : ""}`;
-  const header = [title, "", `> ${style.summary.en}`, "", ...facts].join("\n");
+  const other = locale === DEFAULT_LOCALE ? style.name.es : style.name.en;
+  const otherLang = locale === DEFAULT_LOCALE ? "es" : DEFAULT_LOCALE;
+  const title = `# ${name}${other && other !== name ? ` (${otherLang}: ${other})` : ""}`;
+  const header = [title, "", `> ${t(style.summary)}`, "", ...facts].join("\n");
 
   const tokens = Object.entries(style.tokens);
+  const swatches = style.palette?.swatches.length ? format(b.swatches, { list: style.palette.swatches.join(", ") }) : "";
   const parts = [
     header + "\n",
-    section("Prompt", style.prompt?.en),
-    section("Traits", bullets(style.traits.en)),
-    section("Use when", bullets(style.use_when?.en)),
-    section("Avoid when", bullets(style.avoid_when?.en)),
+    section(b.prompt, t(style.prompt)),
+    section(b.traits, bullets(t(style.traits))),
+    section(b.useWhen, bullets(t(style.use_when))),
+    section(b.avoidWhen, bullets(t(style.avoid_when))),
+    section(b.palette, [t(style.palette?.guidance), swatches].filter(Boolean).join("\n\n")),
+    section(b.typography, t(style.typography?.guidance)),
+    section(b.motion, t(style.motion)),
+    section(b.tokens, tokens.length ? "```css\n" + tokens.map(([k, v]) => `${k}: ${v};`).join("\n") + "\n```" : ""),
+    section(b.cssHints, bullets(cssHintsOf(style))),
+    section(b.checklist, t(style.checklist)?.map((item) => `- [ ] ${item}`).join("\n")),
     section(
-      "Palette guidance",
-      [style.palette?.guidance?.en, style.palette?.swatches.length ? `Swatches: ${style.palette.swatches.join(", ")}` : ""]
-        .filter(Boolean)
-        .join("\n\n"),
+      b.examples,
+      bullets(
+        style.examples.map((ex) => {
+          const note = localize(ex.note, locale)?.value;
+          return `[${ex.title}](${ex.url})${note ? `: ${note}` : ""}`;
+        }),
+      ),
     ),
-    section("Typography", style.typography?.guidance?.en),
-    section("Motion", style.motion?.en),
-    section("Tokens", tokens.length ? "```css\n" + tokens.map(([k, v]) => `${k}: ${v};`).join("\n") + "\n```" : ""),
-    section("CSS hints", bullets(cssHintsOf(style))),
-    section("Checklist", style.checklist?.en.map((item) => `- [ ] ${item}`).join("\n")),
-    section(
-      "Real examples",
-      bullets(style.examples.map((ex) => `[${ex.title}](${ex.url})${ex.note ? `: ${ex.note}` : ""}`)),
-    ),
+    locale === DEFAULT_LOCALE ? "" : `_${b.fallbackNote}_\n`,
   ];
   return parts.filter(Boolean).join("\n").trim() + "\n";
 }

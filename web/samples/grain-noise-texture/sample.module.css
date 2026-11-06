@@ -1,0 +1,81 @@
+/* Grain / noise texture: fine fractal-noise speckle blended over soft gradients and surfaces, never over text (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #efe2d4;
+  --bg-image:
+    radial-gradient(70% 60% at 85% 10%, #e9967a, transparent 70%),
+    radial-gradient(60% 70% at 10% 100%, #8b6aa8, transparent 70%),
+    linear-gradient(160deg, #f4e6d6, #e7cdbf);
+  --fg: #231a26;
+  --muted: #3e3240;
+  --surface: rgb(255 250 244 / 0.8);
+  --surface-fg: #231a26;
+  --accent: #3f2a5e;
+  --accent-fg: #fdf3ea;
+  --border: rgb(35 26 38 / 0.18);
+  --border-w: 1px;
+  --radius: 14px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --btn2-bg: rgb(255 250 244 / 0.6);
+  --btn2-fg: #231a26;
+  --btn2-border: rgb(35 26 38 / 0.35);
+  --field-bg: rgb(255 255 255 / 0.85);
+  --focus: #b5462f;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* One grain layer over the whole sample, under the content (content is z-index 1). */
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: var(--grain);
+  background-size: 200px;
+  opacity: 0.3;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 6%;
+  top: 8%;
+  width: clamp(7rem, 30cqi, 16rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe2c4, #e2725b 45%, #4a2a5c 95%);
+}
+
+.root [data-part="title"] {
+  max-width: 62cqi;
+  font-size: clamp(2rem, 6.5cqi, 3.5rem);
+}
+
+.root [data-part="card"] {
+  background:
+    linear-gradient(135deg, rgb(255 250 244 / 0.72), rgb(255 250 244 / 0.45)),
+    var(--grain) 0 0 / 200px,
+    #e7cdbf;
+  background-blend-mode: normal, soft-light, normal;
+}
+
+/* Film look: the grain tile jumps a few times per second. Off under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .root::after {
+    animation: film 0.8s steps(1) infinite;
+  }
+}
+
+@keyframes film {
+  0% { background-position: 0 0; }
+  25% { background-position: -40px 20px; }
+  50% { background-position: 30px -50px; }
+  75% { background-position: -10px 60px; }
+}

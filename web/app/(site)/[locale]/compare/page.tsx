@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Compare } from "@/components/Compare";
 import { getMessages } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
-import { toView } from "@/lib/view";
+import { viewsOf } from "@/lib/view";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function ComparePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const m = getMessages(locale);
-  const styles = getStyles().map((s) => toView(s, locale));
+  const styles = viewsOf(getStyles(), locale);
 
   return (
     <div className="wrap">

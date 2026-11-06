@@ -1,4 +1,20 @@
 import type { ComponentType } from "react";
+import artDeco from "./art-deco/sample.module.css";
+import bauhaus from "./bauhaus/sample.module.css";
+import constructivism from "./constructivism/sample.module.css";
+import deStijl from "./de-stijl/sample.module.css";
+import grainNoiseTexture from "./grain-noise-texture/sample.module.css";
+import halftone from "./halftone/sample.module.css";
+import liquidMetal from "./liquid-metal/sample.module.css";
+import opArt from "./op-art/sample.module.css";
+import pointillism from "./pointillism/sample.module.css";
+import popArt from "./pop-art/sample.module.css";
+import risograph from "./risograph/sample.module.css";
+import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
+import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
+import ukiyoE from "./ukiyo-e/sample.module.css";
+import webgl3dScene from "./webgl-3d-scene/sample.module.css";
+import { PointillismDecor, PopArtDecor, shader, UkiyoeDecor } from "./decor";
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
 import brutalism from "./brutalism/sample.module.css";
@@ -31,6 +47,21 @@ function css(module: Readonly<Record<string, string>>, Decor?: ComponentType): S
 }
 
 const SAMPLES: Record<string, Sample> = {
+  "art-deco": css(artDeco),
+  bauhaus: css(bauhaus),
+  constructivism: css(constructivism),
+  "de-stijl": css(deStijl),
+  "grain-noise-texture": css(grainNoiseTexture),
+  halftone: css(halftone),
+  "liquid-metal": css(liquidMetal, shader("metal", liquidMetal.gl)),
+  "op-art": css(opArt),
+  pointillism: css(pointillism, PointillismDecor),
+  "pop-art": css(popArt, PopArtDecor),
+  risograph: css(risograph),
+  "scroll-driven-animation": css(scrollDrivenAnimation),
+  "shader-mesh-gradient": css(shaderMeshGradient, shader("mesh", shaderMeshGradient.gl)),
+  "ukiyo-e": css(ukiyoE, UkiyoeDecor),
+  "webgl-3d-scene": css(webgl3dScene, shader("scene", webgl3dScene.gl)),
   "aurora-ui": css(auroraUi),
   "bento-box-grid": css(bentoBoxGrid),
   brutalism: css(brutalism),

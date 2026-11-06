@@ -1,0 +1,76 @@
+/*
+ * Liquid metal: one chrome object with flowing reflections and red/blue fringes on flat grey; quiet extended type.
+ * The object is a lazy WebGL island (samples/gl/programs.ts, "metal"); .gl carries the static masked-gradient
+ * fallback used without WebGL, before the shader loads and under reduced motion (data: traits, tokens, css_hints).
+ */
+.root,
+.site {
+  --bg: #aaaaac;
+  --fg: #1a1a1c;
+  --muted: #2a2a2e;
+  --surface: #bdbdc0;
+  --surface-fg: #1a1a1c;
+  --accent: #1a1a1c;
+  --accent-fg: #ffffff;
+  --border: #8a8a90;
+  --border-w: 1px;
+  --radius: 10px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: 0.04em;
+  --btn2-bg: linear-gradient(160deg, #ffffff 0%, #c9c9ce 40%, #8a8a90 52%, #e4e4e8 70%, #ffffff 100%);
+  --btn2-fg: #1a1a1c;
+  --btn2-border: #6e6e74;
+  --field-bg: #d6d6d9;
+  --field-border: #6e6e74;
+  --focus: #2c62e8;
+}
+
+.gl {
+  top: clamp(0.5rem, 3cqi, 2rem);
+  right: clamp(0.5rem, 3cqi, 2rem);
+  width: clamp(9rem, 36cqi, 20rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(160deg, #ffffff 0%, #8a8a90 35%, #1a1a1c 50%, #d8d8dc 70%, #ffffff 100%);
+  -webkit-mask: radial-gradient(circle, transparent 0 28%, #000 28.5% 70%, transparent 70.5%);
+  mask: radial-gradient(circle, transparent 0 28%, #000 28.5% 70%, transparent 70.5%);
+}
+
+.gl[data-ready] {
+  background: none;
+  -webkit-mask: none;
+  mask: none;
+}
+
+.root [data-part="hero"] {
+  max-width: min(34rem, 60cqi);
+}
+
+.root [data-part="title"] {
+  font-stretch: expanded;
+  text-transform: uppercase;
+  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+}
+
+.root [data-part="eyebrow"] {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #1a1a1c;
+}
+
+.root [data-part="glyphs"] {
+  background: linear-gradient(160deg, #ffffff 0%, #6e6e74 40%, #1a1a1c 52%, #d8d8dc 72%, #ffffff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: -1px 0 rgb(224 48 58 / 0.25), 1px 0 rgb(44 98 232 / 0.25);
+}
+
+@media (forced-colors: active) {
+  .root [data-part="glyphs"] {
+    background: none;
+    color: CanvasText;
+  }
+}

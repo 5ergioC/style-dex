@@ -1,0 +1,84 @@
+/*
+ * Op art: concentric rings and checks as the hero pattern, text on flat panels only.
+ * Static on purpose: the data rates accessibility "risky", so nothing moves (data: traits, tokens, css_hints, ratings).
+ */
+.root,
+.site {
+  --bg: #ffffff;
+  --bg-image: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 40px 40px;
+  --fg: #000000;
+  --muted: #2a2a2a;
+  --surface: #ffffff;
+  --surface-fg: #000000;
+  --accent: #000000;
+  --accent-fg: #ffffff;
+  --border: #000000;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.03em;
+  --btn2-bg: #f04e23;
+  --btn2-fg: #000000;
+  --btn2-border: #000000;
+  --field-bg: #ffffff;
+  --focus: #f04e23;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -10%;
+  top: -20%;
+  width: clamp(14rem, 70cqi, 40rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle at 44% 48%, #000 0 16px, #fff 16px 32px);
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 16%;
+  top: 10%;
+  width: clamp(2.5rem, 10cqi, 5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f04e23;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  padding: clamp(1rem, 3cqi, 2rem);
+  background: #fff;
+  border: 2px solid #000;
+}
+
+.root [data-part="title"] {
+  text-transform: uppercase;
+}
+
+.root [data-part="specimen"] {
+  background: #000;
+  color: #fff;
+  border-color: #fff;
+  --surface-muted: #d6d6d6;
+}
+
+/* Stripe-filled display letters: the one place the pattern touches type, a short glyph sample only. */
+.root [data-part="glyphs"] {
+  background: repeating-linear-gradient(90deg, #fff 0 4px, #000 4px 8px);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px #fff;
+}
+
+@media (forced-colors: active) {
+  .root [data-part="glyphs"] {
+    background: none;
+    color: CanvasText;
+  }
+}

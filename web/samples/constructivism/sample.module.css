@@ -1,0 +1,102 @@
+/* Constructivism: diagonal axes, red wedge, black circle and bars, huge condensed caps on kraft paper (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #f1e9da;
+  --fg: #111111;
+  --muted: #2b2522;
+  --surface: #f1e9da;
+  --surface-fg: #111111;
+  --accent: #111111;
+  --accent-fg: #f1e9da;
+  --border: #111111;
+  --border-w: 3px;
+  --radius: 0px;
+  --font: "Arial Narrow", Arial, system-ui, sans-serif;
+  --font-display: "Bebas Neue", Oswald, Anton, Impact, "Arial Narrow", sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+  --btn2-bg: #8c1c13;
+  --btn2-fg: #f1e9da;
+  --btn2-border: #8c1c13;
+  --field-bg: #ffffff;
+  --focus: #d52b1e;
+  --dur: 120ms;
+  --ease: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+/* Rotated elements stay inside: the template frame already clips overflow. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: -12%;
+  top: 4%;
+  width: 70%;
+  height: clamp(6rem, 30cqi, 15rem);
+  background: #d52b1e;
+  clip-path: polygon(0 0, 100% 30%, 100% 70%, 0 100%);
+  transform: rotate(-12deg);
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  right: 8%;
+  top: clamp(8rem, 34cqi, 18rem);
+  width: clamp(3rem, 12cqi, 6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #111;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2.25rem, 9cqi, 5rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  transform-origin: 0 100%;
+  margin-block: 0.5rem 1rem;
+  max-width: 60cqi;
+}
+
+.root [data-part="eyebrow"] {
+  justify-self: start;
+  padding: 0.125rem 0.5rem;
+  background: #111;
+  color: #f1e9da;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.root [data-part="card-title"] {
+  text-transform: uppercase;
+  font-size: 1.5rem;
+}
+
+.root [data-part="button"] {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.root [data-part="card"] {
+  border-top: 24px solid #d52b1e;
+}
+
+.root [data-part="specimen"] {
+  background: #111;
+  color: #f1e9da;
+  --surface-muted: #e2d6c2;
+}
+
+.root [data-part="glyphs"] {
+  color: #d52b1e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    transform: translate(4px, -2px);
+  }
+}

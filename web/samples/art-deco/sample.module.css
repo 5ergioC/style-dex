@@ -1,0 +1,111 @@
+/* Art Deco: centred symmetry, gold sunburst, double frame lines, arched panels, wide-tracked caps (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #0e1420;
+  --bg-image:
+    repeating-conic-gradient(from -90deg at 50% 100%, rgb(201 161 74 / 0.22) 0 1.5deg, transparent 1.5deg 9deg),
+    radial-gradient(circle at 50% 100%, #14342b, #0e1420 70%);
+  --fg: #f3e9d2;
+  --muted: #d8cba9;
+  --surface: #14342b;
+  --surface-fg: #f3e9d2;
+  --accent: #c9a14a;
+  --accent-fg: #0e1420;
+  --border: #c9a14a;
+  --border-w: 3px;
+  --radius: 0px;
+  --font: Georgia, "Times New Roman", serif;
+  --font-display: "Poiret One", "Josefin Sans", Futura, "Century Gothic", "Trebuchet MS", sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0.2em;
+  --btn2-fg: #e6c77a;
+  --btn2-border: #c9a14a;
+  --field-bg: #0e1420;
+  --field-border: #c9a14a;
+  --focus: #e6c77a;
+  --dur: 600ms;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: clamp(0.5rem, 2cqi, 1rem);
+  border: 3px double #c9a14a;
+  outline: 1px solid rgb(201 161 74 / 0.6);
+  outline-offset: 6px;
+  pointer-events: none;
+}
+
+.root [data-part="hero"] {
+  justify-items: center;
+  text-align: center;
+  margin-inline: auto;
+}
+
+.root [data-part="title"],
+.root [data-part="eyebrow"],
+.root [data-part="card-title"] {
+  text-transform: uppercase;
+  letter-spacing: var(--display-tracking);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.5rem, 5cqi, 2.75rem);
+  background: linear-gradient(135deg, #b8913f 0%, #f1d68f 50%, #b8913f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font-display);
+  color: #e6c77a;
+}
+
+.root [data-part="actions"] {
+  justify-content: center;
+}
+
+.root [data-part="button"] {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border-style: double;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-style: double;
+  justify-items: center;
+  text-align: center;
+}
+
+.root [data-part="card"] {
+  border-radius: 50% 50% 0 0 / 3.5rem 3.5rem 0 0;
+  padding-top: 2.5rem;
+}
+
+.root [data-part="field"] {
+  justify-items: stretch;
+  text-align: left;
+}
+
+.root [data-part="glyphs"] {
+  font-family: var(--font-display);
+  color: #e6c77a;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    box-shadow: 0 0 0 1px #0e1420, 0 0 0 3px #e6c77a;
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="title"] {
+    background: none;
+    color: CanvasText;
+  }
+}

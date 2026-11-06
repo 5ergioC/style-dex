@@ -1,21 +1,31 @@
-import type { Style } from "@schema/style.schema";
+import { MOODS, type Mood, type Style } from "@schema/style.schema";
 
-/** Moods are not in the schema yet; they are inferred from English traits and summary (see NOTES.md). */
-export const MOODS = ["calm", "playful", "bold", "futuristic", "retro", "tactile"] as const;
-export type Mood = (typeof MOODS)[number];
+export { MOODS, type Mood };
 
+/**
+ * Fallback for entries whose `moods` field is still empty: keywords in the English traits and summary,
+ * mapped to the schema's controlled vocabulary. Recorded moods always win (see moodsOf).
+ */
 const MOOD_KEYWORDS: Record<Mood, RegExp> = {
-  calm: /\b(soft|minimal\w*|clean|spacious|subtle|pastel|white space|simple|dreamy|calm|serene)\b/i,
-  playful: /\b(playful|toy-like|bubbly|bubblegum|chunky|gen z|squiggles|fun|quirky)\b/i,
-  bold: /\b(bold|high contrast|stark|raw|thick|primary colors|anti-design|loud)\b/i,
-  futuristic: /\b(futuris\w*|sci-fi|hud|neon|chrome|iridescent|luminous|holographic|cyber\w*)\b/i,
-  retro: /\b(retro\w*|80s|90s|2000s|80s-90s|nostalgi\w*|synthwave|vintage)\b/i,
-  tactile: /\b(3d|depth|texture|tactile|realistic|embossed|debossed|material|double shadows|thick shadows)\b/i,
+  calm: /\b(soft|minimal\w*|clean|spacious|subtle|pastel|white space|negative space|calm|serene|quiet)\b/i,
+  playful: /\b(playful|toy-like|bubbly|bubblegum|chunky|squiggles|fun|quirky|comic|speech bubbles|sparkles)\b/i,
+  bold: /\b(bold|high[- ]contrast|stark|thick|primary colou?rs|loud|heavy|saturated)\b/i,
+  elegant: /\b(elegant|gold|brass|champagne|luxur\w*|refined|ceremonial)\b/i,
+  futuristic: /\b(futuris\w*|sci-fi|hud|neon|chrome|iridescent|luminous|holographic|cyber\w*|metallic)\b/i,
+  nostalgic: /\b(retro\w*|80s|90s|2000s|nostalgi\w*|synthwave|vintage|y2k|print-shop|comic)\b/i,
+  raw: /\b(raw|anti-design|unstyled|brutal\w*|browser defaults|exposed|photocopy|misregistration)\b/i,
+  warm: /\b(warm|cream|kraft|earthy|washi|paper)\b/i,
+  technical: /\b(modular grid|render loop|timeline|declarative|shader|monospace|terminal|canvas element)\b/i,
+  dreamy: /\b(dreamy|aurora|ethereal|drifting|organic movement|no visible edges|glow\w*)\b/i,
+  energetic: /\b(energetic|diagonal|urgency|dynamic|punchy|starbursts?|vibrant|onomatopoeia)\b/i,
+  serious: /\b(serious|corporate|objective|restrained|formal|swiss)\b/i,
 };
 
-export function moodsOf(style: Style): Mood[] {
+/** Moods recorded in the data when present; otherwise inferred from English traits and summary. */
+export function moodsOf(style: Style): { moods: Mood[]; inferred: boolean } {
+  if (style.moods.length) return { moods: style.moods, inferred: false };
   const text = [...style.traits.en, style.summary.en, ...style.tags].join(" ; ");
-  return MOODS.filter((mood) => MOOD_KEYWORDS[mood].test(text));
+  return { moods: MOODS.filter((mood) => MOOD_KEYWORDS[mood].test(text)), inferred: true };
 }
 
 /** "1950s Swiss" -> "1950s", "2007-2012 iOS" -> "2000s", "Y2K 2000s" -> "2000s". */

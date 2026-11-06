@@ -1,0 +1,47 @@
+/* Pointillism: dabs of unmixed complementary colour on a light ground, kept away from text; light serif (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #f5f1e8;
+  --fg: #2b2b2b;
+  --muted: #4a4640;
+  --surface: #fffdf8;
+  --surface-fg: #2b2b2b;
+  --accent: #2f5da8;
+  --accent-fg: #ffffff;
+  --border: #d9d1c0;
+  --border-w: 1px;
+  --radius: 6px;
+  --font: "Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", sans-serif;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --btn2-fg: #2b2b2b;
+  --btn2-border: #e8743b;
+  --field-bg: #ffffff;
+  --focus: #7a4fa0;
+  --dur: 400ms;
+}
+
+/* The dot field and sun are drawn by PointillismDecor (samples/decor.tsx): seeded random dabs, no regular grid. */
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(32rem, 62cqi);
+  padding: 1rem 1.25rem;
+  background: rgb(245 241 232 / 0.94);
+}
+
+.root [data-part="title"] {
+  font-style: italic;
+  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.root [data-part="glyphs"] {
+  font-style: italic;
+}

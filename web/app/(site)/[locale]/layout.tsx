@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import "../../globals.css";
 import { Header } from "@/components/Header";
 import { TryStyleProvider } from "@/components/TryStyle";
-import { getMessages, isLocale, localeLabel, LOCALES } from "@/lib/i18n";
+import { DEFAULT_LOCALE, getMessages, isLocale, localeLabel, LOCALES } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { themeScript } from "@/lib/theme";
 
@@ -34,7 +34,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
+        <link rel="alternate" type="text/plain" href={locale === DEFAULT_LOCALE ? "/llms.txt" : `/${locale}/llms.txt`} title="llms.txt" />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -58,10 +58,10 @@ export default async function LocaleLayout({ children, params }: Params & { chil
               <nav aria-label={m.footer.machine}>
                 <ul>
                   <li>
-                    <a href="/llms.txt">llms.txt</a>
+                    <a href={locale === DEFAULT_LOCALE ? "/llms.txt" : `/${locale}/llms.txt`}>{m.footer.llms}</a>
                   </li>
                   <li>
-                    <a href="/styles.json">styles.json</a>
+                    <a href={locale === DEFAULT_LOCALE ? "/styles.json" : `/${locale}/styles.json`}>{m.footer.json}</a>
                   </li>
                   <li>
                     <a href="https://github.com/5ergioC/style-dex" rel="noopener noreferrer">

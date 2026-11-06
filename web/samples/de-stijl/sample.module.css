@@ -1,0 +1,94 @@
+/* De Stijl: only horizontals and verticals, thick black rules, unequal cells, flat primaries in a few blocks (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #333333;
+  --surface: #ffffff;
+  --surface-fg: #111111;
+  --accent: #0047ab;
+  --accent-fg: #ffffff;
+  --border: #111111;
+  --border-w: 3px;
+  --radius: 0px;
+  --font: Manrope, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 800;
+  --display-tracking: -0.01em;
+  --btn2-bg: #ffd500;
+  --btn2-fg: #111111;
+  --btn2-border: #111111;
+  --field-bg: #ffffff;
+  --field-border: #111111;
+  --focus: #e10600;
+  --dur: 200ms;
+}
+
+.root {
+  border: 10px solid #111;
+}
+
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 26%;
+  height: clamp(6rem, 28cqi, 12rem);
+  background: #e10600;
+  border-left: 10px solid #111;
+  border-bottom: 10px solid #111;
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: clamp(6rem, 28cqi, 12rem);
+  right: 26%;
+  width: 10px;
+  height: clamp(3rem, 10cqi, 5rem);
+  background: #111;
+}
+
+.root [data-part="hero"] {
+  max-width: 66%;
+}
+
+/* The grid's black background shows through the gaps as the rules. */
+.root [data-part="grid"] {
+  grid-template-columns: 3fr 1fr 2fr;
+  gap: 10px;
+  background: #111;
+  margin-inline: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
+  margin-bottom: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
+  border-top: 10px solid #111;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border: 0;
+}
+
+.root [data-part="card"] {
+  background: #ffd500;
+}
+
+.root [data-part="specimen"] {
+  background: #0047ab;
+  color: #ffffff;
+  --surface-muted: #dce6f5;
+}
+
+@container (max-width: 40rem) {
+  .root [data-part="grid"] {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    transform: translateY(-3px);
+  }
+}

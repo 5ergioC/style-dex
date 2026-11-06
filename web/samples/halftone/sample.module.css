@@ -1,0 +1,72 @@
+/* Halftone: an angled dot screen that fades across the paper, one or two inks, crisp edges; text stays off the dots (data: traits, tokens, css_hints). */
+.root,
+.site {
+  --bg: #f4efe6;
+  --fg: #111111;
+  --muted: #2e2b27;
+  --surface: #f4efe6;
+  --surface-fg: #111111;
+  --accent: #111111;
+  --accent-fg: #f4efe6;
+  --border: #111111;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0.01em;
+  --btn2-fg: #111111;
+  --btn2-border: #1d6fd8;
+  --field-bg: #ffffff;
+  --focus: #e63946;
+}
+
+/* Oversized, rotated dot layer; the mask makes the dots appear to shrink toward the light. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 90%;
+  height: 160%;
+  right: -30%;
+  top: -40%;
+  background-image: radial-gradient(circle, #e63946 3.2px, transparent 3.7px);
+  background-size: 10px 10px;
+  transform: rotate(45deg);
+  -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 75%);
+  mask-image: linear-gradient(to right, transparent 5%, #000 75%);
+  mix-blend-mode: multiply;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(34rem, 64cqi);
+  padding: 1rem 1.25rem;
+  background: #f4efe6;
+  border-left: 6px solid #111;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2rem, 7cqi, 4rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+/* A screen-tone band on top of the card: two dot sizes interleaved, fading out. */
+.root [data-part="card"]::before {
+  content: "";
+  display: block;
+  height: 3rem;
+  margin: -1.25rem -1.25rem 0.5rem;
+  background:
+    radial-gradient(circle, #1d6fd8 1px, transparent 1.5px) 0 0 / 8px 8px,
+    radial-gradient(circle, #1d6fd8 2.6px, transparent 3px) 4px 4px / 8px 8px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+  border-bottom: 2px solid #111;
+}
+
+.root [data-part="glyphs"] {
+  font-family: var(--font-display);
+  color: #e63946;
+}
