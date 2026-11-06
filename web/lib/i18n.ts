@@ -85,9 +85,13 @@ export function pick<T>(field: { en: T } | undefined, locale: Locale): Localized
 export type MaybeText = string | ({ en: string } & Record<string, string | undefined>);
 
 /** Picks the reader's language from a plain-or-localized text, falling back to English. */
-export function localize(text: MaybeText | undefined, locale: Locale): Localized<string> | undefined {
+export function localize(text: MaybeText | undefined, locale: Locale, plainLang: Locale = DEFAULT_LOCALE): Localized<string> | undefined {
   if (text === undefined) return undefined;
-  return typeof text === "string" ? pick({ en: text }, locale) : pick(text, locale);
+  if (typeof text !== "string") return pick(text, locale);
+  // A plain string is in plainLang (English unless the item records another language).
+  return plainLang.split("-")[0] === locale.split("-")[0]
+    ? { value: text, fallback: false, lang: locale }
+    : { value: text, fallback: locale !== DEFAULT_LOCALE, lang: plainLang };
 }
 
 /** Free text recorded only in English (era, place): marked so pages can set lang="en". */
@@ -101,8 +105,10 @@ export const langAttr = (field: Localized<unknown> | undefined, locale: Locale):
 export const decadeLabel = (decade: string, template: string) => template.replace("{decade}", decade.replace(/s$/, ""));
 
 /**
- * `lang` for a third-party title: its recorded language when that differs from the page's.
- * A title with no recorded language gets no attribute: it inherits the page language instead of being assumed English.
+ * `lang` for a third-party title: its recorded language, or English when none is recorded (the schema's
+ * default), whenever that differs from the page's language.
  */
-export const titleLang = (lang: string | undefined, locale: Locale): string | undefined =>
-  lang && lang.split("-")[0] !== locale.split("-")[0] ? lang : undefined;
+export const titleLang = (lang: string | undefined, locale: Locale): string | undefined => {
+  const recorded = lang ?? DEFAULT_LOCALE;
+  return recorded.split("-")[0] !== locale.split("-")[0] ? recorded : undefined;
+};

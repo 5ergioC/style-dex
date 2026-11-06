@@ -76,6 +76,9 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
   );
 }
 
+/** Slug of the style currently tried on the whole site, or null. */
+export const useTriedStyle = (): string | null => useContext(TryContext).active;
+
 export function TryButton({ slug, label }: { slug: string; label: string }) {
   const { active, apply, undo } = useContext(TryContext);
   if (!siteClassFor(slug)) return null;

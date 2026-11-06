@@ -271,7 +271,7 @@ export default async function StylePage({ params }: Params) {
                   <a href={ex.url} target="_blank" rel="noopener noreferrer" lang={titleLang(ex.lang, locale)}>
                     {ex.title}
                   </a>
-                  <Local field={localize(ex.note, locale)} locale={locale} note={nt} />
+                  <Local field={localize(ex.note, locale, ex.lang)} locale={locale} note={nt} />
                   <span className="small">
                     {m.style.license}: {license(ex.license)}
                     {ex.checked_at ? ` · ${format(m.style.checked, { date: formatDate(ex.checked_at, locale) })}` : ""}
@@ -331,7 +331,7 @@ export default async function StylePage({ params }: Params) {
                   ) : (
                     <span lang={titleLang(src.lang, locale)}>{src.title}</span>
                   )}
-                  <Local field={localize(src.note, locale)} locale={locale} note={nt} />
+                  <Local field={localize(src.note, locale, src.lang)} locale={locale} note={nt} />
                   <span className="small">
                     {m.style.sourceTypes[src.type]}
                     {src.license ? ` · ${license(src.license)}` : ""}
