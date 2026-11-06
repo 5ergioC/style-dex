@@ -1,23 +1,6 @@
 import type { CSSProperties } from "react";
 import "../../brand/skins.css";
-
-/**
- * Which logo skin (brand/skins.css) each style gets while it is tried on the whole site.
- * Styles not listed use the default neubrutalism skin. `conceptual-sketch` has no data entry yet;
- * its mapping is ready for when it does.
- */
-const SKIN_BY_STYLE: Record<string, string> = {
-  neubrutalism: "neubrutalism",
-  claymorphism: "claymorphism",
-  glassmorphism: "glassmorphism",
-  halftone: "halftone",
-  "pixel-art-ui": "pixel",
-  "conceptual-sketch": "sketch",
-  "minimalism-swiss": "swiss",
-};
-
-export const DEFAULT_SKIN = "neubrutalism";
-export const skinFor = (styleSlug: string | null | undefined): string => SKIN_BY_STYLE[styleSlug ?? ""] ?? DEFAULT_SKIN;
+import { DEFAULT_SKIN } from "@/lib/skins";
 
 type Props = {
   /** Inline SVG markup from brandMark() (server): the mark is inlined so CSS can restyle it. */

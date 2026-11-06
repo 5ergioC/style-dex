@@ -47,9 +47,17 @@ import splitScreenLayout from "./split-screen-layout/sample.module.css";
 import synthwaveOutrun from "./synthwave-outrun/sample.module.css";
 import viewTransitions from "./view-transitions/sample.module.css";
 import web10Geocities from "./web-1-0-geocities/sample.module.css";
+import asciiRendering from "./ascii-rendering/sample.module.css";
+import cybercore from "./cybercore/sample.module.css";
+import editorialLayout from "./editorial-layout/sample.module.css";
+import handDrawnUi from "./hand-drawn-ui/sample.module.css";
+import quietLuxury from "./quiet-luxury/sample.module.css";
+import webglImageDistortion from "./webgl-image-distortion/sample.module.css";
 import { Dither, Nouveau, Psychedelic, Synthwave } from "./emblem-art";
 import {
+  AsciiDecor,
   CustomCursorDecor,
+  HandDrawnDecor,
   InfiniteCanvasDecor,
   MagneticDecor,
   ParallaxDecor,
@@ -93,6 +101,12 @@ function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent): 
 }
 
 const SAMPLES: Record<string, Sample> = {
+  "ascii-rendering": css(asciiRendering, AsciiDecor),
+  cybercore: css(cybercore),
+  "editorial-layout": css(editorialLayout),
+  "hand-drawn-ui": css(handDrawnUi, HandDrawnDecor),
+  "quiet-luxury": css(quietLuxury),
+  "webgl-image-distortion": css(webglImageDistortion, shader("distort", webglImageDistortion.gl, true)),
   "anti-design": css(antiDesign),
   "art-nouveau": css(artNouveau, art(Nouveau, artNouveau.art)),
   "broken-grid-layout": css(brokenGridLayout),

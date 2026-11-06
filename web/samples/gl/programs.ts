@@ -4,7 +4,7 @@
  * never download this file. Each program draws a full-canvas triangle; alpha is premultiplied.
  */
 
-export type ProgramName = "mesh" | "metal" | "scene";
+export type ProgramName = "mesh" | "metal" | "scene" | "distort";
 
 const HEADER = `precision highp float;
 uniform vec2 u_res;
@@ -116,10 +116,46 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
+/**
+ * WebGL image distortion: a procedural dusk landscape (drawn in the shader, so no third-party photo)
+ * sampled through a ripple that follows the pointer, with a slight red/blue split at the ripple.
+ * u_mouse is the eased pointer in 0..1 UV space; u_hover eases 0..1 while the pointer is over the sample.
+ */
+const DISTORT = `${HEADER}
+uniform vec2 u_mouse;
+uniform float u_hover;
+vec3 picture(vec2 uv) {
+  float aspect = u_res.x / u_res.y;
+  vec3 col = mix(vec3(0.98, 0.64, 0.45), vec3(0.22, 0.16, 0.42), smoothstep(0.35, 1.0, uv.y));
+  float sun = smoothstep(0.125, 0.115, distance(vec2(uv.x * aspect, uv.y), vec2(0.66 * aspect, 0.6)));
+  col = mix(col, vec3(1.0, 0.92, 0.72), sun);
+  float far = 0.46 + 0.05 * sin(uv.x * 7.0 + 1.3) + 0.02 * sin(uv.x * 23.0);
+  col = mix(col, vec3(0.55, 0.32, 0.5), step(uv.y, far));
+  float near = 0.36 + 0.04 * sin(uv.x * 5.0 - 0.7) + 0.015 * sin(uv.x * 31.0);
+  col = mix(col, vec3(0.24, 0.14, 0.3), step(uv.y, near));
+  if (uv.y < 0.24) {
+    float glint = step(0.6, fract(uv.y * 60.0)) * smoothstep(0.2, 0.0, abs(uv.x - 0.66)) * 0.6;
+    col = mix(vec3(0.12, 0.1, 0.25), vec3(1.0, 0.85, 0.65), glint);
+  }
+  return col;
+}
+void main() {
+  vec2 uv = gl_FragCoord.xy / u_res;
+  vec2 aspect = vec2(u_res.x / u_res.y, 1.0);
+  vec2 delta = (uv - u_mouse) * aspect;
+  float d = length(delta);
+  float wave = sin(d * 38.0 - u_time * 6.0) * exp(-d * 4.0) * 0.038 * u_hover;
+  vec2 dir = d > 0.0001 ? delta / d / aspect : vec2(0.0);
+  vec2 offset = dir * wave;
+  vec3 col = vec3(picture(uv + offset * 1.25).r, picture(uv + offset).g, picture(uv + offset * 0.75).b);
+  gl_FragColor = vec4(col, 1.0);
+}`;
+
 const PROGRAMS: Record<ProgramName, { source: string; maxDpr: number }> = {
   mesh: { source: MESH, maxDpr: 1 },
   metal: { source: METAL, maxDpr: 1.5 },
   scene: { source: SCENE, maxDpr: 1.25 },
+  distort: { source: DISTORT, maxDpr: 1.5 },
 };
 
 /** Time used for the single frame drawn under prefers-reduced-motion. */
@@ -159,6 +195,10 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
   const uRes = gl.getUniformLocation(program, "u_res");
   const uTime = gl.getUniformLocation(program, "u_time");
+  const uMouse = gl.getUniformLocation(program, "u_mouse");
+  const uHover = gl.getUniformLocation(program, "u_hover");
+  // Pointer state for interactive programs: the target comes from setPointer, the shader sees eased values.
+  const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, hover: 0, target: 0 };
 
   let still = initiallyStill;
   let running = false;
@@ -170,6 +210,8 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2f(uRes, canvas.width, canvas.height);
     gl.uniform1f(uTime, still ? STILL_TIME : time);
+    if (uMouse) gl.uniform2f(uMouse, pointer.x, pointer.y);
+    if (uHover) gl.uniform1f(uHover, still ? 0 : pointer.hover);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -185,6 +227,9 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
   const tick = (now: number) => {
     time += Math.min((now - last) / 1000, 0.1);
     last = now;
+    pointer.x += (pointer.tx - pointer.x) * 0.12;
+    pointer.y += (pointer.ty - pointer.y) * 0.12;
+    pointer.hover += (pointer.target - pointer.hover) * 0.06;
     draw();
     frame = requestAnimationFrame(tick);
   };
@@ -201,6 +246,12 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
   resize();
   return {
     setRunning,
+    /** x, y in 0..1 from the canvas's bottom-left; inside false lets the ripple settle back to a clean image. */
+    setPointer: (x: number, y: number, inside: boolean) => {
+      pointer.tx = x;
+      pointer.ty = y;
+      pointer.target = inside ? 1 : 0;
+    },
     setStill: (next: boolean) => {
       still = next;
       setRunning(running);

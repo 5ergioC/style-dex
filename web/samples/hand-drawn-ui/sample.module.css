@@ -1,0 +1,100 @@
+/*
+ * Hand-drawn UI: wobbly ink borders (an SVG roughness filter from HandDrawnDecor on a border layer, so the
+ * text itself stays crisp), irregular radii, a handwriting face for short headings and labels, a marker
+ * underline, and annotation strokes that draw themselves in (static under reduced motion). The look follows
+ * hand-drawn kits such as Drawably (MIT); no code is taken from them (data: traits, palette, tokens).
+ */
+.root,
+.site {
+  --bg: #faf8f3;
+  --fg: #1f1f1f;
+  --muted: #3d3d3d;
+  --surface: #ffffff;
+  --surface-fg: #1f1f1f;
+  --accent: #1f1f1f;
+  --accent-fg: #faf8f3;
+  --border: transparent;
+  --border-w: 2px;
+  --radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-btn: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn2-bg: transparent;
+  --btn2-fg: #1f1f1f;
+  --btn2-border: transparent;
+  --field-bg: #ffffff;
+  --field-border: #1f1f1f;
+  --focus: #3b5bdb;
+}
+
+.root [data-part="title"] {
+  max-width: 64cqi;
+  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
+}
+
+/* Marker underline under the headline. */
+.root [data-part="title"]::after {
+  content: "";
+  display: block;
+  width: 60%;
+  height: 0.35em;
+  margin-top: -0.2em;
+  border-radius: 40% 60% 50% 45% / 60% 40% 60% 40%;
+  background: #fab005;
+  opacity: 0.6;
+  filter: url(#sdx-hand-rough);
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="label"],
+.root [data-part="card-title"] {
+  font-family: var(--font-display);
+}
+
+.root [data-part="eyebrow"] {
+  font-size: 1rem;
+  color: #c92a2a;
+}
+
+/* Wobbly border layers: the filter roughens only this pseudo-element, never the text. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"],
+.root [data-part="button"] {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  box-shadow: none;
+}
+
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before,
+.root [data-part="button"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 2px solid #1f1f1f;
+  border-radius: var(--radius);
+  background: var(--layer-bg, #ffffff);
+  filter: url(#sdx-hand-rough);
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  --layer-bg: #1f1f1f;
+}
+
+.root [data-part="card"] {
+  --layer-bg: #e7ecff;
+}
+
+.root [data-part="specimen"] {
+  --layer-bg: #fff4cc;
+}
+
+.root [data-part="input"] {
+  border-radius: 12px 4px 10px 5px / 5px 10px 4px 12px;
+}

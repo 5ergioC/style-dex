@@ -459,3 +459,124 @@ export function ParticlesDecor() {
 
   return <canvas ref={ref} className={css.particles} aria-hidden="true" />;
 }
+
+/* ---------- ASCII rendering ---------- */
+
+const ASCII_RAMP = " .:-=+*#%@";
+const ASCII_COLS = 72;
+const ASCII_ROWS = 22;
+
+/**
+ * One ASCII frame: a lit sphere drifting over a wave field, brightness mapped to the ramp.
+ * `pointer` (0..1, or null) adds a soft light where the pointer is. Pure, so the server can render frame 0.
+ */
+export function asciiFrame(time: number, pointer: { x: number; y: number } | null = null): string {
+  const lines: string[] = [];
+  const cx = 0.5 + Math.cos(time * 0.4) * 0.22;
+  const cy = 0.5 + Math.sin(time * 0.5) * 0.12;
+  for (let row = 0; row < ASCII_ROWS; row++) {
+    let line = "";
+    for (let col = 0; col < ASCII_COLS; col++) {
+      const x = col / (ASCII_COLS - 1);
+      const y = row / (ASCII_ROWS - 1);
+      // Characters are about twice as tall as wide: scale x so the sphere stays round.
+      const dx = (x - cx) * 2.1;
+      const dy = y - cy;
+      const r = Math.hypot(dx, dy) / 0.36;
+      let light = 0.18 + 0.14 * Math.sin(x * 9 + time * 1.3) * Math.cos(y * 7 - time * 0.9);
+      if (r < 1) {
+        const z = Math.sqrt(1 - r * r);
+        light = Math.max(light, 0.15 + 0.85 * Math.max(0, (-dx * 0.5 - dy * 0.6 + z * 0.7) / 0.36 * 0.32 + z * 0.55));
+      }
+      if (pointer) light += 0.55 * Math.exp(-(((x - pointer.x) * 2.1) ** 2 + (y - pointer.y) ** 2) * 28);
+      line += ASCII_RAMP[Math.max(0, Math.min(ASCII_RAMP.length - 1, Math.floor(light * ASCII_RAMP.length)))];
+    }
+    lines.push(line);
+  }
+  return lines.join("\n");
+}
+
+/**
+ * Live ASCII: a <pre> whose characters are redrawn about 24 times a second and brighten under the pointer.
+ * The server renders frame 0, which stays as the static fallback without script and under reduced motion.
+ * Paused off-screen and in hidden tabs. Decorative (aria-hidden): the real content is the sample's text.
+ */
+export function AsciiDecor() {
+  const ref = useRef<HTMLPreElement>(null);
+
+  useEffect(() => {
+    const pre = ref.current;
+    const root = pre?.parentElement;
+    if (!pre || !root || reducedMotion()) return;
+    let frame = 0;
+    let last = 0;
+    let time = 0;
+    let visible = false;
+    let pointer: { x: number; y: number } | null = null;
+    const tick = (now: number) => {
+      frame = requestAnimationFrame(tick);
+      if (now - last < 41) return;
+      time += Math.min((now - last) / 1000, 0.1);
+      last = now;
+      pre.textContent = asciiFrame(time, pointer);
+    };
+    const sync = () => {
+      cancelAnimationFrame(frame);
+      if (visible && document.visibilityState === "visible") {
+        last = performance.now();
+        frame = requestAnimationFrame(tick);
+      }
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(pre);
+    const move = (event: PointerEvent) => {
+      const box = pre.getBoundingClientRect();
+      pointer = { x: (event.clientX - box.left) / box.width, y: (event.clientY - box.top) / box.height };
+    };
+    const leave = () => (pointer = null);
+    root.addEventListener("pointermove", move);
+    root.addEventListener("pointerleave", leave);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      root.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerleave", leave);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  return (
+    <pre ref={ref} className={css.ascii} aria-hidden="true">
+      {asciiFrame(0)}
+    </pre>
+  );
+}
+
+/* ---------- Hand-drawn UI ---------- */
+
+/**
+ * Hand-drawn decor: an SVG roughness filter (referenced by the sample's border layers) and an annotation
+ * arrow and circle that draw themselves in. Original drawing; the look follows the hand-drawn style that
+ * libraries such as Drawably (MIT) produce, without using their code.
+ */
+export function HandDrawnDecor() {
+  return (
+    <>
+      <svg className={css.defs} aria-hidden="true" focusable="false">
+        <filter id="sdx-hand-rough" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </svg>
+      <svg className={css.annotation} viewBox="0 0 220 120" aria-hidden="true" focusable="false">
+        <path data-draw="1" d="M18 92 C 40 60, 90 40, 150 46" fill="none" stroke="#e03131" strokeWidth="3" strokeLinecap="round" filter="url(#sdx-hand-rough)" />
+        <path data-draw="2" d="M138 34 L 152 46 L 136 58" fill="none" stroke="#e03131" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse data-draw="3" cx="186" cy="48" rx="28" ry="20" fill="none" stroke="#3b5bdb" strokeWidth="2.5" filter="url(#sdx-hand-rough)" transform="rotate(-8 186 48)" />
+      </svg>
+    </>
+  );
+}
