@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "../../globals.css";
 import { Header } from "@/components/Header";
+import { SiteFooter } from "@/components/SiteFooter";
 import { TryStyleProvider } from "@/components/TryStyle";
-import { DEFAULT_LOCALE, getMessages, isLocale, localeLabel, LOCALES } from "@/lib/i18n";
+import { getMessages, isLocale, localeLabel, LOCALES } from "@/lib/i18n";
+import { llmsPath } from "@/lib/links";
 import { getStyles } from "@/lib/styles";
 import { brandMark, brandMetadata } from "@/lib/brand";
 import { assertSkinMap } from "@/lib/skins";
@@ -38,7 +39,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
     <html lang={locale} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="alternate" type="text/plain" href={locale === DEFAULT_LOCALE ? "/llms.txt" : `/${locale}/llms.txt`} title="llms.txt" />
+        <link rel="alternate" type="text/plain" href={llmsPath(locale)} title="llms.txt" />
       </head>
       <body>
         <a className="skip-link" href="#main">
@@ -54,32 +55,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
           <main id="main" tabIndex={-1}>
             {children}
           </main>
-          <footer className="site-footer">
-            <div className="wrap">
-              <div>
-                <p>{m.footer.credit}</p>
-                <p>{m.footer.license}</p>
-              </div>
-              <nav aria-label={m.footer.machine}>
-                <ul>
-                  <li>
-                    <a href={locale === DEFAULT_LOCALE ? "/llms.txt" : `/${locale}/llms.txt`}>{m.footer.llms}</a>
-                  </li>
-                  <li>
-                    <a href={locale === DEFAULT_LOCALE ? "/styles.json" : `/${locale}/styles.json`}>{m.footer.json}</a>
-                  </li>
-                  <li>
-                    <a href="https://github.com/5ergioC/style-dex" rel="noopener noreferrer">
-                      {m.footer.source}
-                    </a>
-                  </li>
-                  <li>
-                    <Link href={`/${locale}/pick/`}>{m.nav.pick}</Link>
-                  </li>
-                </ul>
-              </nav>
-            </div>
-          </footer>
+          <SiteFooter locale={locale} m={m} markSvg={brandMark({ defs: false })} />
         </TryStyleProvider>
       </body>
     </html>

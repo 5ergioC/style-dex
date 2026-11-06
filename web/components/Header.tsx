@@ -4,9 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { THEME_KEY } from "@/lib/theme";
-import { skinFor } from "@/lib/skins";
-import { Logo } from "./Logo";
-import { useTriedStyle } from "./TryStyle";
+import { TriedLogo } from "./TriedLogo";
 
 type Props = {
   locale: string;
@@ -80,7 +78,6 @@ function LanguageSelect({ locale, locales, label }: { locale: string; locales: P
 }
 
 export function Header({ locale, locales, labels, markSvg }: Props) {
-  const tried = useTriedStyle();
   const pathname = usePathname();
   const links = [
     { href: `/${locale}/`, label: labels.gallery, match: (p: string) => p === `/${locale}/` || p.startsWith(`/${locale}/styles/`) },
@@ -93,7 +90,7 @@ export function Header({ locale, locales, labels, markSvg }: Props) {
     <header className="site-header">
       <div className="wrap">
         <Link href={`/${locale}/`} className="brand" aria-label={labels.home}>
-          <Logo svg={markSvg} skin={skinFor(tried)} size="2rem" />
+          <TriedLogo svg={markSvg} size="2rem" />
           <span aria-hidden="true">StyleDex</span>
         </Link>
         <nav className="site-nav" aria-label={labels.main}>

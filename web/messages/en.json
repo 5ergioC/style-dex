@@ -171,12 +171,22 @@
     "inferred": "inferred"
   },
   "footer": {
-    "credit": "Built by Sergio Alejandro Castaño Arcila with Claude (Anthropic).",
-    "license": "Code MIT. Text and data CC BY 4.0. Seed data from UI/UX Pro Max (MIT).",
-    "machine": "For agents",
-    "source": "Source",
+    "tagline": "A catalog of named web design styles, for people and agents.",
+    "label": "Site footer",
+    "explore": "Explore",
+    "project": "Project",
+    "agents": "For agents",
+    "about": "About and credits",
+    "contribute": "Contribute",
+    "source": "Source code",
+    "report": "Report a problem",
+    "licenses": "Licenses",
     "llms": "llms.txt",
-    "json": "styles.json"
+    "json": "styles.json",
+    "markdown": "Markdown per style",
+    "copyright": "© 2026 Sergio Alejandro Castaño Arcila",
+    "licenseLine": "Code MIT · Content CC BY 4.0",
+    "thirdParty": "Examples link to third-party sites; trademarks belong to their owners."
   },
   "root": {
     "choose": "Choose a language"
@@ -237,5 +247,31 @@
     "draft": "draft",
     "description": "A catalog of web design styles with specific names, traits, prompts, tokens and real examples.",
     "otherLanguages": "Other languages"
+  },
+  "about": {
+    "title": "About and credits",
+    "lead": "What StyleDex is, how it was made, where its data comes from and how you can help.",
+    "toc": "On this page",
+    "whatTitle": "What StyleDex is",
+    "what": "StyleDex is a catalog of web design styles with specific names, such as neubrutalism, glassmorphism, Bauhaus or scrollytelling: {count} so far. Each entry says what defines the style, where it comes from, when to use it and when not to, shows a live sample built from that description, links to real examples, and gives you a brief to hand to an AI agent. The goal is a shared vocabulary: say the exact name of a look instead of describing it from scratch.",
+    "builtTitle": "How it was built",
+    "built": "StyleDex is open source. It was made by Sergio Alejandro Castaño Arcila with the assistance of Claude, by Anthropic, which helped research the entries and write the site. The site is a static Next.js export with no backend, no analytics and no cookies. The only things kept in your browser are your theme and the style you are trying, and they never leave it.",
+    "dataTitle": "Where the data comes from",
+    "data": "Fifteen entries were seeded from the MIT-licensed UI/UX Pro Max dataset and then extended. The rest come from research into books, museum collections, design writing, documentation and live sites. Every entry lists its sources and real examples. Nothing is invented: claims, dates and examples must be checkable, and anything uncertain is marked as such.",
+    "reviewTitle": "How entries are reviewed",
+    "review": "Every entry starts as a draft. A draft is useful but not yet checked: details may be incomplete and its Spanish text is a first version. An entry becomes verified only when it has at least one real example with the date its link was checked, at least one source, a Spanish name and summary, and a human review of both the English and the Spanish text. Right now {verified} of {count} entries are verified.",
+    "licensesTitle": "Sources and licenses",
+    "licenses": "Code is released under the MIT license, and original text and data under CC BY 4.0. Entries seeded from UI/UX Pro Max keep its MIT notice. Examples are linked, never copied: their images, code and trademarks belong to their owners, and each example records the license of what it shows. Every third party the project relies on is credited in the attribution file.",
+    "attribution": "Read ATTRIBUTION.md",
+    "license": "Read the MIT license",
+    "agentsTitle": "For agents",
+    "agents": "The whole catalog is available as files an agent can read: llms.txt describes the site, styles.json holds every entry, and each style has its own Markdown brief. For example:",
+    "contributeTitle": "How to contribute",
+    "contribute": "Pull requests are welcome for new styles, fixes, examples and translations. Copy an entry in data/styles, fill only what you can support with real sources, run npm run validate and open a pull request. New entries start as drafts. Code you contribute is released under MIT, and text and data under CC BY 4.0.",
+    "contributing": "Read CONTRIBUTING.md",
+    "reportTitle": "How to report a problem",
+    "report": "Found a wrong fact, a broken link, a missing credit or a bug? Open an issue on GitHub with the page address and what you expected to see. For a credit or license concern, say which work it is about and it will be fixed or removed.",
+    "issue": "Open an issue on GitHub",
+    "repo": "See the source on GitHub"
   }
 }
