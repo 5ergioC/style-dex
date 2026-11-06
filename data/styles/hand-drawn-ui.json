@@ -1,0 +1,240 @@
+{
+  "slug": "hand-drawn-ui",
+  "name": {
+    "en": "Hand-drawn UI",
+    "es": "Interfaz dibujada a mano"
+  },
+  "aliases": {
+    "en": [
+      "sketchy UI",
+      "conceptual sketch",
+      "human scribble",
+      "doodle UI",
+      "hand-drawn style"
+    ],
+    "es": [
+      "estilo boceto",
+      "garabato",
+      "estilo dibujado a mano"
+    ]
+  },
+  "kinds": [
+    "visual-style",
+    "technique"
+  ],
+  "tags": [
+    "sketch",
+    "doodle",
+    "handwriting",
+    "illustration",
+    "paper",
+    "playful",
+    "svg"
+  ],
+  "moods": [
+    "playful",
+    "warm",
+    "raw"
+  ],
+  "summary": {
+    "en": "Interfaces that look drawn by a person: wobbly outlines, sketchy icons and controls, handwritten labels, arrows and annotations on a paper-like ground, so the product feels human and unfinished on purpose. Covers both illustration layered on a normal UI and controls that are themselves sketched.",
+    "es": "Interfaces que parecen dibujadas por una persona: contornos temblorosos, iconos y controles a boceto, etiquetas escritas a mano, flechas y anotaciones sobre un fondo tipo papel, para que el producto se sienta humano e inacabado a propósito. Abarca tanto la ilustración superpuesta a una interfaz normal como los controles dibujados en sí."
+  },
+  "traits": {
+    "en": [
+      "Imperfect, slightly wobbly strokes on borders and icons",
+      "Handwritten or marker-style labels and notes",
+      "Arrows, circles and underlines as annotations",
+      "Off-white paper ground with dark ink and a few marker colours",
+      "One consistent hand and stroke weight throughout"
+    ],
+    "es": [
+      "Trazos imperfectos y algo temblorosos en bordes e iconos",
+      "Etiquetas y notas escritas a mano o con rotulador",
+      "Flechas, círculos y subrayados como anotaciones",
+      "Fondo blanco roto tipo papel con tinta oscura y unos pocos colores de rotulador",
+      "Una misma mano y un mismo grosor de trazo en todo"
+    ]
+  },
+  "origin": {
+    "era": "Craft traditions adapted to screens; current wave in the 2020s",
+    "notes": {
+      "en": "daisyUI (Hand-Drawn UI, read 2026-11-06) calls it a technique category rather than a dated movement and links its claim to visible human authorship with the late-19th-century Arts and Crafts reaction (V&A, not opened); no start year, so year_start is empty. DesignRush lists 'Human Scribble' as 2026 web trend 5 (census, opened 2026-11-04). This entry merges the proposed 'conceptual-sketch' and the census 'human-scribble'. Drawably (npm 'drawably' 0.4.2, MIT) generates a new hand-drawn sketch of each control on every mount. Spanish name and aliases are drafts.",
+      "es": "daisyUI (Hand-Drawn UI, leído el 2026-11-06) lo describe como una categoría de técnica y no como un movimiento fechado, y vincula su reivindicación de la autoría humana visible con la reacción Arts and Crafts de finales del siglo XIX (V&A, sin abrir); no hay año de inicio, así que year_start queda vacío. DesignRush incluye 'Human Scribble' como tendencia web 5 de 2026 (censo, abierto el 2026-11-04). Esta entrada fusiona la propuesta 'conceptual-sketch' y el 'human-scribble' del censo. Drawably (npm 'drawably' 0.4.2, MIT) genera un boceto a mano nuevo de cada control en cada montaje. El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Education, journaling, creative tools and children's products",
+      "Prototypes and early-stage products that should look unfinished",
+      "Personal brands and friendly SaaS heroes"
+    ],
+    "es": [
+      "Educación, diarios, herramientas creativas y productos infantiles",
+      "Prototipos y productos en fase temprana que deben parecer inacabados",
+      "Marcas personales y heros amables de SaaS"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Finance, health or legal products that must signal precision",
+      "Dense data where wobbly lines make values hard to read"
+    ],
+    "es": [
+      "Productos financieros, sanitarios o legales que deben transmitir precisión",
+      "Datos densos donde las líneas temblorosas dificultan leer los valores"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Off-white or warm paper ground, near-black ink, and two or three marker or crayon colours used sparingly for emphasis.",
+      "es": "Fondo blanco roto o papel cálido, tinta casi negra y dos o tres colores de rotulador o cera usados con moderación para destacar."
+    },
+    "swatches": [
+      "#faf8f3",
+      "#1f1f1f",
+      "#3b5bdb",
+      "#e03131",
+      "#fab005"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A handwriting face only for labels, notes and short headings; a plain, readable sans for body text and form inputs.",
+      "es": "Una letra manuscrita solo para etiquetas, notas y titulares cortos; una sans sencilla y legible para el texto corrido y los campos de formulario."
+    }
+  },
+  "motion": {
+    "en": "Lines drawing themselves in (stroke-dashoffset), small idle wobble or 'boil' on illustrations. Static under prefers-reduced-motion.",
+    "es": "Líneas que se dibujan solas (stroke-dashoffset), un pequeño temblor o 'hervido' en reposo en las ilustraciones. Estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--sketch-paper": "#faf8f3",
+    "--sketch-ink": "#1f1f1f",
+    "--sketch-marker": "#3b5bdb",
+    "--sketch-stroke": "2px",
+    "--sketch-radius": "255px 15px 225px 15px / 15px 225px 15px 255px"
+  },
+  "css_hints": [
+    ".btn { border: var(--sketch-stroke) solid var(--sketch-ink); border-radius: var(--sketch-radius); } /* uneven radii fake a hand-drawn box */",
+    "SVG filter: <feTurbulence baseFrequency='0.02'/> + <feDisplacementMap scale='3'/> to roughen straight borders",
+    "path { stroke-dasharray: 1000; stroke-dashoffset: 1000; animation: draw 1.2s forwards; }",
+    "Keep real <button> and <input> elements; draw the sketch as a background or SVG layer"
+  ],
+  "checklist": {
+    "en": [
+      "Controls are real HTML elements, only drawn to look sketched",
+      "Handwriting faces are not used for body text or inputs",
+      "Focus states are visible, not just another wobbly line",
+      "Boil and draw-in animations stop under prefers-reduced-motion"
+    ],
+    "es": [
+      "Los controles son elementos HTML reales, solo dibujados para parecer bocetos",
+      "Las letras manuscritas no se usan para el texto corrido ni para los campos",
+      "Los estados de foco se ven y no son solo otra línea temblorosa",
+      "Las animaciones de hervido y de trazado se detienen con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "Drawably",
+        "url": "https://www.drawably.dev/",
+        "license": "MIT"
+      }
+    ],
+    "notes": {
+      "en": "Drawably (zero dependencies, React wrappers) draws real inputs as sketches and re-sketches them on mount or hover; Rough.js is a common alternative for sketchy SVG shapes (not checked in this batch). Plain CSS can fake it with uneven border-radius and an SVG displacement filter.",
+      "es": "Drawably (sin dependencias, con envoltorios para React) dibuja campos reales como bocetos y los vuelve a trazar al montarse o al pasar el cursor; Rough.js es una alternativa habitual para formas SVG a boceto (no comprobada en esta tanda). CSS puro puede simularlo con border-radius desiguales y un filtro SVG de desplazamiento."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Light unless every element is regenerated often. Handwriting faces and low-contrast marker colours hurt legibility.",
+      "es": "Ligero, salvo que cada elemento se regenere a menudo. Las letras manuscritas y los colores de rotulador con poco contraste dificultan la lectura."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a hand-drawn UI: an off-white paper background, near-black ink, buttons and cards with slightly wobbly outlines (uneven border-radius plus a subtle SVG displacement filter), a few hand-drawn arrows and circles annotating key features in one blue marker colour, and a handwriting face for labels only. Keep real HTML controls, a plain sans for body text and inputs, visible focus outlines, and stop any draw-in animation under prefers-reduced-motion.",
+    "es": "Rediseña esta página como una interfaz dibujada a mano: fondo de papel blanco roto, tinta casi negra, botones y tarjetas con contornos algo temblorosos (border-radius desiguales más un filtro SVG de desplazamiento sutil), unas pocas flechas y círculos dibujados a mano que anotan las funciones clave en un único color de rotulador azul, y una letra manuscrita solo para las etiquetas. Conserva los controles HTML reales, una sans sencilla para el texto corrido y los campos, contornos de foco visibles, y detén cualquier animación de trazado con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Drawably, hand-drawn UI controls",
+      "url": "https://www.drawably.dev/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: buttons, checkboxes, radios, toggles, inputs and notes drawn as pen sketches in several ink colours on a grey paper ground, re-sketched on hover. The library's own site.",
+        "es": "Abierto el 2026-11-06: botones, casillas, botones de opción, interruptores, campos y notas dibujados como bocetos a bolígrafo en varios colores de tinta sobre un fondo de papel gris, que se vuelven a trazar al pasar el cursor. Es el sitio de la propia librería."
+      },
+      "license": "MIT",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "Notion AI product page",
+      "url": "https://www.notion.com/product/ai",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: the hero 'Meet your 24/7 AI team' is built around black-line hand-drawn characters and doodled icons beside a conventional UI.",
+        "es": "Abierto el 2026-11-06: el hero 'Meet your 24/7 AI team' se construye alrededor de personajes dibujados a mano en línea negra e iconos garabateados junto a una interfaz convencional."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "Make Garden (digital garden)",
+      "url": "https://www.makegarden.uk/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: a handwritten wordmark over an otherwise quiet grid of project cards; a partial match. Found through One Page Love's 'hand-drawn' tag.",
+        "es": "Abierto el 2026-11-06: un logotipo escrito a mano sobre una retícula tranquila de tarjetas de proyectos; coincide en parte. Encontrado con la etiqueta 'hand-drawn' de One Page Love."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    }
+  ],
+  "related": [
+    "collage",
+    "neubrutalism",
+    "flat-design",
+    "risograph"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Hand-Drawn UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/hand-drawn-ui/",
+      "type": "other",
+      "accessed_at": "2026-11-06"
+    },
+    {
+      "title": "17 Web Design Trends for 2026, Nicole Causapin, DesignRush (modified 2026-10-20)",
+      "url": "https://www.designrush.com/agency/website-design-development/trends/web-design-trends",
+      "type": "article",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Trend 5, 'Human Scribble' (census).",
+        "es": "Tendencia 5, 'Human Scribble' (censo)."
+      }
+    },
+    {
+      "title": "Drawably, hand-drawn UI controls",
+      "url": "https://www.drawably.dev/",
+      "type": "docs",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Read 2026-11-06: npm package 'drawably' 0.4.2, MIT, 25 components, re-sketched on every mount.",
+        "es": "Leído el 2026-11-06: paquete npm 'drawably' 0.4.2, MIT, 25 componentes que se vuelven a trazar en cada montaje."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+  },
+  "status": "draft"
+}

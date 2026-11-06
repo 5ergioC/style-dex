@@ -1,6 +1,6 @@
 # Tanda 3: selección propuesta
 
-**Estado: pendiente de aprobación de Sergio.** No se ha escrito ninguna entrada de esta tanda.
+**Estado: aprobada por Sergio el 2026-11-06, con las cuatro respuestas recomendadas.** Entradas escritas; ver "Resultado" al final.
 
 Candidatos: 5 del censo sin entrada (scrapbook, surrealism, editorial-layout, ascii-rendering, webgl-image-distortion) y 8 nuevos propuestos por Sergio (cybercore, luxury-typography, conceptual-sketch, ethereal, bohemian, victorian, wabi-sabi, paper-fold-texture). Criterios de `docs/decisions.md`: estilos distintos entre sí, con al menos un ejemplo real en vivo y que se puedan mostrar con CSS o con un componente React pequeño.
 
@@ -74,9 +74,30 @@ Cómo se comprobó (2026-11-06):
 
 Solo he verificado que estos componentes existen por su nombre en la lista. Antes de añadirlos a `tech.libraries` abriré cada página para confirmar que muestran el efecto.
 
-## Preguntas para Sergio
+## Preguntas para Sergio (respondidas)
 
 1. ¿Apruebas las 5 entradas firmes (`editorial-layout`, `quiet-luxury`, `hand-drawn-ui`, `ascii-rendering`, `webgl-image-distortion`)? **Recomendado: sí.**
 2. ¿Aceptas la regla condicional para `cybercore` y `wabi-sabi`: entran solo si encuentro un sitio en producción que muestre el estilo, y si no, cybercore pasa a alias de `y2k` y wabi-sabi se aplaza? **Recomendado: sí.**
 3. ¿`scrapbook` pasa a alias de `collage`, sin entrada propia? **Recomendado: sí.**
 4. ¿Añado Vanta y react-bits a `tech.libraries` de las entradas existentes de la tabla, como referencia y con su licencia y el riesgo de mantenimiento anotados? **Recomendado: sí**, después de abrir cada página de componente.
+
+## Resultado (2026-11-06)
+
+- **6 entradas nuevas** en `data/styles/`: `editorial-layout`, `quiet-luxury`, `hand-drawn-ui`, `ascii-rendering`, `webgl-image-distortion` y `cybercore`.
+- **cybercore entra.** Lo justifica rei-music.neocities.org: un sitio personal en vivo con marcos cian brillantes, título cromado y una ilustración de estilo anime. El sitio se llama a sí mismo "NeoY2K", así que la entrada tiene `derived_from: y2k`.
+- **wabi-sabi se aplaza.** El único candidato encontrado fue basho-byy-shivangi.vercel.app. Se declara wabi-sabi en el texto, pero visualmente es otra cosa (botones de píldora, fotos inclinadas) y su catálogo dice "No collections available". No cuenta como sitio en producción.
+- **scrapbook** pasa a alias de `collage` (respuesta 3).
+- **Fechas (`year_start`):**
+  - `quiet-luxury` 2023: Euronews (2023-06-26) fecha el auge de la etiqueta.
+  - `webgl-image-distortion` 2017: es un mínimo (repositorio de Codrops).
+  - `cybercore` 2020: aproximado, según una fuente secundaria (daisyUI).
+  - `editorial-layout`, `hand-drawn-ui` y `ascii-rendering` quedan vacíos, con el motivo en sus notas.
+- **Librerías (respuesta 4):**
+  - Abrí 30 páginas de componentes de React Bits el 2026-11-06 y leí la descripción de cada una; todas coinciden con el efecto esperado.
+  - Añadí React Bits a 14 entradas existentes y a 2 nuevas, siempre como referencia y con la licencia MIT + Commons Clause.
+  - Vanta.js entra en `particle-effects` (NET, DOTS, BIRDS), `webgl-3d-scene` (WAVES, GLOBE, RINGS, HALO) y `aurora-ui` (FOG), con el riesgo de mantenimiento anotado en `tech.notes`.
+  - En `dithering` solo añadí Dither; Dither Veil no lo comprobé.
+- **Sin verificar:**
+  - El WebGL de 14islands.com no se dibujó en el navegador usado; el efecto se documenta con la página de elemento de Awwwards.
+  - therow.com como ejemplo de lujo silencioso es lectura mía.
+  - Las fuentes que citan las páginas de daisyUI no se abrieron.

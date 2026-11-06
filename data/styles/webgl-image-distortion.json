@@ -1,0 +1,221 @@
+{
+  "slug": "webgl-image-distortion",
+  "name": {
+    "en": "WebGL image distortion",
+    "es": "Distorsión de imagen WebGL"
+  },
+  "aliases": {
+    "en": [
+      "displacement hover",
+      "liquid distortion",
+      "image ripple",
+      "displacement map effect"
+    ],
+    "es": [
+      "efecto de distorsión líquida",
+      "mapa de desplazamiento",
+      "ondulación de imagen"
+    ]
+  },
+  "kinds": [
+    "effect",
+    "interaction"
+  ],
+  "tags": [
+    "webgl",
+    "shader",
+    "hover",
+    "displacement",
+    "image",
+    "agency",
+    "transition"
+  ],
+  "moods": [
+    "dreamy",
+    "energetic",
+    "futuristic"
+  ],
+  "summary": {
+    "en": "Images and type rendered on WebGL planes and warped by a shader, usually through a displacement map: they ripple, bend or melt under the pointer, on scroll, or while transitioning to the next image.",
+    "es": "Imágenes y tipografía dibujadas sobre planos WebGL y deformadas por un shader, normalmente mediante un mapa de desplazamiento: ondulan, se doblan o se funden bajo el puntero, al hacer scroll o al pasar a la siguiente imagen."
+  },
+  "traits": {
+    "en": [
+      "Liquid ripples or waves following the pointer",
+      "Displacement-map transitions between images",
+      "Images that stretch or skew with scroll speed",
+      "Subtle chromatic split at the distortion edges"
+    ],
+    "es": [
+      "Ondas líquidas que siguen al puntero",
+      "Transiciones entre imágenes con mapa de desplazamiento",
+      "Imágenes que se estiran o se inclinan con la velocidad del scroll",
+      "Una ligera separación cromática en los bordes de la distorsión"
+    ]
+  },
+  "origin": {
+    "era": "Late-2010s agency and portfolio sites",
+    "year_start": 2017,
+    "notes": {
+      "en": "year_start 2017 is an evidence floor: codrops/LiquidDistortion ('liquid distortion effects in WebGL powered by PixiJS and GSAP', no license per the GitHub API) was created 2017-10-10 (census). Awwwards documents the effect in production as an 'element' of the 14islands agency site, tagged ripple, distortion and WebGL (read 2026-11-06); the live 14islands site loaded but its WebGL did not draw in the browser used. React Bits has Ripple Distortion and Grid Distortion components (reference only). Spanish name and aliases are drafts.",
+      "es": "year_start 2017 es un mínimo con evidencia: codrops/LiquidDistortion ('liquid distortion effects in WebGL powered by PixiJS and GSAP', sin licencia según la API de GitHub) se creó el 2017-10-10 (censo). Awwwards documenta el efecto en producción como 'elemento' del sitio de la agencia 14islands, etiquetado ripple, distortion y WebGL (leído el 2026-11-06); el sitio de 14islands cargó, pero su WebGL no se dibujó en el navegador usado. React Bits tiene los componentes Ripple Distortion y Grid Distortion (solo como referencia). El nombre y los alias en español son borradores."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Portfolio, fashion and agency image grids",
+      "Hero image transitions and slideshows",
+      "Campaigns that want a tactile, liquid feel"
+    ],
+    "es": [
+      "Retículas de imágenes de portafolios, moda y agencias",
+      "Transiciones de imagen en heros y carruseles",
+      "Campañas que buscan una sensación táctil y líquida"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Product photos people need to inspect",
+      "Low-end devices without a static fallback",
+      "Text that must be read while it distorts"
+    ],
+    "es": [
+      "Fotos de producto que hay que examinar",
+      "Dispositivos de gama baja sin una alternativa estática",
+      "Texto que debe leerse mientras se deforma"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Driven by the photography; dark or neutral grounds let the distortion read. No palette of its own.",
+      "es": "La marca la fotografía; los fondos oscuros o neutros dejan ver la distorsión. No tiene paleta propia."
+    },
+    "swatches": []
+  },
+  "typography": {
+    "guidance": {
+      "en": "Large display type can be distorted as a texture, but keep a real DOM copy for reading and accessibility.",
+      "es": "La tipografía de exhibición grande puede deformarse como textura, pero conserva una copia real en el DOM para la lectura y la accesibilidad."
+    }
+  },
+  "motion": {
+    "en": "Short, eased distortions (300 to 800 ms) that settle back to a clean image; under prefers-reduced-motion show the plain image and cross-fade transitions.",
+    "es": "Distorsiones cortas y suavizadas (300 a 800 ms) que vuelven a una imagen limpia; con prefers-reduced-motion muestra la imagen sin efecto y transiciones de fundido."
+  },
+  "tokens": {
+    "--distort-strength": "0.3",
+    "--distort-duration": "600ms"
+  },
+  "css_hints": [
+    "Keep the real <img> in the DOM (visually hidden or as fallback) and draw a WebGL plane over it",
+    "Fragment shader: vec2 offset = texture2D(uDisplacement, vUv).rg * uStrength; gl_FragColor = texture2D(uImage, vUv + offset);",
+    "Drive uStrength from pointer velocity or a GSAP tween; ease back to 0",
+    "@media (prefers-reduced-motion: reduce) { canvas.distort { display: none; } } so the static <img> shows"
+  ],
+  "checklist": {
+    "en": [
+      "Static image visible when WebGL fails or motion is reduced",
+      "Distortion always returns to a clean, readable state",
+      "Only a few WebGL contexts per page (share one canvas)",
+      "Alt text on the underlying images"
+    ],
+    "es": [
+      "La imagen estática se ve cuando falla WebGL o se reduce el movimiento",
+      "La distorsión siempre vuelve a un estado limpio y legible",
+      "Pocos contextos WebGL por página (compartir un único canvas)",
+      "Texto alternativo en las imágenes de base"
+    ]
+  },
+  "tech": {
+    "libraries": [
+      {
+        "name": "three.js",
+        "url": "https://github.com/mrdoob/three.js",
+        "license": "MIT"
+      },
+      {
+        "name": "React Bits (Ripple Distortion, Grid Distortion)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      }
+    ],
+    "notes": {
+      "en": "Usually three.js, OGL or PixiJS plus GSAP. React Bits (MIT + Commons Clause) is listed as a reference only. The Codrops LiquidDistortion code has no license, so link to it and do not copy it.",
+      "es": "Normalmente three.js, OGL o PixiJS más GSAP. React Bits (MIT + Commons Clause) figura solo como referencia. El código de LiquidDistortion de Codrops no tiene licencia, así que se enlaza y no se copia."
+    }
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "A WebGL context and texture uploads per image; heavy on mobile. Motion-sensitive users need the static path.",
+      "es": "Un contexto WebGL y subidas de textura por imagen; pesado en móvil. Quien es sensible al movimiento necesita la versión estática."
+    }
+  },
+  "prompt": {
+    "en": "Add a WebGL distortion hover to the project grid: render each image on a plane in one shared canvas and, on hover, ripple it with a displacement-map shader whose strength follows pointer speed, easing back to a clean image within 600 ms. Keep the real <img> elements with alt text as the fallback, and show them without any effect when WebGL is unavailable or prefers-reduced-motion is set.",
+    "es": "Añade una distorsión WebGL al pasar el cursor en la retícula de proyectos: dibuja cada imagen en un plano dentro de un canvas compartido y, al pasar el cursor, ondúlala con un shader de mapa de desplazamiento cuya fuerza siga la velocidad del puntero, volviendo a una imagen limpia en 600 ms. Conserva los elementos <img> reales con texto alternativo como alternativa, y muéstralos sin efecto cuando no haya WebGL o esté activo prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Liquid Distortion Effects, Codrops demo",
+      "url": "https://tympanus.net/Development/LiquidDistortion/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06: a dark full-screen slide with an image and navigation dots; the liquid distortion responds to the pointer, which a still screenshot does not show. A demo; the code has no license per the GitHub API.",
+        "es": "Abierto el 2026-11-06: una diapositiva oscura a pantalla completa con una imagen y puntos de navegación; la distorsión líquida responde al puntero, cosa que una captura fija no muestra. Es una demo; el código no tiene licencia según la API de GitHub."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    },
+    {
+      "title": "Hover interaction from 14islands V4, Awwwards element",
+      "url": "https://www.awwwards.com/inspiration/hover-interaction-14islands-v4",
+      "type": "article",
+      "note": {
+        "en": "Read 2026-11-06: Awwwards element page with videos of the 14islands agency site's service thumbnails rippling under the pointer, tagged ripple, distortion and WebGL.",
+        "es": "Leído el 2026-11-06: página de elemento de Awwwards con vídeos de las miniaturas de servicios del sitio de la agencia 14islands ondulando bajo el puntero, etiquetada ripple, distortion y WebGL."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
+    }
+  ],
+  "related": [
+    "webgl-3d-scene",
+    "liquid-metal",
+    "glitch-effect",
+    "view-transitions"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "codrops/LiquidDistortion (GitHub)",
+      "url": "https://github.com/codrops/LiquidDistortion",
+      "type": "repo",
+      "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Hover interaction from 14islands V4, Awwwards",
+      "url": "https://www.awwwards.com/inspiration/hover-interaction-14islands-v4",
+      "type": "other",
+      "accessed_at": "2026-11-06"
+    },
+    {
+      "title": "Ripple Distortion, React Bits",
+      "url": "https://reactbits.dev/animations/ripple-distortion",
+      "type": "docs",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Description read 2026-11-06: pointer-driven water displacement that warps content.",
+        "es": "Descripción leída el 2026-11-06: desplazamiento de agua guiado por el puntero que deforma el contenido."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+  },
+  "status": "draft"
+}

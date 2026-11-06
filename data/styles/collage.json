@@ -10,12 +10,17 @@
       "papier collé",
       "digital collage",
       "mixed media",
-      "cut and paste"
+      "cut and paste",
+      "scrapbook",
+      "sticker UI",
+      "scrapbook / sticker UI"
     ],
     "es": [
       "collage",
       "papier collé",
-      "técnica mixta"
+      "técnica mixta",
+      "álbum de recortes",
+      "estilo scrapbook"
     ]
   },
   "kinds": [
@@ -62,8 +67,8 @@
     "place": "Paris",
     "year_start": 1912,
     "notes": {
-      "en": "Tate: 'collage' derives from the French 'papiers collés' (pasted papers). year_start 1912 (Picasso and Braque) comes from daisyUI; the Tate page opened did not give the year, so the date rests on a secondary source. Figma's 2026 trends list collage. SEATED (Awwwards Honorable Mention) is described there as a website built using collage, hand-drawn elements and typography; the live site URL was not found, so the Awwwards page is the example. Replaces surrealism in batch 2. Spanish: the Museo Thyssen uses 'collage'; name.es 'Collage digital' adds 'digital' to separate the web style from the art technique and is a draft (plain 'collage' is kept as the first alias).",
-      "es": "Tate: 'collage' viene del francés 'papiers collés' (papeles pegados). year_start 1912 (Picasso y Braque) viene de daisyUI; la página de Tate que se abrió no daba el año, así que la fecha se apoya en una fuente secundaria. Las tendencias 2026 de Figma incluyen el collage. SEATED (mención de honor de Awwwards) se describe allí como un sitio construido con collage, elementos dibujados a mano y tipografía; no se encontró la URL del sitio en vivo, así que el ejemplo es la página de Awwwards. Sustituye al surrealismo en la tanda 2. Español: el Museo Thyssen usa 'collage'; name.es 'Collage digital' añade 'digital' para separar el estilo web de la técnica artística y es un borrador ('collage' a secas se mantiene como primer alias)."
+      "en": "Tate: 'collage' derives from the French 'papiers collés' (pasted papers). year_start 1912 (Picasso and Braque) comes from daisyUI; the Tate page opened did not give the year, so the date rests on a secondary source. Figma's 2026 trends list collage. SEATED (Awwwards Honorable Mention) is described there as a website built using collage, hand-drawn elements and typography; the live site URL was not found, so the Awwwards page is the example. Replaces surrealism in batch 2. Spanish: the Museo Thyssen uses 'collage'; name.es 'Collage digital' adds 'digital' to separate the web style from the art technique and is a draft (plain 'collage' is kept as the first alias). Scrapbook / sticker UI (census candidate, daisyUI trend page) is folded in here as an alias by Sergio's decision of 2026-11-06: it is the tape-and-sticker variant of the same layered, cut-out look.",
+      "es": "Tate: 'collage' viene del francés 'papiers collés' (papeles pegados). year_start 1912 (Picasso y Braque) viene de daisyUI; la página de Tate que se abrió no daba el año, así que la fecha se apoya en una fuente secundaria. Las tendencias 2026 de Figma incluyen el collage. SEATED (mención de honor de Awwwards) se describe allí como un sitio construido con collage, elementos dibujados a mano y tipografía; no se encontró la URL del sitio en vivo, así que el ejemplo es la página de Awwwards. Sustituye al surrealismo en la tanda 2. Español: el Museo Thyssen usa 'collage'; name.es 'Collage digital' añade 'digital' para separar el estilo web de la técnica artística y es un borrador ('collage' a secas se mantiene como primer alias). Scrapbook / sticker UI (candidato del censo, página de tendencia de daisyUI) se integra aquí como alias por decisión de Sergio del 2026-11-06: es la variante con cinta adhesiva y pegatinas del mismo aspecto de recortes en capas."
     }
   },
   "use_when": {
@@ -220,6 +225,16 @@
       "url": "https://www.figma.com/resource-library/web-design-trends/",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Scrapbook / Sticker UI Design Style, daisyUI trends",
+      "url": "https://trends.daisyui.com/trend/scrapbook-sticker-ui/",
+      "type": "other",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Source for the scrapbook alias.",
+        "es": "Fuente del alias scrapbook."
+      }
     }
   ],
   "provenance": {

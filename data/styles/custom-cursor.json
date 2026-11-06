@@ -120,10 +120,16 @@
     ]
   },
   "tech": {
-    "libraries": [],
+    "libraries": [
+      {
+        "name": "React Bits (Target Cursor, Splash Cursor, Blob Cursor)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      }
+    ],
     "notes": {
-      "en": "A few lines of JavaScript (pointermove plus requestAnimationFrame) and CSS; GSAP's quickTo is a common helper. Codrops demos add SVG filters for gooey shapes.",
-      "es": "Unas pocas líneas de JavaScript (pointermove más requestAnimationFrame) y CSS; quickTo de GSAP es un apoyo habitual. Las demos de Codrops añaden filtros SVG para formas viscosas."
+      "en": "A few lines of JavaScript (pointermove plus requestAnimationFrame) and CSS; GSAP's quickTo is a common helper. Codrops demos add SVG filters for gooey shapes. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "Unas pocas líneas de JavaScript (pointermove más requestAnimationFrame) y CSS; quickTo de GSAP es un apoyo habitual. Las demos de Codrops añaden filtros SVG para formas viscosas. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

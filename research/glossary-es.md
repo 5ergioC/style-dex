@@ -139,9 +139,9 @@ Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso
 
 El informe `i18n:report` marca ahora 15 nombres idénticos al inglés: los 6 de la tanda 1, **Glassmorphism** y **Ukiyo-e** (coinciden con el inglés al pasar a mayúscula inicial; decisión 6 y préstamo del japonés) y **Scrollytelling, Frutiger Aero, Material Design, Material You, Fluent Design System, Synthwave / Outrun y Dithering**. Todos son nombres propios o términos que el español usa tal cual, por decisión de Sergio.
 
-## 4. Nombres propuestos para la tanda 3 (pendientes de aprobación)
+## 4. Nombres de la tanda 3
 
-Propuesta del 2026-11-06, junto con `research/batch-3.md`. Siguen la política de la respuesta 6 y la mayúscula inicial aprobada. Todos son **borrador**: aún no he abierto ninguna fuente en español para estos nombres.
+Usados en las entradas escritas el 2026-11-06, tras la aprobación de la tanda. La aprobación cubría la selección, no los nombres en español. Siguen la política de la respuesta 6 y la mayúscula inicial aprobada. Todos son **borrador**: aún no he abierto ninguna fuente en español para estos nombres.
 
 | Inglés | `name.es` propuesto | Alias en español | Motivo |
 |---|---|---|---|
@@ -150,8 +150,8 @@ Propuesta del 2026-11-06, junto con `research/batch-3.md`. Siguen la política d
 | Hand-drawn UI | Interfaz dibujada a mano | estilo boceto; garabato; human scribble | "UI" se traduce como "interfaz", igual que en "Interfaz cyberpunk". |
 | ASCII rendering | Renderizado ASCII | arte ASCII; ASCII art | "Renderizado" es el término habitual en gráficos por ordenador. |
 | WebGL image distortion | Distorsión de imagen WebGL | efecto de distorsión líquida; displacement map | Traducción directa; "displacement map" se queda en inglés porque es un término técnico. |
-| Cybercore (condicional) | Cybercore | estética cybercore | Nombre de estética de internet que se usa tal cual, como "Vaporwave". |
-| Wabi-sabi (condicional) | Wabi-sabi | estética wabi-sabi | Préstamo del japonés que no se traduce, como "Ukiyo-e". |
+| Cybercore | Cybercore | estética cybercore | Nombre de estética de internet que se usa tal cual, como "Vaporwave". |
+| Wabi-sabi (aplazado) | Wabi-sabi | estética wabi-sabi | Préstamo del japonés que no se traduce, como "Ukiyo-e". Sin entrada por ahora: no hay sitio en producción. |
 | Scrapbook (alias de collage) | — | álbum de recortes; estilo scrapbook | Solo se añade como alias de `collage`. |
 
 Vocabulario técnico nuevo: *displacement map* (sin traducir; alias "mapa de desplazamiento"), *pull quote* ("cita destacada"), *caption* ("pie de foto").

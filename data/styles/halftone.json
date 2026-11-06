@@ -160,11 +160,16 @@
         "name": "Interfaz-Studio/halftone (WebGL2 halftone engine)",
         "url": "https://github.com/Interfaz-Studio/halftone",
         "license": "MIT"
+      },
+      {
+        "name": "React Bits (Halftone Reveal)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "Pure CSS covers fills and fades (radial-gradient, mask-image, filter: contrast, blend modes; Michelle Barker's css-irl article recreates Ana Tudor's patterns this way). Image halftoning or animated dots need canvas or a fragment shader. The Interfaz-Studio repo was created 2026-10-15 and has no stars yet; treat it as new.",
-      "es": "CSS puro resuelve rellenos y transiciones (radial-gradient, mask-image, filter: contrast, modos de fusión; el artículo de Michelle Barker en css-irl recrea así los patrones de Ana Tudor). Para semitonar imágenes o animar los puntos hace falta canvas o un fragment shader. El repositorio de Interfaz-Studio se creó el 2026-10-15 y aún no tiene estrellas; trátalo como nuevo."
+      "en": "Pure CSS covers fills and fades (radial-gradient, mask-image, filter: contrast, blend modes; Michelle Barker's css-irl article recreates Ana Tudor's patterns this way). Image halftoning or animated dots need canvas or a fragment shader. The Interfaz-Studio repo was created 2026-10-15 and has no stars yet; treat it as new. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "CSS puro resuelve rellenos y transiciones (radial-gradient, mask-image, filter: contrast, modos de fusión; el artículo de Michelle Barker en css-irl recrea así los patrones de Ana Tudor). Para semitonar imágenes o animar los puntos hace falta canvas o un fragment shader. El repositorio de Interfaz-Studio se creó el 2026-10-15 y aún no tiene estrellas; trátalo como nuevo. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

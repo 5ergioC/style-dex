@@ -134,11 +134,21 @@
         "name": "particles.js",
         "url": "https://github.com/VincentGarreau/particles.js",
         "license": "MIT"
+      },
+      {
+        "name": "React Bits (Particles, Click Spark)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      },
+      {
+        "name": "Vanta.js (NET, DOTS, BIRDS)",
+        "url": "https://github.com/tengbao/vanta",
+        "license": "MIT"
       }
     ],
     "notes": {
-      "en": "particles.js is old and unmaintained; tsParticles is its maintained successor with React and other wrappers. A small custom canvas loop is often enough.",
-      "es": "particles.js es antigua y no se mantiene; tsParticles es su sucesora mantenida, con envoltorios para React y otros. A menudo basta un pequeño bucle propio en canvas."
+      "en": "particles.js is old and unmaintained; tsParticles is its maintained successor with React and other wrappers. A small custom canvas loop is often enough. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
+      "es": "particles.js es antigua y no se mantiene; tsParticles es su sucesora mantenida, con envoltorios para React y otros. A menudo basta un pequeño bucle propio en canvas. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
     }
   },
   "ratings": {
@@ -205,6 +215,16 @@
       "note": {
         "en": "Particle bursts on buttons (2018); no license per the GitHub API.",
         "es": "Ráfagas de partículas en botones (2018); sin licencia según la API de GitHub."
+      }
+    },
+    {
+      "title": "Vanta.js, animated 3D backgrounds",
+      "url": "https://www.vantajs.com/",
+      "type": "docs",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Effect list and usage caveats read 2026-11-06.",
+        "es": "Lista de efectos y advertencias de uso leídas el 2026-11-06."
       }
     }
   ],

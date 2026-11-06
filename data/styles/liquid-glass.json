@@ -154,11 +154,16 @@
         "name": "liquid-glass-js",
         "url": "https://github.com/dashersw/liquid-glass-js",
         "license": "MIT"
+      },
+      {
+        "name": "React Bits (Glass Surface, Fluid Glass)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
       }
     ],
     "notes": {
-      "en": "Native on Apple platforms. On the web there is no standard refraction: CSS backdrop-filter gives blur and saturation, SVG displacement filters can bend the backdrop where browsers support url() filters in backdrop-filter (support is limited; [unverified] per browser), and WebGL libraries such as liquid-glass-js (Apple-inspired, MIT, created 2025-06-11) render refraction from a snapshot of the page (see the glass refraction shader census entry).",
-      "es": "Nativo en plataformas de Apple. En la web no hay refracción estándar: backdrop-filter de CSS da desenfoque y saturación, los filtros SVG de desplazamiento pueden curvar el fondo donde el navegador admite filtros url() en backdrop-filter (soporte limitado; [sin verificar] por navegador), y librerías WebGL como liquid-glass-js (inspirada en Apple, MIT, creada el 2025-06-11) dibujan la refracción a partir de una captura de la página (ver la entrada del censo sobre shaders de refracción)."
+      "en": "Native on Apple platforms. On the web there is no standard refraction: CSS backdrop-filter gives blur and saturation, SVG displacement filters can bend the backdrop where browsers support url() filters in backdrop-filter (support is limited; [unverified] per browser), and WebGL libraries such as liquid-glass-js (Apple-inspired, MIT, created 2025-06-11) render refraction from a snapshot of the page (see the glass refraction shader census entry). React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "Nativo en plataformas de Apple. En la web no hay refracción estándar: backdrop-filter de CSS da desenfoque y saturación, los filtros SVG de desplazamiento pueden curvar el fondo donde el navegador admite filtros url() en backdrop-filter (soporte limitado; [sin verificar] por navegador), y librerías WebGL como liquid-glass-js (inspirada en Apple, MIT, creada el 2025-06-11) dibujan la refracción a partir de una captura de la página (ver la entrada del censo sobre shaders de refracción). Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {

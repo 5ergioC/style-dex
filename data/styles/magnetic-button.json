@@ -108,10 +108,16 @@
     ]
   },
   "tech": {
-    "libraries": [],
+    "libraries": [
+      {
+        "name": "React Bits (Magnet)",
+        "url": "https://github.com/DavidHDev/react-bits",
+        "license": "MIT + Commons Clause 1.0"
+      }
+    ],
     "notes": {
-      "en": "Small JavaScript on pointermove and pointerleave, plus CSS transforms; GSAP is common but not needed.",
-      "es": "Un poco de JavaScript en pointermove y pointerleave, más transform en CSS; GSAP es habitual, pero no necesario."
+      "en": "Small JavaScript on pointermove and pointerleave, plus CSS transforms; GSAP is common but not needed. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
+      "es": "Un poco de JavaScript en pointermove y pointerleave, más transform en CSS; GSAP es habitual, pero no necesario. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {
