@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { THEME_KEY } from "@/lib/theme";
-import { Logo, skinFor } from "./Logo";
+import { skinFor } from "@/lib/skins";
+import { Logo } from "./Logo";
 import { useTriedStyle } from "./TryStyle";
 
 type Props = {

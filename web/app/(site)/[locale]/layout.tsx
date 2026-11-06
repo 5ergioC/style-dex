@@ -8,6 +8,7 @@ import { TryStyleProvider } from "@/components/TryStyle";
 import { DEFAULT_LOCALE, getMessages, isLocale, localeLabel, LOCALES } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { brandMark, brandMetadata } from "@/lib/brand";
+import { assertSkinMap } from "@/lib/skins";
 import { themeScript } from "@/lib/theme";
 
 export const dynamicParams = false;
@@ -30,6 +31,7 @@ export default async function LocaleLayout({ children, params }: Params & { chil
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const m = getMessages(locale);
+  assertSkinMap(getStyles().map((s) => s.slug));
   const names = Object.fromEntries(getStyles().map((s) => [s.slug, (s.name as Record<string, string>)[locale] ?? s.name.en]));
 
   return (

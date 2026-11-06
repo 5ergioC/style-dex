@@ -1,0 +1,59 @@
+/*
+ * WebGL image distortion: a picture rippled by the pointer with a slight red/blue split (lazy WebGL island,
+ * "distort"; the picture is drawn in the shader, not a third-party photo). The ripple eases in and settles
+ * back when the pointer leaves. Fallback (no WebGL, before load) is the same picture in CSS; under reduced
+ * motion the plain picture shows with no ripple. Real text stays in the DOM (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #120f24;
+  --fg: #f4efe9;
+  --muted: #d6cdd8;
+  --surface: rgb(18 15 36 / 0.86);
+  --surface-fg: #f4efe9;
+  --accent: #ffd9a8;
+  --accent-fg: #120f24;
+  --border: #3a3156;
+  --border-w: 1px;
+  --radius: 6px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+  --btn2-fg: #f4efe9;
+  --btn2-border: #f4efe9;
+  --field-bg: #120f24;
+  --focus: #5cc8ff;
+  color-scheme: dark;
+}
+
+.gl {
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: clamp(13rem, 46cqi, 24rem);
+  background:
+    radial-gradient(circle at 66% 40%, #ffeab8 0 7%, transparent 7.5%),
+    linear-gradient(transparent 76%, #1f1a40 76%),
+    radial-gradient(120% 50% at 30% 100%, #3d2450 0 55%, transparent 56%),
+    radial-gradient(120% 50% at 75% 92%, #8c517f 0 55%, transparent 56%),
+    linear-gradient(#38295f, #fa9f73 70%);
+}
+
+.gl[data-ready] {
+  background: none;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(34rem, 80cqi);
+  margin-top: clamp(8rem, 32cqi, 17rem);
+  padding: 1rem 1.25rem;
+  border-radius: 6px;
+  background: rgb(18 15 36 / 0.86);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+}

@@ -1,0 +1,108 @@
+/* Editorial layout: a large display serif headline against small body type, the lead in two columns with a drop cap, a caption rail, a red rule and a pull quote, a full-bleed image band (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #f6f3ee;
+  --fg: #111111;
+  --muted: #3a3733;
+  --surface: #f6f3ee;
+  --surface-fg: #111111;
+  --accent: #111111;
+  --accent-fg: #f6f3ee;
+  --border: #111111;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-display: Didot, "Bodoni MT", "Playfair Display", Georgia, serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-fg: #a50d26;
+  --btn2-border: #c8102e;
+  --field-bg: #ffffff;
+  --focus: #c8102e;
+}
+
+.root [data-part="hero"] {
+  max-width: none;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  column-gap: clamp(1rem, 3cqi, 2.5rem);
+  padding-top: 1rem;
+  border-top: 3px solid #111;
+}
+
+.root [data-part="hero"] > * {
+  grid-column: 2;
+}
+
+/* Caption rail: the eyebrow sits in its own narrow column. */
+.root [data-part="eyebrow"] {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+  padding-top: 0.5rem;
+  border-top: 1px solid #c8102e;
+  font: italic 0.8125rem/1.4 var(--font);
+  color: #a50d26;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2.25rem, 8cqi, 5rem);
+  line-height: 0.95;
+}
+
+.root [data-part="lead"] {
+  max-width: 44rem;
+  columns: 2 14rem;
+  column-gap: 2rem;
+  font-size: 1.0625rem;
+  color: #111;
+}
+
+.root [data-part="lead"]::first-letter {
+  float: left;
+  margin: 0.05em 0.1em 0 0;
+  font: 700 3.4em/0.8 var(--font-display);
+  color: #c8102e;
+}
+
+/* Full-bleed image band between the hero and the grid. */
+.root [data-part="grid"]::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: clamp(5rem, 18cqi, 10rem);
+  margin-inline: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
+  background: linear-gradient(170deg, #b9b2a6, #57524b 70%, #2b2925);
+}
+
+/* Pull quote. */
+.root [data-part="card"] {
+  padding-left: 1.25rem;
+  border: 0;
+  border-left: 3px solid #c8102e;
+}
+
+.root [data-part="card-title"] {
+  font: italic 700 1.5rem/1.2 var(--font-display);
+}
+
+.root [data-part="card-title"]::before {
+  content: "“" / "";
+  color: #c8102e;
+}
+
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding-inline: 0;
+  border: 0;
+  border-top: 1px solid #111;
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"] > *,
+  .root [data-part="eyebrow"] {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}

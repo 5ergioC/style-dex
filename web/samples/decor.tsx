@@ -88,9 +88,9 @@ export function PopArtDecor() {
 }
 
 /** A lazy WebGL island positioned by the sample's own class (static CSS fallback lives on that class). */
-export const shader = (program: ProgramName, className: string): DecorComponent => {
+export const shader = (program: ProgramName, className: string, interactive = false): DecorComponent => {
   function Shader() {
-    return <ShaderIsland program={program} className={cx(css.layer, className)} />;
+    return <ShaderIsland program={program} className={cx(css.layer, className)} interactive={interactive} />;
   }
   Shader.displayName = `Shader(${program})`;
   return Shader;

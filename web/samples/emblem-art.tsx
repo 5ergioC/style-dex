@@ -221,6 +221,9 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
   "synthwave-outrun": () => <Synthwave />,
   scrollytelling: () => <Scrolly />,
   "kinetic-typography": () => <Kinetic />,
+  "ascii-rendering": () => <AsciiArt />,
+  "hand-drawn-ui": () => <HandDrawnArt />,
+  "webgl-image-distortion": () => <DistortionArt />,
 };
 
 /** Decorative marks (language-neutral, aria-hidden). */
@@ -230,4 +233,89 @@ export const MARK_BATCH_2: Record<string, string> = {
   "web-1-0-geocities": "★ WWW ★",
   "broken-grid-layout": "Grid",
   "maximalism-web": "MORE",
+  "quiet-luxury": "N° 7",
+  "editorial-layout": "“",
 };
+
+/** ASCII rendering: a lit sphere drawn only with the ramp " .:-=+*#%@" in green monospace. */
+export function AsciiArt() {
+  const ramp = " .:-=+*#%@";
+  const rows = Array.from({ length: 12 }, (_, row) => {
+    let line = "";
+    for (let col = 0; col < 34; col++) {
+      const dx = ((col - 17) / 17) * 1.9;
+      const dy = (row - 6) / 6;
+      const r = Math.hypot(dx, dy) / 0.9;
+      const light = r < 1 ? 0.25 + 0.75 * Math.max(0, Math.sqrt(1 - r * r) - (dx + dy) * 0.18) : 0.08 + 0.08 * Math.sin(col * 0.9 + row);
+      line += ramp[Math.max(0, Math.min(9, Math.floor(light * 10)))];
+    }
+    return line;
+  });
+  return (
+    <Svg bg="#000000">
+      <text x="6" y="10" fontFamily="Consolas, 'Courier New', monospace" fontSize="8.2" fill="#00ff66" xmlSpace="preserve">
+        {rows.map((line, i) => (
+          <tspan key={i} x="6" dy={i ? 7.6 : 0}>
+            {line}
+          </tspan>
+        ))}
+      </text>
+    </Svg>
+  );
+}
+
+/** Hand-drawn UI: a wobbly sketched button, a circled word and an arrow, in ink and two markers. */
+export function HandDrawnArt() {
+  return (
+    <Svg bg="#faf8f3">
+      <defs>
+        <filter id="sdx-hand-emblem" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="3" />
+        </filter>
+      </defs>
+      <g filter="url(#sdx-hand-emblem)" fill="none" stroke="#1f1f1f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M20 22 h66 v24 h-66 z" />
+        <path d="M30 34 h40" strokeWidth="3" />
+        <path d="M20 62 h44 M20 72 h60 M20 82 h36" stroke="#8a8a8a" />
+        <rect x="104" y="58" width="58" height="22" rx="10" fill="#fab005" fillOpacity="0.55" />
+        <path d="M114 69 h38" strokeWidth="2.6" />
+      </g>
+      <path d="M96 30 C 120 18, 140 26, 150 44" fill="none" stroke="#e03131" strokeWidth="2.4" strokeLinecap="round" filter="url(#sdx-hand-emblem)" />
+      <path d="M142 40 l 9 6 l 2 -11" fill="none" stroke="#e03131" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="54" cy="34" rx="44" ry="20" fill="none" stroke="#3b5bdb" strokeWidth="1.8" transform="rotate(-4 54 34)" filter="url(#sdx-hand-emblem)" />
+    </Svg>
+  );
+}
+
+/** WebGL image distortion: a dusk landscape bent by ripples from a pointer, with a red/blue split. */
+export function DistortionArt() {
+  return (
+    <Svg>
+      <defs>
+        <linearGradient id="sdx-distort-sky" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#38295f" />
+          <stop offset="0.6" stopColor="#fa9f73" />
+        </linearGradient>
+        <filter id="sdx-distort-ripple" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="1" seed="2" result="w" />
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="9" />
+        </filter>
+      </defs>
+      <g filter="url(#sdx-distort-ripple)">
+        <rect width="180" height="100" fill="url(#sdx-distort-sky)" />
+        <circle cx="118" cy="40" r="13" fill="#ffeab8" />
+        <path d="M0 58 C 30 50, 50 62, 80 54 S 140 48, 180 56 V100 H0 Z" fill="#8c517f" />
+        <path d="M0 68 C 40 62, 70 74, 110 66 S 160 64, 180 70 V100 H0 Z" fill="#3d2450" />
+        <rect y="78" width="180" height="22" fill="#1f1a40" />
+        <path d="M108 82 h20 M104 87 h28 M110 92 h16" stroke="#ffd9a8" strokeWidth="1.4" />
+      </g>
+      <g fill="none" strokeWidth="1">
+        <circle cx="64" cy="46" r="10" stroke="#ff5c7a" strokeOpacity="0.55" />
+        <circle cx="65" cy="46" r="18" stroke="#5cc8ff" strokeOpacity="0.45" />
+        <circle cx="64" cy="46" r="27" stroke="#ffffff" strokeOpacity="0.3" />
+      </g>
+      <circle cx="64" cy="46" r="2.4" fill="#fff" />
+    </Svg>
+  );
+}

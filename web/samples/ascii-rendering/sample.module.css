@@ -1,0 +1,59 @@
+/*
+ * ASCII rendering: a monospace character grid as the only drawing medium, brightness mapped to the ramp
+ * " .:-=+*#%@", green on black. AsciiDecor redraws it about 24 times a second and brightens it under the
+ * pointer; frame 0 is the static fallback (no script, reduced motion). Content stays real, readable text
+ * (data: traits, palette, tokens, motion).
+ */
+.root,
+.site {
+  --bg: #000000;
+  --fg: #f0f0f0;
+  --muted: #b8b8b8;
+  --surface: #0b0b0b;
+  --surface-fg: #f0f0f0;
+  --accent: #00ff66;
+  --accent-fg: #000000;
+  --border: #1f3a28;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --font-display: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-fg: #00ff66;
+  --btn2-border: #00ff66;
+  --field-bg: #000000;
+  --field-border: #2c5c3d;
+  --focus: #ffb000;
+  --ascii-ink: #00ff66;
+  color-scheme: dark;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(30rem, 50cqi);
+  padding: 0.75rem 1rem;
+  background: rgb(0 0 0 / 0.82);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
+  color: #00ff66;
+}
+
+.root [data-part="title"]::before {
+  content: "> " / "";
+  color: #f0f0f0;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background: rgb(11 11 11 / 0.92);
+}
+
+@container (max-width: 40rem) {
+  .root [data-part="hero"] {
+    max-width: none;
+  }
+}

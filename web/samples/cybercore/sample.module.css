@@ -1,0 +1,101 @@
+/* Cybercore: electric cobalt and cyan on deep navy, chrome gradients, glowing outlines, scan lines, legacy pixel window chrome, a pastel pink accent (data: traits, palette, tokens). The glow pulses slowly; still under reduced motion. */
+.root,
+.site {
+  --bg: #0a0f2c;
+  --bg-image:
+    repeating-linear-gradient(rgb(0 229 255 / 0.07) 0 1px, transparent 1px 4px),
+    radial-gradient(60% 70% at 85% 10%, rgb(31 60 255 / 0.6), transparent 70%);
+  --fg: #ffffff;
+  --muted: #c6d4ff;
+  --surface: rgb(10 15 44 / 0.88);
+  --surface-fg: #ffffff;
+  --accent: #00e5ff;
+  --accent-fg: #0a0f2c;
+  --border: #00e5ff;
+  --border-w: 1px;
+  --radius: 2px;
+  --font: "Segoe UI", Tahoma, system-ui, sans-serif;
+  --font-display: Eurostile, "Bank Gothic", Microgramma, "Arial Black", sans-serif;
+  --display-weight: 800;
+  --display-tracking: 0.08em;
+  --shadow: 0 0 6px #00e5ff, 0 0 18px #1f3cff;
+  --btn-shadow: 0 0 6px #00e5ff, 0 0 18px #1f3cff;
+  --btn2-bg: linear-gradient(180deg, #ffffff, #c0c7d1 45%, #7d8794 55%, #e6eaf0);
+  --btn2-fg: #0a0f2c;
+  --btn2-border: #ffffff;
+  --field-bg: #050820;
+  --focus: #ffb3d9;
+  color-scheme: dark;
+}
+
+/* Chrome planet with a cyan ring. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 8%;
+  right: 8%;
+  width: clamp(5rem, 18cqi, 9rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #c0c7d1 40%, #7d8794 65%, #e6eaf0);
+  box-shadow: 0 0 30px rgb(0 229 255 / 0.6);
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: calc(8% + clamp(2rem, 7cqi, 3.5rem));
+  right: calc(8% - clamp(1.5rem, 5cqi, 2.5rem));
+  width: clamp(9rem, 30cqi, 15rem);
+  height: clamp(1.5rem, 5cqi, 2.5rem);
+  border-radius: 50%;
+  border: 2px solid #00e5ff;
+  rotate: -14deg;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.root [data-part="title"] {
+  max-width: 66cqi;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff, #c0c7d1 45%, #7d8794 55%, #e6eaf0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgb(0 229 255 / 0.8));
+}
+
+.root [data-part="eyebrow"] {
+  color: #ffb3d9;
+}
+
+/* Legacy window chrome: a gradient title bar on every panel. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding-top: 2.25rem;
+  background:
+    linear-gradient(90deg, #1f3cff, #00e5ff) 0 0 / 100% 1.25rem no-repeat,
+    rgb(10 15 44 / 0.88);
+  box-shadow: 0 0 6px #00e5ff, 0 0 18px rgb(31 60 255 / 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::before {
+    animation: glow 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes glow {
+  to {
+    box-shadow: 0 0 46px rgb(0 229 255 / 0.9);
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="title"] {
+    background: none;
+    color: CanvasText;
+  }
+}
