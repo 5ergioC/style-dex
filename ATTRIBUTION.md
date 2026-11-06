@@ -25,18 +25,18 @@ Listed from the `tech.libraries` field of each style; licenses are as recorded w
 | [98.css](https://github.com/jdan/98.css) | MIT | retro-windows-ui |
 | [Arwes](https://github.com/arwes/arwes) | MIT | cyberpunk-ui |
 | [augmented-ui](https://github.com/propjockey/augmented-ui) | BSD-2-Clause | cyberpunk-ui |
-| [clay.css](https://github.com/codeAdrian/clay.css) | not recorded; see its site | claymorphism |
+| [clay.css](https://github.com/codeAdrian/clay.css) | none (no license file in the repository) | claymorphism |
 | [drei](https://github.com/pmndrs/drei) | MIT | webgl-3d-scene |
 | [Excalidraw](https://github.com/excalidraw/excalidraw) | MIT | infinite-canvas |
-| [Fluent UI](https://github.com/microsoft/fluentui) | not recorded; see its site | fluent-design |
-| [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) | not recorded; see its site | scroll-driven-animation |
-| [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) | GreenSock standard license (no charge) | kinetic-typography |
+| [Fluent UI](https://github.com/microsoft/fluentui) | MIT | fluent-design |
+| [GSAP ScrollTrigger](https://gsap.com/docs/v3/Plugins/ScrollTrigger/) | GSAP Standard License (no charge); see gsap.com | scroll-driven-animation |
+| [GSAP SplitText](https://gsap.com/docs/v3/Plugins/SplitText/) | GSAP Standard License (no charge); see gsap.com | kinetic-typography |
 | [Interfaz-Studio/halftone](https://github.com/Interfaz-Studio/halftone) | MIT | halftone |
 | [Lenis](https://github.com/darkroomengineering/lenis) | MIT | smooth-scroll |
 | [liquid-glass-js](https://github.com/dashersw/liquid-glass-js) | MIT | liquid-glass |
 | [Masonry](https://masonry.desandro.com/) | MIT | masonry-layout |
-| [Material Components for the web](https://github.com/material-components/material-components-web) | not recorded; see its site | material-design |
-| [Material Web](https://github.com/material-components/material-web) | not recorded; see its site | material-you |
+| [Material Components for the web](https://github.com/material-components/material-components-web) | MIT | material-design |
+| [Material Web](https://github.com/material-components/material-web) | Apache-2.0 | material-you |
 | [neobrutalism-components](https://github.com/ekmas/neobrutalism-components) | MIT | neubrutalism |
 | [NES.css](https://github.com/nostalgic-css/NES.css) | MIT | pixel-art-ui |
 | [Neumorphism UI](https://github.com/themesberg/neumorphism-ui) | MIT | neumorphism |
@@ -57,7 +57,7 @@ Listed from the `tech.libraries` field of each style; licenses are as recorded w
 | [tldraw SDK](https://github.com/tldraw/tldraw) | tldraw license (see repo) | infinite-canvas |
 | [trinlol/dotfield](https://github.com/trinlol/dotfield) | MIT | pointillism |
 | [tsParticles](https://github.com/tsparticles/tsparticles) | MIT | particle-effects |
-| [XP.css](https://github.com/botoxparty/XP.css) | not recorded; see its site | retro-windows-ui |
+| [XP.css](https://github.com/botoxparty/XP.css) | MIT | retro-windows-ui |
 | [zogs/Pointiller](https://github.com/zogs/Pointiller) | MIT | pointillism |
 <!-- libraries:end -->
 
@@ -68,7 +68,6 @@ License notes:
 - **GSAP** is distributed under its own license; see gsap.com before use.
 - **tldraw** uses its own "tldraw license" with commercial restrictions. Linked only.
 - **clay.css** has no license file in its repository, so all rights are reserved by default. Linked only; never reused.
-- Checked by hand on 2026-11-05 because the data does not record them yet: Fluent UI is MIT, Material Web is Apache-2.0, Material Components for the web is MIT, XP.css is MIT.
 
 The libraries table above is generated: run `npm run attribution` after changing `tech.libraries` in `data/styles/`.
 
