@@ -26,6 +26,7 @@ Listed from the `tech.libraries` field of each style; licenses are as recorded w
 | [Arwes](https://github.com/arwes/arwes) | MIT | cyberpunk-ui |
 | [augmented-ui](https://github.com/propjockey/augmented-ui) | BSD-2-Clause | cyberpunk-ui |
 | [clay.css](https://github.com/codeAdrian/clay.css) | none (no license file in the repository) | claymorphism |
+| [Drawably](https://www.drawably.dev/) | MIT | hand-drawn-ui |
 | [drei](https://github.com/pmndrs/drei) | MIT | webgl-3d-scene |
 | [Excalidraw](https://github.com/excalidraw/excalidraw) | MIT | infinite-canvas |
 | [Fluent UI](https://github.com/microsoft/fluentui) | MIT | fluent-design |
@@ -44,7 +45,8 @@ Listed from the `tech.libraries` field of each style; licenses are as recorded w
 | [niccolofanton/dithering-shader](https://github.com/niccolofanton/dithering-shader) | MIT | dithering |
 | [Paper Shaders](https://github.com/paper-design/shaders) | Apache-2.0 | dithering, grain-noise-texture, liquid-metal, shader-mesh-gradient |
 | [particles.js](https://github.com/VincentGarreau/particles.js) | MIT | particle-effects |
-| [React Bits](https://github.com/DavidHDev/react-bits) | MIT + Commons Clause 1.0 | liquid-metal |
+| [play.core](https://github.com/ertdfgcvb/play.core) | Apache-2.0 | ascii-rendering |
+| [React Bits](https://github.com/DavidHDev/react-bits) | MIT + Commons Clause 1.0 | ascii-rendering, aurora-ui, bento-box-grid, custom-cursor, dithering, glitch-effect, grain-noise-texture, halftone, kinetic-typography, liquid-glass, liquid-metal, magnetic-button, masonry-layout, particle-effects, scroll-driven-animation, webgl-image-distortion |
 | [react-three-fiber](https://github.com/pmndrs/react-three-fiber) | MIT | shader-mesh-gradient, webgl-3d-scene |
 | [Robpayot/risograph-grain-shader](https://github.com/Robpayot/risograph-grain-shader) | MIT | risograph |
 | [sciartio/stippling](https://github.com/sciartio/stippling) | MIT | pointillism |
@@ -53,10 +55,11 @@ Listed from the `tech.libraries` field of each style; licenses are as recorded w
 | [ShaderGradient](https://github.com/ruucm/shadergradient) | MIT | shader-mesh-gradient |
 | [skrollr](https://github.com/Prinzhorn/skrollr) | MIT | parallax-scrolling |
 | [system.css](https://github.com/sakofchit/system.css) | MIT | classic-mac-ui |
-| [three.js](https://github.com/mrdoob/three.js) | MIT | glitch-effect, risograph, shader-mesh-gradient, webgl-3d-scene |
+| [three.js](https://github.com/mrdoob/three.js) | MIT | ascii-rendering, glitch-effect, risograph, shader-mesh-gradient, webgl-3d-scene, webgl-image-distortion |
 | [tldraw SDK](https://github.com/tldraw/tldraw) | tldraw license (see repo) | infinite-canvas |
 | [trinlol/dotfield](https://github.com/trinlol/dotfield) | MIT | pointillism |
 | [tsParticles](https://github.com/tsparticles/tsparticles) | MIT | particle-effects |
+| [Vanta.js](https://github.com/tengbao/vanta) | MIT | aurora-ui, particle-effects, webgl-3d-scene |
 | [XP.css](https://github.com/botoxparty/XP.css) | MIT | retro-windows-ui |
 | [zogs/Pointiller](https://github.com/zogs/Pointiller) | MIT | pointillism |
 <!-- libraries:end -->
