@@ -140,14 +140,15 @@
       "checked_at": "2026-11-05"
     },
     {
-      "title": "codrops/3DGridContentPreview (GitHub)",
-      "url": "https://github.com/codrops/3DGridContentPreview",
-      "type": "repo",
+      "title": "3D Grid Interaction with Content Preview, Codrops demo",
+      "url": "https://tympanus.net/Development/3DGridContentPreview/",
+      "type": "site",
       "note": {
-        "en": "A grid layout with a magnetic hover effect and a content preview animation (GitHub API description, MIT). The demo was not opened.",
-        "es": "Una retícula con efecto de hover magnético y una animación de vista previa del contenido (descripción de la API de GitHub, MIT). No se abrió la demo."
+        "en": "Opened 2026-11-06: a large month heading and image cards in a grid that respond to the pointer with a magnetic hover; the pull only shows while hovering. MIT (GitHub API).",
+        "es": "Abierto el 2026-11-06: un gran titular de mes y tarjetas de imagen en una retícula que responden al puntero con un hover magnético; la atracción solo se ve al pasar el cursor. MIT (API de GitHub)."
       },
-      "license": "MIT"
+      "license": "MIT",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

@@ -153,7 +153,8 @@
       },
       {
         "name": "GSAP ScrollTrigger",
-        "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/"
+        "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
+        "license": "GSAP Standard License (no charge); see gsap.com"
       }
     ],
     "notes": {

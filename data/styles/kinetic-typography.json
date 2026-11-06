@@ -130,7 +130,7 @@
       {
         "name": "GSAP SplitText",
         "url": "https://gsap.com/docs/v3/Plugins/SplitText/",
-        "license": "GreenSock standard license (no charge)"
+        "license": "GSAP Standard License (no charge); see gsap.com"
       }
     ],
     "notes": {
@@ -164,14 +164,15 @@
       "checked_at": "2026-11-05"
     },
     {
-      "title": "codrops/RepetitiveTypography (GitHub)",
-      "url": "https://github.com/codrops/RepetitiveTypography",
-      "type": "repo",
+      "title": "Repetitive Typography Animation, Manoela Ilic, Codrops (2021-10-20)",
+      "url": "https://tympanus.net/codrops/2021/10/20/repetitive-typography-animation/",
+      "type": "article",
       "note": {
-        "en": "Repetitive kinetic type experiments (2021, MIT) after a design by Domagoj Štrok; listed in the census, not reopened on 2026-11-05.",
-        "es": "Experimentos de tipografía cinética repetitiva (2021, MIT) a partir de un diseño de Domagoj Štrok; figura en el censo, no se volvió a abrir el 2026-11-05."
+        "en": "Read 2026-11-06: article with demo and code links for an animation in which words are duplicated many times, based on a kinetic type design by Domagoj Štrok for HOLOGRAPHIK. The author calls it a non-responsive proof of concept. Code MIT.",
+        "es": "Leído el 2026-11-06: artículo con enlaces a la demo y al código de una animación en la que las palabras se duplican muchas veces, basada en un diseño de tipografía cinética de Domagoj Štrok para HOLOGRAPHIK. La autora lo llama prueba de concepto no adaptable. Código MIT."
       },
-      "license": "MIT"
+      "license": "MIT",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

@@ -63,8 +63,8 @@
     "place": "Europe (Brussels, Paris, Vienna, Munich, Barcelona, Glasgow)",
     "year_start": 1890,
     "notes": {
-      "en": "Tate: emerged in the 1890s, with sinuous lines and flowing organic shapes based on plant forms, ended by the First World War. Britannica: known as Jugendstil in Germany, Sezessionstil in Austria, Modernista in Spain and Stile Liberty or Stile Floreale in Italy, with Art Nouveau as the general term. Spanish: RAE 'modernismo' (2.b) names the same current; FundéuRAE writes 'art nouveau' without hyphen and in italics, so name.es is 'Art nouveau' with a capital only as a display title. No production web example verified; the Klimt Wine site (Awwwards, 2026) shows the style mostly in its label art, not in the page, so it is not counted.",
-      "es": "Tate: surgió en la década de 1890, con líneas sinuosas y formas orgánicas basadas en las plantas, y terminó con la Primera Guerra Mundial. Britannica: se conoce como Jugendstil en Alemania, Sezessionstil en Austria, Modernista en España y Stile Liberty o Stile Floreale en Italia, con Art Nouveau como término general. Español: la RAE ('modernismo', 2.b) nombra la misma corriente; FundéuRAE escribe 'art nouveau' sin guion y en cursiva, así que name.es es 'Art nouveau' con mayúscula solo como título de presentación. No se verificó ningún ejemplo web en producción; el sitio de Klimt Wine (Awwwards, 2026) muestra el estilo sobre todo en la etiqueta, no en la página, así que no cuenta."
+      "en": "Tate: emerged in the 1890s, with sinuous lines and flowing organic shapes based on plant forms, ended by the First World War. Britannica: known as Jugendstil in Germany, Sezessionstil in Austria, Modernista in Spain and Stile Liberty or Stile Floreale in Italy, with Art Nouveau as the general term. Spanish: RAE 'modernismo' (2.b) names the same current; FundéuRAE writes 'art nouveau' without hyphen and in italics, so name.es is 'Art nouveau' with a capital only as a display title. No production web example verified; the Klimt Wine site (Awwwards, 2026) shows the style mostly in its label art, not in the page, so it is not counted. A new search on 2026-11-06 (web search, One Page Love tags, Framer and Webflow template listings) found no production site in the style, so the daisyUI demo stays.",
+      "es": "Tate: surgió en la década de 1890, con líneas sinuosas y formas orgánicas basadas en las plantas, y terminó con la Primera Guerra Mundial. Britannica: se conoce como Jugendstil en Alemania, Sezessionstil en Austria, Modernista en España y Stile Liberty o Stile Floreale en Italia, con Art Nouveau como término general. Español: la RAE ('modernismo', 2.b) nombra la misma corriente; FundéuRAE escribe 'art nouveau' sin guion y en cursiva, así que name.es es 'Art nouveau' con mayúscula solo como título de presentación. No se verificó ningún ejemplo web en producción; el sitio de Klimt Wine (Awwwards, 2026) muestra el estilo sobre todo en la etiqueta, no en la página, así que no cuenta. Una nueva búsqueda el 2026-11-06 (búsqueda web, etiquetas de One Page Love, listados de plantillas de Framer y Webflow) no encontró ningún sitio en producción con el estilo, así que se mantiene la demo de daisyUI."
     }
   },
   "use_when": {
@@ -193,6 +193,7 @@
     },
     {
       "title": "modernismo, Diccionario de la lengua española (RAE)",
+      "lang": "es",
       "url": "https://dle.rae.es/modernismo",
       "type": "other",
       "accessed_at": "2026-11-04",

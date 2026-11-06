@@ -50,8 +50,8 @@
   "origin": {
     "era": "2010s landing-page pattern",
     "notes": {
-      "en": "No source opened gives an origin year, so year_start is empty. Nick Babich (2017) describes it as a best practice for presenting two equal choices; htmlBurger collects examples. Only one live example was confirmed (stoutcollective.com); three other census candidates failed in Phase A. Spanish name and aliases are drafts.",
-      "es": "Ninguna fuente abierta da un año de origen, así que year_start queda vacío. Nick Babich (2017) lo describe como buena práctica para presentar dos opciones del mismo peso; htmlBurger recoge ejemplos. Solo se confirmó un ejemplo vivo (stoutcollective.com); otros tres candidatos del censo fallaron en la fase A. El nombre y los alias en español son borradores."
+      "en": "No source opened gives an origin year, so year_start is empty. Nick Babich (2017) describes it as a best practice for presenting two equal choices; htmlBurger collects examples. A second live example (jeanda.agency) was confirmed on 2026-11-06. Three other census candidates failed in Phase A, and two One Page Love candidates (eight80bk.com, decibelhealth.com) did not show a split or did not load. Spanish name and aliases are drafts.",
+      "es": "Ninguna fuente abierta da un año de origen, así que year_start queda vacío. Nick Babich (2017) lo describe como buena práctica para presentar dos opciones del mismo peso; htmlBurger recoge ejemplos. El 2026-11-06 se confirmó un segundo ejemplo vivo (jeanda.agency). Otros tres candidatos del censo fallaron en la fase A, y dos candidatos de One Page Love (eight80bk.com, decibelhealth.com) no mostraban la división o no cargaron. El nombre y los alias en español son borradores."
     }
   },
   "use_when": {
@@ -146,11 +146,22 @@
       "url": "https://stoutcollective.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: home page split into a narrow white text panel on the left and a large product photo panel on the right. Only live example confirmed so far.",
-        "es": "Abierto el 2026-11-05: la portada se divide en un panel blanco estrecho de texto a la izquierda y un gran panel de foto de producto a la derecha. Es el único ejemplo vivo confirmado por ahora."
+        "en": "Opened 2026-11-05: home page split into a narrow white text panel on the left and a large product photo panel on the right.",
+        "es": "Abierto el 2026-11-05: la portada se divide en un panel blanco estrecho de texto a la izquierda y un gran panel de foto de producto a la derecha."
       },
       "license": "proprietary",
       "checked_at": "2026-11-05"
+    },
+    {
+      "title": "Jeanda (web agency)",
+      "url": "https://jeanda.agency/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-11-06 at 1440px: a fixed left text column (heading, intro, call to action) beside a scrolling right panel of large project images. Found through One Page Love's centrally-divided-layout tag.",
+        "es": "Abierto el 2026-11-06 a 1440px: una columna de texto fija a la izquierda (titular, entradilla, llamada a la acción) junto a un panel derecho de grandes imágenes de proyectos que hace scroll. Encontrado con la etiqueta centrally-divided-layout de One Page Love."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [
@@ -170,6 +181,16 @@
       "url": "https://htmlburger.com/blog/vertical-split-screen-websites-examples/",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Centrally divided layout, One Page Love",
+      "url": "https://onepagelove.com/tag/centrally-divided-layout",
+      "type": "other",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Where the second example was found.",
+        "es": "Donde se encontró el segundo ejemplo."
+      }
     }
   ],
   "provenance": {

@@ -59,8 +59,8 @@
     "era": "Music genre from the mid-to-late 2000s; visual 'outrun' look referencing the 1980s",
     "year_start": 2005,
     "notes": {
-      "en": "Wikipedia describes synthwave as an electronic music microgenre based on the soundtracks of 1970s and 1980s films, with influences from that decade's art and video games, developed in the mid-to-late 2000s; year_start 2005 approximates 'mid'. 'Outrun' is named after the 1986 arcade game Out Run. Aesthetics Wiki (low confidence) says Outrun, Retrowave and Synthwave are often used interchangeably. Evidence for web use is weak: an editor theme (synthwave-vscode) and a daisyUI catalog demo. Overlaps vaporwave and cyberpunk-ui. Spanish: es.wikipedia uses 'Synthwave', so name.es equals the English name on purpose (term used as-is).",
-      "es": "Wikipedia describe el synthwave como un microgénero de música electrónica basado en las bandas sonoras del cine de los setenta y ochenta, con influencias del arte y los videojuegos de esa década, desarrollado entre mediados y finales de los 2000; year_start 2005 aproxima ese 'mediados'. 'Outrun' toma el nombre del videojuego arcade Out Run de 1986. Aesthetics Wiki (confianza baja) dice que Outrun, Retrowave y Synthwave se usan a menudo como sinónimos. La evidencia de uso web es débil: un tema de editor (synthwave-vscode) y una demo de catálogo de daisyUI. Se solapa con vaporwave y cyberpunk-ui. Español: es.wikipedia usa 'Synthwave', así que name.es coincide a propósito con el inglés (término que se usa tal cual)."
+      "en": "Wikipedia describes synthwave as an electronic music microgenre based on the soundtracks of 1970s and 1980s films, with influences from that decade's art and video games, developed in the mid-to-late 2000s; year_start 2005 approximates 'mid'. 'Outrun' is named after the 1986 arcade game Out Run. Aesthetics Wiki (low confidence) says Outrun, Retrowave and Synthwave are often used interchangeably. Evidence for web use is weak: an editor theme (synthwave-vscode) and a daisyUI catalog demo. Overlaps vaporwave and cyberpunk-ui. Spanish: es.wikipedia uses 'Synthwave', so name.es equals the English name on purpose (term used as-is). On 2026-11-06 no production site in the style was found: One Page Love's 'synthwave' tag led to radicalicons.com, which did not respond, and web searches returned only demos and tutorials. The daisyUI demo stays.",
+      "es": "Wikipedia describe el synthwave como un microgénero de música electrónica basado en las bandas sonoras del cine de los setenta y ochenta, con influencias del arte y los videojuegos de esa década, desarrollado entre mediados y finales de los 2000; year_start 2005 aproxima ese 'mediados'. 'Outrun' toma el nombre del videojuego arcade Out Run de 1986. Aesthetics Wiki (confianza baja) dice que Outrun, Retrowave y Synthwave se usan a menudo como sinónimos. La evidencia de uso web es débil: un tema de editor (synthwave-vscode) y una demo de catálogo de daisyUI. Se solapa con vaporwave y cyberpunk-ui. Español: es.wikipedia usa 'Synthwave', así que name.es coincide a propósito con el inglés (término que se usa tal cual). El 2026-11-06 no se encontró ningún sitio en producción con el estilo: la etiqueta 'synthwave' de One Page Love llevaba a radicalicons.com, que no respondió, y las búsquedas web solo dieron demos y tutoriales. Se mantiene la demo de daisyUI."
     }
   },
   "use_when": {
@@ -171,10 +171,11 @@
       "url": "https://github.com/robb0wen/synthwave-vscode",
       "type": "repo",
       "note": {
-        "en": "A synthwave-inspired colour theme for VS Code, with neon glow; an editor theme, not a website. Listed in the census, not reopened on 2026-11-05; license not recorded.",
-        "es": "Un tema de color para VS Code inspirado en el synthwave, con resplandor de neón; es un tema de editor, no un sitio web. Figura en el censo, no se volvió a abrir el 2026-11-05; licencia sin registrar."
+        "en": "README read 2026-11-06: SynthWave '84, a VS Code colour theme with an optional neon glow and an 1984 night-drive framing; MIT, about 5.3k stars. An editor theme, not a website.",
+        "es": "README leído el 2026-11-06: SynthWave '84, un tema de color para VS Code con resplandor de neón opcional y una ambientación de conducción nocturna de 1984; MIT, unas 5.300 estrellas. Es un tema de editor, no un sitio web."
       },
-      "license": null
+      "license": "MIT",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [
@@ -197,6 +198,7 @@
     },
     {
       "title": "Synthwave, Wikipedia en español",
+      "lang": "es",
       "url": "https://es.wikipedia.org/wiki/Synthwave",
       "type": "other",
       "accessed_at": "2026-11-04",
