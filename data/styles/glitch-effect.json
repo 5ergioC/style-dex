@@ -55,8 +55,8 @@
     "era": "2010s web, from glitch art",
     "year_start": 2017,
     "notes": {
-      "en": "Wikipedia (summary read 2026-11-05) describes glitch art as a movement that uses digital or analog errors for aesthetic purposes, retrospectively traced to 20th-century practices. year_start 2017 is an evidence floor for the web effect only: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') was created 2017-12-21, with no license per the GitHub API; its demo returned a 404 page on 2026-11-05. The three.js glitch example opens behind a photosensitivity warning, which is itself a sign of the accessibility risk. Overlaps cyberpunk-ui. Spanish name is a draft.",
-      "es": "Wikipedia (resumen leído el 2026-11-05) describe el glitch art como un movimiento que usa errores digitales o analógicos con fines estéticos, rastreado retrospectivamente hasta prácticas del siglo XX. year_start 2017 es un mínimo con evidencia solo para el efecto web: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') se creó el 2017-12-21, sin licencia según la API de GitHub; su demo devolvió una página 404 el 2026-11-05. El ejemplo de glitch de three.js se abre tras un aviso de fotosensibilidad, lo que ya indica el riesgo de accesibilidad. Se solapa con cyberpunk-ui. El nombre en español es un borrador."
+      "en": "Wikipedia (summary read 2026-11-05) describes glitch art as a movement that uses digital or analog errors for aesthetic purposes, retrospectively traced to 20th-century practices. year_start 2017 is an evidence floor for the web effect only: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') was created 2017-12-21, with no license per the GitHub API; its demo now lives at tympanus.net/Tutorials/CSSGlitchEffect/ (the Development/ URL returned a 404). The three.js glitch example opens behind a photosensitivity warning, which is itself a sign of the accessibility risk. Overlaps cyberpunk-ui. Spanish name is a draft.",
+      "es": "Wikipedia (resumen leído el 2026-11-05) describe el glitch art como un movimiento que usa errores digitales o analógicos con fines estéticos, rastreado retrospectivamente hasta prácticas del siglo XX. year_start 2017 es un mínimo con evidencia solo para el efecto web: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') se creó el 2017-12-21, sin licencia según la API de GitHub; su demo está ahora en tympanus.net/Tutorials/CSSGlitchEffect/ (la URL bajo Development/ devolvía 404). El ejemplo de glitch de three.js se abre tras un aviso de fotosensibilidad, lo que ya indica el riesgo de accesibilidad. Se solapa con cyberpunk-ui. El nombre en español es un borrador."
     }
   },
   "use_when": {
@@ -169,14 +169,15 @@
       "checked_at": "2026-11-05"
     },
     {
-      "title": "codrops/CSSGlitchEffect (GitHub)",
-      "url": "https://github.com/codrops/CSSGlitchEffect",
-      "type": "repo",
+      "title": "Image Glitch Effect, Codrops demo (CSSGlitchEffect)",
+      "url": "https://tympanus.net/Tutorials/CSSGlitchEffect/",
+      "type": "site",
       "note": {
-        "en": "CSS-only glitch with clip-path animations (2017). No license per the GitHub API; the demo URL returned a 404 page on 2026-11-05. Not reopened.",
-        "es": "Glitch solo con CSS y animaciones de clip-path (2017). Sin licencia según la API de GitHub; la URL de la demo devolvió una página 404 el 2026-11-05. No se volvió a abrir."
+        "en": "Opened 2026-11-06: a dark full-screen image titled 'Haunted' broken into CSS clip-path glitch slices. The earlier Development/ URL returned a 404; this is the demo's current address. No license per the GitHub API, so the code is all rights reserved.",
+        "es": "Abierto el 2026-11-06: una imagen oscura a pantalla completa titulada 'Haunted', partida en cortes glitch hechos con clip-path en CSS. La URL anterior bajo Development/ devolvía 404; esta es la dirección actual de la demo. Sin licencia según la API de GitHub, así que el código tiene todos los derechos reservados."
       },
-      "license": "proprietary"
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

@@ -171,10 +171,11 @@
       "url": "https://github.com/niccolofanton/dithering-shader",
       "type": "repo",
       "note": {
-        "en": "Real-time ordered Bayer dithering for 3D scenes (React Three Fiber), MIT; repo data read from the GitHub API on 2026-11-05, page not opened.",
-        "es": "Tramado Bayer ordenado en tiempo real para escenas 3D (React Three Fiber), MIT; datos del repositorio leídos en la API de GitHub el 2026-11-05, página no abierta."
+        "en": "README read 2026-11-06: a 3D model rendered through a 4x4 Bayer dither pass, with a Leva control panel; MIT. The live demo (dithering.niccolofanton.dev) loaded, but its WebGL canvas did not draw in the browser used.",
+        "es": "README leído el 2026-11-06: un modelo 3D pasado por un tramado Bayer de 4x4, con un panel de control Leva; MIT. La demo en vivo (dithering.niccolofanton.dev) cargó, pero su canvas WebGL no se dibujó en el navegador usado."
       },
-      "license": "MIT"
+      "license": "MIT",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

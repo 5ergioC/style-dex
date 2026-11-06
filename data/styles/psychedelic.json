@@ -56,8 +56,8 @@
     "era": "1960s (San Francisco, London)",
     "place": "United States and United Kingdom",
     "notes": {
-      "en": "Tate associates psychedelic art with the 1960s and work made under the influence of LSD. Wikipedia (summary read 2026-11-05) says the term 'psychedelic', meaning 'mind revealing', was coined by the psychologist Humphry Osmond. Neither gives a single start year, so year_start is empty; daisyUI says mid-1960s to early 1970s. No production web example verified; the only example is a daisyUI catalog demo. Spanish name and aliases are drafts.",
-      "es": "Tate asocia el arte psicodélico con los años sesenta y con obras hechas bajo la influencia del LSD. Wikipedia (resumen leído el 2026-11-05) dice que el término 'psicodélico', 'que revela la mente', lo acuñó el psicólogo Humphry Osmond. Ninguna da un único año de inicio, así que year_start queda vacío; daisyUI dice de mediados de los sesenta a principios de los setenta. No se verificó ningún ejemplo web en producción; el único ejemplo es una demo de catálogo de daisyUI. El nombre y los alias en español son borradores."
+      "en": "Tate associates psychedelic art with the 1960s and work made under the influence of LSD. Wikipedia (summary read 2026-11-05) says the term 'psychedelic', meaning 'mind revealing', was coined by the psychologist Humphry Osmond. Neither gives a single start year, so year_start is empty; daisyUI says mid-1960s to early 1970s. The daisyUI catalog demo was replaced on 2026-11-06 by a production site found through One Page Love's 'psychedelic' tag. Spanish name and aliases are drafts.",
+      "es": "Tate asocia el arte psicodélico con los años sesenta y con obras hechas bajo la influencia del LSD. Wikipedia (resumen leído el 2026-11-05) dice que el término 'psicodélico', 'que revela la mente', lo acuñó el psicólogo Humphry Osmond. Ninguna da un único año de inicio, así que year_start queda vacío; daisyUI dice de mediados de los sesenta a principios de los setenta. La demo de catálogo de daisyUI se sustituyó el 2026-11-06 por un sitio en producción encontrado con la etiqueta 'psychedelic' de One Page Love. El nombre y los alias en español son borradores."
     }
   },
   "use_when": {
@@ -152,15 +152,15 @@
   },
   "examples": [
     {
-      "title": "Psychedelic Design admin demo, daisyUI UI trends",
-      "url": "https://trends.daisyui.com/psychedelic-design/admin/demo/",
+      "title": "RHIANNIN, official website (musician)",
+      "url": "https://www.rhiannin.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: daisyUI's shared admin-panel template recoloured for the style; warm cream ground, a heavy display serif, a magenta accent and a marbled, swirling image card. A catalog demo, not a production site, and only a light signal of the style (accepted per batch-2 question 3).",
-        "es": "Abierto el 2026-11-05: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo; fondo crema cálido, una serif de exhibición gruesa, un acento magenta y una tarjeta con una imagen marmoleada en remolino. Es una demo de catálogo, no un sitio en producción, y solo una señal débil del estilo (aceptada según la pregunta 3 de la tanda 2)."
+        "en": "Opened 2026-11-06: full-screen background video of tie-dye-like marbled colour with floating iridescent bubbles behind the artist's name. Tagged 'psychedelic' by One Page Love. A soft, modern take: no warped lettering.",
+        "es": "Abierto el 2026-11-06: vídeo de fondo a pantalla completa con color marmoleado tipo tie-dye y burbujas iridiscentes flotando detrás del nombre de la artista. One Page Love lo etiqueta como 'psychedelic'. Es una versión suave y actual: sin letras deformadas."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [
@@ -193,6 +193,16 @@
       "url": "https://trends.daisyui.com/trend/psychedelic-design/",
       "type": "other",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Psychedelic, One Page Love",
+      "url": "https://onepagelove.com/tag/psychedelic",
+      "type": "other",
+      "accessed_at": "2026-11-06",
+      "note": {
+        "en": "Where the example was found.",
+        "es": "Donde se encontró el ejemplo."
+      }
     }
   ],
   "provenance": {

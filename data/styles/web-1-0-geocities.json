@@ -171,10 +171,11 @@
       "url": "https://geocities.restorativland.org/",
       "type": "site",
       "note": {
-        "en": "Restored archive of GeoCities pages sorted by neighbourhood; listed in the census and answered HTTP 200, not reopened visually on 2026-11-05.",
-        "es": "Archivo restaurado de páginas de GeoCities ordenado por barrios; figura en el censo y respondió HTTP 200, no se volvió a abrir visualmente el 2026-11-05."
+        "en": "Read 2026-11-06: restored visual gallery of archived GeoCities sites sorted by neighbourhood, with a content note and a changelog starting in 2019.",
+        "es": "Leído el 2026-11-06: galería visual restaurada de sitios de GeoCities archivados, ordenada por barrios, con un aviso de contenido y un registro de cambios que empieza en 2019."
       },
-      "license": "proprietary"
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

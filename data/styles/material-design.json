@@ -137,12 +137,12 @@
       {
         "name": "Material Components for the web",
         "url": "https://github.com/material-components/material-components-web",
-        "license": null
+        "license": "MIT"
       }
     ],
     "notes": {
-      "en": "The library's license was not checked in this batch; MUI (React) implements Material 2 as well. Plain CSS shadows and an 8px grid cover a static sample.",
-      "es": "No se comprobó la licencia de la librería en esta tanda; MUI (React) también implementa Material 2. Las sombras CSS y una retícula de 8px bastan para una muestra estática."
+      "en": "Material Components for the web is MIT (GitHub API, 2026-11-06); its last push was 2025-01-13. MUI (React) implements Material 2 as well. Plain CSS shadows and an 8px grid cover a static sample.",
+      "es": "Material Components for the web tiene licencia MIT (API de GitHub, 2026-11-06); su último cambio es del 2025-01-13. MUI (React) también implementa Material 2. Las sombras CSS y una retícula de 8px bastan para una muestra estática."
     }
   },
   "ratings": {
@@ -181,6 +181,7 @@
   "sources": [
     {
       "title": "Material Design es el nuevo diseño de Google para Android, Xataka Móvil (2014-06-25)",
+      "lang": "es",
       "url": "https://www.xatakamovil.com/sistemas-operativos/material-design-es-el-nuevo-diseno-de-google-para-android-y-el-resto-de-sus-plataformas",
       "type": "article",
       "accessed_at": "2026-11-04",
@@ -197,6 +198,7 @@
     },
     {
       "title": "Material Design, Wikipedia en español",
+      "lang": "es",
       "url": "https://es.wikipedia.org/wiki/Material_Design",
       "type": "other",
       "accessed_at": "2026-11-04"

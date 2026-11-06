@@ -154,7 +154,8 @@
     "libraries": [
       {
         "name": "clay.css (Adrian Bece)",
-        "url": "https://github.com/codeAdrian/clay.css"
+        "url": "https://github.com/codeAdrian/clay.css",
+        "license": "none (no license file in the repository)"
       }
     ],
     "notes": {
@@ -239,6 +240,7 @@
     },
     {
       "title": "¿Qué es el neumorfismo? (KeepCoding, Lucía Gómez Salgado, 2022-04-04)",
+      "lang": "es",
       "url": "https://keepcoding.io/blog/que-es-neumorfismo/",
       "type": "article",
       "accessed_at": "2026-11-04",

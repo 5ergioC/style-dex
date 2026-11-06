@@ -163,10 +163,11 @@
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
       "type": "article",
       "note": {
-        "en": "Reference recipe with a live example; listed in the census, not reopened on 2026-11-05.",
-        "es": "Receta de referencia con un ejemplo en vivo; figura en el censo, no se volvió a abrir el 2026-11-05."
+        "en": "Read 2026-11-06: reference recipe for a group of equal-height cards with heading, image, content and an optional footer, with an editable live example.",
+        "es": "Leído el 2026-11-06: receta de referencia para un grupo de tarjetas de igual altura con titular, imagen, contenido y pie opcional, con un ejemplo en vivo editable."
       },
-      "license": "CC-BY-SA-2.5"
+      "license": "CC-BY-SA-2.5",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [
@@ -185,6 +186,7 @@
     },
     {
       "title": "Tarjeta, MDN (es)",
+      "lang": "es",
       "url": "https://developer.mozilla.org/es/docs/Web/CSS/How_to/Layout_cookbook/Card",
       "type": "docs",
       "accessed_at": "2026-11-04",

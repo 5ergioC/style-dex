@@ -144,12 +144,12 @@
       {
         "name": "XP.css",
         "url": "https://github.com/botoxparty/XP.css",
-        "license": null
+        "license": "MIT"
       }
     ],
     "notes": {
-      "en": "98.css styles semantic HTML with no JavaScript. XP.css covers Windows XP; its license was not checked in this batch.",
-      "es": "98.css estiliza HTML semántico sin JavaScript. XP.css cubre Windows XP; su licencia no se comprobó en esta tanda."
+      "en": "98.css styles semantic HTML with no JavaScript. XP.css covers Windows XP; it is MIT (GitHub API, 2026-11-06).",
+      "es": "98.css estiliza HTML semántico sin JavaScript. XP.css cubre Windows XP; tiene licencia MIT (API de GitHub, 2026-11-06)."
     }
   },
   "ratings": {
@@ -178,14 +178,15 @@
       "checked_at": "2026-11-05"
     },
     {
-      "title": "botoxparty/XP.css (GitHub)",
-      "url": "https://github.com/botoxparty/XP.css",
-      "type": "repo",
+      "title": "XP.css, Windows XP design system",
+      "url": "https://botoxparty.github.io/XP.css/",
+      "type": "site",
       "note": {
-        "en": "Windows XP sibling of 98.css; listed in the census, not reopened on 2026-11-05. License not recorded.",
-        "es": "Proyecto hermano de 98.css para Windows XP; figura en el censo, no se volvió a abrir el 2026-11-05. Licencia sin registrar."
+        "en": "Opened 2026-11-06: documentation page with a sample Windows XP dialog (blue rounded title bar, Luna-style buttons) beside a tree-view navigation. MIT.",
+        "es": "Abierto el 2026-11-06: página de documentación con un cuadro de diálogo de Windows XP de ejemplo (barra de título azul redondeada, botones estilo Luna) junto a una navegación en árbol. MIT."
       },
-      "license": null
+      "license": "MIT",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

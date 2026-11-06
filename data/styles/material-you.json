@@ -138,12 +138,12 @@
       {
         "name": "Material Web (@material/web)",
         "url": "https://github.com/material-components/material-web",
-        "license": null
+        "license": "Apache-2.0"
       }
     ],
     "notes": {
-      "en": "License of Material Web not checked in this batch. Dynamic colour comes from the Material Color Utilities; a static sample can hard-code one generated palette.",
-      "es": "No se comprobó la licencia de Material Web en esta tanda. El color dinámico sale de Material Color Utilities; una muestra estática puede fijar una paleta generada."
+      "en": "Material Web is Apache-2.0 (GitHub API, 2026-11-06). Dynamic colour comes from the Material Color Utilities; a static sample can hard-code one generated palette.",
+      "es": "Material Web tiene licencia Apache-2.0 (API de GitHub, 2026-11-06). El color dinámico sale de Material Color Utilities; una muestra estática puede fijar una paleta generada."
     }
   },
   "ratings": {
@@ -176,10 +176,11 @@
       "url": "https://developer.android.com/design/ui/wear/guides/get-started/design-language",
       "type": "article",
       "note": {
-        "en": "Google's page on Expressive for Wear OS; listed in the census, not reopened on 2026-11-05.",
-        "es": "Página de Google sobre Expressive en Wear OS; figura en el censo, no se volvió a abrir el 2026-11-05."
+        "en": "Read 2026-11-06 (the browser was served Google's machine-translated es-419 version): page on Material 3 Expressive for Wear OS, covering deeper tonal palettes, more colour tokens and variable-font axes used for expressive motion.",
+        "es": "Leído el 2026-11-06 (el navegador recibió la versión es-419 traducida automáticamente por Google): página sobre Material 3 Expressive en Wear OS, con paletas tonales más profundas, más tokens de color y ejes de fuente variable usados para el movimiento expresivo."
       },
-      "license": "proprietary"
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [

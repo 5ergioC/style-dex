@@ -172,10 +172,11 @@
       "url": "https://trends.daisyui.com/trend/collage/",
       "type": "site",
       "note": {
-        "en": "Catalog page for the style; listed in the census, not reopened on 2026-11-05.",
-        "es": "Página de catálogo del estilo; figura en el censo, no se volvió a abrir el 2026-11-05."
+        "en": "Read 2026-11-06: daisyUI catalog page for the style (cutout photography, torn edges, overlapping fragments, mixed media). A catalog page, not a production site.",
+        "es": "Leído el 2026-11-06: página de catálogo de daisyUI para el estilo (fotografía recortada, bordes rasgados, fragmentos solapados, técnica mixta). Es una página de catálogo, no un sitio en producción."
       },
-      "license": "proprietary"
+      "license": "proprietary",
+      "checked_at": "2026-11-06"
     }
   ],
   "related": [
@@ -205,6 +206,7 @@
     },
     {
       "title": "Max Ernst, Museo Nacional Thyssen-Bornemisza (es)",
+      "lang": "es",
       "url": "https://www.museothyssen.org/coleccion/artistas/ernst-max",
       "type": "museum",
       "accessed_at": "2026-11-04",

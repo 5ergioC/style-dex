@@ -138,12 +138,12 @@
       {
         "name": "Fluent UI (React and web components)",
         "url": "https://github.com/microsoft/fluentui",
-        "license": null
+        "license": "MIT"
       }
     ],
     "notes": {
-      "en": "The GitHub API reports the fluentui repository license as NOASSERTION (a license file not matched to one SPDX id); the README is commonly read as MIT but was not checked here. Fluent 2 ships components for web (React), iOS, Android and Windows.",
-      "es": "La API de GitHub da para el repositorio fluentui la licencia NOASSERTION (un archivo de licencia que no coincide con un único identificador SPDX); se suele leer como MIT, pero aquí no se comprobó. Fluent 2 ofrece componentes para web (React), iOS, Android y Windows."
+      "en": "The repository LICENSE file is the MIT License (read 2026-11-06), although the GitHub API reports NOASSERTION. Fluent 2 ships components for web (React), iOS, Android and Windows.",
+      "es": "El archivo LICENSE del repositorio es la licencia MIT (leído el 2026-11-06), aunque la API de GitHub indique NOASSERTION. Fluent 2 ofrece componentes para web (React), iOS, Android y Windows."
     }
   },
   "ratings": {
