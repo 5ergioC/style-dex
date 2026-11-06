@@ -1,0 +1,23 @@
+/* StyleDex logo skins. Put a class on the <svg class="sx-mark"> (or any ancestor) and set --sx-size: 96px.
+   The mark's geometry never changes; these variables restyle it. --sx-u scales soft shadows with the size. */
+.sx-mark { --sx-u: calc(var(--sx-size, 96px) / 100); width: var(--sx-size, 96px); height: var(--sx-size, 96px); transition: filter .35s; }
+.sx-mark * { transition: fill .35s, stroke .35s; }
+
+.sx-skin-neubrutalism { /* defaults baked into the SVG */ }
+
+.sx-skin-claymorphism { --sx-card:#ffc2d4; --sx-tab:#ffd9e4; --sx-a:#ffe27a; --sx-b:#9fd8ff; --sx-dot:#c9b6ff; --sx-ink:none; --sx-sw:0; --sx-r:20; --sx-hard:0;
+  --sx-filter: drop-shadow(0 calc(var(--sx-u)*7) calc(var(--sx-u)*7) rgba(140,40,80,.35)); }
+
+.sx-skin-glassmorphism { --sx-card:rgba(255,255,255,.3); --sx-tab:rgba(255,255,255,.34); --sx-a:rgba(255,255,255,.5); --sx-b:rgba(255,255,255,.4); --sx-dot:rgba(255,255,255,.85);
+  --sx-ink:rgba(255,255,255,.85); --sx-sw:1.6; --sx-r:14; --sx-hard:0; --sx-filter: drop-shadow(0 calc(var(--sx-u)*6) calc(var(--sx-u)*10) rgba(20,10,80,.4)); }
+
+.sx-skin-halftone { --sx-card:#fff; --sx-tab:#fff; --sx-a:url(#sx-dots); --sx-b:url(#sx-dots2); --sx-dot:#111; --sx-ink:#111; --sx-sw:3; --sx-r:3; --sx-hard:0; }
+
+.sx-skin-pixel { --sx-card:#111; --sx-tab:#111; --sx-a:#00ff88; --sx-b:#ff2bd6; --sx-dot:#00b7ff; --sx-ink:none; --sx-sw:0; --sx-r:0; --sx-hard:0; shape-rendering:crispEdges; }
+
+.sx-skin-sketch { --sx-card:#fffdf3; --sx-tab:#fffdf3; --sx-a:#ffd0dc; --sx-b:#cfe9ff; --sx-dot:#111; --sx-ink:#111; --sx-sw:2.4; --sx-r:7; --sx-hard:0; --sx-filter:url(#sx-rough); }
+
+/* swiss: back cards get their own colors so the fan survives on white */
+.sx-skin-swiss { --sx-card:#111; --sx-tab:#ff3b30; --sx-a:#ff3b30; --sx-b:#d9d9d9; --sx-dot:#fff; --sx-ink:none; --sx-sw:0; --sx-r:0; --sx-join:miter; --sx-hard:0; }
+
+@media (prefers-reduced-motion: reduce) { .sx-mark, .sx-mark * { transition: none; } }

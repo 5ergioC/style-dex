@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" role="img" aria-labelledby="t">
+  <title id="t">StyleDex</title>
+  <g stroke-linejoin="miter">
+    <g transform="translate(5 5)" fill="#111">
+      <rect x="50" y="10" width="22" height="18" rx="3"/>
+      <rect x="27" y="22" width="46" height="66" rx="4"/>
+    </g>
+    <g stroke="#111" stroke-width="6">
+      <rect transform="rotate(-17 50 88)" x="29" y="28" width="42" height="60" rx="4" fill="#FF4D8D"/>
+      <rect transform="rotate(17 50 88)" x="29" y="28" width="42" height="60" rx="4" fill="#2F6BFF"/>
+      <rect x="50" y="10" width="22" height="18" rx="3" fill="#FF4D8D"/>
+      <rect x="27" y="22" width="46" height="66" rx="4" fill="#FFD60A"/>
+      <circle cx="50" cy="58" r="11" fill="#111" stroke="none"/>
+    </g>
+  </g>
+</svg>

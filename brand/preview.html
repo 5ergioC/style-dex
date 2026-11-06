@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StyleDex brand preview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="skins.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px; font-family: system-ui, "Segoe UI", Arial, sans-serif; background: #f6f5f2; color: #111; }
+  h1 { font-size: 20px; margin: 0 0 16px; } h2 { font-size: 14px; margin: 22px 0 8px; color: #444; }
+  .row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+  .card { background: #fff; border: 1px solid #e4e2dc; border-radius: 12px; padding: 14px; display: grid; gap: 6px; justify-items: center; font-size: 11px; color: #555; }
+  .card.dark { background: #111; color: #aaa; }
+  .card.grad { background: linear-gradient(135deg, #ff7a59, #6a4cff 55%, #19c3ff); color: #fff; border: 0; }
+  img { display: block; }
+  .live { display: flex; gap: 24px; align-items: center; background: #fff; border: 1px solid #e4e2dc; border-radius: 14px; padding: 18px 22px; }
+  .live .wm { font-size: 44px; font-weight: 900; letter-spacing: -.04em; line-height: 1; }
+</style>
+</head>
+<body>
+<h1>StyleDex brand preview</h1>
+
+<h2>Live: the themable mark cycling through skins (this is what the site's "try this style" would drive)</h2>
+<div class="live"><div id="live"></div><div><div class="wm">StyleDex</div><small id="liveName">neubrutalism</small></div></div>
+
+<h2>All skins (inlined from mark-themable.svg)</h2>
+<div class="row" id="skins"></div>
+
+<h2>Static files</h2>
+<div class="row">
+  <div class="card"><img src="mark.svg" width="120" height="120" alt="">mark.svg</div>
+  <div class="card"><img src="favicon.svg" width="120" height="120" alt="">favicon.svg</div>
+  <div class="card"><img src="mark-mono-black.svg" width="120" height="120" alt="">mono black</div>
+  <div class="card dark"><img src="mark-mono-white.svg" width="120" height="120" alt="">mono white</div>
+  <div class="card"><img src="lockup.svg" width="320" height="80" alt="">lockup.svg</div>
+</div>
+
+<h2>Small sizes (favicon.svg vs mark.svg)</h2>
+<div class="row">
+  <div class="card"><img src="favicon.svg" width="48" height="48" alt="">48</div>
+  <div class="card"><img src="favicon.svg" width="32" height="32" alt="">32</div>
+  <div class="card"><img src="favicon.svg" width="16" height="16" alt="">16</div>
+  <div class="card"><img src="mark.svg" width="32" height="32" alt="">mark 32</div>
+  <div class="card"><img src="mark.svg" width="16" height="16" alt="">mark 16</div>
+</div>
+
+<script>
+const SKINS = ["neubrutalism","claymorphism","glassmorphism","halftone","pixel","sketch","swiss"];
+(async () => {
+  const text = await (await fetch("mark-themable.svg")).text();
+  const make = (skin, size) => { const w = document.createElement("div"); w.innerHTML = text; const s = w.firstElementChild;
+    s.classList.add("sx-skin-" + skin); s.style.setProperty("--sx-size", size + "px"); return s; };
+  const box = document.getElementById("skins");
+  for (const skin of SKINS) {
+    const c = document.createElement("div"); c.className = "card" + (skin === "glassmorphism" ? " grad" : "");
+    c.style.width = "120px"; c.appendChild(make(skin, 72)); c.append(skin); box.appendChild(c);
+  }
+  const live = document.getElementById("live"); let i = 0; let el = make(SKINS[0], 120); live.appendChild(el);
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+    i = (i + 1) % SKINS.length; el.setAttribute("class", "sx-mark sx-skin-" + SKINS[i]); document.getElementById("liveName").textContent = SKINS[i];
+  }, 1600);
+})();
+</script>
+</body>
+</html>

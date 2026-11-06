@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="sx-mark" viewBox="0 0 100 100" width="96" height="96" role="img" aria-labelledby="sx-t" style="overflow:visible;filter:var(--sx-filter,none)">
+  <title id="sx-t">StyleDex</title>
+  <defs>
+    <pattern id="sx-dots" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><circle cx="4" cy="4" r="2.4" fill="#111"/></pattern>
+    <pattern id="sx-dots2" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="1.3" fill="#111"/></pattern>
+    <filter id="sx-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2"/></filter>
+  </defs>
+  <!-- hard shadow as shapes: visible by default, switched off by skins that use a soft filter -->
+  <g transform="translate(4 4)" style="opacity:var(--sx-hard,1)" fill="#111">
+    <rect x="52" y="12" width="18" height="16" rx="4"/>
+    <rect x="28" y="22" width="44" height="66" rx="5"/>
+  </g>
+  <g style="stroke:var(--sx-ink,#111);stroke-width:var(--sx-sw,3.5);stroke-linejoin:var(--sx-join,miter)">
+    <rect transform="rotate(-17 50 88)" x="29" y="28" width="42" height="60" rx="5" style="fill:var(--sx-a,#FF4D8D);rx:var(--sx-r,5)"/>
+    <rect transform="rotate(17 50 88)" x="29" y="28" width="42" height="60" rx="5" style="fill:var(--sx-b,#2F6BFF);rx:var(--sx-r,5)"/>
+    <rect x="52" y="12" width="18" height="16" rx="4" style="fill:var(--sx-tab,#FF4D8D);rx:var(--sx-r,5)"/>
+    <rect x="28" y="22" width="44" height="66" rx="5" style="fill:var(--sx-card,#FFD60A);rx:var(--sx-r,5)"/>
+    <circle cx="50" cy="58" r="10" style="fill:var(--sx-dot,#111);stroke:none"/>
+  </g>
+</svg>
