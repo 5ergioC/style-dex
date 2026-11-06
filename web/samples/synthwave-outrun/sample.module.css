@@ -1,0 +1,96 @@
+/*
+ * Synthwave / Outrun: near-black purple, neon magenta and cyan glow, a perspective grid to the horizon, a low
+ * striped sun behind wireframe mountains (the emblem drawing as decor), chrome-outlined type. The grid scrolls
+ * slowly; no flicker; still under reduced motion (data: traits, palette, tokens).
+ */
+.root,
+.site {
+  --bg: #1a0b2e;
+  --fg: #fdf1ff;
+  --muted: #d9c6f2;
+  --surface: rgb(43 16 85 / 0.82);
+  --surface-fg: #fdf1ff;
+  --accent: #ff2a6d;
+  --accent-fg: #1a0b2e;
+  --border: #05d9e8;
+  --border-w: 1px;
+  --radius: 4px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Arial Black", "Helvetica Neue", sans-serif;
+  --display-weight: 900;
+  --display-tracking: 0.04em;
+  --shadow: 0 0 12px rgb(5 217 232 / 0.35);
+  --btn-shadow: 0 0 8px #ff2a6d, 0 0 24px rgb(255 42 109 / 0.6);
+  --btn2-fg: #05d9e8;
+  --btn2-border: #05d9e8;
+  --field-bg: #1a0b2e;
+  --focus: #f9c80e;
+  color-scheme: dark;
+}
+
+.art {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(10rem, 40cqi, 20rem);
+}
+
+.root [data-part="hero"] {
+  max-width: none;
+  padding-top: clamp(6rem, 26cqi, 14rem);
+  text-align: center;
+  justify-items: center;
+}
+
+.root [data-part="title"] {
+  text-transform: uppercase;
+  font-style: italic;
+  color: transparent;
+  background: linear-gradient(#ffffff, #d8e6ff 45%, #6a4c93 50%, #f9c80e 52%, #ff6c11);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px #ff2a6d;
+  filter: drop-shadow(0 0 8px rgb(255 42 109 / 0.7));
+}
+
+.root [data-part="actions"] {
+  justify-content: center;
+}
+
+/* Laser grid floor behind the panels. */
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: -50%;
+  right: -50%;
+  bottom: 0;
+  height: 45%;
+  background:
+    linear-gradient(#ff2a6d 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, #ff2a6d 1px, transparent 1px) 0 0 / 48px 100%;
+  transform: perspective(240px) rotateX(60deg);
+  transform-origin: 50% 100%;
+  opacity: 0.55;
+  -webkit-mask-image: linear-gradient(transparent, #000 40%);
+  mask-image: linear-gradient(transparent, #000 40%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::after {
+    animation: road 3s linear infinite;
+  }
+}
+
+@keyframes road {
+  to {
+    background-position: 0 28px, 0 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="title"] {
+    background: none;
+    color: CanvasText;
+  }
+}

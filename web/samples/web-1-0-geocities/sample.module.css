@@ -1,0 +1,128 @@
+/*
+ * Early web / GeoCities: tiled starfield, centred table-like layout, horizontal rules, default serif and
+ * link colours, an under-construction stripe, a marquee. The marquee and blink stop under reduced motion
+ * (WCAG 2.2.2, 2.3.1) (data: traits, palette, tokens, ratings "risky").
+ */
+.root,
+.site {
+  --bg: #000000;
+  --bg-image:
+    radial-gradient(circle, #ffffff 1px, transparent 1.5px),
+    radial-gradient(circle, #ffff00 0.8px, transparent 1.3px);
+  --fg: #00ff00;
+  --muted: #ffff00;
+  --surface: #000080;
+  --surface-fg: #ffffff;
+  --accent: #c0c0c0;
+  --accent-fg: #000000;
+  --border: #c0c0c0;
+  --border-w: 3px;
+  --radius: 0px;
+  --font: "Times New Roman", Times, serif;
+  --font-display: "Comic Sans MS", "Times New Roman", serif;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn-shadow: inset -2px -2px 0 #808080, inset 2px 2px 0 #ffffff;
+  --btn2-bg: transparent;
+  --btn2-fg: #8ab4ff;
+  --btn2-border: transparent;
+  --field-bg: #ffffff;
+  --field-fg: #000000;
+  --focus: #ff00ff;
+  color-scheme: dark;
+}
+
+.root {
+  background-size: 48px 40px, 76px 62px;
+  text-align: center;
+  justify-items: center;
+}
+
+.root [data-part="hero"],
+.root [data-part="actions"] {
+  justify-items: center;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.root [data-part="title"] {
+  color: #ffff00;
+  text-shadow: 2px 2px 0 #ff00ff;
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font);
+  color: #00ffff;
+}
+
+/* Underlined default-looking link for the secondary button (light blue for contrast on black). */
+.root [data-part="button"][data-variant="secondary"] {
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+/* Under-construction stripe and horizontal rule. */
+.root::after {
+  content: "";
+  order: 5;
+  justify-self: stretch;
+  height: 18px;
+  background: repeating-linear-gradient(-45deg, #ffff00 0 14px, #000 14px 28px);
+}
+
+.root [data-part="grid"] {
+  border-top: 3px ridge #c0c0c0;
+  padding-top: 1rem;
+  width: 100%;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-style: outset;
+  text-align: left;
+}
+
+.root [data-part="field"] {
+  background: #c0c0c0;
+  color: #000;
+  --surface-muted: #000;
+}
+
+.root [data-part="lead"] {
+  color: #00ff00;
+  overflow: hidden;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="lead"] {
+    animation: marquee 14s linear infinite;
+  }
+  .root [data-part="eyebrow"] {
+    animation: blink 2s steps(1) infinite;
+  }
+}
+
+@keyframes marquee {
+  from {
+    text-indent: 100%;
+  }
+  to {
+    text-indent: -100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    visibility: hidden;
+  }
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="lead"] {
+    white-space: normal;
+    animation: none;
+  }
+}

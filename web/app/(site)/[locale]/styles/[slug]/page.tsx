@@ -8,7 +8,7 @@ import { TryButton } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
 import { briefPath, SITE_URL, styleBrief } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
-import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick } from "@/lib/i18n";
+import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick, titleLang } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
@@ -268,7 +268,7 @@ export default async function StylePage({ params }: Params) {
             <ul className="examples">
               {style.examples.map((ex) => (
                 <li key={ex.url}>
-                  <a href={ex.url} target="_blank" rel="noopener noreferrer">
+                  <a href={ex.url} target="_blank" rel="noopener noreferrer" lang={titleLang(ex.lang, locale)}>
                     {ex.title}
                   </a>
                   <Local field={localize(ex.note, locale)} locale={locale} note={nt} />
@@ -325,11 +325,11 @@ export default async function StylePage({ params }: Params) {
               {style.sources.map((src) => (
                 <li key={src.title}>
                   {src.url ? (
-                    <a href={src.url} target="_blank" rel="noopener noreferrer">
+                    <a href={src.url} target="_blank" rel="noopener noreferrer" lang={titleLang(src.lang, locale)}>
                       {src.title}
                     </a>
                   ) : (
-                    <span>{src.title}</span>
+                    <span lang={titleLang(src.lang, locale)}>{src.title}</span>
                   )}
                   <Local field={localize(src.note, locale)} locale={locale} note={nt} />
                   <span className="small">

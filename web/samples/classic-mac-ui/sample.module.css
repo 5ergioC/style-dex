@@ -1,0 +1,101 @@
+/* Classic Mac OS: striped title bars with a close box, 1px black outlines, hard drop shadows, Chicago-like type, dithered grey desktop, menu bar (data: traits, tokens). */
+.root,
+.site {
+  --bg: #ffffff;
+  --bg-image: repeating-conic-gradient(#000 0 25%, #fff 0 50%);
+  --fg: #000000;
+  --muted: #000000;
+  --surface: #ffffff;
+  --surface-fg: #000000;
+  --accent: #000000;
+  --accent-fg: #ffffff;
+  --border: #000000;
+  --border-w: 1px;
+  --radius: 0px;
+  --radius-btn: 6px;
+  --font: Chicago, Charcoal, "Geneva", "Lucida Grande", "Segoe UI", sans-serif;
+  --font-mono: Monaco, "Courier New", monospace;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --shadow: 2px 2px 0 #000;
+  --btn-shadow: none;
+  --btn2-bg: #ffffff;
+  --btn2-fg: #000000;
+  --btn2-border: #000000;
+  --field-bg: #ffffff;
+  --focus: #000000;
+  --dur: 0ms;
+}
+
+.root {
+  background-size: 2px 2px;
+  padding-top: calc(clamp(1rem, 4cqi, 2.5rem) + 1.5rem);
+}
+
+/* Menu bar. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto 0;
+  height: 1.25rem;
+  background: #fff;
+  border-bottom: 1px solid #000;
+}
+
+/* Every panel is a window: striped title bar with a close box. */
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
+  padding: 2rem 1rem 1rem;
+  background:
+    linear-gradient(#fff, #fff) 6px 4px / 12px 12px no-repeat,
+    repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 0 3px / 100% 14px no-repeat,
+    #fff;
+  border: 1px solid #000;
+  box-shadow: 2px 2px 0 #000;
+}
+
+.root [data-part="hero"]::before,
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 4px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid #000;
+  background: #fff;
+}
+
+.root [data-part="hero"]::after,
+.root [data-part="card"]::after,
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after {
+  content: "";
+  position: absolute;
+  inset: 19px 0 auto 0;
+  border-top: 1px solid #000;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
+}
+
+/* Default button: the thick rounded outline of the classic dialog. */
+.root [data-part="button"][data-variant="primary"] {
+  background: #fff;
+  color: #000;
+  border: 1px solid #000;
+  box-shadow: 0 0 0 1px #fff, 0 0 0 4px #000;
+  margin: 3px;
+}
+
+.root [data-part="button"]:active {
+  background: #000;
+  color: #fff;
+}

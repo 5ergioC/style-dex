@@ -1,0 +1,75 @@
+/*
+ * View transitions: "Swap layout" (ViewTransitionDecor) toggles data-layout on the sample inside
+ * document.startViewTransition, so the named parts morph to their new place. Without the API the swap is
+ * instant; under reduced motion globals.css removes the animation (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #eceff5;
+  --fg: #1d2030;
+  --muted: #474b5e;
+  --surface: #ffffff;
+  --surface-fg: #1d2030;
+  --accent: #6c63ff;
+  --accent-fg: #ffffff;
+  --border: #d8dcea;
+  --border-w: 1px;
+  --radius: 14px;
+  --radius-btn: 10px;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --shadow: 0 6px 18px rgb(30 30 60 / 0.08);
+  --btn2-fg: #1d2030;
+  --field-bg: #f6f7fb;
+  --focus: #6c63ff;
+}
+
+.root [data-part="card"] {
+  view-transition-name: sdx-vt-card;
+}
+
+.root [data-part="specimen"] {
+  view-transition-name: sdx-vt-specimen;
+}
+
+.root [data-part="field"] {
+  view-transition-name: sdx-vt-field;
+}
+
+.root [data-part="title"] {
+  view-transition-name: sdx-vt-title;
+}
+
+.root [data-part="card"]::before {
+  content: "";
+  display: block;
+  aspect-ratio: 16 / 7;
+  margin: -1.25rem -1.25rem 0.5rem;
+  border-radius: 14px 14px 0 0;
+  background: linear-gradient(135deg, #6c63ff, #3ec1d3);
+}
+
+/* Alternate layout: the card becomes the large detail view, the others line up beside it. */
+.root[data-layout="alt"] [data-part="grid"] {
+  grid-template-columns: 2fr 1fr;
+}
+
+.root[data-layout="alt"] [data-part="card"] {
+  grid-row: span 2;
+  order: 2;
+}
+
+.root[data-layout="alt"] [data-part="card"]::before {
+  aspect-ratio: 16 / 10;
+}
+
+.root[data-layout="alt"] [data-part="title"] {
+  font-size: clamp(1.25rem, 3.5cqi, 2rem);
+}
+
+@container (max-width: 36rem) {
+  .root[data-layout="alt"] [data-part="grid"] {
+    grid-template-columns: 1fr;
+  }
+}

@@ -13,6 +13,18 @@ export type SampleCopy = {
   label: string;
   placeholder: string;
   helper: string;
+  /** Hints and labels used by the interaction samples' decor. */
+  cursorHint: string;
+  magnetHint: string;
+  scrollHint: string;
+  parallaxHint: string;
+  panHint: string;
+  reduced: string;
+  swap: string;
+  scrollyLabel: string;
+  step1: string;
+  step2: string;
+  step3: string;
 };
 
 type Props = {
@@ -35,7 +47,7 @@ export function SampleTemplate({ slug, name, copy, idPrefix = "sample", classNam
   return (
     <div className={[base.frame, className].filter(Boolean).join(" ")} data-sample={slug}>
       <div className={rootClass}>
-        {Decor ? <Decor /> : null}
+        {Decor ? <Decor copy={copy} /> : null}
         <section data-part="hero" aria-label={name}>
           <p data-part="eyebrow">{name}</p>
           <p data-part="title">{copy.heroTitle}</p>

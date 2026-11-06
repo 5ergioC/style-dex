@@ -1,0 +1,33 @@
+/*
+ * Scrollytelling: a scrollable story block (ScrollytellingDecor) after the template: text steps pass a sticky
+ * chart, and the step in view (IntersectionObserver) decides which bar is highlighted. Under reduced motion
+ * the states swap without transitions (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #f7f5f0;
+  --fg: #2b2b2b;
+  --muted: #55524b;
+  --surface: #ffffff;
+  --surface-fg: #2b2b2b;
+  --accent: #d1495b;
+  --accent-fg: #ffffff;
+  --border: #e2ddd3;
+  --border-w: 1px;
+  --radius: 6px;
+  --font: Georgia, "Times New Roman", serif;
+  --font-display: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-fg: #2b2b2b;
+  --field-bg: #ffffff;
+  --focus: #d1495b;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+}
+
+.root [data-part="lead"] {
+  font-size: 1.0625rem;
+}

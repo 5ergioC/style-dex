@@ -1,0 +1,101 @@
+/* Retro Windows (95/98): silver surfaces with light and dark bevels, navy-to-blue title bars, raised buttons, sunken fields, small system font, teal desktop (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #008080;
+  --fg: #000000;
+  --muted: #000000;
+  --surface: #c0c0c0;
+  --surface-fg: #000000;
+  --accent: #c0c0c0;
+  --accent-fg: #000000;
+  --border: transparent;
+  --border-w: 0px;
+  --radius: 0px;
+  --font: "MS Sans Serif", "Microsoft Sans Serif", Tahoma, Geneva, sans-serif;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;
+  --btn2-bg: #c0c0c0;
+  --btn2-fg: #000000;
+  --btn2-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;
+  --field-bg: #ffffff;
+  --field-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff, inset 2px 2px 0 #000, inset -2px -2px 0 #dfdfdf;
+  --focus: #000080;
+  --dur: 0ms;
+}
+
+.root {
+  font-size: 0.9375rem;
+}
+
+/* Every panel is a window with a gradient title bar and a close button. */
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
+  padding: 2.25rem 1rem 1rem;
+  background:
+    linear-gradient(90deg, #000080, #1084d0) 3px 3px / calc(100% - 6px) 1.375rem no-repeat,
+    #c0c0c0;
+  box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #dfdfdf, inset -2px -2px 0 #808080, inset 2px 2px 0 #fff;
+}
+
+.root [data-part="hero"] {
+  justify-self: start;
+  max-width: min(38rem, 80cqi);
+}
+
+.root [data-part="hero"]::after,
+.root [data-part="card"]::after,
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after {
+  content: "×" / "";
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 1rem;
+  height: 0.875rem;
+  display: grid;
+  place-items: center;
+  font: 700 0.75rem/1 Tahoma, sans-serif;
+  background: #c0c0c0;
+  box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080;
+}
+
+/* The eyebrow becomes the hero's title-bar caption. */
+.root [data-part="eyebrow"] {
+  position: absolute;
+  top: 6px;
+  left: 10px;
+  color: #ffffff;
+  font: 700 0.8125rem/1 var(--font);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.25rem, 4cqi, 2rem);
+}
+
+.root [data-part="lead"] {
+  color: #000;
+}
+
+.root [data-part="button"] {
+  border: 0;
+  min-width: 6rem;
+  font-weight: 400;
+}
+
+.root [data-part="button"]:active {
+  box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #fff, inset 2px 2px 0 #808080;
+  transform: none;
+}
+
+.root [data-part="button"]:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -5px;
+}
+
+.root [data-part="input"] {
+  border: 0;
+}

@@ -1,0 +1,48 @@
+/*
+ * Smooth scroll: the sample is its own scroll box and SmoothScrollDecor eases wheel input toward its target
+ * (lerp 0.1). Scroll distance is unchanged, the scrollbar, keys and touch stay native, and at the ends the
+ * wheel passes to the page. Native scrolling under reduced motion (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #f4f1ec;
+  --fg: #1c1c1c;
+  --muted: #4a463f;
+  --surface: #ffffff;
+  --surface-fg: #1c1c1c;
+  --accent: #1c1c1c;
+  --accent-fg: #f4f1ec;
+  --border: #dcd6cc;
+  --border-w: 1px;
+  --radius: 2px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --display-weight: 400;
+  --display-tracking: -0.02em;
+  --btn2-fg: #1c1c1c;
+  --btn2-border: #1c1c1c;
+  --field-bg: #ffffff;
+  --focus: #d95d39;
+}
+
+.root {
+  max-height: 26rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #d95d39 transparent;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2rem, 6cqi, 3.5rem);
+  font-style: italic;
+}
+
+/* Extra reading length so there is something to scroll: decorative text lines, not content. */
+.root::after {
+  content: "";
+  height: 32rem;
+  background: repeating-linear-gradient(transparent 0 1.25rem, #e3ddd2 1.25rem 1.5rem, transparent 1.5rem 2.25rem);
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+}

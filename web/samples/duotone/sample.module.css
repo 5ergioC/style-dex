@@ -1,0 +1,63 @@
+/* Duotone: two flat colours replace a photo's colour, dark in shadows, bright in highlights; poster-like (data: traits, palette, tokens). The "photo" is a CSS gradient scene mapped to the two tones. */
+.root,
+.site {
+  --bg: #1e2a5a;
+  --fg: #ffffff;
+  --muted: #e4e7f5;
+  --surface: #ffffff;
+  --surface-fg: #1e2a5a;
+  --accent: #f0245b;
+  --accent-fg: #ffffff;
+  --border: #ffffff;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.03em;
+  --btn2-fg: #ffffff;
+  --btn2-border: #ffffff;
+  --field-bg: #ffffff;
+  --field-fg: #1e2a5a;
+  --focus: #ffd60a;
+}
+
+/* The duotone image: a sun and hills, rendered only in the two inks. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 48%;
+  height: clamp(10rem, 36cqi, 20rem);
+  background:
+    radial-gradient(circle at 60% 34%, #ff8aa8 0 9%, #f0245b 10% 20%, transparent 21%),
+    radial-gradient(120% 70% at 30% 110%, #1e2a5a 0 50%, transparent 51%),
+    radial-gradient(120% 60% at 80% 120%, #3a2a66 0 50%, transparent 51%),
+    linear-gradient(#f0245b, #9c2a6a 70%, #1e2a5a);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::before {
+    transition: filter 400ms var(--ease);
+  }
+  .root:hover::before {
+    filter: saturate(1.25);
+  }
+}
+
+.root [data-part="hero"] {
+  max-width: min(32rem, 50cqi);
+}
+
+.root [data-part="title"] {
+  text-transform: uppercase;
+  font-size: clamp(2rem, 6.5cqi, 3.75rem);
+  line-height: 0.92;
+}
+
+.root [data-part="card"] {
+  background: #f0245b;
+  color: #ffffff;
+  border-color: #f0245b;
+}

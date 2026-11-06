@@ -99,3 +99,10 @@ export const langAttr = (field: Localized<unknown> | undefined, locale: Locale):
 
 /** Display label for a decade value such as "1920s", from a template like "Década de {decade}". */
 export const decadeLabel = (decade: string, template: string) => template.replace("{decade}", decade.replace(/s$/, ""));
+
+/**
+ * `lang` for a third-party title: its recorded language when that differs from the page's.
+ * A title with no recorded language gets no attribute: it inherits the page language instead of being assumed English.
+ */
+export const titleLang = (lang: string | undefined, locale: Locale): string | undefined =>
+  lang && lang.split("-")[0] !== locale.split("-")[0] ? lang : undefined;

@@ -1,0 +1,100 @@
+/* Pixel art UI: pixel font, stepped notched borders built from square pixels, flat limited palette, no anti-aliased curves, steps() timing (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #212529;
+  --fg: #ffffff;
+  --muted: #d6d9dc;
+  --surface: #ffffff;
+  --surface-fg: #212529;
+  --accent: #209cee;
+  --accent-fg: #ffffff;
+  --border: #ffffff;
+  --border-w: 0px;
+  --radius: 0px;
+  --font: "Press Start 2P", "Lucida Console", "Courier New", monospace;
+  --font-mono: "Press Start 2P", "Lucida Console", monospace;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --btn2-bg: #92cc41;
+  --btn2-fg: #212529;
+  --btn2-border: transparent;
+  --field-bg: #ffffff;
+  --field-fg: #212529;
+  --focus: #f7d51d;
+  --px: 4px;
+}
+
+.root {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  -webkit-font-smoothing: none;
+}
+
+/* Notched pixel border: four box-shadows draw the outline and leave the corners cut. */
+.root [data-part="button"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"],
+.root [data-part="input"] {
+  border: 0;
+  border-radius: 0;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge, #212529),
+    0 var(--px) 0 0 var(--edge, #212529),
+    calc(var(--px) * -1) 0 0 0 var(--edge, #212529),
+    var(--px) 0 0 0 var(--edge, #212529);
+  margin: var(--px);
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  --edge: #ffffff;
+}
+
+.root [data-part="card"] {
+  background: #e76e55;
+  color: #ffffff;
+}
+
+.root [data-part="specimen"] {
+  background: #f7d51d;
+}
+
+.root [data-part="button"] {
+  --edge: #ffffff;
+  font-size: 0.75rem;
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--edge),
+    0 var(--px) 0 0 var(--edge),
+    calc(var(--px) * -1) 0 0 0 var(--edge),
+    var(--px) 0 0 0 var(--edge),
+    inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.3);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.25rem, 4cqi, 2rem);
+  line-height: 1.4;
+  color: #f7d51d;
+  text-shadow: var(--px) var(--px) 0 #e76e55;
+}
+
+.root [data-part="glyphs"] {
+  font-size: 2rem;
+}
+
+.root [data-part="eyebrow"]::after {
+  content: "_";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="eyebrow"]::after {
+    animation: blink 1s steps(1) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

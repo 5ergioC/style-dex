@@ -1,0 +1,61 @@
+/* Masonry: fixed column widths, variable heights, no row lines, even gutters; CSS columns, so the order runs down each column (data: traits, tokens, ratings). */
+.root,
+.site {
+  --bg: #f6f5f2;
+  --fg: #22201c;
+  --muted: #4d4942;
+  --surface: #ffffff;
+  --surface-fg: #22201c;
+  --accent: #22201c;
+  --accent-fg: #f6f5f2;
+  --border: transparent;
+  --border-w: 0px;
+  --radius: 8px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-fg: #22201c;
+  --btn2-border: #c9c3b8;
+  --field-bg: #f6f5f2;
+  --field-border: #d9d4ca;
+  --focus: #b86b54;
+}
+
+.root [data-part="grid"] {
+  display: block;
+  columns: 3 14rem;
+  column-gap: 16px;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  break-inside: avoid;
+  margin-bottom: 16px;
+}
+
+/* Image tiles of mixed aspect ratios, part of the stagger. */
+.root [data-part="card"]::before,
+.root [data-part="field"]::after {
+  content: "";
+  display: block;
+  margin: -1.25rem -1.25rem 0.75rem;
+  border-radius: 8px 8px 0 0;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(160deg, #d9b8a0, #b86b54);
+}
+
+.root [data-part="field"]::after {
+  margin: 0.75rem -1.25rem -1.25rem;
+  border-radius: 0 0 8px 8px;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(160deg, #a9b9c9, #6f8f8a);
+}
+
+.root [data-part="specimen"] {
+  background: #2e3a4a;
+  color: #f6f5f2;
+  --surface-muted: #d5dbe3;
+  padding-block: 2.5rem;
+}

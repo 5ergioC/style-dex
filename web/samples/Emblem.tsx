@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import css from "./emblems.module.css";
+import { ART_BATCH_2, MARK_BATCH_2 } from "./emblem-art";
 import { random } from "./random";
 
 /**
@@ -124,6 +125,7 @@ const ART: Record<string, () => ReactNode> = {
   "memphis-design": () => <MemphisLines />,
   "pop-art": () => <PopBurst />,
   y2k: () => <Sparkles />,
+  ...ART_BATCH_2,
 };
 
 /** Decorative text some emblems carry. Language-neutral marks, not copy. */
@@ -133,6 +135,7 @@ const MARK: Record<string, string> = {
   neubrutalism: "★",
   "cyberpunk-ui": "//04",
   vaporwave: "ｖａｐｏｒ",
+  ...MARK_BATCH_2,
 };
 
 type Props = { slug: string; swatches?: string[]; traits?: string[]; className?: string };

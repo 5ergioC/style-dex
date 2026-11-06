@@ -1,0 +1,72 @@
+/* Material You (M3): tonal palette from one seed (purple), surfaces separated by tone not shadow, large radii, pill buttons and chips, springy motion (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #fef7ff;
+  --fg: #1d1b20;
+  --muted: #49454f;
+  --surface: #f3edf7;
+  --surface-fg: #1d1b20;
+  --accent: #6750a4;
+  --accent-fg: #ffffff;
+  --border: transparent;
+  --border-w: 0px;
+  --radius: 28px;
+  --radius-btn: 9999px;
+  --font: "Google Sans", Roboto, "Segoe UI", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.01em;
+  --btn2-bg: #e8def8;
+  --btn2-fg: #1d192b;
+  --btn2-border: #e8def8;
+  --field-bg: #e7e0ec;
+  --field-border: transparent;
+  --focus: #6750a4;
+  --dur: 350ms;
+  --ease: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.root [data-part="hero"] {
+  max-width: none;
+  padding: clamp(1.25rem, 4cqi, 2rem);
+  border-radius: 28px;
+  background: #eaddff;
+  color: #21005d;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2rem, 6.5cqi, 3.5rem);
+}
+
+.root [data-part="button"] {
+  min-height: 3rem;
+  padding-inline: 1.5rem;
+  font-weight: 500;
+}
+
+.root [data-part="card"] {
+  background: #f3edf7;
+}
+
+.root [data-part="specimen"] {
+  background: #ffd8e4;
+  color: #31111d;
+  border-radius: 28px 28px 28px 8px;
+}
+
+.root [data-part="field"] {
+  background: #e8def8;
+}
+
+.root [data-part="input"] {
+  border-radius: 4px 4px 0 0;
+  border-bottom: 2px solid #6750a4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    border-radius: 14px;
+  }
+  .root [data-part="specimen"]:hover {
+    border-radius: 8px 28px 28px 28px;
+  }
+}

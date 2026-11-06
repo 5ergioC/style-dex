@@ -1,0 +1,107 @@
+/* Collage: cut-out pieces with paper edges and drop shadows, slight rotations, tape, mixed type like cut letters, one focal cut-out (data: traits, palette, tokens). */
+.root,
+.site {
+  --bg: #efe9dc;
+  --fg: #1a1a1a;
+  --muted: #3b352c;
+  --surface: #fffdf7;
+  --surface-fg: #1a1a1a;
+  --accent: #1a1a1a;
+  --accent-fg: #efe9dc;
+  --border: transparent;
+  --border-w: 0px;
+  --radius: 0px;
+  --font: "Courier New", Courier, monospace;
+  --font-display: Georgia, "Times New Roman", serif;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+  --shadow: 2px 4px 8px rgb(0 0 0 / 0.25);
+  --btn2-bg: #e63946;
+  --btn2-fg: #ffffff;
+  --btn2-border: #e63946;
+  --field-bg: #ffffff;
+  --field-border: #1a1a1a;
+  --focus: #2a9d8f;
+}
+
+/* The focal cut-out: a torn "photo". */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 6%;
+  right: 5%;
+  width: clamp(9rem, 34cqi, 18rem);
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(170deg, #8fb3c9, #c8a97e 70%, #6c5640);
+  clip-path: polygon(0 4%, 12% 0, 30% 3%, 52% 0, 76% 4%, 100% 1%, 98% 30%, 100% 62%, 97% 100%, 60% 96%, 34% 100%, 8% 97%, 2% 64%);
+  rotate: 4deg;
+  filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 0.3));
+}
+
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 5%;
+  right: 22%;
+  width: 5rem;
+  height: 1.25rem;
+  background: rgb(255 240 190 / 0.8);
+  rotate: -12deg;
+}
+
+.root [data-part="title"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 60cqi;
+  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
+  line-height: 1.15;
+}
+
+.root [data-part="title"]::first-letter {
+  background: #1a1a1a;
+  color: #efe9dc;
+  padding: 0 0.15em;
+  font-family: Impact, sans-serif;
+}
+
+.root [data-part="lead"] {
+  justify-self: start;
+  background: #fff;
+  padding: 0.5rem 0.75rem;
+  box-shadow: var(--shadow);
+  rotate: -1deg;
+}
+
+.root [data-part="card"] {
+  rotate: -2deg;
+  background: #fffdf7;
+}
+
+.root [data-part="specimen"] {
+  rotate: 1.5deg;
+  background: #d8e9e5;
+}
+
+.root [data-part="field"] {
+  rotate: -1deg;
+  background: linear-gradient(#e9dfc8 1px, transparent 1px) 0 0 / 100% 1.5rem, #fffaf0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    animation: settle 700ms var(--ease) both;
+  }
+}
+
+@keyframes settle {
+  from {
+    rotate: 6deg;
+    translate: 0 -8px;
+    opacity: 0;
+  }
+}

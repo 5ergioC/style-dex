@@ -1,0 +1,78 @@
+/*
+ * Kinetic typography: huge display type, repetition and outline versions of the same word, a looping
+ * marquee and a stretch on hover. Under reduced motion the text is static (data: traits, motion, tokens).
+ */
+.root,
+.site {
+  --bg: #f6d6c8;
+  --fg: #111111;
+  --muted: #2b211c;
+  --surface: #ffffff;
+  --surface-fg: #111111;
+  --accent: #e84a1b;
+  --accent-fg: #ffffff;
+  --border: #111111;
+  --border-w: 2px;
+  --radius: 0px;
+  --radius-btn: 999px;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --btn2-fg: #111111;
+  --field-bg: #ffffff;
+  --focus: #e84a1b;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Marquee of the outlined word behind the hero. Decorative pseudo text, not read out. */
+.root::before {
+  content: "TYPE · TYPE · TYPE · TYPE · TYPE · TYPE · TYPE · TYPE · " / "";
+  position: absolute;
+  z-index: 0;
+  top: 0.5rem;
+  left: 0;
+  white-space: nowrap;
+  font: 400 clamp(4rem, 18cqi, 10rem) / 1 Impact, "Arial Black", sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(17 17 17 / 0.35);
+  pointer-events: none;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(2.5rem, 11cqi, 7rem);
+  line-height: 0.9;
+  text-transform: uppercase;
+  color: #e84a1b;
+  transform-origin: 0 100%;
+  transition: transform 500ms var(--ease), letter-spacing 500ms var(--ease);
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: #111;
+}
+
+.root [data-part="glyphs"] {
+  font-size: 4rem;
+  color: transparent;
+  -webkit-text-stroke: 2px #111;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root::before {
+    animation: marquee 18s linear infinite;
+  }
+  .root [data-part="hero"]:hover [data-part="title"] {
+    transform: scaleY(1.12);
+    letter-spacing: 0.02em;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}

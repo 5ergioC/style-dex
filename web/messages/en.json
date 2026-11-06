@@ -190,7 +190,18 @@
     "specimenBody": "Body text at reading size.",
     "label": "Email",
     "placeholder": "name@example.com",
-    "helper": "Helper text sits below the field."
+    "helper": "Helper text sits below the field.",
+    "cursorHint": "Move the pointer over this sample.",
+    "magnetHint": "Bring the pointer near the buttons.",
+    "scrollHint": "Scroll inside this sample with the mouse wheel.",
+    "parallaxHint": "Scroll the page: the layers move at different speeds.",
+    "panHint": "Drag the empty board to pan it.",
+    "reduced": "Motion is reduced, so this sample stays still.",
+    "swap": "Swap layout",
+    "scrollyLabel": "Story steps (scrollable)",
+    "step1": "Each bar is one year of the story.",
+    "step2": "Here the third year stands out.",
+    "step3": "And the fourth year is the peak."
   },
   "brief": {
     "kinds": "Kinds",
