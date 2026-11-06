@@ -10,7 +10,7 @@ The mark is a fan of three index cards: the same card, restyled. Its geometry ne
 | `favicon.svg` | Same mark with thicker strokes for 16 to 48 px. |
 | `mark-themable.svg` + `skins.css` | The mark driven by CSS variables. Inline it in HTML (an `<img>` cannot be restyled) and add a skin class. |
 | `mark-mono-black.svg`, `mark-mono-white.svg` | One color, transparent cutout. |
-| `lockup.svg` | Mark plus the word "StyleDex". Its text is live text with a system font stack until an open font is outlined. |
+| `lockup.svg` | Mark plus the word "StyleDex", outlined from Archivo Black (no live text). |
 | `png/`, `favicon.ico` | Generated: `python scripts/render-brand.py` (needs Chrome). |
 | `preview.html` | Local check page: serve this folder and open it. |
 
@@ -44,7 +44,7 @@ Variables: `--sx-card`, `--sx-tab`, `--sx-a` (left card), `--sx-b` (right card),
 
 ## Fonts
 
-The lockup text is not outlined yet. Before publishing a lockup, outline an open-licensed font (the plan is Archivo Black, SIL OFL, from google/fonts) so the file does not depend on the viewer's fonts.
+The word "StyleDex" in `lockup.svg` is outlined from Archivo Black (SIL Open Font License 1.1, in `third_party/archivo-black/`), so the file does not depend on any installed font. Rebuild it with `python scripts/build-lockup.py`, then `python scripts/render-brand.py` for the PNGs.
 
 ## License
 

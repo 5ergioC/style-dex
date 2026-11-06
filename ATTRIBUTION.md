@@ -8,6 +8,12 @@ StyleDex was built by Sergio Alejandro Castaño Arcila with Claude (Anthropic). 
 |---|---|---|
 | [UI/UX Pro Max Skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) by Next Level Builder | MIT | Its styles dataset seeded 15 entries in `data/styles/` (names, keywords, effects, use and avoid guidance, tokens, prompts). Those entries keep `provenance.origin = "ui-ux-pro-max"`; the notice is in `third_party/ui-ux-pro-max/LICENSE`. Research has since extended them. |
 
+## Fonts
+
+| Font | License | Use |
+|---|---|---|
+| [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) by The Archivo Black Project Authors | SIL OFL 1.1 (`third_party/archivo-black/OFL.txt`) | The word "StyleDex" in the logo lockup, outlined to vector paths. |
+
 ## Libraries and tools referenced (linked, no code copied)
 
 Listed from the `tech.libraries` field of each style; licenses are as recorded when the entry was researched. Re-check a license before relying on it.
