@@ -2,7 +2,7 @@
 
 A catalog of web design styles, each with its specific name, what defines it, where it came from, real examples, and a brief you can hand to an AI agent. Browse, compare and pick a style, instead of describing it from scratch.
 
-> Status: work in progress, private repository.
+> Status: early version. 67 styles, all still drafts awaiting review. The site is a static Next.js app in `web/`.
 
 ## What is in the repo
 
@@ -12,6 +12,7 @@ A catalog of web design styles, each with its specific name, what defines it, wh
 | `schema/` | The data contract (`style.schema.ts` is the source; `style.schema.json` is generated) |
 | `research/` | Notes, sources and the census behind the data |
 | `web/` | The Next.js site |
+| `brand/` | The StyleDex logo: SVGs, themable skins, favicon and PNGs |
 | `briefs/` | Instructions for the research and build chats |
 | `docs/decisions.md` | What was decided and why |
 
