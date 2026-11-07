@@ -171,12 +171,22 @@
     "inferred": "deducido"
   },
   "footer": {
-    "credit": "Hecho por Sergio Alejandro Castaño Arcila con Claude (Anthropic).",
-    "license": "Código MIT. Texto y datos CC BY 4.0. Datos semilla de UI/UX Pro Max (MIT).",
-    "machine": "Para agentes",
+    "tagline": "Un catálogo de estilos de diseño web con nombre, para personas y agentes.",
+    "label": "Pie del sitio",
+    "explore": "Explorar",
+    "project": "Proyecto",
+    "agents": "Para agentes",
+    "about": "Acerca de y créditos",
+    "contribute": "Contribuir",
     "source": "Código fuente",
+    "report": "Reportar un problema",
+    "licenses": "Licencias",
     "llms": "llms.txt",
-    "json": "styles.json"
+    "json": "styles.json",
+    "markdown": "Markdown por estilo",
+    "copyright": "© 2026 Sergio Alejandro Castaño Arcila",
+    "licenseLine": "Código MIT · Contenido CC BY 4.0",
+    "thirdParty": "Los ejemplos enlazan a sitios de terceros; las marcas pertenecen a sus dueños."
   },
   "root": {
     "choose": "Elige un idioma"
@@ -237,5 +247,31 @@
     "draft": "borrador",
     "description": "Un catálogo de estilos de diseño web con nombres precisos, rasgos, prompts, tokens y ejemplos reales.",
     "otherLanguages": "Otros idiomas"
+  },
+  "about": {
+    "title": "Acerca de y créditos",
+    "lead": "Qué es StyleDex, cómo se hizo, de dónde salen sus datos y cómo puedes ayudar.",
+    "toc": "En esta página",
+    "whatTitle": "Qué es StyleDex",
+    "what": "StyleDex es un catálogo de estilos de diseño web con nombres precisos, como neubrutalismo, glassmorphism, Bauhaus o scrollytelling: {count} por ahora. Cada entrada explica qué define al estilo, de dónde viene, cuándo usarlo y cuándo no, incluye una muestra en vivo construida a partir de esa descripción, enlaza ejemplos reales y te da un brief para pasarle a un agente de IA. La meta es un vocabulario común: decir el nombre exacto de un aspecto en lugar de describirlo desde cero.",
+    "builtTitle": "Cómo se construyó",
+    "built": "StyleDex es de código abierto. Lo hizo Sergio Alejandro Castaño Arcila con la asistencia de Claude, de Anthropic, que ayudó a investigar las entradas y a escribir el sitio. El sitio es una exportación estática de Next.js, sin backend, sin analítica y sin cookies. Lo único que se guarda en tu navegador es tu tema y el estilo que estás probando, y nunca sale de él.",
+    "dataTitle": "De dónde salen los datos",
+    "data": "Quince entradas partieron del conjunto de datos UI/UX Pro Max, con licencia MIT, y luego se ampliaron. El resto viene de investigar libros, colecciones de museos, textos de diseño, documentación y sitios en funcionamiento. Cada entrada lista sus fuentes y ejemplos reales. No se inventa nada: afirmaciones, fechas y ejemplos deben poder comprobarse, y lo que no es seguro se marca como tal.",
+    "reviewTitle": "Cómo se revisan las entradas",
+    "review": "Toda entrada empieza como borrador. Un borrador es útil pero aún no está comprobado: puede tener detalles incompletos y su texto en español es una primera versión. Una entrada pasa a verificada solo cuando tiene al menos un ejemplo real con la fecha en que se comprobó su enlace, al menos una fuente, nombre y resumen en español, y una revisión humana del texto en inglés y en español. Ahora mismo hay {verified} de {count} entradas verificadas.",
+    "licensesTitle": "Fuentes y licencias",
+    "licenses": "El código se publica con licencia MIT, y el texto y los datos originales con CC BY 4.0. Las entradas que partieron de UI/UX Pro Max conservan su aviso MIT. Los ejemplos se enlazan, nunca se copian: sus imágenes, código y marcas pertenecen a sus dueños, y cada ejemplo registra la licencia de lo que muestra. Cada tercero del que depende el proyecto aparece en el archivo de atribuciones.",
+    "attribution": "Leer ATTRIBUTION.md",
+    "license": "Leer la licencia MIT",
+    "agentsTitle": "Para agentes",
+    "agents": "Todo el catálogo está disponible en archivos que un agente puede leer: llms.txt describe el sitio, styles.json tiene todas las entradas y cada estilo tiene su propio brief en Markdown. Por ejemplo:",
+    "contributeTitle": "Cómo contribuir",
+    "contribute": "Se aceptan pull requests con estilos nuevos, correcciones, ejemplos y traducciones. Copia una entrada de data/styles, completa solo lo que puedas respaldar con fuentes reales, ejecuta npm run validate y abre un pull request. Las entradas nuevas empiezan como borrador. El código que aportes se publica con licencia MIT, y el texto y los datos con CC BY 4.0.",
+    "contributing": "Leer CONTRIBUTING.md",
+    "reportTitle": "Cómo reportar un problema",
+    "report": "¿Encontraste un dato equivocado, un enlace roto, un crédito que falta o un error? Abre un issue en GitHub con la dirección de la página y lo que esperabas ver. Si se trata de un crédito o una licencia, indica de qué obra se trata y se corregirá o se quitará.",
+    "issue": "Abrir un issue en GitHub",
+    "repo": "Ver el código en GitHub"
   }
 }

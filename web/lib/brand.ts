@@ -7,16 +7,18 @@ import { SITE_URL } from "./brief";
 /** Brand assets live in ../brand (owned by main); web/public holds copies of the icon files. */
 const BRAND_DIR = path.join(process.cwd(), "..", "brand");
 
-let cachedMark: string | null = null;
+const cachedMarks = new Map<boolean, string>();
 
 /**
  * The themable mark (brand/mark-themable.svg) prepared for inline use as decoration inside a labelled link:
  * its own title and role are dropped (the link carries the accessible name) and its fixed size is removed
  * so `--sx-size` from brand/skins.css sizes it. The pattern and filter ids (sx-dots, sx-rough) stay as they
- * are because skins.css refers to them, so render one inline mark per page.
+ * are because skins.css refers to them: render one full mark per page and pass { defs: false } for any
+ * other copy, whose url(#sx-dots) and url(#sx-rough) then resolve to the first copy's definitions.
  */
-export function brandMark(): string {
-  if (cachedMark) return cachedMark;
+export function brandMark({ defs = true }: { defs?: boolean } = {}): string {
+  const cached = cachedMarks.get(defs);
+  if (cached) return cached;
   const raw = fs.readFileSync(path.join(BRAND_DIR, "mark-themable.svg"), "utf8");
   // Only the root <svg> tag loses its size and naming attributes; the shapes keep their own width and height.
   const svg = raw
@@ -26,8 +28,9 @@ export function brandMark(): string {
       tag.replace(/\s(role|aria-labelledby|width|height)="[^"]*"/g, "").replace("<svg ", '<svg aria-hidden="true" focusable="false" '),
     );
   if (!svg.includes('class="sx-mark"')) throw new Error("brand/mark-themable.svg must keep class=\"sx-mark\"");
-  cachedMark = svg.trim();
-  return cachedMark;
+  const result = (defs ? svg : svg.replace(/<defs>[\s\S]*?<\/defs>\s*/, "")).trim();
+  cachedMarks.set(defs, result);
+  return result;
 }
 
 /** Icons copied from brand/ into web/public. */
