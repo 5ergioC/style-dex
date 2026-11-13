@@ -96,6 +96,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Vegetable Salad", photo by Hermes Rivera | [StockSnap, found through Openverse](https://stocksnap.io/photo/vegetable-salad-20SEYTHOU6) | CC0 1.0 | `card-based-layout` |
 | "Strawberries Fruits", photo by Igor Trepeshchenok | [StockSnap, found through Openverse](https://stocksnap.io/photo/strawberries-fruits-RTRCZHW8HI) | CC0 1.0 | `card-based-layout` |
 | "Family Breakfast", photo by Direct Media | [StockSnap, found through Openverse](https://stocksnap.io/photo/family-breakfast-ERWVLD9KER) | CC0 1.0 | `card-based-layout` |
+| "Lake Mountains", photo by Elliott Chau | [StockSnap, found through Openverse](https://stocksnap.io/photo/lake-mountains-VZBJUVPO25) | CC0 1.0 | `fluent-design` |
 
 ## Sources cited in entries
 

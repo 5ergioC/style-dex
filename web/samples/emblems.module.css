@@ -1106,48 +1106,6 @@
   box-shadow: -6cqi -3cqi 0 -0.6cqi rgb(255 90 54 / 0.5), -12cqi -5cqi 0 -1cqi rgb(255 90 54 / 0.25);
 }
 
-/* ---------- Fluent: an acrylic flyout over a blurred wallpaper, with an accent toggle ---------- */
-.fluent-design {
-  background:
-    radial-gradient(60% 80% at 15% 20%, #6aa6e8, transparent 70%),
-    radial-gradient(60% 80% at 90% 90%, #7d5cc9, transparent 70%),
-    #dfe7f2;
-}
-.fluent-design > i:nth-child(1) {
-  display: block;
-  left: 14cqi;
-  top: 10cqi;
-  width: 66cqi;
-  height: 42cqi;
-  border-radius: 2.4cqi;
-  background: rgb(252 252 252 / 0.72);
-  backdrop-filter: blur(4cqi) saturate(130%);
-  -webkit-backdrop-filter: blur(4cqi) saturate(130%);
-  border: 1px solid rgb(255 255 255 / 0.8);
-  box-shadow: 0 2cqi 5cqi rgb(0 0 0 / 0.18);
-}
-.fluent-design > i:nth-child(2) {
-  display: block;
-  z-index: 2;
-  left: 20cqi;
-  top: 17cqi;
-  width: 30cqi;
-  height: 3cqi;
-  border-radius: 1cqi;
-  background: #242424;
-  box-shadow: 0 6cqi 0 -0.4cqi #616161, 0 11cqi 0 -0.4cqi #9a9a9a;
-}
-.fluent-design > i:nth-child(3) {
-  display: block;
-  z-index: 2;
-  right: 26cqi;
-  bottom: 13cqi;
-  width: 14cqi;
-  height: 7cqi;
-  border-radius: 9cqi;
-  background: radial-gradient(circle at 75% 50%, #fff 0 1.8cqi, transparent 2cqi), #0f6cbd;
-}
-
 /* ---------- Frutiger Aero: sky, glossy grass hill, a water bubble ---------- */
 .frutiger-aero {
   background: linear-gradient(#2fa4e7, #7fd3f7 65%, #e8f8ff);
