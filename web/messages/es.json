@@ -88,6 +88,12 @@
     "empty": "Ningún estilo coincide con estos filtros.",
     "noTags": "Aún no hay etiquetas"
   },
+  "home": {
+    "title": "Ponle nombre al estilo. Pásale el brief a tu agente.",
+    "lead": "{n} estilos de diseño web con nombre, cada uno con muestra en vivo, ejemplos reales y un brief que tu agente de IA puede leer.",
+    "browse": "Ver los estilos",
+    "fanLabel": "Tres estilos del catálogo"
+  },
   "style": {
     "back": "Todos los estilos",
     "summary": "Resumen",

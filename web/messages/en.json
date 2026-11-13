@@ -88,6 +88,12 @@
     "empty": "No style matches these filters.",
     "noTags": "No tags recorded yet"
   },
+  "home": {
+    "title": "Name the look. Hand your agent the brief.",
+    "lead": "{n} named web design styles, each with a live sample, real examples and a brief your AI agent can read.",
+    "browse": "Browse the styles",
+    "fanLabel": "Three styles from the catalog"
+  },
   "style": {
     "back": "All styles",
     "summary": "Summary",
