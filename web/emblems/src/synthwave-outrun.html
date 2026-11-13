@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>synthwave-outrun emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #12061f; font-family: "Segoe UI", system-ui, sans-serif; color: #fff; }
+  .sky { position: absolute; inset: 0 0 230px; background: linear-gradient(#0d0419 0%, #2b1055 62%, #7a1f6e 100%); }
+  .stars { position: absolute; inset: 0 0 260px; background-image: radial-gradient(1px 1px at 12% 20%, #fff, transparent), radial-gradient(1px 1px at 28% 8%, #fff8, transparent), radial-gradient(1.5px 1.5px at 44% 26%, #fff, transparent), radial-gradient(1px 1px at 63% 12%, #fffa, transparent), radial-gradient(1px 1px at 81% 30%, #fff, transparent), radial-gradient(1px 1px at 92% 9%, #fff9, transparent), radial-gradient(1px 1px at 6% 40%, #fff8, transparent), radial-gradient(1px 1px at 55% 40%, #fff7, transparent); }
+  .sun {
+    position: absolute; left: 50%; top: 150px; width: 300px; height: 300px; translate: -50% 0; border-radius: 50%;
+    background: linear-gradient(#ffe55c 10%, #ff9a2e 45%, #ff2a6d 80%);
+    -webkit-mask: linear-gradient(#000 0 24%, transparent 24% 26%, #000 26% 32%, transparent 32% 35%, #000 35% 40%, transparent 40% 44%, #000 44% 48%, transparent 48% 53%, #000 53%);
+    mask: linear-gradient(#000 0 24%, transparent 24% 26%, #000 26% 32%, transparent 32% 35%, #000 35% 40%, transparent 40% 44%, #000 44% 48%, transparent 48% 53%, #000 53%);
+    filter: drop-shadow(0 0 40px #ff2a6d) drop-shadow(0 0 90px #ff6c11aa);
+  }
+  .hills { position: absolute; left: 0; right: 0; top: 270px; height: 110px; }
+  .floor {
+    position: absolute; left: -50%; right: -50%; bottom: -40px; height: 330px;
+    background:
+      linear-gradient(#ff2a6d 2px, transparent 2px) 0 0 / 100% 36px,
+      linear-gradient(90deg, #ff2a6d 2px, transparent 2px) 50% 0 / 60px 100%,
+      linear-gradient(#1a0b2e, #2a0d3d);
+    transform: perspective(300px) rotateX(62deg);
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 0 6px #ff2a6d);
+  }
+  .horizon { position: absolute; left: 0; right: 0; top: 368px; height: 3px; background: #ff7ab0; box-shadow: 0 0 18px 4px #ff2a6d; }
+  .fade { position: absolute; left: 0; right: 0; top: 370px; height: 60px; background: linear-gradient(#ff2a6d55, transparent); }
+  h1 {
+    position: absolute; left: 0; right: 0; top: 78px; text-align: center;
+    font: italic 900 108px/1 "Arial Black", Impact, sans-serif; letter-spacing: 0.02em;
+    background: linear-gradient(#bfe9ff 0%, #ffffff 38%, #2b2d5e 49%, #ff9ad5 54%, #fff3fb 78%, #ff2a6d 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    -webkit-text-stroke: 1.5px #ffd1ea;
+    filter: drop-shadow(0 0 10px #ff2a6dcc) drop-shadow(0 4px 0 #2b1055);
+  }
+  .script {
+    position: absolute; left: 0; right: 0; top: 196px; text-align: center;
+    font: italic 700 44px/1 "Segoe Script", "Brush Script MT", cursive; color: #05d9e8;
+    text-shadow: 0 0 8px #05d9e8, 0 0 22px #05d9e8; rotate: -5deg;
+  }
+  nav { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 22px 36px; font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; }
+  nav span { color: #05d9e8; text-shadow: 0 0 8px #05d9e8; }
+  .cta { position: absolute; left: 50%; bottom: 46px; translate: -50% 0; padding: 12px 30px; border: 2px solid #05d9e8; color: #e8fdff; font-size: 15px; letter-spacing: 0.2em; text-transform: uppercase; box-shadow: 0 0 14px #05d9e8, inset 0 0 14px #05d9e866; background: #0d041999; }
+  .scan { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.22) 2px 3px); }
+  .vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55)); }
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="stars"></div>
+  <div class="sun"></div>
+  <svg class="hills" viewBox="0 0 960 110" preserveAspectRatio="none">
+    <polygon points="0,110 0,70 90,30 170,78 260,20 340,74 400,110" fill="#1a0b2e" stroke="#05d9e8" stroke-width="2" style="filter: drop-shadow(0 0 6px #05d9e8)" />
+    <polygon points="560,110 620,60 700,14 780,66 860,32 960,70 960,110" fill="#1a0b2e" stroke="#05d9e8" stroke-width="2" style="filter: drop-shadow(0 0 6px #05d9e8)" />
+  </svg>
+  <div class="floor"></div>
+  <div class="horizon"></div>
+  <div class="fade"></div>
+  <nav><span>Night Drive</span><span>Tour · Music · Merch</span></nav>
+  <h1>OUTRUN</h1>
+  <div class="script">Night Drive</div>
+  <a class="cta">Tickets</a>
+  <div class="scan"></div>
+  <div class="vignette"></div>
+</body>
+</html>

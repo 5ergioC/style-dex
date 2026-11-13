@@ -217,7 +217,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
   "pixel-art-ui": () => <PixelSprites />,
   "particle-effects": () => <Particles />,
   psychedelic: () => <Psychedelic />,
-  "synthwave-outrun": () => <Synthwave />,
   scrollytelling: () => <Scrolly />,
   "kinetic-typography": () => <Kinetic />,
   "ascii-rendering": () => <AsciiArt />,

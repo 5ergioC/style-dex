@@ -111,7 +111,6 @@ const MARK: Record<string, string> = {
   "minimalism-swiss": "01",
   neubrutalism: "★",
   "cyberpunk-ui": "//04",
-  "synthwave-outrun": "OUTRUN",
   ...MARK_BATCH_2,
 };
 
@@ -121,7 +120,7 @@ type Props = { slug: string; swatches?: string[]; traits?: string[]; className?:
  * Styles whose emblem is a rendered mini page (web/emblems/src/<slug>.html, rendered to
  * public/emblems/<slug>.webp by scripts/render-emblems.mjs). The render replaces the CSS/SVG drawing.
  */
-const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling", "webgl-3d-scene", "liquid-metal"]);
+const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling", "webgl-3d-scene", "liquid-metal", "synthwave-outrun"]);
 
 export function Emblem({ slug, swatches = [], traits = [], className }: Props) {
   if (RENDERED.has(slug)) {
