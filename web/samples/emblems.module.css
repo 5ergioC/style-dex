@@ -1712,49 +1712,6 @@
   background: #c4552d;
 }
 
-/* ---------- View transitions: a thumbnail morphing into its detail view ---------- */
-.view-transitions {
-  background: #eceff5;
-}
-.view-transitions > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 30cqi;
-  width: 18cqi;
-  height: 14cqi;
-  border-radius: 1.6cqi;
-  background: linear-gradient(135deg, #6c63ff, #3ec1d3);
-}
-.view-transitions > i:nth-child(2) {
-  display: block;
-  left: 24cqi;
-  top: 18cqi;
-  width: 34cqi;
-  height: 26cqi;
-  border-radius: 2cqi;
-  border: 0.5cqi dashed #6c63ff;
-  opacity: 0.6;
-}
-.view-transitions > i:nth-child(3) {
-  display: block;
-  right: 6cqi;
-  top: 6cqi;
-  width: 46cqi;
-  height: 38cqi;
-  border-radius: 2.4cqi;
-  background: linear-gradient(135deg, #6c63ff, #3ec1d3) 0 0 / 100% 60% no-repeat, #fff;
-  box-shadow: 0 2cqi 5cqi rgb(30 30 60 / 0.18);
-}
-.view-transitions > i:nth-child(4) {
-  display: block;
-  right: 12cqi;
-  top: 30cqi;
-  width: 28cqi;
-  height: 2.6cqi;
-  background: #2a2d3a;
-  box-shadow: 0 5cqi 0 -0.4cqi #9aa0b0;
-}
-
 /* ---------- Web 1.0 / GeoCities: starfield tile, marquee bar, under-construction stripes ---------- */
 .web-1-0-geocities {
 }

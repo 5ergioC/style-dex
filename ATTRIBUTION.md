@@ -86,6 +86,9 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Ocean Waves", photo by JJ Skys the Limit | [StockSnap, found through Openverse](https://stocksnap.io/photo/ocean-waves-KGRO3GY1DL) | CC0 1.0 | `scroll-driven-animation` |
 | "Skylight Building", photo by Liam Andrew | [StockSnap, found through Openverse](https://stocksnap.io/photo/skylight-building-52E91D0C67) | CC0 1.0 | `smooth-scroll` |
 | "Brickwall Building", photo by Tony Diaz | [StockSnap, found through Openverse](https://stocksnap.io/photo/brickwall-building-UVSNXMW1SY) | CC0 1.0 | `smooth-scroll` |
+| Factory of Olivier de Sorra, Vase, ca. 1885 | [The Metropolitan Museum of Art, 208035](https://www.metmuseum.org/art/collection/search/208035) | Public domain (Open Access, CC0) | `view-transitions` |
+| Haviland & Co., Vase with rooster, ca. 1884 | [The Metropolitan Museum of Art, 239358](https://www.metmuseum.org/art/collection/search/239358) | Public domain (Open Access, CC0) | `view-transitions` |
+| Georges Hoentschel, Vase, ca. 1890-1900 | [The Metropolitan Museum of Art, 238560](https://www.metmuseum.org/art/collection/search/238560) | Public domain (Open Access, CC0) | `view-transitions` |
 
 ## Sources cited in entries
 
