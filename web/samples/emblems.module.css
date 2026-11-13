@@ -418,54 +418,6 @@
 .psychedelic { background: #2a0f3d; }
 .scrollytelling { background: #f7f5f0; }
 
-/* ---------- Anti-design: clashing boxes, rotated, default type, a scribbled mark ---------- */
-.anti-design {
-}
-.anti-design::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, #c6ff00 0 6cqi, #ff8fab 6cqi 12cqi);
-}
-.anti-design > i:nth-child(1) {
-  display: block;
-  left: 6cqi;
-  top: 10cqi;
-  width: 50cqi;
-  height: 28cqi;
-  background: #ff1f1f;
-  border: 0.8cqi solid #000;
-  rotate: -4deg;
-}
-.anti-design > i:nth-child(2) {
-  display: block;
-  right: 8cqi;
-  bottom: 6cqi;
-  width: 44cqi;
-  height: 24cqi;
-  background: #00a3a3;
-  border: 0.8cqi dashed #fff;
-  rotate: 6deg;
-}
-.anti-design > i:nth-child(3) {
-  display: block;
-  left: 40cqi;
-  top: 30cqi;
-  width: 22cqi;
-  height: 4cqi;
-  background: #0000ee;
-  rotate: 20deg;
-}
-.anti-design > b {
-  z-index: 4;
-  left: 9cqi;
-  top: 15cqi;
-  font: italic 400 13cqi/1 "Comic Sans MS", "Times New Roman", serif;
-  color: #fff;
-  text-decoration: underline wavy #c6ff00;
-  rotate: -4deg;
-}
-
 /* ---------- Broken grid: column lines with blocks breaking out of them ---------- */
 .broken-grid-layout {
   background:
