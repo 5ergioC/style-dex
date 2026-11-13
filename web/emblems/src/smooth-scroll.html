@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>smooth-scroll emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #121212; font-family: "Segoe UI", system-ui, sans-serif; color: #efece6; }
+  nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 24px 40px; font-size: 14px; }
+  nav div { display: flex; gap: 24px; color: #a8a49c; }
+  /* The page is gliding: everything leans with the scroll velocity and smears a little along it */
+  .glide { position: absolute; inset: 0; transform: skewY(-3.5deg) translateY(-30px); transform-origin: 0 50%; }
+  h1 { position: absolute; left: 40px; top: 120px; font-size: 118px; line-height: 0.88; font-weight: 700; letter-spacing: -0.055em; }
+  h1 em { font-style: italic; font-weight: 300; }
+  .trail { position: absolute; left: 40px; top: 128px; font-size: 118px; line-height: 0.88; font-weight: 700; letter-spacing: -0.055em; opacity: 0.25; filter: url(#vblur); }
+  .tile { position: absolute; overflow: hidden; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; }
+  .a { right: 60px; top: 150px; width: 300px; height: 210px; }
+  .b { left: 330px; top: 440px; width: 340px; height: 230px; filter: url(#vblur2); }
+  .label { position: absolute; font-size: 13px; color: #a8a49c; }
+  .la { right: 60px; top: 368px; width: 300px; display: flex; justify-content: space-between; }
+  .lb { left: 690px; top: 460px; line-height: 1.5; }
+  .bar { position: absolute; z-index: 6; right: 6px; top: 6px; bottom: 6px; width: 4px; border-radius: 2px; background: rgb(255 255 255 / 0.1); }
+  .bar i { position: absolute; left: 0; right: 0; top: 230px; height: 70px; border-radius: 2px; background: rgb(255 255 255 / 0.6); }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="vblur"><feGaussianBlur stdDeviation="0 6" /></filter>
+    <filter id="vblur2"><feGaussianBlur stdDeviation="0 1.1" /></filter>
+  </svg>
+  <nav><span>Mara Lindqvist</span><div><span>Work</span><span>About</span><span>Contact</span></div></nav>
+  <div class="glide">
+    <div class="trail">Built<br><em>spaces</em></div>
+    <h1>Built<br><em>spaces</em></h1>
+    <div class="tile a"><img src="img/skylight-building-stocksnap-52E91D0C67.jpg" alt=""></div>
+    <div class="label la"><span>Courtyard housing</span><span>2024</span></div>
+    <div class="tile b"><img src="img/brickwall-building-stocksnap-UVSNXMW1SY.jpg" alt=""></div>
+    <div class="label lb">Brick studies<br>2023</div>
+  </div>
+  <div class="bar"><i></i></div>
+</body>
+</html>

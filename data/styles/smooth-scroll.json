@@ -169,6 +169,28 @@
         "en": "Creation date and MIT license read from the GitHub API on 2026-11-05.",
         "es": "Fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
       }
+    },
+    {
+      "title": "\"Skylight Building\", photo by Liam Andrew (StockSnap)",
+      "url": "https://stocksnap.io/photo/skylight-building-52E91D0C67",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "\"Brickwall Building\", photo by Tony Diaz (StockSnap)",
+      "url": "https://stocksnap.io/photo/brickwall-building-UVSNXMW1SY",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {

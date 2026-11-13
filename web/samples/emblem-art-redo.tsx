@@ -124,5 +124,4 @@ function SmoothGlide() {
 }
 
 export const ART_REDO: Record<string, () => ReactNode> = {
-  "smooth-scroll": () => <SmoothGlide />,
 };
