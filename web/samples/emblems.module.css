@@ -706,58 +706,6 @@
 .masonry-layout > i:nth-child(5) { left: 52cqi; top: 4cqi; height: 40cqi; background: #b86b54; }
 .masonry-layout > i:nth-child(6) { left: 52cqi; top: 46cqi; height: 20cqi; background: #a9b9c9; box-shadow: 23cqi -42cqi 0 #c7c0b5, 23cqi -18cqi 0 #7d6a8c; }
 
-/* ---------- Material You: tonal purple surfaces, pill chips, a squircle FAB ---------- */
-.material-you {
-  background: #fef7ff;
-}
-.material-you > i:nth-child(1) {
-  display: block;
-  left: 6cqi;
-  top: 8cqi;
-  width: 54cqi;
-  height: 32cqi;
-  border-radius: 6cqi;
-  background: #eaddff;
-}
-.material-you > i:nth-child(2) {
-  display: block;
-  left: 12cqi;
-  top: 30cqi;
-  width: 24cqi;
-  height: 7cqi;
-  border-radius: 99cqi;
-  background: #6750a4;
-}
-.material-you > i:nth-child(3) {
-  display: block;
-  left: 6cqi;
-  bottom: 8cqi;
-  width: 20cqi;
-  height: 8cqi;
-  border-radius: 99cqi;
-  border: 0.5cqi solid #79747e;
-  box-shadow: 24cqi 0 0 -0.5cqi #e8def8;
-}
-.material-you > i:nth-child(4) {
-  display: block;
-  right: 8cqi;
-  top: 10cqi;
-  width: 22cqi;
-  height: 22cqi;
-  border-radius: 35%;
-  background: #625b71;
-  box-shadow: 0 -6cqi 0 -4cqi #ffd8e4;
-}
-.material-you > i:nth-child(5) {
-  display: block;
-  right: 8cqi;
-  bottom: 6cqi;
-  width: 18cqi;
-  height: 18cqi;
-  border-radius: 30%;
-  background: #ffd8e4;
-}
-
 /* ---------- Maximalism: patterns on patterns, stickers, a loud word ---------- */
 .maximalism-web {
 }
