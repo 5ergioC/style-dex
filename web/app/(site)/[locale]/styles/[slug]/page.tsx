@@ -289,7 +289,7 @@ export default async function StylePage({ params }: Params) {
             <dl className="dl">
               {style.related.length ? (
                 <>
-                  <dt>{m.style.related}</dt>
+                  <dt>{m.style.seeAlso}</dt>
                   <dd>
                     {style.related.map((s, i) => (
                       <span key={s}>
