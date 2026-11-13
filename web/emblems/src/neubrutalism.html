@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>neubrutalism emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { background: #f4f4f0; font-family: "Segoe UI", Arial, sans-serif; color: #000; }
+  .b { border: 3px solid #000; box-shadow: 5px 5px 0 #000; }
+  nav { margin: 22px 32px 0; padding: 12px 18px; background: #fff; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+  nav b { font: 900 22px "Arial Black", sans-serif; }
+  nav div { display: flex; gap: 22px; align-items: center; }
+  nav .cta { padding: 7px 14px; background: #ffc900; }
+  main { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; padding: 32px; }
+  h1 { font: 900 52px/1.1 "Arial Black", sans-serif; letter-spacing: -0.02em; }
+  h1 mark { background: #ff90e8; padding: 0 8px; }
+  .lede { margin-top: 18px; font-size: 18px; line-height: 1.45; max-width: 440px; }
+  .row { display: flex; gap: 18px; margin-top: 26px; }
+  .btn { padding: 14px 22px; font-weight: 800; font-size: 16px; background: #ffc900; }
+  .btn.alt { background: #fff; }
+  .btn.pressed { translate: 5px 5px; box-shadow: none; }
+  .stack { display: grid; gap: 18px; align-content: start; }
+  .card { background: #fff; padding: 18px 20px; }
+  .card h3 { font-size: 19px; font-weight: 800; }
+  .card p { margin-top: 6px; font-size: 15px; line-height: 1.4; }
+  .card.pink { background: #ff90e8; }
+  .card.red { background: #dc341e; color: #fff; }
+  .badge { display: inline-block; margin-bottom: 8px; padding: 2px 8px; border: 2px solid #000; font: 700 12px "Consolas", monospace; background: #fff; color: #000; }
+  .input { display: flex; margin-top: 12px; }
+  .input span { flex: 1; padding: 11px 14px; border: 3px solid #000; background: #fff; font-size: 15px; color: #555; }
+  .input b { padding: 11px 16px; border: 3px solid #000; border-left: 0; background: #000; color: #fff; font-size: 15px; }
+</style>
+</head>
+<body>
+  <nav class="b"><b>Shelfmade</b><div><span>Pricing</span><span>Creators</span><span class="cta b">Start selling</span></div></nav>
+  <main>
+    <div>
+      <h1>Sell what you <mark>make</mark>, keep what you earn</h1>
+      <p class="lede">Ebooks, presets, courses and fonts. One page, one link, paid out every Friday.</p>
+      <div class="row"><span class="btn b pressed">Start selling</span><span class="btn alt b">See examples</span></div>
+    </div>
+    <div class="stack">
+      <div class="card pink b"><span class="badge">NEW</span><h3>Pay what you want</h3><p>Let fans choose the price above your minimum.</p></div>
+      <div class="card b"><h3>Get the weekly tips</h3><div class="input"><span>you@studio.com</span><b>Join</b></div></div>
+      <div class="card red b"><h3>0% fee on your first $1,000</h3></div>
+    </div>
+  </main>
+</body>
+</html>

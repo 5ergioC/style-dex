@@ -505,51 +505,6 @@
     0 3cqi 6cqi rgb(60 50 120 / 0.2);
 }
 
-/* ---------- Neubrutalism: a yellow card with thick outline, hard shadow and a sticker ---------- */
-.neubrutalism {
-  background: #f4f4f0;
-}
-.neubrutalism > i:nth-child(1) {
-  display: block;
-  left: 10cqi;
-  top: 12cqi;
-  width: 58cqi;
-  height: 34cqi;
-  background: #ffc900;
-  border: 1cqi solid #000;
-  border-radius: 2.4cqi;
-  box-shadow: 2.4cqi 2.4cqi 0 #000;
-}
-.neubrutalism > i:nth-child(2) {
-  display: block;
-  left: 16cqi;
-  top: 20cqi;
-  width: 34cqi;
-  height: 4cqi;
-  background: #000;
-  box-shadow: 0 8cqi 0 -0.6cqi #000;
-}
-.neubrutalism > i:nth-child(3) {
-  display: block;
-  z-index: 2;
-  right: 10cqi;
-  bottom: 8cqi;
-  width: 24cqi;
-  height: 24cqi;
-  border-radius: 50%;
-  background: #ff90e8;
-  border: 1cqi solid #000;
-  box-shadow: 1.6cqi 1.6cqi 0 #000;
-  rotate: 12deg;
-}
-.neubrutalism > b {
-  right: 15.5cqi;
-  bottom: 13.5cqi;
-  font-size: 12cqi;
-  color: #000;
-  rotate: 12deg;
-}
-
 /* ---------- Neumorphism: an extruded knob and a pressed-in track of the same color ---------- */
 .neumorphism {
   background: #e0e5ec;
