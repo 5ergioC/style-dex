@@ -1187,31 +1187,6 @@
   box-shadow: -6cqi -3cqi 0 -0.6cqi rgb(255 90 54 / 0.5), -12cqi -5cqi 0 -1cqi rgb(255 90 54 / 0.25);
 }
 
-/* ---------- Duotone: a "photo" reduced to two inks, shadows navy, highlights pink ---------- */
-.duotone {
-  background: linear-gradient(180deg, #f0245b 0%, #f0245b 40%, #c2205a 60%, #1e2a5a 100%);
-}
-.duotone > i:nth-child(1) {
-  display: block;
-  left: 50%;
-  top: 14cqi;
-  width: 26cqi;
-  height: 26cqi;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #ff7aa0, #f0245b 60%, #7a2360);
-}
-.duotone > i:nth-child(2) {
-  display: block;
-  left: 50%;
-  bottom: -14cqi;
-  width: 60cqi;
-  height: 40cqi;
-  translate: -50% 0;
-  border-radius: 50% 50% 0 0;
-  background: linear-gradient(#5a2a6a, #1e2a5a 70%);
-}
-
 /* ---------- Fluent: an acrylic flyout over a blurred wallpaper, with an accent toggle ---------- */
 .fluent-design {
   background:

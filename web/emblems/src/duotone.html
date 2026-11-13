@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>duotone emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #1e2a5a; font-family: "Segoe UI", system-ui, sans-serif; color: #f0245b; }
+  svg.photo { position: absolute; right: 0; top: 0; width: 560px; height: 600px; }
+  nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 24px 40px; font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #fff; }
+  nav div { display: flex; gap: 24px; }
+  h1 { position: absolute; z-index: 4; left: 36px; top: 110px; font: 900 132px/0.84 "Arial Black", "Segoe UI", sans-serif; letter-spacing: -0.04em; color: #f0245b; }
+  .meta { position: absolute; z-index: 4; left: 40px; bottom: 50px; color: #fff; font-size: 18px; line-height: 1.45; }
+  .meta b { display: block; font-size: 30px; color: #f0245b; }
+  .cta { position: absolute; z-index: 4; left: 300px; bottom: 56px; padding: 14px 26px; background: #f0245b; color: #1e2a5a; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 15px; }
+</style>
+</head>
+<body>
+  <!-- Two inks: luminance mapped from deep navy in the shadows to hot pink in the highlights -->
+  <svg class="photo" viewBox="0 0 560 600" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="duo" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0.3 0.59 0.11 0 0  0 0 0 1 0" />
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues="0.118 0.941" />
+          <feFuncG type="table" tableValues="0.165 0.141" />
+          <feFuncB type="table" tableValues="0.353 0.357" />
+        </feComponentTransfer>
+        <feComponentTransfer><feFuncR type="gamma" exponent="1.25" /><feFuncG type="gamma" exponent="1.25" /><feFuncB type="gamma" exponent="1.25" /></feComponentTransfer>
+      </filter>
+    </defs>
+    <image href="img/portrait-girl-stocksnap-LGWI9MW3KR.jpg" x="-40" y="-120" width="640" height="981" filter="url(#duo)" />
+  </svg>
+  <nav><span>Sonar Nights</span><div><span>Line-up</span><span>Venue</span><span>Tickets</span></div></nav>
+  <h1>NOVA<br>LIVE</h1>
+  <div class="meta"><b>21 March</b>Teatro Circo, doors at 20:00</div>
+  <a class="cta">Get tickets</a>
+</body>
+</html>
