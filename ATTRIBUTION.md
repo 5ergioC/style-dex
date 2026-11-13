@@ -83,6 +83,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | Katsushika Hokusai, *Under the Wave off Kanagawa (The Great Wave)*, ca. 1830-32 | [The Metropolitan Museum of Art, 45434](https://www.metmuseum.org/art/collection/search/45434) | Public domain (Open Access, CC0) | `ukiyo-e` |
 | *Marble portrait bust of a woman*, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `vaporwave` |
 | "Fog Mountain", photo by Burst | [StockSnap](https://stocksnap.io/photo/fog-mountain-ZKN6UKFKEO), found through Openverse | CC0 1.0 | `parallax-scrolling` |
+| "Ocean Waves", photo by JJ Skys the Limit | [StockSnap, found through Openverse](https://stocksnap.io/photo/ocean-waves-KGRO3GY1DL) | CC0 1.0 | `scroll-driven-animation` |
 
 ## Sources cited in entries
 

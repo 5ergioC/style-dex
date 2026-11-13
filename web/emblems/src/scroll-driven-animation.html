@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scroll-driven-animation emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f4f5f7; font-family: "Segoe UI", system-ui, sans-serif; color: #10213f; }
+  /* Header after the scroll: shrunk from a tall masthead into a 52px bar, with reading progress */
+  header { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 52px; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid #e3e6ec; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; }
+  header strong { font: 700 17px/1 Georgia, serif; }
+  header span { font-size: 13px; color: #5b6578; }
+  .progress { position: absolute; z-index: 6; left: 0; top: 52px; height: 3px; width: 58%; background: #0a66ff; }
+  article { position: absolute; left: 120px; top: 52px; width: 560px; }
+  .lead { margin-top: 26px; height: 300px; overflow: hidden; border-radius: 6px;
+    /* Caught mid-reveal: the image wipes open from the left and settles from a slight zoom */
+    clip-path: inset(0 22% 0 0 round 6px); }
+  .lead img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; }
+  .caption { font-size: 12px; color: #5b6578; margin-top: 8px; }
+  h1 { font: 700 34px/1.12 Georgia, serif; margin-top: 18px; letter-spacing: -0.01em; }
+  p.body { margin-top: 12px; font-size: 16px; line-height: 1.6; color: #2c3a52; }
+  .quote { margin-top: 18px; padding-left: 16px; border-left: 3px solid #0a66ff; font: italic 20px/1.4 Georgia, serif; opacity: 0.35; translate: 0 22px; }
+  /* Section indicator on the right: the active step grows */
+  .steps { position: absolute; right: 64px; top: 170px; display: grid; gap: 14px; justify-items: end; font-size: 13px; color: #8a93a5; }
+  .steps div { display: flex; align-items: center; gap: 10px; }
+  .steps i { display: block; height: 3px; width: 18px; background: #c7ccd6; border-radius: 2px; }
+  .steps .on { color: #10213f; font-weight: 600; }
+  .steps .on i { width: 44px; background: #0a66ff; }
+</style>
+</head>
+<body>
+  <header><strong>The Tide Report</strong><span>6 min read</span></header>
+  <div class="progress"></div>
+  <article>
+    <div class="lead"><img src="img/ocean-waves-stocksnap-KGRO3GY1DL.jpg" alt=""></div>
+    <div class="caption">Spring tide on the north coast.</div>
+    <h1>How the tide turns twice a day</h1>
+    <p class="body">The sea climbs the harbour wall at noon and again after midnight, pulled by a moon most of us never look at.</p>
+    <p class="quote">Every tide table is a forecast written by the moon.</p>
+  </article>
+  <div class="steps">
+    <div>Moon <i></i></div>
+    <div class="on">Pull <i></i></div>
+    <div>Shore <i></i></div>
+    <div>Charts <i></i></div>
+  </div>
+</body>
+</html>

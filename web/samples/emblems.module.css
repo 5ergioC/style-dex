@@ -845,11 +845,6 @@
   opacity: 0.85;
 }
 
-/* ---------- Scroll-driven animation: an article mid-read (SVG in emblem-art-redo.tsx) ---------- */
-.scroll-driven-animation {
-  background: #f6f7fb;
-}
-
 /* ---------- Shader mesh gradient: full-bleed colour spots blended with no edges ---------- */
 .shader-mesh-gradient {
   background:

@@ -258,6 +258,17 @@
       "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
       "type": "docs",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "\"Ocean Waves\", photo by JJ Skys the Limit (StockSnap)",
+      "url": "https://stocksnap.io/photo/ocean-waves-KGRO3GY1DL",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
