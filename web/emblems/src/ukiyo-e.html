@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ukiyo-e emblem</title>
+<style>
+  :root {
+    --paper: #efe4cc;
+    --indigo: #1f3a5f;
+    --ink: #1b1b1b;
+    --vermilion: #c8402e;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Yu Mincho", "MS Mincho", Georgia, serif;
+    position: relative;
+  }
+  /* Washi fibres: fine noise plus long horizontal grain */
+  body::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.6' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.15 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 26px 44px 0;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  header strong { font-size: 19px; font-weight: 700; }
+  nav { display: flex; gap: 28px; }
+  main {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 40px;
+    padding: 34px 44px 0;
+  }
+  .title {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .cartouche {
+    writing-mode: vertical-rl;
+    border: 2px solid var(--ink);
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+    background: #f6eedd;
+    padding: 12px 6px;
+    font-size: 26px;
+    letter-spacing: 0.12em;
+    line-height: 1.1;
+  }
+  .seal {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    margin-top: 14px;
+    background: var(--vermilion);
+    color: #f6eedd;
+    font-size: 24px;
+    border-radius: 3px;
+    box-shadow: inset 0 0 0 3px var(--vermilion), inset 0 0 0 4.5px #f6eedd;
+  }
+  .copy { margin-top: 30px; }
+  .copy h1 {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: var(--indigo);
+  }
+  .copy p { margin-top: 14px; font-size: 15px; line-height: 1.5; max-width: 230px; }
+  .copy a {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 10px 18px;
+    background: var(--indigo);
+    color: #f6eedd;
+    text-decoration: none;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  figure {
+    background: #f6eedd;
+    padding: 14px;
+    border: 1px solid #c9b994;
+    box-shadow: 0 18px 40px rgb(60 40 10 / 0.18);
+  }
+  figure img { display: block; width: 100%; height: 430px; object-fit: cover; object-position: 30% 40%; }
+</style>
+</head>
+<body>
+  <header>
+    <strong>Floating World Prints</strong>
+    <nav><span>Prints</span><span>Artists</span><span>Visit</span></nav>
+  </header>
+  <main>
+    <div>
+      <div class="title">
+        <div class="cartouche">神奈川沖浪裏</div>
+        <div class="seal">北</div>
+      </div>
+      <div class="copy">
+        <h1>Thirty-six Views of Mount Fuji</h1>
+        <p>Woodblock prints by Hokusai, ca. 1830.</p>
+        <a>See the series</a>
+      </div>
+    </div>
+    <figure><img src="img/great-wave-met-45434.jpg" alt=""></figure>
+  </main>
+</body>
+</html>

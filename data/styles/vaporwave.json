@@ -297,6 +297,17 @@
       "url": "https://eyeondesign.aiga.org/vaporwave-is-dead-long-live-vaporwave/",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Marble portrait bust of a woman, ca. 100-120 CE (The Metropolitan Museum of Art, 248897)",
+      "url": "https://www.metmuseum.org/art/collection/search/248897",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. Its photo is the bust in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Su foto es el busto de la vista previa de la galería."
+      }
     }
   ],
   "provenance": {

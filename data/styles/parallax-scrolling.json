@@ -195,6 +195,17 @@
       "url": "https://github.com/alexfoxy/lax.js",
       "type": "repo",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Fog Mountain, photo by Burst (StockSnap)",
+      "url": "https://stocksnap.io/photo/fog-mountain-ZKN6UKFKEO",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo, found through Openverse. It is the landscape in the gallery preview.",
+        "es": "Foto CC0, encontrada a través de Openverse. Es el paisaje de la vista previa de la galería."
+      }
     }
   ],
   "provenance": {

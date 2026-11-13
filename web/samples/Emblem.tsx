@@ -117,7 +117,20 @@ const MARK: Record<string, string> = {
 
 type Props = { slug: string; swatches?: string[]; traits?: string[]; className?: string };
 
+/**
+ * Styles whose emblem is a rendered mini page (web/emblems/src/<slug>.html, rendered to
+ * public/emblems/<slug>.webp by scripts/render-emblems.mjs). The render replaces the CSS/SVG drawing.
+ */
+const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling"]);
+
 export function Emblem({ slug, swatches = [], traits = [], className }: Props) {
+  if (RENDERED.has(slug)) {
+    return (
+      <div className={[css.emblem, css.rendered, className].filter(Boolean).join(" ")} aria-hidden="true">
+        <img src={`/emblems/${slug}.webp`} alt="" width={960} height={600} loading="lazy" decoding="async" />
+      </div>
+    );
+  }
   const own = css[slug];
   if (!own) return <GenericEmblem swatches={swatches} trait={traits[0]} className={className} />;
   const art = ART[slug];

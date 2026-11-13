@@ -74,6 +74,16 @@ License notes:
 
 The libraries table above is generated: run `npm run attribution` after changing `tech.libraries` in `data/styles/`.
 
+## Images in gallery previews
+
+Some gallery previews are screenshots of small pages written for StyleDex (`web/emblems/src/`), rendered to `web/public/emblems/`. The pages are our own code (MIT); the images inside them are public domain or CC0:
+
+| Image | Source | License | Used in |
+|---|---|---|---|
+| Katsushika Hokusai, *Under the Wave off Kanagawa (The Great Wave)*, ca. 1830-32 | [The Metropolitan Museum of Art, 45434](https://www.metmuseum.org/art/collection/search/45434) | Public domain (Open Access, CC0) | `ukiyo-e` |
+| *Marble portrait bust of a woman*, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `vaporwave` |
+| "Fog Mountain", photo by Burst | [StockSnap](https://stocksnap.io/photo/fog-mountain-ZKN6UKFKEO), found through Openverse | CC0 1.0 | `parallax-scrolling` |
+
 ## Sources cited in entries
 
 Each style lists its sources in `sources`, and the full bibliography with access dates is in `research/sources.md`. Cited material is paraphrased in our own words and linked. Some cited works are all rights reserved or proprietary (articles, books, vendor blogs); we link to them and do not reproduce them. Artworks cited from the Art Institute of Chicago (for example Seurat and Hokusai) are CC0.
