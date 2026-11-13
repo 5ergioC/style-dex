@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>magnetic-button emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f1efea; font-family: "Segoe UI", system-ui, sans-serif; color: #141414; }
+  nav { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; justify-content: space-between; font-size: 15px; }
+  nav div { display: flex; gap: 18px; }
+  nav div span { padding: 8px 16px; border-radius: 999px; border: 1px solid #cfcbc2; }
+  nav div span.pulled { translate: -6px 3px; background: #141414; color: #f1efea; border-color: #141414; }
+  h1 { position: absolute; left: 40px; top: 110px; font-size: 76px; line-height: 0.92; font-weight: 600; letter-spacing: -0.055em; }
+  p { position: absolute; left: 44px; top: 370px; width: 380px; font-size: 18px; line-height: 1.45; color: #55524c; }
+  /* The button has followed the pointer a fraction of the way; the label has moved further (parallax) */
+  .zone { position: absolute; left: 560px; top: 250px; width: 300px; height: 300px; border-radius: 50%; border: 1px dashed rgb(20 20 20 / 0.12); }
+  .btn { position: absolute; left: 618px; top: 300px; width: 200px; height: 200px; border-radius: 50%; background: #2d4cff; color: #fff; translate: 22px -14px; box-shadow: 0 30px 60px rgb(45 76 255 / 0.35); }
+  .btn span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; font-weight: 600; translate: 12px -8px; }
+  .ghost { position: absolute; left: 618px; top: 300px; width: 200px; height: 200px; border-radius: 50%; border: 1px solid rgb(45 76 255 / 0.25); }
+  .pointer { position: absolute; left: 790px; top: 318px; width: 14px; height: 14px; border-radius: 50%; background: #141414; box-shadow: 0 0 0 6px rgb(20 20 20 / 0.12); }
+  .socials { position: absolute; left: 44px; bottom: 40px; display: flex; gap: 14px; }
+  .socials span { width: 52px; height: 52px; border-radius: 50%; border: 1px solid #cfcbc2; display: grid; place-items: center; font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+  <nav><span>Ines Varga, designer</span><div><span>Work</span><span class="pulled">About</span><span>Contact</span></div></nav>
+  <h1>Let's build<br>something<br>together</h1>
+  <p>Independent product designer working with small teams on interfaces that feel alive.</p>
+  <div class="zone"></div>
+  <div class="ghost"></div>
+  <div class="btn"><span>Get in touch</span></div>
+  <div class="pointer"></div>
+  <div class="socials"><span>Dr</span><span>In</span><span>Gh</span></div>
+</body>
+</html>

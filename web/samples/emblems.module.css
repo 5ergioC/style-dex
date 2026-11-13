@@ -690,53 +690,6 @@
   box-shadow: 0 0 0 0.4cqi #4f6bed;
 }
 
-/* ---------- Magnetic button: a pill pulled off-centre toward the pointer, inside its field ---------- */
-.magnetic-button {
-  background: #f3efe8;
-}
-.magnetic-button > i:nth-child(1) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 54cqi;
-  height: 54cqi;
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 0.4cqi dashed #b9b0a3;
-}
-.magnetic-button > i:nth-child(2) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 32cqi;
-  height: 13cqi;
-  translate: calc(-50% + 6cqi) calc(-50% - 3cqi);
-  border-radius: 99cqi;
-  background: #1d1d1d;
-  box-shadow: -6cqi 3cqi 0 -0.2cqi rgb(29 29 29 / 0.12);
-}
-.magnetic-button > i:nth-child(3) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 14cqi;
-  height: 2cqi;
-  translate: calc(-50% + 8cqi) calc(-50% - 4cqi);
-  border-radius: 9cqi;
-  background: #f3efe8;
-}
-.magnetic-button > i:nth-child(4) {
-  display: block;
-  left: 72cqi;
-  top: 20cqi;
-  width: 0;
-  height: 0;
-  border-left: 2.4cqi solid transparent;
-  border-right: 2.4cqi solid transparent;
-  border-bottom: 5cqi solid #ff5a36;
-  rotate: -30deg;
-}
-
 /* ---------- Masonry: fixed columns, staggered tile heights ---------- */
 .masonry-layout {
   background: #f6f5f2;
