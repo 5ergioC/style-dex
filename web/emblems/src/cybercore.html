@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cybercore emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body {
+    position: relative; font-family: Tahoma, "Segoe UI", sans-serif; color: #fff;
+    background:
+      radial-gradient(circle at 70% 40%, #1f3cff66 0, transparent 45%),
+      linear-gradient(#1f3cff22 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, #1f3cff22 1px, transparent 1px) 0 0 / 40px 40px,
+      #0a0f2c;
+  }
+  body::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 20; background: repeating-linear-gradient(transparent 0 2px, rgb(0 229 255 / 0.06) 2px 3px); }
+  h1 {
+    position: absolute; z-index: 5; left: 40px; top: 46px;
+    font: 700 98px/0.9 Bahnschrift, "Arial Black", sans-serif; font-stretch: expanded; letter-spacing: 0.14em;
+    background: linear-gradient(#ffffff 0%, #c0c7d1 42%, #4c5a78 50%, #e8f6ff 58%, #9aa6b8 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 8px #00e5ff) drop-shadow(0 0 22px #1f3cff);
+  }
+  .sub { position: absolute; z-index: 5; left: 46px; top: 150px; font: 14px/1 "Courier New", monospace; letter-spacing: 0.4em; color: #00e5ff; text-shadow: 0 0 8px #00e5ff; }
+  .win { position: absolute; background: #c0c7d1; box-shadow: inset -1px -1px #3a4255, inset 1px 1px #fff, 0 0 24px #00e5ff55; padding: 3px; }
+  .bar { height: 20px; display: flex; align-items: center; justify-content: space-between; padding: 0 3px 0 6px; font-size: 12px; font-weight: 700; color: #fff; background: linear-gradient(90deg, #1f3cff, #00e5ff); }
+  .bar i { width: 16px; height: 14px; background: #c0c7d1; box-shadow: inset -1px -1px #3a4255, inset 1px 1px #fff; color: #0a0f2c; font: 700 10px/14px Tahoma, sans-serif; text-align: center; font-style: normal; }
+  .earth { right: 70px; top: 120px; width: 380px; }
+  .earth .view { height: 360px; margin-top: 3px; background: #000; display: grid; place-items: center; overflow: hidden; position: relative; }
+  .earth img { width: 330px; height: 330px; object-fit: cover; border-radius: 50%; box-shadow: 0 0 40px #00e5ff99; }
+  .orbit { position: absolute; left: 50%; top: 50%; width: 420px; height: 120px; translate: -50% -50%; rotate: -18deg; border: 1.5px solid #00e5ff; border-radius: 50%; box-shadow: 0 0 10px #00e5ff; }
+  .term { left: 40px; top: 250px; width: 360px; }
+  .term .body { margin-top: 3px; background: #050818; padding: 12px 14px; font: 13px/1.6 "Courier New", monospace; color: #00e5ff; height: 170px; }
+  .term .body b { color: #ffb3d9; font-weight: 400; }
+  .badge { position: absolute; z-index: 6; left: 420px; top: 440px; padding: 8px 14px; border: 1px solid #ffb3d9; color: #ffb3d9; font: 12px "Courier New", monospace; letter-spacing: 0.2em; box-shadow: 0 0 12px #ffb3d988; rotate: -6deg; }
+  .spark { position: absolute; z-index: 6; width: 26px; height: 26px; background: #fff; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); filter: drop-shadow(0 0 6px #00e5ff); }
+  .taskbar { position: absolute; z-index: 6; left: 0; right: 0; bottom: 0; height: 30px; background: #c0c7d1; box-shadow: inset 0 1px #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 4px; color: #0a0f2c; font-size: 12px; }
+  .taskbar span { padding: 3px 10px; font-weight: 700; box-shadow: inset -1px -1px #3a4255, inset 1px 1px #fff; }
+</style>
+</head>
+<body>
+  <h1>CYBER</h1>
+  <div class="sub">NETWORK ANGEL // ONLINE</div>
+  <div class="win earth"><div class="bar">planet.exe <i>×</i></div><div class="view"><img src="img/blue-marble-2007-west-nasa.jpg" alt=""><div class="orbit"></div></div></div>
+  <div class="win term"><div class="bar">connect.log <i>×</i></div><div class="body">&gt; dialing 2001.net ...<br>&gt; handshake <b>OK</b><br>&gt; uploading dreams 87%<br>&gt; signal: <b>angel_04</b> found<br>&gt; _</div></div>
+  <div class="badge">LOVE.EXE RUNNING</div>
+  <div class="spark" style="left:470px; top:96px"></div>
+  <div class="spark" style="left:880px; top:70px; scale:0.6"></div>
+  <div class="spark" style="left:520px; top:520px; scale:0.8"></div>
+  <div class="taskbar"><span>Start</span><span>04:20</span></div>
+</body>
+</html>

@@ -1552,67 +1552,6 @@
 .ascii-rendering { background: #000; }
 .hand-drawn-ui { background: #faf8f3; }
 
-/* ---------- Cybercore: chrome planet with a glowing ring, a cobalt pixel window, sparkles ---------- */
-.cybercore {
-  background: radial-gradient(circle at 70% 30%, #1f3cff 0, transparent 55%), #0a0f2c;
-}
-.cybercore::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(rgb(0 229 255 / 0.12) 0 1px, transparent 1px 3px);
-}
-.cybercore > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 14cqi;
-  width: 44cqi;
-  height: 30cqi;
-  background: linear-gradient(#1f3cff, #1f3cff) 0 0 / 100% 5cqi no-repeat, rgb(10 15 44 / 0.85);
-  border: 0.5cqi solid #00e5ff;
-  box-shadow: 0 0 2cqi #00e5ff, 0 0 5cqi #1f3cff;
-}
-.cybercore > i:nth-child(2) {
-  display: block;
-  right: 12cqi;
-  top: 12cqi;
-  width: 26cqi;
-  height: 26cqi;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #c0c7d1 40%, #7d8794 65%, #e6eaf0);
-  box-shadow: 0 0 4cqi rgb(0 229 255 / 0.7);
-}
-.cybercore > i:nth-child(3) {
-  display: block;
-  right: 4cqi;
-  top: 22cqi;
-  width: 42cqi;
-  height: 8cqi;
-  border-radius: 50%;
-  border: 0.6cqi solid #00e5ff;
-  rotate: -14deg;
-  box-shadow: 0 0 2cqi #00e5ff;
-}
-.cybercore > i:nth-child(4) {
-  display: block;
-  left: 14cqi;
-  top: 24cqi;
-  width: 20cqi;
-  height: 2cqi;
-  background: #ffb3d9;
-  box-shadow: 0 5cqi 0 #c0c7d1, 6cqi 10cqi 0 #00e5ff;
-}
-.cybercore > i:nth-child(5) {
-  display: block;
-  left: 66cqi;
-  bottom: 8cqi;
-  width: 4cqi;
-  height: 4cqi;
-  background: #fff;
-  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-  box-shadow: 0 0 2cqi #fff;
-}
-
 /* ---------- Editorial layout: headline bar, three text columns, a photo spread, a red pull quote ---------- */
 .editorial-layout {
   background: #f6f3ee;

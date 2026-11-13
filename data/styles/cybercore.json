@@ -195,6 +195,17 @@
       "url": "https://trends.daisyui.com/trend/cybercore/",
       "type": "other",
       "accessed_at": "2026-11-06"
+    },
+    {
+      "title": "NASA Blue Marble 2007 West (NASA Goddard Space Flight Center)",
+      "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002131",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "NASA imagery is not subject to copyright in the United States. It appears in the gallery preview.",
+        "es": "Las imágenes de la NASA no tienen derechos de autor en Estados Unidos. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
