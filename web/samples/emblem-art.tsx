@@ -218,7 +218,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
   psychedelic: () => <Psychedelic />,
   scrollytelling: () => <Scrolly />,
   "ascii-rendering": () => <AsciiArt />,
-  "hand-drawn-ui": () => <HandDrawnArt />,
 };
 
 /** Decorative marks (language-neutral, aria-hidden). */
