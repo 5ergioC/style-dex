@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>split-screen-layout emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 1fr 1fr; font-family: "Segoe UI", system-ui, sans-serif; }
+  .media { position: relative; overflow: hidden; background: #e9e4dc; }
+  .media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
+  .media span { position: absolute; left: 32px; bottom: 28px; color: #fff; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; text-shadow: 0 1px 8px rgb(0 0 0 / 0.4); }
+  .text { position: relative; background: #1d3b2f; color: #f1ece2; padding: 32px 48px; display: flex; flex-direction: column; }
+  .text nav { display: flex; justify-content: space-between; font-size: 14px; letter-spacing: 0.06em; }
+  .text nav strong { letter-spacing: 0.3em; }
+  .text h1 { margin-top: auto; font-size: 76px; line-height: 0.92; font-weight: 300; letter-spacing: -0.035em; }
+  .text h1 b { font-weight: 700; }
+  .text p { margin-top: 22px; font-size: 16px; line-height: 1.5; color: #c7d3c9; max-width: 340px; }
+  .text .ctas { margin-top: 30px; margin-bottom: 26px; display: flex; gap: 14px; }
+  .text a { padding: 13px 22px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .text a.primary { background: #f1ece2; color: #1d3b2f; font-weight: 600; }
+  .text a.ghost { box-shadow: inset 0 0 0 1px #f1ece2; }
+</style>
+</head>
+<body>
+  <div class="media"><img src="img/model-pose-stocksnap-Q8FQMQWYKB.jpg" alt=""><span>Look 04 · Waxed field jacket</span></div>
+  <div class="text">
+    <nav><strong>OAKMOOR</strong><span>Women · Men · Journal</span></nav>
+    <h1>Autumn<br><b>Winter 25</b></h1>
+    <p>Waxed cotton, felted wool and hats built for wet northern weekends.</p>
+    <div class="ctas"><a class="primary">Shop women</a><a class="ghost">Shop men</a></div>
+  </div>
+</body>
+</html>

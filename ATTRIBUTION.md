@@ -99,6 +99,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Lake Mountains", photo by Elliott Chau | [StockSnap, found through Openverse](https://stocksnap.io/photo/lake-mountains-VZBJUVPO25) | CC0 1.0 | `fluent-design` |
 | "Building Construction", photo by Leeroy | [StockSnap, found through Openverse](https://stocksnap.io/photo/building-construction-Q309TP8KY1) | CC0 1.0 | `custom-cursor` |
 | "Urban Fashion", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/urban-fashion-7IOQMO7JTF) | CC0 1.0 | `custom-cursor` |
+| "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout` |
 
 ## Sources cited in entries
 

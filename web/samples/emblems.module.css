@@ -1499,36 +1499,6 @@
   border: 0.3cqi solid #000;
 }
 
-/* ---------- Split-screen: a photo half against a flat text half ---------- */
-.split-screen-layout {
-  background: linear-gradient(90deg, transparent 50%, #f4efe7 50%);
-}
-.split-screen-layout > i:nth-child(1) {
-  display: block;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background: radial-gradient(circle at 60% 35%, #f0c38e 0 14%, transparent 15%), linear-gradient(170deg, #3a5a73, #1d2d3b 60%, #0e1820);
-}
-.split-screen-layout > i:nth-child(2) {
-  display: block;
-  left: 58%;
-  top: 18cqi;
-  width: 30%;
-  height: 5cqi;
-  background: #1b1b1b;
-  box-shadow: 0 7cqi 0 -1cqi #1b1b1b, 0 15cqi 0 -1.8cqi #8a8378, 0 20cqi 0 -1.8cqi #8a8378;
-}
-.split-screen-layout > i:nth-child(3) {
-  display: block;
-  left: 58%;
-  bottom: 12cqi;
-  width: 18%;
-  height: 7cqi;
-  background: #c4552d;
-}
-
 /* ---------- Web 1.0 / GeoCities: starfield tile, marquee bar, under-construction stripes ---------- */
 .web-1-0-geocities {
 }
