@@ -213,7 +213,6 @@ function Kinetic() {
 
 export const ART_BATCH_2: Record<string, () => ReactNode> = {
   dithering: () => <Dither />,
-  "particle-effects": () => <Particles />,
   psychedelic: () => <Psychedelic />,
   scrollytelling: () => <Scrolly />,
   "ascii-rendering": () => <AsciiArt />,

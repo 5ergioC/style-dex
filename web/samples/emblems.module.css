@@ -413,7 +413,6 @@
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
 .dithering { background: #0a2540; }
-.particle-effects { background: #0b1026; }
 .psychedelic { background: #2a0f3d; }
 .scrollytelling { background: #f7f5f0; }
 
