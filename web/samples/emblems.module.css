@@ -129,54 +129,6 @@
   background: linear-gradient(transparent, #0b0b1a);
 }
 
-/* ---------- Bauhaus: circle, square, triangle and a heavy rule on off-white ---------- */
-.bauhaus {
-  background: #f4f0e6;
-}
-.bauhaus > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 8cqi;
-  width: 34cqi;
-  height: 34cqi;
-  border-radius: 50%;
-  background: #d7261e;
-}
-.bauhaus > i:nth-child(2) {
-  display: block;
-  left: 36cqi;
-  top: 26cqi;
-  width: 26cqi;
-  height: 26cqi;
-  background: #1f4e9c;
-  mix-blend-mode: multiply;
-}
-.bauhaus > i:nth-child(3) {
-  display: block;
-  right: 8cqi;
-  bottom: 8cqi;
-  width: 30cqi;
-  height: 26cqi;
-  background: #f2b705;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-.bauhaus > i:nth-child(4) {
-  display: block;
-  left: 0;
-  right: 0;
-  top: 52cqi;
-  height: 2.2cqi;
-  background: #111;
-}
-.bauhaus > i:nth-child(5) {
-  display: block;
-  left: 70cqi;
-  top: 0;
-  bottom: 0;
-  width: 1cqi;
-  background: #111;
-}
-
 /* ---------- Bento box grid: unequal rounded tiles on a quiet grey ---------- */
 .bento-box-grid {
   display: grid;
