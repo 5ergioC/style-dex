@@ -218,30 +218,6 @@
   text-shadow: 0.6cqi 0 #ff00ff, 0 0 3cqi #00ffff;
 }
 
-/* ---------- Grain / noise texture: a soft sphere you can feel is grainy ---------- */
-.grain-noise-texture {
-  background: linear-gradient(160deg, #f0b38c, #b55a6e 55%, #3f2a5e);
-}
-.grain-noise-texture > i:nth-child(1) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 46cqi;
-  height: 46cqi;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe2c4, #e2725b 45%, #4a2a5c 95%);
-}
-.grain-noise-texture > i:nth-child(2) {
-  display: block;
-  inset: 0;
-  z-index: 2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 120px;
-  opacity: 0.55;
-  mix-blend-mode: multiply;
-}
-
 /* ---------- Halftone: dots that grow across a paper ground (SVG) ---------- */
 .halftone {
   background: #f4efe6;
