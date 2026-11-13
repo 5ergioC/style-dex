@@ -92,43 +92,6 @@
   outline-offset: 1.2cqi;
 }
 
-/* ---------- Aurora UI: luminous vertical curtains drifting over near-black ---------- */
-.aurora-ui {
-  background: #0b0b1a;
-}
-.aurora-ui > i:nth-child(-n + 4) {
-  display: block;
-  top: -20%;
-  width: 34cqi;
-  height: 140%;
-  border-radius: 50%;
-  filter: blur(6cqi);
-  mix-blend-mode: screen;
-  transform: skewX(-18deg);
-}
-.aurora-ui > i:nth-child(1) {
-  left: -6%;
-  background: linear-gradient(#22d3ee, transparent 80%);
-}
-.aurora-ui > i:nth-child(2) {
-  left: 22%;
-  background: linear-gradient(#3d5afe, transparent 75%);
-}
-.aurora-ui > i:nth-child(3) {
-  left: 46%;
-  background: linear-gradient(#8b5cf6, transparent 80%);
-}
-.aurora-ui > i:nth-child(4) {
-  left: 72%;
-  background: linear-gradient(#ec4899, transparent 70%);
-}
-.aurora-ui > i:nth-child(5) {
-  display: block;
-  inset: auto 0 0 0;
-  height: 30%;
-  background: linear-gradient(transparent, #0b0b1a);
-}
-
 /* ---------- Bento box grid: unequal rounded tiles on a quiet grey ---------- */
 .bento-box-grid {
   display: grid;
