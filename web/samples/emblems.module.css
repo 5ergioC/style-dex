@@ -1472,62 +1472,6 @@
 .masonry-layout > i:nth-child(5) { left: 52cqi; top: 4cqi; height: 40cqi; background: #b86b54; }
 .masonry-layout > i:nth-child(6) { left: 52cqi; top: 46cqi; height: 20cqi; background: #a9b9c9; box-shadow: 23cqi -42cqi 0 #c7c0b5, 23cqi -18cqi 0 #7d6a8c; }
 
-/* ---------- Material Design: indigo app bar, paper cards with elevation, pink FAB ---------- */
-.material-design {
-  background: #fafafa;
-}
-.material-design > i:nth-child(1) {
-  display: block;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 16cqi;
-  background: #3f51b5;
-  box-shadow: 0 0.8cqi 1.6cqi rgb(0 0 0 / 0.25);
-}
-.material-design > i:nth-child(2) {
-  display: block;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 5cqi;
-  background: #303f9f;
-}
-.material-design > i:nth-child(3) {
-  display: block;
-  left: 6cqi;
-  right: 6cqi;
-  top: 22cqi;
-  height: 16cqi;
-  border-radius: 0.8cqi;
-  background: #fff;
-  box-shadow: 0 0.6cqi 0.2cqi -0.4cqi rgb(0 0 0 / 0.2), 0 0.4cqi 0.4cqi rgb(0 0 0 / 0.14), 0 0.2cqi 1cqi rgb(0 0 0 / 0.12);
-}
-.material-design > i:nth-child(4) {
-  display: block;
-  left: 6cqi;
-  right: 6cqi;
-  top: 42cqi;
-  height: 10cqi;
-  border-radius: 0.8cqi;
-  background: #fff;
-  box-shadow: 0 0.4cqi 0.4cqi rgb(0 0 0 / 0.14), 0 0.2cqi 1cqi rgb(0 0 0 / 0.12);
-}
-.material-design > i:nth-child(5) {
-  display: block;
-  z-index: 2;
-  right: 8cqi;
-  bottom: 4cqi;
-  width: 14cqi;
-  height: 14cqi;
-  border-radius: 50%;
-  background:
-    linear-gradient(#fff, #fff) 50% 50% / 5cqi 1cqi no-repeat,
-    linear-gradient(#fff, #fff) 50% 50% / 1cqi 5cqi no-repeat,
-    #ff4081;
-  box-shadow: 0 1.2cqi 2.4cqi rgb(0 0 0 / 0.3);
-}
-
 /* ---------- Material You: tonal purple surfaces, pill chips, a squircle FAB ---------- */
 .material-you {
   background: #fef7ff;
