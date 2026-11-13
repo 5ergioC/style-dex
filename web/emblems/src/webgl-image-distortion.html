@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>webgl-image-distortion emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #0f0f10; font-family: "Segoe UI", system-ui, sans-serif; color: #1d1d1f; }
+  svg.art { position: absolute; inset: 0; width: 960px; height: 600px; }
+  nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 24px 40px; font-size: 14px; }
+  nav div { display: flex; gap: 24px; opacity: 0.8; }
+  h1 { position: absolute; z-index: 5; left: 40px; bottom: 44px; font-size: 76px; line-height: 0.9; font-weight: 700; letter-spacing: -0.04em; }
+  .count { position: absolute; z-index: 5; right: 40px; bottom: 50px; font-size: 14px; opacity: 0.8; }
+  .cursor { position: absolute; z-index: 6; left: 571px; top: 239px; width: 72px; height: 72px; border: 1.5px solid #1d1d1f; background: rgb(255 255 255 / 0.25); border-radius: 50%; display: grid; place-items: center; font-size: 12px; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+  <!-- The photo is drawn twice: plain, and rippled with a channel split inside a soft disc around the pointer. -->
+  <svg class="art" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="ripple" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="8" result="w" />
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="70" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="split" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="8" result="w" />
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="70" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r" />
+        <feOffset in="r" dx="11" result="r2" />
+        <feColorMatrix in="d" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="gb" />
+        <feOffset in="gb" dx="-8" result="gb2" />
+        <feBlend in="r2" in2="gb2" mode="screen" />
+      </filter>
+      <radialGradient id="disc"><stop offset="0.35" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></radialGradient>
+      <mask id="near"><rect width="960" height="600" fill="#000" /><circle cx="607" cy="275" r="230" fill="url(#disc)" /></mask>
+    </defs>
+    <image href="img/flower-closeup-stocksnap-G5LOHCTGWQ.jpg" width="960" height="720" y="-60" />
+    <g mask="url(#near)">
+      <image href="img/flower-closeup-stocksnap-G5LOHCTGWQ.jpg" width="960" height="720" y="-60" filter="url(#split)" />
+    </g>
+  </svg>
+  <nav><span>Atelier Nuit</span><div><span>Collection</span><span>Stories</span><span>Shop</span></div></nav>
+  <h1>Spring<br>collection</h1>
+  <span class="count">01 / 06</span>
+  <div class="cursor">DRAG</div>
+</body>
+</html>

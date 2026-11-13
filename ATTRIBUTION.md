@@ -89,6 +89,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | Factory of Olivier de Sorra, Vase, ca. 1885 | [The Metropolitan Museum of Art, 208035](https://www.metmuseum.org/art/collection/search/208035) | Public domain (Open Access, CC0) | `view-transitions` |
 | Haviland & Co., Vase with rooster, ca. 1884 | [The Metropolitan Museum of Art, 239358](https://www.metmuseum.org/art/collection/search/239358) | Public domain (Open Access, CC0) | `view-transitions` |
 | Georges Hoentschel, Vase, ca. 1890-1900 | [The Metropolitan Museum of Art, 238560](https://www.metmuseum.org/art/collection/search/238560) | Public domain (Open Access, CC0) | `view-transitions` |
+| "Flower Closeup", photo by The World is a Stage | [StockSnap, found through Openverse](https://stocksnap.io/photo/flower-closeup-G5LOHCTGWQ) | CC0 1.0 | `webgl-image-distortion` |
 
 ## Sources cited in entries
 

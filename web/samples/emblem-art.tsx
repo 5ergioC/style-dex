@@ -221,7 +221,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
   "kinetic-typography": () => <Kinetic />,
   "ascii-rendering": () => <AsciiArt />,
   "hand-drawn-ui": () => <HandDrawnArt />,
-  "webgl-image-distortion": () => <DistortionArt />,
 };
 
 /** Decorative marks (language-neutral, aria-hidden). */
