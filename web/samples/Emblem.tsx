@@ -1,7 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import css from "./emblems.module.css";
 import { ART_BATCH_2, MARK_BATCH_2 } from "./emblem-art";
-import { ART_REDO } from "./emblem-art-redo";
 import { random } from "./random";
 
 /**
@@ -102,7 +101,6 @@ const ART: Record<string, () => ReactNode> = {
   "pop-art": () => <PopBurst />,
   y2k: () => <Sparkles />,
   ...ART_BATCH_2,
-  ...ART_REDO,
 };
 
 /** Decorative text some emblems carry. Language-neutral marks, not copy. */

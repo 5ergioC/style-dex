@@ -283,35 +283,3 @@ export function HandDrawnArt() {
     </Svg>
   );
 }
-
-/** WebGL image distortion: a dusk landscape bent by ripples from a pointer, with a red/blue split. */
-export function DistortionArt() {
-  return (
-    <Svg>
-      <defs>
-        <linearGradient id="sdx-distort-sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#38295f" />
-          <stop offset="0.6" stopColor="#fa9f73" />
-        </linearGradient>
-        <filter id="sdx-distort-ripple" x="0" y="0" width="100%" height="100%">
-          <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="1" seed="2" result="w" />
-          <feDisplacementMap in="SourceGraphic" in2="w" scale="9" />
-        </filter>
-      </defs>
-      <g filter="url(#sdx-distort-ripple)">
-        <rect width="180" height="100" fill="url(#sdx-distort-sky)" />
-        <circle cx="118" cy="40" r="13" fill="#ffeab8" />
-        <path d="M0 58 C 30 50, 50 62, 80 54 S 140 48, 180 56 V100 H0 Z" fill="#8c517f" />
-        <path d="M0 68 C 40 62, 70 74, 110 66 S 160 64, 180 70 V100 H0 Z" fill="#3d2450" />
-        <rect y="78" width="180" height="22" fill="#1f1a40" />
-        <path d="M108 82 h20 M104 87 h28 M110 92 h16" stroke="#ffd9a8" strokeWidth="1.4" />
-      </g>
-      <g fill="none" strokeWidth="1">
-        <circle cx="64" cy="46" r="10" stroke="#ff5c7a" strokeOpacity="0.55" />
-        <circle cx="65" cy="46" r="18" stroke="#5cc8ff" strokeOpacity="0.45" />
-        <circle cx="64" cy="46" r="27" stroke="#ffffff" strokeOpacity="0.3" />
-      </g>
-      <circle cx="64" cy="46" r="2.4" fill="#fff" />
-    </Svg>
-  );
-}
