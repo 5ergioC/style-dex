@@ -291,63 +291,6 @@
   text-shadow: 0.6cqi 0 #ff00ff, 0 0 3cqi #00ffff;
 }
 
-/* ---------- Flat design: one flat icon with a long, hard shadow on a flat color ---------- */
-.flat-design {
-  background: #1abc9c;
-}
-.flat-design > i:nth-child(1) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 34cqi;
-  height: 34cqi;
-  translate: -50% -50%;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow:
-    1cqi 1cqi 0 #16a085,
-    2cqi 2cqi 0 #16a085,
-    3cqi 3cqi 0 #16a085,
-    4cqi 4cqi 0 #16a085,
-    5cqi 5cqi 0 #16a085,
-    6cqi 6cqi 0 #16a085,
-    7cqi 7cqi 0 #16a085,
-    8cqi 8cqi 0 #16a085,
-    10cqi 10cqi 0 #16a085,
-    12cqi 12cqi 0 #16a085,
-    14cqi 14cqi 0 #16a085,
-    16cqi 16cqi 0 #16a085,
-    20cqi 20cqi 0 #16a085,
-    24cqi 24cqi 0 #16a085;
-}
-.flat-design > i:nth-child(2) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 14cqi;
-  height: 8cqi;
-  translate: -50% -70%;
-  rotate: -45deg;
-  border-left: 3cqi solid #3498db;
-  border-bottom: 3cqi solid #3498db;
-}
-.flat-design > i:nth-child(3) {
-  display: block;
-  left: 0;
-  top: 0;
-  width: 18cqi;
-  height: 100%;
-  background: #34495e;
-}
-.flat-design > i:nth-child(4) {
-  display: block;
-  left: 0;
-  top: 0;
-  width: 18cqi;
-  height: 18cqi;
-  background: #9b59b6;
-}
-
 /* ---------- Glassmorphism: a frosted card over saturated blobs ---------- */
 .glassmorphism {
   background: linear-gradient(135deg, #0080ff, #8b00ff);
