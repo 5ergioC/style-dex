@@ -255,54 +255,6 @@
   text-shadow: 0.6cqi 0 #ff00ff, 0 0 3cqi #00ffff;
 }
 
-/* ---------- Glassmorphism: a frosted card over saturated blobs ---------- */
-.glassmorphism {
-  background: linear-gradient(135deg, #0080ff, #8b00ff);
-}
-.glassmorphism > i:nth-child(1) {
-  display: block;
-  right: 6cqi;
-  top: -6cqi;
-  width: 40cqi;
-  height: 40cqi;
-  border-radius: 50%;
-  background: #ff1493;
-}
-.glassmorphism > i:nth-child(2) {
-  display: block;
-  left: 4cqi;
-  bottom: -10cqi;
-  width: 34cqi;
-  height: 34cqi;
-  border-radius: 50%;
-  background: #20b2aa;
-}
-.glassmorphism > i:nth-child(3) {
-  display: block;
-  z-index: 2;
-  left: 16cqi;
-  top: 12cqi;
-  width: 64cqi;
-  height: 38cqi;
-  border-radius: 4cqi;
-  background: rgb(255 255 255 / 0.18);
-  border: 0.5cqi solid rgb(255 255 255 / 0.55);
-  backdrop-filter: blur(3cqi);
-  -webkit-backdrop-filter: blur(3cqi);
-  box-shadow: 0 3cqi 8cqi rgb(0 0 0 / 0.2);
-}
-.glassmorphism > i:nth-child(4) {
-  display: block;
-  z-index: 3;
-  left: 22cqi;
-  top: 19cqi;
-  width: 28cqi;
-  height: 3cqi;
-  border-radius: 9cqi;
-  background: rgb(255 255 255 / 0.8);
-  box-shadow: 0 6cqi 0 -0.6cqi rgb(255 255 255 / 0.45), 0 12cqi 0 -0.6cqi rgb(255 255 255 / 0.45);
-}
-
 /* ---------- Grain / noise texture: a soft sphere you can feel is grainy ---------- */
 .grain-noise-texture {
   background: linear-gradient(160deg, #f0b38c, #b55a6e 55%, #3f2a5e);

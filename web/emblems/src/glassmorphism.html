@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>glassmorphism emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; font-family: "Segoe UI", system-ui, sans-serif; color: #fff; background: linear-gradient(135deg, #0b1a4a 0%, #3b0f6b 50%, #0f3b5a 100%); }
+  .orb { position: absolute; border-radius: 50%; }
+  .o1 { left: 120px; top: 60px; width: 300px; height: 300px; background: radial-gradient(circle at 35% 35%, #ff6bc1, #ff1493 60%, #8b0050); }
+  .o2 { left: 560px; top: 260px; width: 360px; height: 360px; background: radial-gradient(circle at 35% 35%, #6be3ff, #0080ff 60%, #002a6b); }
+  .o3 { left: 640px; top: 20px; width: 150px; height: 150px; background: radial-gradient(circle at 35% 35%, #8ff7d9, #20b2aa 60%, #0b5a55); }
+  .glass { position: absolute; background: rgb(255 255 255 / 0.12); backdrop-filter: blur(22px) saturate(1.5); border: 1px solid rgb(255 255 255 / 0.28); border-top-color: rgb(255 255 255 / 0.55); border-radius: 22px; box-shadow: 0 20px 50px rgb(0 0 0 / 0.3); }
+  .card { left: 230px; top: 150px; width: 420px; height: 260px; padding: 28px 30px; }
+  .card .row { display: flex; justify-content: space-between; align-items: center; font-size: 15px; opacity: 0.9; }
+  .chip { width: 46px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #f7e27a, #c99a2e); }
+  .num { margin-top: 56px; font: 500 26px/1 "Consolas", monospace; letter-spacing: 0.12em; }
+  .card .bottom { margin-top: 30px; display: flex; justify-content: space-between; font-size: 14px; opacity: 0.85; }
+  .card .bottom b { display: block; font-size: 17px; opacity: 1; margin-top: 2px; }
+  .side { left: 690px; top: 120px; width: 220px; padding: 20px; }
+  .side h3 { font-size: 15px; font-weight: 600; opacity: 0.85; }
+  .side .bal { margin-top: 8px; font-size: 34px; font-weight: 700; }
+  .side .up { margin-top: 6px; font-size: 14px; color: #8ff7d9; }
+  .tx { left: 60px; top: 430px; width: 360px; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+  .tx small { display: block; opacity: 0.75; font-size: 13px; }
+  nav { position: absolute; left: 40px; right: 40px; top: 24px; display: flex; justify-content: space-between; font-size: 15px; }
+  nav b { font-size: 20px; }
+</style>
+</head>
+<body>
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+  <nav><b>lumen</b><span>Cards · Savings · Help</span></nav>
+  <div class="glass card"><div class="row"><span>lumen debit</span><div class="chip"></div></div><div class="num">4821 •••• •••• 0937</div><div class="bottom"><span>Card holder<b>Inés Arroyo</b></span><span>Expires<b>09/28</b></span></div></div>
+  <div class="glass side"><h3>Balance</h3><div class="bal">€2,418.60</div><div class="up">+ €320 this week</div></div>
+  <div class="glass tx"><div>Bakery Lumbre<small>Today, 08:12</small></div><b>− €6.40</b></div>
+</body>
+</html>
