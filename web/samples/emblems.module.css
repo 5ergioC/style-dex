@@ -371,44 +371,6 @@
   box-shadow: 0 1.2cqi 2cqi rgb(0 0 0 / 0.5), inset 0 -0.4cqi 0 rgb(0 0 0 / 0.15);
 }
 
-/* ---------- Y2K: chrome bubble pill, pink-to-cyan glow and sparkles (SVG) ---------- */
-.y2k {
-  background: linear-gradient(135deg, #ffd4ec, #e6dcff 45%, #cff8ff);
-}
-.y2k > i:nth-child(1) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: 62cqi;
-  height: 24cqi;
-  border-radius: 99cqi;
-  background: linear-gradient(180deg, #ffffff, #d8d8e0 45%, #a8a8b8 52%, #e8e8f0 80%, #ffffff);
-  border: 0.6cqi solid #a0a0ae;
-  box-shadow: 0 0 6cqi #ff69b4, 0 0 12cqi rgb(0 200 255 / 0.5), inset 0 -2cqi 3cqi rgb(148 0 211 / 0.25);
-}
-.y2k > i:nth-child(2) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  translate: -50% -110%;
-  width: 52cqi;
-  height: 6cqi;
-  border-radius: 99cqi;
-  background: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0));
-}
-.y2k > i:nth-child(3) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  translate: -50% -50%;
-  width: 14cqi;
-  height: 14cqi;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, #b4ff39 40%, #5fa800);
-  translate: 10cqi -50%;
-}
-
 /* ======================= Batch 2 ======================= */
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
