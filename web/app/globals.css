@@ -530,6 +530,49 @@ kbd {
   padding-top: 0.25rem;
 }
 
+/* Wide screens: the group is transparent to the grid and the toggle is hidden. */
+.filters-more {
+  display: contents;
+}
+
+.filters-toggle {
+  display: none;
+}
+
+@media (max-width: 60rem) {
+  .filters {
+    gap: 1rem;
+  }
+
+  .filters-toggle {
+    display: inline-flex;
+    justify-self: start;
+    min-height: 2.75rem;
+  }
+
+  .filters-toggle::after {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .filters-toggle[aria-expanded="true"]::after {
+    transform: translateY(2px) rotate(-135deg);
+  }
+
+  .filters-more {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .filters-more[data-open="false"] {
+    display: none;
+  }
+}
+
 .filters fieldset {
   border: 0;
   padding: 0;

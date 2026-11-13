@@ -86,7 +86,9 @@
       "other": "{n} de {total} estilos"
     },
     "empty": "Ningún estilo coincide con estos filtros.",
-    "noTags": "Aún no hay etiquetas"
+    "noTags": "Aún no hay etiquetas",
+    "filters": "Filtros",
+    "filtersActive": "Filtros ({n})"
   },
   "home": {
     "title": "Ponle nombre al estilo. Pásale el brief a tu agente.",

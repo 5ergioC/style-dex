@@ -160,7 +160,7 @@ The closest competitor is Superdesign, which has the same page anatomy with a si
 In the order I would do them:
 
 1. Home hero that states and proves the claim (problem 1). **Implemented 2026-11-13 after Sergio approved it:** headline, one sentence with the live style count, two actions and three real emblems fanned like the logo, each linking to its style. See `after/hero-en-light-1280.png`, `after/hero-es-dark-1280.png`, `after/hero-en-dark-375.png` and `after/hero-es-light-375.png`. On phones the hero adds height above the gallery, so proposal 2 matters more now: the first gallery card starts about 1,400 px down.
-2. Collapsible filters on phones (problem 2).
+2. Collapsible filters on phones (problem 2). **Implemented 2026-11-13 after Sergio approved it:** under 960 px search stays visible and Kind, Tag and Era sit behind a "Filters" button that shows how many are active; "Clear filters" stays outside it. The first gallery card on a 375 px screen moved from about 1,370 px to 992 px. Wide screens are unchanged. See `after/mobile-filters-closed-en-dark-375.png`, `after/mobile-filters-open-es-light-375.png`, `after/mobile-filters-active-en-light-375.png` and `after/mobile-filters-closed-en-light-768.png`.
 3. One draft notice instead of 67 badges (problem 3).
 4. Card diet and a curated first row (problem 5).
 5. Style page reorder, examples as cards (problems 4 and 8).

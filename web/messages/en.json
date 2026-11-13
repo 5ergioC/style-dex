@@ -86,7 +86,9 @@
       "other": "{n} of {total} styles"
     },
     "empty": "No style matches these filters.",
-    "noTags": "No tags recorded yet"
+    "noTags": "No tags recorded yet",
+    "filters": "Filters",
+    "filtersActive": "Filters ({n})"
   },
   "home": {
     "title": "Name the look. Hand your agent the brief.",

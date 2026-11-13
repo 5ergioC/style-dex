@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Local } from "@/components/Local";
-import { decadeLabel, plural, type PluralForms } from "@/lib/i18n";
+import { decadeLabel, format, plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Emblem } from "@/samples/Emblem";
 import { StatusBadge } from "./StatusBadge";
@@ -18,6 +18,8 @@ type Labels = {
   count: PluralForms;
   empty: string;
   noTags: string;
+  filters: string;
+  filtersActive: string;
   decade: string;
   any: string;
   draft: string;
@@ -39,6 +41,8 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   const [kinds, setKinds] = useState<string[]>([]);
   const [tag, setTag] = useState("");
   const [era, setEra] = useState("");
+  // Phones only: kind, tag and era sit behind a toggle so the styles start near the top.
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const allKinds = useMemo(() => Object.keys(kindLabels).filter((k) => styles.some((s) => s.kinds.includes(k as never))), [kindLabels, styles]);
   const allTags = useMemo(() => [...new Set(styles.flatMap((s) => s.tags))].sort(), [styles]);
@@ -75,6 +79,7 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   }, [styles, query, kinds, tag, era]);
 
   const filtered = Boolean(query || kinds.length || tag || era);
+  const hiddenActive = kinds.length + (tag ? 1 : 0) + (era ? 1 : 0);
   const toggleKind = (kind: string) => setKinds((current) => (current.includes(kind) ? current.filter((k) => k !== kind) : [...current, kind]));
   const clear = () => {
     setQuery("");
@@ -104,54 +109,67 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
           </p>
         </div>
 
-        <fieldset>
-          <legend>{labels.kind}</legend>
-          {allKinds.map((kind) => (
-            <label key={kind} className="check">
-              <input type="checkbox" checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
-              {kindLabels[kind]}
+        <button
+          type="button"
+          className="btn btn-ghost filters-toggle"
+          aria-expanded={moreOpen}
+          aria-controls="gallery-more-filters"
+          onClick={() => setMoreOpen((open) => !open)}
+        >
+          {hiddenActive ? format(labels.filtersActive, { n: hiddenActive }, locale) : labels.filters}
+        </button>
+
+        <div id="gallery-more-filters" className="filters-more" data-open={moreOpen}>
+          <fieldset>
+            <legend>{labels.kind}</legend>
+            {allKinds.map((kind) => (
+              <label key={kind} className="check">
+                <input type="checkbox" checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
+                {kindLabels[kind]}
+              </label>
+            ))}
+          </fieldset>
+
+          <div>
+            <label className="label" htmlFor="gallery-tag">
+              {labels.tag}
             </label>
-          ))}
-        </fieldset>
+            <select
+              id="gallery-tag"
+              className="select"
+              value={tag}
+              onChange={(e) => setTag(e.target.value)}
+              disabled={!allTags.length}
+              aria-describedby={allTags.length ? undefined : "gallery-tag-hint"}
+            >
+              <option value="">{labels.any}</option>
+              {allTags.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+            {!allTags.length ? (
+              <p id="gallery-tag-hint" className="hint">
+                {labels.noTags}
+              </p>
+            ) : null}
+          </div>
 
-        <div>
-          <label className="label" htmlFor="gallery-tag">
-            {labels.tag}
-          </label>
-          <select
-            id="gallery-tag"
-            className="select"
-            value={tag}
-            onChange={(e) => setTag(e.target.value)}
-            disabled={!allTags.length}
-            aria-describedby={allTags.length ? undefined : "gallery-tag-hint"}
-          >
-            <option value="">{labels.any}</option>
-            {allTags.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-          {!allTags.length ? (
-            <p id="gallery-tag-hint" className="hint">
-              {labels.noTags}
-            </p>
-          ) : null}
-        </div>
+          <div>
+            <label className="label" htmlFor="gallery-era">
+              {labels.era}
+            </label>
+            <select id="gallery-era" className="select" value={era} onChange={(e) => setEra(e.target.value)}>
+              <option value="">{labels.any}</option>
+              {allEras.map((e) => (
+                <option key={e} value={e}>
+                  {decadeLabel(e, labels.decade)}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <label className="label" htmlFor="gallery-era">
-            {labels.era}
-          </label>
-          <select id="gallery-era" className="select" value={era} onChange={(e) => setEra(e.target.value)}>
-            <option value="">{labels.any}</option>
-            {allEras.map((e) => (
-              <option key={e} value={e}>
-                {decadeLabel(e, labels.decade)}
-              </option>
-            ))}
-          </select>
         </div>
 
         {filtered ? (
