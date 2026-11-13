@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { brandMetadata } from "@/lib/brand";
 import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TryButton } from "@/components/TryStyle";
@@ -22,9 +23,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const style = getStyle(slug);
   if (!style) return {};
+  const title = pick(style.name, locale)!.value;
+  const description = pick(style.summary, locale)!.value;
+  const m = getMessages(locale);
+  const brand = brandMetadata(locale, `${title} · ${m.meta.title}`, description, m.meta.ogAlt);
   return {
-    title: pick(style.name, locale)!.value,
-    description: pick(style.summary, locale)!.value,
+    title,
+    description,
+    // A child segment replaces the parent openGraph object, so the shared image and site name are restated.
+    openGraph: brand.openGraph,
+    twitter: brand.twitter,
     alternates: {
       languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/styles/${slug}/`])),
       types: { "text/markdown": `/styles/${slug}.md` },
