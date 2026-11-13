@@ -1026,32 +1026,6 @@
   color: #111;
 }
 
-/* ---------- Card-based layout: identical cards, media on top, text below ---------- */
-.card-based-layout {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3%;
-  padding: 6.0% 5.0%;
-  background: #eef0f3;
-}
-.card-based-layout > i:nth-child(-n + 3) {
-  display: block;
-  position: relative;
-  border-radius: 2.4cqi;
-  background:
-    linear-gradient(#cfd8e3, #cfd8e3) 0 0 / 100% 52% no-repeat,
-    linear-gradient(#2b3340, #2b3340) 12% 64% / 60% 5% no-repeat,
-    linear-gradient(#a3acb8, #a3acb8) 12% 76% / 76% 4% no-repeat,
-    linear-gradient(#3d6df2, #3d6df2) 12% 90% / 30% 7% no-repeat,
-    #fff;
-  box-shadow: 0 0.4cqi 1.4cqi rgb(0 0 0 / 0.12);
-}
-.card-based-layout > i:nth-child(2) {
-  background-color: #fff;
-  box-shadow: 0 2cqi 4cqi rgb(0 0 0 / 0.16);
-  translate: 0 -1.6cqi;
-}
-
 /* ---------- Classic Mac OS: striped title bar window on a dithered grey desktop ---------- */
 .classic-mac-ui {
   background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px;

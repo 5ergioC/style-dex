@@ -93,6 +93,9 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Portrait Girl", photo by Alexander Krivitskiy | [StockSnap, found through Openverse](https://stocksnap.io/photo/portrait-girl-LGWI9MW3KR) | CC0 1.0 | `duotone` |
 | Roger Fenton, Self-Portrait, 1852 | [The Metropolitan Museum of Art, 286386](https://www.metmuseum.org/art/collection/search/286386) | Public domain (Open Access, CC0) | `collage` |
 | Butterflies on Roses, 1700-1750 | [Cleveland Museum of Art, 2025.112](https://clevelandart.org/art/2025.112) | CC0 | `collage` |
+| "Vegetable Salad", photo by Hermes Rivera | [StockSnap, found through Openverse](https://stocksnap.io/photo/vegetable-salad-20SEYTHOU6) | CC0 1.0 | `card-based-layout` |
+| "Strawberries Fruits", photo by Igor Trepeshchenok | [StockSnap, found through Openverse](https://stocksnap.io/photo/strawberries-fruits-RTRCZHW8HI) | CC0 1.0 | `card-based-layout` |
+| "Family Breakfast", photo by Direct Media | [StockSnap, found through Openverse](https://stocksnap.io/photo/family-breakfast-ERWVLD9KER) | CC0 1.0 | `card-based-layout` |
 
 ## Sources cited in entries
 
