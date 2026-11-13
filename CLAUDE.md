@@ -4,12 +4,13 @@ Read `docs/decisions.md` first. Then read your brief in `briefs/` if you have on
 
 ## First thing, every session
 
-Run `pwd` and `git branch --show-current`. You must be in your own folder (its name ends in `-research` or `-web`) on your own branch:
+Run `pwd` and `git branch --show-current`. You must be in your own folder (its name ends in `-research`, `-web` or `-review`) on your own branch:
 
 | Chat | Folder | Branch |
 |---|---|---|
 | research | `style-dex-research` (a sibling of the main folder) | `research` |
 | web | `style-dex-web` (a sibling of the main folder) | `web` |
+| review | `style-dex-review` (a sibling of the main folder) | `review` |
 
 If you are in the main folder `style-dex` (branch `main`), or the branch does not match, stop before editing, committing or running `git checkout`, and tell Sergio. Never switch branches inside someone else's folder. Use absolute paths inside your own folder.
 
@@ -19,6 +20,9 @@ If you are in the main folder `style-dex` (branch `main`), or the branch does no
 |---|---|---|
 | `research/`, `data/` | research chat (branch `research`) | read |
 | `web/` | build chat (branch `web`) | read |
+| `docs/review/` | review chat (branch `review`) | read |
+
+The review chat may also edit `web/` and `brand/`, but only on branch `review` and only while the web chat is idle; Sergio merges `review` into `main`, and the web chat merges `main` before working again.
 | `schema/`, `briefs/`, `docs/`, `scripts/`, root files | Sergio and the main chat (branch `main`) | read only |
 
 Two chats must never edit the same file. If you need a change in a path you do not own (a schema field, a data fix), do not make it: put it under "Requests" at the top of your final report and tell Sergio.
