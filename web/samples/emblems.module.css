@@ -822,54 +822,6 @@
   border: 0.3cqi solid #000;
 }
 
-/* ---------- Web 1.0 / GeoCities: starfield tile, marquee bar, under-construction stripes ---------- */
-.web-1-0-geocities {
-}
-.web-1-0-geocities::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle, #fff 0.4cqi, transparent 0.6cqi) 0 0 / 9cqi 7cqi,
-    radial-gradient(circle, #ffff00 0.3cqi, transparent 0.5cqi) 4cqi 3cqi / 11cqi 9cqi,
-    #000;
-}
-.web-1-0-geocities > i:nth-child(1) {
-  display: block;
-  left: 0;
-  right: 0;
-  bottom: 8cqi;
-  height: 8cqi;
-  background: repeating-linear-gradient(-45deg, #ffff00 0 3cqi, #000 3cqi 6cqi);
-}
-.web-1-0-geocities > i:nth-child(2) {
-  display: block;
-  left: 10cqi;
-  right: 10cqi;
-  top: 34cqi;
-  height: 0.6cqi;
-  background: linear-gradient(#808080 50%, #fff 50%);
-}
-.web-1-0-geocities > i:nth-child(3) {
-  display: block;
-  left: 50%;
-  top: 40cqi;
-  width: 30cqi;
-  height: 5cqi;
-  translate: -50% 0;
-  background: #0000ee;
-  box-shadow: 0 0 0 0.6cqi #c0c0c0;
-}
-.web-1-0-geocities > b {
-  left: 0;
-  right: 0;
-  top: 12cqi;
-  text-align: center;
-  font: 700 12cqi/1 "Times New Roman", Times, serif;
-  color: #00ff00;
-  text-shadow: 0.6cqi 0.6cqi 0 #ff00ff;
-}
-
 /* ======================= Batch 3 ======================= */
 
 .ascii-rendering { background: #000; }
