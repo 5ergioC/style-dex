@@ -328,36 +328,6 @@
   text-shadow: 0.6cqi 0 #ff00ff, 0 0 3cqi #00ffff;
 }
 
-/* ---------- De Stijl: unequal cells cut by thick black rules ---------- */
-.de-stijl {
-  display: grid;
-  grid-template-columns: 3fr 1fr 2fr;
-  grid-template-rows: 2fr 1fr 1fr;
-  gap: 2.4%;
-  background: #111;
-}
-.de-stijl > i {
-  display: block !important;
-  position: static;
-  background: #fff;
-}
-.de-stijl > i:nth-child(1) {
-  grid-row: span 2;
-  background: #e10600;
-}
-.de-stijl > i:nth-child(2) {
-  grid-column: span 2;
-}
-.de-stijl > i:nth-child(4) {
-  background: #0047ab;
-}
-.de-stijl > i:nth-child(5) {
-  grid-column: span 2;
-}
-.de-stijl > i:nth-child(6) {
-  background: #ffd500;
-}
-
 /* ---------- Flat design: one flat icon with a long, hard shadow on a flat color ---------- */
 .flat-design {
   background: #1abc9c;
