@@ -1071,41 +1071,6 @@
   box-shadow: 0 13cqi 0 -0.2cqi #000;
 }
 
-/* ---------- Custom cursor: a ring and dot on dark, the ring inverting over a link ---------- */
-.custom-cursor {
-  background: #121212;
-}
-.custom-cursor > i:nth-child(1) {
-  display: block;
-  left: 12cqi;
-  top: 28cqi;
-  width: 50cqi;
-  height: 5cqi;
-  background: #f2f2f2;
-  box-shadow: 0 9cqi 0 -0.6cqi #8a8a8a;
-}
-.custom-cursor > i:nth-child(2) {
-  display: block;
-  z-index: 2;
-  left: 34cqi;
-  top: 16cqi;
-  width: 28cqi;
-  height: 28cqi;
-  border-radius: 50%;
-  background: #fff;
-  mix-blend-mode: difference;
-}
-.custom-cursor > i:nth-child(3) {
-  display: block;
-  left: 72cqi;
-  top: 40cqi;
-  width: 3cqi;
-  height: 3cqi;
-  border-radius: 50%;
-  background: #ff5a36;
-  box-shadow: -6cqi -3cqi 0 -0.6cqi rgb(255 90 54 / 0.5), -12cqi -5cqi 0 -1cqi rgb(255 90 54 / 0.25);
-}
-
 /* ---------- Frutiger Aero: sky, glossy grass hill, a water bubble ---------- */
 .frutiger-aero {
   background: linear-gradient(#2fa4e7, #7fd3f7 65%, #e8f8ff);

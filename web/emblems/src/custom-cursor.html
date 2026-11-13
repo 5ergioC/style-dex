@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>custom-cursor emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #ecebe7; font-family: "Segoe UI", system-ui, sans-serif; color: #151515; }
+  nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 24px 40px; font-size: 14px; }
+  nav div { display: flex; gap: 24px; }
+  .list { position: absolute; left: 40px; top: 100px; right: 40px; }
+  .item { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px solid #c9c7c0; padding: 18px 0 16px; }
+  .item h2 { font-size: 62px; line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
+  .item span { font-size: 14px; color: #5e5c56; }
+  .item.dim h2 { color: #a9a7a0; }
+  /* Hover preview that follows the cursor */
+  .preview { position: absolute; z-index: 3; left: 520px; top: 150px; width: 250px; height: 330px; overflow: hidden; rotate: 4deg; box-shadow: 0 20px 50px rgb(0 0 0 / 0.25); }
+  .preview img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb { position: absolute; z-index: 2; left: 690px; top: 420px; width: 150px; height: 100px; overflow: hidden; opacity: 0.5; rotate: -3deg; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  /* The cursor: a ring that has grown over a link and shows a label, inverting what is under it */
+  .cursor { position: absolute; z-index: 6; left: 600px; top: 270px; width: 104px; height: 104px; border-radius: 50%; background: #151515; box-shadow: 0 10px 30px rgb(0 0 0 / 0.3); }
+  .label { position: absolute; z-index: 7; left: 600px; top: 270px; width: 104px; height: 104px; display: grid; place-items: center; font-size: 13px; font-weight: 600; letter-spacing: 0.1em; color: #fff; }
+  .dot { position: absolute; z-index: 6; left: 330px; top: 520px; width: 10px; height: 10px; border-radius: 50%; background: #151515; opacity: 0.3; }
+</style>
+</head>
+<body>
+  <nav><span>Studio Halden</span><div><span>Index</span><span>Info</span></div></nav>
+  <div class="list">
+    <div class="item dim"><h2>Northline</h2><span>Identity, 2025</span></div>
+    <div class="item"><h2>Concrete Year</h2><span>Book, 2024</span></div>
+    <div class="item dim"><h2>Field Coats</h2><span>Campaign, 2024</span></div>
+    <div class="item dim"><h2>Aster</h2><span>Website, 2023</span></div>
+  </div>
+  <div class="thumb"><img src="img/urban-fashion-stocksnap-7IOQMO7JTF.jpg" alt=""></div>
+  <div class="preview"><img src="img/building-construction-stocksnap-Q309TP8KY1.jpg" alt=""></div>
+  <div class="dot"></div>
+  <div class="cursor"></div>
+  <div class="label">VIEW</div>
+</body>
+</html>
