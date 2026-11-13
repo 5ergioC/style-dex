@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>retro-windows-ui emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #008080; font: 13px "MS Sans Serif", Tahoma, "Segoe UI", sans-serif; color: #000; }
+  .raised { background: #c0c0c0; box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf; }
+  .sunken { background: #fff; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf; }
+  .win { position: absolute; padding: 3px; }
+  .bar { height: 22px; padding: 0 3px 0 6px; display: flex; align-items: center; justify-content: space-between; color: #fff; font-weight: 700; background: linear-gradient(90deg, #000080, #1084d0); }
+  .bar.off { background: linear-gradient(90deg, #808080, #b5b5b5); color: #c0c0c0; }
+  .bar .b { display: flex; gap: 2px; }
+  .bar .b i { width: 18px; height: 16px; display: grid; place-items: center; color: #000; font: 700 10px Tahoma, sans-serif; font-style: normal; }
+  .menu { display: flex; gap: 14px; padding: 4px 6px; }
+  .explorer { left: 40px; top: 40px; width: 560px; height: 360px; }
+  .explorer .body { position: absolute; left: 6px; right: 6px; top: 54px; bottom: 28px; display: grid; grid-template-columns: repeat(5, 1fr); align-content: start; gap: 18px; padding: 16px; }
+  .file { display: grid; justify-items: center; gap: 6px; text-align: center; }
+  .folder { width: 40px; height: 30px; background: linear-gradient(#ffe680, #e6b800); border: 1px solid #806600; position: relative; }
+  .folder::before { content: ""; position: absolute; left: -1px; top: -7px; width: 18px; height: 7px; background: #ffe680; border: 1px solid #806600; border-bottom: 0; }
+  .doc { width: 30px; height: 38px; background: #fff; border: 1px solid #000; box-shadow: 2px 2px 0 #808080; }
+  .file.sel span { background: #000080; color: #fff; outline: 1px dotted #ff0; }
+  .status { position: absolute; left: 6px; right: 6px; bottom: 5px; height: 20px; display: flex; gap: 4px; }
+  .status div { padding: 2px 6px; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+  .dialog { left: 470px; top: 230px; width: 380px; }
+  .dialog .body { padding: 18px 16px 14px; display: flex; gap: 16px; align-items: flex-start; }
+  .dialog .ico { width: 34px; height: 34px; border-radius: 50%; background: #f00; color: #fff; display: grid; place-items: center; font: 700 22px Arial, sans-serif; flex: none; }
+  .dialog .prog { margin: 0 16px; height: 22px; padding: 3px; }
+  .dialog .prog i { display: block; height: 100%; width: 62%; background: repeating-linear-gradient(90deg, #000080 0 12px, transparent 12px 14px); }
+  .dialog .btns { display: flex; justify-content: center; gap: 8px; padding: 14px; }
+  .dialog .btns span { width: 84px; height: 24px; display: grid; place-items: center; }
+  .dialog .btns span:first-child { outline: 1px solid #000; }
+  .task { position: absolute; left: 0; right: 0; bottom: 0; height: 32px; display: flex; align-items: center; gap: 4px; padding: 2px 3px; }
+  .start { height: 24px; padding: 0 8px; display: flex; align-items: center; gap: 4px; font-weight: 700; }
+  .start i { width: 16px; height: 14px; background: conic-gradient(#f00 0 25%, #0a0 0 50%, #00f 0 75%, #ff0 0); font-style: normal; }
+  .tbtn { height: 24px; width: 160px; padding: 0 6px; display: flex; align-items: center; }
+  .tbtn.on { box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #fff, inset 2px 2px #808080; background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 2px 2px; font-weight: 700; }
+  .clock { margin-left: auto; height: 24px; padding: 0 10px; display: flex; align-items: center; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+  .icons { position: absolute; right: 30px; top: 30px; display: grid; gap: 24px; justify-items: center; color: #fff; }
+</style>
+</head>
+<body>
+  <div class="icons"><div class="file"><div class="doc" style="background:#c0c0c0"></div><span>My Computer</span></div><div class="file"><div class="folder"></div><span>Network</span></div><div class="file"><div class="doc" style="width:26px;border-radius:0 0 4px 4px;background:#e0e0e0"></div><span>Recycle Bin</span></div></div>
+  <div class="win raised explorer">
+    <div class="bar off">C:\My Documents<div class="b"><i class="raised">_</i><i class="raised">□</i><i class="raised">×</i></div></div>
+    <div class="menu"><span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>V</u>iew</span><span><u>H</u>elp</span></div>
+    <div class="body sunken">
+      <div class="file"><div class="folder"></div><span>Letters</span></div>
+      <div class="file sel"><div class="folder"></div><span>Photos 1998</span></div>
+      <div class="file"><div class="folder"></div><span>School</span></div>
+      <div class="file"><div class="doc"></div><span>budget.xls</span></div>
+      <div class="file"><div class="doc"></div><span>readme.txt</span></div>
+      <div class="file"><div class="doc"></div><span>essay.doc</span></div>
+      <div class="file"><div class="folder"></div><span>Games</span></div>
+    </div>
+    <div class="status"><div style="flex:1">7 object(s)</div><div style="width:120px">1.21 MB</div></div>
+  </div>
+  <div class="win raised dialog">
+    <div class="bar">Copying...<div class="b"><i class="raised">×</i></div></div>
+    <div class="body"><div class="ico">!</div><div>Copying "Photos 1998" to A:\<br>3 minutes remaining</div></div>
+    <div class="prog sunken"><i></i></div>
+    <div class="btns"><span class="raised">Cancel</span></div>
+  </div>
+  <div class="task raised"><span class="start raised"><i></i>Start</span><span class="tbtn raised on">C:\My Documents</span><span class="tbtn raised">Copying...</span><span class="clock">10:42 PM</span></div>
+</body>
+</html>
