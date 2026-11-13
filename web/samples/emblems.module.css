@@ -358,22 +358,6 @@
   opacity: 0.85;
 }
 
-/* ---------- Shader mesh gradient: full-bleed colour spots blended with no edges ---------- */
-.shader-mesh-gradient {
-  background:
-    radial-gradient(at 18% 28%, #f75092 0, transparent 52%),
-    radial-gradient(at 82% 18%, #9f50d3 0, transparent 50%),
-    radial-gradient(at 55% 95%, #241d9a 0, transparent 62%),
-    radial-gradient(at 92% 85%, #f75092 0, transparent 38%),
-    #e0eaff;
-}
-.shader-mesh-gradient > i:nth-child(1) {
-  display: block;
-  inset: -10%;
-  background: radial-gradient(at 40% 55%, #e0eaff 0, transparent 30%);
-  filter: blur(3cqi);
-}
-
 /* ---------- Skeuomorphism: a glossy toggle on stitched leather ---------- */
 .skeuomorphism {
   background:
