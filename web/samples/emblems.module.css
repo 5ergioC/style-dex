@@ -583,36 +583,6 @@
     0 3cqi 6cqi rgb(60 50 120 / 0.2);
 }
 
-/* ---------- Liquid metal: a chrome ring with dispersion fringes on flat grey ---------- */
-.liquid-metal {
-  background: #aaaaac;
-}
-.liquid-metal > i:nth-child(1),
-.liquid-metal > i:nth-child(2),
-.liquid-metal > i:nth-child(3) {
-  display: block;
-  left: 50%;
-  top: 50%;
-  width: 42cqi;
-  height: 42cqi;
-  translate: -50% -50%;
-  border-radius: 50%;
-  border: 9cqi solid transparent;
-  background: linear-gradient(160deg, #fff 0%, #8a8a90 30%, #1a1a1c 48%, #d8d8dc 66%, #fff 80%, #5a5a60 100%) border-box;
-  -webkit-mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
-  mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0) border-box;
-}
-.liquid-metal > i:nth-child(1) {
-  translate: calc(-50% - 0.8cqi) -50%;
-  background: #e0303a border-box;
-  opacity: 0.6;
-}
-.liquid-metal > i:nth-child(2) {
-  translate: calc(-50% + 0.8cqi) -50%;
-  background: #2c62e8 border-box;
-  opacity: 0.6;
-}
-
 /* ---------- Memphis: dots, a stripe-filled circle, triangle and squiggles (SVG) ---------- */
 .memphis-design {
 }
