@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const m = getMessages(locale);
   return {
     ...brandMetadata(locale, m.meta.title, m.meta.description, m.meta.ogAlt),
-    title: { default: m.meta.title, template: `%s · ${m.meta.title}` },
+    title: { default: `${m.meta.title} · ${m.gallery.title}`, template: `%s · ${m.meta.title}` },
     description: m.meta.description,
     alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/`])) },
   };

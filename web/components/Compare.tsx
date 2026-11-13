@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { combinedBrief } from "@/lib/combined-brief";
-import { format, formatList, langAttr } from "@/lib/i18n";
+import { format, langAttr } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Local, Untranslated } from "./Local";
 import { SampleTemplate, type SampleCopy } from "@/samples/Template";
@@ -94,10 +94,12 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                 <div className="compare-table">
                   <div>
                     <h3>{labels.traits}</h3>
-                    <p lang={langAttr(style.traits, locale)}>
-                      {formatList(style.traits.value, locale)}
-                      <Untranslated field={style.traits} locale={locale} note={labels.notTranslated} />
-                    </p>
+                    <ul lang={langAttr(style.traits, locale)}>
+                      {style.traits.value.map((trait) => (
+                        <li key={trait}>{trait}</li>
+                      ))}
+                    </ul>
+                    <Untranslated field={style.traits} locale={locale} note={labels.notTranslated} />
                   </div>
                   <div>
                     <h3>{labels.palette}</h3>

@@ -82,11 +82,19 @@
     "era": "Era",
     "clear": "Clear filters",
     "count": {
-      "one": "{n} of {total} style",
+      "one": "{n} of {total} styles",
       "other": "{n} of {total} styles"
     },
     "empty": "No style matches these filters.",
-    "noTags": "No tags recorded yet"
+    "noTags": "No tags recorded yet",
+    "filters": "Filters",
+    "filtersActive": "Filters ({n})"
+  },
+  "home": {
+    "title": "Name the look. Hand your agent the brief.",
+    "lead": "{n} named web design styles, each with a live sample, real examples and a brief your AI agent can read.",
+    "browse": "Browse the styles",
+    "fanLabel": "Three styles from the catalog"
   },
   "style": {
     "back": "All styles",
@@ -103,6 +111,7 @@
     "place": "Place",
     "since": "Since",
     "related": "Related styles",
+    "seeAlso": "See also",
     "derivedFrom": "Derived from",
     "examples": "Real examples",
     "examplesEmpty": "No real example recorded yet. Research is adding them.",
