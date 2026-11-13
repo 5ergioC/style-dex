@@ -933,58 +933,6 @@
   box-shadow: 0 1.2cqi 2cqi rgb(0 0 0 / 0.5), inset 0 -0.4cqi 0 rgb(0 0 0 / 0.15);
 }
 
-/* ---------- WebGL 3D scene: a lit cube floating over a floor grid, in real CSS 3D ---------- */
-.webgl-3d-scene {
-  background: radial-gradient(circle at 50% 40%, #26264a, #0b0b0f 65%);
-  perspective: 600px;
-}
-.webgl-3d-scene > i:nth-child(1) {
-  display: block;
-  left: -30%;
-  right: -30%;
-  bottom: -4cqi;
-  height: 34cqi;
-  background:
-    linear-gradient(rgb(120 140 255 / 0.35) 1px, transparent 1px) 0 0 / 100% 5cqi,
-    linear-gradient(90deg, rgb(120 140 255 / 0.35) 1px, transparent 1px) 0 0 / 5cqi 100%;
-  transform: rotateX(70deg);
-  transform-origin: 50% 100%;
-  mask: linear-gradient(transparent, #000 60%);
-}
-.webgl-3d-scene > i:nth-child(2),
-.webgl-3d-scene > i:nth-child(3),
-.webgl-3d-scene > i:nth-child(4) {
-  display: block;
-  left: 50%;
-  top: 42%;
-  width: 30cqi;
-  height: 34cqi;
-  translate: -50% -50%;
-}
-.webgl-3d-scene > i:nth-child(2) {
-  background: linear-gradient(135deg, #e0dcff, #a59bff);
-  clip-path: polygon(50% 0, 100% 25%, 50% 50%, 0 25%);
-  filter: drop-shadow(0 0 6cqi rgb(138 125 255 / 0.8));
-}
-.webgl-3d-scene > i:nth-child(3) {
-  background: linear-gradient(180deg, #7b6cff, #3b2fbf);
-  clip-path: polygon(0 25%, 50% 50%, 50% 100%, 0 75%);
-}
-.webgl-3d-scene > i:nth-child(4) {
-  background: linear-gradient(180deg, #4a3cd6, #1c1466);
-  clip-path: polygon(50% 50%, 100% 25%, 100% 75%, 50% 100%);
-}
-.webgl-3d-scene > i:nth-child(5) {
-  display: block;
-  left: 50%;
-  bottom: 9cqi;
-  width: 34cqi;
-  height: 5cqi;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: radial-gradient(rgb(0 0 0 / 0.7), transparent 70%);
-}
-
 /* ---------- Y2K: chrome bubble pill, pink-to-cyan glow and sparkles (SVG) ---------- */
 .y2k {
   background: linear-gradient(135deg, #ffd4ec, #e6dcff 45%, #cff8ff);

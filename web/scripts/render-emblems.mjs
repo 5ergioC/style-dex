@@ -24,7 +24,7 @@ if (!slugs.length) throw new Error(`No emblem pages in ${srcDir}`);
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const port = 9400 + Math.floor(Math.random() * 400);
 const profile = mkdtempSync(path.join(tmpdir(), "emblem-chrome-"));
-const chrome = spawn(chromePath, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--hide-scrollbars", "--force-color-profile=srgb", "--allow-file-access-from-files", "about:blank"], { stdio: "ignore" });
+const chrome = spawn(chromePath, ["--headless=new", `--remote-debugging-port=${port}`, `--user-data-dir=${profile}`, "--hide-scrollbars", "--force-color-profile=srgb", "--allow-file-access-from-files", "--enable-unsafe-swiftshader", "--use-angle=swiftshader", "about:blank"], { stdio: "ignore" });
 
 async function pageSocketUrl() {
   for (let attempt = 0; attempt < 50; attempt++) {
@@ -68,11 +68,12 @@ try {
   await send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   for (const slug of slugs) {
     await send("Page.navigate", { url: pathToFileURL(path.join(srcDir, `${slug}.html`)).href });
-    // Wait for load, decoded images and fonts so the frame is final.
-    await send("Runtime.evaluate", {
-      expression: "new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r))).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))).then(() => document.fonts.ready)",
+    // Wait for load, decoded images, fonts and, when a page draws with WebGL, its window.emblemReady promise.
+    const { exceptionDetails } = await send("Runtime.evaluate", {
+      expression: "new Promise(r => (document.readyState === 'complete' ? r() : addEventListener('load', r))).then(() => Promise.all([...document.images].map(i => i.decode().catch(() => {})))).then(() => document.fonts.ready).then(() => window.emblemReady)",
       awaitPromise: true,
     });
+    if (exceptionDetails) throw new Error(`${slug}: ${exceptionDetails.exception?.description ?? exceptionDetails.text}`);
     await sleep(300);
     const { data } = await send("Page.captureScreenshot", { format: "webp", quality: QUALITY, clip: { x: 0, y: 0, width: WIDTH, height: HEIGHT, scale: 1 } });
     writeFileSync(path.join(outDir, `${slug}.webp`), Buffer.from(data, "base64"));

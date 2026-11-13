@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>webgl-3d-scene emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #e9e6e1; font-family: "Segoe UI", system-ui, sans-serif; color: #1c1d1f; }
+  canvas { position: absolute; inset: 0; width: 960px; height: 600px; display: block; }
+  nav { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; padding: 24px 40px; font-size: 15px; }
+  nav strong { font-size: 17px; letter-spacing: 0.02em; }
+  nav div { display: flex; gap: 24px; color: #55575c; }
+  .copy { position: absolute; left: 48px; top: 150px; width: 300px; }
+  .copy h1 { font-size: 52px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; }
+  .copy p { margin-top: 14px; font-size: 16px; line-height: 1.45; color: #55575c; }
+  .swatches { display: flex; gap: 10px; margin-top: 26px; }
+  .swatches i { width: 26px; height: 26px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); }
+  .swatches i:first-child { outline: 2px solid #1c1d1f; outline-offset: 3px; }
+  .buy { display: flex; align-items: center; gap: 18px; margin-top: 28px; font-size: 18px; font-weight: 600; }
+  .buy a { padding: 12px 22px; border-radius: 999px; background: #1c1d1f; color: #fff; font-size: 15px; }
+  .hint { position: absolute; right: 48px; bottom: 30px; font-size: 13px; color: #6b6d72; display: flex; gap: 10px; align-items: center; }
+  .hint b { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #b9b6b0; display: grid; place-items: center; font-weight: 400; }
+</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <nav><strong>Hum Audio</strong><div><span>Speakers</span><span>Support</span><span>Cart (0)</span></div></nav>
+  <div class="copy">
+    <h1>Pebble One</h1>
+    <p>A room speaker in fired clay. Drag to turn it around.</p>
+    <div class="swatches"><i style="background:#c46a46"></i><i style="background:#3d5a4c"></i><i style="background:#ddd6cb"></i></div>
+    <div class="buy"><span>€249</span><a>Add to cart</a></div>
+  </div>
+  <div class="hint"><b>⟲</b> Drag to orbit</div>
+<script src="gl.js"></script>
+<script>
+drawShader(document.getElementById("c"), `
+// Ray-marched studio scene: a clay speaker with a brushed metal ring on a seamless backdrop.
+float sdRoundCyl(vec3 p, float r, float h, float rr) {
+  vec2 d = vec2(length(p.xz) - r + rr, abs(p.y) - h + rr);
+  return min(max(d.x, d.y), 0.0) + length(max(d, 0.0)) - rr;
+}
+float sdTorus(vec3 p, vec2 t) { vec2 q = vec2(length(p.xz) - t.x, p.y); return length(q) - t.y; }
+vec2 map(vec3 p) {
+  vec3 q = p - vec3(0.62, 0.0, 0.0);
+  float body = sdRoundCyl(q - vec3(0.0, 0.62, 0.0), 0.46, 0.62, 0.28);
+  float grille = length(q.xz) - 0.47;
+  float ring = sdTorus(q - vec3(0.0, 1.13, 0.0), vec2(0.30, 0.03));
+  float floorD = p.y;
+  vec2 r = vec2(floorD, 0.0);
+  if (body < r.x) r = vec2(body, 1.0);
+  if (ring < r.x) r = vec2(ring, 2.0);
+  return r;
+}
+vec3 normalAt(vec3 p) {
+  vec2 e = vec2(0.001, 0.0);
+  return normalize(vec3(map(p + e.xyy).x - map(p - e.xyy).x, map(p + e.yxy).x - map(p - e.yxy).x, map(p + e.yyx).x - map(p - e.yyx).x));
+}
+float softShadow(vec3 ro, vec3 rd) {
+  float res = 1.0, t = 0.02;
+  for (int i = 0; i < 64; i++) {
+    float h = map(ro + rd * t).x;
+    res = min(res, 10.0 * h / t);
+    t += clamp(h, 0.01, 0.2);
+    if (res < 0.001 || t > 6.0) break;
+  }
+  return clamp(res, 0.0, 1.0);
+}
+float ao(vec3 p, vec3 n) {
+  float occ = 0.0, w = 1.0;
+  for (int i = 1; i < 6; i++) { float h = 0.04 * float(i); occ += (h - map(p + n * h).x) * w; w *= 0.7; }
+  return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
+}
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  vec3 ro = vec3(-0.2, 1.9, 5.4);
+  vec3 ta = vec3(0.45, 0.55, 0.0);
+  vec3 ww = normalize(ta - ro), uu = normalize(cross(ww, vec3(0, 1, 0))), vv = cross(uu, ww);
+  vec3 rd = normalize(uv.x * uu + uv.y * vv + 2.1 * ww);
+  vec3 bg = mix(vec3(0.93, 0.92, 0.90), vec3(0.84, 0.82, 0.79), clamp(-uv.y + 0.3, 0.0, 1.0));
+  vec3 col = bg;
+  float t = 0.0; vec2 h = vec2(0.0);
+  for (int i = 0; i < 160; i++) { h = map(ro + rd * t); if (h.x < 0.0005 || t > 20.0) break; t += h.x; }
+  if (t < 20.0) {
+    vec3 p = ro + rd * t, n = normalAt(p);
+    vec3 key = normalize(vec3(-0.6, 0.9, 0.5));
+    float dif = max(dot(n, key), 0.0) * softShadow(p + n * 0.002, key);
+    float occ = ao(p, n);
+    float sky = 0.5 + 0.5 * n.y;
+    vec3 albedo;
+    float spec = 0.0;
+    if (h.y < 0.5) {
+      albedo = vec3(0.80, 0.78, 0.75);
+    } else if (h.y < 1.5) {
+      vec3 q = p - vec3(0.62, 0.0, 0.0);
+      // Clay with a perforated grille band on the lower body
+      albedo = vec3(0.70, 0.36, 0.24);
+      float a = atan(q.z, q.x);
+      float holes = step(0.55, sin(a * 60.0) * sin(q.y * 70.0));
+      if (q.y > 0.18 && q.y < 0.82) albedo *= 1.0 - 0.35 * holes;
+      spec = 0.15;
+    } else {
+      albedo = vec3(0.75);
+      spec = 0.9;
+    }
+    vec3 hv = normalize(key - rd);
+    col = albedo * (0.95 * dif * vec3(1.0, 0.96, 0.9) + 0.42 * sky * occ * vec3(0.95, 0.93, 0.92));
+    col += spec * pow(max(dot(n, hv), 0.0), h.y > 1.5 ? 80.0 : 24.0) * dif;
+    if (h.y > 1.5) col += 0.35 * pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
+    col = mix(col, bg, smoothstep(5.0, 11.0, t) * step(h.y, 0.5));
+  }
+  col = pow(col, vec3(0.9));
+  // Light film grain
+  col += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.02;
+  gl_FragColor = vec4(col, 1.0);
+}
+`);
+</script>
+</body>
+</html>

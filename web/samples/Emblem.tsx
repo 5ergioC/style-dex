@@ -121,7 +121,7 @@ type Props = { slug: string; swatches?: string[]; traits?: string[]; className?:
  * Styles whose emblem is a rendered mini page (web/emblems/src/<slug>.html, rendered to
  * public/emblems/<slug>.webp by scripts/render-emblems.mjs). The render replaces the CSS/SVG drawing.
  */
-const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling"]);
+const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling", "webgl-3d-scene"]);
 
 export function Emblem({ slug, swatches = [], traits = [], className }: Props) {
   if (RENDERED.has(slug)) {
