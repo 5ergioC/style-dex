@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import css from "./emblems.module.css";
 import { ART_BATCH_2, MARK_BATCH_2 } from "./emblem-art";
+import { ART_REDO } from "./emblem-art-redo";
 import { random } from "./random";
 
 /**
@@ -54,30 +55,6 @@ function PointillistDots() {
   );
 }
 
-/** Ukiyo-e: an original stylized wave with curling crests, banded sky and a red seal. */
-function UkiyoeWave() {
-  return (
-    <svg className={css.svg} viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice">
-      <rect width="180" height="100" fill="#F2E8D5" />
-      <rect width="180" height="22" fill="#1F3A5F" opacity="0.18" />
-      <path d="M0 14 H180" stroke="#1F3A5F" strokeOpacity="0.25" strokeWidth="5" />
-      <circle cx="140" cy="34" r="11" fill="#C8402E" opacity="0.9" />
-      <path
-        d="M0 70 C 20 40, 50 30, 72 46 C 60 40, 48 50, 58 58 C 66 64, 78 56, 74 48 C 92 66, 120 70, 180 60 V100 H0 Z"
-        fill="#1F3A5F"
-        stroke="#1B1B1B"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-      <path d="M0 84 C 30 70, 60 92, 96 80 S 150 74, 180 82 V100 H0 Z" fill="#3E6E9C" stroke="#1B1B1B" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M58 58 c -3 -6, 2 -10, 6 -8 M64 52 c -2 -4, 1 -7, 4 -6 M70 47 c -1 -3, 1 -5, 3 -4" stroke="#F2E8D5" strokeWidth="2" fill="none" strokeLinecap="round" />
-      <path d="M8 92 q 10 -8 20 0 q 10 -8 20 0 q 10 -8 20 0" stroke="#F2E8D5" strokeWidth="1.6" fill="none" />
-      <rect x="152" y="58" width="16" height="16" fill="#C8402E" />
-      <rect x="155" y="61" width="10" height="10" fill="none" stroke="#F2E8D5" strokeWidth="1.4" />
-    </svg>
-  );
-}
-
 /** Memphis: a squiggle and a zigzag, the two lines Memphis compositions are known for. */
 function MemphisLines() {
   return (
@@ -121,11 +98,11 @@ function Sparkles() {
 const ART: Record<string, () => ReactNode> = {
   halftone: () => <HalftoneDots />,
   pointillism: () => <PointillistDots />,
-  "ukiyo-e": () => <UkiyoeWave />,
   "memphis-design": () => <MemphisLines />,
   "pop-art": () => <PopBurst />,
   y2k: () => <Sparkles />,
   ...ART_BATCH_2,
+  ...ART_REDO,
 };
 
 /** Decorative text some emblems carry. Language-neutral marks, not copy. */
@@ -134,7 +111,7 @@ const MARK: Record<string, string> = {
   "minimalism-swiss": "01",
   neubrutalism: "★",
   "cyberpunk-ui": "//04",
-  vaporwave: "ｖａｐｏｒ",
+  "synthwave-outrun": "OUTRUN",
   ...MARK_BATCH_2,
 };
 

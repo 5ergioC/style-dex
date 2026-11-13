@@ -110,40 +110,22 @@ export function Psychedelic() {
   );
 }
 
-/** Parallax scrolling: three cut-out mountain planes, offset as if mid-scroll. */
-function Parallax() {
-  return (
-    <Svg bg="#ffd9b0">
-      <circle cx="132" cy="30" r="12" fill="#fff4e0" />
-      <path d="M-10 70 L30 34 L60 58 L96 26 L140 62 L190 36 V100 H-10 Z" fill="#e8a2a2" transform="translate(-8 -6)" />
-      <path d="M-10 82 L40 50 L84 76 L120 48 L190 80 V100 H-10 Z" fill="#a35d7a" />
-      <path d="M-10 92 L26 72 L70 90 L112 70 L150 88 L190 74 V100 H-10 Z" fill="#3d2a4f" transform="translate(10 6)" />
-      <path d="M150 12 v18 M146 26 l4 4 l4 -4" stroke="#3d2a4f" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-    </Svg>
-  );
-}
-
-/** Smooth scroll: an ease-out curve traced by a moving page position, plus a wheel. */
-function SmoothScroll() {
-  return (
-    <Svg bg="#f4f1ec">
-      <path d="M20 84 H164 M20 84 V14" stroke="#c9c2b8" strokeWidth="1" />
-      <path d="M20 84 C 60 84, 70 16, 164 16" fill="none" stroke="#1c1c1c" strokeWidth="2.5" />
-      {[0.15, 0.3, 0.45, 0.6, 0.75].map((t) => {
-        const x = 20 + 144 * (3 * (1 - t) ** 2 * t * 0.28 + 3 * (1 - t) * t * t * 0.35 + t ** 3);
-        const y = 84 - 68 * (3 * (1 - t) * t * t + t ** 3);
-        return <circle key={t} cx={x} cy={y} r={2 + t * 2} fill="#d95d39" opacity={0.3 + t * 0.7} />;
-      })}
-      <rect x="146" y="44" width="16" height="26" rx="8" fill="none" stroke="#1c1c1c" strokeWidth="2" />
-      <path d="M154 50 v6" stroke="#d95d39" strokeWidth="2.5" strokeLinecap="round" />
-    </Svg>
-  );
-}
-
-/** Synthwave / Outrun: a glowing low sun behind cyan wireframe mountains on a magenta laser grid. */
+/**
+ * Synthwave / Outrun: a striped low sun behind cyan wireframe mountains, palm silhouettes and a glowing
+ * magenta laser grid, under scanlines. The one emblem in the catalog that keeps a sun over a horizon.
+ */
 export function Synthwave() {
   const grid = Array.from({ length: 13 }, (_, i) => <line key={`v${i}`} x1={90 + (i - 6) * 6} y1="64" x2={90 + (i - 6) * 40} y2="100" />);
   const rows = [68, 73, 80, 89].map((y) => <line key={`h${y}`} x1="0" y1={y} x2="180" y2={y} />);
+  const palm = (x: number, flip: number) => (
+    <g key={x} transform={`translate(${x} 64) scale(${flip} 1)`} fill="#0d0518">
+      <path d="M0 0 C 1 -10, 3 -20, 7 -30 L 8.6 -29.4 C 5 -20, 3 -10, 2.4 0 Z" />
+      <path d="M7.6 -30 C 0 -34, -8 -32, -12 -26 C -6 -30, 0 -30, 7.6 -29 Z" />
+      <path d="M7.6 -30 C 14 -36, 22 -34, 26 -28 C 20 -32, 14 -31, 7.6 -29 Z" />
+      <path d="M7.6 -30 C 4 -38, -2 -40, -6 -38 C -1 -37, 3 -35, 7.4 -29.6 Z" />
+      <path d="M7.6 -30 C 12 -24, 14 -18, 13 -12 C 12 -18, 10 -23, 7 -29 Z" />
+    </g>
+  );
   return (
     <Svg>
       <defs>
@@ -156,16 +138,35 @@ export function Synthwave() {
           <stop offset="0.5" stopColor="#ff6c11" />
           <stop offset="1" stopColor="#ff2a6d" />
         </linearGradient>
+        <mask id="synth-sun-stripes">
+          <rect width="180" height="100" fill="#fff" />
+          {[50, 54.5, 58.5, 62].map((y, i) => (
+            <rect key={y} y={y} width="180" height={0.9 + i * 0.5} fill="#000" />
+          ))}
+        </mask>
+        <filter id="synth-glow" x="-10%" y="-10%" width="120%" height="120%">
+          <feGaussianBlur stdDeviation="1.2" result="b" />
+          <feMerge>
+            <feMergeNode in="b" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+        <pattern id="synth-scan" width="2" height="2" patternUnits="userSpaceOnUse">
+          <rect width="2" height="0.8" fill="#000" fillOpacity="0.22" />
+        </pattern>
       </defs>
       <rect width="180" height="100" fill="url(#synth-sky)" />
-      <path d="M62 64 A28 28 0 0 1 118 64 Z" fill="url(#synth-sun)" />
-      <path d="M0 64 L22 44 L38 58 L60 36 L80 64 M100 64 L124 40 L142 56 L160 42 L180 60" fill="none" stroke="#05d9e8" strokeWidth="1.4" />
+      <path d="M62 64 A28 28 0 0 1 118 64 Z" fill="url(#synth-sun)" mask="url(#synth-sun-stripes)" />
+      <path d="M0 64 L22 44 L38 58 L60 36 L80 64 M100 64 L124 40 L142 56 L160 42 L180 60" fill="none" stroke="#05d9e8" strokeWidth="1.4" filter="url(#synth-glow)" />
       <rect y="64" width="180" height="36" fill="#1a0b2e" />
-      <g stroke="#ff2a6d" strokeWidth="0.9">
+      <g stroke="#ff2a6d" strokeWidth="0.9" filter="url(#synth-glow)">
         {grid}
         {rows}
       </g>
       <line x1="0" y1="64" x2="180" y2="64" stroke="#ff2a6d" strokeWidth="1.6" />
+      {palm(18, 1)}
+      {palm(164, -1)}
+      <rect width="180" height="100" fill="url(#synth-scan)" />
     </Svg>
   );
 }
@@ -216,8 +217,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
   "pixel-art-ui": () => <PixelSprites />,
   "particle-effects": () => <Particles />,
   psychedelic: () => <Psychedelic />,
-  "parallax-scrolling": () => <Parallax />,
-  "smooth-scroll": () => <SmoothScroll />,
   "synthwave-outrun": () => <Synthwave />,
   scrollytelling: () => <Scrolly />,
   "kinetic-typography": () => <Kinetic />,

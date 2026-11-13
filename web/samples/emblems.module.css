@@ -867,60 +867,9 @@
   opacity: 0.85;
 }
 
-/* ---------- Scroll-driven animation: a progress bar and cards caught mid-reveal ---------- */
+/* ---------- Scroll-driven animation: an article mid-read (SVG in emblem-art-redo.tsx) ---------- */
 .scroll-driven-animation {
   background: #f6f7fb;
-}
-.scroll-driven-animation > i:nth-child(1) {
-  display: block;
-  left: 0;
-  top: 0;
-  height: 2.4cqi;
-  width: 62%;
-  background: #0a66ff;
-}
-.scroll-driven-animation > i:nth-child(2),
-.scroll-driven-animation > i:nth-child(3),
-.scroll-driven-animation > i:nth-child(4) {
-  display: block;
-  left: 10cqi;
-  width: 64cqi;
-  height: 12cqi;
-  border-radius: 2cqi;
-  background: #fff;
-  border: 0.4cqi solid #dfe3ee;
-  box-shadow: 0 1cqi 3cqi rgb(20 30 60 / 0.08);
-}
-.scroll-driven-animation > i:nth-child(2) {
-  top: 8cqi;
-}
-.scroll-driven-animation > i:nth-child(3) {
-  top: 24cqi;
-  opacity: 0.6;
-  translate: 6cqi 0;
-}
-.scroll-driven-animation > i:nth-child(4) {
-  top: 40cqi;
-  opacity: 0.25;
-  translate: 12cqi 0;
-}
-.scroll-driven-animation > i:nth-child(5) {
-  display: block;
-  right: 4cqi;
-  top: 6cqi;
-  bottom: 6cqi;
-  width: 1.4cqi;
-  border-radius: 9cqi;
-  background: #dfe3ee;
-}
-.scroll-driven-animation > i:nth-child(6) {
-  display: block;
-  right: 4cqi;
-  top: 20cqi;
-  width: 1.4cqi;
-  height: 14cqi;
-  border-radius: 9cqi;
-  background: #0a66ff;
 }
 
 /* ---------- Shader mesh gradient: full-bleed colour spots blended with no edges ---------- */
@@ -976,46 +925,12 @@
   box-shadow: 0 1.2cqi 2cqi rgb(0 0 0 / 0.5), inset 0 -0.4cqi 0 rgb(0 0 0 / 0.15);
 }
 
-/* ---------- Ukiyo-e: wave, banded sky and seal (SVG) ---------- */
+/* ---------- Ukiyo-e and Vaporwave: SVG in emblem-art-redo.tsx; the class only sets a ground ---------- */
 .ukiyo-e {
   background: #f2e8d5;
 }
-
-/* ---------- Vaporwave: a striped sunset sun over a magenta perspective grid ---------- */
 .vaporwave {
-  background: linear-gradient(#2d1b4e 0%, #b967ff 55%, #ff71ce 62%);
-}
-.vaporwave > i:nth-child(1) {
-  display: block;
-  left: 50%;
-  top: 8cqi;
-  width: 36cqi;
-  height: 36cqi;
-  translate: -50% 0;
-  border-radius: 50%;
-  background: linear-gradient(#ffe66d, #ff71ce 70%);
-  -webkit-mask: repeating-linear-gradient(#000 0 2.4cqi, transparent 2.4cqi 3.2cqi) 0 50% / 100% 50% no-repeat, linear-gradient(#000 0 0) 0 0 / 100% 50% no-repeat;
-  mask: repeating-linear-gradient(#000 0 2.4cqi, transparent 2.4cqi 3.2cqi) 0 100% / 100% 55% no-repeat, linear-gradient(#000 0 0) 0 0 / 100% 46% no-repeat;
-}
-.vaporwave > i:nth-child(2) {
-  display: block;
-  left: -40%;
-  right: -40%;
-  bottom: -2cqi;
-  height: 26cqi;
-  background:
-    linear-gradient(#01cdfe 0.4cqi, transparent 0.4cqi) 0 0 / 100% 4cqi,
-    linear-gradient(90deg, #01cdfe 0.4cqi, transparent 0.4cqi) 0 0 / 6cqi 100%,
-    #2d1b4e;
-  transform: perspective(30cqi) rotateX(58deg);
-  transform-origin: 50% 100%;
-}
-.vaporwave > b {
-  left: 4cqi;
-  top: 4cqi;
-  font: 700 6cqi/1 "MS Gothic", "Segoe UI", sans-serif;
-  color: #05ffa1;
-  letter-spacing: 0.1em;
+  background: #e9dbff;
 }
 
 /* ---------- WebGL 3D scene: a lit cube floating over a floor grid, in real CSS 3D ---------- */
@@ -1119,6 +1034,20 @@
 .parallax-scrolling { background: #ffd9b0; }
 .smooth-scroll { background: #f4f1ec; }
 .synthwave-outrun { background: #1a0b2e; }
+/* Chrome display type above the sun: sky-to-ground metal gradient with a magenta outline glow */
+.synthwave-outrun > b {
+  left: 50%;
+  top: 9cqi;
+  translate: -50% 0;
+  font: italic 900 11cqi/1 Impact, "Arial Black", sans-serif;
+  letter-spacing: 0.06em;
+  background: linear-gradient(#e8f6ff 0 40%, #5b6b8c 48%, #1a0b2e 52%, #ff9ad5 70%, #fff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.25cqi #ff2a6d;
+  filter: drop-shadow(0 0 1.2cqi #ff2a6d);
+}
 .scrollytelling { background: #f7f5f0; }
 .kinetic-typography { background: #f6d6c8; }
 
