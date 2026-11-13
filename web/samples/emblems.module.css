@@ -448,51 +448,6 @@
   color: #111;
 }
 
-/* ---------- Classic Mac OS: striped title bar window on a dithered grey desktop ---------- */
-.classic-mac-ui {
-  background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px;
-}
-.classic-mac-ui > i:nth-child(1) {
-  display: block;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 7cqi;
-  background: #fff;
-  border-bottom: 1px solid #000;
-}
-.classic-mac-ui > i:nth-child(2) {
-  display: block;
-  left: 16cqi;
-  top: 14cqi;
-  width: 64cqi;
-  height: 40cqi;
-  background:
-    repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 0 0 / 100% 6cqi no-repeat,
-    #fff;
-  border: 1px solid #000;
-  box-shadow: 1cqi 1cqi 0 #000;
-}
-.classic-mac-ui > i:nth-child(3) {
-  display: block;
-  left: 19cqi;
-  top: 15cqi;
-  width: 4cqi;
-  height: 4cqi;
-  background: #fff;
-  border: 1px solid #000;
-}
-.classic-mac-ui > i:nth-child(4) {
-  display: block;
-  left: 24cqi;
-  top: 26cqi;
-  width: 9cqi;
-  height: 9cqi;
-  background: #fff;
-  border: 1px solid #000;
-  box-shadow: 0 13cqi 0 -0.2cqi #000;
-}
-
 /* ---------- Frutiger Aero: sky, glossy grass hill, a water bubble ---------- */
 .frutiger-aero {
   background: linear-gradient(#2fa4e7, #7fd3f7 65%, #e8f8ff);
