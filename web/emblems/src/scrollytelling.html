@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scrollytelling emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f7f5f0; font-family: Georgia, serif; color: #222; }
+  header { height: 48px; border-bottom: 1px solid #ddd8cc; display: flex; align-items: center; justify-content: space-between; padding: 0 36px; font: 600 14px "Segoe UI", sans-serif; }
+  header .bar { position: absolute; left: 0; top: 47px; height: 3px; width: 46%; background: #d1495b; }
+  /* Text steps scroll past on the left; the chart on the right is sticky and follows the active step */
+  .steps { position: absolute; left: 40px; top: 48px; width: 330px; }
+  .step { margin-top: 56px; padding: 18px 20px; background: #fff; border: 1px solid #e2ddd3; font-size: 17px; line-height: 1.5; opacity: 0.35; }
+  .step.on { opacity: 1; border-color: #d1495b; box-shadow: 0 10px 30px rgb(0 0 0 / 0.08); }
+  .step.first { margin-top: 22px; opacity: 0.2; }
+  .step b { color: #d1495b; }
+  .chart { position: absolute; left: 420px; top: 90px; width: 500px; height: 440px; }
+  .chart h2 { font: 700 22px Georgia, serif; }
+  .chart small { display: block; margin-top: 4px; font: 13px "Segoe UI", sans-serif; color: #77736a; }
+  svg { margin-top: 18px; }
+  .note { font: 600 13px "Segoe UI", sans-serif; }
+</style>
+</head>
+<body>
+  <header><span>The Long Drought</span><span>An illustrated story</span><div class="bar"></div></header>
+  <div class="steps">
+    <div class="step first">In the first years the reservoir refilled every spring.</div>
+    <div class="step on">Then came <b>the dry decade</b>: four winters in a row with almost no snow on the ridge.</div>
+    <div class="step">By the end, the old village church stood clear of the water again.</div>
+  </div>
+  <div class="chart">
+    <h2>Water level, by year</h2>
+    <small>Illustrative series</small>
+    <svg width="500" height="360" viewBox="0 0 500 360" font-family="Segoe UI, sans-serif" font-size="12">
+      <g fill="#c9c4ba">
+        <rect x="10" y="60" width="36" height="260" /><rect x="58" y="72" width="36" height="248" /><rect x="106" y="54" width="36" height="266" /><rect x="154" y="80" width="36" height="240" />
+      </g>
+      <g fill="#d1495b">
+        <rect x="202" y="140" width="36" height="180" /><rect x="250" y="190" width="36" height="130" /><rect x="298" y="226" width="36" height="94" /><rect x="346" y="250" width="36" height="70" />
+      </g>
+      <g fill="#c9c4ba" opacity="0.5"><rect x="394" y="232" width="36" height="88" /><rect x="442" y="214" width="36" height="106" /></g>
+      <path d="M0 320 H490" stroke="#222" />
+      <path d="M200 120 V40 H384 V230" fill="none" stroke="#d1495b" stroke-dasharray="4 4" />
+      <text x="292" y="32" text-anchor="middle" class="note" fill="#d1495b">the dry decade</text>
+      <g fill="#77736a"><text x="28" y="338" text-anchor="middle">Y1</text><text x="220" y="338" text-anchor="middle">Y5</text><text x="364" y="338" text-anchor="middle">Y8</text><text x="460" y="338" text-anchor="middle">Y10</text></g>
+    </svg>
+  </div>
+</body>
+</html>

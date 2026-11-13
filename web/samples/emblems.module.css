@@ -338,7 +338,6 @@
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
 .dithering { background: #0a2540; }
-.scrollytelling { background: #f7f5f0; }
 
 /* ---------- Broken grid: column lines with blocks breaking out of them ---------- */
 .broken-grid-layout {
