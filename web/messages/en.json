@@ -82,7 +82,7 @@
     "era": "Era",
     "clear": "Clear filters",
     "count": {
-      "one": "{n} of {total} style",
+      "one": "{n} of {total} styles",
       "other": "{n} of {total} styles"
     },
     "empty": "No style matches these filters.",
