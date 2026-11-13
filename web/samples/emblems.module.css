@@ -1097,61 +1097,6 @@
   box-shadow: 0 13cqi 0 -0.2cqi #000;
 }
 
-/* ---------- Collage: torn paper scraps, a photo cut-out and tape ---------- */
-.collage {
-  background: #efe9dc;
-}
-.collage > i:nth-child(1) {
-  display: block;
-  left: 6cqi;
-  top: 8cqi;
-  width: 46cqi;
-  height: 36cqi;
-  background: linear-gradient(170deg, #8fb3c9, #c8a97e 70%, #6c5640);
-  clip-path: polygon(0 4%, 12% 0, 30% 3%, 52% 0, 76% 4%, 100% 1%, 98% 30%, 100% 62%, 97% 100%, 60% 96%, 34% 100%, 8% 97%, 2% 64%);
-  rotate: -5deg;
-  filter: drop-shadow(1cqi 1.6cqi 1.6cqi rgb(0 0 0 / 0.3));
-}
-.collage > i:nth-child(2) {
-  display: block;
-  right: 8cqi;
-  top: 14cqi;
-  width: 34cqi;
-  height: 26cqi;
-  background: #e63946;
-  rotate: 7deg;
-  filter: drop-shadow(1cqi 1.6cqi 1.6cqi rgb(0 0 0 / 0.3));
-}
-.collage > i:nth-child(3) {
-  display: block;
-  left: 36cqi;
-  top: 6cqi;
-  width: 18cqi;
-  height: 5cqi;
-  background: rgb(255 240 190 / 0.75);
-  rotate: 14deg;
-  z-index: 2;
-}
-.collage > i:nth-child(4) {
-  display: block;
-  left: 54cqi;
-  bottom: 6cqi;
-  width: 28cqi;
-  height: 9cqi;
-  background: #fff;
-  border: 0.4cqi solid #1a1a1a;
-  rotate: -3deg;
-}
-.collage > i:nth-child(5) {
-  display: block;
-  left: 20cqi;
-  bottom: 4cqi;
-  width: 14cqi;
-  height: 14cqi;
-  border-radius: 50%;
-  background: #2a9d8f;
-}
-
 /* ---------- Custom cursor: a ring and dot on dark, the ring inverting over a link ---------- */
 .custom-cursor {
   background: #121212;
