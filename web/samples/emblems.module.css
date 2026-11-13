@@ -157,43 +157,6 @@
   background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
 }
 
-/* ---------- Brutalism: browser-default type, a raw link, hard black slabs ---------- */
-.brutalism {
-  background: #fff;
-}
-.brutalism > i:nth-child(1) {
-  display: block;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 9cqi;
-  background: #000;
-}
-.brutalism > i:nth-child(2) {
-  display: block;
-  left: 6cqi;
-  bottom: 9cqi;
-  width: 46cqi;
-  height: 1.6cqi;
-  background: #0000ee;
-  box-shadow: 0 -6cqi 0 -0.2cqi #0000ee;
-}
-.brutalism > i:nth-child(3) {
-  display: block;
-  right: 5cqi;
-  bottom: 5cqi;
-  width: 26cqi;
-  height: 26cqi;
-  border: 1.6cqi solid #000;
-}
-.brutalism > b {
-  left: 4cqi;
-  top: 15cqi;
-  font: 400 19cqi/1 "Times New Roman", Times, serif;
-  color: #000;
-  letter-spacing: -0.04em;
-}
-
 /* ---------- Claymorphism: puffy pastel blobs with inner highlights ---------- */
 .claymorphism {
   background: #eaf2ff;
