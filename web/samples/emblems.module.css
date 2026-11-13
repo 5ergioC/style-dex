@@ -505,36 +505,6 @@
     0 3cqi 6cqi rgb(60 50 120 / 0.2);
 }
 
-/* ---------- Minimalism / Swiss: grid, flush-left numeral, one red square ---------- */
-.minimalism-swiss {
-  background:
-    linear-gradient(90deg, #e6e6e6 1px, transparent 1px) 0 0 / 12.5% 100%,
-    #fff;
-}
-.minimalism-swiss > i:nth-child(1) {
-  display: block;
-  right: 12.5%;
-  top: 10cqi;
-  width: 12.5%;
-  aspect-ratio: 1;
-  background: #e30613;
-}
-.minimalism-swiss > i:nth-child(2) {
-  display: block;
-  left: 6cqi;
-  right: 6cqi;
-  bottom: 9cqi;
-  height: 0.6cqi;
-  background: #000;
-}
-.minimalism-swiss > b {
-  left: 5cqi;
-  top: 6cqi;
-  font: 700 30cqi/0.8 "Helvetica Neue", Helvetica, Arial, sans-serif;
-  letter-spacing: -0.06em;
-  color: #000;
-}
-
 /* ---------- Neubrutalism: a yellow card with thick outline, hard shadow and a sticker ---------- */
 .neubrutalism {
   background: #f4f4f0;

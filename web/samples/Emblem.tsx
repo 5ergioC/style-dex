@@ -105,7 +105,6 @@ const ART: Record<string, () => ReactNode> = {
 /** Decorative text some emblems carry. Language-neutral marks, not copy. */
 const MARK: Record<string, string> = {
   brutalism: "<h1>",
-  "minimalism-swiss": "01",
   neubrutalism: "★",
   "cyberpunk-ui": "//04",
   ...MARK_BATCH_2,
@@ -117,7 +116,7 @@ type Props = { slug: string; swatches?: string[]; traits?: string[]; className?:
  * Styles whose emblem is a rendered mini page (web/emblems/src/<slug>.html, rendered to
  * public/emblems/<slug>.webp by scripts/render-emblems.mjs). The render replaces the CSS/SVG drawing.
  */
-const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling", "webgl-3d-scene", "liquid-metal", "synthwave-outrun", "material-design", "scroll-driven-animation", "smooth-scroll", "view-transitions", "webgl-image-distortion", "duotone", "collage", "card-based-layout", "fluent-design", "custom-cursor", "split-screen-layout", "cybercore", "art-nouveau", "bauhaus", "de-stijl", "memphis-design", "op-art"]);
+const RENDERED = new Set(["ukiyo-e", "vaporwave", "parallax-scrolling", "webgl-3d-scene", "liquid-metal", "synthwave-outrun", "material-design", "scroll-driven-animation", "smooth-scroll", "view-transitions", "webgl-image-distortion", "duotone", "collage", "card-based-layout", "fluent-design", "custom-cursor", "split-screen-layout", "cybercore", "art-nouveau", "bauhaus", "de-stijl", "memphis-design", "op-art", "minimalism-swiss"]);
 
 export function Emblem({ slug, swatches = [], traits = [], className }: Props) {
   if (RENDERED.has(slug)) {
