@@ -157,42 +157,6 @@
   background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
 }
 
-/* ---------- Claymorphism: puffy pastel blobs with inner highlights ---------- */
-.claymorphism {
-  background: #eaf2ff;
-}
-.claymorphism > i:nth-child(-n + 3) {
-  display: block;
-  box-shadow:
-    inset -2.4cqi -2.4cqi 4cqi rgb(0 0 0 / 0.12),
-    inset 2.4cqi 2.4cqi 4cqi rgb(255 255 255 / 0.75),
-    2cqi 4cqi 6cqi rgb(80 110 170 / 0.25);
-}
-.claymorphism > i:nth-child(1) {
-  left: 8cqi;
-  top: 12cqi;
-  width: 44cqi;
-  height: 30cqi;
-  border-radius: 8cqi;
-  background: #fdbcb4;
-}
-.claymorphism > i:nth-child(2) {
-  right: 10cqi;
-  top: 8cqi;
-  width: 26cqi;
-  height: 26cqi;
-  border-radius: 50%;
-  background: #98e8c1;
-}
-.claymorphism > i:nth-child(3) {
-  left: 40cqi;
-  bottom: 6cqi;
-  width: 40cqi;
-  height: 14cqi;
-  border-radius: 99cqi;
-  background: #c9b6ff;
-}
-
 /* ---------- Constructivism: a red wedge cutting diagonally across kraft paper ---------- */
 .constructivism {
   background: #f1e9da;
