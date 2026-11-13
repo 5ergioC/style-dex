@@ -101,6 +101,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Urban Fashion", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/urban-fashion-7IOQMO7JTF) | CC0 1.0 | `custom-cursor` |
 | "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout` |
 | NASA Blue Marble 2007 West | [NASA image library, GSFC_20171208_Archive_e002131](https://images.nasa.gov/details/GSFC_20171208_Archive_e002131) | Public domain (NASA) | `cybercore` |
+| Alphonse Mucha, Lorenzaccio, 1896-1900 | [Cleveland Museum of Art, 1973.1018](https://clevelandart.org/art/1973.1018) | CC0 | `art-nouveau` |
 
 ## Sources cited in entries
 

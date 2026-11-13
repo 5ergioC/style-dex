@@ -939,7 +939,6 @@
 /* ======================= Batch 2 ======================= */
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
-.art-nouveau { background: #f3ead7; }
 .dithering { background: #0a2540; }
 .pixel-art-ui { background: #212529; }
 .particle-effects { background: #0b1026; }

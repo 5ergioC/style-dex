@@ -212,7 +212,6 @@ function Kinetic() {
 }
 
 export const ART_BATCH_2: Record<string, () => ReactNode> = {
-  "art-nouveau": () => <Nouveau />,
   dithering: () => <Dither />,
   "pixel-art-ui": () => <PixelSprites />,
   "particle-effects": () => <Particles />,
