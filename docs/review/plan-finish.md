@@ -16,10 +16,10 @@ New styles, the remaining Tier 2 proposals in `design-review.md` (compare preset
 
 ## Decisions Sergio must make before you start
 
-Ask these once, together, using the `grilling` skill. A recommendation is given for each.
+Ask the open ones once, together, using the `grilling` skill. A recommendation is given for each; decision 2 is already settled.
 
 1. **Where you work.** The work touches `data/` (research chat), `web/` (web chat) and needs both in one head. Recommended: one new worktree `style-dex-finish` on branch `finish`, cut from `main` after `review` is merged, owning `data/`, `web/` and `docs/review/` while the research, web and review chats stay idle. This needs a line in the root `CLAUDE.md`, which only Sergio or the main chat may add.
-2. **Reference sites.** The review chat received six: Refero Styles, MotionSites, Awwwards, HTMLrev, Superdesign's styles encyclopedia and UI/UX Pro Max. Sergio mentioned extra reference pages he found; ask him for the list. Do not guess addresses.
+2. **Reference sites (settled 2026-11-13).** There are six and no more: Refero Styles, MotionSites, Awwwards, HTMLrev, Superdesign's styles encyclopedia and UI/UX Pro Max. Their addresses and what each one is are in the comparison table in `design-review.md`. Do not ask Sergio for more.
 3. **Verification in batches or all at once.** Recommended: batches of 8 to 10, flagship styles first, so the site can say "10 verified" early.
 4. **How Sergio reviews.** Recommended: the local review page in Workstream C, not the 1,679-line `research/review-sheet.md`.
 5. **The draft badge once some entries are verified.** Recommended: proposal 3 in `design-review.md` (one notice, neutral badge, a "Verified" mark only on verified entries).
