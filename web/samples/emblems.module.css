@@ -505,46 +505,6 @@
     0 3cqi 6cqi rgb(60 50 120 / 0.2);
 }
 
-/* ---------- Memphis: dots, a stripe-filled circle, triangle and squiggles (SVG) ---------- */
-.memphis-design {
-}
-.memphis-design::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(#5cb6eb 0.9cqi, transparent 1cqi) 0 0 / 6cqi 6cqi, #fffaf2;
-}
-.memphis-design > i:nth-child(1) {
-  display: block;
-  left: 46cqi;
-  top: 10cqi;
-  width: 26cqi;
-  height: 26cqi;
-  border-radius: 50%;
-  border: 1cqi solid #000;
-  background: repeating-linear-gradient(45deg, #ff71ce 0 2cqi, #fffaf2 2cqi 4cqi);
-}
-.memphis-design > i:nth-child(2) {
-  display: block;
-  left: 10cqi;
-  top: 8cqi;
-  width: 26cqi;
-  height: 24cqi;
-  background: #fed001;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  rotate: 14deg;
-}
-.memphis-design > i:nth-child(3) {
-  display: block;
-  right: 8cqi;
-  bottom: 10cqi;
-  width: 22cqi;
-  height: 12cqi;
-  background: #d92e1c;
-  rotate: -18deg;
-  box-shadow: 1.6cqi 1.6cqi 0 #000;
-}
-
 /* ---------- Minimalism / Swiss: grid, flush-left numeral, one red square ---------- */
 .minimalism-swiss {
   background:
