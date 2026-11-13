@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>neumorphism emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { background: #e0e5ec; font-family: "Segoe UI", system-ui, sans-serif; color: #31344b; display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 44px 50px; }
+  .up { background: #e0e5ec; box-shadow: -9px -9px 18px #ffffff, 9px 9px 18px #a3b1c6; }
+  .in { background: #e0e5ec; box-shadow: inset -6px -6px 12px #ffffff, inset 6px 6px 12px #a3b1c6; }
+  .player { border-radius: 36px; padding: 28px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+  .top { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #6b7393; }
+  .round { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 18px; color: #6b7393; }
+  .art { width: 210px; height: 210px; border-radius: 50%; padding: 14px; }
+  .art div { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #e0e5ec 0 16%, #31344b 17% 19%, #c7cfdc 20% 100%); }
+  .player h2 { font-size: 22px; }
+  .player p { font-size: 14px; color: #6b7393; margin-top: -16px; }
+  .track { width: 100%; height: 10px; border-radius: 6px; position: relative; }
+  .track i { position: absolute; left: 0; top: 0; bottom: 0; width: 58%; border-radius: 6px; background: #ff7a59; }
+  .ctrls { display: flex; gap: 22px; align-items: center; }
+  .big { width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center; color: #ff7a59; font-size: 26px; }
+  .right h1 { font-size: 42px; font-weight: 700; letter-spacing: -0.02em; }
+  .right p.lead { margin-top: 10px; font-size: 17px; color: #6b7393; }
+  .tiles { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .tile { border-radius: 24px; padding: 22px; display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 600; }
+  .tile small { display: block; font-weight: 400; font-size: 13px; color: #6b7393; margin-top: 4px; }
+  .switch { width: 60px; height: 32px; border-radius: 16px; position: relative; }
+  .switch::after { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: #e0e5ec; box-shadow: -3px -3px 6px #fff, 3px 3px 6px #a3b1c6; }
+  .switch.on::after { left: 32px; background: #ff7a59; box-shadow: none; }
+  .search { margin-top: 26px; height: 54px; border-radius: 27px; display: flex; align-items: center; padding: 0 24px; color: #8c93ab; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="player up">
+    <div class="top"><span class="round up">‹</span>Now playing<span class="round up">≡</span></div>
+    <div class="art up"><div></div></div>
+    <h2>Slow Tide</h2>
+    <p>Harbour Lights</p>
+    <div class="track in"><i></i></div>
+    <div class="ctrls"><span class="round up">◂◂</span><span class="big in">❚❚</span><span class="round up">▸▸</span></div>
+  </div>
+  <div class="right">
+    <h1>Living room</h1>
+    <p class="lead">3 speakers, 1 lamp on</p>
+    <div class="search in">Search rooms and devices</div>
+    <div class="tiles">
+      <div class="tile up">Speakers<small>Playing</small><div class="switch in on"></div></div>
+      <div class="tile up">Lamp<small>40%</small><div class="switch in on"></div></div>
+      <div class="tile up">Blinds<small>Closed</small><div class="switch in"></div></div>
+      <div class="tile in">Heating<small>Off until 18:00</small><div class="switch up"></div></div>
+    </div>
+  </div>
+</body>
+</html>

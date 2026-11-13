@@ -411,55 +411,6 @@
     0 3cqi 6cqi rgb(60 50 120 / 0.2);
 }
 
-/* ---------- Neumorphism: an extruded knob and a pressed-in track of the same color ---------- */
-.neumorphism {
-  background: #e0e5ec;
-}
-.neumorphism > i:nth-child(1) {
-  display: block;
-  left: 12cqi;
-  top: 50%;
-  translate: 0 -50%;
-  width: 28cqi;
-  height: 28cqi;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #eef2f7, #cfd5de);
-  box-shadow: 3cqi 3cqi 6cqi #a3b1c6, -3cqi -3cqi 6cqi #fff;
-}
-.neumorphism > i:nth-child(2) {
-  display: block;
-  right: 10cqi;
-  top: 50%;
-  translate: 0 -50%;
-  width: 40cqi;
-  height: 14cqi;
-  border-radius: 99cqi;
-  background: #e0e5ec;
-  box-shadow: inset 1.6cqi 1.6cqi 3cqi #a3b1c6, inset -1.6cqi -1.6cqi 3cqi #fff;
-}
-.neumorphism > i:nth-child(3) {
-  display: block;
-  right: 12cqi;
-  top: 50%;
-  translate: 0 -50%;
-  width: 10cqi;
-  height: 10cqi;
-  border-radius: 50%;
-  background: #e0e5ec;
-  box-shadow: 1cqi 1cqi 2cqi #a3b1c6, -1cqi -1cqi 2cqi #fff;
-}
-.neumorphism > i:nth-child(4) {
-  display: block;
-  left: 22cqi;
-  top: 50%;
-  translate: 0 -50%;
-  width: 8cqi;
-  height: 8cqi;
-  border-radius: 50%;
-  background: #31344b;
-  opacity: 0.8;
-}
-
 /* ---------- Pointillism: dabs of pure hue on a light ground (SVG) ---------- */
 .pointillism {
   background: #f5f1e8;
