@@ -741,6 +741,12 @@ kbd {
   font-size: 0.9375rem;
 }
 
+.compare-table ul {
+  display: grid;
+  gap: 0.25rem;
+  padding-left: 1.125rem;
+}
+
 .compare-table h3 {
   font-size: 0.8125rem;
   color: var(--muted);
