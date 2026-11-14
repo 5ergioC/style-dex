@@ -103,6 +103,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | NASA Blue Marble 2007 West | [NASA image library, GSFC_20171208_Archive_e002131](https://images.nasa.gov/details/GSFC_20171208_Archive_e002131) | Public domain (NASA) | `cybercore` |
 | Alphonse Mucha, Lorenzaccio, 1896-1900 | [Cleveland Museum of Art, 1973.1018](https://clevelandart.org/art/1973.1018) | CC0 | `art-nouveau` |
 | Marble portrait of the emperor Augustus, ca. 14-37 CE | [The Metropolitan Museum of Art, 247993](https://www.metmuseum.org/art/collection/search/247993) | Public domain (Open Access, CC0) | `classic-mac-ui` |
+| Marble portrait bust of a woman, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `ascii-rendering` |
 
 ## Sources cited in entries
 

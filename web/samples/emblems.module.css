@@ -640,8 +640,6 @@
 
 /* ======================= Batch 3 ======================= */
 
-.ascii-rendering { background: #000; }
-
 /* ---------- Editorial layout: headline bar, three text columns, a photo spread, a red pull quote ---------- */
 .editorial-layout {
   background: #f6f3ee;

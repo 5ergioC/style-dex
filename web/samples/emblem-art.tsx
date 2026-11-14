@@ -213,7 +213,6 @@ function Kinetic() {
 
 export const ART_BATCH_2: Record<string, () => ReactNode> = {
   dithering: () => <Dither />,
-  "ascii-rendering": () => <AsciiArt />,
 };
 
 /** Decorative marks (language-neutral, aria-hidden). */
