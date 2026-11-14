@@ -107,6 +107,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | Georges Seurat, Circus Sideshow | [The Metropolitan Museum of Art, 437654](https://www.metmuseum.org/art/collection/search/437654) | Public domain (Open Access, CC0) | `pointillism` |
 | "Oldman Portrait", photo by George Desipris | [StockSnap, found through Openverse](https://stocksnap.io/photo/oldman-portrait-TTOM5R7SFF) | CC0 1.0 | `constructivism` |
 | "Neon Tokyo", photo by Burst | [StockSnap, found through Openverse](https://stocksnap.io/photo/neon-tokyo-VWWBOFQBGZ) | CC0 1.0 | `cyberpunk-ui` |
+| "Sultry Beautiful", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/sultry-beautiful-YEEUJSIGVP) | CC0 1.0 | `editorial-layout` |
 
 ## Sources cited in entries
 
