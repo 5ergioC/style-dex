@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import css from "./emblems.module.css";
-import { random } from "./random";
 
-/** SVG art for emblems that need drawn geometry (batch 2). All original drawings, decorative only. */
+/** SVG drawings that began as emblems and are now decor inside live samples (registry.ts). Original, decorative only. */
 
 const Svg = ({ children, bg }: { children: ReactNode; bg?: string }) => (
   <svg className={css.svg} viewBox="0 0 180 100" preserveAspectRatio="xMidYMid slice">
@@ -44,47 +43,6 @@ export function Dither() {
   return (
     <Svg bg="#0a2540">
       <g fill="#00b4ff" shapeRendering="crispEdges">{pixels}</g>
-    </Svg>
-  );
-}
-
-/** Pixel art UI: a sprite heart and coin inside a notched pixel frame. */
-function PixelSprites() {
-  const heart = ["0110110", "1111111", "1111111", "0111110", "0011100", "0001000"];
-  const coin = ["0111", "1221", "1221", "0111"];
-  const draw = (rows: string[], ox: number, oy: number, s: number, colors: Record<string, string>) =>
-    rows.flatMap((row, y) => [...row].map((c, x) => (c !== "0" ? <rect key={`${ox}-${x}-${y}`} x={ox + x * s} y={oy + y * s} width={s} height={s} fill={colors[c]} /> : null)));
-  return (
-    <Svg bg="#212529">
-      <g shapeRendering="crispEdges">
-        <path d="M24 16 h132 v4 h4 v60 h-4 v4 h-132 v-4 h-4 v-60 h4 z" fill="none" stroke="#fff" strokeWidth="4" />
-        {draw(heart, 44, 30, 6, { "1": "#e76e55" })}
-        {draw(coin, 112, 34, 8, { "1": "#f7d51d", "2": "#ffffff" })}
-        <rect x="44" y="72" width="16" height="4" fill="#92cc41" />
-        <rect x="64" y="72" width="16" height="4" fill="#92cc41" />
-        <rect x="84" y="72" width="16" height="4" fill="#209cee" />
-      </g>
-    </Svg>
-  );
-}
-
-/** Particle effects: drifting dots on navy, linked when close (network look). */
-export function Particles() {
-  const next = random(23);
-  const dots = Array.from({ length: 46 }, () => ({ x: next() * 180, y: next() * 100, r: 0.8 + next() * 1.6 }));
-  const links: ReactNode[] = [];
-  dots.forEach((a, i) =>
-    dots.slice(i + 1).forEach((b, j) => {
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 26) links.push(<line key={`${i}-${j}`} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#5ce1e6" strokeOpacity={(1 - d / 26) * 0.7} strokeWidth="0.6" />);
-    }),
-  );
-  return (
-    <Svg bg="#0b1026">
-      {links}
-      {dots.map((d, i) => (
-        <circle key={i} cx={d.x} cy={d.y} r={d.r} fill={i % 9 === 0 ? "#ff5c8a" : i % 7 === 0 ? "#ffd166" : "#fff"} />
-      ))}
     </Svg>
   );
 }
@@ -167,104 +125,6 @@ export function Synthwave() {
       {palm(18, 1)}
       {palm(164, -1)}
       <rect width="180" height="100" fill="url(#synth-scan)" />
-    </Svg>
-  );
-}
-
-/** Scrollytelling: a sticky chart whose highlighted bar follows the active text step. */
-function Scrolly() {
-  return (
-    <Svg bg="#f7f5f0">
-      {[34, 52, 22, 64, 44].map((h, i) => (
-        <rect key={i} x={86 + i * 17} y={86 - h} width="11" height={h} fill={i === 3 ? "#d1495b" : "#c9c4ba"} />
-      ))}
-      <path d="M80 86 H172" stroke="#2b2b2b" strokeWidth="1" />
-      <rect x="12" y="14" width="58" height="22" fill="#fff" stroke="#e2ddd3" />
-      <rect x="12" y="42" width="58" height="22" fill="#fff" stroke="#d1495b" strokeWidth="1.6" />
-      <rect x="12" y="70" width="58" height="22" fill="#fff" stroke="#e2ddd3" opacity="0.6" />
-      <path d="M18 21 h38 M18 27 h30 M18 49 h40 M18 55 h28 M18 77 h36" stroke="#9a948a" strokeWidth="2" />
-      <path d="M72 53 L84 53" stroke="#d1495b" strokeWidth="1.6" strokeDasharray="2 2" />
-    </Svg>
-  );
-}
-
-/** Kinetic typography: one word stacked, outlined and solid, as if caught mid-stagger. */
-function Kinetic() {
-  return (
-    <Svg bg="#f6d6c8">
-      {[18, 40, 62, 84].map((y, i) => (
-        <text
-          key={y}
-          x={8 + i * 9}
-          y={y}
-          fontFamily="Impact, 'Arial Black', sans-serif"
-          fontSize="24"
-          letterSpacing={i * 1.5}
-          fill={i === 2 ? "#e84a1b" : "none"}
-          stroke="#111"
-          strokeWidth={i === 2 ? 0 : 0.8}
-        >
-          MOVE MOVE MOVE
-        </text>
-      ))}
-    </Svg>
-  );
-}
-
-export const ART_BATCH_2: Record<string, () => ReactNode> = {
-};
-
-/** Decorative marks (language-neutral, aria-hidden). */
-export const MARK_BATCH_2: Record<string, string> = {
-};
-
-/** ASCII rendering: a lit sphere drawn only with the ramp " .:-=+*#%@" in green monospace. */
-export function AsciiArt() {
-  const ramp = " .:-=+*#%@";
-  const rows = Array.from({ length: 12 }, (_, row) => {
-    let line = "";
-    for (let col = 0; col < 34; col++) {
-      const dx = ((col - 17) / 17) * 1.9;
-      const dy = (row - 6) / 6;
-      const r = Math.hypot(dx, dy) / 0.9;
-      const light = r < 1 ? 0.25 + 0.75 * Math.max(0, Math.sqrt(1 - r * r) - (dx + dy) * 0.18) : 0.08 + 0.08 * Math.sin(col * 0.9 + row);
-      line += ramp[Math.max(0, Math.min(9, Math.floor(light * 10)))];
-    }
-    return line;
-  });
-  return (
-    <Svg bg="#000000">
-      <text x="6" y="10" fontFamily="Consolas, 'Courier New', monospace" fontSize="8.2" fill="#00ff66" xmlSpace="preserve">
-        {rows.map((line, i) => (
-          <tspan key={i} x="6" dy={i ? 7.6 : 0}>
-            {line}
-          </tspan>
-        ))}
-      </text>
-    </Svg>
-  );
-}
-
-/** Hand-drawn UI: a wobbly sketched button, a circled word and an arrow, in ink and two markers. */
-export function HandDrawnArt() {
-  return (
-    <Svg bg="#faf8f3">
-      <defs>
-        <filter id="sdx-hand-emblem" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="n" />
-          <feDisplacementMap in="SourceGraphic" in2="n" scale="3" />
-        </filter>
-      </defs>
-      <g filter="url(#sdx-hand-emblem)" fill="none" stroke="#1f1f1f" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M20 22 h66 v24 h-66 z" />
-        <path d="M30 34 h40" strokeWidth="3" />
-        <path d="M20 62 h44 M20 72 h60 M20 82 h36" stroke="#8a8a8a" />
-        <rect x="104" y="58" width="58" height="22" rx="10" fill="#fab005" fillOpacity="0.55" />
-        <path d="M114 69 h38" strokeWidth="2.6" />
-      </g>
-      <path d="M96 30 C 120 18, 140 26, 150 44" fill="none" stroke="#e03131" strokeWidth="2.4" strokeLinecap="round" filter="url(#sdx-hand-emblem)" />
-      <path d="M142 40 l 9 6 l 2 -11" fill="none" stroke="#e03131" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-      <ellipse cx="54" cy="34" rx="44" ry="20" fill="none" stroke="#3b5bdb" strokeWidth="1.8" transform="rotate(-4 54 34)" filter="url(#sdx-hand-emblem)" />
     </Svg>
   );
 }

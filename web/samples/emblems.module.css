@@ -1,10 +1,8 @@
 /*
- * Flagship emblems: one decorative composition per style, readable at ~240px.
- * Six empty <i> layers (i1..i6) are positioned per style; sizes use cqi so the same art scales
- * from the gallery card down to the picker thumbnail. Colors come from each entry's palette.
+ * Emblems: the picture on gallery cards and picker results, 16:10 at about 240px wide.
+ * Normally a rendered mini page (.rendered); styles without one get a generic swatch emblem (.generic).
  * cqi only works inside the emblem (children and pseudo-elements): on the emblem itself it would resolve
- * against the viewport, so emblem-level padding and gaps use %, and patterned grounds sit on ::before.
- * Everything is static: no animation, so reduced motion needs no special case.
+ * against the viewport.
  */
 .emblem {
   position: relative;
@@ -18,18 +16,6 @@
   color-scheme: light;
 }
 
-.emblem > i {
-  position: absolute;
-  display: block;
-  font-style: normal;
-}
-
-.emblem > b {
-  position: absolute;
-  z-index: 3;
-  line-height: 1;
-}
-
 /* Rendered emblems: a screenshot of a mini page in the style, cropped to the emblem's 16:10 frame */
 .rendered > img {
   display: block;
@@ -38,6 +24,7 @@
   object-fit: cover;
 }
 
+/* SVG drawings in emblem-art.tsx, now used as decor inside some live samples */
 .svg {
   position: absolute;
   inset: 0;
@@ -47,26 +34,19 @@
   display: block;
 }
 
-.emblem > i:nth-child(n + 1) {
-  display: none;
-}
-
-/* ======================= Batch 2 ======================= */
-
-/* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
-
-/* ======================= Batch 3 ======================= */
-
 /* ---------- Generic: a style without its own emblem, from its swatches and first trait ---------- */
 .generic {
   background: var(--bands);
 }
 .generic > b {
+  position: absolute;
+  z-index: 3;
   left: 4cqi;
   right: 4cqi;
   bottom: 4cqi;
   padding: 1.6cqi 2.4cqi;
   font: 600 5cqi/1.25 system-ui, sans-serif;
+  line-height: 1.25;
   background: rgb(255 255 255 / 0.9);
   color: #111;
 }
