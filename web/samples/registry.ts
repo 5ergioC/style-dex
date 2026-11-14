@@ -15,7 +15,7 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { art, PointillismDecor, PopArtDecor, shader, UkiyoeDecor } from "./decor";
+import { art, photo, PointillismDecor, PopArtDecor, shader, UkiyoeDecor } from "./decor";
 import antiDesign from "./anti-design/sample.module.css";
 import artNouveau from "./art-nouveau/sample.module.css";
 import brokenGridLayout from "./broken-grid-layout/sample.module.css";
@@ -53,7 +53,7 @@ import editorialLayout from "./editorial-layout/sample.module.css";
 import handDrawnUi from "./hand-drawn-ui/sample.module.css";
 import quietLuxury from "./quiet-luxury/sample.module.css";
 import webglImageDistortion from "./webgl-image-distortion/sample.module.css";
-import { Dither, Nouveau, Psychedelic, Synthwave } from "./emblem-art";
+import { Dither, Psychedelic, Synthwave } from "./emblem-art";
 import {
   AsciiDecor,
   CustomCursorDecor,
@@ -108,7 +108,7 @@ const SAMPLES: Record<string, Sample> = {
   "quiet-luxury": css(quietLuxury),
   "webgl-image-distortion": css(webglImageDistortion, shader("distort", webglImageDistortion.gl, true)),
   "anti-design": css(antiDesign),
-  "art-nouveau": css(artNouveau, art(Nouveau, artNouveau.art)),
+  "art-nouveau": css(artNouveau, photo("/sample-img/mucha-lorenzaccio.webp", artNouveau.art)),
   "broken-grid-layout": css(brokenGridLayout),
   "card-based-layout": css(cardBasedLayout),
   "classic-mac-ui": css(classicMacUi),

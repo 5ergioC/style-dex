@@ -7,7 +7,7 @@
   --muted: #3a3632;
   --surface: #ffffff;
   --surface-fg: #111111;
-  --accent: #e2462b;
+  --accent: #c8381f;
   --accent-fg: #ffffff;
   --border: #111111;
   --border-w: 1px;
@@ -17,7 +17,7 @@
   --display-tracking: -0.05em;
   --btn2-fg: #111111;
   --field-bg: #ffffff;
-  --focus: #e2462b;
+  --focus: #c8381f;
 }
 
 .root {
@@ -33,7 +33,7 @@
   right: 6%;
   width: 46%;
   height: clamp(9rem, 34cqi, 18rem);
-  background: linear-gradient(160deg, #b9a68f, #6f5e4c);
+  background: url("/sample-img/library-books.webp") center / cover;
 }
 
 .root [data-part="title"] {
@@ -92,5 +92,18 @@
   .root [data-part="lead"],
   .root [data-part="actions"] {
     margin-left: 0;
+  }
+}
+
+/* Phones: a smaller image tucked top right, so the headline crosses its edge instead of sitting on it. */
+@container (max-width: 40rem) {
+  .root::before {
+    top: 1rem;
+    right: 1rem;
+    width: 36%;
+    height: 7rem;
+  }
+  .root [data-part="title"] {
+    max-width: 62cqi;
   }
 }

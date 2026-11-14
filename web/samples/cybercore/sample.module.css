@@ -28,7 +28,7 @@
   color-scheme: dark;
 }
 
-/* Chrome planet with a cyan ring. */
+/* The planet: NASA Blue Marble (public domain) with a cyan glow. */
 .root::before {
   content: "";
   position: absolute;
@@ -38,7 +38,7 @@
   width: clamp(5rem, 18cqi, 9rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #c0c7d1 40%, #7d8794 65%, #e6eaf0);
+  background: url("/sample-img/blue-marble.webp") center / 112%;
   box-shadow: 0 0 30px rgb(0 229 255 / 0.6);
 }
 

@@ -70,7 +70,8 @@
   grid-column: 1 / -1;
   height: clamp(5rem, 18cqi, 10rem);
   margin-inline: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
-  background: linear-gradient(170deg, #b9b2a6, #57524b 70%, #2b2925);
+  background: url("/sample-img/sultry-beautiful.webp") 30% 40% / cover;
+  filter: grayscale(1);
 }
 
 /* Pull quote. */

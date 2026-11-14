@@ -6,7 +6,7 @@
   --muted: #4c463d;
   --surface: #ffffff;
   --surface-fg: #1b1b1b;
-  --accent: #c4552d;
+  --accent: #b04a25;
   --accent-fg: #ffffff;
   --border: #ddd4c6;
   --border-w: 1px;
@@ -18,7 +18,7 @@
   --btn2-fg: #1b1b1b;
   --btn2-border: #1b1b1b;
   --field-bg: #ffffff;
-  --focus: #c4552d;
+  --focus: #b04a25;
 }
 
 .root {
@@ -34,8 +34,8 @@
   z-index: 0;
   inset: 0 50% 0 0;
   background:
-    radial-gradient(circle at 60% 30%, #f0c38e 0 9%, transparent 10%),
-    linear-gradient(170deg, #3a5a73, #1d2d3b 60%, #0e1820);
+    url("/sample-img/model-pose.webp") 50% 25% / cover,
+    #1d2d3b;
 }
 
 .root > * {

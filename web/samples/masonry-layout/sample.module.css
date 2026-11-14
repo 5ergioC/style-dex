@@ -35,7 +35,7 @@
   margin-bottom: 16px;
 }
 
-/* Image tiles of mixed aspect ratios, part of the stagger. */
+/* Photo tiles (CC0, the same set as the emblem) of mixed aspect ratios, part of the stagger. */
 .root [data-part="card"]::before,
 .root [data-part="field"]::after {
   content: "";
@@ -43,14 +43,14 @@
   margin: -1.25rem -1.25rem 0.75rem;
   border-radius: 8px 8px 0 0;
   aspect-ratio: 3 / 4;
-  background: linear-gradient(160deg, #d9b8a0, #b86b54);
+  background: url("/sample-img/desert-canyons.webp") center / cover;
 }
 
 .root [data-part="field"]::after {
   margin: 0.75rem -1.25rem -1.25rem;
   border-radius: 0 0 8px 8px;
   aspect-ratio: 4 / 3;
-  background: linear-gradient(160deg, #a9b9c9, #6f8f8a);
+  background: url("/sample-img/sneakers.webp") center / cover;
 }
 
 .root [data-part="specimen"] {

@@ -16,9 +16,9 @@
   --display-weight: 700;
   --display-tracking: -0.01em;
   --shadow: 2px 4px 8px rgb(0 0 0 / 0.25);
-  --btn2-bg: #e63946;
+  --btn2-bg: #d02c3a;
   --btn2-fg: #ffffff;
-  --btn2-border: #e63946;
+  --btn2-border: #d02c3a;
   --field-bg: #ffffff;
   --field-border: #1a1a1a;
   --focus: #2a9d8f;
@@ -33,7 +33,7 @@
   right: 5%;
   width: clamp(9rem, 34cqi, 18rem);
   aspect-ratio: 4 / 3;
-  background: linear-gradient(170deg, #8fb3c9, #c8a97e 70%, #6c5640);
+  background: url("/sample-img/fenton.webp") 50% 30% / cover;
   clip-path: polygon(0 4%, 12% 0, 30% 3%, 52% 0, 76% 4%, 100% 1%, 98% 30%, 100% 62%, 97% 100%, 60% 96%, 34% 100%, 8% 97%, 2% 64%);
   rotate: 4deg;
   filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 0.3));
@@ -103,5 +103,17 @@
     rotate: 6deg;
     translate: 0 -8px;
     opacity: 0;
+  }
+}
+
+/* Phones: a smaller cut-out so it does not cover the headline. */
+@container (max-width: 40rem) {
+  .root::before {
+    top: 1rem;
+    right: 0.75rem;
+    width: 6.5rem;
+  }
+  .root [data-part="hero"] {
+    max-width: 66cqi;
   }
 }

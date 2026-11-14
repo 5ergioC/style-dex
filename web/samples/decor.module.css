@@ -17,6 +17,19 @@
   bottom: 0;
   width: 100%;
   height: clamp(5rem, 22cqi, 11rem);
+  border-top: 3px solid #1b1b1b;
+}
+
+.wave .photo {
+  object-position: 30% 62%;
+}
+
+/* A photo filling its decor layer */
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cartouche {

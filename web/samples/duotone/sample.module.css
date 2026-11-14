@@ -6,7 +6,7 @@
   --muted: #e4e7f5;
   --surface: #ffffff;
   --surface-fg: #1e2a5a;
-  --accent: #f0245b;
+  --accent: #d41a4f;
   --accent-fg: #ffffff;
   --border: #ffffff;
   --border-w: 2px;
@@ -31,10 +31,8 @@
   width: 48%;
   height: clamp(10rem, 36cqi, 20rem);
   background:
-    radial-gradient(circle at 60% 34%, #ff8aa8 0 9%, #f0245b 10% 20%, transparent 21%),
-    radial-gradient(120% 70% at 30% 110%, #1e2a5a 0 50%, transparent 51%),
-    radial-gradient(120% 60% at 80% 120%, #3a2a66 0 50%, transparent 51%),
-    linear-gradient(#f0245b, #9c2a6a 70%, #1e2a5a);
+    url("/sample-img/portrait-duotone.webp") 50% 20% / cover,
+    #1e2a5a;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -57,7 +55,13 @@
 }
 
 .root [data-part="card"] {
-  background: #f0245b;
+  background: #d41a4f;
   color: #ffffff;
-  border-color: #f0245b;
+  border-color: #d41a4f;
+}
+
+/* The field sits on a white card: helper and placeholder need a dark muted tone there (4.5:1). */
+.root [data-part="field"] {
+  --surface-muted: #5a6070;
+  --field-placeholder: #6b7280;
 }

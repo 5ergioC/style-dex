@@ -21,11 +21,16 @@
   --focus: #b8862b;
 }
 
+/* Mucha's Lorenzaccio poster (Cleveland Museum of Art, CC0) in an arched, gold-ruled frame */
 .art {
-  top: 0;
-  right: 0;
-  width: clamp(12rem, 40cqi, 22rem);
-  height: clamp(8rem, 24cqi, 13rem);
+  top: clamp(1rem, 3cqi, 2rem);
+  right: clamp(1rem, 4cqi, 2.5rem);
+  width: clamp(7rem, 20cqi, 11rem);
+  height: clamp(10rem, 30cqi, 16rem);
+  overflow: hidden;
+  border: 4px double #b8862b;
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 0 0 6px #7a8b5a;
 }
 
 .root [data-part="hero"] {
@@ -55,18 +60,15 @@
   color: #b8862b;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .art path {
-    stroke-dasharray: 300;
-    animation: draw 3s ease-out both;
+/* Phones: a smaller arched frame beside the headline. */
+@container (max-width: 40rem) {
+  .art {
+    width: 5rem;
+    height: 7.5rem;
+    border-width: 3px;
+    box-shadow: 0 0 0 4px #7a8b5a;
   }
-}
-
-@keyframes draw {
-  from {
-    stroke-dashoffset: 300;
-  }
-  to {
-    stroke-dashoffset: 0;
+  .root [data-part="hero"] {
+    max-width: 64cqi;
   }
 }

@@ -22,22 +22,26 @@ export const art = (Art: () => ReactNode, className: string): DecorComponent => 
   return ArtLayer;
 };
 
-/** Ukiyo-e: an original wave band along the bottom and a vertical cartouche with a seal. */
+/** A public-domain or CC0 photo (in public/sample-img) as a static decor layer, framed by the sample's class. */
+export const photo = (src: string, className: string): DecorComponent => {
+  function PhotoLayer() {
+    return (
+      <div className={cx(css.layer, className)} aria-hidden="true">
+        <img className={css.photo} src={src} alt="" loading="lazy" decoding="async" />
+      </div>
+    );
+  }
+  PhotoLayer.displayName = "PhotoLayer";
+  return PhotoLayer;
+};
+
+/** Ukiyo-e: a band of Hokusai's Great Wave (The Met 45434, public domain) and a vertical cartouche with a seal. */
 export function UkiyoeDecor() {
   return (
     <>
-      <svg className={cx(css.layer, css.wave)} viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
-        <path
-          d="M0 62 C 40 30, 90 22, 130 40 C 110 34, 96 46, 112 54 C 126 60, 140 50, 134 42 C 170 64, 230 66, 280 50 C 320 38, 360 48, 400 40 V100 H0 Z"
-          fill="#1f3a5f"
-          stroke="#1b1b1b"
-          strokeWidth="2.5"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
-        <path d="M0 80 C 60 66, 110 92, 180 78 S 300 70, 400 80 V100 H0 Z" fill="#3e6e9c" stroke="#1b1b1b" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-        <path d="M14 92 q 12 -8 24 0 q 12 -8 24 0 q 12 -8 24 0 q 12 -8 24 0" stroke="#f2e8d5" strokeWidth="1.5" fill="none" vectorEffect="non-scaling-stroke" />
-      </svg>
+      <div className={cx(css.layer, css.wave)} aria-hidden="true">
+        <img className={css.photo} src="/sample-img/great-wave.webp" alt="" loading="lazy" decoding="async" />
+      </div>
       <div className={cx(css.layer, css.cartouche)} aria-hidden="true">
         <span lang="ja">浮世絵</span>
         <i className={css.seal} />

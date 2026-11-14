@@ -74,9 +74,9 @@ License notes:
 
 The libraries table above is generated: run `npm run attribution` after changing `tech.libraries` in `data/styles/`.
 
-## Images in gallery previews
+## Images in gallery previews and live samples
 
-Some gallery previews are screenshots of small pages written for StyleDex (`web/emblems/src/`), rendered to `web/public/emblems/`. The pages are our own code (MIT); the images inside them are public domain or CC0:
+Gallery previews are screenshots of small pages written for StyleDex (`web/emblems/src/`), rendered to `web/public/emblems/`. Some live samples reuse the same images, resized in `web/public/sample-img/`. The pages and samples are our own code (MIT); the images are public domain or CC0:
 
 | Image | Source | License | Used in |
 |---|---|---|---|

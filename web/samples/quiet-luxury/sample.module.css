@@ -39,7 +39,8 @@
   right: clamp(1.5rem, 7cqi, 5rem);
   width: clamp(7rem, 26cqi, 15rem);
   aspect-ratio: 3 / 4;
-  background: linear-gradient(175deg, #d9d2c5, #8a8073 75%, #6f665b);
+  background: url("/sample-img/ceramics.webp") 30% 50% / cover;
+  filter: saturate(0.6);
 }
 
 .root [data-part="hero"] {

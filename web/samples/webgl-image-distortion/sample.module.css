@@ -1,8 +1,8 @@
 /*
- * WebGL image distortion: a picture rippled by the pointer with a slight red/blue split (lazy WebGL island,
- * "distort"; the picture is drawn in the shader, not a third-party photo). The ripple eases in and settles
- * back when the pointer leaves. Fallback (no WebGL, before load) is the same picture in CSS; under reduced
- * motion the plain picture shows with no ripple. Real text stays in the DOM (data: traits, motion, tokens).
+ * WebGL image distortion: a photo rippled by the pointer with a slight red/blue split (lazy WebGL island,
+ * "distort"; the CC0 "Flower Closeup" photo the emblem also uses). The ripple eases in and settles back when
+ * the pointer leaves. Fallback (no WebGL, before load) is the same photo in CSS; under reduced motion the
+ * plain photo shows with no ripple. Real text stays in the DOM (data: traits, motion, tokens).
  */
 .root,
 .site {
@@ -33,12 +33,7 @@
   right: 0;
   width: 100%;
   height: clamp(13rem, 46cqi, 24rem);
-  background:
-    radial-gradient(circle at 66% 40%, #ffeab8 0 7%, transparent 7.5%),
-    linear-gradient(transparent 76%, #1f1a40 76%),
-    radial-gradient(120% 50% at 30% 100%, #3d2450 0 55%, transparent 56%),
-    radial-gradient(120% 50% at 75% 92%, #8c517f 0 55%, transparent 56%),
-    linear-gradient(#38295f, #fa9f73 70%);
+  background: url("/sample-img/flower-closeup.webp") center / cover, #d8d2e4;
 }
 
 .gl[data-ready] {

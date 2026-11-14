@@ -35,15 +35,15 @@
   margin: -1.25rem -1.25rem 0.75rem;
   aspect-ratio: 16 / 7;
   border-radius: 12px 12px 0 0;
-  background: linear-gradient(135deg, #cfd8e3, #a9b7c9);
+  background: url("/sample-img/salad.webp") center / cover;
 }
 
 .root [data-part="specimen"]::before {
-  background: linear-gradient(135deg, #e4d4c3, #c4a88d);
+  background: url("/sample-img/ceramics.webp") center / cover;
 }
 
 .root [data-part="field"]::before {
-  background: linear-gradient(135deg, #cfe3d8, #95bba6);
+  background: url("/sample-img/flowers-sill.webp") center / cover;
 }
 
 .root [data-part="card"],

@@ -117,27 +117,23 @@ void main() {
 }`;
 
 /**
- * WebGL image distortion: a procedural dusk landscape (drawn in the shader, so no third-party photo)
+ * WebGL image distortion: a CC0 photo (StockSnap "Flower Closeup", the same one the style's emblem shows)
  * sampled through a ripple that follows the pointer, with a slight red/blue split at the ripple.
  * u_mouse is the eased pointer in 0..1 UV space; u_hover eases 0..1 while the pointer is over the sample.
+ * The canvas stays transparent (u_ready 0) until the image has loaded, so the CSS fallback shows first.
  */
 const DISTORT = `${HEADER}
 uniform vec2 u_mouse;
 uniform float u_hover;
+uniform sampler2D u_image;
+uniform vec2 u_imgSize;
+uniform float u_ready;
 vec3 picture(vec2 uv) {
-  float aspect = u_res.x / u_res.y;
-  vec3 col = mix(vec3(0.98, 0.64, 0.45), vec3(0.22, 0.16, 0.42), smoothstep(0.35, 1.0, uv.y));
-  float sun = smoothstep(0.125, 0.115, distance(vec2(uv.x * aspect, uv.y), vec2(0.66 * aspect, 0.6)));
-  col = mix(col, vec3(1.0, 0.92, 0.72), sun);
-  float far = 0.46 + 0.05 * sin(uv.x * 7.0 + 1.3) + 0.02 * sin(uv.x * 23.0);
-  col = mix(col, vec3(0.55, 0.32, 0.5), step(uv.y, far));
-  float near = 0.36 + 0.04 * sin(uv.x * 5.0 - 0.7) + 0.015 * sin(uv.x * 31.0);
-  col = mix(col, vec3(0.24, 0.14, 0.3), step(uv.y, near));
-  if (uv.y < 0.24) {
-    float glint = step(0.6, fract(uv.y * 60.0)) * smoothstep(0.2, 0.0, abs(uv.x - 0.66)) * 0.6;
-    col = mix(vec3(0.12, 0.1, 0.25), vec3(1.0, 0.85, 0.65), glint);
-  }
-  return col;
+  // object-fit: cover
+  vec2 scale = u_res / u_imgSize;
+  vec2 size = u_imgSize * max(scale.x, scale.y) / u_res;
+  vec2 t = (uv - 0.5) / size + 0.5;
+  return texture2D(u_image, clamp(vec2(t.x, 1.0 - t.y), 0.0, 1.0)).rgb;
 }
 void main() {
   vec2 uv = gl_FragCoord.xy / u_res;
@@ -148,14 +144,14 @@ void main() {
   vec2 dir = d > 0.0001 ? delta / d / aspect : vec2(0.0);
   vec2 offset = dir * wave;
   vec3 col = vec3(picture(uv + offset * 1.25).r, picture(uv + offset).g, picture(uv + offset * 0.75).b);
-  gl_FragColor = vec4(col, 1.0);
+  gl_FragColor = vec4(col * u_ready, u_ready);
 }`;
 
-const PROGRAMS: Record<ProgramName, { source: string; maxDpr: number }> = {
+const PROGRAMS: Record<ProgramName, { source: string; maxDpr: number; image?: string }> = {
   mesh: { source: MESH, maxDpr: 1 },
   metal: { source: METAL, maxDpr: 1.5 },
   scene: { source: SCENE, maxDpr: 1.25 },
-  distort: { source: DISTORT, maxDpr: 1.5 },
+  distort: { source: DISTORT, maxDpr: 1.5, image: "/sample-img/flower-closeup.webp" },
 };
 
 /** Time used for the single frame drawn under prefers-reduced-motion. */
@@ -174,7 +170,7 @@ function compile(gl: WebGLRenderingContext, type: number, source: string): WebGL
 
 /** Starts a program on a canvas. Returns null when WebGL or the shader is unavailable. */
 export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallyStill: boolean) {
-  const { source, maxDpr } = PROGRAMS[name];
+  const { source, maxDpr, image } = PROGRAMS[name];
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
   if (!gl) return null;
 
@@ -197,6 +193,9 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
   const uTime = gl.getUniformLocation(program, "u_time");
   const uMouse = gl.getUniformLocation(program, "u_mouse");
   const uHover = gl.getUniformLocation(program, "u_hover");
+  const uImgSize = gl.getUniformLocation(program, "u_imgSize");
+  const uReady = gl.getUniformLocation(program, "u_ready");
+  let imageSize: [number, number] | null = null;
   // Pointer state for interactive programs: the target comes from setPointer, the shader sees eased values.
   const pointer = { x: 0.5, y: 0.5, tx: 0.5, ty: 0.5, hover: 0, target: 0 };
 
@@ -212,6 +211,8 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
     gl.uniform1f(uTime, still ? STILL_TIME : time);
     if (uMouse) gl.uniform2f(uMouse, pointer.x, pointer.y);
     if (uHover) gl.uniform1f(uHover, still ? 0 : pointer.hover);
+    if (uImgSize && imageSize) gl.uniform2f(uImgSize, imageSize[0], imageSize[1]);
+    if (uReady) gl.uniform1f(uReady, imageSize ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
@@ -242,6 +243,23 @@ export function start(canvas: HTMLCanvasElement, name: ProgramName, initiallySti
       frame = requestAnimationFrame(tick);
     }
   };
+
+  if (image) {
+    // Same-origin image, uploaded once as a non-mipmapped texture (works for any size in WebGL 1).
+    const picture = new Image();
+    picture.decoding = "async";
+    picture.onload = () => {
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, picture);
+      imageSize = [picture.naturalWidth, picture.naturalHeight];
+      draw();
+    };
+    picture.src = image;
+  }
 
   resize();
   return {
