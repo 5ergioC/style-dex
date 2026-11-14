@@ -354,57 +354,6 @@
   rotate: -6deg;
 }
 
-/* ---------- Mid-century modern: boomerang, starburst and kidney on cream ---------- */
-.mid-century-modern {
-  background: #f2e8d5;
-}
-.mid-century-modern > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 14cqi;
-  width: 44cqi;
-  height: 24cqi;
-  border-radius: 60% 40% 55% 45% / 70% 60% 40% 30%;
-  background: #2a7f7f;
-  rotate: -12deg;
-}
-.mid-century-modern > i:nth-child(2) {
-  display: block;
-  right: 10cqi;
-  top: 8cqi;
-  width: 26cqi;
-  height: 26cqi;
-  background: #e0a526;
-  clip-path: polygon(50% 0, 55% 40%, 85% 15%, 60% 45%, 100% 50%, 60% 55%, 85% 85%, 55% 60%, 50% 100%, 45% 60%, 15% 85%, 40% 55%, 0 50%, 40% 45%, 15% 15%, 45% 40%);
-}
-.mid-century-modern > i:nth-child(3) {
-  display: block;
-  left: 44cqi;
-  bottom: 8cqi;
-  width: 34cqi;
-  height: 12cqi;
-  background: #c8552b;
-  clip-path: polygon(0 100%, 30% 0, 50% 60%, 70% 0, 100% 100%, 70% 40%, 50% 100%, 30% 40%);
-}
-.mid-century-modern > i:nth-child(4) {
-  display: block;
-  left: 12cqi;
-  bottom: 8cqi;
-  width: 1cqi;
-  height: 18cqi;
-  background: #4a3022;
-  box-shadow: 6cqi 2cqi 0 #4a3022, 12cqi 0 0 #4a3022;
-}
-.mid-century-modern > i:nth-child(5) {
-  display: block;
-  left: 10cqi;
-  bottom: 24cqi;
-  width: 16cqi;
-  height: 4cqi;
-  border-radius: 50%;
-  background: #6b7a3a;
-}
-
 /* ======================= Batch 3 ======================= */
 
 /* ---------- Quiet luxury: ivory space, a hairline frame, a muted photo, tiny tracked numeral ---------- */
