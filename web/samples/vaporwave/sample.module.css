@@ -75,8 +75,8 @@
 
 .root [data-part="title"] {
   text-transform: uppercase;
-  color: #ffffff;
-  text-shadow: 3px 0 0 #ff71ce, -3px 0 0 #01cdfe, 0 2px 0 #2d1b4e;
+  color: #2d1b4e;
+  text-shadow: 3px 0 0 #ff71ce, -3px 0 0 #01cdfe;
 }
 
 /* Cards, specimen and field become bevelled windows with a title bar */

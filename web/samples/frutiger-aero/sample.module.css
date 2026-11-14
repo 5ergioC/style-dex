@@ -7,8 +7,8 @@
   --muted: #134e3c;
   --surface: rgb(255 255 255 / 0.55);
   --surface-fg: #0b3d2e;
-  --accent: #1188cc;
-  --accent-fg: #ffffff;
+  --accent: #0b6fae;
+  --accent-fg: #0b2a3d;
   --border: rgb(255 255 255 / 0.85);
   --border-w: 1px;
   --radius: 8px;
@@ -17,7 +17,7 @@
   --display-weight: 600;
   --display-tracking: -0.01em;
   --shadow: 0 6px 18px rgb(0 60 90 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
-  --btn-bg: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12) 50%, transparent 51%), linear-gradient(#5ed0ff, #1188cc);
+  --btn-bg: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.12) 50%, transparent 51%), linear-gradient(#9be3ff, #3fb0ee);
   --btn-border: #0a6aa8;
   --btn2-bg: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.15) 50%, transparent 51%), linear-gradient(#a8e063, #5cb85c);
   --btn2-fg: #0b3d2e;
@@ -56,8 +56,8 @@
 }
 
 .root [data-part="title"] {
-  color: #ffffff;
-  text-shadow: 0 1px 0 #0a6aa8, 0 2px 8px rgb(0 60 90 / 0.5);
+  color: #0b3d2e;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 0 18px rgb(255 255 255 / 0.6);
 }
 
 .root [data-part="lead"],
