@@ -51,34 +51,6 @@
   display: none;
 }
 
-/* ---------- Bento box grid: unequal rounded tiles on a quiet grey ---------- */
-.bento-box-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 2.4%;
-  padding: 4.0%;
-  background: #f5f5f7;
-}
-.bento-box-grid > i:nth-child(-n + 5) {
-  display: block;
-  position: static;
-  border-radius: 3.5cqi;
-  background: #fff;
-  box-shadow: 0 0.6cqi 2cqi rgb(0 0 0 / 0.06);
-}
-.bento-box-grid > i:nth-child(1) {
-  grid-row: span 2;
-  background: #1d1d1f;
-}
-.bento-box-grid > i:nth-child(2) {
-  grid-column: span 2;
-  background: linear-gradient(135deg, #fff 60%, #e8e8ed);
-}
-.bento-box-grid > i:nth-child(4) {
-  background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
-}
-
 /* ======================= Batch 2 ======================= */
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */

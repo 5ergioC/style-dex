@@ -124,6 +124,9 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `masonry-layout` |
 | "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `masonry-layout` |
 | "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `masonry-layout` |
+| "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `bento-box-grid` |
+| "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `bento-box-grid` |
+| "Coffee Cafe", photo by Jeff Sheldon | [StockSnap, found through Openverse](https://stocksnap.io/photo/coffee-cafe-8C35014CE3) | CC0 1.0 | `bento-box-grid` |
 
 ## Sources cited in entries
 
