@@ -108,6 +108,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Oldman Portrait", photo by George Desipris | [StockSnap, found through Openverse](https://stocksnap.io/photo/oldman-portrait-TTOM5R7SFF) | CC0 1.0 | `constructivism` |
 | "Neon Tokyo", photo by Burst | [StockSnap, found through Openverse](https://stocksnap.io/photo/neon-tokyo-VWWBOFQBGZ) | CC0 1.0 | `cyberpunk-ui` |
 | "Sultry Beautiful", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/sultry-beautiful-YEEUJSIGVP) | CC0 1.0 | `editorial-layout` |
+| "Mountains Valleys", photo by Antonio Grosz | [StockSnap, found through Openverse](https://stocksnap.io/photo/mountains-valleys-0MOCM0IQIE) | CC0 1.0 | `frutiger-aero` |
 
 ## Sources cited in entries
 

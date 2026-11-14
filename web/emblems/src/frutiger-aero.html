@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>frutiger-aero emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; font-family: "Segoe UI", Frutiger, "Myriad Pro", sans-serif; color: #0b3d2e; background: url("img/mountains-valleys-stocksnap-0MOCM0IQIE.jpg") center 60% / cover; }
+  .sky { position: absolute; inset: 0; background: linear-gradient(rgb(127 211 247 / 0.55), transparent 55%); }
+  .flare { position: absolute; left: 700px; top: -80px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 60%); }
+  .bubble { position: absolute; border-radius: 50%; background: radial-gradient(circle at 30% 28%, rgb(255 255 255 / 0.95) 0 8%, rgb(255 255 255 / 0.15) 24%, rgb(127 211 247 / 0.25) 60%, rgb(255 255 255 / 0.55) 100%); box-shadow: inset 0 0 12px rgb(255 255 255 / 0.6); }
+  /* Aero glass: translucent chrome with a white highlight over the top half */
+  .glass { position: absolute; left: 70px; top: 80px; width: 520px; height: 400px; border-radius: 10px; background: rgb(220 245 255 / 0.45); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / 0.85); box-shadow: 0 12px 40px rgb(0 40 60 / 0.35), inset 0 1px 0 #fff; overflow: hidden; }
+  .glass::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 46px; background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.25)); }
+  .title { position: relative; height: 46px; display: flex; align-items: center; padding: 0 16px; font-size: 15px; color: #123; }
+  .title .ctrls { margin-left: auto; display: flex; gap: 4px; }
+  .title .ctrls i { width: 28px; height: 18px; border-radius: 4px; background: linear-gradient(#f4fbff, #b9d9ea); border: 1px solid #6c93aa; }
+  .title .ctrls i.x { width: 44px; background: linear-gradient(#f2a08f, #c0361b 55%, #d9583c); border-color: #7a1e0d; }
+  .body { position: relative; margin: 0 14px; height: 330px; border-radius: 4px; background: rgb(255 255 255 / 0.88); padding: 26px 28px; }
+  h1 { font-size: 34px; font-weight: 300; color: #1b6fa8; }
+  p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: #24504a; max-width: 400px; }
+  .btn { position: relative; display: inline-flex; align-items: center; height: 40px; margin-top: 24px; padding: 0 26px; border-radius: 20px; font-weight: 600; color: #fff; background: linear-gradient(#a8e063, #5cb85c 52%, #3e9a3e); border: 1px solid #2d7a2d; box-shadow: 0 2px 6px rgb(0 60 0 / 0.3); overflow: hidden; }
+  .btn::before { content: ""; position: absolute; left: 6px; right: 6px; top: 2px; height: 46%; border-radius: 20px; background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.15)); }
+  .btn span { position: relative; }
+  .btn.b { margin-left: 10px; background: linear-gradient(#7fd3f7, #2fa4e7 52%, #1c7fc0); border-color: #155f91; }
+  .icons { margin-top: 30px; display: flex; gap: 22px; }
+  .icons div { width: 64px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #e9f8ff, #7fd3f7); box-shadow: 0 4px 10px rgb(0 60 90 / 0.25), inset 0 1px 0 #fff; }
+</style>
+</head>
+<body>
+  <div class="sky"></div>
+  <div class="flare"></div>
+  <div class="bubble" style="left:680px;top:240px;width:140px;height:140px"></div>
+  <div class="bubble" style="left:820px;top:150px;width:70px;height:70px"></div>
+  <div class="bubble" style="left:640px;top:420px;width:50px;height:50px"></div>
+  <div class="glass">
+    <div class="title">Welcome Center<div class="ctrls"><i></i><i></i><i class="x"></i></div></div>
+    <div class="body">
+      <h1>Get started with your PC</h1>
+      <p>Connect to the internet, add your photos and personalise the colours of your windows.</p>
+      <span class="btn"><span>Connect</span></span><span class="btn b"><span>Learn more</span></span>
+      <div class="icons"><div></div><div></div><div></div><div></div></div>
+    </div>
+  </div>
+</body>
+</html>

@@ -266,53 +266,6 @@
   color: #111;
 }
 
-/* ---------- Frutiger Aero: sky, glossy grass hill, a water bubble ---------- */
-.frutiger-aero {
-  background: linear-gradient(#2fa4e7, #7fd3f7 65%, #e8f8ff);
-}
-.frutiger-aero > i:nth-child(1) {
-  display: block;
-  left: -20%;
-  right: -20%;
-  bottom: -26cqi;
-  height: 50cqi;
-  border-radius: 50%;
-  background: linear-gradient(#a8e063, #5cb85c 50%, #2e8b3e);
-  box-shadow: inset 0 2cqi 3cqi rgb(255 255 255 / 0.55);
-}
-.frutiger-aero > i:nth-child(2) {
-  display: block;
-  left: 56cqi;
-  top: 8cqi;
-  width: 26cqi;
-  height: 26cqi;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.95) 0 12%, rgb(255 255 255 / 0.15) 40%, rgb(127 211 247 / 0.35) 70%, rgb(255 255 255 / 0.7) 100%);
-  border: 0.3cqi solid rgb(255 255 255 / 0.8);
-}
-.frutiger-aero > i:nth-child(3) {
-  display: block;
-  left: 10cqi;
-  top: 14cqi;
-  width: 36cqi;
-  height: 12cqi;
-  border-radius: 9cqi;
-  background:
-    linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.15) 50%, transparent 51%),
-    linear-gradient(#5ed0ff, #1188cc);
-  border: 0.3cqi solid #0a6aa8;
-}
-.frutiger-aero > i:nth-child(4) {
-  display: block;
-  left: 74cqi;
-  top: 34cqi;
-  width: 8cqi;
-  height: 8cqi;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 15%, rgb(255 255 255 / 0.2) 60%);
-  border: 0.3cqi solid rgb(255 255 255 / 0.7);
-}
-
 /* ---------- Glitch: sliced bars jumping sideways, RGB-split text, scan lines ---------- */
 .glitch-effect {
   background:
