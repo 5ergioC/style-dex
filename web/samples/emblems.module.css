@@ -51,47 +51,6 @@
   display: none;
 }
 
-/* ---------- Art Deco: gold sunburst rising behind a stepped, double-ruled arch ---------- */
-.art-deco {
-  background:
-    repeating-conic-gradient(from -90deg at 50% 100%, #c9a14a 0 1.6deg, transparent 1.6deg 9deg),
-    radial-gradient(circle at 50% 100%, #14342b 0 30%, #0e1420 70%);
-}
-.art-deco > i:nth-child(1),
-.art-deco > i:nth-child(2),
-.art-deco > i:nth-child(3) {
-  display: block;
-  left: 50%;
-  bottom: 0;
-  translate: -50% 0;
-  border: 0.8cqi double #e6c77a;
-  border-bottom: 0;
-  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
-  background: #0e1420;
-}
-.art-deco > i:nth-child(1) {
-  width: 46cqi;
-  height: 46cqi;
-}
-.art-deco > i:nth-child(2) {
-  width: 32cqi;
-  height: 36cqi;
-  border-color: #c9a14a;
-}
-.art-deco > i:nth-child(3) {
-  width: 18cqi;
-  height: 26cqi;
-  background: linear-gradient(135deg, #8c6a2a, #e6c77a 50%, #8c6a2a);
-  border-color: #0e1420;
-}
-.art-deco > i:nth-child(4) {
-  display: block;
-  inset: 4cqi;
-  border: 0.5cqi solid #c9a14a;
-  outline: 0.4cqi solid #c9a14a;
-  outline-offset: 1.2cqi;
-}
-
 /* ---------- Bento box grid: unequal rounded tiles on a quiet grey ---------- */
 .bento-box-grid {
   display: grid;

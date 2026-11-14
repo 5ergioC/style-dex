@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>art-deco emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #0e1420; font-family: "Bodoni MT", Didot, Georgia, serif; color: #f3e9d2; }
+  .sun { position: absolute; left: 50%; bottom: 0; width: 1400px; height: 700px; translate: -50% 0;
+    background: repeating-conic-gradient(from -90deg at 50% 100%, #c9a14a 0 1.2deg, transparent 1.2deg 6deg); -webkit-mask: radial-gradient(circle at 50% 100%, #000 0 55%, transparent 70%); mask: radial-gradient(circle at 50% 100%, #000 0 55%, transparent 70%); opacity: 0.55; }
+  /* Stepped ziggurat frame with double gold rules, symmetric about the centre */
+  .zig { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
+  .zig div { position: absolute; left: 50%; bottom: 0; translate: -50% 0; border: 3px double #e6c77a; border-bottom: 0; background: #14342b; }
+  .z1 { width: 680px; height: 380px; }
+  .z2 { width: 580px; height: 430px; }
+  .z3 { width: 480px; height: 480px; background: #0e1420 !important; }
+  .frame { position: absolute; inset: 14px; border: 1px solid #c9a14a; }
+  .frame::before { content: ""; position: absolute; inset: 6px; border: 1px solid #c9a14a; }
+  .corner { position: absolute; width: 40px; height: 40px; border: 2px solid #e6c77a; }
+  h1 { position: absolute; left: 0; right: 0; top: 190px; text-align: center; font: 400 48px/1 "Bodoni MT", Didot, Georgia, serif; letter-spacing: 0.22em; text-transform: uppercase; color: #e6c77a; }
+  .sub { position: absolute; left: 0; right: 0; top: 140px; text-align: center; font: 14px "Century Gothic", Futura, sans-serif; letter-spacing: 0.5em; text-transform: uppercase; }
+  .line { position: absolute; left: 50%; top: 280px; width: 260px; translate: -50% 0; display: flex; align-items: center; gap: 10px; color: #c9a14a; }
+  .line i { flex: 1; height: 1px; background: #c9a14a; }
+  p { position: absolute; left: 0; right: 0; top: 310px; text-align: center; font: italic 19px Georgia, serif; color: #f3e9d2; }
+  .btn { position: absolute; left: 50%; top: 380px; translate: -50% 0; padding: 12px 34px; border: 1px solid #e6c77a; font: 13px "Century Gothic", Futura, sans-serif; letter-spacing: 0.4em; text-transform: uppercase; color: #e6c77a; background: #0e1420; }
+  nav { position: absolute; left: 50px; right: 50px; top: 40px; display: flex; justify-content: space-between; font: 12px "Century Gothic", Futura, sans-serif; letter-spacing: 0.4em; text-transform: uppercase; color: #c9a14a; }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <div class="zig"><div class="z1"></div><div class="z2"></div><div class="z3"></div></div>
+  <div class="frame"></div>
+  <div class="corner" style="left:28px;top:28px;border-right:0;border-bottom:0"></div><div class="corner" style="right:28px;top:28px;border-left:0;border-bottom:0"></div>
+  <div class="corner" style="left:28px;bottom:28px;border-right:0;border-top:0"></div><div class="corner" style="right:28px;bottom:28px;border-left:0;border-top:0"></div>
+  <nav><span>Rooms</span><span>Bar</span><span>Ballroom</span><span>Reserve</span></nav>
+  <div class="sub">Est. 1929</div>
+  <h1>The Aurelia</h1>
+  <div class="line"><i></i>◆<i></i></div>
+  <p>A grand hotel on the promenade, restored to its first season.</p>
+  <span class="btn">Reserve</span>
+</body>
+</html>
