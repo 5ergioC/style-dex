@@ -140,49 +140,6 @@
   box-shadow: 2cqi 2cqi 0 #111;
 }
 
-/* ---------- Risograph: two misregistered fluorescent inks overprinting, with grain ---------- */
-.risograph {
-  background: #f5f0e6;
-}
-.risograph > i:nth-child(1) {
-  display: block;
-  left: 14cqi;
-  top: 10cqi;
-  width: 40cqi;
-  height: 40cqi;
-  border-radius: 50%;
-  background: #ff48b0;
-  mix-blend-mode: multiply;
-}
-.risograph > i:nth-child(2) {
-  display: block;
-  left: 38cqi;
-  top: 16cqi;
-  width: 46cqi;
-  height: 34cqi;
-  background: #0078bf;
-  mix-blend-mode: multiply;
-  rotate: -8deg;
-}
-.risograph > i:nth-child(3) {
-  display: block;
-  left: 15.4cqi;
-  top: 8.8cqi;
-  width: 40cqi;
-  height: 40cqi;
-  border-radius: 50%;
-  border: 0.6cqi solid #ffe800;
-  mix-blend-mode: multiply;
-}
-.risograph > i:nth-child(4) {
-  display: block;
-  inset: 0;
-  z-index: 2;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 2 -0.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 90px;
-  opacity: 0.85;
-}
-
 /* ======================= Batch 2 ======================= */
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */

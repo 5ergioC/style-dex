@@ -113,6 +113,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Male Musician", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/male-musician-NEQHET7SVA) | CC0 1.0 | `halftone` |
 | "Colorful Flower", photo by Bianka Csenki | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flower-A4V8PNTRGI) | CC0 1.0 | `liquid-glass` |
 | "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `quiet-luxury` |
+| "Succulent Plant", photo by Kelly Ishmael | [StockSnap, found through Openverse](https://stocksnap.io/photo/succulent-plant-T57PJUYFWM) | CC0 1.0 | `risograph` |
 
 ## Sources cited in entries
 

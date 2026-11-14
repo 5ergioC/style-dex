@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>risograph emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f5f0e6; font-family: "Arial Black", "Segoe UI", sans-serif; color: #0078bf; }
+  body::after { content: ""; position: absolute; inset: 0; opacity: 0.5; mix-blend-mode: multiply; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.55 0 0 0 0 0.45 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  /* Two spot-colour layers overprinted with multiply, slightly out of register */
+  .ink { position: absolute; left: 400px; top: 40px; width: 520px; height: 347px; mix-blend-mode: multiply; }
+  .ink.blue { translate: 5px 3px; }
+  .ink img { width: 100%; height: 100%; }
+  .blob { position: absolute; border-radius: 50%; mix-blend-mode: multiply; }
+  h1 { position: absolute; left: 36px; top: 70px; font-size: 92px; line-height: 0.84; letter-spacing: -0.03em; mix-blend-mode: multiply; }
+  h1 .p { color: #ff48b0; }
+  h1 .shadow { position: absolute; left: 4px; top: 3px; color: #ff48b0; z-index: -1; }
+  p { position: absolute; left: 40px; top: 360px; width: 330px; font: 700 17px/1.4 "Courier New", monospace; color: #1a1a1a; }
+  .tag { position: absolute; left: 40px; top: 470px; padding: 10px 18px; background: #ffe800; color: #1a1a1a; font: 900 16px "Arial Black", sans-serif; mix-blend-mode: multiply; rotate: -3deg; }
+  .cap { position: absolute; left: 400px; top: 420px; width: 520px; display: flex; justify-content: space-between; font: 700 14px "Courier New", monospace; color: #1a1a1a; }
+</style>
+</head>
+<body>
+  <div class="blob" style="left:760px;top:330px;width:220px;height:220px;background:#ffe800"></div>
+  <div class="ink pink"><img src="img/succulent-plant-stocksnap-T57PJUYFWM-riso-pink.webp" alt=""></div>
+  <div class="ink blue"><img src="img/succulent-plant-stocksnap-T57PJUYFWM-riso-blue.webp" alt=""></div>
+  <h1>PLANT<br><span class="p">SWAP</span><br>ZINE</h1>
+  <p>Issue 3: cuttings, care notes and a map of every windowsill in the building.</p>
+  <span class="tag">2 COLOURS · 200 COPIES</span>
+  <div class="cap"><span>printed on a riso, pink + blue</span><span>£4</span></div>
+</body>
+</html>
