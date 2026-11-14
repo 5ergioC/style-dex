@@ -180,22 +180,6 @@
   box-shadow: 0 0 0 0.4cqi #4f6bed;
 }
 
-/* ---------- Masonry: fixed columns, staggered tile heights ---------- */
-.masonry-layout {
-  background: #f6f5f2;
-}
-.masonry-layout > i {
-  display: block !important;
-  width: 20cqi;
-  border-radius: 1.2cqi;
-}
-.masonry-layout > i:nth-child(1) { left: 6cqi; top: 4cqi; height: 30cqi; background: #d9b8a0; }
-.masonry-layout > i:nth-child(2) { left: 6cqi; top: 36cqi; height: 30cqi; background: #6f8f8a; }
-.masonry-layout > i:nth-child(3) { left: 29cqi; top: 4cqi; height: 16cqi; background: #2e3a4a; }
-.masonry-layout > i:nth-child(4) { left: 29cqi; top: 22cqi; height: 40cqi; background: #e8d39a; }
-.masonry-layout > i:nth-child(5) { left: 52cqi; top: 4cqi; height: 40cqi; background: #b86b54; }
-.masonry-layout > i:nth-child(6) { left: 52cqi; top: 46cqi; height: 20cqi; background: #a9b9c9; box-shadow: 23cqi -42cqi 0 #c7c0b5, 23cqi -18cqi 0 #7d6a8c; }
-
 /* ---------- Maximalism: patterns on patterns, stickers, a loud word ---------- */
 .maximalism-web {
 }

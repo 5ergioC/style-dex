@@ -116,6 +116,14 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Succulent Plant", photo by Kelly Ishmael | [StockSnap, found through Openverse](https://stocksnap.io/photo/succulent-plant-T57PJUYFWM) | CC0 1.0 | `risograph` |
 | "Gray Cat", photo by Snapwire | [StockSnap, found through Openverse](https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7) | CC0 1.0 | `dithering` |
 | "Woman Smile", photo by Kristin Hardwick | [StockSnap, found through Openverse](https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ) | CC0 1.0 | `pop-art` |
+| "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `masonry-layout` |
+| "Coffee Cafe", photo by Jeff Sheldon | [StockSnap, found through Openverse](https://stocksnap.io/photo/coffee-cafe-8C35014CE3) | CC0 1.0 | `masonry-layout` |
+| "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `masonry-layout` |
+| "Library Books", photo by Josh Felise | [StockSnap, found through Openverse](https://stocksnap.io/photo/library-books-4TDHSPIMJ6) | CC0 1.0 | `masonry-layout` |
+| "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `masonry-layout` |
+| "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `masonry-layout` |
+| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `masonry-layout` |
+| "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `masonry-layout` |
 
 ## Sources cited in entries
 
