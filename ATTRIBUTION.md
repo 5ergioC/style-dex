@@ -111,6 +111,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Mountains Valleys", photo by Antonio Grosz | [StockSnap, found through Openverse](https://stocksnap.io/photo/mountains-valleys-0MOCM0IQIE) | CC0 1.0 | `frutiger-aero` |
 | "Guy Man", photo by Francisco Moreno | [StockSnap, found through Openverse](https://stocksnap.io/photo/guy-man-IX7PKCRKDK) | CC0 1.0 | `glitch-effect` |
 | "Male Musician", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/male-musician-NEQHET7SVA) | CC0 1.0 | `halftone` |
+| "Colorful Flower", photo by Bianka Csenki | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flower-A4V8PNTRGI) | CC0 1.0 | `liquid-glass` |
 
 ## Sources cited in entries
 
