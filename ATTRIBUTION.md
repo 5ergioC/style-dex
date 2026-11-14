@@ -115,6 +115,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `quiet-luxury` |
 | "Succulent Plant", photo by Kelly Ishmael | [StockSnap, found through Openverse](https://stocksnap.io/photo/succulent-plant-T57PJUYFWM) | CC0 1.0 | `risograph` |
 | "Gray Cat", photo by Snapwire | [StockSnap, found through Openverse](https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7) | CC0 1.0 | `dithering` |
+| "Woman Smile", photo by Kristin Hardwick | [StockSnap, found through Openverse](https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ) | CC0 1.0 | `pop-art` |
 
 ## Sources cited in entries
 

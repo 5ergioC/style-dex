@@ -120,26 +120,6 @@
   background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
 }
 
-/* ---------- Pop art: Ben-Day dots on yellow, a framed starburst (SVG) ---------- */
-.pop-art {
-}
-.pop-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, #e5007e 32%, transparent 34%) 0 0 / 5cqi 5cqi, #ffe600;
-}
-.pop-art > i:nth-child(1) {
-  display: block;
-  left: 6cqi;
-  top: 10cqi;
-  width: 34cqi;
-  height: 40cqi;
-  background: radial-gradient(circle, #6fc1ff 30%, transparent 32%) 0 0 / 3.4cqi 3.4cqi, #0077c8;
-  border: 1.2cqi solid #111;
-  box-shadow: 2cqi 2cqi 0 #111;
-}
-
 /* ======================= Batch 2 ======================= */
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */

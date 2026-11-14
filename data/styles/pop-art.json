@@ -250,6 +250,17 @@
       "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "\"Woman Smile\", photo by Kristin Hardwick (StockSnap)",
+      "url": "https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
