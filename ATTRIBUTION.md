@@ -132,6 +132,9 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `broken-grid-layout` |
 | "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `infinite-canvas` |
 | "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `infinite-canvas` |
+| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `maximalism-web` |
+| "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `maximalism-web` |
+| "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `maximalism-web` |
 
 ## Sources cited in entries
 

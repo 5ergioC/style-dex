@@ -216,7 +216,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
 
 /** Decorative marks (language-neutral, aria-hidden). */
 export const MARK_BATCH_2: Record<string, string> = {
-  "maximalism-web": "MORE",
 };
 
 /** ASCII rendering: a lit sphere drawn only with the ramp " .:-=+*#%@" in green monospace. */

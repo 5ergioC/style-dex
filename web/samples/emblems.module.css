@@ -55,59 +55,6 @@
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
 
-/* ---------- Maximalism: patterns on patterns, stickers, a loud word ---------- */
-.maximalism-web {
-}
-.maximalism-web::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle, #ff7a00 1.4cqi, transparent 1.6cqi) 0 0 / 8cqi 8cqi,
-    repeating-linear-gradient(45deg, #7b5cff 0 3cqi, #4cc9f0 3cqi 6cqi);
-}
-.maximalism-web > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 10cqi;
-  width: 36cqi;
-  height: 36cqi;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#ff4fa3 0 15deg, #c6ff00 15deg 30deg);
-  border: 1cqi solid #111;
-}
-.maximalism-web > i:nth-child(2) {
-  display: block;
-  right: 6cqi;
-  top: 8cqi;
-  width: 30cqi;
-  height: 20cqi;
-  background: #c6ff00;
-  border: 0.8cqi solid #111;
-  box-shadow: 1.4cqi 1.4cqi 0 #111;
-  rotate: 8deg;
-}
-.maximalism-web > i:nth-child(3) {
-  display: block;
-  left: 46cqi;
-  bottom: 4cqi;
-  width: 18cqi;
-  height: 18cqi;
-  background: #ff7a00;
-  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
-}
-.maximalism-web > b {
-  z-index: 4;
-  right: 6cqi;
-  bottom: 6cqi;
-  padding: 0.6cqi 2cqi;
-  font: 900 italic 12cqi/1 Georgia, serif;
-  color: #111;
-  background: #ff4fa3;
-  border: 0.8cqi solid #111;
-  rotate: -6deg;
-}
-
 /* ======================= Batch 3 ======================= */
 
 /* ---------- Generic: a style without its own emblem, from its swatches and first trait ---------- */
