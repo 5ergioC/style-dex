@@ -266,41 +266,6 @@
   color: #111;
 }
 
-/* ---------- Glitch: sliced bars jumping sideways, RGB-split text, scan lines ---------- */
-.glitch-effect {
-  background:
-    repeating-linear-gradient(rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
-    #0a0a0a;
-}
-.glitch-effect > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 34cqi;
-  width: 60cqi;
-  height: 3cqi;
-  background: #00f0ff;
-  box-shadow: 14cqi 4cqi 0 #ff003c, -6cqi 9cqi 0 #fff;
-}
-.glitch-effect > b {
-  left: 8cqi;
-  top: 12cqi;
-  font: 900 15cqi/1 "Arial Black", Impact, sans-serif;
-  color: #fff;
-  text-shadow: -1.2cqi 0 #ff003c, 1.2cqi 0 #00f0ff;
-  clip-path: polygon(0 0, 100% 0, 100% 44%, 0 44%, 0 56%, 100% 56%, 100% 100%, 0 100%);
-}
-.glitch-effect > i:nth-child(2) {
-  display: block;
-  z-index: 4;
-  left: 12cqi;
-  top: 18.6cqi;
-  width: 52cqi;
-  height: 2cqi;
-  background: #0a0a0a;
-  box-shadow: 3cqi 0 0 #ff003c;
-  translate: 3cqi 0;
-}
-
 /* ---------- Infinite canvas: dot grid, sticky notes, a selection box and a toolbar ---------- */
 .infinite-canvas {
 }
