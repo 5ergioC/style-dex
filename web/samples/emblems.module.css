@@ -120,22 +120,6 @@
   background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
 }
 
-/* ---------- Halftone: dots that grow across a paper ground (SVG) ---------- */
-.halftone {
-  background: #f4efe6;
-}
-.halftone > i:nth-child(1) {
-  display: block;
-  z-index: 2;
-  left: 6cqi;
-  top: 8cqi;
-  width: 26cqi;
-  height: 26cqi;
-  border-radius: 50%;
-  background: #1d6fd8;
-  outline: 1.2cqi solid #111;
-}
-
 /* ---------- Liquid glass: a clear lens refracting an iridescent field ---------- */
 .liquid-glass {
   background: conic-gradient(from 200deg at 40% 60%, #fff3c9, #d6fff1, #d9e2ff, #ffd9ec, #fff3c9);
