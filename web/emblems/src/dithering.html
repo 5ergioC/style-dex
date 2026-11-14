@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>dithering emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #0a2540; font-family: Consolas, "Courier New", monospace; color: #00b4ff; }
+  /* The photo reduced to two colours with an 8x8 Bayer matrix, shown at 2x with crisp pixels */
+  .img { position: absolute; right: 0; top: 0; width: 960px; height: 640px; image-rendering: pixelated; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0a2540 0 34%, rgb(10 37 64 / 0) 62%); }
+  nav { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; justify-content: space-between; font-size: 14px; letter-spacing: 0.1em; }
+  h1 { position: absolute; left: 40px; top: 140px; font: 700 64px/0.98 Consolas, "Courier New", monospace; color: #e6f6ff; letter-spacing: -0.02em; }
+  h1 span { color: #00b4ff; }
+  p { position: absolute; left: 42px; top: 330px; width: 320px; font-size: 15px; line-height: 1.6; color: #9fd9f5; }
+  .btn { position: absolute; left: 42px; top: 430px; padding: 12px 20px; border: 2px solid #00b4ff; color: #e6f6ff; font-size: 15px; }
+  .chips { position: absolute; left: 42px; bottom: 40px; display: flex; gap: 10px; font-size: 13px; }
+  .chips span { padding: 4px 10px; background: #00b4ff; color: #0a2540; }
+</style>
+</head>
+<body>
+  <img class="img" src="img/gray-cat-stocksnap-OU5O7ZUVH7-bayer.png" alt="">
+  <div class="shade"></div>
+  <nav><span>BITPET</span><span>PALETTES · EXPORT · DOCS</span></nav>
+  <h1>Two colours<br>are <span>enough</span></h1>
+  <p>Ordered and error-diffusion dithering for photos, video and 3D, right in the browser.</p>
+  <span class="btn">Drop an image</span>
+  <div class="chips"><span>BAYER 8×8</span><span>ATKINSON</span><span>FLOYD–STEINBERG</span></div>
+</body>
+</html>

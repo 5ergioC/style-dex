@@ -217,6 +217,17 @@
         "en": "Creation date, description and MIT license read from the GitHub API on 2026-11-05.",
         "es": "Fecha de creación, descripción y licencia MIT leídas en la API de GitHub el 2026-11-05."
       }
+    },
+    {
+      "title": "\"Gray Cat\", photo by Snapwire (StockSnap)",
+      "url": "https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
