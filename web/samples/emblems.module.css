@@ -55,36 +55,6 @@
 
 /* SVG-drawn emblems (art lives in emblem-art.tsx); the class only sets a ground. */
 
-/* ---------- Broken grid: column lines with blocks breaking out of them ---------- */
-.broken-grid-layout {
-  background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.08) 1px, transparent 1px) 0 0 / calc(100% / 6) 100%,
-    #f5f3ef;
-}
-.broken-grid-layout > i:nth-child(1) {
-  display: block;
-  left: 33%;
-  top: 8cqi;
-  width: 46%;
-  height: 34cqi;
-  background: linear-gradient(160deg, #b9a68f, #6f5e4c);
-}
-.broken-grid-layout > i:nth-child(2) {
-  display: block;
-  left: 8%;
-  top: 30cqi;
-  width: 34%;
-  height: 22cqi;
-  background: #e2462b;
-}
-.broken-grid-layout > b {
-  left: 6%;
-  top: 6cqi;
-  font: 800 20cqi/0.9 "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: -0.05em;
-  color: #111;
-}
-
 /* ---------- Infinite canvas: dot grid, sticky notes, a selection box and a toolbar ---------- */
 .infinite-canvas {
 }

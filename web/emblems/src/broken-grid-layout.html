@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>broken-grid-layout emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f2efe9; font-family: "Segoe UI", system-ui, sans-serif; color: #151515; }
+  /* A 12-column grid still governs every edge, but elements sit at different heights and overlap */
+  .gridlines { position: absolute; inset: 0 40px; display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; pointer-events: none; }
+  .gridlines i { border-left: 1px solid rgb(0 0 0 / 0.05); border-right: 1px solid rgb(0 0 0 / 0.05); }
+  .img { position: absolute; overflow: hidden; }
+  .img img { width: 100%; height: 100%; object-fit: cover; }
+  .a { left: 340px; top: 60px; width: 300px; height: 380px; }
+  .b { left: 590px; top: 250px; width: 330px; height: 230px; }
+  .c { left: 40px; top: 470px; width: 180px; height: 110px; }
+  h1 { position: absolute; left: 40px; top: 90px; font-size: 116px; line-height: 0.85; font-weight: 800; letter-spacing: -0.06em; mix-blend-mode: difference; color: #f2efe9; z-index: 3; }
+  .copy { position: absolute; left: 660px; top: 70px; width: 260px; font-size: 15px; line-height: 1.55; }
+  .copy b { display: block; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 10px; }
+  .num { position: absolute; left: 270px; top: 500px; font: 300 64px Georgia, serif; }
+  nav { position: absolute; left: 40px; right: 40px; top: 22px; display: flex; justify-content: space-between; font-size: 14px; }
+</style>
+</head>
+<body>
+  <div class="gridlines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <nav><b>Ostra Studio</b><span>Projects · Studio · Contact</span></nav>
+  <div class="img a"><img src="img/library-books-stocksnap-4TDHSPIMJ6.jpg" alt=""></div>
+  <div class="img b"><img src="img/clothes-sneakers-stocksnap-1U68PK9DJ0.jpg" alt=""></div>
+  <div class="img c"><img src="img/cat-pet-stocksnap-C9D795487E.jpg" alt=""></div>
+  <h1>Off<br>the<br>grid</h1>
+  <div class="copy"><b>Spring issue</b>Interiors, objects and the people who live with them, photographed where they are actually used.</div>
+  <div class="num">03</div>
+</body>
+</html>

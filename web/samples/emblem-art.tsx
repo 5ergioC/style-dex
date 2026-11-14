@@ -216,7 +216,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
 
 /** Decorative marks (language-neutral, aria-hidden). */
 export const MARK_BATCH_2: Record<string, string> = {
-  "broken-grid-layout": "Grid",
   "maximalism-web": "MORE",
 };
 
