@@ -120,48 +120,6 @@
   background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
 }
 
-/* ---------- Constructivism: a red wedge cutting diagonally across kraft paper ---------- */
-.constructivism {
-  background: #f1e9da;
-}
-.constructivism > i:nth-child(1) {
-  display: block;
-  left: -10cqi;
-  top: 6cqi;
-  width: 90cqi;
-  height: 30cqi;
-  background: #d52b1e;
-  clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%);
-  rotate: -12deg;
-}
-.constructivism > i:nth-child(2) {
-  display: block;
-  right: 8cqi;
-  top: 8cqi;
-  width: 22cqi;
-  height: 22cqi;
-  border-radius: 50%;
-  background: #111;
-}
-.constructivism > i:nth-child(3) {
-  display: block;
-  left: 8cqi;
-  bottom: 12cqi;
-  width: 70cqi;
-  height: 5cqi;
-  background: #111;
-  rotate: -12deg;
-}
-.constructivism > i:nth-child(4) {
-  display: block;
-  left: 14cqi;
-  bottom: 0;
-  width: 12cqi;
-  height: 24cqi;
-  background: #8c1c13;
-  rotate: -12deg;
-}
-
 /* ---------- Cyberpunk UI: clipped neon panel, scan grid, hazard stripe ---------- */
 .cyberpunk-ui {
 }
