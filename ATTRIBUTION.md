@@ -106,6 +106,7 @@ Some gallery previews are screenshots of small pages written for StyleDex (`web/
 | Marble portrait bust of a woman, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `ascii-rendering` |
 | Georges Seurat, Circus Sideshow | [The Metropolitan Museum of Art, 437654](https://www.metmuseum.org/art/collection/search/437654) | Public domain (Open Access, CC0) | `pointillism` |
 | "Oldman Portrait", photo by George Desipris | [StockSnap, found through Openverse](https://stocksnap.io/photo/oldman-portrait-TTOM5R7SFF) | CC0 1.0 | `constructivism` |
+| "Neon Tokyo", photo by Burst | [StockSnap, found through Openverse](https://stocksnap.io/photo/neon-tokyo-VWWBOFQBGZ) | CC0 1.0 | `cyberpunk-ui` |
 
 ## Sources cited in entries
 

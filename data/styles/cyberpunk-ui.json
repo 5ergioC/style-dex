@@ -266,6 +266,17 @@
         "en": "README states the project is no longer maintained. arwes.dev refused the connection on 2026-11-04.",
         "es": "El README indica que el proyecto ya no se mantiene. arwes.dev rechazó la conexión el 2026-11-04."
       }
+    },
+    {
+      "title": "\"Neon Tokyo\", photo by Burst (StockSnap)",
+      "url": "https://stocksnap.io/photo/neon-tokyo-VWWBOFQBGZ",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {

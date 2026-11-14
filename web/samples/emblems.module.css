@@ -120,62 +120,6 @@
   background: radial-gradient(circle at 50% 55%, #1d1d1f 0 18%, #fff 19%);
 }
 
-/* ---------- Cyberpunk UI: clipped neon panel, scan grid, hazard stripe ---------- */
-.cyberpunk-ui {
-}
-.cyberpunk-ui::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(rgb(0 255 255 / 0.16) 1px, transparent 1px) 0 0 / 100% 6cqi,
-    linear-gradient(90deg, rgb(0 255 255 / 0.16) 1px, transparent 1px) 0 0 / 6cqi 100%,
-    #0d0d0d;
-}
-.cyberpunk-ui > i:nth-child(1) {
-  display: block;
-  left: 8cqi;
-  top: 10cqi;
-  width: 60cqi;
-  height: 30cqi;
-  background: #ff00ff;
-  clip-path: polygon(0 0, 88% 0, 100% 24%, 100% 100%, 12% 100%, 0 76%);
-}
-.cyberpunk-ui > i:nth-child(2) {
-  display: block;
-  left: 8.6cqi;
-  top: 10.6cqi;
-  width: 58.8cqi;
-  height: 28.8cqi;
-  background: #0d0d0d;
-  clip-path: polygon(0 0, 88% 0, 100% 24%, 100% 100%, 12% 100%, 0 76%);
-}
-.cyberpunk-ui > i:nth-child(3) {
-  display: block;
-  left: 0;
-  right: 0;
-  bottom: 6cqi;
-  height: 6cqi;
-  background: repeating-linear-gradient(-45deg, #fcee0a 0 2.4cqi, #0d0d0d 2.4cqi 4.8cqi);
-}
-.cyberpunk-ui > i:nth-child(4) {
-  display: block;
-  right: 8cqi;
-  top: 12cqi;
-  width: 14cqi;
-  height: 14cqi;
-  border: 0.6cqi solid #00ffff;
-  border-radius: 50%;
-  box-shadow: 0 0 3cqi #00ffff;
-}
-.cyberpunk-ui > b {
-  left: 14cqi;
-  top: 18cqi;
-  font: 700 11cqi/1 ui-monospace, Consolas, monospace;
-  color: #00ffff;
-  text-shadow: 0.6cqi 0 #ff00ff, 0 0 3cqi #00ffff;
-}
-
 /* ---------- Halftone: dots that grow across a paper ground (SVG) ---------- */
 .halftone {
   background: #f4efe6;
