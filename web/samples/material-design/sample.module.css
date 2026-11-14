@@ -20,7 +20,7 @@
   --btn2-border: transparent;
   --field-bg: transparent;
   --field-border: transparent;
-  --focus: #ff4081;
+  --focus: #d81b60;
   --dur: 280ms;
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -56,7 +56,7 @@
   width: 3.5rem;
   height: 3.5rem;
   border-radius: 50%;
-  background: #ff4081;
+  background: #d81b60;
   color: #fff;
   font: 400 2rem/1 Roboto, Arial, sans-serif;
   box-shadow: 0 6px 10px rgb(0 0 0 / 0.3);
@@ -67,8 +67,8 @@
   letter-spacing: 0.04em;
   font-weight: 500;
   font-size: 0.875rem;
-  background: #ff4081;
-  border-color: #ff4081;
+  background: #d81b60;
+  border-color: #d81b60;
 }
 
 .root [data-part="button"][data-variant="secondary"] {

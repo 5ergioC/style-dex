@@ -10,7 +10,7 @@
   --muted: #474b5e;
   --surface: #ffffff;
   --surface-fg: #1d2030;
-  --accent: #6c63ff;
+  --accent: #5a50f0;
   --accent-fg: #ffffff;
   --border: #d8dcea;
   --border-w: 1px;
@@ -22,7 +22,7 @@
   --shadow: 0 6px 18px rgb(30 30 60 / 0.08);
   --btn2-fg: #1d2030;
   --field-bg: #f6f7fb;
-  --focus: #6c63ff;
+  --focus: #5a50f0;
 }
 
 .root [data-part="card"] {
@@ -47,7 +47,7 @@
   aspect-ratio: 16 / 7;
   margin: -1.25rem -1.25rem 0.5rem;
   border-radius: 14px 14px 0 0;
-  background: linear-gradient(135deg, #6c63ff, #3ec1d3);
+  background: linear-gradient(135deg, #5a50f0, #3ec1d3);
 }
 
 /* Alternate layout: the card becomes the large detail view, the others line up beside it. */

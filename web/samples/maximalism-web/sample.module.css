@@ -1,10 +1,10 @@
 /* Maximalism: many saturated colours, patterns on every surface, stickers, eclectic type, little empty space, one focal point (data: traits, palette, tokens). */
 .root,
 .site {
-  --bg: #7b5cff;
+  --bg: #6a4bf0;
   --bg-image:
     radial-gradient(circle, rgb(255 122 0 / 0.75) 4px, transparent 5px),
-    repeating-linear-gradient(45deg, #7b5cff 0 18px, #4cc9f0 18px 36px);
+    repeating-linear-gradient(45deg, #6a4bf0 0 18px, #4cc9f0 18px 36px);
   --fg: #111111;
   --muted: #111111;
   --surface: #c6ff00;
@@ -79,7 +79,7 @@
 
 .root [data-part="eyebrow"] {
   font: 700 1rem/1 "Courier New", monospace;
-  color: #7b5cff;
+  color: #6a4bf0;
 }
 
 .root [data-part="specimen"] {

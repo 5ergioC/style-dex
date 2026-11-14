@@ -43,7 +43,7 @@
 /* Warped headline: bulged with a skew and a wavy stretch, short text only. */
 .root [data-part="title"] {
   font-size: clamp(2rem, 7cqi, 4rem);
-  color: #ff2bd6;
+  color: #b0109a;
   -webkit-text-stroke: 1px #2a0f3d;
   text-shadow: 2px 2px 0 #38e54d;
   transform: perspective(300px) rotateX(10deg) skewX(-6deg);

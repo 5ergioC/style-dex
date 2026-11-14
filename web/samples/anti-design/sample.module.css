@@ -11,7 +11,7 @@
   --muted: #111111;
   --surface: #ffffff;
   --surface-fg: #000000;
-  --accent: #ff1f1f;
+  --accent: #d70f0f;
   --accent-fg: #ffffff;
   --border: #000000;
   --border-w: 3px;
@@ -37,13 +37,13 @@
 
 .root [data-part="title"] {
   font-size: clamp(2rem, 7cqi, 4rem);
-  text-decoration: underline wavy #ff1f1f 3px;
+  text-decoration: underline wavy #d70f0f 3px;
 }
 
 .root [data-part="eyebrow"] {
   font: 700 1rem/1 Impact, sans-serif;
   text-transform: uppercase;
-  color: #ff1f1f;
+  color: #d70f0f;
   rotate: 3deg;
   justify-self: end;
 }
@@ -54,7 +54,7 @@
 }
 
 .root [data-part="card"] {
-  background: #ff1f1f;
+  background: #d70f0f;
   color: #ffffff;
   rotate: 3deg;
   translate: 0.75rem 0;

@@ -6,7 +6,7 @@
   --muted: #d6d9dc;
   --surface: #ffffff;
   --surface-fg: #212529;
-  --accent: #209cee;
+  --accent: #1477c6;
   --accent-fg: #ffffff;
   --border: #ffffff;
   --border-w: 0px;
@@ -53,7 +53,7 @@
 }
 
 .root [data-part="card"] {
-  background: #e76e55;
+  background: #c0442b;
   color: #ffffff;
 }
 
@@ -76,7 +76,7 @@
   font-size: clamp(1.25rem, 4cqi, 2rem);
   line-height: 1.4;
   color: #f7d51d;
-  text-shadow: var(--px) var(--px) 0 #e76e55;
+  text-shadow: var(--px) var(--px) 0 #c0442b;
 }
 
 .root [data-part="glyphs"] {
@@ -97,4 +97,10 @@
   50% {
     opacity: 0;
   }
+}
+
+/* The field sits on a white card: helper and placeholder need a dark muted tone there (4.5:1). */
+.root [data-part="field"] {
+  --surface-muted: #5a6070;
+  --field-placeholder: #6b7280;
 }

@@ -9,7 +9,7 @@
   --muted: #2b211c;
   --surface: #ffffff;
   --surface-fg: #111111;
-  --accent: #e84a1b;
+  --accent: #c43d12;
   --accent-fg: #ffffff;
   --border: #111111;
   --border-w: 2px;
@@ -21,7 +21,7 @@
   --display-tracking: 0;
   --btn2-fg: #111111;
   --field-bg: #ffffff;
-  --focus: #e84a1b;
+  --focus: #c43d12;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
@@ -43,7 +43,7 @@
   font-size: clamp(2.5rem, 11cqi, 7rem);
   line-height: 0.9;
   text-transform: uppercase;
-  color: #e84a1b;
+  color: #c43d12;
   transform-origin: 0 100%;
   transition: transform 500ms var(--ease), letter-spacing 500ms var(--ease);
 }
