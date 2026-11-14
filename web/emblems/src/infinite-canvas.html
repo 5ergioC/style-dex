@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>infinite-canvas emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f8f8f6 radial-gradient(#d4d4d0 1.2px, transparent 1.4px) 0 0 / 22px 22px; font-family: "Segoe UI", system-ui, sans-serif; color: #1e1e1e; }
+  /* Objects placed by coordinates on a pannable board, with minimal floating chrome */
+  .obj { position: absolute; }
+  .frame { background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.12); padding: 8px; }
+  .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .frame span { display: block; position: absolute; top: -20px; left: 0; font-size: 12px; color: #6b6b6b; }
+  .sticky { width: 150px; height: 140px; padding: 14px; font: 16px/1.35 "Segoe Print", "Comic Sans MS", cursive; box-shadow: 0 6px 14px rgb(0 0 0 / 0.12); }
+  .sel { outline: 2px solid #4f6bed; }
+  .handle { position: absolute; width: 10px; height: 10px; background: #fff; border: 2px solid #4f6bed; }
+  .cursor { position: absolute; display: flex; gap: 4px; align-items: flex-start; }
+  .cursor svg { width: 18px; height: 18px; }
+  .cursor b { padding: 2px 8px; border-radius: 8px; color: #fff; font-size: 12px; font-weight: 600; margin-top: 12px; }
+  .toolbar { position: absolute; left: 50%; bottom: 20px; translate: -50% 0; display: flex; gap: 6px; padding: 6px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgb(0 0 0 / 0.12); }
+  .toolbar i { width: 36px; height: 36px; border-radius: 8px; display: grid; place-items: center; font-style: normal; font-size: 16px; }
+  .toolbar i.on { background: #e6eafd; color: #4f6bed; }
+  .zoom { position: absolute; right: 20px; bottom: 20px; padding: 8px 12px; background: #fff; border-radius: 10px; box-shadow: 0 4px 20px rgb(0 0 0 / 0.12); font-size: 13px; }
+  .top { position: absolute; left: 20px; top: 16px; padding: 8px 14px; background: #fff; border-radius: 10px; box-shadow: 0 4px 20px rgb(0 0 0 / 0.1); font-size: 14px; font-weight: 600; }
+  svg.links { position: absolute; inset: 0; width: 960px; height: 600px; }
+</style>
+</head>
+<body>
+  <svg class="links" viewBox="0 0 960 600" fill="none" stroke="#9a9a96" stroke-width="2"><path d="M300 220 C 360 220, 380 300, 440 300" /><path d="M640 190 C 700 190, 700 330, 740 360" /></svg>
+  <div class="obj frame" style="left:70px;top:110px;width:230px;height:170px"><span>Moodboard / dunes</span><img src="img/sanddunes-desert-stocksnap-B64740E164.jpg" alt=""></div>
+  <div class="obj frame sel" style="left:440px;top:230px;width:200px;height:250px"><span>Hero image</span><img src="img/colorful-flowers-stocksnap-YJ4B190N3V.jpg" alt=""></div>
+  <div class="handle" style="left:434px;top:224px"></div><div class="handle" style="left:634px;top:224px"></div><div class="handle" style="left:434px;top:474px"></div><div class="handle" style="left:634px;top:474px"></div>
+  <div class="obj frame" style="left:470px;top:70px;width:170px;height:120px"><span>Palette ref</span><div style="display:grid;grid-template-columns:repeat(4,1fr);height:100%"><i style="background:#d9a77b"></i><i style="background:#a35d3c"></i><i style="background:#6b8f9e"></i><i style="background:#2d3a3f"></i></div></div>
+  <div class="obj sticky" style="left:110px;top:330px;background:#ffe68a;rotate:-3deg">Warmer light on the landing page?</div>
+  <div class="obj sticky" style="left:740px;top:330px;background:#b9f0d0;rotate:2deg">Use the dunes for the empty state</div>
+  <div class="obj sticky" style="left:740px;top:110px;background:#ffc7d9;rotate:-1deg;width:160px;height:110px">v2 due Friday</div>
+  <div class="cursor" style="left:600px;top:420px"><svg viewBox="0 0 18 18"><path d="M1 1 L16 8 L9 10 L7 17 Z" fill="#e8590c" /></svg><b style="background:#e8590c">Ana</b></div>
+  <div class="cursor" style="left:300px;top:150px"><svg viewBox="0 0 18 18"><path d="M1 1 L16 8 L9 10 L7 17 Z" fill="#2f9e44" /></svg><b style="background:#2f9e44">Leo</b></div>
+  <div class="top">Spring campaign board</div>
+  <div class="toolbar"><i class="on">↖</i><i>✋</i><i>▭</i><i>◯</i><i>T</i><i>✎</i><i>▣</i></div>
+  <div class="zoom">− 64% +</div>
+</body>
+</html>
