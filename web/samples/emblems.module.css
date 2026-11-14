@@ -266,11 +266,6 @@
     0 3cqi 6cqi rgb(60 50 120 / 0.2);
 }
 
-/* ---------- Pointillism: dabs of pure hue on a light ground (SVG) ---------- */
-.pointillism {
-  background: #f5f1e8;
-}
-
 /* ---------- Pop art: Ben-Day dots on yellow, a framed starburst (SVG) ---------- */
 .pop-art {
 }
