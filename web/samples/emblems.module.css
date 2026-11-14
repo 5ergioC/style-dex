@@ -356,43 +356,6 @@
 
 /* ======================= Batch 3 ======================= */
 
-/* ---------- Quiet luxury: ivory space, a hairline frame, a muted photo, tiny tracked numeral ---------- */
-.quiet-luxury {
-  background: #f7f4ee;
-}
-.quiet-luxury > i:nth-child(1) {
-  display: block;
-  inset: 5cqi;
-  border: 1px solid #d9d2c5;
-}
-.quiet-luxury > i:nth-child(2) {
-  display: block;
-  left: 50%;
-  top: 12cqi;
-  width: 22cqi;
-  height: 32cqi;
-  translate: -50% 0;
-  background: linear-gradient(175deg, #d9d2c5, #8a8073 75%, #6f665b);
-}
-.quiet-luxury > i:nth-child(3) {
-  display: block;
-  left: 50%;
-  bottom: 10cqi;
-  width: 14cqi;
-  height: 1px;
-  translate: -50% 0;
-  background: #2b2b2b;
-}
-.quiet-luxury > b {
-  left: 0;
-  right: 0;
-  bottom: 12.5cqi;
-  text-align: center;
-  font: 400 3.6cqi/1 Didot, "Bodoni MT", "Times New Roman", serif;
-  letter-spacing: 0.4em;
-  color: #2b2b2b;
-}
-
 /* ---------- Generic: a style without its own emblem, from its swatches and first trait ---------- */
 .generic {
   background: var(--bands);

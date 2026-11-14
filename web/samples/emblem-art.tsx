@@ -219,7 +219,6 @@ export const ART_BATCH_2: Record<string, () => ReactNode> = {
 export const MARK_BATCH_2: Record<string, string> = {
   "broken-grid-layout": "Grid",
   "maximalism-web": "MORE",
-  "quiet-luxury": "N° 7",
 };
 
 /** ASCII rendering: a lit sphere drawn only with the ramp " .:-=+*#%@" in green monospace. */
