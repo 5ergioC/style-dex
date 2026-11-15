@@ -184,7 +184,7 @@
         "es": "El panel de ajustes es en sí una tarjeta translúcida desenfocada sobre formas de color; los controles de desenfoque, transparencia y profundidad generan CSS. El sitio ahora se presenta como SquarePlanet y dice que lo hizo la persona que nombró el estilo (afirmación propia)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "css.glass, glassmorphism CSS generator",
@@ -195,7 +195,7 @@
         "es": "Paneles translúcidos esmerilados y un titular desenfocado sobre un degradado rosa-naranja con cuadrados de vidrio flotantes; el panel del generador también es de vidrio."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [

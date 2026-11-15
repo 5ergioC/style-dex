@@ -188,7 +188,7 @@
         "es": "Demo de tema en vivo que sus autores describen como 'a blog theme with a bold vaporwave aesthetic': foto de atardecer rosa-violeta de una piscina con palmeras, tarjetas de entradas rosas translúcidas, logotipo en letra de pincel con subtítulo en japonés. Página del tema: https://wordpress.org/themes/feelingood/ (v1.0.2, última actualización 2024-04-30)."
       },
       "license": "GPL-2.0-or-later",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "Vaporwave admin panel demo (daisyUI UI Trends)",
@@ -199,7 +199,7 @@
         "es": "Demo de catálogo, no un sitio en producción: un panel de sello discográfico con rosa, violeta y cian sobre base lavanda, tipografías de exhibición Zen Dots y Monoton. La página de tendencia enlazada (https://trends.daisyui.com/trend/vaporwave/) explica el estilo. La página no indica licencia."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [

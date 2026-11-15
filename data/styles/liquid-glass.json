@@ -189,7 +189,7 @@
         "es": "Las capturas de dispositivos muestran la capa de controles de Liquid Glass en iPhone, iPad y Mac; el texto 'Design refinements' describe una refracción más uniforme, mejor contraste y un control de ultratransparente a totalmente tintado. La página ahora abre con la versión de la etapa de iOS 27."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "Apple iOS page (apple.com/os/ios)",
@@ -200,7 +200,7 @@
         "es": "Describe la actualización de Liquid Glass en iOS 27 (refracción uniforme, mejor contraste, control de tinte) con imágenes de la interfaz. El estilo se muestra en capturas del sistema operativo, no está construido en la propia página web."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [

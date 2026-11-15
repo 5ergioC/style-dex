@@ -156,17 +156,6 @@
   },
   "examples": [
     {
-      "title": "Synthwave / Outrun admin demo, daisyUI UI trends",
-      "url": "https://trends.daisyui.com/synthwave-outrun/admin/demo/",
-      "type": "site",
-      "note": {
-        "en": "Opened 2026-11-05: daisyUI's shared admin template recoloured with a dark purple ground and hot-pink accents. A catalog demo, and only a light signal of the style (no grid or sun).",
-        "es": "Abierto el 2026-11-05: la plantilla de administración compartida de daisyUI recoloreada con fondo violeta oscuro y acentos rosa intenso. Es una demo de catálogo y solo una señal débil del estilo (sin retícula ni sol)."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-05"
-    },
-    {
       "title": "robb0wen/synthwave-vscode (GitHub)",
       "url": "https://github.com/robb0wen/synthwave-vscode",
       "type": "repo",
@@ -175,7 +164,29 @@
         "es": "README leído el 2026-11-06: SynthWave '84, un tema de color para VS Code con resplandor de neón opcional y una ambientación de conducción nocturna de 1984; MIT, unas 5.300 estrellas. Es un tema de editor, no un sitio web."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-11-15"
+    },
+    {
+      "title": "GUNSHIP, official site (gunshipmusic.com)",
+      "url": "https://gunshipmusic.com/",
+      "type": "site",
+      "note": {
+        "en": "Production site of a synthwave band, opened 2026-11-15: chrome-and-neon logo on black, magenta active links, neon-lit cover art in a carousel. Shows the type and palette of the style rather than the grid-and-sun scene.",
+        "es": "Sitio en producción de una banda de synthwave, abierto el 2026-11-15: logotipo cromado con neón sobre negro, enlaces activos en magenta y portadas iluminadas con neón en un carrusel. Muestra la tipografía y la paleta del estilo más que la escena de retícula y sol."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-15"
+    },
+    {
+      "title": "The Midnight, official site (themidnightofficial.com)",
+      "url": "https://www.themidnightofficial.com/",
+      "type": "site",
+      "note": {
+        "en": "Production site of a synthwave band (Wikipedia lists it as the official site), opened 2026-11-15: a magenta neon script logo and a glowing cyan display title over a dusk cityscape. A light signal of the style.",
+        "es": "Sitio en producción de una banda de synthwave (Wikipedia lo da como sitio oficial), abierto el 2026-11-15: logotipo en letra cursiva de neón magenta y un título cian brillante sobre una ciudad al atardecer. Una señal leve del estilo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [

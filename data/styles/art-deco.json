@@ -180,22 +180,22 @@
       "url": "https://www.esbnyc.com/",
       "type": "site",
       "note": {
-        "en": "Production site; Deco cues are light today: cream ticket cards, black condensed caps, stacked serif wordmark and gold-outlined buttons over a photo hero. The 2020 Blue Fountain Media redesign used Art Deco elements in backgrounds, calls to action, icons and maps (WebdesignerDepot interview); the full treatment was not seen on 2026-11-04, so it has probably been redesigned since.",
-        "es": "Sitio en producción; hoy los rasgos deco son leves: tarjetas tipo boleto en crema, mayúsculas negras condensadas, logotipo serif apilado y botones con contorno dorado sobre un hero fotográfico. El rediseño de Blue Fountain Media de 2020 usaba elementos art déco en fondos, llamadas a la acción, iconos y mapas (entrevista en WebdesignerDepot); ese tratamiento completo no se vio el 2026-11-04, así que probablemente se rediseñó después."
+        "en": "Production site of an Art Deco landmark, opened 2026-11-15: black condensed capitals, a stacked serif wordmark, cream ticket-style cards and gold-outlined buttons over a photo of the skyline. The Deco cues are light; the 2020 redesign by Blue Fountain Media used them more widely (WebdesignerDepot interview).",
+        "es": "Sitio en producción de un edificio art déco, abierto el 2026-11-15: mayúsculas negras condensadas, logotipo serif apilado, tarjetas crema tipo boleto y botones con contorno dorado sobre una foto del horizonte. Los rasgos deco son leves; el rediseño de 2020 de Blue Fountain Media los usaba más (entrevista en WebdesignerDepot)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
-      "title": "daisyUI UI trends: Art Deco admin demo ('Crown Theatre')",
-      "url": "https://trends.daisyui.com/art-deco/admin/demo/",
+      "title": "Doof! Media (doofmedia.com)",
+      "url": "https://doofmedia.com/",
       "type": "site",
       "note": {
-        "en": "Demo, not production. Midnight navy dashboard with Deco serif capitals ('A SEASON IN THE SPOTLIGHT'), gold-toned imagery and thin frame lines. No open license shown on the trends site.",
-        "es": "Demo, no producción. Panel en azul marino noche con mayúsculas serif deco ('A SEASON IN THE SPOTLIGHT'), imágenes en tonos dorados y filetes finos de marco. El sitio de tendencias no muestra licencia abierta."
+        "en": "Production podcast site, opened 2026-11-15: a cream sunburst behind a tall geometric Deco display face, stepped skyline blocks in teal, and a theatre-marquee navigation with bulb lights. Its hero is listed on Awwwards Inspiration under the tag 'art deco'.",
+        "es": "Sitio en producción de un pódcast, abierto el 2026-11-15: un sol radiante crema tras una tipografía deco alta y geométrica, bloques escalonados de ciudad en verde azulado y una navegación de marquesina de teatro con bombillas. Su cabecera figura en Awwwards Inspiration con la etiqueta 'art deco'."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [

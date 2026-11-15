@@ -193,7 +193,7 @@
         "es": "NN/g lo cita como ejemplo de neobrutalismo. La portada actual usa contornos negros de 1px, fondo crema (#f4f4f0) y rellenos planos amarillos, rojos y dorados, con sombras negras duras sin desenfoque (4px 4px 0, 2px 2px 0) y un desplazamiento translate que aparece al pasar el cursor y no en reposo. Más suave que la versión de bordes gruesos por la que se conoce el estilo."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "Neobrutalism components",
@@ -204,7 +204,7 @@
         "es": "Sitio de biblioteca de componentes hecho en el estilo: bordes negros de 2px y sombras negras sólidas de 4px 4px 0. Código fuente en github.com/ekmas/neobrutalism-components (MIT)."
       },
       "license": "MIT",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
