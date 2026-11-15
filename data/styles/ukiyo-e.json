@@ -59,8 +59,8 @@
     "era": "Tokugawa (Edo) period Japan, 1603–1867",
     "place": "Japan",
     "notes": {
-      "en": "Britannica calls ukiyo-e 'one of the most important genres of art of the Tokugawa period (1603–1867)'. It gives no start year for the genre itself, so year_start is omitted; 1603 is the period start. The Spanish name is normally kept untranslated; 'ukiyo-e' as name.es rests on the es.wikipedia title only (supporting evidence) and is a draft. 'Estampa japonesa' is an unsourced alias draft. year_start left empty (checked 2026-11-04): Britannica and the Met give the Tokugawa period and the Kanbun era (1661-72) but no single year the genre began.",
-      "es": "Britannica llama al ukiyo-e 'uno de los géneros artísticos más importantes del periodo Tokugawa (1603–1867)'. No da año de inicio para el género en sí, así que se omite year_start; 1603 es el inicio del periodo. El nombre en español normalmente se deja sin traducir; 'ukiyo-e' como name.es se apoya solo en el título de es.wikipedia (evidencia de apoyo) y es borrador. 'Estampa japonesa' es un alias borrador sin fuente. year_start vacío (revisado 2026-11-04): Britannica y el Met dan el periodo Tokugawa y la era Kanbun (1661-72), pero ningún año único de inicio del género."
+      "en": "Britannica calls ukiyo-e one of the most important genres of art of the Tokugawa period (1603-1867): woodblock prints and paintings of the 'floating world'. Neither Britannica nor the Met gives a single year in which the genre began.",
+      "es": "Britannica llama al ukiyo-e uno de los géneros artísticos más importantes del periodo Tokugawa (1603-1867): estampas xilográficas y pinturas del 'mundo flotante'. Ni Britannica ni el Met dan un año único de inicio del género."
     }
   },
   "use_when": {
