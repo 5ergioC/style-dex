@@ -18,6 +18,8 @@ New styles, the remaining Tier 2 proposals in `design-review.md` (compare preset
 
 Ask the open ones once, together, using the `grilling` skill. A recommendation is given for each; decision 2 is already settled.
 
+**Answered by Sergio (2026-11-13 and 2026-11-14):** 1, work in `style-dex-finish` on branch `finish`; 2, settled; 3, batches of 8 to 10, flagship styles first; 4, the local review page; 5, proposal 3 (one notice, neutral badge, "Verified" mark only on verified entries). Also: emblems became rendered mini pages with public-domain or CC0 images (approved by Sergio), and he approved the after contact sheet.
+
 1. **Where you work.** The work touches `data/` (research chat), `web/` (web chat) and needs both in one head. Recommended: one new worktree `style-dex-finish` on branch `finish`, cut from `main` after `review` is merged, owning `data/`, `web/` and `docs/review/` while the research, web and review chats stay idle. This needs a line in the root `CLAUDE.md`, which only Sergio or the main chat may add.
 2. **Reference sites (settled 2026-11-13).** There are six and no more: Refero Styles, MotionSites, Awwwards, HTMLrev, Superdesign's styles encyclopedia and UI/UX Pro Max. Their addresses and what each one is are in the comparison table in `design-review.md`. Do not ask Sergio for more.
 3. **Verification in batches or all at once.** Recommended: batches of 8 to 10, flagship styles first, so the site can say "10 verified" early.
