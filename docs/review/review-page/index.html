@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StyleDex review</title>
+<style>
+  :root { --bg: #fafaf8; --fg: #161616; --muted: #5a5a5a; --line: #dcdcd6; --accent: #1f4ed8; }
+  * { box-sizing: border-box; }
+  html { scroll-snap-type: y proximity; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, "Segoe UI", sans-serif; }
+  .intro, .entry { min-height: 100vh; scroll-snap-align: start; padding: 32px max(16px, 5vw); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 8px; font-size: 32px; }
+  h2 { margin: 4px 0 16px; font-size: 30px; }
+  h2 .es { color: var(--muted); font-weight: 400; margin-left: 12px; }
+  h3 { margin: 24px 0 8px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+  .count, .meta, .label, figcaption { font-size: 13px; color: var(--muted); }
+  .label { margin: 12px 0 2px; font-weight: 600; }
+  .visuals { display: grid; grid-template-columns: 2fr 3fr; gap: 16px; align-items: start; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; border: 1px solid var(--line); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .cols p, .cols ul { margin: 0; }
+  .examples li { margin-bottom: 10px; }
+  .examples .meta, .examples .note { display: block; }
+  .examples .note { font-size: 14px; color: #333; }
+  .check { margin-top: 24px; padding: 16px; border: 1px solid var(--line); background: #fff; display: grid; gap: 6px; }
+  .check p { margin: 0 0 6px; }
+  a { color: var(--accent); }
+  .none { color: var(--muted); }
+  @media (max-width: 760px) { .visuals, .cols { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<section class="intro">
+  <h1>StyleDex review</h1>
+  <p>Local page for reviewing entries before they become <em>verified</em>. It is not part of the site. One entry per screen; scroll or use the links. For each entry, answer in chat which parts are fine and what to change. Only the entries you approve by name will be marked verified, with your name and today's date.</p>
+  <ul><li><strong>Batch 1</strong>: <a href="#glassmorphism">Glassmorphism</a>, <a href="#neubrutalism">Neubrutalism</a>, <a href="#brutalism">Web Brutalism</a>, <a href="#bauhaus">Bauhaus</a>, <a href="#art-deco">Art Deco</a>, <a href="#ukiyo-e">Ukiyo-e</a>, <a href="#vaporwave">Vaporwave</a>, <a href="#synthwave-outrun">Synthwave / Outrun</a>, <a href="#liquid-glass">Liquid Glass</a>, <a href="#minimalism-swiss">Swiss Style</a></li></ul>
+</section>
+<section class="entry" id="glassmorphism">
+  <header>
+    <p class="count">Batch 1 · 1 of 10 · <code>glassmorphism</code> · status: draft</p>
+    <h2>Glassmorphism <span class="es">Glassmorphism</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/glassmorphism.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/glassmorphism-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>glass UI, frosted glass, glassmorphic design, Acrylic (Microsoft Fluent)</p>
+      <p class="label">Summary</p><p>Translucent panels that blur whatever sits behind them, so content seems to rest on frosted glass. It needs a colourful or detailed background to show, and a thin light edge to separate the layers.</p>
+      <p class="label">Traits</p><ul><li>Semi-transparent fill (white or tinted at roughly 10-30% opacity) with a background blur</li><li>Vivid or detailed backdrop (gradient, photo, shapes) that shows through softened</li><li>Thin 1px light border or highlight on the top edge, like the rim of a glass pane</li><li>Several stacked layers at different depths, with the most important on top</li><li>Rounded corners and soft drop shadows; little else in the way of decoration</li></ul>
+      <p class="label">Origin</p><p>Michał Malewicz's article 'Glassmorphism in user interfaces' (UX Collective, November 2020) named the trend, and Wikipedia credits him with coining the term that year, alongside the translucency of macOS Big Sur. Nielsen Norman Group (2024) says it has been popular since 2020 and that Microsoft calls its version Acrylic. Wikipedia names the Aero look of Windows Vista and 7 as a precursor. It is not the same as Apple's Liquid Glass (2025), which refracts rather than only blurs.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>glassmorfismo, vidrio esmerilado</p>
+      <p class="label">Resumen</p><p>Paneles translúcidos que difuminan lo que tienen detrás, de modo que el contenido parece apoyado sobre vidrio esmerilado. Necesita un fondo colorido o con detalle para lucirse, y un borde fino y claro para separar las capas.</p>
+      <p class="label">Rasgos</p><ul><li>Relleno semitransparente (blanco o teñido, aproximadamente al 10-30 % de opacidad) con desenfoque del fondo</li><li>Fondo vivo o con detalle (degradado, foto, formas) que se ve suavizado a través del panel</li><li>Borde claro de 1 px o brillo en el canto superior, como el canto de un vidrio</li><li>Varias capas apiladas a distintas profundidades, con la más importante arriba</li><li>Esquinas redondeadas y sombras suaves; poca decoración más</li></ul>
+      <p class="label">Origen</p><p>El artículo de Michał Malewicz 'Glassmorphism in user interfaces' (UX Collective, noviembre de 2020) dio nombre a la tendencia, y Wikipedia le atribuye haber acuñado el término ese año, junto con la translucidez de macOS Big Sur. Nielsen Norman Group (2024) dice que es popular desde 2020 y que Microsoft llama Acrylic a su versión. Wikipedia señala el aspecto Aero de Windows Vista y 7 como precursor. No es lo mismo que el Liquid Glass de Apple (2025), que refracta en lugar de solo desenfocar.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://hype4.academy/tools/glassmorphism-generator" target="_blank" rel="noopener">Glassmorphism CSS generator (HYPE4 / SquarePlanet)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">The settings panel is itself a translucent blurred card over coloured shapes; sliders for blur, transparency and depth output CSS. The site now brands itself SquarePlanet and says it was made by the person who named the style (self-claim).</span></li><li><a href="https://css.glass/" target="_blank" rel="noopener">css.glass, glassmorphism CSS generator</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Frosted translucent panels and a blurred headline over a pink-orange gradient with floating glass squares; the generator panel is glass too.</span></li></ol>
+  <p class="meta">10 sources · provenance: Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "glassmorphism: ok" or "glassmorphism: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="neubrutalism">
+  <header>
+    <p class="count">Batch 1 · 2 of 10 · <code>neubrutalism</code> · status: draft</p>
+    <h2>Neubrutalism <span class="es">Neo-brutalism</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/neubrutalism.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/neubrutalism-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>neobrutalism, neo-brutalism, neo brutalism</p>
+      <p class="label">Summary</p><p>A product-friendly descendant of web brutalism: flat saturated colours, thick black outlines, hard offset shadows and bold, quirky type on blocky layouts. It keeps brutalism's rawness but is more colourful and orderly.</p>
+      <p class="label">Traits</p><ul><li>Thick solid black borders (about 2–4px) on cards, buttons and inputs</li><li>Hard drop shadows with no blur, offset down and right (e.g. 4px 4px 0 #000)</li><li>Flat, bright, high-contrast fills such as yellow, pink, red or blue; no gradients</li><li>Bold, expressive display type paired with plain body text</li><li>Blocky, geometric shapes and generous whitespace</li><li>Buttons that 'press' by moving into their shadow on hover or click</li><li>Retro nods such as Windows 98-style windows or monospace labels</li></ul>
+      <p class="label">Origin</p><p>Nielsen Norman Group (2025) describes neobrutalism (or neubrutalism) as a more colourful and orderly evolution of web brutalism, citing Gumroad and Figma's brand refresh. The earliest dated article found, by Michał Malewicz (UX Collective, March 2022), already describes the style as spreading across the web, so it reports an existing trend rather than its start.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>neubrutalism, neobrutalismo</p>
+      <p class="label">Resumen</p><p>Un descendiente del brutalismo web pensado para productos: colores planos saturados, contornos negros gruesos, sombras desplazadas duras y tipografía audaz y peculiar sobre composiciones en bloques. Conserva la crudeza del brutalismo pero es más colorido y ordenado.</p>
+      <p class="label">Rasgos</p><ul><li>Bordes negros sólidos y gruesos (unos 2–4px) en tarjetas, botones y campos</li><li>Sombras duras sin desenfoque, desplazadas hacia abajo y a la derecha (p. ej. 4px 4px 0 #000)</li><li>Rellenos planos, vivos y de alto contraste como amarillo, rosa, rojo o azul; sin degradados</li><li>Tipografía de titular audaz y expresiva combinada con texto de cuerpo sencillo</li><li>Formas geométricas en bloques y espacio en blanco generoso</li><li>Botones que se 'hunden' moviéndose hacia su sombra en hover o clic</li><li>Guiños retro como ventanas al estilo Windows 98 o etiquetas monoespaciadas</li></ul>
+      <p class="label">Origen</p><p>Nielsen Norman Group (2025) describe el neobrutalismo (o neubrutalism) como una evolución más colorida y ordenada del brutalismo web, con Gumroad y el rediseño de marca de Figma como ejemplos. El artículo fechado más antiguo encontrado, de Michał Malewicz (UX Collective, marzo de 2022), ya describe el estilo como algo que se extiende por la web, así que informa de una tendencia existente y no de su inicio.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://gumroad.com/" target="_blank" rel="noopener">Gumroad</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Cited by NN/g as a neobrutalism example. The current homepage uses black 1px outlines, cream background (#f4f4f0) and flat yellow, red and gold fills, with hard unblurred black shadows (4px 4px 0, 2px 2px 0) and a translate shift appearing on hover rather than at rest. Toned down compared with the heavy-border version the style is known for.</span></li><li><a href="https://www.neobrutalism.dev/" target="_blank" rel="noopener">Neobrutalism components</a>
+        <span class="meta">checked 2026-11-15 · licence MIT</span>
+        <span class="note">Component library site rendered in the style: 2px black borders and solid 4px 4px 0 black shadows. Source code at github.com/ekmas/neobrutalism-components (MIT).</span></li></ol>
+  <p class="meta">7 sources · provenance: Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "neubrutalism: ok" or "neubrutalism: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="brutalism">
+  <header>
+    <p class="count">Batch 1 · 3 of 10 · <code>brutalism</code> · status: draft</p>
+    <h2>Web Brutalism <span class="es">Brutalismo web</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/brutalism.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/brutalism-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>brutalism, brutalist web design, brutalist websites</p>
+      <p class="label">Summary</p><p>A deliberately raw, unpolished web style: default-looking or monospace type, plain backgrounds, visible structure and little decoration, often hand-coded. Its best-known curator frames it as a reaction against the lightness and polish of mainstream web design.</p>
+      <p class="label">Traits</p><ul><li>System, default serif or monospace fonts, often at browser-default sizes</li><li>Plain white or black backgrounds and raw HTML elements (blue underlined links, default buttons)</li><li>Visible structure: borders, rules and boxes instead of soft cards</li><li>No rounded corners, gradients or soft shadows</li><li>Either sparse and functional, or jarring: clashing type sizes, asymmetry, garish accent colours</li><li>Little or no imagery and very light pages</li></ul>
+      <p class="label">Origin</p><p>Pascal Deville founded brutalistwebsites.com in 2014, and it went viral in 2016 (The Washington Post). Deville says web brutalism is also about how a site is built, not only how it looks. LogRocket (2024) splits it into a functional kind (the bare look of plain HTML) and a jarring kind (rules broken on purpose). The name borrows from architectural brutalism (béton brut) without any direct link.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>brutalismo, diseño web brutalista</p>
+      <p class="label">Resumen</p><p>Un estilo web deliberadamente crudo y sin pulir: tipografía por defecto o monoespaciada, fondos lisos, estructura visible y poca decoración, a menudo escrito a mano. Su curador más conocido lo presenta como una reacción a la ligereza y el pulido del diseño web dominante.</p>
+      <p class="label">Rasgos</p><ul><li>Fuentes del sistema, serif por defecto o monoespaciadas, a menudo en tamaños por defecto del navegador</li><li>Fondos lisos blancos o negros y elementos HTML en bruto (enlaces azules subrayados, botones por defecto)</li><li>Estructura visible: bordes, filetes y cajas en lugar de tarjetas suaves</li><li>Sin esquinas redondeadas, degradados ni sombras suaves</li><li>O bien escaso y funcional, o bien chocante: tamaños de letra que chocan, asimetría, colores de acento estridentes</li><li>Pocas o ninguna imagen y páginas muy ligeras</li></ul>
+      <p class="label">Origen</p><p>Pascal Deville fundó brutalistwebsites.com en 2014 y el sitio se hizo viral en 2016 (The Washington Post). Deville dice que el brutalismo web también tiene que ver con cómo se construye un sitio, no solo con cómo se ve. LogRocket (2024) lo divide en un tipo funcional (el aspecto desnudo del HTML sin estilo) y uno chocante (reglas rotas a propósito). El nombre viene del brutalismo arquitectónico (béton brut), sin relación directa.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://brutalistwebsites.com/" target="_blank" rel="noopener">Brutalist Websites</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">The curated catalogue of the style, itself brutalist: small monospace text on a plain white page, a short manifesto and a bare 'Submit' link.</span></li><li><a href="https://musicforprogramming.net/" target="_blank" rel="noopener">musicForProgramming();</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Listed on brutalistwebsites.com. Terminal-like page: tiny monospace text and a thin green rule on solid black, no imagery. Redirects to /latest/.</span></li></ol>
+  <p class="meta">6 sources · provenance: Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "brutalism: ok" or "brutalism: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="bauhaus">
+  <header>
+    <p class="count">Batch 1 · 4 of 10 · <code>bauhaus</code> · status: draft</p>
+    <h2>Bauhaus <span class="es">Bauhaus</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/bauhaus.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/bauhaus-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>Bauhaus style, Bauhaus design</p>
+      <p class="label">Summary</p><p>Bauhaus on the web is function-first layout on a visible grid: flat blocks of red, yellow and blue, circles, squares and triangles used as structure rather than decoration, and plain geometric sans-serif type set large and tight.</p>
+      <p class="label">Traits</p><ul><li>Visible modular grid, often drawn with thin or heavy rules</li><li>Primary colours (red, yellow, blue) plus black, white and off-white</li><li>Basic geometric shapes: circle, square, triangle</li><li>Geometric sans-serif type, frequently lower case or all caps</li><li>Asymmetric but balanced composition</li><li>No ornament, gradients or soft shadows</li></ul>
+      <p class="label">Origin</p><p>Walter Gropius founded the Bauhaus school in Weimar in 1919; it moved to Dessau in 1925-26 and was closed in Berlin by the Nazis in 1933 (Tate). On the web the label is used loosely and overlaps with De Stijl (primary colours, grid) and with the Swiss Style (grid, sans-serif).</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>estilo Bauhaus, diseño Bauhaus</p>
+      <p class="label">Resumen</p><p>La Bauhaus en la web es una maquetación funcional sobre una retícula visible: bloques planos de rojo, amarillo y azul, círculos, cuadrados y triángulos usados como estructura y no como adorno, y tipografía sans serif geométrica, grande y apretada.</p>
+      <p class="label">Rasgos</p><ul><li>Retícula modular visible, a menudo trazada con filetes finos o gruesos</li><li>Colores primarios (rojo, amarillo, azul) con negro, blanco y blanco roto</li><li>Formas geométricas básicas: círculo, cuadrado, triángulo</li><li>Sans serif geométrica, con frecuencia en minúsculas o en mayúsculas</li><li>Composición asimétrica pero equilibrada</li><li>Sin ornamento, degradados ni sombras suaves</li></ul>
+      <p class="label">Origen</p><p>Walter Gropius fundó la escuela de la Bauhaus en Weimar en 1919; se trasladó a Dessau en 1925-26 y los nazis la cerraron en Berlín en 1933 (Tate). En la web la etiqueta se usa de forma laxa y se solapa con De Stijl (colores primarios, retícula) y con el estilo suizo (retícula, sans serif).</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://bauhaus100.uni-weimar.de/" target="_blank" rel="noopener">Bauhaus100, Bauhaus-Universität Weimar anniversary site</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Production site. Visible grey grid of rules, large plain sans-serif headings ('Poetik / Technik / Praktik', '100'), flat colour panels. Grid and type carry the Bauhaus reference more than primary colours (palette is grey and pink today). Won the TYPO3 Award 2019 for its 'clear references to the historical Bauhaus style' (per the university's news post).</span></li><li><a href="https://nikebauhaus.vercel.app/" target="_blank" rel="noopener">Nike x The Bauhaus</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Awwwards Honorable Mention, 15 Jan 2024, by byfugu.com. Opens on a light ground with a yellow square, blue circle and blue and yellow wedges composed around a red swoosh. Whether it was commissioned by Nike or is a studio concept is not stated [unverified].</span></li></ol>
+  <p class="meta">6 sources · provenance: Written for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "bauhaus: ok" or "bauhaus: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="art-deco">
+  <header>
+    <p class="count">Batch 1 · 5 of 10 · <code>art-deco</code> · status: draft</p>
+    <h2>Art Deco <span class="es">Art déco</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/art-deco.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/art-deco-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>Style Moderne, Moderne, Jazz Moderne, Zigzag Moderne, Deco</p>
+      <p class="label">Summary</p><p>Art Deco on the web is symmetrical, stepped geometry with sunbursts, chevrons and fan motifs, gold or brass accents on deep dark or cream grounds, thin double frame lines and tall, high-contrast geometric display lettering.</p>
+      <p class="label">Traits</p><ul><li>Strong central symmetry and stepped (ziggurat) silhouettes</li><li>Sunburst, fan, chevron and zigzag patterns</li><li>Gold, brass or champagne accents on black, navy, emerald or cream</li><li>Thin double or triple frame lines and corner ornaments</li><li>Tall, condensed or high-contrast geometric display type, often all caps with wide tracking</li><li>Arches and rounded tops on image frames</li></ul>
+      <p class="label">Origin</p><p>A design style of the 1920s and 1930s, named after the 1925 International Exhibition of Modern Decorative and Industrial Arts in Paris (Tate). The name 'Art Deco' was coined in the 1960s; at the time it was called 'Style Moderne', and British and American critics said 'Moderne', 'Jazz Moderne' or 'Zigzag Moderne' (V&amp;A).</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>art deco, estilo déco</p>
+      <p class="label">Resumen</p><p>El art déco en la web es geometría simétrica y escalonada con rayos de sol, cheurones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste.</p>
+      <p class="label">Rasgos</p><ul><li>Simetría central marcada y siluetas escalonadas (zigurat)</li><li>Motivos de rayos de sol, abanico, cheurón y zigzag</li><li>Acentos dorados, de latón o champán sobre negro, azul marino, esmeralda o crema</li><li>Marcos finos de doble o triple línea y adornos en las esquinas</li><li>Tipografía de exhibición geométrica alta, condensada o de alto contraste, a menudo en mayúsculas con espaciado amplio</li><li>Arcos y remates redondeados en los marcos de imagen</li></ul>
+      <p class="label">Origen</p><p>Un estilo de diseño de los años veinte y treinta, que toma su nombre de la Exposición Internacional de Artes Decorativas e Industriales Modernas de París de 1925 (Tate). El nombre 'Art Deco' se acuñó en los años sesenta; en su época se llamaba 'Style Moderne', y la crítica británica y estadounidense decía 'Moderne', 'Jazz Moderne' o 'Zigzag Moderne' (V&amp;A).</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://www.esbnyc.com/" target="_blank" rel="noopener">Empire State Building (esbnyc.com)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Production site of an Art Deco landmark, opened 2026-11-15: black condensed capitals, a stacked serif wordmark, cream ticket-style cards and gold-outlined buttons over a photo of the skyline. The Deco cues are light; the 2020 redesign by Blue Fountain Media used them more widely (WebdesignerDepot interview).</span></li><li><a href="https://doofmedia.com/" target="_blank" rel="noopener">Doof! Media (doofmedia.com)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Production podcast site, opened 2026-11-15: a cream sunburst behind a tall geometric Deco display face, stepped skyline blocks in teal, and a theatre-marquee navigation with bulb lights. Its hero is listed on Awwwards Inspiration under the tag 'art deco'.</span></li></ol>
+  <p class="meta">7 sources · provenance: Written for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "art-deco: ok" or "art-deco: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="ukiyo-e">
+  <header>
+    <p class="count">Batch 1 · 6 of 10 · <code>ukiyo-e</code> · status: draft</p>
+    <h2>Ukiyo-e <span class="es">Ukiyo-e</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/ukiyo-e.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/ukiyo-e-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>Japanese woodblock print style, floating world style, woodblock print</p>
+      <p class="label">Summary</p><p>Borrowed from Edo-period Japanese woodblock prints: flat areas of colour inside bold contour lines, stylised waves, clouds and mountains, and paper texture. On the web it appears as illustrated heroes and banners with cartouche labels, vertical text and red seal marks; real examples are mostly personal and portfolio sites.</p>
+      <p class="label">Traits</p><ul><li>Flat, unmodulated colour fields</li><li>Bold, calligraphic outlines</li><li>Stylised natural motifs: waves with claw-like crests, Mount Fuji, banded clouds</li><li>Rectangular cartouches with vertical labels and red seal stamps</li><li>Washi-like paper texture and subtle woodgrain</li><li>Asymmetric composition with generous negative space</li></ul>
+      <p class="label">Origin</p><p>Britannica calls ukiyo-e one of the most important genres of art of the Tokugawa period (1603-1867): woodblock prints and paintings of the 'floating world'. Neither Britannica nor the Met gives a single year in which the genre began.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>estampa japonesa, grabado japonés</p>
+      <p class="label">Resumen</p><p>Tomado de las estampas japonesas en madera del periodo Edo: zonas de color plano dentro de contornos marcados, olas, nubes y montañas estilizadas y textura de papel. En la web aparece en cabeceras y banners ilustrados con cartelas, texto vertical y sellos rojos; los ejemplos reales son sobre todo sitios personales y portafolios.</p>
+      <p class="label">Rasgos</p><ul><li>Campos de color plano, sin modelado</li><li>Contornos marcados y caligráficos</li><li>Motivos naturales estilizados: olas con crestas en garra, el monte Fuji, nubes en franjas</li><li>Cartelas rectangulares con rótulos verticales y sellos rojos</li><li>Textura de papel tipo washi y veta de madera sutil</li><li>Composición asimétrica con mucho espacio negativo</li></ul>
+      <p class="label">Origen</p><p>Britannica llama al ukiyo-e uno de los géneros artísticos más importantes del periodo Tokugawa (1603-1867): estampas xilográficas y pinturas del 'mundo flotante'. Ni Britannica ni el Met dan un año único de inicio del género.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://nazarakanov.vercel.app/" target="_blank" rel="noopener">Nazar Akanov, portfolio ('Ronin')</a>
+        <span class="meta">checked 2026-11-15 · licence MIT</span>
+        <span class="note">Live personal portfolio: flat posterised colour fields, outlined illustration of a ronin on a tiled roof before a large moon, gold cloud bands, plum blossoms and vertical Japanese labels. The author's README calls it 'a short ukiyo-e anime film' in the 'Animatrix Program style', so it mixes ukiyo-e with anime. Code in Akanov-Kanta/portfolios (MIT); illustration asset licences not checked.</span></li><li><a href="https://eddiezhu.dev/" target="_blank" rel="noopener">Edward Zhu, personal website ('Endless Waves' banner)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Live personal site: the home banner is a procedurally generated ukiyo-e sea with a Fuji silhouette, banded clouds, a vertical cartouche and a red seal on a paper tone. Only the banner carries the style; the rest of the page is plain. Repo Zhu-E/personal-website has no licence file.</span></li><li><a href="https://www.artic.edu/artworks/24645" target="_blank" rel="noopener">Under the Wave off Kanagawa (The Great Wave), Katsushika Hokusai (Art Institute of Chicago)</a>
+        <span class="meta">checked 2026-11-04 · licence none</span>
+        <span class="note">Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain. Re-checked 2026-11-04: the page returns a Cloudflare block (403) to automated browsers; the record was confirmed through the official AIC API (api.artic.edu, artwork 24645: Hokusai, 1830/33, is_public_domain true).</span></li></ol>
+  <p class="meta">4 sources · provenance: Written for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "ukiyo-e: ok" or "ukiyo-e: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="vaporwave">
+  <header>
+    <p class="count">Batch 1 · 7 of 10 · <code>vaporwave</code> · status: draft</p>
+    <h2>Vaporwave <span class="es">Vaporwave</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/vaporwave.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/vaporwave-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>vapourwave, vaporwave aesthetic</p>
+      <p class="label">Summary</p><p>An internet aesthetic that grew alongside the vaporwave music microgenre in the early 2010s. It collages the consumer culture and computer graphics of the 1980s and 1990s (Greco-Roman busts, old operating-system windows, palm trees, Japanese text) in pastel pink, cyan and violet, with a tone that sits between nostalgia and irony.</p>
+      <p class="label">Traits</p><ul><li>Pastel-neon palette: pink, cyan, lavender and violet, often as sunset gradients</li><li>Classical marble busts and statues cut out and placed on digital backgrounds</li><li>Retro operating-system chrome: bevelled windows, title bars, dialog boxes, early 3D renders</li><li>Perspective grids receding to a horizon, palm trees, sunsets, nighttime cityscapes</li><li>Japanese characters and full-width spaced Latin text used as decoration</li><li>Lo-fi texture: VHS scanlines, grain, pixelation, deliberate glitches</li><li>Collage layout that layers floating windows and cut-out objects</li></ul>
+      <p class="label">Origin</p><p>Vaporwave emerged in the early 2010s as a music microgenre and the visual aesthetic around it (Whelan and Nowak, 2018); AIGA Eye on Design dates its emergence to 2010, and Eccojams Vol. 1 (2010) and Floral Shoppe (2011) are early works (Pen, 2021). Its imagery draws on the 1980s and 1990s: office spaces, media technology, advertising, Greco-Roman statues, obsolete electronics and early computer graphics (Whelan and Nowak; Pavan, 2025). Readings of it as a critique of capitalism are disputed.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>estética vaporwave</p>
+      <p class="label">Resumen</p><p>Una estética de internet que creció junto al microgénero musical vaporwave a principios de los años 2010. Hace collage con la cultura de consumo y los gráficos de computadora de los años 80 y 90 (bustos grecorromanos, ventanas de sistemas operativos antiguos, palmeras, texto japonés) en rosa, cian y violeta pastel, con un tono entre la nostalgia y la ironía.</p>
+      <p class="label">Rasgos</p><ul><li>Paleta pastel-neón: rosa, cian, lavanda y violeta, a menudo como degradados de atardecer</li><li>Bustos y estatuas de mármol recortados sobre fondos digitales</li><li>Elementos de sistemas operativos retro: ventanas biseladas, barras de título, cuadros de diálogo, primeros renders 3D</li><li>Cuadrículas en perspectiva hacia un horizonte, palmeras, atardeceres, ciudades de noche</li><li>Caracteres japoneses y texto latino de ancho completo como decoración</li><li>Textura lo-fi: líneas de VHS, grano, pixelado, glitches deliberados</li><li>Maquetación de collage con ventanas flotantes y objetos recortados superpuestos</li></ul>
+      <p class="label">Origen</p><p>El vaporwave surgió a principios de los 2010 como microgénero musical y la estética visual que lo acompaña (Whelan y Nowak, 2018); AIGA Eye on Design fecha su aparición en 2010, y Eccojams Vol. 1 (2010) y Floral Shoppe (2011) son obras tempranas (Pen, 2021). Sus imágenes vienen de los años ochenta y noventa: oficinas, tecnología de medios, publicidad, estatuas grecorromanas, electrónica obsoleta y primeros gráficos por computadora (Whelan y Nowak; Pavan, 2025). Las lecturas del estilo como crítica del capitalismo están en disputa.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://wp-themes.com/feelingood/" target="_blank" rel="noopener">Feelin'Good WordPress theme demo (Automattic)</a>
+        <span class="meta">checked 2026-11-15 · licence GPL-2.0-or-later</span>
+        <span class="note">Live theme demo described by its authors as 'a blog theme with a bold vaporwave aesthetic': pink-violet sunset photo of a pool with palm trees, translucent pink post cards, brush-script logo with a Japanese subtitle. Theme page: https://wordpress.org/themes/feelingood/ (v1.0.2, last updated 2024-04-30).</span></li><li><a href="https://trends.daisyui.com/vaporwave/admin/demo/" target="_blank" rel="noopener">Vaporwave admin panel demo (daisyUI UI Trends)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Catalog demo, not a production site: a record-label dashboard themed with pink, violet and cyan on a lavender base, Zen Dots and Monoton display fonts. The linked trend page (https://trends.daisyui.com/trend/vaporwave/) explains the style. No license stated on the page.</span></li></ol>
+  <p class="meta">10 sources · provenance: Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "vaporwave: ok" or "vaporwave: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="synthwave-outrun">
+  <header>
+    <p class="count">Batch 1 · 8 of 10 · <code>synthwave-outrun</code> · status: draft</p>
+    <h2>Synthwave / Outrun <span class="es">Synthwave / Outrun</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/synthwave-outrun.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/synthwave-outrun-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>synthwave, outrun, retrowave, synthwave aesthetic</p>
+      <p class="label">Summary</p><p>A 1980s retro-futurist look carried over from synthwave music into themes and sites: neon magenta and cyan on deep purple-black, a glowing perspective grid running to a striped sunset, chrome lettering, palm-tree silhouettes and VHS scan lines.</p>
+      <p class="label">Traits</p><ul><li>Deep purple or black background with neon pink and cyan glow</li><li>Perspective grid floor receding to a horizon</li><li>Striped gradient sun (yellow to pink)</li><li>Chrome or neon outlined display type</li><li>Scan lines, glow and slight chromatic blur</li></ul>
+      <p class="label">Origin</p><p>Synthwave is an electronic music microgenre that developed in the mid-to-late 2000s from the soundtracks, art and video games of the 1970s and 1980s (Wikipedia). 'Outrun' comes from the 1986 arcade game Out Run, and Outrun, Retrowave and Synthwave are often used interchangeably. On the web it appears mostly in themes and demos rather than production sites.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>retrowave, estética synthwave, outrun</p>
+      <p class="label">Resumen</p><p>Un aspecto retrofuturista de los ochenta trasladado de la música synthwave a temas y sitios: magenta y cian de neón sobre negro violáceo, una retícula en perspectiva brillante que corre hacia un sol rayado, letras cromadas, siluetas de palmeras y líneas de escaneo de VHS.</p>
+      <p class="label">Rasgos</p><ul><li>Fondo violeta oscuro o negro con brillo de neón rosa y cian</li><li>Suelo de retícula en perspectiva que se aleja hacia el horizonte</li><li>Sol en degradado rayado (de amarillo a rosa)</li><li>Tipografía de exhibición cromada o con contorno de neón</li><li>Líneas de escaneo, resplandor y un ligero desenfoque cromático</li></ul>
+      <p class="label">Origen</p><p>El synthwave es un microgénero de música electrónica que se desarrolló entre mediados y finales de los 2000 a partir de las bandas sonoras, el arte y los videojuegos de los setenta y ochenta (Wikipedia). 'Outrun' viene del videojuego arcade Out Run de 1986, y Outrun, Retrowave y Synthwave se usan a menudo como sinónimos. En la web aparece sobre todo en temas y demos más que en sitios en producción.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://github.com/robb0wen/synthwave-vscode" target="_blank" rel="noopener">robb0wen/synthwave-vscode (GitHub)</a>
+        <span class="meta">checked 2026-11-15 · licence MIT</span>
+        <span class="note">README read 2026-11-06: SynthWave '84, a VS Code colour theme with an optional neon glow and an 1984 night-drive framing; MIT, about 5.3k stars. An editor theme, not a website.</span></li><li><a href="https://gunshipmusic.com/" target="_blank" rel="noopener">GUNSHIP, official site (gunshipmusic.com)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Production site of a synthwave band, opened 2026-11-15: chrome-and-neon logo on black, magenta active links, neon-lit cover art in a carousel. Shows the type and palette of the style rather than the grid-and-sun scene.</span></li><li><a href="https://www.themidnightofficial.com/" target="_blank" rel="noopener">The Midnight, official site (themidnightofficial.com)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Production site of a synthwave band (Wikipedia lists it as the official site), opened 2026-11-15: a magenta neon script logo and a glowing cyan display title over a dusk cityscape. A light signal of the style.</span></li></ol>
+  <p class="meta">3 sources · provenance: Written for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "synthwave-outrun: ok" or "synthwave-outrun: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="liquid-glass">
+  <header>
+    <p class="count">Batch 1 · 9 of 10 · <code>liquid-glass</code> · status: draft</p>
+    <h2>Liquid Glass <span class="es">Liquid Glass</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/liquid-glass.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/liquid-glass-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>Apple Liquid Glass, iOS 26 design</p>
+      <p class="label">Summary</p><p>Apple's 2025 design language, built on a translucent material that bends (refracts) and reflects what is behind it, shows bright specular edges, and adapts its tint to the content and to light or dark mode. Controls and navigation float on it as a separate layer above the content.</p>
+      <p class="label">Traits</p><ul><li>Lens-like refraction: the backdrop is distorted near the edges of each glass shape, not just blurred</li><li>Bright specular rim highlights that suggest thickness and light</li><li>Capsule and rounded shapes that float above content as their own layer (tab bars, toolbars, buttons)</li><li>Tint and opacity that adapt to the content beneath and to light or dark appearance, from clear to fully tinted</li><li>Fluid motion: shapes morph and merge as controls expand or collapse</li></ul>
+      <p class="label">Origin</p><p>Apple introduced Liquid Glass on 9 June 2025 as a translucent material that reflects and refracts its surroundings across iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 and tvOS 26, inspired by visionOS (Apple Newsroom). With iOS 27 Apple announced more uniform refraction, better contrast and a control from clear to fully tinted, so the material is still changing. It lives in Apple's operating systems; on the web it can only be approximated.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>cristal líquido</p>
+      <p class="label">Resumen</p><p>El lenguaje de diseño de Apple de 2025, basado en un material translúcido que curva (refracta) y refleja lo que tiene detrás, muestra cantos con brillos especulares y adapta su tinte al contenido y al modo claro u oscuro. Los controles y la navegación flotan sobre él como una capa separada por encima del contenido.</p>
+      <p class="label">Rasgos</p><ul><li>Refracción como de lente: el fondo se deforma cerca de los bordes de cada forma de vidrio, no solo se difumina</li><li>Brillos especulares intensos en el canto que sugieren grosor y luz</li><li>Formas de cápsula y redondeadas que flotan sobre el contenido como capa propia (barras de pestañas, barras de herramientas, botones)</li><li>Tinte y opacidad que se adaptan al contenido de abajo y al modo claro u oscuro, de transparente a totalmente teñido</li><li>Movimiento fluido: las formas se transforman y se funden cuando los controles se expanden o se contraen</li></ul>
+      <p class="label">Origen</p><p>Apple presentó Liquid Glass el 9 de junio de 2025 como un material translúcido que refleja y refracta su entorno en iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 y tvOS 26, inspirado en visionOS (Apple Newsroom). Con iOS 27 Apple anunció una refracción más uniforme, mejor contraste y un control de transparente a totalmente tintado, así que el material sigue cambiando. Vive en los sistemas operativos de Apple; en la web solo puede aproximarse.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://www.apple.com/os/" target="_blank" rel="noopener">Apple OS overview (apple.com/os)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Device screenshots show the Liquid Glass control layer across iPhone, iPad and Mac; the 'Design refinements' text describes more uniform refraction, improved contrast and a slider from ultraclear to fully tinted. Page now leads with the iOS 27-era release.</span></li><li><a href="https://www.apple.com/os/ios/" target="_blank" rel="noopener">Apple iOS page (apple.com/os/ios)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Describes the iOS 27 update to Liquid Glass (uniform refraction, improved contrast, tint slider) with interface imagery. The style is shown in OS screenshots, not built into the web page itself.</span></li></ol>
+  <p class="meta">10 sources · provenance: Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "liquid-glass: ok" or "liquid-glass: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+<section class="entry" id="minimalism-swiss">
+  <header>
+    <p class="count">Batch 1 · 10 of 10 · <code>minimalism-swiss</code> · status: draft</p>
+    <h2>Swiss Style <span class="es">Estilo tipográfico internacional</span></h2>
+  </header>
+  <div class="visuals">
+    <figure><img src="../../../web/public/emblems/minimalism-swiss.webp" alt="Emblem"><figcaption>Gallery emblem</figcaption></figure>
+    <figure><img src="../img/samples/minimalism-swiss-1280.webp" alt="Live sample at 1280 px"><figcaption>Live sample, 1280 px</figcaption></figure>
+  </div>
+  <div class="cols">
+    <div><h3>English</h3>
+      <p class="label">Aliases</p><p>International Typographic Style, Swiss Design, International Style</p>
+      <p class="label">Summary</p><p>The post-war graphic design movement from Switzerland and Germany, also called the International Typographic Style. On the web it means a strict typographic grid, flush-left sans-serif type, asymmetric layouts, generous white space and a hierarchy built from size and weight, with no ornament.</p>
+      <p class="label">Traits</p><ul><li>Modular typographic grid that every element snaps to</li><li>Sans-serif type (often a grotesque such as Helvetica), set flush left, ragged right</li><li>Asymmetric composition with large areas of white space</li><li>Hierarchy from scale and weight contrast, not decoration</li><li>Black-and-white photography instead of illustration</li><li>Limited palette: black, white and usually one strong accent</li><li>Zero ornamentation: no shadows, textures or rounded decoration</li></ul>
+      <p class="label">Origin</p><p>The Swiss National Library describes 'The International Style 1950-1970', also called the International Typographic Style or Swiss Style: rational composition with no ornament, a typographic grid, sans-serif type and mostly black-and-white photography, around Armin Hofmann and the schools of Basel and Zurich, superseded in the 1970s and 1980s. Britannica adds that designers in both Switzerland and Germany codified it. 'International Style' on its own also names a movement in architecture.</p>
+    </div>
+    <div lang="es"><h3>Español</h3>
+      <p class="label">Alias</p><p>Estilo suizo, gráfica suiza</p>
+      <p class="label">Resumen</p><p>El movimiento de diseño gráfico de posguerra de Suiza y Alemania, también llamado estilo tipográfico internacional. En la web significa una retícula tipográfica estricta, texto sans serif alineado a la izquierda, composiciones asimétricas, mucho espacio en blanco y una jerarquía construida con tamaño y peso, sin ornamento.</p>
+      <p class="label">Rasgos</p><ul><li>Retícula tipográfica modular a la que se ajusta cada elemento</li><li>Tipografía sans serif (a menudo una grotesca como Helvetica), alineada a la izquierda y en bandera</li><li>Composición asimétrica con grandes áreas de espacio en blanco</li><li>Jerarquía por contraste de tamaño y peso, no por decoración</li><li>Fotografía en blanco y negro en lugar de ilustración</li><li>Paleta limitada: negro, blanco y normalmente un acento fuerte</li><li>Cero ornamento: sin sombras, texturas ni redondeos decorativos</li></ul>
+      <p class="label">Origen</p><p>La Biblioteca Nacional Suiza describe 'The International Style 1950-1970', también llamado Estilo Tipográfico Internacional o estilo suizo: composición racional sin ornamento, retícula tipográfica, tipos sans serif y fotografía sobre todo en blanco y negro, en torno a Armin Hofmann y las escuelas de Basilea y Zúrich, superado en los años setenta y ochenta. Britannica añade que lo codificaron diseñadores de Suiza y de Alemania. 'Estilo Internacional' a secas también nombra un movimiento de arquitectura.</p>
+    </div>
+  </div>
+  <h3>Examples</h3><ol class="examples"><li><a href="https://swissincss.com/" target="_blank" rel="noopener">Swiss in CSS (Jon Yablonski)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">CSS and JS recreations of International Typographic Style posters, e.g. Hans Neuburg's 'Konstruktive Grafik' (1958), set in Helvetica Neue with links to each pen on CodePen. A homage project, not a commercial production site.</span></li><li><a href="https://www.nb.admin.ch/en/the-international-style-1950-1970" target="_blank" rel="noopener">The International Style 1950-1970 (Swiss National Library)</a>
+        <span class="meta">checked 2026-11-15 · licence proprietary</span>
+        <span class="note">Library page on the style with a period exhibition poster as illustration.</span></li></ol>
+  <p class="meta">7 sources · provenance: Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page.</p>
+  <div class="check">
+    <p><strong>Answer in chat</strong>, for example "minimalism-swiss: ok" or "minimalism-swiss: summary ES, change …"</p>
+    <label><input type="checkbox"> English name, summary and traits are right</label>
+    <label><input type="checkbox"> Spanish name, summary and traits are right</label>
+    <label><input type="checkbox"> Emblem and live sample look like the style</label>
+    <label><input type="checkbox"> At least one example shows the style today</label>
+  </div>
+</section>
+</body>
+</html>
