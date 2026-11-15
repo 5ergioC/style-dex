@@ -290,7 +290,7 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints (the seed's CSV-split hints were rebuilt)."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
   "status": "draft"
 }

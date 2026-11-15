@@ -270,7 +270,7 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max as 'Minimalism & Swiss Style'; re-scoped to the Swiss Style / International Typographic Style and researched in Phase B (2026-11-04), per Sergio's answers 3 and 4 in research/coverage.md. Slug unchanged. Spanish text is a draft pending review."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
   "status": "draft"
 }
