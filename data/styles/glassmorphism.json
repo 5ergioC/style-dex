@@ -8,8 +8,7 @@
     "en": [
       "glass UI",
       "frosted glass",
-      "glassmorphic design",
-      "Acrylic (Microsoft Fluent)"
+      "glassmorphic design"
     ],
     "es": [
       "glassmorfismo",
@@ -48,19 +47,19 @@
       "Rounded corners and soft drop shadows; little else in the way of decoration"
     ],
     "es": [
-      "Relleno semitransparente (blanco o teñido, aproximadamente al 10-30 % de opacidad) con desenfoque del fondo",
+      "Relleno semitransparente (blanco o teñido, con una opacidad aproximada del 10-30 %) y desenfoque del fondo",
       "Fondo vivo o con detalle (degradado, foto, formas) que se ve suavizado a través del panel",
-      "Borde claro de 1 px o brillo en el canto superior, como el canto de un vidrio",
+      "Borde claro de 1 px o brillo en el canto superior, como el borde de una lámina de vidrio",
       "Varias capas apiladas a distintas profundidades, con la más importante arriba",
-      "Esquinas redondeadas y sombras suaves; poca decoración más"
+      "Esquinas redondeadas y sombras suaves; apenas otra decoración"
     ]
   },
   "origin": {
     "era": "2020s UI trend, named in late 2020 alongside macOS Big Sur's translucency",
     "year_start": 2020,
     "notes": {
-      "en": "Michał Malewicz's article 'Glassmorphism in user interfaces' (UX Collective, November 2020) named the trend, and Wikipedia credits him with coining the term that year, alongside the translucency of macOS Big Sur. Nielsen Norman Group (2024) says it has been popular since 2020 and that Microsoft calls its version Acrylic. Wikipedia names the Aero look of Windows Vista and 7 as a precursor. It is not the same as Apple's Liquid Glass (2025), which refracts rather than only blurs.",
-      "es": "El artículo de Michał Malewicz 'Glassmorphism in user interfaces' (UX Collective, noviembre de 2020) dio nombre a la tendencia, y Wikipedia le atribuye haber acuñado el término ese año, junto con la translucidez de macOS Big Sur. Nielsen Norman Group (2024) dice que es popular desde 2020 y que Microsoft llama Acrylic a su versión. Wikipedia señala el aspecto Aero de Windows Vista y 7 como precursor. No es lo mismo que el Liquid Glass de Apple (2025), que refracta en lugar de solo desenfocar."
+      "en": "Michał Malewicz's article 'Glassmorphism in user interfaces' (UX Collective, November 2020) named the trend, and Wikipedia credits him with coining the term that year; it cites macOS Big Sur (2020) as an early example. Nielsen Norman Group (2024) says it has been gaining popularity since 2020 and that Microsoft's Fluent Design System has a glassmorphic material called Acrylic. Wikipedia names the Aero look of Windows Vista and 7 as a precursor. It is not the same as Apple's Liquid Glass (2025), which refracts rather than only blurs.",
+      "es": "El artículo de Michał Malewicz 'Glassmorphism in user interfaces' (UX Collective, noviembre de 2020) dio nombre a la tendencia, y Wikipedia le atribuye haber acuñado el término ese año; cita macOS Big Sur (2020) como uno de los primeros ejemplos. Nielsen Norman Group (2024) dice que gana popularidad desde 2020 y que el sistema Fluent de Microsoft tiene un material glassmórfico llamado Acrylic. Wikipedia señala el aspecto Aero de Windows Vista y 7 como precursor. No es lo mismo que el Liquid Glass de Apple (2025), que refracta en lugar de solo desenfocar."
     }
   },
   "use_when": {
@@ -180,8 +179,8 @@
       "url": "https://hype4.academy/tools/glassmorphism-generator",
       "type": "site",
       "note": {
-        "en": "The settings panel is itself a translucent blurred card over coloured shapes; sliders for blur, transparency and depth output CSS. The site now brands itself SquarePlanet and says it was made by the person who named the style (self-claim).",
-        "es": "El panel de ajustes es en sí una tarjeta translúcida desenfocada sobre formas de color; los controles de desenfoque, transparencia y profundidad generan CSS. El sitio ahora se presenta como SquarePlanet y dice que lo hizo la persona que nombró el estilo (afirmación propia)."
+        "en": "Generator site whose settings panel is itself a translucent card; sliders for blur, refraction and depth output CSS. The site now brands itself SquarePlanet and says it was made by the person who named the style (self-claim).",
+        "es": "Sitio generador cuyo panel de ajustes es en sí una tarjeta translúcida; los controles de desenfoque, refracción y profundidad generan CSS. El sitio ahora se presenta como SquarePlanet y dice que lo hizo la persona que nombró el estilo (afirmación propia)."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"

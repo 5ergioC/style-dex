@@ -7,12 +7,11 @@
   "aliases": {
     "en": [
       "Japanese woodblock print style",
-      "floating world style",
-      "woodblock print"
+      "floating world style"
     ],
     "es": [
       "estampa japonesa",
-      "grabado japonés"
+      "estampa ukiyo-e"
     ]
   },
   "kinds": [
@@ -35,7 +34,7 @@
   ],
   "summary": {
     "en": "Borrowed from Edo-period Japanese woodblock prints: flat areas of colour inside bold contour lines, stylised waves, clouds and mountains, and paper texture. On the web it appears as illustrated heroes and banners with cartouche labels, vertical text and red seal marks; real examples are mostly personal and portfolio sites.",
-    "es": "Tomado de las estampas japonesas en madera del periodo Edo: zonas de color plano dentro de contornos marcados, olas, nubes y montañas estilizadas y textura de papel. En la web aparece en cabeceras y banners ilustrados con cartelas, texto vertical y sellos rojos; los ejemplos reales son sobre todo sitios personales y portafolios."
+    "es": "Tomado de las estampas xilográficas japonesas del periodo Edo: zonas de color plano dentro de contornos marcados, olas, nubes y montañas estilizadas y textura de papel. En la web aparece en cabeceras y banners ilustrados con cartelas, texto vertical y sellos rojos; los ejemplos reales son sobre todo sitios personales y portafolios."
   },
   "traits": {
     "en": [
@@ -175,8 +174,8 @@
       "url": "https://nazarakanov.vercel.app/",
       "type": "site",
       "note": {
-        "en": "Live personal portfolio: flat posterised colour fields, outlined illustration of a ronin on a tiled roof before a large moon, gold cloud bands, plum blossoms and vertical Japanese labels. The author's README calls it 'a short ukiyo-e anime film' in the 'Animatrix Program style', so it mixes ukiyo-e with anime. Code in Akanov-Kanta/portfolios (MIT); illustration asset licences not checked.",
-        "es": "Portafolio personal en vivo: campos de color planos posterizados, ilustración contorneada de un ronin sobre un tejado de tejas ante una gran luna, bandas de nubes doradas, flores de ciruelo y etiquetas verticales en japonés. El README del autor lo llama 'a short ukiyo-e anime film' en el 'Animatrix Program style', así que mezcla ukiyo-e con anime. Código en Akanov-Kanta/portfolios (MIT); licencias de las ilustraciones sin revisar."
+        "en": "Live personal portfolio: flat posterised colour fields, outlined illustration of a ronin on a tiled roof before a large moon, gold cloud bands, plum blossoms and vertical Japanese labels. The author's README calls it 'a short ukiyo-e anime film' in the 'Animatrix Program style', so it mixes ukiyo-e with anime. Code in Akanov-Kanta/portfolios (MIT); illustration asset licences not checked. The illustration appears after a dark intro screen; scroll to see it.",
+        "es": "Portafolio personal en vivo: campos de color planos posterizados, ilustración contorneada de un ronin sobre un tejado de tejas ante una gran luna, bandas de nubes doradas, flores de ciruelo y etiquetas verticales en japonés. El README del autor lo llama 'a short ukiyo-e anime film' en el 'Animatrix Program style', así que mezcla ukiyo-e con anime. Código en Akanov-Kanta/portfolios (MIT); licencias de las ilustraciones sin revisar. La ilustración aparece tras una pantalla de introducción oscura; hay que desplazarse para verla."
       },
       "license": "MIT",
       "checked_at": "2026-11-15"
@@ -187,7 +186,7 @@
       "type": "site",
       "note": {
         "en": "Live personal site: the home banner is a procedurally generated ukiyo-e sea with a Fuji silhouette, banded clouds, a vertical cartouche and a red seal on a paper tone. Only the banner carries the style; the rest of the page is plain. Repo Zhu-E/personal-website has no licence file.",
-        "es": "Sitio personal en vivo: el banner de inicio es un mar ukiyo-e generado por procedimiento con la silueta del Fuji, nubes en bandas, un cartucho vertical y un sello rojo sobre tono de papel. Solo el banner lleva el estilo; el resto de la página es sencillo. El repositorio Zhu-E/personal-website no tiene archivo de licencia."
+        "es": "Sitio personal en vivo: el banner de inicio es un mar ukiyo-e generado por código con la silueta del Fuji, nubes en bandas, una cartela vertical y un sello rojo sobre tono de papel. Solo el banner lleva el estilo; el resto de la página es sencillo. El repositorio Zhu-E/personal-website no tiene archivo de licencia."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"
@@ -197,8 +196,8 @@
       "url": "https://www.artic.edu/artworks/24645",
       "type": "artwork",
       "note": {
-        "en": "Reference artwork, not web. AIC dates it 1830/33; AIC marks the image public domain. Re-checked 2026-11-04: the page returns a Cloudflare block (403) to automated browsers; the record was confirmed through the official AIC API (api.artic.edu, artwork 24645: Hokusai, 1830/33, is_public_domain true).",
-        "es": "Obra de referencia, no web. El AIC la fecha en 1830/33 y marca la imagen como dominio público. Revisado de nuevo el 2026-11-04: la página devuelve un bloqueo de Cloudflare (403) a navegadores automatizados; el registro se confirmó con la API oficial del AIC (api.artic.edu, obra 24645: Hokusai, 1830/33, is_public_domain true)."
+        "en": "Reference artwork, not web. AIC dates it 1830/33 and marks the image public domain (confirmed through the AIC API). Automated browsers are sometimes blocked by Cloudflare; the page opens in a normal browser.",
+        "es": "Obra de referencia, no web. El AIC la fecha en 1830/33 y marca la imagen como dominio público (confirmado con la API del AIC). Cloudflare a veces bloquea navegadores automatizados; la página abre en un navegador normal."
       },
       "license": null,
       "checked_at": "2026-11-04"

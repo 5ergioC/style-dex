@@ -32,8 +32,8 @@
     "bold"
   ],
   "summary": {
-    "en": "A deliberately raw, unpolished web style: default-looking or monospace type, plain backgrounds, visible structure and little decoration, often hand-coded. Its best-known curator frames it as a reaction against the lightness and polish of mainstream web design.",
-    "es": "Un estilo web deliberadamente crudo y sin pulir: tipografía por defecto o monoespaciada, fondos lisos, estructura visible y poca decoración, a menudo escrito a mano. Su curador más conocido lo presenta como una reacción a la ligereza y el pulido del diseño web dominante."
+    "en": "A deliberately raw, unpolished web style: default-looking or monospace type, plain backgrounds, visible structure and little decoration, often hand-coded. Its best-known curator frames it as a reaction against the lightness, optimism and frivolity of mainstream web design.",
+    "es": "Un estilo web deliberadamente crudo y sin pulir: tipografía por defecto o monoespaciada, fondos lisos, estructura visible y poca decoración, a menudo programado a mano. Su curador más conocido lo presenta como una reacción a la ligereza, el optimismo y la frivolidad del diseño web dominante."
   },
   "traits": {
     "en": [
@@ -49,16 +49,16 @@
       "Fondos lisos blancos o negros y elementos HTML en bruto (enlaces azules subrayados, botones por defecto)",
       "Estructura visible: bordes, filetes y cajas en lugar de tarjetas suaves",
       "Sin esquinas redondeadas, degradados ni sombras suaves",
-      "O bien escaso y funcional, o bien chocante: tamaños de letra que chocan, asimetría, colores de acento estridentes",
-      "Pocas o ninguna imagen y páginas muy ligeras"
+      "O bien escaso y funcional, o bien chocante: tamaños de letra dispares, asimetría, colores de acento estridentes",
+      "Pocas imágenes o ninguna, y páginas muy ligeras"
     ]
   },
   "origin": {
     "era": "Mid-2010s web (brutalistwebsites.com founded 2014; mainstream press 2016)",
     "year_start": 2014,
     "notes": {
-      "en": "Pascal Deville founded brutalistwebsites.com in 2014, and it went viral in 2016 (The Washington Post). Deville says web brutalism is also about how a site is built, not only how it looks. LogRocket (2024) splits it into a functional kind (the bare look of plain HTML) and a jarring kind (rules broken on purpose). The name borrows from architectural brutalism (béton brut) without any direct link.",
-      "es": "Pascal Deville fundó brutalistwebsites.com en 2014 y el sitio se hizo viral en 2016 (The Washington Post). Deville dice que el brutalismo web también tiene que ver con cómo se construye un sitio, no solo con cómo se ve. LogRocket (2024) lo divide en un tipo funcional (el aspecto desnudo del HTML sin estilo) y uno chocante (reglas rotas a propósito). El nombre viene del brutalismo arquitectónico (béton brut), sin relación directa."
+      "en": "Pascal Deville founded brutalistwebsites.com in 2014, and it went viral in 2016 (The Washington Post). Deville says web brutalism is also about how a site is built, not only how it looks. LogRocket (2024) splits it into a functional kind (the bare look of plain HTML) and a jarring kind (rules broken on purpose). The name borrows from architectural brutalism (from béton brut, raw concrete); Deville drew an analogy between the two rather than a historical connection.",
+      "es": "Pascal Deville fundó brutalistwebsites.com en 2014 y el sitio se hizo viral en 2016 (The Washington Post). Deville dice que el brutalismo web también tiene que ver con cómo se construye un sitio, no solo con cómo se ve. LogRocket (2024) lo divide en un tipo funcional (el aspecto desnudo del HTML sin estilo) y uno chocante (reglas rotas a propósito). El nombre viene del brutalismo arquitectónico (de béton brut, hormigón en bruto); Deville planteó una analogía entre ambos, no un vínculo histórico."
     }
   },
   "use_when": {
@@ -172,8 +172,8 @@
       "url": "https://brutalistwebsites.com/",
       "type": "site",
       "note": {
-        "en": "The curated catalogue of the style, itself brutalist: small monospace text on a plain white page, a short manifesto and a bare 'Submit' link.",
-        "es": "El catálogo curado del estilo, brutalista en sí mismo: texto monoespaciado pequeño sobre una página blanca lisa, un manifiesto breve y un enlace 'Submit' desnudo."
+        "en": "The curated catalogue of the style, itself brutalist: small monospace text on a plain light-grey page, a short manifesto and a bare 'Submit' link.",
+        "es": "El catálogo curado del estilo, brutalista en sí mismo: texto monoespaciado pequeño sobre una página lisa gris claro, un manifiesto breve y un enlace 'Submit' desnudo."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"
@@ -183,8 +183,8 @@
       "url": "https://musicforprogramming.net/",
       "type": "site",
       "note": {
-        "en": "Listed on brutalistwebsites.com. Terminal-like page: tiny monospace text and a thin green rule on solid black, no imagery. Redirects to /latest/.",
-        "es": "Listado en brutalistwebsites.com. Página tipo terminal: texto monoespaciado diminuto y un filete verde fino sobre negro sólido, sin imágenes. Redirige a /latest/."
+        "en": "Listed on brutalistwebsites.com. Terminal-like page: tiny monospace text in code-editor colours on solid black, no imagery. Redirects to /latest/.",
+        "es": "Listado en brutalistwebsites.com. Página tipo terminal: texto monoespaciado diminuto con colores de editor de código sobre negro sólido, sin imágenes. Redirige a /latest/."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"

@@ -11,7 +11,7 @@
       "International Style"
     ],
     "es": [
-      "Estilo suizo",
+      "estilo suizo",
       "gráfica suiza"
     ]
   },
@@ -64,7 +64,7 @@
     "year_start": 1950,
     "notes": {
       "en": "The Swiss National Library describes 'The International Style 1950-1970', also called the International Typographic Style or Swiss Style: rational composition with no ornament, a typographic grid, sans-serif type and mostly black-and-white photography, around Armin Hofmann and the schools of Basel and Zurich, superseded in the 1970s and 1980s. Britannica adds that designers in both Switzerland and Germany codified it. 'International Style' on its own also names a movement in architecture.",
-      "es": "La Biblioteca Nacional Suiza describe 'The International Style 1950-1970', también llamado Estilo Tipográfico Internacional o estilo suizo: composición racional sin ornamento, retícula tipográfica, tipos sans serif y fotografía sobre todo en blanco y negro, en torno a Armin Hofmann y las escuelas de Basilea y Zúrich, superado en los años setenta y ochenta. Britannica añade que lo codificaron diseñadores de Suiza y de Alemania. 'Estilo Internacional' a secas también nombra un movimiento de arquitectura."
+      "es": "La Biblioteca Nacional Suiza describe 'The International Style 1950-1970', también llamado estilo tipográfico internacional o estilo suizo: composición racional sin ornamento, retícula tipográfica, tipos sans serif y fotografía sobre todo en blanco y negro, en torno a Armin Hofmann y las escuelas de Basilea y Zúrich, superado en los años setenta y ochenta. Britannica añade que lo codificaron diseñadores de Suiza y de Alemania. 'Estilo internacional' a secas también nombra un movimiento de arquitectura."
     }
   },
   "use_when": {
@@ -185,7 +185,7 @@
       "type": "site",
       "note": {
         "en": "CSS and JS recreations of International Typographic Style posters, e.g. Hans Neuburg's 'Konstruktive Grafik' (1958), set in Helvetica Neue with links to each pen on CodePen. A homage project, not a commercial production site.",
-        "es": "Recreaciones en CSS y JS de carteles del Estilo Tipográfico Internacional, por ejemplo 'Konstruktive Grafik' (1958) de Hans Neuburg, compuestas en Helvetica Neue, con enlaces a cada pen en CodePen. Un proyecto de homenaje, no un sitio comercial en producción."
+        "es": "Recreaciones en CSS y JS de carteles del estilo tipográfico internacional, por ejemplo 'Konstruktive Grafik' (1958) de Hans Neuburg, compuestas en Helvetica Neue, con enlaces a cada pen en CodePen. Un proyecto de homenaje, no un sitio comercial en producción."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"

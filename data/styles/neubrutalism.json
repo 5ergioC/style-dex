@@ -2,7 +2,7 @@
   "slug": "neubrutalism",
   "name": {
     "en": "Neubrutalism",
-    "es": "Neo-brutalism"
+    "es": "Neobrutalismo"
   },
   "aliases": {
     "en": [
@@ -12,7 +12,8 @@
     ],
     "es": [
       "neubrutalism",
-      "neobrutalismo"
+      "neobrutalism",
+      "neo-brutalism"
     ]
   },
   "kinds": [
@@ -47,12 +48,12 @@
       "Retro nods such as Windows 98-style windows or monospace labels"
     ],
     "es": [
-      "Bordes negros sólidos y gruesos (unos 2–4px) en tarjetas, botones y campos",
+      "Bordes negros sólidos y gruesos (unos 2-4 px) en tarjetas, botones y campos",
       "Sombras duras sin desenfoque, desplazadas hacia abajo y a la derecha (p. ej. 4px 4px 0 #000)",
       "Rellenos planos, vivos y de alto contraste como amarillo, rosa, rojo o azul; sin degradados",
       "Tipografía de titular audaz y expresiva combinada con texto de cuerpo sencillo",
       "Formas geométricas en bloques y espacio en blanco generoso",
-      "Botones que se 'hunden' moviéndose hacia su sombra en hover o clic",
+      "Botones que se 'hunden' hacia su sombra al pasar el cursor o al hacer clic",
       "Guiños retro como ventanas al estilo Windows 98 o etiquetas monoespaciadas"
     ]
   },
@@ -189,8 +190,8 @@
       "url": "https://gumroad.com/",
       "type": "site",
       "note": {
-        "en": "Cited by NN/g as a neobrutalism example. The current homepage uses black 1px outlines, cream background (#f4f4f0) and flat yellow, red and gold fills, with hard unblurred black shadows (4px 4px 0, 2px 2px 0) and a translate shift appearing on hover rather than at rest. Toned down compared with the heavy-border version the style is known for.",
-        "es": "NN/g lo cita como ejemplo de neobrutalismo. La portada actual usa contornos negros de 1px, fondo crema (#f4f4f0) y rellenos planos amarillos, rojos y dorados, con sombras negras duras sin desenfoque (4px 4px 0, 2px 2px 0) y un desplazamiento translate que aparece al pasar el cursor y no en reposo. Más suave que la versión de bordes gruesos por la que se conoce el estilo."
+        "en": "Cited by NN/g as a neobrutalism example. The current homepage uses black 1px outlines, cream background (#f4f4f0) and flat yellow, red and gold fills, with hard unblurred black shadows (4px 4px 0, 2px 2px 0) and a translate shift appearing on hover rather than at rest. Toned down compared with the heavy-border version the style is known for. Cards have rounded corners and mostly light-grey outlines, so today it reads as a soft version of the style.",
+        "es": "NN/g lo cita como ejemplo de neobrutalismo. La portada actual usa contornos negros de 1px, fondo crema (#f4f4f0) y rellenos planos amarillos, rojos y dorados, con sombras negras duras sin desenfoque (4px 4px 0, 2px 2px 0) y un desplazamiento translate que aparece al pasar el cursor y no en reposo. Más suave que la versión de bordes gruesos por la que se conoce el estilo. Las tarjetas tienen esquinas redondeadas y contornos mayormente gris claro, así que hoy se lee como una versión suave del estilo."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"

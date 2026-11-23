@@ -39,7 +39,7 @@
   ],
   "summary": {
     "en": "Art Deco on the web is symmetrical, stepped geometry with sunbursts, chevrons and fan motifs, gold or brass accents on deep dark or cream grounds, thin double frame lines and tall, high-contrast geometric display lettering.",
-    "es": "El art déco en la web es geometría simétrica y escalonada con rayos de sol, cheurones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
+    "es": "El art déco en la web es geometría simétrica y escalonada con soles radiantes, chebrones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
   },
   "traits": {
     "en": [
@@ -52,7 +52,7 @@
     ],
     "es": [
       "Simetría central marcada y siluetas escalonadas (zigurat)",
-      "Motivos de rayos de sol, abanico, cheurón y zigzag",
+      "Motivos de soles radiantes, abanicos, chebrones (en V) y zigzag",
       "Acentos dorados, de latón o champán sobre negro, azul marino, esmeralda o crema",
       "Marcos finos de doble o triple línea y adornos en las esquinas",
       "Tipografía de exhibición geométrica alta, condensada o de alto contraste, a menudo en mayúsculas con espaciado amplio",
@@ -176,23 +176,23 @@
   },
   "examples": [
     {
-      "title": "Empire State Building (esbnyc.com)",
-      "url": "https://www.esbnyc.com/",
-      "type": "site",
-      "note": {
-        "en": "Production site of an Art Deco landmark, opened 2026-11-15: black condensed capitals, a stacked serif wordmark, cream ticket-style cards and gold-outlined buttons over a photo of the skyline. The Deco cues are light; the 2020 redesign by Blue Fountain Media used them more widely (WebdesignerDepot interview).",
-        "es": "Sitio en producción de un edificio art déco, abierto el 2026-11-15: mayúsculas negras condensadas, logotipo serif apilado, tarjetas crema tipo boleto y botones con contorno dorado sobre una foto del horizonte. Los rasgos deco son leves; el rediseño de 2020 de Blue Fountain Media los usaba más (entrevista en WebdesignerDepot)."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-15"
-    },
-    {
       "title": "Doof! Media (doofmedia.com)",
       "url": "https://doofmedia.com/",
       "type": "site",
       "note": {
         "en": "Production podcast site, opened 2026-11-15: a cream sunburst behind a tall geometric Deco display face, stepped skyline blocks in teal, and a theatre-marquee navigation with bulb lights. Its hero is listed on Awwwards Inspiration under the tag 'art deco'.",
         "es": "Sitio en producción de un pódcast, abierto el 2026-11-15: un sol radiante crema tras una tipografía deco alta y geométrica, bloques escalonados de ciudad en verde azulado y una navegación de marquesina de teatro con bombillas. Su cabecera figura en Awwwards Inspiration con la etiqueta 'art deco'."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-15"
+    },
+    {
+      "title": "Empire State Building (esbnyc.com)",
+      "url": "https://www.esbnyc.com/",
+      "type": "site",
+      "note": {
+        "en": "Production site of an Art Deco landmark: black condensed capitals and a stacked serif wordmark over skyline photography. The Deco cues are light.",
+        "es": "Sitio en producción de un edificio art déco: mayúsculas negras condensadas y un logotipo serif apilado sobre fotografías del horizonte. Los rasgos déco son leves."
       },
       "license": "proprietary",
       "checked_at": "2026-11-15"
