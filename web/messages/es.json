@@ -398,5 +398,18 @@
       "endBody": "Aquí nada se dispara una sola vez. La posición del scroll es el estado, así que cada paso se reproduce al revés.",
       "reduced": "Tu sistema pide movimiento reducido, así que aquí nada se mueve con el scroll. Todo está ya en su sitio."
     }
+  },
+  "briefPage": {
+    "title": "{name}: brief para tu agente",
+    "lead": "Un archivo Markdown corto que describe este estilo para que un agente de IA pueda construir con él: rasgos, paleta, tipografía, movimiento y cuándo usarlo o no.",
+    "whatTitle": "Lo que vas a copiar",
+    "howTitle": "Cómo usarlo",
+    "how1": "Cópialo y pégalo en el chat de tu agente antes de pedirle una página o un componente.",
+    "how2": "O dale a tu agente la URL del Markdown sin formato que está abajo; puede leerla directamente.",
+    "how3": "Pide los cambios con tus palabras; el brief solo fija el estilo visual.",
+    "raw": "Abrir el Markdown sin formato",
+    "rawNote": "El mismo texto como archivo .md, para agentes que leen URLs.",
+    "back": "Volver a la ficha",
+    "lines": "{n} líneas"
   }
 }

@@ -53,8 +53,9 @@ export default async function LocaleLayout({ children, params }: Params & { chil
             markSvg={brandMark()}
           />
           <main id="main" tabIndex={-1}>
-            {/* Every navigation crossfades the page; named elements (the emblem) morph instead. */}
-            <ViewTransition>{children}</ViewTransition>
+            {/* Every navigation crossfades the page; named elements (the emblem) morph instead. The "page"
+                class lets globals.css turn off the size morph between pages of different heights. */}
+            <ViewTransition default="page">{children}</ViewTransition>
           </main>
           <SiteFooter locale={locale} m={m} markSvg={brandMark({ defs: false })} />
         </TryStyleProvider>

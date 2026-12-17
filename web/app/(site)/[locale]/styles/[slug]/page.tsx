@@ -7,7 +7,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TryButton } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
-import { briefPath, SITE_URL, styleBrief } from "@/lib/brief";
+import { SITE_URL, styleBrief } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
 import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick, titleLang } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
@@ -124,9 +124,9 @@ export default async function StylePage({ params }: Params) {
           <Link className="btn btn-ghost" href={`/${locale}/compare/?s=${style.slug}`}>
             {m.style.compareWith}
           </Link>
-          <a className="small" href={briefPath(style.slug, locale)}>
+          <Link className="small" href={`/${locale}/styles/${style.slug}/brief/`}>
             {m.style.machine}
-          </a>
+          </Link>
         </div>
         {/* The emblem the visitor clicked morphs into this block (see lib/morph.ts). The thumbnail
             sits underneath as a background so the morph has a picture before the full image loads. */}

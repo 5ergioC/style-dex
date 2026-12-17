@@ -398,5 +398,18 @@
       "endBody": "Nothing here fires once. The scroll position is the state, so every step plays in reverse.",
       "reduced": "Your system asks for reduced motion, so nothing here moves with the scroll. Everything is already in place."
     }
+  },
+  "briefPage": {
+    "title": "{name}: brief for your agent",
+    "lead": "A short Markdown file that describes this style so an AI coding agent can build in it: traits, palette, type, motion, and when to use it or not.",
+    "whatTitle": "What you are copying",
+    "howTitle": "How to use it",
+    "how1": "Copy it and paste it into your agent's chat before you ask for a page or component.",
+    "how2": "Or give your agent the plain Markdown URL below; it can read it directly.",
+    "how3": "Ask for changes in your own words; the brief only sets the look.",
+    "raw": "Open the plain Markdown",
+    "rawNote": "The same text as a .md file, for agents that read URLs.",
+    "back": "Back to the style",
+    "lines": "{n} lines"
   }
 }
