@@ -285,11 +285,20 @@
   },
   "lab": {
     "title": "Laboratorio del hero",
-    "lead": "Tres prototipos para un hero de portada que muestre todos los estilos a la vez. Arrastra para girar y haz clic en un emblema para abrir su estilo. Todavía no está enlazado desde el sitio.",
+    "lead": "Siete prototipos para un hero de portada que muestre todos los estilos a la vez. Arrastra para moverlos y haz clic en un emblema para abrir su estilo. Compara dos lado a lado para elegir. Todavía no está enlazado desde el sitio.",
     "variants": "Prototipo",
     "dome": "Domo",
     "helix": "Hélice",
     "tiles": "Mosaico inclinado",
-    "hint": "Arrastra o usa las flechas para girar. El movimiento se detiene si tu sistema pide reducir el movimiento."
+    "hint": "Arrastra o usa las flechas para girar. El movimiento se detiene si tu sistema pide reducir el movimiento.",
+    "reel": "Carrete",
+    "inverted": "Domo invertido",
+    "passage": "Pasillo",
+    "grid": "Cuadrícula en movimiento",
+    "mode": "Vista",
+    "single": "Uno a la vez",
+    "compare": "Comparar dos",
+    "left": "Izquierda",
+    "right": "Derecha"
   }
 }

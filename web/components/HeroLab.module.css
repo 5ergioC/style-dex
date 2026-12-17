@@ -1,4 +1,4 @@
-/* Hero lab: three CSS 3D arrangements of the style emblems. Only transforms move; no layout per frame. */
+/* Hero lab: CSS 3D arrangements of the style emblems. Only transforms move; no layout per frame. */
 .lab {
   display: grid;
   gap: 0.75rem;
@@ -140,6 +140,106 @@
 .viewport[data-variant="tiles"] .tile:hover,
 .viewport[data-variant="tiles"] .tile:focus-visible {
   transform: var(--place) translateZ(1.5rem);
+}
+
+/* Inverted dome: a short perspective puts the viewer inside the sphere, looking at its inner wall. */
+.viewport[data-variant="inverted"] {
+  --radius: min(40rem, 70vw);
+  perspective: 520px;
+}
+
+.viewport[data-variant="inverted"] .stage {
+  transform: rotateX(4deg) rotateY(var(--turn));
+}
+
+/* Reel: strips wrapped round a horizontal drum that rolls toward the viewer. */
+.viewport[data-variant="reel"] {
+  --drum: 17rem;
+}
+
+.viewport[data-variant="reel"] .stage {
+  transform: translateZ(-30rem) rotateY(-18deg) rotateX(calc(var(--turn) * -1));
+}
+
+.viewport[data-variant="reel"] .tile {
+  --w: 11rem;
+}
+
+/* Passage: a corridor lined with emblems; the viewer walks forward and back along it. */
+.viewport[data-variant="passage"] .stage {
+  transform: translateZ(calc(var(--travel, 0rem) + 30rem));
+}
+
+.viewport[data-variant="passage"] .tile {
+  --w: 14rem;
+}
+
+/* Grid motion: a wide, slightly turned grid whose rows slide in opposite directions. */
+.viewport[data-variant="grid"] .stage {
+  transform: rotate(-10deg) scale(0.95);
+}
+
+.viewport[data-variant="grid"] .tile {
+  backface-visibility: visible;
+}
+
+/* Compare: two scenes side by side, stacked on narrow screens. */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.pane {
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.paneTitle {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.compare .switcher {
+  gap: 0.35rem;
+}
+
+.compare .option {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8125rem;
+}
+
+.compare .viewport {
+  --radius: min(24rem, 30vw);
+  height: min(34rem, 70vh);
+}
+
+.compare .viewport[data-variant="helix"] {
+  --radius: min(18rem, 22vw);
+}
+
+.compare .viewport[data-variant="inverted"] {
+  --radius: min(30rem, 36vw);
+}
+
+.compare .tile {
+  --w: 8rem;
+}
+
+.compare .viewport[data-variant="helix"] .tile {
+  --w: 6.5rem;
+}
+
+@media (max-width: 900px) {
+  .compare {
+    grid-template-columns: 1fr;
+  }
+  .compare .viewport {
+    --radius: 44vw;
+    height: 28rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
