@@ -1,0 +1,369 @@
+/* Dithering full-screen demo. Same palette, type and square 2px-border panels as the dithering sample. */
+.demo {
+  --dark: #0a2540;
+  --light: #00b4ff;
+  --ink: #e6f7ff;
+  --muted: #a8e4ff;
+  --halo: 1px 1px 0 #0a2540, -1px -1px 0 #0a2540, 1px -1px 0 #0a2540, -1px 1px 0 #0a2540, 0 0 14px #0a2540;
+  color: var(--ink);
+  background: var(--dark);
+  font-family: "Lucida Console", "Courier New", monospace;
+  overflow-x: clip;
+}
+
+.pixels {
+  display: block;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
+
+/* First screen: the dithered scene owns the whole viewport; text and controls sit on it. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(4.5rem, 9vh, 6rem) clamp(1.25rem, 6vw, 5rem) clamp(3.5rem, 7vh, 4.5rem);
+}
+
+.sceneLayer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--dark);
+}
+
+.copy,
+.panel,
+.cue {
+  position: relative;
+  z-index: 1;
+}
+
+.copy {
+  max-width: 38rem;
+  text-shadow: var(--halo);
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 6.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.lead {
+  margin: 1.25rem 0 0;
+  max-width: 32rem;
+  font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
+  line-height: 1.55;
+}
+
+/* Controls panel: flat dark tone, 2px light border, square corners, like the sample's panels. */
+.panel {
+  align-self: flex-end;
+  display: grid;
+  gap: 1rem;
+  width: min(100%, 30rem);
+  padding: 1.25rem;
+  background: var(--dark);
+  border: 2px solid var(--light);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.group legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.segments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.segment {
+  position: relative;
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0.375rem 0.75rem;
+  border: 2px solid var(--light);
+  color: var(--ink);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.segment input:checked + span {
+  background: var(--light);
+  color: var(--dark);
+  font-weight: 700;
+}
+
+.segment:hover input:not(:checked) + span {
+  background: #0f3a63;
+}
+
+.segment input:focus-visible + span,
+.slider input:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.slider {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.slider span {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.slider output {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--light);
+}
+
+.cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: var(--halo);
+}
+
+/* Second screen: one ramp per method, with the current settings. */
+.compare,
+.how {
+  padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 6vw, 5rem);
+}
+
+.intro {
+  max-width: 40rem;
+}
+
+.compare h2,
+.how h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.intro p {
+  margin: 1rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.ramps {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.ramp {
+  margin: 0;
+  display: grid;
+  gap: 0.625rem;
+}
+
+.rampStrip {
+  height: 48px;
+  overflow: hidden;
+  border: 2px solid var(--light);
+  background: var(--dark);
+}
+
+.ramp figcaption {
+  max-width: 46rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.ramp figcaption strong {
+  color: var(--ink);
+  margin-right: 0.5rem;
+}
+
+.ramp[data-active] .rampStrip {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Third screen: how each method decides, in the sample's panel style with a dithered band on top. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: 2rem 1.25rem 1.5rem;
+  border: 2px solid var(--light);
+  background: var(--ramp-diffused, linear-gradient(90deg, var(--dark), var(--light))) top / 100% 0.75rem no-repeat, var(--dark);
+  image-rendering: pixelated;
+}
+
+.card[data-band="ordered"] {
+  background-image: var(--ramp-ordered, linear-gradient(90deg, var(--dark), var(--light)));
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 0.9375rem;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 2.25rem);
+  gap: 3px;
+}
+
+.matrix span,
+.kernelGrid span {
+  display: grid;
+  place-items: center;
+  height: 2.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The bar under each threshold shows its level, from empty (0) to full (15). */
+.matrix span {
+  border: 1px solid #1d4b78;
+  background: linear-gradient(var(--light), var(--light)) left bottom / var(--level) 4px no-repeat, var(--dark);
+}
+
+.kernel {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.kernelGrid {
+  display: grid;
+  gap: 3px;
+}
+
+.kernelGrid span[data-kind="weight"] {
+  border: 1px solid var(--light);
+}
+
+.kernelGrid span[data-kind="current"],
+.legendSwatch {
+  background: var(--light);
+}
+
+.divisor {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.5rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.legendSwatch {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.end {
+  max-width: 40rem;
+  margin: clamp(3rem, 7vw, 5rem) 0 0;
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  line-height: 1.45;
+}
+
+@media (max-width: 52rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 40rem) {
+  .panel {
+    align-self: stretch;
+    padding: 1rem;
+  }
+  .sliders {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .segment span {
+    padding-inline: 0.625rem;
+    font-size: 0.8125rem;
+  }
+  .cue {
+    display: none;
+  }
+}

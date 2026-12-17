@@ -1,4 +1,6 @@
-/* Dithering: two flat colours, tones from an ordered (Bayer) pixel pattern, crisp integer-scaled pixels (data: traits, palette, tokens). The dithered sphere is the emblem drawing (decor). */
+/* Dithering: two brand colours (plus two in-between steps), tones from patterned pixels, crisp integer-scaled pixels (data: traits, palette, tokens).
+   The decor (DitherDecor, ./art.ts) dithers a moonlit lake across the whole sample (8x8 Bayer, four tones); the
+   full-screen demo draws the same scene with the same code. Text sits on the dark sky with a dark halo, no plate. */
 .root,
 .site {
   --bg: #0a2540;
@@ -17,28 +19,28 @@
   --display-weight: 700;
   --display-tracking: 0.02em;
   --btn2-fg: #e6f7ff;
+  --btn2-bg: #0a2540;
   --btn2-border: #00b4ff;
   --field-bg: #071a2e;
   --focus: #ffffff;
 }
 
 .root {
+  /* Shown until the decor has drawn (and on "try this style on the site"). */
   background-size: 4px 4px;
   image-rendering: pixelated;
-}
-
-.art {
-  top: 0;
-  right: 0;
-  width: clamp(12rem, 46cqi, 26rem);
-  aspect-ratio: 9 / 5;
+  /* A one-colour halo in the dark tone keeps text readable over the dithered sky. */
+  --halo: 1px 1px 0 #0a2540, -1px -1px 0 #0a2540, 1px -1px 0 #0a2540, -1px 1px 0 #0a2540, 0 0 10px #0a2540;
 }
 
 .root [data-part="hero"] {
   justify-self: start;
-  max-width: min(32rem, 56cqi);
-  padding: 1rem;
-  background: #0a2540;
+  max-width: min(32rem, 58cqi);
+  text-shadow: var(--halo);
+}
+
+.root [data-part="hero"] [data-part="button"] {
+  text-shadow: none;
 }
 
 .root [data-part="title"] {
@@ -46,15 +48,18 @@
   font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
 }
 
-/* Dithered fills on the panels: a 50% checker for the card, 25% for the specimen. */
-.root [data-part="card"] {
-  background: repeating-conic-gradient(#00b4ff 0 25%, #0a2540 0 50%) 0 0 / 4px 4px;
-  color: #0a2540;
+.root [data-part="lead"] {
+  color: var(--fg);
 }
 
-.root [data-part="card"] [data-part="card-title"],
-.root [data-part="card"] [data-part="card-body"] {
-  background: #e6f7ff;
-  padding: 0.125rem 0.375rem;
-  justify-self: start;
+/* Panels: solid dark tone with a dithered ramp along the top, error diffusion on the card and
+   ordered on the specimen, so the two methods sit side by side. */
+.root [data-part="card"],
+.root [data-part="specimen"] {
+  padding-top: 1.75rem;
+  background: var(--dither-ramp-diffused, linear-gradient(90deg, #0a2540, #00b4ff)) top / 100% 0.75rem no-repeat, #0a2540;
+}
+
+.root [data-part="specimen"] {
+  background-image: var(--dither-ramp-ordered, linear-gradient(90deg, #0a2540, #00b4ff));
 }

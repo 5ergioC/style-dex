@@ -25,28 +25,6 @@ export function Nouveau() {
   );
 }
 
-/** Dithering: a sphere shaded with an 8x8 ordered (Bayer) pattern in two colours, crisp 2px pixels. */
-const BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55, 23, 61, 29, 53, 21];
-export function Dither() {
-  const pixels: ReactNode[] = [];
-  const size = 2.5;
-  for (let y = 0; y < 40; y++) {
-    for (let x = 0; x < 72; x++) {
-      const dx = (x - 40) / 18;
-      const dy = (y - 20) / 18;
-      const inside = dx * dx + dy * dy <= 1;
-      // Lambert-like light from the top left on the sphere, a soft gradient behind it.
-      const tone = inside ? Math.max(0, 1 - Math.hypot(dx + 0.45, dy + 0.45) / 1.6) : 0.12 + (x / 72) * 0.25;
-      if (tone * 64 > BAYER[(y % 8) * 8 + (x % 8)]) pixels.push(<rect key={`${x}-${y}`} x={x * size} y={y * size} width={size} height={size} />);
-    }
-  }
-  return (
-    <Svg bg="#0a2540">
-      <g fill="#00b4ff" shapeRendering="crispEdges">{pixels}</g>
-    </Svg>
-  );
-}
-
 /** Psychedelic: concentric wavy bands of vibrating complementary colours around a melting blob. */
 export function Psychedelic() {
   const colors = ["#ff6b1a", "#2843ff", "#ff2bd6", "#38e54d", "#ff6b1a", "#2843ff", "#ff2bd6"];

@@ -209,22 +209,6 @@
   }
 }
 
-/* ASCII render layer: monospace grid behind the hero text, right side. */
-.ascii.ascii {
-  position: absolute;
-  z-index: 0;
-  top: clamp(0.5rem, 2cqi, 1.5rem);
-  right: clamp(0.5rem, 2cqi, 1.5rem);
-  margin: 0;
-  font: 400 clamp(6px, 1.25cqi, 12px) / 1 "Cascadia Mono", Consolas, "Courier New", monospace;
-  letter-spacing: 0;
-  white-space: pre;
-  color: var(--ascii-ink, #00ff66);
-  opacity: 0.9;
-  pointer-events: none;
-  user-select: none;
-}
-
 /* Hand-drawn: hidden filter defs, and the annotation arrow beside the hero. */
 .defs.defs {
   position: absolute;

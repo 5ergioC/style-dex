@@ -1,0 +1,208 @@
+/* ASCII rendering full-screen demo. Palette and type follow the sample: green (#00ff66) characters on black, monospace throughout. */
+.demo {
+  position: relative;
+  background: #000000;
+  color: #f0f0f0;
+  font-family: "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+/* One screen of live characters that stays put while the screens scroll over it. */
+.field {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin: 0 0 -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  contain: strict;
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  color: #00ff66;
+  pointer-events: none;
+  user-select: none;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: center;
+  justify-items: start;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(4.5rem, 8vw, 6rem) clamp(1.25rem, 6vw, 6rem);
+}
+
+.right {
+  justify-items: end;
+}
+
+.low {
+  align-items: end;
+  justify-items: center;
+}
+
+/* Plain panel until the grid is drawn; then the frame comes from box-drawing characters and the inside is blank cells. */
+.box {
+  max-width: 34rem;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(1.75rem, 3.5vw, 3rem);
+  background: #000000;
+  border: 1px solid #1f3a28;
+}
+
+.demo:has(> .field[data-ready]) .box {
+  background: transparent;
+  border-color: transparent;
+}
+
+.box h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.15;
+  color: #00ff66;
+}
+
+.box p {
+  margin: 1rem 0 0;
+  line-height: 1.6;
+  color: #d0d0d0;
+}
+
+.hero {
+  max-width: 44rem;
+}
+
+.centered {
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: #b8b8b8;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #00ff66;
+}
+
+.title::before {
+  content: "> " / "";
+  color: #f0f0f0;
+}
+
+.box .lead {
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  transform: translateX(-50%);
+  background: #000000;
+  color: #f0f0f0;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ramp {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.rampChars {
+  font-size: clamp(1.5rem, 3.5vw, 2.25rem);
+  letter-spacing: 0.35em;
+  color: #00ff66;
+  white-space: pre;
+}
+
+.rampEnd {
+  font-size: 0.8125rem;
+  color: #b8b8b8;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.centered .controls {
+  justify-content: center;
+}
+
+.toggle {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid #00ff66;
+  border-radius: 0;
+  background: #000000;
+  color: #00ff66;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle::before {
+  content: "[ " / "";
+}
+
+.toggle::after {
+  content: " ]" / "";
+}
+
+.toggle[aria-pressed="true"] {
+  background: #00ff66;
+  color: #000000;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #ffb000;
+  outline-offset: 3px;
+}
+
+.reduced {
+  display: none;
+}
+
+@media (max-width: 47.99rem) {
+  .screen,
+  .right {
+    align-items: end;
+    justify-items: stretch;
+  }
+  .ramp {
+    gap: 0.5rem;
+  }
+  .rampChars {
+    letter-spacing: 0.15em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box .reduced {
+    display: block;
+    color: #b8b8b8;
+  }
+}

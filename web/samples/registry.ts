@@ -53,10 +53,11 @@ import editorialLayout from "./editorial-layout/sample.module.css";
 import handDrawnUi from "./hand-drawn-ui/sample.module.css";
 import quietLuxury from "./quiet-luxury/sample.module.css";
 import webglImageDistortion from "./webgl-image-distortion/sample.module.css";
-import { Dither, Psychedelic, Synthwave } from "./emblem-art";
+import { Psychedelic, Synthwave } from "./emblem-art";
+import { AsciiFieldDecor } from "./ascii-rendering/Decor";
+import { DitherDecor } from "./dithering/Decor";
 import { OpArtDecor } from "./op-art/Decor";
 import {
-  AsciiDecor,
   CustomCursorDecor,
   HandDrawnDecor,
   InfiniteCanvasDecor,
@@ -102,7 +103,7 @@ function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent): 
 }
 
 const SAMPLES: Record<string, Sample> = {
-  "ascii-rendering": css(asciiRendering, AsciiDecor),
+  "ascii-rendering": css(asciiRendering, AsciiFieldDecor),
   cybercore: css(cybercore),
   "editorial-layout": css(editorialLayout),
   "hand-drawn-ui": css(handDrawnUi, HandDrawnDecor),
@@ -115,7 +116,7 @@ const SAMPLES: Record<string, Sample> = {
   "classic-mac-ui": css(classicMacUi, pixelFilter(3)),
   "collage": css(collage),
   "custom-cursor": css(customCursor, CustomCursorDecor),
-  "dithering": css(dithering, art(Dither, dithering.art)),
+  "dithering": css(dithering, DitherDecor),
   "duotone": css(duotone),
   "fluent-design": css(fluentDesign),
   "frutiger-aero": css(frutigerAero),

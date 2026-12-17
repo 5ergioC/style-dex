@@ -1,0 +1,15 @@
+/* Dithering decor: the dithered scene fills the whole sample behind the template parts.
+   The doubled class beats the template's `.root > *` (position: relative; z-index: 1). */
+.layer.layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.canvas {
+  display: block;
+  image-rendering: crisp-edges;
+  image-rendering: pixelated;
+}
