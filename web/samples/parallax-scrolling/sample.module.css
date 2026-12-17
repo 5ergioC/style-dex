@@ -1,15 +1,15 @@
 /*
- * Parallax scrolling: three cut-out planes (ParallaxDecor) move at 90/45/10px per viewport of scroll, so
+ * Parallax scrolling: the demo's five ridges (ParallaxDecor, samples/parallax-art.ts) move at their own speeds, so
  * depth is felt while the page scrolls. Transform only; no movement under reduced motion (WCAG 2.3.3)
  * (data: traits, motion, tokens).
  */
 .root,
 .site {
   --bg: #ffd9b0;
-  --bg-image: linear-gradient(#ffc38f, #ffe6c9 60%);
+  --bg-image: linear-gradient(#ffb784 0%, #ffd2a6 45%, #ffe9d2 75%); /* same sky as the demo */
   --fg: #2a1b36;
   --muted: #3d2a4f;
-  --surface: rgb(255 248 240 / 0.92);
+  --surface: rgb(255 248 240 / 0.82);
   --surface-fg: #2a1b36;
   --accent: #3d2a4f;
   --accent-fg: #fff4e0;
@@ -41,8 +41,8 @@
   width: clamp(4rem, 14cqi, 7rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #fff4e0;
-  box-shadow: 0 0 40px rgb(255 244 224 / 0.9);
+  background: #fff3df;
+  box-shadow: 0 0 60px 12px rgb(255 243 223 / 0.75);
 }
 
 .root [data-part="grid"] {

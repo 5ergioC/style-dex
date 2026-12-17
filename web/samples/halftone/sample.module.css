@@ -1,4 +1,4 @@
-/* Halftone: an angled dot screen that fades across the paper, one or two inks, crisp edges; text stays off the dots (data: traits, tokens, css_hints). */
+/* Halftone: a two-ink dot screen whose dot size follows the tone, crisp edges; text stays off the dots (data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #f4efe6;
@@ -21,28 +21,14 @@
   --focus: #e63946;
 }
 
-/* Oversized, rotated dot layer; the mask makes the dots appear to shrink toward the light. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  width: 90%;
-  height: 160%;
-  right: -30%;
-  top: -40%;
-  background-image: radial-gradient(circle, #e63946 3.2px, transparent 3.7px);
-  background-size: 10px 10px;
-  transform: rotate(45deg);
-  -webkit-mask-image: linear-gradient(to right, transparent 5%, #000 75%);
-  mask-image: linear-gradient(to right, transparent 5%, #000 75%);
-  mix-blend-mode: multiply;
-}
-
+/* The dot screen is HalftoneDecor (decor.tsx). The copy sits on clean paper left of the tone, so the
+   dots never pass under text, and nothing opaque covers the screen. */
 .root [data-part="hero"] {
+  position: relative;
+  z-index: 1;
   justify-self: start;
-  max-width: min(34rem, 64cqi);
-  padding: 1rem 1.25rem;
-  background: #f4efe6;
+  max-width: min(30rem, 52cqi);
+  padding: 0.25rem 0 0.25rem 1.25rem;
   border-left: 6px solid #111;
 }
 

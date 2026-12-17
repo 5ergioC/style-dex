@@ -46,35 +46,26 @@
   --size: 56px;
 }
 
-/* Parallax planes: translated by --parallax (set from scroll position), deeper planes move less. */
+/* Parallax ridges (shared with the full-screen demo, samples/parallax-art.ts): each moves by --parallax
+   (set from scroll position) times its --speed, so near ridges travel further than far ones. The hills
+   are the top 40% of each SVG; the rest is solid fill below the box, so no sky shows under a ridge. */
 .parallax.parallax {
   position: absolute;
   z-index: 0;
   inset: auto 0 0 0;
-  height: 60%;
+  height: 62%;
   pointer-events: none;
   overflow: hidden;
 }
 
 .plane {
   position: absolute;
-  left: -5%;
-  width: 110%;
-  height: 100%;
-  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 250%;
+  bottom: -150%;
+  transform: translate3d(0, calc(var(--parallax, 0) * var(--speed) * 160px), 0);
   will-change: transform;
-}
-
-.plane[data-depth="1"] {
-  transform: translate3d(0, calc(var(--parallax, 0) * 90px - 10%), 0);
-}
-
-.plane[data-depth="2"] {
-  transform: translate3d(0, calc(var(--parallax, 0) * 45px), 0);
-}
-
-.plane[data-depth="3"] {
-  transform: translate3d(0, calc(var(--parallax, 0) * 10px + 4%), 0);
 }
 
 /* View transitions toolbar. */

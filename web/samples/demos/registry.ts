@@ -1,5 +1,8 @@
 import type { ComponentType } from "react";
 import { ParallaxDemo } from "./parallax-scrolling/Demo";
+import { ScrollDrivenDemo } from "./scroll-driven-animation/Demo";
+import { ScrollytellingDemo } from "./scrollytelling/Demo";
+import { SmoothScrollDemo } from "./smooth-scroll/Demo";
 import type { DemoProps } from "./types";
 
 /**
@@ -8,6 +11,9 @@ import type { DemoProps } from "./types";
  */
 export const DEMOS: Record<string, ComponentType<DemoProps>> = {
   "parallax-scrolling": ParallaxDemo,
+  "scroll-driven-animation": ScrollDrivenDemo,
+  scrollytelling: ScrollytellingDemo,
+  "smooth-scroll": SmoothScrollDemo,
 };
 
 export const hasDemo = (slug: string) => slug in DEMOS;

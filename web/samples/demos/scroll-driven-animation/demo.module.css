@@ -1,0 +1,502 @@
+/*
+ * Scroll-driven animation full-screen demo. Palette, type and shapes follow the boxed sample: cool off-white,
+ * ink text, one blue accent, white 12px cards with a soft shadow, a 4px progress bar.
+ *
+ * Motion only exists under [data-motion], which the component sets when reduced motion is off:
+ * "native" uses scroll()/view() timelines, "fallback" plays the same keyframes paused at a negative delay
+ * of --p seconds (--p written by JS). Without either, the page is a static, complete layout.
+ * Only transform and opacity animate.
+ */
+.demo {
+  --bg: #f6f7fb;
+  --fg: #121826;
+  --muted: #424b5e;
+  --surface: #ffffff;
+  --accent: #0a66ff;
+  --accent-text: #0a4fc4;
+  --border: #dfe3ee;
+  --radius: 12px;
+  --shadow: 0 8px 24px rgb(20 30 60 / 0.06);
+  --mono: ui-monospace, "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+  --pad: clamp(1.25rem, 7vw, 6rem);
+  --reveal-distance: 2rem;
+  color: var(--fg);
+  background: var(--bg);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.demo h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.intro {
+  max-width: 40rem;
+}
+
+.intro p {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Reading progress bar (page scroll) ---------- */
+
+.progressTrack {
+  display: none;
+}
+
+.demo[data-motion] .progressTrack {
+  display: block;
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--border);
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
+
+/* ---------- 1. Hero ---------- */
+
+.hero {
+  view-timeline: --hero block;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(5rem, 10vh, 7rem) var(--pad) 5rem;
+  box-sizing: border-box;
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--accent-text);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.75rem, 7.5vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: 1.5rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* Three skeleton cards, stacked; the hero's exit fans them apart. */
+.stack {
+  display: grid;
+  justify-items: center;
+}
+
+.shard {
+  grid-area: 1 / 1;
+  display: grid;
+  gap: 0.75rem;
+  width: min(100%, 22rem);
+  padding: 1.5rem;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow), 0 24px 48px rgb(20 30 60 / 0.08);
+}
+
+.shard[data-shard="0"] {
+  rotate: -6deg;
+  translate: -6% 6%;
+  --fan: translate(-38%, -22%) rotate(-10deg);
+}
+
+.shard[data-shard="1"] {
+  rotate: 3deg;
+  translate: 4% 2%;
+  --fan: translate(10%, -48%) rotate(6deg);
+}
+
+.shard[data-shard="2"] {
+  --fan: translate(26%, 30%) rotate(-3deg);
+}
+
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.line,
+.lineShort {
+  height: 0.75rem;
+  border-radius: 6px;
+  background: var(--border);
+}
+
+.lineShort {
+  width: 60%;
+}
+
+.cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* ---------- 2. Ranges ---------- */
+
+.ranges {
+  padding: clamp(5rem, 12vw, 9rem) var(--pad);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: clamp(3rem, 8vw, 5rem);
+}
+
+.card {
+  view-timeline: --card block;
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.rangeName {
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.card p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.meter {
+  height: 6px;
+  margin-top: 0.75rem;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+}
+
+/* ---------- 3. Pinned stage ---------- */
+
+.pin {
+  view-timeline: --pin block;
+  --w: min(78vw, 30rem);
+  --gap: clamp(1rem, 3vw, 2rem);
+}
+
+.stage {
+  display: grid;
+  gap: clamp(1.5rem, 4vh, 2.5rem);
+  padding: clamp(4rem, 10vh, 6rem) var(--pad);
+}
+
+.rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 28rem;
+  padding-bottom: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+  box-shadow: inset 0 -2px 0 var(--border);
+}
+
+.marker {
+  display: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 25%;
+  height: 2px;
+  background: var(--accent);
+}
+
+.track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.number {
+  font-family: var(--mono);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.panel h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  letter-spacing: -0.015em;
+}
+
+.panel p {
+  margin: 0;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.code {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: var(--accent-text);
+  overflow-wrap: anywhere;
+}
+
+/* With motion, the stage pins for the whole section and the track becomes one sideways row. */
+.demo[data-motion] .pin {
+  height: 340vh;
+}
+
+.demo[data-motion] .stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  box-sizing: border-box;
+  align-content: center;
+  overflow: hidden;
+}
+
+.demo[data-motion] .marker {
+  display: block;
+}
+
+.demo[data-motion] .track {
+  display: flex;
+  width: max-content;
+}
+
+.demo[data-motion] .panel {
+  width: var(--w);
+  box-sizing: border-box;
+}
+
+/* ---------- 4. Ending ---------- */
+
+.end {
+  padding: clamp(5rem, 14vw, 10rem) var(--pad);
+  max-width: 44rem;
+}
+
+.end p {
+  margin: 1.25rem 0 0;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.endTitle {
+  color: var(--fg);
+}
+
+.reduced {
+  display: none;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes settle {
+  to {
+    transform: translateY(-12vh) scale(0.94);
+    opacity: 0.15;
+  }
+}
+
+@keyframes fan {
+  to {
+    transform: var(--fan);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(var(--reveal-distance));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(calc(-3 * (var(--w) + var(--gap))));
+  }
+}
+
+@keyframes step {
+  to {
+    transform: translateX(300%);
+  }
+}
+
+.demo[data-motion] .progress,
+.demo[data-motion] .fill {
+  animation: grow linear both;
+}
+
+.demo[data-motion] .heroCopy {
+  animation: settle linear both;
+}
+
+.demo[data-motion] .shard {
+  animation: fan linear both;
+}
+
+.demo[data-motion] .card {
+  animation: reveal linear both;
+}
+
+.demo[data-motion] .track {
+  animation: slide linear both;
+}
+
+.demo[data-motion] .marker {
+  animation: step linear both;
+}
+
+/* Native: timelines are declared after the animation shorthand, which resets them. */
+.demo[data-motion="native"] .progress {
+  animation-timeline: scroll(root block);
+}
+
+.demo[data-motion="native"] .heroCopy,
+.demo[data-motion="native"] .shard {
+  animation-timeline: --hero;
+  animation-range: exit 0% exit 100%;
+}
+
+.demo[data-motion="native"] .card {
+  animation-timeline: view();
+  animation-range: entry 0% cover 30%;
+}
+
+.demo[data-motion="native"] .fill {
+  animation-timeline: --card;
+}
+
+.demo[data-motion="native"] .fill[data-fill="entry"] {
+  animation-range: entry 0% entry 100%;
+}
+
+.demo[data-motion="native"] .fill[data-fill="exit"] {
+  animation-range: exit 0% exit 100%;
+}
+
+.demo[data-motion="native"] .fill[data-fill="cover"] {
+  animation-range: cover 0% cover 100%;
+}
+
+.demo[data-motion="native"] .fill[data-fill="contain"] {
+  animation-range: contain 0% contain 100%;
+}
+
+.demo[data-motion="native"] .track,
+.demo[data-motion="native"] .marker {
+  animation-timeline: --pin;
+  animation-range: contain 0% contain 100%;
+}
+
+/* Fallback: the same keyframes, paused, scrubbed by the --p each subject receives from the scroll listener. */
+.demo[data-motion="fallback"] :is(.progress, .heroCopy, .shard, .card, .fill, .track, .marker) {
+  animation-duration: 1s;
+  animation-play-state: paused;
+  animation-delay: calc(var(--p, 0) * -1s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reduced {
+    display: block;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+  .stack {
+    padding-inline: 10%;
+  }
+  .shard {
+    width: min(100%, 16rem);
+  }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { flushSync } from "react-dom";
 import css from "./interactive.module.css";
+import { RIDGE_VIEWBOX, RIDGES } from "./parallax-art";
 import type { SampleCopy } from "./Template";
 
 /**
@@ -178,7 +179,7 @@ export function SmoothScrollDecor({ copy }: Props) {
   );
 }
 
-/** Parallax: three planes behind the content move at different speeds as the page scrolls past. */
+/** Parallax: the demo's five ridges behind the content move at different speeds as the page scrolls past. */
 export function ParallaxDecor({ copy }: Props) {
   const layers = useRef<HTMLDivElement>(null);
   const [off, setOff] = useState(false);
@@ -219,15 +220,11 @@ export function ParallaxDecor({ copy }: Props) {
     <>
       <Hint text={copy.parallaxHint} copy={copy} off={off} />
       <div ref={layers} className={css.parallax} aria-hidden="true">
-        <svg className={css.plane} data-depth="1" viewBox="0 0 400 200" preserveAspectRatio="none">
-          <path d="M0 120 L60 60 L110 100 L170 40 L240 110 L300 60 L400 100 V200 H0 Z" fill="#e8a2a2" />
-        </svg>
-        <svg className={css.plane} data-depth="2" viewBox="0 0 400 200" preserveAspectRatio="none">
-          <path d="M0 150 L80 100 L150 140 L220 90 L300 145 L400 110 V200 H0 Z" fill="#a35d7a" />
-        </svg>
-        <svg className={css.plane} data-depth="3" viewBox="0 0 400 200" preserveAspectRatio="none">
-          <path d="M0 175 L60 145 L130 172 L200 140 L270 170 L340 150 L400 165 V200 H0 Z" fill="#3d2a4f" />
-        </svg>
+        {RIDGES.map((layer) => (
+          <svg key={layer.fill} className={css.plane} style={{ "--speed": layer.speed } as CSSProperties} viewBox={RIDGE_VIEWBOX} preserveAspectRatio="none">
+            <path d={layer.d} fill={layer.fill} />
+          </svg>
+        ))}
       </div>
     </>
   );

@@ -143,3 +143,22 @@ export const pixelFilter = (size: number): DecorComponent => {
   PixelFilter.displayName = "PixelFilter";
   return PixelFilter;
 };
+
+/**
+ * Halftone: a real two-ink screen. In each ink a dot pattern (dark centre to white edge) is screened
+ * against a tone image and thresholded with contrast(), so the dots grow where the tone is dark and
+ * vanish where it is light. The black-and-white result is coloured by a screen-blended ink layer and
+ * multiplied onto the paper; the two inks sit at different screen angles, like a print.
+ */
+export function HalftoneDecor() {
+  return (
+    <div className={css.halftone} aria-hidden="true">
+      <div className={css.ink} data-ink="red">
+        <div className={css.screen} />
+      </div>
+      <div className={css.ink} data-ink="blue">
+        <div className={css.screen} />
+      </div>
+    </div>
+  );
+}

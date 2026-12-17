@@ -15,7 +15,7 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { art, photo, PointillismDecor, PopArtDecor, shader, UkiyoeDecor, LiquidGlassDecor, pixelFilter } from "./decor";
+import { art, photo, HalftoneDecor, PointillismDecor, PopArtDecor, shader, UkiyoeDecor, LiquidGlassDecor, pixelFilter } from "./decor";
 import antiDesign from "./anti-design/sample.module.css";
 import artNouveau from "./art-nouveau/sample.module.css";
 import brokenGridLayout from "./broken-grid-layout/sample.module.css";
@@ -143,7 +143,7 @@ const SAMPLES: Record<string, Sample> = {
   constructivism: css(constructivism),
   "de-stijl": css(deStijl),
   "grain-noise-texture": css(grainNoiseTexture),
-  halftone: css(halftone),
+  halftone: css(halftone, HalftoneDecor),
   "liquid-metal": css(liquidMetal, shader("metal", liquidMetal.gl)),
   "op-art": css(opArt),
   pointillism: css(pointillism, PointillismDecor),
