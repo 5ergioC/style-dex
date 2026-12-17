@@ -2,7 +2,8 @@
  * Scroll-driven animation full-screen demo. Palette, type and shapes follow the boxed sample: cool off-white,
  * ink text, one blue accent, white 12px cards with a soft shadow, a 4px progress bar.
  *
- * Motion only exists under [data-motion], which the component sets when reduced motion is off:
+ * Animation only runs under [data-motion], which the component sets when reduced motion is off
+ * (the pinned layout itself only needs the media query):
  * "native" uses scroll()/view() timelines, "fallback" plays the same keyframes paused at a negative delay
  * of --p seconds (--p written by JS). Without either, the page is a static, complete layout.
  * Only transform and opacity animate.
@@ -309,33 +310,37 @@
   overflow-wrap: anywhere;
 }
 
-/* With motion, the stage pins for the whole section and the track becomes one sideways row. */
-.demo[data-motion] .pin {
-  height: 340vh;
-}
+/* With motion, the stage pins for the whole section and the track becomes one sideways row. Gated on the
+   media query, not on [data-motion], so the static HTML already has the final page height (the page
+   no longer grows by two screens when React sets the attribute). */
+@media (prefers-reduced-motion: no-preference) {
+  .demo .pin {
+    height: 340vh;
+  }
 
-.demo[data-motion] .stage {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  box-sizing: border-box;
-  align-content: center;
-  overflow: hidden;
-}
+  .demo .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    box-sizing: border-box;
+    align-content: center;
+    overflow: hidden;
+  }
 
-.demo[data-motion] .marker {
-  display: block;
-}
+  .demo .marker {
+    display: block;
+  }
 
-.demo[data-motion] .track {
-  display: flex;
-  width: max-content;
-}
+  .demo .track {
+    display: flex;
+    width: max-content;
+  }
 
-.demo[data-motion] .panel {
-  width: var(--w);
-  box-sizing: border-box;
+  .demo .panel {
+    width: var(--w);
+    box-sizing: border-box;
+  }
 }
 
 /* ---------- 4. Ending ---------- */

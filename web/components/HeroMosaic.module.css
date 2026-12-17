@@ -93,6 +93,12 @@
   pointer-events: none;
 }
 
+/* Nothing matches: the wall stays faintly in place instead of emptying the hero. */
+.viewport[data-empty] .tile[data-lifted] {
+  transform: var(--place);
+  opacity: 0.14;
+}
+
 .name {
   position: absolute;
   inset: auto 0 0 0;

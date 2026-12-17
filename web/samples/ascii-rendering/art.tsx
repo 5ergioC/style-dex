@@ -211,6 +211,7 @@ export function useAsciiField(options: FieldOptions) {
     let time = STILL_TIME;
     let last = 0;
     let frame = 0;
+    let idle = 0;
     let dirty = true;
     let visible = false;
     let light: { x: number; y: number } | null = null;
@@ -277,8 +278,19 @@ export function useAsciiField(options: FieldOptions) {
       dirty = false;
     };
 
+    // Under reduced motion nothing moves, so the loop only checks five times a second for a redraw
+    // (scroll, resize, a changed ramp or font) instead of waking every frame.
+    const schedule = () => {
+      if (!reduce.matches) frame = requestAnimationFrame(tick);
+      else idle = window.setTimeout(() => (frame = requestAnimationFrame(tick)), 200);
+    };
+    const halt = () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(idle);
+    };
+
     const tick = (now: number) => {
-      frame = requestAnimationFrame(tick);
+      schedule();
       if ((config.current.settings?.current?.fontKey ?? "") !== fontKey) measure();
       const animate = !reduce.matches;
       const due = animate && now - last >= FRAME_MS;
@@ -289,7 +301,7 @@ export function useAsciiField(options: FieldOptions) {
     };
 
     const sync = () => {
-      cancelAnimationFrame(frame);
+      halt();
       if (visible && document.visibilityState === "visible") {
         last = performance.now();
         dirty = true;
@@ -322,7 +334,7 @@ export function useAsciiField(options: FieldOptions) {
     document.addEventListener("visibilitychange", sync);
     reduce.addEventListener("change", markDirty);
     return () => {
-      cancelAnimationFrame(frame);
+      halt();
       observer.disconnect();
       sizer.disconnect();
       pointerTarget.removeEventListener("pointermove", move);

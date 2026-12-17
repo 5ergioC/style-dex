@@ -768,8 +768,27 @@ kbd {
   background: rgb(20 20 20 / 0.9);
 }
 
+/* Past the first screen the header takes over and the pill would sit on headings, so it fades out;
+   the note at the end repeats the way back. */
+.demo-back {
+  transition: opacity 200ms, visibility 200ms;
+}
+
+body:has(.site-header[data-revealed]) .demo-back {
+  opacity: 0;
+  visibility: hidden;
+}
+
 .demo-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  justify-content: space-between;
   padding-block: 1.5rem;
+}
+
+.demo-note p {
+  margin: 0;
 }
 
 /* Clips every demo to its own box. Pinned layers pulled up with a negative margin (sticky field plus
@@ -880,6 +899,18 @@ kbd {
   font-size: 1.5rem;
 }
 
+/* Trying a style: tokens derived on :root (html) do not see the skin's overrides on <body>, so they are
+   derived again here. :where() keeps this at zero specificity, so a skin that sets them itself wins. */
+:where(body[data-trying]) {
+  --rule: var(--border);
+  --radius-btn: var(--radius);
+}
+
+/* The fixed try-style banner (about 7rem with its offset) must not cover the end of the footer. */
+body:has(.try-banner) .footer-bar {
+  padding-block-end: 8rem;
+}
+
 /* Trying a style: its skin sets colours but not --signal, so a dark-OS coral could land on a light
    skin at 2:1. The skin's own text colour always contrasts with its background. */
 body[data-trying] {
@@ -939,6 +970,17 @@ body[data-trying] {
 
 .crumb {
   font-size: 0.875rem;
+}
+
+/* Small inline links (breadcrumb, "Markdown for agents", related styles) get a 24px+ tap height on
+   phones without changing how the line reads. */
+@media (max-width: 48rem) {
+  .crumb a,
+  .actions a.small,
+  .dl dd a {
+    display: inline-block;
+    padding-block: 0.3rem;
+  }
 }
 
 .style-meta {

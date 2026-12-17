@@ -40,7 +40,10 @@ export default async function DemoPage({ params }: Params) {
       <div className="demo-stage">
         <Demo name={name} copy={m.demo} />
       </div>
-      <p className="demo-note wrap small">{m.demo.note}</p>
+      <div className="demo-note wrap small">
+        <p>{m.demo.note}</p>
+        <Link href={`/${locale}/styles/${slug}/`}>← {m.demo.back}</Link>
+      </div>
     </div>
   );
 }

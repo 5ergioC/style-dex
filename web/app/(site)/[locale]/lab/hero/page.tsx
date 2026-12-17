@@ -17,8 +17,10 @@ export default async function HeroLabPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="wrap">
-      <h1>{m.lab.title}</h1>
-      <p className="lead">{m.lab.lead}</p>
+      <div className="page-head">
+        <h1>{m.lab.title}</h1>
+        <p className="lead">{m.lab.lead}</p>
+      </div>
       <HeroLab locale={locale as Locale} styles={styles} labels={m.lab} />
     </div>
   );

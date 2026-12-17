@@ -5,6 +5,7 @@ import { flushSync } from "react-dom";
 import css from "./interactive.module.css";
 import { RIDGE_VIEWBOX, RIDGES } from "./parallax-art";
 import type { SampleCopy } from "./Template";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 
 /**
  * Interactive decor for the interaction samples. Each one finds its sample root (the parent of a marker
@@ -28,16 +29,13 @@ function Hint({ text, copy, off }: { text: string; copy: SampleCopy; off: boolea
 /** Custom cursor: an eased follower ring that grows over interactive parts. The native cursor stays. */
 export function CustomCursorDecor({ copy }: Props) {
   const dot = useRef<HTMLSpanElement>(null);
-  const [off, setOff] = useState(false);
+  const off = useReducedMotion();
 
   useEffect(() => {
     const follower = dot.current;
     const root = rootOf(dot);
     if (!follower || !root) return;
-    if (reducedMotion() || !finePointer()) {
-      setOff(reducedMotion());
-      return;
-    }
+    if (off || !finePointer()) return;
     let frame = 0;
     const target = { x: 0, y: 0 };
     const current = { x: 0, y: 0 };
@@ -68,7 +66,7 @@ export function CustomCursorDecor({ copy }: Props) {
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", leave);
     };
-  }, []);
+  }, [off]);
 
   return (
     <>
@@ -81,15 +79,12 @@ export function CustomCursorDecor({ copy }: Props) {
 /** Magnetic buttons: each button leans toward the pointer inside an enlarged field and springs back. */
 export function MagneticDecor({ copy }: Props) {
   const marker = useRef<HTMLSpanElement>(null);
-  const [off, setOff] = useState(false);
+  const off = useReducedMotion();
 
   useEffect(() => {
     const root = rootOf(marker);
     if (!root) return;
-    if (reducedMotion() || !finePointer()) {
-      setOff(reducedMotion());
-      return;
-    }
+    if (off || !finePointer()) return;
     const buttons = [...root.querySelectorAll<HTMLElement>('[data-part="button"]')];
     const strength = 0.4;
     const reach = 80;
@@ -111,7 +106,7 @@ export function MagneticDecor({ copy }: Props) {
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", reset);
     };
-  }, []);
+  }, [off]);
 
   return (
     <>
@@ -128,15 +123,12 @@ export function MagneticDecor({ copy }: Props) {
  */
 export function SmoothScrollDecor({ copy }: Props) {
   const marker = useRef<HTMLSpanElement>(null);
-  const [off, setOff] = useState(false);
+  const off = useReducedMotion();
 
   useEffect(() => {
     const root = rootOf(marker);
     if (!root) return;
-    if (reducedMotion()) {
-      setOff(true);
-      return;
-    }
+    if (off) return;
     let target = root.scrollTop;
     let frame = 0;
     const max = () => root.scrollHeight - root.clientHeight;
@@ -169,7 +161,7 @@ export function SmoothScrollDecor({ copy }: Props) {
       root.removeEventListener("wheel", wheel);
       root.removeEventListener("scroll", sync);
     };
-  }, []);
+  }, [off]);
 
   return (
     <>
@@ -182,16 +174,13 @@ export function SmoothScrollDecor({ copy }: Props) {
 /** Parallax: the demo's five ridges behind the content move at different speeds as the page scrolls past. */
 export function ParallaxDecor({ copy }: Props) {
   const layers = useRef<HTMLDivElement>(null);
-  const [off, setOff] = useState(false);
+  const off = useReducedMotion();
 
   useEffect(() => {
     const group = layers.current;
     const root = group?.parentElement;
     if (!group || !root) return;
-    if (reducedMotion()) {
-      setOff(true);
-      return;
-    }
+    if (off) return;
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -214,7 +203,7 @@ export function ParallaxDecor({ copy }: Props) {
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [off]);
 
   return (
     <>
@@ -277,7 +266,9 @@ export function ScrollytellingDecor({ copy }: Props) {
       (entries) => {
         for (const entry of entries) if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step));
       },
-      { root: container, threshold: 0.6 },
+      // The step crossing the middle of the box is the active one: with a 60% visibility threshold the
+      // next step's text was already readable while the chart still showed the previous state.
+      { root: container, rootMargin: "-45% 0px -45% 0px", threshold: 0 },
     );
     container.querySelectorAll("[data-step]").forEach((step) => observer.observe(step));
     return () => observer.disconnect();

@@ -45,3 +45,11 @@
   border-color: #ff5a36;
   color: #1d1d1d;
 }
+
+/* Reduced motion: the buttons do not follow the pointer (interactive.tsx), and the springy return is
+   dropped too; the colour change stays. */
+@media (prefers-reduced-motion: reduce) {
+  .root [data-part="button"] {
+    transition: background-color 200ms;
+  }
+}

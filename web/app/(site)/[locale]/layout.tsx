@@ -41,7 +41,8 @@ export default async function LocaleLayout({ children, params }: Params & { chil
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="alternate" type="text/plain" href={llmsPath(locale)} title="llms.txt" />
       </head>
-      <body>
+      {/* The try-style script (components/TryStyle.tsx) may add a class before hydration. */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main">
           {m.nav.skip}
         </a>

@@ -24,7 +24,12 @@ export function ParallaxDemo({ name, copy }: DemoProps) {
     let frame = 0;
     const update = () => {
       frame = 0;
-      if (reduce.matches) return;
+      if (reduce.matches) {
+        // Reduced motion (also when switched on mid-visit): everything back to its resting place.
+        node.style.removeProperty("--p");
+        for (const element of drifters) element.style.transform = "";
+        return;
+      }
       const stage = node.firstElementChild as HTMLElement;
       const box = stage.getBoundingClientRect();
       // 0 at the top of the scene, 1 when its sticky stage is about to leave.
@@ -48,9 +53,11 @@ export function ParallaxDemo({ name, copy }: DemoProps) {
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    reduce.addEventListener("change", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      reduce.removeEventListener("change", onScroll);
       cancelAnimationFrame(frame);
     };
   }, []);

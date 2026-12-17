@@ -86,7 +86,8 @@ export default async function StylePage({ params }: Params) {
   const era = englishOnly(style.origin.era, locale);
   const place = style.origin.place ? englishOnly(style.origin.place, locale) : undefined;
   const provenanceNote = style.provenance.note ? englishOnly(style.provenance.note, locale) : undefined;
-  const copyLabels = { idle: m.common.copyBrief, done: m.common.copied, failed: m.common.copyFailed };
+  // The brief text is not on this page, so a failed copy points to the page that shows it.
+  const copyLabels = { idle: m.common.copyBrief, done: m.common.copied, failed: m.common.copyBriefFailed };
   const none = <p className="small">{m.common.none}</p>;
 
   return (

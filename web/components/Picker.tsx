@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Emblem } from "@/samples/Emblem";
+import { useQuerySync } from "@/lib/useQuerySync";
 
 type Key = "mood" | "era" | "complexity" | "performance" | "accessibility" | "tech";
 type Question = { key: Key; legend: string; options: { value: string; label: string }[] };
@@ -49,12 +50,9 @@ export function Picker({
     setAnswers(restored);
   }, [questions]);
 
-  useEffect(() => {
-    const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(answers)) if (value) params.set(key, value);
-    const search = params.toString();
-    window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
-  }, [answers]);
+  const answerParams = new URLSearchParams();
+  for (const [key, value] of Object.entries(answers)) if (value) answerParams.set(key, value);
+  useQuerySync(answerParams.toString());
 
   const filterBy = (current: Answers) =>
     styles.filter((s) => Object.entries(current).every(([key, value]) => !value || matches(s, key as Key, value)));
@@ -104,9 +102,11 @@ export function Picker({
       </form>
 
       <section className="shortlist" aria-labelledby="shortlist-title">
-        <h2 id="shortlist-title" role="status">
+        {/* The heading stays a heading; a separate live region announces the new count. */}
+        <h2 id="shortlist-title">{plural(labels.results, results.length, locale)}</h2>
+        <p className="visually-hidden" role="status">
           {plural(labels.results, results.length, locale)}
-        </h2>
+        </p>
         {results.length ? (
           <ol>
             {results.map((style) => (

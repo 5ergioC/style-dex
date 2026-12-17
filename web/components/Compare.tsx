@@ -9,6 +9,7 @@ import { Local, Untranslated } from "./Local";
 import { SampleTemplate, type SampleCopy } from "@/samples/Template";
 import { CopyButton } from "./CopyButton";
 import { StatusBadge } from "./StatusBadge";
+import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
   slot: string;
@@ -36,7 +37,8 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
   const bySlug = useMemo(() => new Map(styles.map((s) => [s.slug, s])), [styles]);
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("s")?.split(",") ?? [];
+    // Both ?s=a,b and ?s=a&s=b are read; the page itself writes the first form.
+    const requested = new URLSearchParams(window.location.search).getAll("s").flatMap((value) => value.split(","));
     // Deduped: ?s=a,a would render one style twice, with duplicate ids and view-transition names.
     const valid = [...new Set(requested)].filter((s) => bySlug.has(s)).slice(0, MAX);
     // Pre-fill with related styles so a single ?s=slug from a style page shows a useful comparison.
@@ -48,10 +50,8 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
 
   const chosen = slots.filter(Boolean).map((s) => bySlug.get(s)!).filter(Boolean);
 
-  useEffect(() => {
-    const value = slots.filter(Boolean).join(",");
-    window.history.replaceState(null, "", value ? `?s=${value}` : window.location.pathname);
-  }, [slots]);
+  const chosenSlugs = slots.filter(Boolean).join(",");
+  useQuerySync(chosenSlugs ? `s=${chosenSlugs}` : "");
 
   const setSlot = (index: number, slug: string) => setSlots((current) => current.map((s, i) => (i === index ? slug : s)));
 

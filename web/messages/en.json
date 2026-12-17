@@ -25,6 +25,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyFailed": "Copy failed. Select the text and copy it manually.",
+    "copyBriefFailed": "Couldn't copy. Open “Markdown for agents” and copy the text from there.",
     "copyBrief": "Copy brief for my agent",
     "none": "Not recorded yet",
     "any": "Any",

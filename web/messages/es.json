@@ -25,6 +25,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyFailed": "No se pudo copiar. Selecciona el texto y cópialo a mano.",
+    "copyBriefFailed": "No se pudo copiar. Abre «Markdown para agentes» y copia el texto desde allí.",
     "copyBrief": "Copiar brief para mi agente",
     "none": "Aún sin registrar",
     "any": "Cualquiera",

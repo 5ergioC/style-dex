@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { markMorphSource } from "@/lib/morph";
+import { useVisibleLoop } from "@/lib/useVisibleLoop";
 import css from "./HeroMosaic.module.css";
 
 /**
@@ -74,27 +75,16 @@ export function HeroMosaic({
     return () => window.removeEventListener(RESULTS_EVENT, onResults);
   }, []);
 
-  // One rAF loop slides the wall back and forth and, as the page scrolls toward the gallery, lays it
+  // One loop slides the wall back and forth and, as the page scrolls toward the gallery, lays it
   // flatter and pushes it away (--exit, 0 to 1). CSS variables only; no React render per frame.
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 64);
-      last = now;
-      if (!drag.current && !reduce.matches) offset.current += dt * 0.006;
-      const box = view.current?.getBoundingClientRect();
-      if (box && box.bottom > 0) {
-        stage.current?.style.setProperty("--slide", `${Math.sin(offset.current / 40) * 12}rem`);
-        const exit = reduce.matches ? 0 : Math.min(Math.max(-box.top / box.height, 0), 1);
-        stage.current?.style.setProperty("--exit", exit.toFixed(3));
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  useVisibleLoop(view, (dt) => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!drag.current && !reduce) offset.current += dt * 0.006;
+    const box = view.current!.getBoundingClientRect();
+    stage.current?.style.setProperty("--slide", `${Math.sin(offset.current / 40) * 12}rem`);
+    const exit = reduce ? 0 : Math.min(Math.max(-box.top / box.height, 0), 1);
+    stage.current?.style.setProperty("--exit", exit.toFixed(3));
+  });
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     drag.current = { x: event.clientX, start: offset.current };
@@ -131,6 +121,7 @@ export function HeroMosaic({
         role="region"
         aria-label={labels.mosaicLabel}
         data-filtered={matches ? "" : undefined}
+        data-empty={matches?.size === 0 ? "" : undefined}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}

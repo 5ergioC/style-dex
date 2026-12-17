@@ -38,14 +38,21 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
 
   useEffect(() => {
     const className = active ? siteClassFor(active) : undefined;
-    if (!className) {
-      delete document.body.dataset.trying;
-      return;
-    }
+    if (!className) return;
     document.body.classList.add(className);
     document.body.dataset.trying = active!;
-    return () => document.body.classList.remove(className);
+    return () => {
+      document.body.classList.remove(className);
+      delete document.body.dataset.trying;
+    };
   }, [active]);
+
+  // A returning visitor's tried style is applied by this inline script before the first paint (as the
+  // theme is), so the page does not flash the default look until React hydrates and the effect runs.
+  const prePaint = useMemo(() => {
+    const classes = Object.fromEntries(Object.keys(names).flatMap((slug) => (siteClassFor(slug) ? [[slug, siteClassFor(slug)]] : [])));
+    return `try{var c=${JSON.stringify(classes).replace(/</g, "\\u003c")},s=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});if(s&&c[s]){document.body.classList.add(c[s]);document.body.dataset.trying=s}}catch(e){}`;
+  }, [names]);
 
   const apply = useCallback((slug: string) => {
     if (!siteClassFor(slug)) return;
@@ -62,6 +69,7 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
 
   return (
     <TryContext.Provider value={value}>
+      <script dangerouslySetInnerHTML={{ __html: prePaint }} />
       {children}
       {active ? (
         <div className="try-banner" role="status">

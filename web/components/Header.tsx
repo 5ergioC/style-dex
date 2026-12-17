@@ -62,7 +62,7 @@ function ThemeSelect({ labels }: { labels: Props["labels"] }) {
 function LanguageSelect({ locale, locales, label }: { locale: string; locales: Props["locales"]; label: string }) {
   const pathname = usePathname();
   const router = useRouter();
-  const swap = (code: string) => pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${code}`) + window.location.search;
+  const swap = (code: string) => pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${code}`) + window.location.search + window.location.hash;
   return (
     <label>
       <span className="visually-hidden">{label}</span>

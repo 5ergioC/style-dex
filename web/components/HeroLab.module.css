@@ -20,7 +20,7 @@
   cursor: pointer;
 }
 
-.option[aria-checked="true"] {
+.option[aria-pressed="true"] {
   background: var(--fg, #111);
   color: var(--bg, #fff);
   border-color: var(--fg, #111);

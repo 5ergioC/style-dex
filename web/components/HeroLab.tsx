@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import css from "./HeroLab.module.css";
+import { useVisibleLoop } from "@/lib/useVisibleLoop";
 import { mosaicPlace } from "./HeroMosaic";
 
 /**
@@ -77,30 +78,21 @@ function Scene({ locale, styles, variant, label }: { locale: Locale; styles: Lab
   const angle = useRef(0);
   const drag = useRef<{ x: number; start: number } | null>(null);
 
-  // One rAF loop writes the angle to CSS variables; no React re-render per frame.
-  useEffect(() => {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let frame = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      const dt = Math.min(now - last, 64);
-      last = now;
-      if (!drag.current && !reduce.matches) angle.current += dt * 0.006;
-      const node = stage.current;
-      if (node) {
-        node.style.setProperty("--turn", `${angle.current}deg`);
-        // Flat layouts slide back and forth instead of turning.
-        node.style.setProperty("--slide", `${Math.sin(angle.current / 40) * 12}rem`);
-        // The helix rises and sinks, so every turn of the spiral passes through the frame.
-        node.style.setProperty("--climb", `${Math.sin(angle.current / 120) * -20}rem`);
-        // The passage walks forward and back along the corridor.
-        node.style.setProperty("--travel", `${(1 - Math.cos(angle.current / 60)) * 100}rem`);
-      }
-      frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, []);
+  const view = useRef<HTMLDivElement>(null);
+
+  // One loop writes the angle to CSS variables while the scene is on screen; no React render per frame.
+  useVisibleLoop(view, (dt) => {
+    if (!drag.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) angle.current += dt * 0.006;
+    const node = stage.current;
+    if (!node) return;
+    node.style.setProperty("--turn", `${angle.current}deg`);
+    // Flat layouts slide back and forth instead of turning.
+    node.style.setProperty("--slide", `${Math.sin(angle.current / 40) * 12}rem`);
+    // The helix rises and sinks, so every turn of the spiral passes through the frame.
+    node.style.setProperty("--climb", `${Math.sin(angle.current / 120) * -20}rem`);
+    // The passage walks forward and back along the corridor.
+    node.style.setProperty("--travel", `${(1 - Math.cos(angle.current / 60)) * 100}rem`);
+  });
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     drag.current = { x: event.clientX, start: angle.current };
@@ -124,8 +116,10 @@ function Scene({ locale, styles, variant, label }: { locale: Locale; styles: Lab
   return (
     <div
       className={css.viewport}
+      ref={view}
       data-variant={variant}
       tabIndex={0}
+      role="region"
       aria-label={label}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -142,7 +136,7 @@ function Scene({ locale, styles, variant, label }: { locale: Locale; styles: Lab
             style={{ "--place": place(variant, i, styles.length) } as CSSProperties}
             draggable={false}
           >
-            <img src={`/emblems/${style.slug}.webp`} alt="" width={960} height={600} decoding="async" draggable={false} />
+            <img src={`/emblems/thumb/${style.slug}.webp`} alt="" width={384} height={240} decoding="async" draggable={false} />
             <span className={css.name}>{style.name}</span>
           </Link>
         ))}
@@ -153,9 +147,9 @@ function Scene({ locale, styles, variant, label }: { locale: Locale; styles: Lab
 
 function Picker({ label, value, onChange, labels }: { label: string; value: Variant; onChange: (v: Variant) => void; labels: Labels }) {
   return (
-    <div className={css.switcher} role="radiogroup" aria-label={label}>
+    <div className={css.switcher} role="group" aria-label={label}>
       {VARIANTS.map((name) => (
-        <button key={name} type="button" role="radio" aria-checked={value === name} className={css.option} onClick={() => onChange(name)}>
+        <button key={name} type="button" aria-pressed={value === name} className={css.option} onClick={() => onChange(name)}>
           {labels[name]}
         </button>
       ))}
@@ -170,9 +164,9 @@ export function HeroLab({ locale, styles, labels }: { locale: Locale; styles: La
 
   return (
     <div className={css.lab}>
-      <div className={css.switcher} role="radiogroup" aria-label={labels.mode}>
+      <div className={css.switcher} role="group" aria-label={labels.mode}>
         {[false, true].map((value) => (
-          <button key={String(value)} type="button" role="radio" aria-checked={compare === value} className={css.option} onClick={() => setCompare(value)}>
+          <button key={String(value)} type="button" aria-pressed={compare === value} className={css.option} onClick={() => setCompare(value)}>
             {value ? labels.compare : labels.single}
           </button>
         ))}

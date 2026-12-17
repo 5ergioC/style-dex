@@ -9,6 +9,7 @@ import { Emblem } from "@/samples/Emblem";
 import { KIND_EVENT, RESULTS_EVENT, type KindDetail, type ResultsDetail } from "./HeroMosaic";
 import { markMorphSource } from "@/lib/morph";
 import { StatusBadge } from "./StatusBadge";
+import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
   search: string;
@@ -59,16 +60,12 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
     setEra(params.get("era") ?? "");
   }, []);
 
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (query) params.set("q", query);
-    if (kinds.length) params.set("kind", kinds.join(","));
-    if (tag) params.set("tag", tag);
-    if (era) params.set("era", era);
-    const search = params.toString();
-    // Keep the hash (e.g. #styles from "Browse the styles"), so the page does not lose its anchor.
-    window.history.replaceState(null, "", `${search ? `?${search}` : window.location.pathname}${window.location.hash}`);
-  }, [query, kinds, tag, era]);
+  const urlParams = new URLSearchParams();
+  if (query) urlParams.set("q", query);
+  if (kinds.length) urlParams.set("kind", kinds.join(","));
+  if (tag) urlParams.set("tag", tag);
+  if (era) urlParams.set("era", era);
+  useQuerySync(urlParams.toString());
 
   const results = useMemo(() => {
     const q = normalize(query.trim());
@@ -209,7 +206,7 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
                   <Emblem slug={style.slug} swatches={style.swatches} traits={style.traits.value} />
                 </div>
                 <div className="card-title">
-                  <h2 style={{ fontSize: "inherit" }}>
+                  <h3 style={{ fontSize: "inherit" }}>
                     <Link
                       href={`/${locale}/styles/${style.slug}/`}
                       lang={style.name.lang !== locale ? style.name.lang : undefined}
@@ -217,7 +214,7 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
                     >
                       {style.name.value}
                     </Link>
-                  </h2>
+                  </h3>
                   <StatusBadge status={style.status} labels={labels} />
                 </div>
                 <p className="card-kinds">{style.kinds.map((k) => kindLabels[k]).join(", ")}</p>
