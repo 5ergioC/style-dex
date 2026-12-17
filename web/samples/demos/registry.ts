@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import { OpArtDemo } from "./op-art/Demo";
 import { ParallaxDemo } from "./parallax-scrolling/Demo";
 import { ScrollDrivenDemo } from "./scroll-driven-animation/Demo";
 import { ScrollytellingDemo } from "./scrollytelling/Demo";
@@ -10,6 +11,7 @@ import type { DemoProps } from "./types";
  * Each gets a page at /<locale>/styles/<slug>/demo/, linked from the style's live sample.
  */
 export const DEMOS: Record<string, ComponentType<DemoProps>> = {
+  "op-art": OpArtDemo,
   "parallax-scrolling": ParallaxDemo,
   "scroll-driven-animation": ScrollDrivenDemo,
   scrollytelling: ScrollytellingDemo,

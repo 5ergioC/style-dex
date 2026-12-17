@@ -1,11 +1,13 @@
 /*
- * Op art: concentric rings and checks as the hero pattern, text on flat panels only.
- * Static on purpose: the data rates accessibility "risky", so nothing moves (data: traits, tokens, css_hints, ratings).
+ * Op art: the whole sample is the optical pattern (a bulging checkerboard drawn by OpArtDecor from ./art.ts,
+ * shared with the full-screen demo). Text sits on narrow flat strips, so the pattern shows around it.
+ * Nothing moves on its own; the bulge only follows the pointer, and stays still under reduced motion
+ * (data: traits, tokens, css_hints, ratings "risky").
  */
 .root,
 .site {
+  --op-check: 40px;
   --bg: #ffffff;
-  --bg-image: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 40px 40px;
   --fg: #000000;
   --muted: #2a2a2a;
   --surface: #ffffff;
@@ -25,39 +27,52 @@
   --focus: #f04e23;
 }
 
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: -10%;
-  top: -20%;
-  width: clamp(14rem, 70cqi, 40rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-radial-gradient(circle at 44% 48%, #000 0 16px, #fff 16px 32px);
+/*
+ * Static checkerboard under the canvas (no JS, or before it draws). Size goes in background-size: inside
+ * background-image a "0 0 / 40px 40px" suffix is invalid and drops the whole image.
+ */
+.root {
+  --bg-image: repeating-conic-gradient(#000 0 25%, #fff 0 50%);
+  background-size: var(--op-check) var(--op-check);
+  background-position: center;
 }
 
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: 16%;
-  top: 10%;
-  width: clamp(2.5rem, 10cqi, 5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #f04e23;
+/* Whole site: text sits on the page background, so only a thin stripe band at the top of the viewport. */
+.site {
+  --bg-image: linear-gradient(transparent 0.5rem, #fff 0.5rem), repeating-linear-gradient(90deg, #000 0 6px, #fff 6px 12px);
 }
 
 .root [data-part="hero"] {
   justify-self: start;
-  padding: clamp(1rem, 3cqi, 2rem);
-  background: #fff;
+  gap: 0.5rem;
+}
+
+/* Text strips: each line of the hero gets its own flat panel, sized to its text. */
+.root [data-part="eyebrow"],
+.root [data-part="title"],
+.root [data-part="lead"] {
+  justify-self: start;
   border: 2px solid #000;
 }
 
+.root [data-part="eyebrow"] {
+  padding: 0.125rem 0.5rem;
+  background: #fff;
+  color: #000;
+}
+
 .root [data-part="title"] {
+  padding: 0.1em 0.3em 0.15em;
+  background: #000;
+  color: #fff;
   text-transform: uppercase;
+}
+
+.root [data-part="lead"] {
+  max-width: 34rem;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  color: #000;
 }
 
 .root [data-part="specimen"] {

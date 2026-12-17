@@ -54,6 +54,7 @@ import handDrawnUi from "./hand-drawn-ui/sample.module.css";
 import quietLuxury from "./quiet-luxury/sample.module.css";
 import webglImageDistortion from "./webgl-image-distortion/sample.module.css";
 import { Dither, Psychedelic, Synthwave } from "./emblem-art";
+import { OpArtDecor } from "./op-art/Decor";
 import {
   AsciiDecor,
   CustomCursorDecor,
@@ -145,7 +146,7 @@ const SAMPLES: Record<string, Sample> = {
   "grain-noise-texture": css(grainNoiseTexture),
   halftone: css(halftone, HalftoneDecor),
   "liquid-metal": css(liquidMetal, shader("metal", liquidMetal.gl)),
-  "op-art": css(opArt),
+  "op-art": css(opArt, OpArtDecor),
   pointillism: css(pointillism, PointillismDecor),
   "pop-art": css(popArt, PopArtDecor),
   risograph: css(risograph),

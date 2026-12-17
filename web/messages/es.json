@@ -397,6 +397,19 @@
       "endTitle": "Ahora vuelve a subir",
       "endBody": "Aquí nada se dispara una sola vez. La posición del scroll es el estado, así que cada paso se reproduce al revés.",
       "reduced": "Tu sistema pide movimiento reducido, así que aquí nada se mueve con el scroll. Todo está ya en su sitio."
+    },
+    "opArt": {
+      "title": "El patrón es la página",
+      "lead": "Geometría dura en blanco y negro que el ojo no logra fijar. Formas planas que se leen como superficies que se abomban, ondulan o vibran.",
+      "hint": "Mueve el puntero o toca: el patrón se curva a su alrededor",
+      "step1Title": "Una retícula que se abomba",
+      "step1Body": "Parte de un damero regular y empuja cada esquina hacia fuera desde un punto. Las casillas crecen cerca de ese punto y se encogen lejos de él, y el tablero plano se lee como una esfera que atraviesa la pantalla.",
+      "step2Title": "Líneas que ondulan",
+      "step2Body": "Rayas a la misma distancia, cada borde desplazado de lado por una onda senoidal. Nada tiene profundidad, pero el ojo ve una superficie que se pliega. Al desplazarte, la onda se mueve.",
+      "step3Title": "Moiré",
+      "step3Body": "Dos series de anillos concéntricos se superponen. Donde coinciden y donde se desfasan aparecen bandas curvas nuevas que ninguna serie contiene. Mueve el puntero para deslizar una serie y las bandas la siguen.",
+      "endTitle": "Patrón fuerte, texto tranquilo",
+      "endBody": "El op art tiene alto contraste a propósito y puede causar molestias. Pon el texto sobre paneles planos, haz que el movimiento sea lento y dependa del lector, nunca destelles y deja todo quieto cuando el sistema pide movimiento reducido."
     }
   },
   "briefPage": {

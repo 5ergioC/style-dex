@@ -397,6 +397,19 @@
       "endTitle": "Now scroll back up",
       "endBody": "Nothing here fires once. The scroll position is the state, so every step plays in reverse.",
       "reduced": "Your system asks for reduced motion, so nothing here moves with the scroll. Everything is already in place."
+    },
+    "opArt": {
+      "title": "The pattern is the page",
+      "lead": "Hard black and white geometry that the eye cannot keep still. Flat shapes read as swelling, rippling or shimmering surfaces.",
+      "hint": "Move the pointer, or tap: the pattern bends around it",
+      "step1Title": "A grid that swells",
+      "step1Body": "Start from a regular checkerboard and push every corner outward from one point. Cells grow near that point and shrink away from it, and the flat board reads as a sphere pressing through the screen.",
+      "step2Title": "Lines that ripple",
+      "step2Body": "Evenly spaced stripes, each edge shifted sideways by a sine wave. Nothing here is curved in depth, yet the eye sees a surface folding. Scrolling moves the wave.",
+      "step3Title": "Moiré",
+      "step3Body": "Two sets of concentric rings overlap. Where they fall in and out of step, new curved bands appear that neither set contains. Move the pointer to slide one set and the bands sweep across.",
+      "endTitle": "Strong pattern, calm text",
+      "endBody": "Op art is high contrast on purpose, and that can cause discomfort. Keep text on flat panels, keep any motion slow and tied to the reader, never flash, and hold everything still when the system asks for reduced motion."
     }
   },
   "briefPage": {
