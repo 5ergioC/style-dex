@@ -7,6 +7,7 @@ import { decadeLabel, format, plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Emblem } from "@/samples/Emblem";
 import { KIND_EVENT, RESULTS_EVENT, type KindDetail, type ResultsDetail } from "./HeroMosaic";
+import { markMorphSource } from "@/lib/morph";
 import { StatusBadge } from "./StatusBadge";
 
 type Labels = {
@@ -208,7 +209,11 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
                 </div>
                 <div className="card-title">
                   <h2 style={{ fontSize: "inherit" }}>
-                    <Link href={`/${locale}/styles/${style.slug}/`} lang={style.name.lang !== locale ? style.name.lang : undefined}>
+                    <Link
+                      href={`/${locale}/styles/${style.slug}/`}
+                      lang={style.name.lang !== locale ? style.name.lang : undefined}
+                      onClick={(event) => markMorphSource(event.currentTarget.closest("li")?.querySelector(".card-preview"))}
+                    >
                       {style.name.value}
                     </Link>
                   </h2>

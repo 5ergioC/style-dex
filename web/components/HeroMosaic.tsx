@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { markMorphSource } from "@/lib/morph";
 import css from "./HeroMosaic.module.css";
 
 /**
@@ -148,6 +149,7 @@ export function HeroMosaic({
                 aria-hidden={lifted || undefined}
                 tabIndex={lifted ? -1 : undefined}
                 style={{ "--place": place, "--i": i } as CSSProperties}
+                onClick={(event) => markMorphSource(event.currentTarget.querySelector("img"))}
                 draggable={false}
               >
                 <img src={`/emblems/thumb/${style.slug}.webp`} alt="" width={384} height={240} decoding="async" draggable={false} />

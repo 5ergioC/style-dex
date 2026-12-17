@@ -13,6 +13,7 @@ import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCAL
 import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
+import { MORPH_NAME } from "@/lib/morph";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.flatMap((locale) => getStyles().map((s) => ({ locale, slug: s.slug })));
@@ -125,6 +126,15 @@ export default async function StylePage({ params }: Params) {
           <a className="small" href={briefPath(style.slug, locale)}>
             {m.style.machine}
           </a>
+        </div>
+        {/* The emblem the visitor clicked morphs into this block (see lib/morph.ts). The thumbnail
+            sits underneath as a background so the morph has a picture before the full image loads. */}
+        <div
+          className="style-emblem"
+          style={{ viewTransitionName: MORPH_NAME, backgroundImage: `url(/emblems/thumb/${style.slug}.webp)` }}
+          aria-hidden="true"
+        >
+          <img src={`/emblems/${style.slug}.webp`} alt="" width={960} height={600} fetchPriority="high" decoding="async" />
         </div>
       </div>
 

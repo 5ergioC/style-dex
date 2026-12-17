@@ -181,6 +181,31 @@ kbd {
   background: var(--bg);
 }
 
+/* Home: the hero owns the first screen; the header floats above the page and slides in after it. */
+.site-header[data-overlay] {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  transform: translateY(-100%);
+  transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.site-header[data-overlay][data-revealed],
+.site-header[data-overlay]:focus-within {
+  transform: none;
+}
+
+/* The header stays put while pages crossfade under it. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header[data-overlay] {
+    transition: none;
+  }
+}
+
 .site-header .wrap {
   display: flex;
   flex-wrap: wrap;
@@ -379,7 +404,7 @@ kbd {
   position: relative;
   isolation: isolate;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
-  min-height: clamp(34rem, calc(100svh - 4.5rem), 54rem);
+  min-height: max(34rem, 100svh);
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -454,13 +479,13 @@ kbd {
 .gallery-heading {
   font-size: 1.5rem;
   padding-bottom: 1.25rem;
-  scroll-margin-top: 1.5rem;
+  scroll-margin-top: 5.5rem;
 }
 
 @media (max-width: 60rem) {
   .hero {
     align-items: end;
-    min-height: clamp(36rem, calc(100svh - 7rem), 46rem);
+    min-height: max(34rem, 100svh);
   }
   .hero::before {
     background: linear-gradient(0deg, rgb(8 9 13 / 0.95) 0%, rgb(8 9 13 / 0.8) 45%, rgb(8 9 13 / 0) 75%);
@@ -644,8 +669,78 @@ kbd {
 /* Style page */
 .style-head {
   display: grid;
-  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 27rem);
+  column-gap: clamp(1.5rem, 4vw, 3rem);
+  row-gap: 1rem;
+  align-content: start;
   padding-block: clamp(1.5rem, 5vw, 3rem) 1.5rem;
+}
+
+.style-head > * {
+  grid-column: 1;
+}
+
+/* The style's emblem; the clicked emblem on the previous page morphs into it. */
+.style-head > .style-emblem {
+  grid-column: 2;
+  grid-row: 1 / span 8;
+  align-self: start;
+  aspect-ratio: 16 / 10;
+  border: var(--border-w) solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: center / cover no-repeat;
+}
+
+.style-emblem img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 48rem) {
+  .style-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .style-head > .style-emblem {
+    grid-column: 1;
+    grid-row: auto;
+    order: -1;
+  }
+  .style-head > .crumb {
+    order: -2;
+  }
+}
+
+/* Page changes: the old page fades and sinks a little, the new one rises in; the emblem morphs. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+
+::view-transition-group(style-emblem) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+::view-transition-image-pair(style-emblem) {
+  animation: emblem-blur 520ms ease;
+}
+
+@keyframes emblem-blur {
+  35% {
+    filter: blur(4px) saturate(1.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-image-pair(*) {
+    animation: none !important;
+  }
 }
 
 .crumb {

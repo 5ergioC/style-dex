@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import "../../globals.css";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -53,7 +53,8 @@ export default async function LocaleLayout({ children, params }: Params & { chil
             markSvg={brandMark()}
           />
           <main id="main" tabIndex={-1}>
-            {children}
+            {/* Every navigation crossfades the page; named elements (the emblem) morph instead. */}
+            <ViewTransition>{children}</ViewTransition>
           </main>
           <SiteFooter locale={locale} m={m} markSvg={brandMark({ defs: false })} />
         </TryStyleProvider>

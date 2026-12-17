@@ -77,6 +77,25 @@ function LanguageSelect({ locale, locales, label }: { locale: string; locales: P
   );
 }
 
+/**
+ * On the home page the hero fills the screen, so the header waits off-screen and slides in once most of
+ * the hero has scrolled away (it also appears whenever keyboard focus enters it; see globals.css).
+ */
+function useHeroPassed(active: boolean) {
+  const [passed, setPassed] = useState(false);
+  useEffect(() => {
+    const hero = active ? document.querySelector(".hero") : null;
+    if (!hero) {
+      setPassed(false);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setPassed(entry.intersectionRatio < 0.15), { threshold: [0, 0.15, 0.3] });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [active]);
+  return passed;
+}
+
 export function Header({ locale, locales, labels, markSvg }: Props) {
   const pathname = usePathname();
   const links = [
@@ -85,9 +104,11 @@ export function Header({ locale, locales, labels, markSvg }: Props) {
     { href: `/${locale}/pick/`, label: labels.pick, match: (p: string) => p.startsWith(`/${locale}/pick`) },
   ];
   const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  const overlay = path === `/${locale}/`;
+  const revealed = useHeroPassed(overlay);
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-overlay={overlay || undefined} data-revealed={revealed || undefined}>
       <div className="wrap">
         <Link href={`/${locale}/`} className="brand" aria-label={labels.home}>
           <TriedLogo svg={markSvg} size="2rem" />
