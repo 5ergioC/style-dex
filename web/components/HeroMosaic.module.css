@@ -79,6 +79,13 @@
   box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
 }
 
+/* Hover still lifts a match while a filter is on (the rule above outranks plain .tile:hover). */
+.viewport[data-filtered] .tile:hover,
+.viewport[data-filtered] .tile:focus-visible {
+  transform: var(--place) translateZ(2.75rem);
+  transition-delay: 0ms;
+}
+
 /* ...and the rest float up toward the sky and fade, turning slightly as they go. */
 .viewport[data-filtered] .tile[data-lifted] {
   transform: var(--place) translateZ(26rem) rotateX(-18deg) rotateZ(8deg);
@@ -145,6 +152,8 @@
   }
   .viewport[data-filtered] .tile,
   .viewport[data-filtered] .tile[data-lifted],
+  .viewport[data-filtered] .tile:hover,
+  .viewport[data-filtered] .tile:focus-visible,
   .tile:hover,
   .tile:focus-visible {
     transform: var(--place);
