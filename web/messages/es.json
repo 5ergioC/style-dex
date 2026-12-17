@@ -282,5 +282,14 @@
     "report": "¿Encontraste un dato equivocado, un enlace roto, un crédito que falta o un error? Abre un issue en GitHub con la dirección de la página y lo que esperabas ver. Si se trata de un crédito o una licencia, indica de qué obra se trata y se corregirá o se quitará.",
     "issue": "Abrir un issue en GitHub",
     "repo": "Ver el código en GitHub"
+  },
+  "lab": {
+    "title": "Laboratorio del hero",
+    "lead": "Tres prototipos para un hero de portada que muestre todos los estilos a la vez. Arrastra para girar y haz clic en un emblema para abrir su estilo. Todavía no está enlazado desde el sitio.",
+    "variants": "Prototipo",
+    "dome": "Domo",
+    "helix": "Hélice",
+    "tiles": "Mosaico inclinado",
+    "hint": "Arrastra o usa las flechas para girar. El movimiento se detiene si tu sistema pide reducir el movimiento."
   }
 }

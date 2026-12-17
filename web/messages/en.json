@@ -282,5 +282,14 @@
     "report": "Found a wrong fact, a broken link, a missing credit or a bug? Open an issue on GitHub with the page address and what you expected to see. For a credit or license concern, say which work it is about and it will be fixed or removed.",
     "issue": "Open an issue on GitHub",
     "repo": "See the source on GitHub"
+  },
+  "lab": {
+    "title": "Hero lab",
+    "lead": "Three prototypes for a home hero that shows every style at once. Drag to turn, click an emblem to open its style. Not linked from the site yet.",
+    "variants": "Prototype",
+    "dome": "Dome",
+    "helix": "Helix",
+    "tiles": "Tilted tiles",
+    "hint": "Drag or use the arrow keys to turn. Motion stops when your system asks for reduced motion."
   }
 }
