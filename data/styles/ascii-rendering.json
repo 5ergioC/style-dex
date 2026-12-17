@@ -191,10 +191,10 @@
       "url": "https://ascii.rest/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-12-16: a catalogue of animated ASCII pieces (scenes, UI components) with a large animated ASCII scene on the home page and a docs link. Catalog demo, not a production site. Licence of the pieces not checked.",
-        "es": "Abierto el 2026-12-16: un catálogo de piezas ASCII animadas (escenas, componentes de interfaz) con una gran escena ASCII animada en la portada y un enlace a la documentación. Demo de catálogo, no un sitio en producción. No se comprobó la licencia de las piezas."
+        "en": "Opened 2026-12-16: a catalogue of animated ASCII pieces (scenes, UI components) with a large animated ASCII scene on the home page and a docs link. Catalog demo, not a production site. Source code is MIT (github.com/bas3line/ascii).",
+        "es": "Abierto el 2026-12-16: un catálogo de piezas ASCII animadas (escenas, componentes de interfaz) con una gran escena ASCII animada en la portada y un enlace a la documentación. Demo de catálogo, no un sitio en producción. El código fuente es MIT (github.com/bas3line/ascii)."
       },
-      "license": "proprietary",
+      "license": "MIT",
       "checked_at": "2026-12-16"
     }
   ],

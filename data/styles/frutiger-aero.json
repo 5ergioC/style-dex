@@ -159,17 +159,6 @@
   },
   "examples": [
     {
-      "title": "The Frutiger Aero Archive",
-      "url": "https://frutigeraeroarchive.org/",
-      "type": "site",
-      "note": {
-        "en": "Fan archive that describes itself as a digital museum and tribute to 2000s aesthetics, Frutiger Aero above all. Opened 2026-11-05 and seen then with a grass-and-sky photo background, glossy dark-green panels and a glassy header. On 2026-12-16 a script request with a browser user agent got the page (HTTP 200, text confirmed), but the built-in browser got 403 Forbidden, so the look was not re-checked visually and a bot block is likely.",
-        "es": "Archivo de fans que se describe como museo digital y homenaje a las estéticas de los años 2000, sobre todo al Frutiger Aero. Abierto el 2026-11-05 y visto entonces con fondo de foto de césped y cielo, paneles verde oscuro brillantes y una cabecera vidriosa. El 2026-12-16 una petición por script con user agent de navegador obtuvo la página (HTTP 200, texto confirmado), pero el navegador integrado recibió 403 Forbidden, así que el aspecto no se volvió a comprobar visualmente y es probable un bloqueo de bots."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-12-16"
-    },
-    {
       "title": "7.css, Windows 7 UI framework (Khang Nguyen)",
       "url": "https://khang-nd.github.io/7.css/",
       "type": "site",
@@ -222,6 +211,17 @@
       "note": {
         "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
         "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "The Frutiger Aero Archive",
+      "lang": "en",
+      "url": "https://frutigeraeroarchive.org/",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Fan archive that describes itself as a digital museum and tribute to 2000s aesthetics, Frutiger Aero above all. Returns HTTP 200 to curl on 2026-12-16; automated browsers get 403.",
+        "es": "Archivo de fans que se describe como museo digital y homenaje a las estéticas de los años 2000, sobre todo al Frutiger Aero. Devuelve HTTP 200 a curl el 2026-12-16; los navegadores automatizados reciben 403."
       }
     }
   ],
