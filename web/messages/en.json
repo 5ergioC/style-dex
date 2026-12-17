@@ -302,5 +302,22 @@
     "compare": "Compare two",
     "left": "Left",
     "right": "Right"
+  },
+  "demo": {
+    "open": "Open the full-screen demo",
+    "back": "Back to the style",
+    "scroll": "Scroll",
+    "note": "Full-screen demo made by StyleDex from this entry's description. An interpretation, not a copy of any site.",
+    "reduced": "Your system asks for reduced motion, so the layers stay still.",
+    "parallax": {
+      "title": "Depth you scroll through",
+      "lead": "Every layer moves at its own speed. Near things pass fast; far ones barely move.",
+      "sectionTitle": "Layers, not pages",
+      "sectionBody": "Parallax splits a scene into planes and ties each plane to the scroll at a different rate. The eye reads the difference as distance.",
+      "far": "Far plane: slowest",
+      "middle": "Middle plane",
+      "near": "Near plane: fastest",
+      "end": "Keep the text on the slowest plane, so it stays readable."
+    }
   }
 }

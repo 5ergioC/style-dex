@@ -713,6 +713,29 @@ kbd {
   }
 }
 
+/* Full-screen demo pages: the demo owns the screen; a small pill leads back to the style. */
+.demo-back {
+  position: fixed;
+  z-index: 40;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(20 20 20 / 0.72);
+  color: #fafaf9;
+  font-size: 0.875rem;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+}
+
+.demo-back:hover {
+  background: rgb(20 20 20 / 0.9);
+}
+
+.demo-note {
+  padding-block: 1.5rem;
+}
+
 /* Page changes: the old page fades and sinks a little, the new one rises in; the emblem morphs. */
 ::view-transition-old(root),
 ::view-transition-new(root) {

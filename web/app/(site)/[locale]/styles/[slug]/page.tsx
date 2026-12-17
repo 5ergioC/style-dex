@@ -14,6 +14,7 @@ import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
 import { MORPH_NAME } from "@/lib/morph";
+import { hasDemo } from "@/samples/demos/registry";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.flatMap((locale) => getStyles().map((s) => ({ locale, slug: s.slug })));
@@ -141,6 +142,13 @@ export default async function StylePage({ params }: Params) {
       <section className="sample-block" aria-labelledby="live-sample">
         <h2 id="live-sample">{m.style.liveSample}</h2>
         <p className="small">{hasSample(style.slug) ? m.style.liveSampleNote : m.style.noSample}</p>
+        {hasDemo(style.slug) ? (
+          <p>
+            <Link className="btn" href={`/${locale}/styles/${style.slug}/demo/`}>
+              {m.demo.open} →
+            </Link>
+          </p>
+        ) : null}
         <SampleTemplate slug={style.slug} name={name.value} copy={m.sample} idPrefix="page" className="sample-frame" />
       </section>
 

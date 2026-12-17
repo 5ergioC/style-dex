@@ -104,7 +104,8 @@ export function Header({ locale, locales, labels, markSvg }: Props) {
     { href: `/${locale}/pick/`, label: labels.pick, match: (p: string) => p.startsWith(`/${locale}/pick`) },
   ];
   const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  const overlay = path === `/${locale}/`;
+  // Home and full-screen demos own the first screen; the header waits off-screen there.
+  const overlay = path === `/${locale}/` || path.endsWith("/demo/");
   const revealed = useHeroPassed(overlay);
 
   return (

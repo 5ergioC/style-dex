@@ -302,5 +302,22 @@
     "compare": "Comparar dos",
     "left": "Izquierda",
     "right": "Derecha"
+  },
+  "demo": {
+    "open": "Abrir la demo a pantalla completa",
+    "back": "Volver a la ficha",
+    "scroll": "Desplázate",
+    "note": "Demo a pantalla completa hecha por StyleDex a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
+    "reduced": "Tu sistema pide reducir el movimiento, así que las capas se quedan quietas.",
+    "parallax": {
+      "title": "Profundidad que recorres con el scroll",
+      "lead": "Cada capa se mueve a su propia velocidad. Lo cercano pasa rápido; lo lejano apenas se mueve.",
+      "sectionTitle": "Capas, no páginas",
+      "sectionBody": "El parallax divide una escena en planos y ata cada plano al scroll a un ritmo distinto. El ojo lee esa diferencia como distancia.",
+      "far": "Plano lejano: el más lento",
+      "middle": "Plano medio",
+      "near": "Plano cercano: el más rápido",
+      "end": "Deja el texto en el plano más lento para que siga siendo legible."
+    }
   }
 }
