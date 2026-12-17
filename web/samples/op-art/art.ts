@@ -34,9 +34,8 @@ export function fitCanvas(canvas: HTMLCanvasElement): { ctx: CanvasRenderingCont
 
 /** Cell size of the checkerboard: the 40px token, scaled a little with the surface. */
 export const checkSize = (w: number) => Math.round(Math.min(64, Math.max(32, w / 18)));
-/** Stripe and ring widths stay at 10px or more, so the pattern never fights the pixel grid. */
+/** Stripe widths stay at 10px or more, so the pattern never fights the pixel grid. */
 export const stripeSize = (w: number) => Math.round(Math.min(16, Math.max(10, w / 110)));
-export const ringSize = (w: number) => Math.round(Math.min(20, Math.max(12, w / 80)));
 
 /** Moves a point outward from the lens centre; monotonic for strength below 2, so cells never fold over. */
 function swell(x: number, y: number, lens: Lens): Point {
@@ -137,8 +136,13 @@ export function drawStripes(ctx: CanvasRenderingContext2D, w: number, h: number,
  * rings fall in and out of step, new curved bands appear that neither set contains; moving one centre
  * moves the bands. The fixed centre carries the accent disc.
  */
+/**
+ * Moire, kept gentle on purpose: wide rings (26-44px) and the moving set at reduced strength, so the
+ * interference reads without the full-contrast shimmer that fine black-and-white rings cause (high-contrast
+ * fine stripes are a known trigger for visual discomfort).
+ */
 export function drawRings(ctx: CanvasRenderingContext2D, w: number, h: number, fixed: Point, moving: Point) {
-  const ring = ringSize(w);
+  const ring = Math.round(Math.min(44, Math.max(26, w / 40)));
   const rings = (centre: Point) => {
     const reach = Math.hypot(Math.max(centre.x, w - centre.x), Math.max(centre.y, h - centre.y));
     const path = new Path2D();
@@ -154,6 +158,7 @@ export function drawRings(ctx: CanvasRenderingContext2D, w: number, h: number, f
   ctx.fill(rings(fixed), "evenodd");
   ctx.save();
   ctx.globalCompositeOperation = "difference";
+  ctx.globalAlpha = 0.45;
   ctx.fillStyle = OP_PAPER;
   ctx.fill(rings(moving), "evenodd");
   ctx.restore();

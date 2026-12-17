@@ -736,6 +736,13 @@ kbd {
   padding-block: 1.5rem;
 }
 
+/* Clips every demo to its own box. Pinned layers pulled up with a negative margin (sticky field plus
+   margin-bottom: -100svh) otherwise hang one screen past the demo's end, over the note and footer.
+   overflow: clip, unlike hidden, does not create a scroll container, so position: sticky still works. */
+.demo-stage {
+  overflow: clip;
+}
+
 /* Brief page: the agent brief as a readable document with its own copy bar. */
 .brief-page {
   display: grid;
