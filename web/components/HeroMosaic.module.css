@@ -1,0 +1,159 @@
+/* Home hero mosaic: a tilted wall of emblems. Only transforms and opacity animate. */
+.mosaic {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.viewport {
+  position: relative;
+  height: clamp(20rem, 34vw, 28rem);
+  overflow: hidden;
+  border: var(--border-w) solid var(--fg);
+  border-radius: var(--radius);
+  background: radial-gradient(120% 90% at 50% 40%, #1d1f29, #08090d);
+  perspective: 1400px;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.viewport:active {
+  cursor: grabbing;
+}
+
+.viewport:focus-visible {
+  outline: 3px solid var(--focus, #5cc8ff);
+  outline-offset: 3px;
+}
+
+.stage {
+  --slide: 0rem;
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(52deg) rotateZ(-28deg) translateX(var(--slide));
+}
+
+.tile {
+  --w: 10.5rem;
+  position: absolute;
+  left: calc(var(--w) / -2);
+  top: calc(var(--w) * -0.3125);
+  width: var(--w);
+  aspect-ratio: 16 / 10;
+  transform: var(--place);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  /* Leaving the wall: each tile starts a few ms after the one before, so the lift ripples across. */
+  transition:
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i) * 6ms),
+    opacity 500ms ease calc(var(--i) * 6ms);
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  transform: var(--place) translateZ(1.5rem);
+  transition-delay: 0ms;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--focus, #5cc8ff);
+  outline-offset: 2px;
+}
+
+/* A filter is on: the matches rise a little off the wall... */
+.viewport[data-filtered] .tile {
+  transform: var(--place) translateZ(1.25rem);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+}
+
+/* ...and the rest float up toward the sky and fade, turning slightly as they go. */
+.viewport[data-filtered] .tile[data-lifted] {
+  transform: var(--place) translateZ(26rem) rotateX(-18deg) rotateZ(8deg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.name {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: #fff;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.75));
+  opacity: 0;
+  transition: opacity 160ms ease;
+}
+
+.tile:hover .name,
+.tile:focus-visible .name {
+  opacity: 1;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  font: inherit;
+  font-size: 0.8125rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.75rem;
+  border: var(--border-w) solid var(--fg);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--focus, #5cc8ff);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* No flight: the non-matches just fade in place. */
+  .tile,
+  .name {
+    transition: opacity 200ms ease;
+  }
+  .viewport[data-filtered] .tile,
+  .viewport[data-filtered] .tile[data-lifted],
+  .tile:hover,
+  .tile:focus-visible {
+    transform: var(--place);
+  }
+  .viewport[data-filtered] .tile[data-lifted] {
+    opacity: 0.12;
+  }
+}
+
+@media (max-width: 40rem) {
+  .viewport {
+    height: 18rem;
+  }
+  /* Shrink the whole wall rather than the tiles, so the gaps shrink with them. */
+  .stage {
+    transform: scale(0.68) rotateX(52deg) rotateZ(-28deg) translateX(var(--slide));
+  }
+}

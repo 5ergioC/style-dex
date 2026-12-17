@@ -1,18 +1,24 @@
 import Link from "next/link";
 import { format, type Locale } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
-import { Emblem } from "@/samples/Emblem";
+import { HeroMosaic } from "./HeroMosaic";
 
-/** The three styles fanned in the hero, back to front. Chosen to differ in kind, colour and era. */
-const FAN_SLUGS = ["art-deco", "liquid-glass", "neubrutalism"] as const;
+type Labels = { title: string; lead: string; browse: string; pick: string; mosaicLabel: string; allKinds: string; kindsLabel: string };
 
-type Labels = { title: string; lead: string; browse: string; pick: string; fanLabel: string };
-
-export function HomeHero({ locale, styles, labels }: { locale: Locale; styles: StyleView[]; labels: Labels }) {
-  const fan = FAN_SLUGS.map((slug) => styles.find((style) => style.slug === slug)).filter((style): style is StyleView => Boolean(style));
-
+export function HomeHero({
+  locale,
+  styles,
+  kindLabels,
+  labels,
+}: {
+  locale: Locale;
+  styles: StyleView[];
+  kindLabels: Record<string, string>;
+  labels: Labels;
+}) {
   // One sentence per line, so the headline never breaks mid-sentence on wide screens.
   const sentences = labels.title.match(/[^.!?]+[.!?]+/g)?.map((sentence) => sentence.trim()) ?? [labels.title];
+  const mosaic = styles.map((style) => ({ slug: style.slug, name: style.name.value, kinds: [...style.kinds] }));
 
   return (
     <div className="hero">
@@ -32,18 +38,7 @@ export function HomeHero({ locale, styles, labels }: { locale: Locale; styles: S
           </Link>
         </div>
       </div>
-      <ul className="hero-fan" aria-label={labels.fanLabel}>
-        {fan.map((style) => (
-          <li key={style.slug} className="hero-card">
-            <Link href={`/${locale}/styles/${style.slug}/`}>
-              <span className="hero-card-art">
-                <Emblem slug={style.slug} swatches={style.swatches} traits={style.traits.value} />
-              </span>
-              <span className="hero-card-name">{style.name.value}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <HeroMosaic locale={locale} styles={mosaic} kindLabels={kindLabels} labels={labels} />
     </div>
   );
 }

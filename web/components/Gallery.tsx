@@ -6,6 +6,7 @@ import { Local } from "@/components/Local";
 import { decadeLabel, format, plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Emblem } from "@/samples/Emblem";
+import { KIND_EVENT, RESULTS_EVENT, type KindDetail, type ResultsDetail } from "./HeroMosaic";
 import { StatusBadge } from "./StatusBadge";
 
 type Labels = {
@@ -79,6 +80,21 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   }, [styles, query, kinds, tag, era]);
 
   const filtered = Boolean(query || kinds.length || tag || era);
+
+  // The home mosaic mirrors the results and can set the kind filter from its chips.
+  useEffect(() => {
+    const detail: ResultsDetail = { slugs: filtered ? results.map((s) => s.slug) : null, kinds };
+    window.dispatchEvent(new CustomEvent(RESULTS_EVENT, { detail }));
+  }, [results, filtered, kinds]);
+
+  useEffect(() => {
+    const onKind = (event: Event) => {
+      const { kind } = (event as CustomEvent<KindDetail>).detail;
+      setKinds(kind ? [kind] : []);
+    };
+    window.addEventListener(KIND_EVENT, onKind);
+    return () => window.removeEventListener(KIND_EVENT, onKind);
+  }, []);
   const hiddenActive = kinds.length + (tag ? 1 : 0) + (era ? 1 : 0);
   const toggleKind = (kind: string) => setKinds((current) => (current.includes(kind) ? current.filter((k) => k !== kind) : [...current, kind]));
   const clear = () => {

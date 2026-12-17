@@ -94,7 +94,9 @@
     "title": "Name the look. Hand your agent the brief.",
     "lead": "{n} named web design styles, each with a live sample, real examples and a brief your AI agent can read.",
     "browse": "Browse the styles",
-    "fanLabel": "Three styles from the catalog"
+    "mosaicLabel": "Every style in the catalogue. Drag or use the arrow keys to slide; the styles that do not match the filters float away.",
+    "allKinds": "All",
+    "kindsLabel": "Show one kind of style"
   },
   "style": {
     "back": "All styles",

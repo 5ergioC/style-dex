@@ -94,7 +94,9 @@
     "title": "Ponle nombre al estilo. Pásale el brief a tu agente.",
     "lead": "{n} estilos de diseño web con nombre, cada uno con muestra en vivo, ejemplos reales y un brief que tu agente de IA puede leer.",
     "browse": "Ver los estilos",
-    "fanLabel": "Tres estilos del catálogo"
+    "mosaicLabel": "Todos los estilos del catálogo. Arrastra o usa las flechas para desplazarlo; los estilos que no coinciden con los filtros salen volando.",
+    "allKinds": "Todos",
+    "kindsLabel": "Mostrar un solo tipo de estilo"
   },
   "style": {
     "back": "Todos los estilos",

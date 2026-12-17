@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import type { Locale } from "@/lib/i18n";
 import css from "./HeroLab.module.css";
+import { mosaicPlace } from "./HeroMosaic";
 
 /**
  * Hero lab: prototypes for a home hero that shows every style's emblem at once, built with CSS 3D
@@ -66,14 +67,8 @@ function place(variant: Variant, i: number, n: number): string {
       const dir = row % 2 ? -1 : 1;
       return `translate3d(calc(${x}rem + var(--slide) * ${dir}), ${(row - 2.5) * 8}rem, 0)`;
     }
-    case "tiles": {
-      // Columns on a tilted plane; odd columns offset by half a tile, like a wall of prints.
-      const columns = 9;
-      const col = i % columns;
-      const x = (col - (columns - 1) / 2) * 11.5;
-      const y = (Math.floor(i / columns) - 3.5) * 7.6 + (col % 2 ? 3.8 : 0);
-      return `translate3d(${x}rem, ${y}rem, 0)`;
-    }
+    case "tiles":
+      return mosaicPlace(i);
   }
 }
 

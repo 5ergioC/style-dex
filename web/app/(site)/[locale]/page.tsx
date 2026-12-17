@@ -1,6 +1,6 @@
 import { Gallery } from "@/components/Gallery";
 import { HomeHero } from "@/components/HomeHero";
-import { getMessages } from "@/lib/i18n";
+import { getMessages, type Locale } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { viewsOf } from "@/lib/view";
 
@@ -11,7 +11,7 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
 
   return (
     <div className="wrap">
-      <HomeHero locale={locale} styles={styles} labels={{ ...m.home, pick: m.nav.pick }} />
+      <HomeHero locale={locale as Locale} styles={styles} kindLabels={m.common.kinds} labels={{ ...m.home, pick: m.nav.pick }} />
       <h2 id="styles" className="gallery-heading">
         {m.gallery.title}
       </h2>
