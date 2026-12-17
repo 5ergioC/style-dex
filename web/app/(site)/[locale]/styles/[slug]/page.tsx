@@ -7,7 +7,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TryButton } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
-import { SITE_URL, styleBrief } from "@/lib/brief";
+import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
 import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick, titleLang } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
@@ -78,7 +78,7 @@ export default async function StylePage({ params }: Params) {
   const prompt = pick(style.prompt, locale);
   const checklist = pick(style.checklist, locale);
   const originNotes = pick(style.origin.notes, locale);
-  const aliases = [...style.aliases.en, ...style.aliases.es];
+  const aliases = uniqueAliases(style);
   const tokens = Object.entries(style.tokens);
   const cssHints = cssHintsOf(style);
   const brief = styleBrief(style, SITE_URL, locale);

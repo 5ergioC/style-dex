@@ -29,7 +29,9 @@
 
   container-type: inline-size;
   isolation: isolate;
-  overflow: hidden;
+  /* clip, not hidden: hidden would make the frame a scroll container, and scroll-driven samples
+     (animation-timeline: view()) would then measure against a box that never scrolls. */
+  overflow: clip;
   color-scheme: light;
   border: 1px solid var(--frame-border, transparent);
 }

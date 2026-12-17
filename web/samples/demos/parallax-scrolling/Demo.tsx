@@ -30,7 +30,13 @@ export function ParallaxDemo({ name, copy }: DemoProps) {
       // 0 at the top of the scene, 1 when its sticky stage is about to leave.
       const progress = Math.min(Math.max(-box.top / (box.height - window.innerHeight), 0), 1);
       node.style.setProperty("--p", progress.toFixed(4));
+      // One column on narrow screens: drifting cards would slide over each other there.
+      const stacked = window.innerWidth < 640;
       for (const element of drifters) {
+        if (stacked) {
+          element.style.transform = "";
+          continue;
+        }
         const rect = element.parentElement!.getBoundingClientRect();
         const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
         element.style.transform = `translate3d(0, ${(-offset * Number(element.dataset.drift)).toFixed(1)}px, 0)`;

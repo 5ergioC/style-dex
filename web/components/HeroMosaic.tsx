@@ -128,6 +128,7 @@ export function HeroMosaic({
         className={css.viewport}
         ref={view}
         tabIndex={0}
+        role="region"
         aria-label={labels.mosaicLabel}
         data-filtered={matches ? "" : undefined}
         onPointerDown={onPointerDown}
@@ -147,7 +148,9 @@ export function HeroMosaic({
                 className={css.tile}
                 data-lifted={lifted ? "" : undefined}
                 aria-hidden={lifted || undefined}
-                tabIndex={lifted ? -1 : undefined}
+                // Out of the tab order: the same 67 links follow in the gallery, and tabbing through
+                // the wall first would put the search 80+ stops away. Pointer users still click tiles.
+                tabIndex={-1}
                 style={{ "--place": place, "--i": i } as CSSProperties}
                 onClick={(event) => markMorphSource(event.currentTarget.querySelector("img"))}
                 draggable={false}

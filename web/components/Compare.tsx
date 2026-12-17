@@ -37,7 +37,8 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("s")?.split(",") ?? [];
-    const valid = requested.filter((s) => bySlug.has(s)).slice(0, MAX);
+    // Deduped: ?s=a,a would render one style twice, with duplicate ids and view-transition names.
+    const valid = [...new Set(requested)].filter((s) => bySlug.has(s)).slice(0, MAX);
     // Pre-fill with related styles so a single ?s=slug from a style page shows a useful comparison.
     for (const slug of [...valid]) {
       for (const rel of bySlug.get(slug)?.related ?? []) if (valid.length < 2 && bySlug.has(rel) && !valid.includes(rel)) valid.push(rel);

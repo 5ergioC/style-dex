@@ -80,7 +80,7 @@
 }
 
 /* Holds SVG filter definitions only: takes no space and is never seen. */
-.filterDefs {
+.filterDefs.filterDefs {
   position: absolute;
   width: 0;
   height: 0;

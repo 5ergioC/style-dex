@@ -187,7 +187,7 @@
     "explore": "Explorar",
     "project": "Proyecto",
     "agents": "Para agentes",
-    "about": "Acerca de y créditos",
+    "about": "Acerca del proyecto y créditos",
     "contribute": "Contribuir",
     "source": "Código fuente",
     "report": "Reportar un problema",
@@ -260,7 +260,7 @@
     "otherLanguages": "Otros idiomas"
   },
   "about": {
-    "title": "Acerca de y créditos",
+    "title": "Acerca del proyecto y créditos",
     "lead": "Qué es StyleDex, cómo se hizo, de dónde salen sus datos y cómo puedes ayudar.",
     "toc": "En esta página",
     "whatTitle": "Qué es StyleDex",

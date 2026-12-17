@@ -231,6 +231,8 @@
 
 .stage {
   display: grid;
+  /* minmax(0, 1fr): the max-content track must not widen the column (text ran off narrow screens). */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 4vh, 2.5rem);
   padding: clamp(4rem, 10vh, 6rem) var(--pad);
 }

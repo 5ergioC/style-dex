@@ -48,6 +48,7 @@
   text-shadow: var(--halo);
 }
 
+
 .eyebrow {
   margin: 0 0 0.75rem;
   color: var(--muted);
@@ -63,11 +64,16 @@
   text-transform: uppercase;
 }
 
+/* The lead sits on a flat panel in the scene's darkest tone, so star and glitter pixels never run
+   through body text (the title is large enough to read over them). */
 .lead {
-  margin: 1.25rem 0 0;
+  margin: 1.25rem -0.8rem 0;
+  padding: 0.6rem 0.8rem;
   max-width: 32rem;
   font-size: clamp(0.9375rem, 1.4vw, 1.125rem);
   line-height: 1.55;
+  background: rgb(10 37 64 / 0.86);
+  text-shadow: none;
 }
 
 /* Controls panel: flat dark tone, 2px light border, square corners, like the sample's panels. */

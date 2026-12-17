@@ -66,7 +66,8 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
     if (tag) params.set("tag", tag);
     if (era) params.set("era", era);
     const search = params.toString();
-    window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
+    // Keep the hash (e.g. #styles from "Browse the styles"), so the page does not lose its anchor.
+    window.history.replaceState(null, "", `${search ? `?${search}` : window.location.pathname}${window.location.hash}`);
   }, [query, kinds, tag, era]);
 
   const results = useMemo(() => {

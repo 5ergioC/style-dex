@@ -479,7 +479,14 @@ kbd {
 .gallery-heading {
   font-size: 1.5rem;
   padding-bottom: 1.25rem;
+  /* Clears the fixed home header: one row (about 4rem) on wide screens, three rows on phones. */
   scroll-margin-top: 5.5rem;
+}
+
+@media (max-width: 48rem) {
+  .gallery-heading {
+    scroll-margin-top: 11rem;
+  }
 }
 
 @media (max-width: 60rem) {
@@ -510,6 +517,23 @@ kbd {
   display: grid;
   gap: 1.5rem;
   padding-top: 0.25rem;
+}
+
+/* Wide screens, where the column is sticky: on short screens it scrolls on its own so the last filters
+   stay reachable, and on the home page it starts below the fixed header. */
+@media (min-width: 60.0625rem) {
+  .filters {
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Room for focus rings, which the scroll box would otherwise clip. */
+    padding-inline: 4px;
+    margin-inline: -4px;
+  }
+  body:has(.site-header[data-overlay]) .filters {
+    top: 5rem;
+    max-height: calc(100vh - 6rem);
+  }
 }
 
 /* Wide screens: the group is transparent to the grid and the toggle is hidden. */
@@ -714,6 +738,18 @@ kbd {
 }
 
 /* Full-screen demo pages: the demo owns the screen; a small pill leads back to the style. */
+.demo-page {
+  position: relative;
+}
+
+.demo-first-screen {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 100vh;
+  height: 100svh;
+  pointer-events: none;
+}
+
 .demo-back {
   position: fixed;
   z-index: 40;
@@ -820,6 +856,34 @@ kbd {
 .brief-md .md-p,
 .brief-md .md-quote {
   color: var(--muted);
+}
+
+/* Site-wide 404 (app/global-not-found.tsx). */
+.not-found {
+  display: grid;
+  gap: 1.5rem;
+  align-content: center;
+  min-height: 100vh;
+  max-width: 40rem;
+}
+
+.not-found-code {
+  margin: 0;
+  font-size: clamp(4rem, 14vw, 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.not-found h1,
+.not-found h2 {
+  font-size: 1.5rem;
+}
+
+/* Trying a style: its skin sets colours but not --signal, so a dark-OS coral could land on a light
+   skin at 2:1. The skin's own text colour always contrasts with its background. */
+body[data-trying] {
+  --signal: var(--fg);
 }
 
 /* Page changes: a crossfade. The page group must not morph its box: pages differ in height, and

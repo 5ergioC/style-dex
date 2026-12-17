@@ -78,13 +78,14 @@ function LanguageSelect({ locale, locales, label }: { locale: string; locales: P
 }
 
 /**
- * On the home page the hero fills the screen, so the header waits off-screen and slides in once most of
- * the hero has scrolled away (it also appears whenever keyboard focus enters it; see globals.css).
+ * On the home page and the full-screen demos the first screen is the show, so the header waits off-screen
+ * and slides in once most of that first screen has scrolled away (it also appears whenever keyboard focus enters it; see globals.css).
  */
 function useHeroPassed(active: boolean) {
   const [passed, setPassed] = useState(false);
   useEffect(() => {
-    const hero = active ? document.querySelector(".hero") : null;
+    // The home hero, or on demo pages a first-screen marker (see the demo route).
+    const hero = active ? document.querySelector(".hero, .demo-first-screen") : null;
     if (!hero) {
       setPassed(false);
       return;

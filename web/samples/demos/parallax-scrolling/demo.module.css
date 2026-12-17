@@ -9,7 +9,7 @@
 /* Tall section; its stage sticks for the whole height, so scrolling only moves the layers. */
 .scene {
   position: relative;
-  height: 260vh;
+  height: 220vh;
 }
 
 .stage {

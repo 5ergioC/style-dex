@@ -32,6 +32,8 @@ export default async function DemoPage({ params }: Params) {
 
   return (
     <div className="demo-page">
+      {/* Marks the first screen, so the header knows when to slide in (components/Header.tsx). */}
+      <div className="demo-first-screen" aria-hidden="true" />
       <Link className="demo-back" href={`/${locale}/styles/${slug}/`}>
         ← {m.demo.back}
       </Link>
