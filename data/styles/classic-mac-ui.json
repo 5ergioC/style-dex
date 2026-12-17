@@ -6,13 +6,12 @@
   },
   "aliases": {
     "en": [
-      "System 7 look",
       "System 6 look",
       "retro Apple UI",
       "classic Macintosh UI"
     ],
     "es": [
-      "estilo System 7",
+      "estilo System 6",
       "interfaz retro de Apple",
       "Macintosh clásico"
     ]
@@ -48,7 +47,7 @@
     ],
     "es": [
       "Barras de título con rayas horizontales y casilla de cierre",
-      "Contornos negros de 1px y sombras duras",
+      "Contornos negros de 1 px y sombras duras",
       "Letra de sistema de mapa de bits o tipo Chicago",
       "Patrones grises tramados en lugar de grises reales",
       "Barra de menús a lo ancho de la parte superior"
@@ -57,10 +56,10 @@
   "origin": {
     "era": "1980s to 1990s classic Macintosh; web recreations in the 2020s",
     "place": "Apple, Cupertino",
-    "year_start": 1991,
+    "year_start": 1984,
     "notes": {
-      "en": "year_start 1991 refers to System 7 (initial release 13 May 1991, Wikipedia); the classic Mac look is older (1984 Macintosh), not sourced here. system.css ('A design system for building retro Apple interfaces', MIT) was created 2022-08-05 and had about 3.9k stars on 2026-11-05 (GitHub API). poolsuite.net is often cited but is JavaScript-only and was not verified. Kept separate from retro-windows-ui by editorial decision. Spanish name and aliases are drafts.",
-      "es": "year_start 1991 corresponde a System 7 (lanzamiento inicial el 13 de mayo de 1991, Wikipedia); el aspecto del Mac clásico es anterior (Macintosh de 1984), sin fuente aquí. system.css ('A design system for building retro Apple interfaces', MIT) se creó el 2022-08-05 y tenía unas 3.900 estrellas el 2026-11-05 (API de GitHub). Se suele citar poolsuite.net, pero solo funciona con JavaScript y no se verificó. Se mantiene separado de retro-windows-ui por decisión editorial. El nombre y los alias en español son borradores."
+      "en": "The system.css README says the library resembles Apple's System OS, which ran from 1984 to 1991, and is based on System 6 as the last monochrome version; year_start 1984 follows that range. Wikipedia says System 7 was released on 13 May 1991 with a colorized interface for machines that support colour, which is why the strictly black-and-white look belongs to the earlier systems. system.css (MIT) was created in August 2022 (GitHub API).",
+      "es": "El README de system.css dice que la biblioteca se parece al System OS de Apple, que funcionó de 1984 a 1991, y que se basa en System 6 por ser la última versión monocroma; year_start 1984 sigue ese intervalo. Wikipedia dice que System 7 salió el 13 de mayo de 1991 con una interfaz en color para las máquinas que lo admitían, por lo que el aspecto estrictamente en blanco y negro corresponde a los sistemas anteriores. system.css (MIT) se creó en agosto de 2022 (API de GitHub)."
     }
   },
   "use_when": {
@@ -162,11 +161,22 @@
       "url": "https://sakofchit.github.io/system.css/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: documentation page styled as a classic Mac window, with striped title bars, pixel fonts, scroll bars and buttons in black and white.",
-        "es": "Abierto el 2026-11-05: página de documentación con aspecto de ventana del Mac clásico, con barras de título rayadas, fuentes de píxel, barras de scroll y botones en blanco y negro."
+        "en": "Documentation page styled as a classic Mac window: black-and-white, a striped title bar with a close box, a pixel display font, arrow scroll bars and a sidebar of contents. A library's docs, not a production site.",
+        "es": "Página de documentación con aspecto de ventana del Mac clásico: en blanco y negro, con barra de título rayada y casilla de cierre, una fuente de exhibición de píxel, barras de desplazamiento con flechas y una barra lateral de contenidos. Documentación de una biblioteca, no un sitio en producción."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Poolsuite",
+      "url": "https://poolsuite.net/",
+      "type": "site",
+      "note": {
+        "en": "Production music and video site presented as a retro desktop: a light strip across the top with a clock (set to the current day and month in 1997), a bordered player window with a title bar on a pink dithered background, and a dock of app icons at the bottom. The look is a stylised 1990s desktop rather than a faithful copy of Mac OS. It needs JavaScript and played a live stream when opened.",
+        "es": "Sitio de música y vídeo en producción presentado como un escritorio retro: una franja clara arriba con un reloj (con el día y el mes actuales en 1997), una ventana de reproductor con borde y barra de título sobre un fondo rosa tramado y un dock de iconos de aplicaciones abajo. El aspecto es un escritorio estilizado de los noventa, no una copia fiel de Mac OS. Necesita JavaScript y reproducía una emisión en directo al abrirlo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -183,15 +193,19 @@
       "type": "repo",
       "accessed_at": "2026-11-05",
       "note": {
-        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
-        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+        "en": "Description, creation date and MIT license read from the GitHub API; README read 2026-12-16 (System OS 1984-1991, based on System 6).",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub; README leído el 2026-12-16 (System OS 1984-1991, basado en System 6)."
       }
     },
     {
       "title": "System 7, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/System_7",
       "type": "other",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Release date 13 May 1991 and the colorized user interface, read 2026-12-16.",
+        "es": "Fecha de lanzamiento (13 de mayo de 1991) e interfaz en color, leídas el 2026-12-16."
+      }
     },
     {
       "title": "Marble portrait of the emperor Augustus, ca. 14-37 CE (The Metropolitan Museum of Art, 247993)",

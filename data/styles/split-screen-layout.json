@@ -2,7 +2,7 @@
   "slug": "split-screen-layout",
   "name": {
     "en": "Split-screen layout",
-    "es": "Pantalla dividida"
+    "es": "Diseño de pantalla dividida"
   },
   "aliases": {
     "en": [
@@ -11,7 +11,7 @@
       "two-panel layout"
     ],
     "es": [
-      "diseño de pantalla dividida",
+      "pantalla dividida",
       "diseño a dos paneles"
     ]
   },
@@ -35,23 +35,23 @@
   },
   "traits": {
     "en": [
-      "Two full-height panels, usually 50/50 or about 40/60",
+      "Two full-height panels side by side, equal or deliberately unequal in width",
       "Strong contrast between the halves (image against text, dark against light)",
       "One panel may stay fixed while the other scrolls",
       "Each half has one clear job"
     ],
     "es": [
-      "Dos paneles a toda altura, normalmente 50/50 o cerca de 40/60",
+      "Dos paneles a toda altura, uno al lado del otro, de ancho igual o desigual a propósito",
       "Fuerte contraste entre las mitades (imagen frente a texto, oscuro frente a claro)",
       "Un panel puede quedar fijo mientras el otro hace scroll",
       "Cada mitad tiene una sola función clara"
     ]
   },
   "origin": {
-    "era": "2010s landing-page pattern",
+    "era": "Web landing-page pattern; described by 2017",
     "notes": {
-      "en": "No source opened gives an origin year, so year_start is empty. Nick Babich (2017) describes it as a best practice for presenting two equal choices; htmlBurger collects examples. A second live example (jeanda.agency) was confirmed on 2026-11-06. Three other census candidates failed in Phase A, and two One Page Love candidates (eight80bk.com, decibelhealth.com) did not show a split or did not load. Spanish name and aliases are drafts.",
-      "es": "Ninguna fuente abierta da un año de origen, así que year_start queda vacío. Nick Babich (2017) lo describe como buena práctica para presentar dos opciones del mismo peso; htmlBurger recoge ejemplos. El 2026-11-06 se confirmó un segundo ejemplo vivo (jeanda.agency). Otros tres candidatos del censo fallaron en la fase A, y dos candidatos de One Page Love (eight80bk.com, decibelhealth.com) no mostraban la división o no cargaron. El nombre y los alias en español son borradores."
+      "en": "Nick Babich (2017) describes split-screen design as one screen divided into two vertical panels placed side by side, each holding its own content such as a photo, a text block or an illustration. He says it suits two things to promote with comparable weight, so users can compare or choose, and that on phones the panels can be stacked. htmlBurger collects examples of the pattern. None of these sources gives an origin year.",
+      "es": "Nick Babich (2017) describe el diseño de pantalla dividida como una pantalla repartida en dos paneles verticales lado a lado, cada uno con su propio contenido, como una foto, un bloque de texto o una ilustración. Dice que sirve cuando hay dos cosas que promocionar con un peso parecido, para que el usuario compare o elija, y que en móviles los paneles pueden apilarse. htmlBurger recopila ejemplos del patrón. Ninguna de estas fuentes da un año de origen."
     }
   },
   "use_when": {
@@ -146,22 +146,22 @@
       "url": "https://stoutcollective.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: home page split into a narrow white text panel on the left and a large product photo panel on the right.",
-        "es": "Abierto el 2026-11-05: la portada se divide en un panel blanco estrecho de texto a la izquierda y un gran panel de foto de producto a la derecha."
+        "en": "Opened 2026-12-16 at 1024 px: the home page has a block literally classed 'split-screen' with a 400 px left column of text (the headline 'We're experts in crowded shelves.') beside a 585 px right column of linked project images. The earlier note described a single product photo; today the right side is a stack of project images.",
+        "es": "Abierto el 2026-12-16 a 1024 px: la portada tiene un bloque con la clase literal 'split-screen', con una columna izquierda de texto de 400 px (el titular 'We're experts in crowded shelves.') junto a una columna derecha de 585 px con imágenes enlazadas de proyectos. La nota anterior hablaba de una sola foto de producto; hoy la parte derecha es una pila de imágenes de proyectos."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Jeanda (web agency)",
       "url": "https://jeanda.agency/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06 at 1440px: a fixed left text column (heading, intro, call to action) beside a scrolling right panel of large project images. Found through One Page Love's centrally-divided-layout tag.",
-        "es": "Abierto el 2026-11-06 a 1440px: una columna de texto fija a la izquierda (titular, entradilla, llamada a la acción) junto a un panel derecho de grandes imágenes de proyectos que hace scroll. Encontrado con la etiqueta centrally-divided-layout de One Page Love."
+        "en": "Opened 2026-12-16 at 1440 px: a sticky left column (about 514 px: headline 'Websites, stores, and products built to lead' and a slots-left counter) beside a right column about 850 px wide that scrolls client result cards. At 1024 px the split collapses into a single column. Found through One Page Love's centrally-divided-layout tag.",
+        "es": "Abierto el 2026-12-16 a 1440 px: una columna izquierda fija (unos 514 px: el titular 'Websites, stores, and products built to lead' y un contador de plazas libres) junto a una columna derecha de unos 850 px que hace scroll con tarjetas de resultados de clientes. A 1024 px la división se colapsa en una sola columna. Encontrado con la etiqueta centrally-divided-layout de One Page Love."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -174,7 +174,7 @@
       "title": "Best Practices for Split Screen Design, Nick Babich (2017-02-25)",
       "url": "https://babich.biz/blog/best-practices-for-split-screen-design/",
       "type": "article",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "14 Dynamic Vertical Split Screen Websites, htmlBurger",

@@ -8,7 +8,6 @@
     "en": [
       "aurora gradients",
       "aurora background",
-      "mesh gradient background",
       "blurred gradient background"
     ],
     "es": [
@@ -59,8 +58,8 @@
     "era": "2020s UI trend, named in early 2021",
     "year_start": 2021,
     "notes": {
-      "en": "Named in Michał Malewicz's article 'Aurora UI — new visual trend for 2021' (UX Collective metadata gives datePublished 2021-03-07; HYPE4 republished it). Neither version claims the coinage in so many words. Albert Walicki's tutorial of 2021-03-12 cites Stripe's header as an early user. daisyUI treats 'Mesh Gradient / Aurora UI' as descriptive labels rather than a documented movement and dates the look to the late-2010s gradient rebrand cycle. Overlaps shader-mesh-gradient, the WebGL technique that can produce the same look; Aurora UI here means the CSS blur look. es name unsourced (draft).",
-      "es": "Nombrado en el artículo de Michał Malewicz 'Aurora UI — new visual trend for 2021' (los metadatos de UX Collective dan datePublished 2021-03-07; HYPE4 lo republicó). Ninguna de las dos versiones afirma de forma explícita haber acuñado el término. El tutorial de Albert Walicki del 2021-03-12 cita la cabecera de Stripe como uno de los primeros usos. daisyUI trata 'Mesh Gradient / Aurora UI' como etiquetas descriptivas y no como un movimiento documentado, y sitúa el aspecto en el ciclo de rediseños con degradados de finales de la década de 2010. Se solapa con shader-mesh-gradient, la técnica WebGL que puede producir el mismo aspecto; aquí Aurora UI se refiere al aspecto de desenfoque con CSS. Nombre en español sin fuente (borrador)."
+      "en": "Michał Malewicz's article 'Aurora UI — new visual trend for 2021' (UX Collective, 7 March 2021; HYPE4 republished it) presents blurred, organic gradient backgrounds as a trend for that year; the text that could be opened does not say in so many words that he coined the name. Albert Walicki's tutorial of 12 March 2021 says Stripe had long used the look in its header. daisyUI calls 'Mesh Gradient' and 'Aurora UI' descriptive labels rather than a documented movement and ties them to the gradient-heavy rebrands of the 2010s. Here, Aurora UI means the CSS blur look; the WebGL technique that can produce a similar result has its own entry, shader-mesh-gradient. The Spanish name is a draft without a source.",
+      "es": "El artículo 'Aurora UI — new visual trend for 2021' de Michał Malewicz (UX Collective, 7 de marzo de 2021; HYPE4 lo republicó) presenta los fondos de degradado difuminado y orgánico como tendencia de ese año; el texto que se pudo abrir no dice de forma explícita que él acuñara el nombre. El tutorial de Albert Walicki del 12 de marzo de 2021 dice que Stripe llevaba tiempo usando el aspecto en su cabecera. daisyUI llama a 'Mesh Gradient' y 'Aurora UI' etiquetas descriptivas y no un movimiento documentado, y las vincula con los rediseños de marca con muchos degradados de los años 2010. Aquí, Aurora UI se refiere al aspecto de desenfoque con CSS; la técnica WebGL que puede producir un resultado parecido tiene su propia entrada, shader-mesh-gradient. El nombre en español es un borrador sin fuente."
     }
   },
   "use_when": {
@@ -192,11 +191,11 @@
       "url": "https://stripe.com/",
       "type": "site",
       "note": {
-        "en": "The hero has a large, soft, flowing multicolour gradient (orange, pink, violet, blue) behind a clean headline and buttons. It reads as ribbons more than round blurred blobs, the gradient-wave end of the style. Cited as an early Aurora UI user by Walicki (2021). Redirected to a localised page (stripe.com/es-us) when opened.",
-        "es": "El hero tiene un degradado grande, suave y fluido de varios colores (naranja, rosa, violeta, azul) detrás de un titular limpio y botones. Se lee más como cintas que como manchas redondas desenfocadas: el extremo de onda degradada del estilo. Walicki (2021) lo cita como uno de los primeros usos de Aurora UI. Al abrirlo redirigió a una página localizada (stripe.com/es-us)."
+        "en": "On 2026-12-16 the hero was a white page with a large soft multicolour gradient ribbon (orange, pink, violet, blue) sweeping in from the top right behind a clean headline and buttons. It reads as a flowing ribbon more than round blurred blobs, the gradient-wave end of the style. Walicki (2021) cites Stripe's header as an early user. May redirect to a localised page (stripe.com/es-us).",
+        "es": "El 2026-12-16 el hero era una página blanca con una gran cinta de degradado suave multicolor (naranja, rosa, violeta, azul) que entraba desde la esquina superior derecha, detrás de un titular limpio y botones. Se lee más como una cinta fluida que como manchas redondas desenfocadas: el extremo de onda degradada del estilo. Walicki (2021) cita la cabecera de Stripe como uno de los primeros usos. Puede redirigir a una página localizada (stripe.com/es-us)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Aurora UI - how to create with CSS (Albert Walicki, DEV Community)",
@@ -207,7 +206,7 @@
         "es": "Tutorial fechado el 2021-03-12 que construye el aspecto de tres maneras: formas desenfocadas con posición absoluta, degradados radiales superpuestos y una imagen desenfocada, más una versión animada."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [

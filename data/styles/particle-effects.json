@@ -13,7 +13,6 @@
     ],
     "es": [
       "fondo de partículas",
-      "partículas",
       "confeti"
     ]
   },
@@ -40,13 +39,13 @@
   },
   "traits": {
     "en": [
-      "Hundreds of small dots drifting slowly",
+      "Dozens to hundreds of small dots drifting slowly",
       "Lines drawn between nearby particles (network look)",
       "Particles repelled or attracted by the pointer",
       "Short bursts on click or success"
     ],
     "es": [
-      "Cientos de puntos pequeños que derivan despacio",
+      "De decenas a cientos de puntos pequeños que derivan despacio",
       "Líneas entre partículas cercanas (aspecto de red)",
       "Partículas que el puntero repele o atrae",
       "Ráfagas cortas al hacer clic o al completar algo"
@@ -56,8 +55,8 @@
     "era": "2010s canvas backgrounds",
     "year_start": 2014,
     "notes": {
-      "en": "year_start 2014 is an evidence floor: the VincentGarreau/particles.js repository was created 2014-09-06 (MIT), and the site describes 'a lightweight JavaScript library for creating particles'. tsParticles started 2020-02-05 (MIT); zz85/sparks.js, a three.js particle engine, dates from 2011, so particle systems on the web are older than the floor. Spanish name and aliases are drafts.",
-      "es": "year_start 2014 es un mínimo con evidencia: el repositorio VincentGarreau/particles.js se creó el 2014-09-06 (MIT), y el sitio lo describe como una librería ligera de JavaScript para crear partículas. tsParticles empezó el 2020-02-05 (MIT); zz85/sparks.js, un motor de partículas para three.js, es de 2011, así que los sistemas de partículas en la web son anteriores a ese mínimo. El nombre y los alias en español son borradores."
+      "en": "The particles.js repository was created on 2014-09-06 under the MIT license and its site describes 'a lightweight JavaScript library for creating particles' (particles.js repository), which is why year_start is 2014; particle systems on the web are probably older. tsParticles, a later engine, offers interactive backgrounds, effects and confetti (tsParticles site). Vanta.js lists animated backgrounds and usage caveats (Vanta.js).",
+      "es": "El repositorio de particles.js se creó el 2014-09-06 con licencia MIT y su sitio lo describe como 'una biblioteca ligera de JavaScript para crear partículas' (repositorio de particles.js), y por eso year_start es 2014; los sistemas de partículas en la web probablemente son anteriores. tsParticles, un motor posterior, ofrece fondos interactivos, efectos y confeti (sitio de tsParticles). Vanta.js recoge fondos animados y advertencias de uso (Vanta.js)."
     }
   },
   "use_when": {
@@ -147,8 +146,8 @@
       }
     ],
     "notes": {
-      "en": "particles.js is old and unmaintained; tsParticles is its maintained successor with React and other wrappers. A small custom canvas loop is often enough. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
-      "es": "particles.js es antigua y no se mantiene; tsParticles es su sucesora mantenida, con envoltorios para React y otros. A menudo basta un pequeño bucle propio en canvas. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
+      "en": "particles.js is old (last repository push 2024-03-28); tsParticles is a maintained alternative that documents a migration from particles.js, with React and other wrappers. A small custom canvas loop is often enough. React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
+      "es": "particles.js es antigua (último cambio en el repositorio: 2024-03-28); tsParticles es una alternativa mantenida que documenta cómo migrar desde particles.js, con envoltorios para React y otros. A menudo basta un pequeño bucle propio en canvas. Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
     }
   },
   "ratings": {
@@ -170,22 +169,33 @@
       "url": "https://vincentgarreau.com/particles.js/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: the library's demo page, a full-screen particle field with a live settings panel. The particles were not legible in a reduced screenshot.",
-        "es": "Abierto el 2026-11-05: la página de demo de la librería, un campo de partículas a pantalla completa con un panel de ajustes en vivo. Las partículas no se distinguían en una captura reducida."
+        "en": "Library demo, not production. Opened 2026-12-16: titled 'particles.js v2.0.0, a lightweight JavaScript library for creating particles', with presets named Default, NASA, Bubble, Snow and Nyan Cat. Rendered in a browser: linked dots drifting over a red background with an editable config panel; the stats box read 79 particles.",
+        "es": "Demo de biblioteca, no producción. Abierto el 2026-12-16: titulado 'particles.js v2.0.0, a lightweight JavaScript library for creating particles', con ajustes predefinidos llamados Default, NASA, Bubble, Snow y Nyan Cat. Dibujada en un navegador: puntos unidos por líneas que derivan sobre un fondo rojo, con un panel de configuración editable; el contador marcaba 79 partículas."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "tsParticles",
       "url": "https://particles.js.org/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: the library site, with a dark particle demo panel beside the headline and a cookie banner on load.",
-        "es": "Abierto el 2026-11-05: el sitio de la librería, con un panel oscuro de demo de partículas junto al titular y un aviso de cookies al cargar."
+        "en": "Library site, not production. Opened 2026-12-16: 'Powerful particle engine' offering interactive backgrounds, effects and confetti, with a playground and demos; the menu also links Confetti and Ribbons. Not viewed rendered.",
+        "es": "Sitio de biblioteca, no producción. Abierto el 2026-12-16: 'Powerful particle engine' que ofrece fondos interactivos, efectos y confeti, con playground y demos; el menú enlaza también Confetti y Ribbons. No se vio renderizado."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "ThreeUI, Constellation Field: Particle Network",
+      "url": "https://threeui.com/backgrounds/constellation-field/particle-network",
+      "type": "site",
+      "note": {
+        "en": "Catalog demo, not a production site. Opened 2026-12-16: a component page described as a sharp, thin-stroke particle network field, running on Canvas 2D plus raw WebGL. Not viewed rendered. Source is MIT per its GitHub repository; no code copied.",
+        "es": "Demo de catálogo, no un sitio en producción. Abierto el 2026-12-16: una página de componente descrita como un campo de red de partículas de trazo fino y nítido, con Canvas 2D y WebGL puro. No se vio renderizado. El código es MIT según su repositorio de GitHub; no se copió código."
+      },
+      "license": "MIT",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -199,13 +209,13 @@
       "title": "VincentGarreau/particles.js (GitHub)",
       "url": "https://github.com/VincentGarreau/particles.js",
       "type": "repo",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "tsParticles",
       "url": "https://particles.js.org/",
       "type": "docs",
-      "accessed_at": "2026-11-05"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "codrops/ParticleEffectsButtons (GitHub)",

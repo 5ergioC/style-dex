@@ -7,14 +7,11 @@
   "aliases": {
     "en": [
       "sketchy UI",
-      "conceptual sketch",
-      "human scribble",
-      "doodle UI",
-      "hand-drawn style"
+      "hand-drawn style",
+      "human scribble"
     ],
     "es": [
       "estilo boceto",
-      "garabato",
       "estilo dibujado a mano"
     ]
   },
@@ -59,8 +56,8 @@
   "origin": {
     "era": "Craft traditions adapted to screens; current wave in the 2020s",
     "notes": {
-      "en": "daisyUI (Hand-Drawn UI, read 2026-11-06) calls it a technique category rather than a dated movement and links its claim to visible human authorship with the late-19th-century Arts and Crafts reaction (V&A, not opened); no start year, so year_start is empty. DesignRush lists 'Human Scribble' as 2026 web trend 5 (census, opened 2026-11-04). This entry merges the proposed 'conceptual-sketch' and the census 'human-scribble'. Drawably (npm 'drawably' 0.4.2, MIT) generates a new hand-drawn sketch of each control on every mount. Spanish name and aliases are drafts.",
-      "es": "daisyUI (Hand-Drawn UI, leído el 2026-11-06) lo describe como una categoría de técnica y no como un movimiento fechado, y vincula su reivindicación de la autoría humana visible con la reacción Arts and Crafts de finales del siglo XIX (V&A, sin abrir); no hay año de inicio, así que year_start queda vacío. DesignRush incluye 'Human Scribble' como tendencia web 5 de 2026 (censo, abierto el 2026-11-04). Esta entrada fusiona la propuesta 'conceptual-sketch' y el 'human-scribble' del censo. Drawably (npm 'drawably' 0.4.2, MIT) genera un boceto a mano nuevo de cada control en cada montaje. El nombre y los alias en español son borradores."
+      "en": "daisyUI calls it a technique category rather than a dated movement, and says its claim to visible human authorship echoes the Arts and Crafts reaction against industrial standardisation in late-19th-century Britain (it cites the V&A, which was not opened). DesignRush (Nicole Causapin, updated 2026-10-20) lists 'Human Scribble' as trend 5 of its 2026 web design trends: hand-drawn illustrations, doodles and sketch-like graphics added without changing the site's structure. Drawably's own site describes a library that sketches each control afresh every time it mounts. No start year is given.",
+      "es": "daisyUI lo describe como una categoría de técnica y no como un movimiento fechado, y dice que su reivindicación de la autoría humana visible se parece a la reacción Arts and Crafts contra la estandarización industrial en la Gran Bretaña de finales del siglo XIX (cita el V&A, que no se abrió). DesignRush (Nicole Causapin, actualizado el 2026-10-20) incluye 'Human Scribble' como tendencia 5 de sus tendencias de diseño web de 2026: ilustraciones a mano, garabatos y gráficos tipo boceto añadidos sin cambiar la estructura del sitio. El propio sitio de Drawably describe una librería que dibuja cada control de nuevo cada vez que se monta. No se indica año de inicio."
     }
   },
   "use_when": {
@@ -167,33 +164,22 @@
       "url": "https://www.drawably.dev/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: buttons, checkboxes, radios, toggles, inputs and notes drawn as pen sketches in several ink colours on a grey paper ground, re-sketched on hover. The library's own site.",
-        "es": "Abierto el 2026-11-06: botones, casillas, botones de opción, interruptores, campos y notas dibujados como bocetos a bolígrafo en varios colores de tinta sobre un fondo de papel gris, que se vuelven a trazar al pasar el cursor. Es el sitio de la propia librería."
+        "en": "Opened 2026-12-16: the library's own site, a grey paper ground with a hand-drawn blue arrow and, per its page text, buttons, checkboxes, toggles, inputs and notes drawn as pen sketches that re-sketch on hover. Most of the page appears as you scroll; only the first screen was viewed.",
+        "es": "Abierto el 2026-12-16: el sitio de la propia librería, un fondo de papel gris con una flecha azul dibujada a mano y, según el texto de la página, botones, casillas, interruptores, campos y notas dibujados como bocetos a bolígrafo que se vuelven a trazar al pasar el cursor. Gran parte de la página aparece al hacer scroll; solo se vio la primera pantalla."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Notion AI product page",
       "url": "https://www.notion.com/product/ai",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: the hero 'Meet your 24/7 AI team' is built around black-line hand-drawn characters and doodled icons beside a conventional UI.",
-        "es": "Abierto el 2026-11-06: el hero 'Meet your 24/7 AI team' se construye alrededor de personajes dibujados a mano en línea negra e iconos garabateados junto a una interfaz convencional."
+        "en": "Opened 2026-12-16: the hero 'Meet your 24/7 AI team' sits beside black-line hand-drawn faces and characters on red, white and blue discs, next to an otherwise conventional UI.",
+        "es": "Abierto el 2026-12-16: el hero 'Meet your 24/7 AI team' está junto a caras y personajes dibujados a mano en línea negra sobre discos rojo, blanco y azul, al lado de una interfaz por lo demás convencional."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
-    },
-    {
-      "title": "Make Garden (digital garden)",
-      "url": "https://www.makegarden.uk/",
-      "type": "site",
-      "note": {
-        "en": "Opened 2026-11-06: a handwritten wordmark over an otherwise quiet grid of project cards; a partial match. Found through One Page Love's 'hand-drawn' tag.",
-        "es": "Abierto el 2026-11-06: un logotipo escrito a mano sobre una retícula tranquila de tarjetas de proyectos; coincide en parte. Encontrado con la etiqueta 'hand-drawn' de One Page Love."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -208,26 +194,26 @@
       "title": "Hand-Drawn UI Design Style, daisyUI trends",
       "url": "https://trends.daisyui.com/trend/hand-drawn-ui/",
       "type": "other",
-      "accessed_at": "2026-11-06"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "17 Web Design Trends for 2026, Nicole Causapin, DesignRush (modified 2026-10-20)",
       "url": "https://www.designrush.com/agency/website-design-development/trends/web-design-trends",
       "type": "article",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Trend 5, 'Human Scribble' (census).",
-        "es": "Tendencia 5, 'Human Scribble' (censo)."
+        "en": "Trend 5, 'Human Scribble'; confirmed 2026-12-16 through a page fetch (published 2025-05-26, updated 2026-10-20).",
+        "es": "Tendencia 5, 'Human Scribble'; confirmada el 2026-12-16 con una descarga de la página (publicado el 2025-05-26, actualizado el 2026-10-20)."
       }
     },
     {
       "title": "Drawably, hand-drawn UI controls",
       "url": "https://www.drawably.dev/",
       "type": "docs",
-      "accessed_at": "2026-11-06",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Read 2026-11-06: npm package 'drawably' 0.4.2, MIT, 25 components, re-sketched on every mount.",
-        "es": "Leído el 2026-11-06: paquete npm 'drawably' 0.4.2, MIT, 25 componentes que se vuelven a trazar en cada montaje."
+        "en": "Read 2026-12-16: 25 pieces, twelve hands each and six inks; every stroke is generated at load and re-sketched on hover.",
+        "es": "Leído el 2026-12-16: 25 piezas, doce manos cada una y seis tintas; cada trazo se genera al cargar y se vuelve a trazar al pasar el cursor."
       }
     }
   ],

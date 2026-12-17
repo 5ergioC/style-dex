@@ -11,8 +11,8 @@
     ],
     "es": [
       "parallax",
-      "paralaje",
-      "desplazamiento parallax"
+      "efecto de paralaje",
+      "parallax scrolling"
     ]
   },
   "kinds": [
@@ -45,17 +45,17 @@
     ],
     "es": [
       "Las capas de fondo se mueven más despacio que el primer plano",
-      "Ilustraciones o fotos en capas recortadas en planos",
+      "Ilustraciones o fotos recortadas en capas, cada una en su plano",
       "A menudo en un hero a toda altura",
       "La profundidad se percibe al hacer scroll, no en reposo"
     ]
   },
   "origin": {
-    "era": "Early 2010s single-page sites",
+    "era": "Early 2010s long-scroll sites",
     "year_start": 2012,
     "notes": {
-      "en": "year_start 2012 is an evidence floor: Prinzhorn/skrollr ('Stand-alone parallax scrolling library', MIT) was created 2012-03-18. Parallax in video games is older, unsourced here. Keith Clark's 'Pure CSS Parallax Websites' (2014-08-04) does it with perspective and translateZ alone. Spanish: 'paralaje' is the correct word, but web-design sources overwhelmingly use 'parallax' (Thepower, IONOS), and 'efecto parallax' is the usual phrase; name.es follows Sergio's decision (coverage.md, answer 6).",
-      "es": "year_start 2012 es un mínimo con evidencia: Prinzhorn/skrollr ('Stand-alone parallax scrolling library', MIT) se creó el 2012-03-18. El parallax en videojuegos es anterior, sin fuente aquí. 'Pure CSS Parallax Websites' de Keith Clark (2014-08-04) lo consigue solo con perspective y translateZ. Español: 'paralaje' es la palabra correcta, pero las fuentes de diseño web usan sobre todo 'parallax' (Thepower, IONOS), y 'efecto parallax' es la expresión habitual; name.es sigue la decisión de Sergio (coverage.md, respuesta 6)."
+      "en": "Skrollr, a stand-alone parallax scrolling library for mobile and desktop, was created on GitHub on 2012-03-18 (skrollr repository), and Nightingale (Bill Shander, 2020) says The New York Times' Snow Fall, published in December 2012, included parallax scrolling effects among things not seen online before. Keith Clark's 'Pure CSS Parallax Websites' (2014-08-04) shows the effect built with CSS perspective and transforms alone; he says parallax is usually done in JavaScript and often badly, the worst cases changing the DOM inside scroll-event handlers, which causes dropped frames and stuttering. Layered motion to suggest depth existed before the web, but none of this entry's sources document that history. year_start 2012 marks the earliest dated evidence in these sources, not the first use of the effect.",
+      "es": "Skrollr, una biblioteca independiente de parallax scrolling para móvil y escritorio, se creó en GitHub el 2012-03-18 (repositorio de skrollr), y Nightingale (Bill Shander, 2020) dice que Snow Fall, de The New York Times, publicado en diciembre de 2012, incluía efectos de parallax entre cosas que no se habían visto antes en la web. 'Pure CSS Parallax Websites', de Keith Clark (2014-08-04), muestra el efecto hecho solo con perspective y transformaciones de CSS; según él, el parallax casi siempre se hace con JavaScript y a menudo mal, y los peores casos modifican el DOM dentro de los controladores del evento scroll, lo que provoca fotogramas perdidos y tirones. El movimiento por capas para sugerir profundidad existía antes de la web, pero ninguna de las fuentes de esta entrada documenta esa historia. Thepower (2023) llama al recurso 'efecto parallax' o 'efecto de paralaje'. year_start 2012 marca la prueba con fecha más antigua de estas fuentes, no el primer uso del efecto."
     }
   },
   "use_when": {
@@ -118,8 +118,8 @@
       }
     ],
     "notes": {
-      "en": "skrollr is old and unmaintained; today use CSS perspective (Keith Clark) or scroll-driven animations, with a small JS fallback. lax.js (2019, MIT) is a newer option.",
-      "es": "skrollr es antigua y no se mantiene; hoy conviene usar perspective en CSS (Keith Clark) o animaciones guiadas por el scroll, con una pequeña alternativa en JS. lax.js (2019, MIT) es una opción más reciente."
+      "en": "skrollr is old and unmaintained; today use CSS perspective (Keith Clark) or scroll-driven animations, with a small JS fallback. lax.js (2019, MIT) is a newer option, but its repository is archived (read-only).",
+      "es": "skrollr es antigua y no se mantiene; hoy conviene usar perspective en CSS (Keith Clark) o animaciones guiadas por el scroll, con una pequeña alternativa en JS. lax.js (2019, MIT) es una opción más reciente, aunque su repositorio está archivado (solo lectura)."
     }
   },
   "ratings": {
@@ -137,26 +137,37 @@
   },
   "examples": [
     {
+      "title": "Firewatch, Campo Santo (game site)",
+      "url": "http://www.firewatchgame.com/",
+      "type": "site",
+      "note": {
+        "en": "Production. Opened 2026-12-16 in a browser: the key art is built from stacked layers (class 'parallax', each with its own data-speed). After a 300 px scroll the layers were shifted by growing amounts from back to front (translate3d offsets from -6 px to -207 px), so the depth effect is live. The site is served over plain http.",
+        "es": "Producción. Abierto el 2026-12-16 en un navegador: la ilustración principal se compone de capas apiladas (clase 'parallax', cada una con su propio data-speed). Tras 300 px de scroll las capas se desplazaron cantidades crecientes de fondo a frente (desplazamientos translate3d de -6 px a -207 px), así que el efecto de profundidad funciona en la página real. El sitio se sirve por http, sin https."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Pure CSS Parallax Websites, demo 3 (Keith Clark)",
       "url": "https://keithclark.co.uk/articles/pure-css-parallax-websites/demo3/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: debug demo with labelled base, back and deep layers moving at different speeds using only CSS perspective. The accompanying article (2014-08-04) explains the technique.",
-        "es": "Abierto el 2026-11-05: demo de depuración con capas base, trasera y profunda rotuladas que se mueven a distintas velocidades solo con perspective en CSS. El artículo que la acompaña (2014-08-04) explica la técnica."
+        "en": "Opened 2026-12-16: a debug demo with layers labelled base, background, deep background and foreground, which move at different speeds as the page scrolls, built with CSS perspective only. The article that goes with it is dated 2014-08-04.",
+        "es": "Abierto el 2026-12-16: demo de depuración con capas rotuladas base, fondo, fondo profundo y primer plano, que se mueven a distintas velocidades al hacer scroll, hecha solo con perspective en CSS. El artículo que la acompaña es del 2014-08-04."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Prinzhorn/skrollr (GitHub)",
       "url": "https://github.com/Prinzhorn/skrollr",
       "type": "repo",
       "note": {
-        "en": "Repo page read 2026-11-05: 'Stand-alone parallax scrolling library for mobile (Android + iOS) and desktop'. Historical; unmaintained.",
-        "es": "Página del repositorio leída el 2026-11-05: 'Stand-alone parallax scrolling library for mobile (Android + iOS) and desktop'. Histórica; sin mantenimiento."
+        "en": "Repo page read 2026-12-16: 'Stand-alone parallax scrolling library for mobile (Android + iOS) and desktop'. Historical: archived by its owner on 2018-01-24 and read-only.",
+        "es": "Página del repositorio leída el 2026-12-16: 'Stand-alone parallax scrolling library for mobile (Android + iOS) and desktop'. Histórica: archivada por su autor el 2018-01-24 y de solo lectura."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -170,14 +181,14 @@
       "title": "Pure CSS Parallax Websites, Keith Clark (2014-08-04)",
       "url": "https://keithclark.co.uk/articles/pure-css-parallax-websites/",
       "type": "article",
-      "accessed_at": "2026-11-05"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Efecto Parallax, Thepower Education",
       "lang": "es",
       "url": "https://thepower.education/blog/tech/efecto-parallax",
       "type": "article",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Source for 'efecto parallax' in Spanish.",
         "es": "Fuente de 'efecto parallax' en español."
@@ -205,6 +216,27 @@
       "note": {
         "en": "CC0 photo, found through Openverse. It is the landscape in the gallery preview.",
         "es": "Foto CC0, encontrada a través de Openverse. Es el paisaje de la vista previa de la galería."
+      }
+    },
+    {
+      "title": "The Past, Present, and Future of Scrollytelling, Bill Shander, Nightingale (2020-08-25)",
+      "url": "https://nightingaledvs.com/the-past-present-and-future-of-scrollytelling/",
+      "type": "article",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Read 2026-12-16: says Snow Fall (December 2012) included parallax scrolling effects, among things the author had not seen online before.",
+        "es": "Leído el 2026-12-16: dice que Snow Fall (diciembre de 2012) incluía efectos de parallax, entre cosas que el autor no había visto antes en la web."
+      }
+    },
+    {
+      "title": "Prinzhorn/skrollr (GitHub)",
+      "url": "https://github.com/Prinzhorn/skrollr",
+      "type": "repo",
+      "license": "MIT",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Creation date 2012-03-18, MIT license and archived status (read-only since 2018-01-24) read on GitHub on 2026-12-16.",
+        "es": "Fecha de creación 2012-03-18, licencia MIT y estado archivado (solo lectura desde el 2018-01-24) leídos en GitHub el 2026-12-16."
       }
     }
   ],

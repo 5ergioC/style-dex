@@ -13,7 +13,6 @@
     ],
     "es": [
       "efecto de distorsión líquida",
-      "mapa de desplazamiento",
       "ondulación de imagen"
     ]
   },
@@ -43,22 +42,20 @@
     "en": [
       "Liquid ripples or waves following the pointer",
       "Displacement-map transitions between images",
-      "Images that stretch or skew with scroll speed",
-      "Subtle chromatic split at the distortion edges"
+      "Images that stretch or skew with scroll speed"
     ],
     "es": [
       "Ondas líquidas que siguen al puntero",
       "Transiciones entre imágenes con mapa de desplazamiento",
-      "Imágenes que se estiran o se inclinan con la velocidad del scroll",
-      "Una ligera separación cromática en los bordes de la distorsión"
+      "Imágenes que se estiran o se inclinan con la velocidad del scroll"
     ]
   },
   "origin": {
     "era": "Late-2010s agency and portfolio sites",
     "year_start": 2017,
     "notes": {
-      "en": "year_start 2017 is an evidence floor: codrops/LiquidDistortion ('liquid distortion effects in WebGL powered by PixiJS and GSAP', no license per the GitHub API) was created 2017-10-10 (census). Awwwards documents the effect in production as an 'element' of the 14islands agency site, tagged ripple, distortion and WebGL (read 2026-11-06); the live 14islands site loaded but its WebGL did not draw in the browser used. React Bits has Ripple Distortion and Grid Distortion components (reference only). Spanish name and aliases are drafts.",
-      "es": "year_start 2017 es un mínimo con evidencia: codrops/LiquidDistortion ('liquid distortion effects in WebGL powered by PixiJS and GSAP', sin licencia según la API de GitHub) se creó el 2017-10-10 (censo). Awwwards documenta el efecto en producción como 'elemento' del sitio de la agencia 14islands, etiquetado ripple, distortion y WebGL (leído el 2026-11-06); el sitio de 14islands cargó, pero su WebGL no se dibujó en el navegador usado. React Bits tiene los componentes Ripple Distortion y Grid Distortion (solo como referencia). El nombre y los alias en español son borradores."
+      "en": "The Codrops repository LiquidDistortion, described as a slideshow with liquid distortion effects in WebGL powered by PixiJS and GSAP, was created on 2017-10-10 (LiquidDistortion repository); that is an early dated example, not proof of when the effect began. Awwwards lists a hover interaction from version 4 of the 14islands agency site, tagged ripple, distortion and WebGL (Awwwards); the live site no longer shows signs of it in its page source. React Bits offers a Ripple Distortion component that it describes as pointer-driven water displacement that warps content (React Bits).",
+      "es": "El repositorio LiquidDistortion de Codrops, descrito como una presentación con efectos de distorsión líquida en WebGL con PixiJS y GSAP, se creó el 2017-10-10 (repositorio de LiquidDistortion); es un ejemplo temprano con fecha, no prueba de cuándo empezó el efecto. Awwwards recoge una interacción hover de la versión 4 del sitio de la agencia 14islands, etiquetada ripple, distortion y WebGL (Awwwards); el sitio actual ya no muestra señales de ella en su código. React Bits ofrece un componente Ripple Distortion que describe como desplazamiento de agua guiado por el puntero que deforma el contenido (React Bits)."
     }
   },
   "use_when": {
@@ -163,22 +160,22 @@
       "url": "https://tympanus.net/Development/LiquidDistortion/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a dark full-screen slide with an image and navigation dots; the liquid distortion responds to the pointer, which a still screenshot does not show. A demo; the code has no license per the GitHub API.",
-        "es": "Abierto el 2026-11-06: una diapositiva oscura a pantalla completa con una imagen y puntos de navegación; la distorsión líquida responde al puntero, cosa que una captura fija no muestra. Es una demo; el código no tiene licencia según la API de GitHub."
+        "en": "Demo, not production. Opened 2026-12-16: titled 'Liquid Distortion Effects' with Demo 1 to Demo 5 to switch between; the distortion responds to the pointer, which was not tested. The code has no license per the GitHub API (read 2026-11-06). A WebGL canvas built with PixiJS and TweenMax was present in the browser; the transition itself was not captured.",
+        "es": "Demo, no producción. Abierto el 2026-12-16: titulado 'Liquid Distortion Effects', con Demo 1 a Demo 5 para cambiar entre ellas; la distorsión responde al puntero, lo que no se probó. El código no tiene licencia según la API de GitHub (leído el 2026-11-06). En el navegador había un canvas WebGL hecho con PixiJS y TweenMax; no se capturó la transición en sí."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Hover interaction from 14islands V4, Awwwards element",
       "url": "https://www.awwwards.com/inspiration/hover-interaction-14islands-v4",
       "type": "article",
       "note": {
-        "en": "Read 2026-11-06: Awwwards element page with videos of the 14islands agency site's service thumbnails rippling under the pointer, tagged ripple, distortion and WebGL.",
-        "es": "Leído el 2026-11-06: página de elemento de Awwwards con vídeos de las miniaturas de servicios del sitio de la agencia 14islands ondulando bajo el puntero, etiquetada ripple, distortion y WebGL."
+        "en": "Awwwards element page for the 14islands agency site (production), not the site itself. Read 2026-12-16: tagged ripple, distortion and WebGL, with videos of the service thumbnails; the videos were not watched. The live 14islands.com loads but its page source shows no sign of the effect, so it was not confirmed on the live site.",
+        "es": "Página de elemento de Awwwards del sitio de la agencia 14islands (producción), no el sitio en sí. Leída el 2026-12-16: etiquetada ripple, distortion y WebGL, con vídeos de las miniaturas de servicios; no se vieron los vídeos. 14islands.com carga, pero el código de su página no muestra señales del efecto, así que no se confirmó en el sitio real."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -193,7 +190,7 @@
       "title": "codrops/LiquidDistortion (GitHub)",
       "url": "https://github.com/codrops/LiquidDistortion",
       "type": "repo",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Hover interaction from 14islands V4, Awwwards",
@@ -205,7 +202,7 @@
       "title": "Ripple Distortion, React Bits",
       "url": "https://reactbits.dev/animations/ripple-distortion",
       "type": "docs",
-      "accessed_at": "2026-11-06",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Description read 2026-11-06: pointer-driven water displacement that warps content.",
         "es": "Descripción leída el 2026-11-06: desplazamiento de agua guiado por el puntero que deforma el contenido."

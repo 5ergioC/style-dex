@@ -215,7 +215,7 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
+        "en": "Returns HTTP 403 to automated checks.",
         "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
       }
     },

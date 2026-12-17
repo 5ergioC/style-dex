@@ -8,7 +8,6 @@
     "en": [
       "Fluent",
       "Fluent 2",
-      "Fluent UI",
       "Project Neon (codename)",
       "Microsoft Fluent Design System"
     ],
@@ -35,8 +34,8 @@
     "futuristic"
   ],
   "summary": {
-    "en": "Microsoft's successor to Metro, built on light, depth, motion, material and scale: a quiet flat base with translucent, blurred Acrylic and wallpaper-tinted Mica surfaces, soft shadows, rounded corners and reveal-style highlights. Fluent 2 extends it across Windows, web, iOS and Android.",
-    "es": "El sucesor de Metro de Microsoft, basado en luz, profundidad, movimiento, material y escala: una base plana y tranquila con superficies Acrylic translúcidas y desenfocadas y Mica teñida por el fondo de escritorio, sombras suaves, esquinas redondeadas y resaltados de luz. Fluent 2 lo extiende a Windows, web, iOS y Android."
+    "en": "Microsoft's successor to Metro, built on light, depth, motion, material and scale: a quiet flat base with translucent, blurred Acrylic and wallpaper-tinted Mica surfaces, soft shadows, rounded corners and reveal-style highlights.",
+    "es": "El sucesor de Metro de Microsoft, basado en luz, profundidad, movimiento, material y escala: una base plana y tranquila con superficies Acrylic translúcidas y desenfocadas y Mica teñida por el fondo de escritorio, sombras suaves, esquinas redondeadas y resaltados de luz."
   },
   "traits": {
     "en": [
@@ -49,18 +48,18 @@
     "es": [
       "Acrylic: material translúcido y desenfocado con un ligero ruido",
       "Mica: material opaco teñido por el fondo de escritorio",
-      "Sombras suaves en capas y radios de esquina de 4 a 8px",
+      "Sombras suaves en capas y radios de esquina de 4 a 8 px",
       "Tipografía Segoe UI Variable",
       "Grises neutros y tranquilos con un solo color de acento"
     ]
   },
   "origin": {
-    "era": "Microsoft, 2017 (Windows 10), succeeding Metro; Fluent 2 cross-platform",
+    "era": "Microsoft, 2017 (Windows 10), succeeding Metro",
     "place": "Microsoft",
     "year_start": 2017,
     "notes": {
-      "en": "Wikipedia: developed in 2017, codename 'Project Neon', a revamp of Microsoft Design Language 2 (Metro). Microsoft Learn: Fluent 'incorporates light, depth, motion, material, and scale'; Acrylic is 'a type of Brush that creates a translucent texture'; Mica is 'an opaque, dynamic material that incorporates theme and desktop wallpaper'. Acrylic is Microsoft's form of frosted glass (see glassmorphism) and its noise overlaps grain-noise-texture. The microsoft/fluentui repository dates from 2016-06-06 (GitHub API), before the 2017 name. Spanish keeps the product name, so name.es equals the English name on purpose (proper name); Spanish aliases are drafts.",
-      "es": "Wikipedia: desarrollado en 2017, nombre en clave 'Project Neon', una renovación de Microsoft Design Language 2 (Metro). Microsoft Learn: Fluent incorpora luz, profundidad, movimiento, material y escala; Acrylic es un tipo de pincel que crea una textura translúcida; Mica es un material opaco y dinámico que incorpora el tema y el fondo de escritorio. Acrylic es la versión de Microsoft del vidrio esmerilado (ver glassmorphism) y su ruido se solapa con grain-noise-texture. El repositorio microsoft/fluentui data del 2016-06-06 (API de GitHub), antes del nombre de 2017. En español se mantiene el nombre del producto, así que name.es coincide a propósito con el inglés (nombre propio); los alias en español son borradores."
+      "en": "Wikipedia says Fluent Design System, codenamed 'Project Neon', is a design language developed by Microsoft in 2017 as a revamp of Microsoft Design Language 2 (Metro), based on light, depth, motion, material and scale. Microsoft Learn describes Acrylic as a type of brush that creates a translucent texture and Mica as an opaque, dynamic material that incorporates theme and desktop wallpaper. Microsoft Learn says Acrylic is built from translucency, blur and noise. The Spanish name is the product name, kept in English on purpose; the Spanish aliases are drafts.",
+      "es": "Wikipedia dice que Fluent Design System, con nombre en clave 'Project Neon', es un lenguaje de diseño desarrollado por Microsoft en 2017 como renovación de Microsoft Design Language 2 (Metro), basado en luz, profundidad, movimiento, material y escala. Microsoft Learn describe Acrylic como un tipo de pincel que crea una textura translúcida y Mica como un material opaco y dinámico que incorpora el tema y el fondo de escritorio. Microsoft Learn dice que Acrylic se construye con translucidez, desenfoque y ruido. El nombre en español es el nombre del producto, mantenido en inglés a propósito; los alias en español son borradores."
     }
   },
   "use_when": {
@@ -165,11 +164,11 @@
       "url": "https://fluent2.microsoft.design/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: Microsoft's Fluent 2 site, with a neutral side navigation, rounded white cards and translucent, glassy 3D hero shapes. Official documentation.",
-        "es": "Abierto el 2026-11-05: el sitio de Fluent 2 de Microsoft, con navegación lateral neutra, tarjetas blancas redondeadas y formas 3D translúcidas y vidriosas en el hero. Documentación oficial."
+        "en": "Microsoft's Fluent 2 site: a quiet neutral side navigation, a large 'Fluent 2' headline with a translucent, glassy 3D shape in the hero, and soft rounded white cards for Design and Develop. Official documentation, not a third-party product.",
+        "es": "El sitio de Fluent 2 de Microsoft: navegación lateral neutra y tranquila, un titular grande 'Fluent 2' con una forma 3D translúcida y vidriosa en el hero, y tarjetas blancas suaves y redondeadas para Design y Develop. Documentación oficial, no un producto de terceros."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [

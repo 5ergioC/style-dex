@@ -7,11 +7,9 @@
   "aliases": {
     "en": [
       "card UI",
-      "cards",
       "card grid"
     ],
     "es": [
-      "tarjetas",
       "interfaz de tarjetas",
       "retícula de tarjetas"
     ]
@@ -46,16 +44,16 @@
     "es": [
       "Contenedores repetidos con la misma estructura interna",
       "Esquinas redondeadas y un borde, sombra o relleno tonal para separar las tarjetas",
-      "Medio arriba, texto y acciones debajo",
+      "Imagen o vídeo arriba, texto y acciones debajo",
       "A menudo toda la tarjeta funciona como un único enlace",
       "La retícula pasa de una a varias columnas"
     ]
   },
   "origin": {
-    "era": "2010s tablet and mobile era; popularised by Material Design",
+    "era": "2010s tablet and mobile era; adopted by Material Design and others",
     "notes": {
-      "en": "Nielsen Norman Group (Page Laubheimer, 2016) defines a card as 'a container for a few short, related pieces of information', traces the idea to 1990s hypertext 'deck of cards' models and its return with the iPad, and ties it to flat design 2.0 and Material Design. No precise year is given, so year_start is empty. Spanish: MDN es titles its cookbook page 'Tarjeta' and its common-layouts page uses 'tarjetas' (sourced); the full name 'Diseño de tarjetas' is a draft.",
-      "es": "Nielsen Norman Group (Page Laubheimer, 2016) define la tarjeta como un contenedor de unas pocas piezas de información breves y relacionadas, remonta la idea a los modelos de hipertexto de 'baraja de cartas' de los años noventa y a su regreso con el iPad, y la vincula al flat design 2.0 y a Material Design. No da un año preciso, así que year_start queda vacío. Español: MDN en español titula su página de recetas 'Tarjeta' y su página de diseños comunes usa 'tarjetas' (con fuente); el nombre completo 'Diseño de tarjetas' es un borrador."
+      "en": "Nielsen Norman Group (Page Laubheimer, 2016) defines a card as a container for a few short, related pieces of information: roughly playing-card sized, a linked preview of one concept. It traces the idea to the 1990s hypertext \"deck of cards\" model, which came back with the iPad, and associates cards with flat design 2.0, which restored some depth such as drop shadows to show that an element is clickable. It says companies such as Google (Material Design) and Twitter adopted cards, without claiming they invented the pattern. MDN's Spanish cookbook calls its recipe \"Tarjeta\".",
+      "es": "Nielsen Norman Group (Page Laubheimer, 2016) define la tarjeta como un contenedor de unas pocas piezas de información breves y relacionadas: más o menos del tamaño de un naipe, una vista previa enlazada de un solo concepto. Remonta la idea al modelo de hipertexto de \"baraja de cartas\" de los años noventa, que volvió con el iPad, y asocia las tarjetas con el flat design 2.0, que devolvió algo de profundidad, como las sombras, para indicar que un elemento se puede pulsar. Dice que empresas como Google (Material Design) y Twitter adoptaron las tarjetas, sin afirmar que inventaran el patrón. En su recetario en español, MDN titula su receta \"Tarjeta\"."
     }
   },
   "use_when": {
@@ -152,22 +150,33 @@
       "url": "https://m3.material.io/components/cards/overview",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: Google's component documentation, with card examples (elevated, filled, outlined) in its hero illustration. Documentation, not a production product.",
-        "es": "Abierto el 2026-11-05: documentación de componentes de Google, con ejemplos de tarjeta (elevada, rellena, con contorno) en la ilustración de cabecera. Es documentación, no un producto en producción."
+        "en": "Reopened 2026-12-16: still loads, titled 'Cards – Material Design 3'. Content as read on 2026-11-05: Google's component documentation with card examples (elevated, filled, outlined) in its hero illustration. Documentation, not a production product.",
+        "es": "Reabierto el 2026-12-16: sigue cargando, con el título 'Cards – Material Design 3'. Contenido según la lectura del 2026-11-05: documentación de componentes de Google con ejemplos de tarjeta (elevada, rellena, con contorno) en la ilustración de cabecera. Es documentación, no un producto en producción."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Card, MDN CSS layout cookbook",
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
       "type": "article",
       "note": {
-        "en": "Read 2026-11-06: reference recipe for a group of equal-height cards with heading, image, content and an optional footer, with an editable live example.",
-        "es": "Leído el 2026-11-06: receta de referencia para un grupo de tarjetas de igual altura con titular, imagen, contenido y pie opcional, con un ejemplo en vivo editable."
+        "en": "Reopened 2026-12-16: still loads. Content as read on 2026-11-06: reference recipe for a group of equal-height cards with heading, image, content and an optional footer, with an editable live example.",
+        "es": "Reabierto el 2026-12-16: sigue cargando. Contenido según la lectura del 2026-11-06: receta de referencia para un grupo de tarjetas de igual altura con titular, imagen, contenido y pie opcional, con un ejemplo en vivo editable."
       },
       "license": "CC-BY-SA-2.5",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "DEV Community (developer blog platform)",
+      "url": "https://dev.to/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16 at 1440 px: the home feed is a column of white cards with 8 px rounded corners and a 1 px hairline ring instead of a heavy shadow; each card is a self-contained post preview.",
+        "es": "Abierto el 2026-12-16 a 1440 px: el feed de inicio es una columna de tarjetas blancas con esquinas redondeadas de 8 px y un fino contorno de 1 px en lugar de una sombra marcada; cada tarjeta es una vista previa independiente de una publicación."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -182,7 +191,7 @@
       "title": "Cards: UI-Component Definition, Page Laubheimer, Nielsen Norman Group (2016-11-06)",
       "url": "https://www.nngroup.com/articles/cards-component/",
       "type": "article",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Tarjeta, MDN (es)",

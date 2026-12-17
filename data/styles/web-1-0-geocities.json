@@ -9,13 +9,11 @@
       "Web 1.0 aesthetic",
       "90s web",
       "old web",
-      "GeoCities look",
-      "Webcore"
+      "GeoCities look"
     ],
     "es": [
       "web de los 90",
-      "estilo GeoCities",
-      "webcore"
+      "estilo GeoCities"
     ]
   },
   "kinds": [
@@ -51,16 +49,16 @@
       "Imágenes de fondo en mosaico (estrellas, nubes, texturas)",
       "GIF animados, texto que parpadea o se desplaza",
       "Maquetación con tablas, contenido centrado, líneas horizontales",
-      "Fuentes por defecto del navegador y enlaces azules y morados",
+      "Fuentes predeterminadas del navegador y enlaces azules y morados",
       "Insignias, contadores, anillos web (webrings) y enlaces al libro de visitas"
     ]
   },
   "origin": {
-    "era": "Mid-1990s to 2000s personal homepages; revival as webcore and the indie web",
+    "era": "Mid-1990s to 2000s personal homepages; related revivals include webcore and the indie web",
     "year_start": 1994,
     "notes": {
-      "en": "No originator source names the style; it is a retrospective label, so the canonical name is a proposal. year_start 1994 is tied to GeoCities, which launched in November 1994 and closed in October 2009 (Wikipedia). Space Jam's 1996 site is an original that is still online. Webcore is folded in as the revival form (Aesthetics Wiki, weak source); indie-web-revival stays a separate community movement. Spanish name and aliases are drafts.",
-      "es": "Ninguna fuente de origen nombra el estilo; es una etiqueta retrospectiva, así que el nombre canónico es una propuesta. year_start 1994 va ligado a GeoCities, que abrió en noviembre de 1994 y cerró en octubre de 2009 (Wikipedia). El sitio de Space Jam de 1996 es un original que sigue en línea. Webcore se integra como la forma de recuperación del estilo (Aesthetics Wiki, fuente débil); indie-web-revival sigue siendo un movimiento comunitario aparte. El nombre y los alias en español son borradores."
+      "en": "None of the listed sources names an originator of the style; it is a retrospective label, so the canonical name is a proposal. year_start 1994 is tied to GeoCities, which Wikipedia says started in November 1994 and has been inactive since 26 October 2009. Space Jam's 1996 site is an original that is still online. Webcore, a late-2010s and 2020s aesthetic that remixes Old Web material through a surreal, distorted filter (Aesthetics Wiki, a weak source), is a related revival, not the same style; the indie web revival is a separate community movement.",
+      "es": "Ninguna de las fuentes citadas nombra a un creador del estilo; es una etiqueta retrospectiva, así que el nombre canónico es una propuesta. year_start 1994 va ligado a GeoCities, que según Wikipedia empezó en noviembre de 1994 y está inactivo desde el 26 de octubre de 2009. El sitio de Space Jam de 1996 es un original que sigue en línea. El webcore, una estética de finales de los 2010 y de los 2020 que reelabora material de la web antigua con un filtro surrealista y distorsionado (Aesthetics Wiki, fuente débil), es un resurgimiento relacionado, no el mismo estilo; el resurgir de la web independiente es un movimiento comunitario aparte."
     }
   },
   "use_when": {
@@ -160,22 +158,33 @@
       "url": "https://www.spacejam.com/1996/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: the original 1996 site, still live, with a tiled starfield background and planet-shaped GIF navigation around the logo.",
-        "es": "Abierto el 2026-11-05: el sitio original de 1996, todavía en línea, con fondo de estrellas en mosaico y navegación de GIF con forma de planetas alrededor del logotipo."
+        "en": "Still live: the original 1996 site, with a tiled starfield background, planet-shaped GIF navigation around the logo and small red footer links. Original 1990s production site. A studio promotional site rather than a personal homepage.",
+        "es": "Sigue en línea: el sitio original de 1996, con fondo de estrellas en mosaico, navegación de GIF con forma de planetas alrededor del logotipo y pequeños enlaces rojos en el pie. Sitio original de producción de los años noventa. Es un sitio promocional de un estudio, no una página personal."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "The Geocities Gallery (Restorativland)",
       "url": "https://geocities.restorativland.org/",
       "type": "site",
       "note": {
-        "en": "Read 2026-11-06: restored visual gallery of archived GeoCities sites sorted by neighbourhood, with a content note and a changelog starting in 2019.",
-        "es": "Leído el 2026-11-06: galería visual restaurada de sitios de GeoCities archivados, ordenada por barrios, con un aviso de contenido y un registro de cambios que empieza en 2019."
+        "en": "Restored gallery of archived GeoCities sites sorted by neighbourhood, with a content note and a changelog that starts in January 2019 (initial release). The index page itself is plain: centred default serif text on black, blue links and small thumbnails. It is a gallery of an archive, not an original site.",
+        "es": "Galería restaurada de sitios de GeoCities archivados, ordenada por barrios, con un aviso de contenido y un registro de cambios que empieza en enero de 2019 (versión inicial). La página índice es sencilla: texto centrado en serif por defecto sobre fondo negro, enlaces azules y miniaturas pequeñas. Es una galería de un archivo, no un sitio original."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Cameron's World",
+      "url": "https://www.cameronsworld.net/",
+      "type": "site",
+      "note": {
+        "en": "A web collage of text and images from archived GeoCities pages (1994 to 2009), made by Cameron Askin with graphics and text taken from GeoCities archives. The page opens on a black starfield covered in animated planet, ufo and sparkle GIFs, with a decorative divider and scrolling pages of archived homepage material. It is a tribute built from archived material; its disclaimer says the images are not owned by the site, and some of the archived text is jokey.",
+        "es": "Un collage web de texto e imágenes de páginas de GeoCities archivadas (1994 a 2009), hecho por Cameron Askin con gráficos y textos de archivos de GeoCities. La página abre sobre un campo de estrellas negro cubierto de GIF animados de planetas, ovnis y destellos, con una cenefa decorativa y páginas desplazables de material de páginas personales archivadas. Es un homenaje construido con material archivado; su aviso legal dice que las imágenes no son del sitio, y parte del texto archivado es burlón."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -205,15 +214,15 @@
       "type": "other",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Weak source; only used for the webcore revival alias.",
-        "es": "Fuente débil; solo se usa para el alias webcore."
+        "en": "Weak source; only used to describe webcore as a related aesthetic.",
+        "es": "Fuente débil; solo se usa para describir el webcore como estética relacionada."
       }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Written for StyleDex from the sources listed on this page."
+    "note": "Written for StyleDex from the sources listed on this page. The visual traits in the summary are descriptive and observed from the listed examples; none of the listed sources states them."
   },
   "status": "draft"
 }

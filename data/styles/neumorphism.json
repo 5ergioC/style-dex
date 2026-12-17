@@ -54,8 +54,8 @@
     "era": "Dribbble and Instagram UI trend, late 2019",
     "year_start": 2019,
     "notes": {
-      "en": "Michał Malewicz's 'Neumorphism in user interfaces' (UX Collective, 2019-12-17) says a commenter, Jason Kelley, called the 'New skeuomorphism' trend 'Neuomorphism' and that he dropped the 'o'. Wikipedia spells the name 'Jason Kelly' and traces many of the ideas to a Dribbble banking-app shot by Alexander Plyuto (not opened). NN/g says it never became mainstream because of low contrast and unclear clickability. 2026 trend reports (Figma, DesignRush) list it again as a revival; Fireart uses 'Soft UI (or Neumorphism)' as a synonym. 'Neomorphism' appears in no opened source. Spanish 'neumorfismo' is sourced (KeepCoding, es.wikipedia).",
-      "es": "'Neumorphism in user interfaces' de Michał Malewicz (UX Collective, 2019-12-17) dice que un comentarista, Jason Kelley, llamó 'Neuomorphism' a la tendencia 'New skeuomorphism' y que él quitó la 'o'. Wikipedia escribe el nombre 'Jason Kelly' y atribuye muchas de las ideas a un shot de Dribbble de una app bancaria de Alexander Plyuto (no abierto). NN/g dice que nunca llegó a ser mayoritario por el bajo contraste y la clicabilidad poco clara. Los informes de tendencias de 2026 (Figma, DesignRush) lo vuelven a listar como resurgimiento; Fireart usa 'Soft UI (or Neumorphism)' como sinónimo. 'Neomorphism' no aparece en ninguna fuente abierta. 'Neumorfismo' en español tiene fuente (KeepCoding, es.wikipedia)."
+      "en": "Michał Malewicz's 'Neumorphism in user interfaces' (UX Collective, 17 December 2019) says a commenter, Jason Kelley, called the 'New skeuomorphism' trend 'Neuomorphism', and that he dropped the 'o' to arrive at the name. Wikipedia spells the commenter 'Jason Kelly', says he coined the term in 2019, and credits many of the style's ideas to a banking-app mockup by Alexander Plyuto posted on Dribbble. Nielsen Norman Group (2024) says it never became mainstream because of low contrast and unclear clickability. Figma's and DesignRush's 2026 trend reports list it again, while Fireart uses 'Soft UI (or Neumorphism)' as a synonym and says tactile brutalism is replacing it. The Spanish spelling 'neumorfismo' appears in KeepCoding and es.wikipedia.",
+      "es": "'Neumorphism in user interfaces' de Michał Malewicz (UX Collective, 17 de diciembre de 2019) cuenta que un comentarista, Jason Kelley, llamó 'Neuomorphism' a la tendencia 'New skeuomorphism' y que él quitó la 'o' para llegar al nombre. Wikipedia escribe el nombre 'Jason Kelly', dice que acuñó el término en 2019 y atribuye muchas de las ideas del estilo a una maqueta de una app bancaria de Alexander Plyuto publicada en Dribbble. Nielsen Norman Group (2024) dice que nunca llegó a ser mayoritario por su bajo contraste y su clicabilidad poco clara. Los informes de tendencias de 2026 de Figma y DesignRush lo vuelven a incluir, mientras que Fireart usa 'Soft UI (or Neumorphism)' como sinónimo y dice que el brutalismo táctil lo está sustituyendo. La grafía 'neumorfismo' aparece en KeepCoding y en es.wikipedia."
     }
   },
   "use_when": {
@@ -184,22 +184,22 @@
       "url": "https://demo.themesberg.com/neumorphism-ui/",
       "type": "site",
       "note": {
-        "en": "Live UI kit: the whole page shares one pale grey-blue, and the logo tile, nav buttons and Download button are raised with paired light and dark shadows. Source repo is MIT. Re-checked 2026-11-04 in a browser (curl got 429, rate limiting): 92 elements use paired shadows (rgb(184,185,190) 6px 6px 12px and #fff -6px -6px 12px) on a #E6E7EE page.",
-        "es": "Kit de UI en vivo: toda la página comparte un gris azulado pálido, y el mosaico del logo, los botones de navegación y el botón Download se elevan con pares de sombras claras y oscuras. El repositorio es MIT. Revisado de nuevo el 2026-11-04 en un navegador (curl recibió 429, límite de peticiones): 92 elementos usan sombras en pareja (rgb(184,185,190) 6px 6px 12px y #fff -6px -6px 12px) sobre una página #E6E7EE."
+        "en": "Catalog demo, not a production site. Demo page of an MIT-licensed UI kit: the whole page is one pale grey-blue, and the logo tile, Docs button and Download button are raised with soft paired light and dark shadows. A script-based request got HTTP 429 (rate limiting); it opened normally in a browser.",
+        "es": "Demo de catálogo, no un sitio en producción. Página de demostración de un kit de UI con licencia MIT: toda la página es de un gris azulado pálido, y el mosaico del logo y los botones Docs y Download se elevan con sombras suaves en pareja, clara y oscura. Una petición por script recibió HTTP 429 (límite de peticiones); en un navegador abrió con normalidad."
       },
       "license": "MIT",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Neumorphism.io CSS shadow generator (Adam Giebl)",
       "url": "https://neumorphism.io/",
       "type": "site",
       "note": {
-        "en": "A soft square extruded from a grey page, with sliders for size, distance, intensity and blur and four shape presets; the control panel is neumorphic too. Source repo is BSD-3-Clause.",
-        "es": "Un cuadrado suave extruido de una página gris, con controles de tamaño, distancia, intensidad y desenfoque y cuatro formas predefinidas; el panel de control también es neumórfico. El repositorio es BSD-3-Clause."
+        "en": "Catalog demo, not a production site. A soft square extruded from a light grey page, with sliders for size, radius, distance, intensity and blur and four shape presets; the control panel is neumorphic too. Source repo is BSD-3-Clause.",
+        "es": "Demo de catálogo, no un sitio en producción. Un cuadrado suave extruido de una página gris clara, con controles de tamaño, radio, distancia, intensidad y desenfoque y cuatro formas predefinidas; el panel de control también es neumórfico. El repositorio es BSD-3-Clause."
       },
       "license": "BSD-3-Clause",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [

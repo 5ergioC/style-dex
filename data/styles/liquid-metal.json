@@ -12,8 +12,9 @@
       "molten chrome"
     ],
     "es": [
-      "cromo líquido",
-      "efecto cromo"
+      "cromado líquido",
+      "efecto cromado",
+      "cromo líquido"
     ]
   },
   "kinds": [
@@ -58,8 +59,8 @@
   "origin": {
     "era": "Mid-2020s WebGL shader effects",
     "notes": {
-      "en": "Evidence comes from shader libraries, not from a dated origin. Paper's liquid-logo repo ('Turn your logo into liquid metal with Paper Shaders') was created 2025-02-18 per the census; Paper Shaders ships a LiquidMetal filter; React Bits ships a 'Liquid Chrome' background. These are two independent producers, which meets the 'more than one' bar the census flagged. The older chrome look of the Y2K aesthetic is a likely visual ancestor, but no opened source makes that link, so derived_from stays empty. year_start omitted. Spanish name unsourced (draft). year_start left empty (checked 2026-11-04): Paper Shaders' liquid metal page has no date; no opened source dates the start of the style or names a coiner.",
-      "es": "La evidencia viene de bibliotecas de shaders, no de un origen fechado. El repositorio liquid-logo de Paper ('Turn your logo into liquid metal with Paper Shaders') se creó el 2025-02-18 según el censo; Paper Shaders incluye un filtro LiquidMetal; React Bits incluye un fondo 'Liquid Chrome'. Son dos productores independientes, lo que cumple el umbral de 'más de uno' que señaló el censo. El aspecto cromado más antiguo de la estética Y2K es un probable antecesor visual, pero ninguna fuente abierta establece ese vínculo, así que derived_from queda vacío. Se omite year_start. Nombre en español sin fuente (borrador). year_start vacío (revisado 2026-11-04): la página de metal líquido de Paper Shaders no tiene fecha; ninguna fuente abierta fecha el inicio del estilo ni nombra a quien lo acuñó."
+      "en": "No opened source dates the start of the look or names who coined it, so year_start is left out. The evidence is from shader libraries: Paper's liquid-logo repository ('Turn your logo into liquid metal with Paper Shaders') was created on 2025-02-18 (liquid-logo repository), Paper Shaders ships a LiquidMetal component with colour, contour, distortion and red and blue shift settings (Paper Shaders), and React Bits ships a Liquid Chrome background (React Bits). They are two independent producers. The older chrome look of Y2K design may be a visual ancestor, but no source here makes that link.",
+      "es": "Ninguna fuente abierta fecha el inicio de este aspecto ni nombra a quien lo acuñó, por eso se omite year_start. La evidencia viene de bibliotecas de shaders: el repositorio liquid-logo de Paper ('Turn your logo into liquid metal with Paper Shaders') se creó el 2025-02-18 (repositorio de liquid-logo), Paper Shaders incluye un componente LiquidMetal con ajustes de color, contorno, distorsión y desplazamiento rojo y azul (Paper Shaders), y React Bits incluye un fondo Liquid Chrome (React Bits). Son dos productores independientes. El aspecto cromado más antiguo del diseño Y2K podría ser un antecesor visual, pero ninguna fuente de aquí establece ese vínculo."
     }
   },
   "use_when": {
@@ -145,7 +146,7 @@
       "Hay un fallback estático con degradado enmascarado para cuando no hay WebGL",
       "prefers-reduced-motion congela el efecto",
       "El render se detiene fuera de pantalla",
-      "Licencia de la librería revisada (Paper Shaders Apache-2.0; la demo liquid-logo es PolyForm Shield)"
+      "Licencia de la biblioteca revisada (Paper Shaders Apache-2.0; la demo liquid-logo es PolyForm Shield)"
     ]
   },
   "tech": {
@@ -185,22 +186,33 @@
       "url": "https://shaders.paper.design/liquid-metal",
       "type": "site",
       "note": {
-        "en": "Live demo: a diamond shape on light grey rendered as flowing chrome with red and blue edge fringes, with sliders and an 'Upload image' option for logos. Library demo rather than a production site. liquid.paper.design now redirects to a Paper app playground.",
-        "es": "Demo en vivo: un rombo sobre gris claro renderizado como cromo fluido con flecos rojos y azules en los bordes, con controles deslizantes y una opción 'Upload image' para logos. Demo de biblioteca, no un sitio en producción. liquid.paper.design ahora redirige a un playground de la app Paper."
+        "en": "Library demo, not production. Opened 2026-12-16: a LiquidMetal component (@paper-design/shaders-react) with props for back and tint colours, contour, distortion, red and blue shift and a diamond shape or an uploaded logo as mask. Rendered with a grey backdrop and a chrome diamond; presets Default, Noir, Backdrop and Stripes. The motion was not watched.",
+        "es": "Demo de biblioteca, no producción. Abierto el 2026-12-16: un componente LiquidMetal (@paper-design/shaders-react) con propiedades de colores de fondo y tinte, contorno, distorsión, desplazamiento rojo y azul y un rombo o un logo subido como máscara. Se dibujó con un fondo gris y un rombo cromado; con los ajustes Default, Noir, Backdrop y Stripes. No se vio el movimiento."
       },
       "license": "Apache-2.0",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Liquid Chrome background (React Bits)",
       "url": "https://reactbits.dev/backgrounds/liquid-chrome",
       "type": "site",
       "note": {
-        "en": "Component demo from a second, independent producer: full-background grey chrome ribbons on dark that swirl and ripple under the cursor. Library demo rather than a production site.",
-        "es": "Demo de componente de un segundo productor independiente: cintas de cromo gris a fondo completo sobre oscuro que giran y ondulan bajo el cursor. Demo de biblioteca, no un sitio en producción."
+        "en": "Library demo from a second, independent producer, not production. Opened 2026-12-16: described as soft ribbons of liquid chrome that swirl through a dark pool, ripple under the cursor and catch the light. The animation was not viewed.",
+        "es": "Demo de biblioteca de un segundo productor independiente, no producción. Abierto el 2026-12-16: descrito como suaves cintas de cromo líquido que giran en una piscina oscura, ondulan bajo el cursor y atrapan la luz. No se vio la animación."
       },
       "license": "MIT + Commons Clause 1.0",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "ThreeUI, Liquid Metal Button: Sign up Pill",
+      "url": "https://threeui.com/buttons/liquid-metal-button/pill",
+      "type": "site",
+      "note": {
+        "en": "Catalog demo, not a production site. Opened 2026-12-16: a component page for a liquid-metal button on raw WebGL 2 with spectral field, bloom, pointer well and press ripple. In the browser pane its preview area was dark and the effect was not visible, so the style was not confirmed. Source is MIT per its GitHub repository; no code copied.",
+        "es": "Demo de catálogo, no un sitio en producción. Abierto el 2026-12-16: una página de componente de un botón de metal líquido en WebGL 2 puro con campo espectral, bloom, pozo del puntero y onda al pulsar. En el panel del navegador su zona de vista previa estaba oscura y el efecto no se veía, así que el estilo no se confirmó. El código es MIT según su repositorio de GitHub; no se copió código."
+      },
+      "license": "MIT",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -217,7 +229,7 @@
       "url": "https://shaders.paper.design/liquid-metal",
       "type": "docs",
       "license": "Apache-2.0",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "paper-design/shaders (GitHub)",
@@ -231,7 +243,7 @@
       "url": "https://github.com/paper-design/liquid-logo",
       "type": "repo",
       "license": "PolyForm-Shield-1.0.0",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "LICENSE file reads 'PolyForm Shield License 1.0.0' (the GitHub API reports NOASSERTION). Linked only; no code reused.",
         "es": "El archivo LICENSE dice 'PolyForm Shield License 1.0.0' (la API de GitHub reporta NOASSERTION). Solo enlazado; no se reutilizó código."

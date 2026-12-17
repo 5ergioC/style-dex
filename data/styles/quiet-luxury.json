@@ -7,13 +7,10 @@
   "aliases": {
     "en": [
       "stealth wealth",
-      "luxury typography",
-      "understated luxury",
-      "old money aesthetic"
+      "understated luxury"
     ],
     "es": [
       "quiet luxury",
-      "tipografía de lujo",
       "lujo discreto"
     ]
   },
@@ -42,14 +39,14 @@
     "en": [
       "Muted neutrals: ivory, stone, taupe, charcoal, black",
       "Small, widely tracked capitals for navigation and labels",
-      "High-contrast serif (Didot or Bodoni style) or a very fine sans for headings",
+      "High-contrast serif (Bodoni style) or a very fine sans for headings",
       "Large photography with lots of empty space around it",
       "Hairline rules instead of boxes, slow and subtle motion"
     ],
     "es": [
       "Neutros apagados: marfil, piedra, topo, carbón, negro",
       "Mayúsculas pequeñas y muy espaciadas para la navegación y las etiquetas",
-      "Serif de alto contraste (tipo Didot o Bodoni) o una sans muy fina para los titulares",
+      "Serif de alto contraste (tipo Bodoni) o una sans muy fina para los titulares",
       "Fotografía grande con mucho espacio vacío alrededor",
       "Filetes finos en lugar de cajas, movimiento lento y sutil"
     ]
@@ -59,8 +56,8 @@
     "place": "European and American fashion media",
     "year_start": 2023,
     "notes": {
-      "en": "year_start 2023 dates the label, not the practice. Euronews (Saskia O'Donoghue, published 26 June 2023) says the trend, also called 'stealth wealth', grew especially popular in 2023 and cites Google Trends data showing searches for 'quiet luxury' up 614% over the previous year. daisyUI (Quiet Luxury, read 2026-11-06) agrees: understated luxury is much older, the label surged in 2023 and then moved into branding and UI. Vogue, cited by daisyUI, was not opened. This entry absorbs the proposed 'luxury typography' (high-contrast serifs), which is a trait of the style rather than a style of its own. Calling therow.com quiet luxury is my reading; search snippets (Hypebeast 2023, not opened) link the brand to the trend. Spanish 'Lujo silencioso' appears in a Forbes España headline seen only in search results, so it stays a draft.",
-      "es": "year_start 2023 fecha la etiqueta, no la práctica. Euronews (Saskia O'Donoghue, publicado el 26 de junio de 2023) dice que la tendencia, también llamada 'stealth wealth', se volvió especialmente popular en 2023 y cita datos de Google Trends con un aumento del 614% en las búsquedas de 'quiet luxury' respecto al año anterior. daisyUI (Quiet Luxury, leído el 2026-11-06) coincide: el lujo discreto es mucho más antiguo, la etiqueta se disparó en 2023 y luego pasó a la identidad de marca y a las interfaces. No se abrió Vogue, que daisyUI cita. Esta entrada absorbe la propuesta 'luxury typography' (serifs de alto contraste), que es un rasgo del estilo y no un estilo propio. Considerar therow.com un ejemplo de lujo silencioso es lectura mía; fragmentos de búsqueda (Hypebeast 2023, sin abrir) vinculan la marca con la tendencia. 'Lujo silencioso' en español aparece en un titular de Forbes España visto solo en resultados de búsqueda, así que sigue siendo borrador."
+      "en": "The start year 2023 dates the label, not the practice. Euronews (Saskia O'Donoghue, 26 June 2023) calls it 'quiet luxury' or 'stealth wealth': plain, high-quality clothing that mostly only other wealthy people recognise. It says the trend grew especially popular in 2023 and cites Google Trends data showing searches for 'quiet luxury' up 614% over the previous year. daisyUI agrees that understated luxury is much older and that the label surged in 2023 before moving into branding and UI. This entry also covers 'luxury typography' (high-contrast serifs), which is a trait of the style, not a style of its own.",
+      "es": "El año de inicio 2023 fecha la etiqueta, no la práctica. Euronews (Saskia O'Donoghue, 26 de junio de 2023) la llama 'quiet luxury' o 'stealth wealth': ropa sencilla y de alta calidad que casi solo reconocen otros ricos. Dice que la tendencia se volvió especialmente popular en 2023 y cita datos de Google Trends con un aumento del 614 % en las búsquedas de 'quiet luxury' respecto al año anterior. daisyUI coincide en que el lujo discreto es mucho más antiguo y en que la etiqueta se disparó en 2023 antes de pasar a la identidad de marca y a las interfaces. Esta entrada también recoge la 'tipografía de lujo' (serifs de alto contraste), que es un rasgo del estilo y no un estilo propio."
     }
   },
   "use_when": {
@@ -161,22 +158,22 @@
       "url": "https://www.therow.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06 (redirected to a regional store): a black-and-white portrait filling the page, tiny widely spaced navigation, a centred small wordmark and almost no other elements. Calling it quiet luxury is my reading; no source opened labels the site.",
-        "es": "Abierto el 2026-11-06 (redirigió a una tienda regional): un retrato en blanco y negro que llena la página, navegación diminuta y muy espaciada, un logotipo pequeño centrado y casi ningún otro elemento. Considerarlo lujo silencioso es lectura mía; ninguna fuente abierta etiqueta así el sitio."
+        "en": "Opened 2026-12-16 (region-dependent): a full-width black-and-white portrait with a small wordmark and a plain text navigation; a newsletter or cookie dialog overlays the page. Sparse, monochrome and logo-light; no source opened labels the site 'quiet luxury'.",
+        "es": "Abierto el 2026-12-16 (varía según la región): un retrato en blanco y negro a todo ancho, con un logotipo pequeño y navegación de texto sencilla; un diálogo de boletín o de cookies cubre la página. Sobrio, monocromo y con poco logotipo; ninguna fuente consultada etiqueta el sitio como 'quiet luxury'."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
-      "title": "Quiet Luxury UI Design Style, daisyUI trends",
-      "url": "https://trends.daisyui.com/trend/quiet-luxury/",
+      "title": "Brunello Cucinelli (fashion house)",
+      "url": "https://www.brunellocucinelli.com/",
       "type": "site",
       "note": {
-        "en": "Read 2026-11-06: catalog page with the style's signature elements (generous whitespace, muted neutrals, refined serif type, hairlines, restrained motion) and its history. A catalog page, not a production site.",
-        "es": "Leído el 2026-11-06: página de catálogo con los elementos característicos del estilo (mucho espacio en blanco, neutros apagados, serif refinada, filetes finos, movimiento contenido) y su historia. Es una página de catálogo, no un sitio en producción."
+        "en": "Opened 2026-12-16 (redirects to /en/): small centred wordmark and a minimal 'Menu' link over two half-screen panels in muted tones, with a serif headline; a cookie dialog covers part of the page, and the panel content changes between visits. Partial match; no source opened labels the site.",
+        "es": "Abierto el 2026-12-16 (redirige a /en/): un pequeño logotipo centrado y un enlace 'Menu' mínimo sobre dos paneles a media pantalla en tonos apagados, con un titular en serif; un aviso de cookies tapa parte de la página y el contenido de los paneles cambia entre visitas. Coincide en parte; ninguna fuente consultada etiqueta el sitio."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -190,17 +187,17 @@
       "title": "What's behind the 'quiet luxury' trend and how long can it last?, Saskia O'Donoghue, Euronews (2023-06-26)",
       "url": "https://www.euronews.com/2023/06/28/whats-behind-the-quiet-luxury-trend-and-how-long-can-it-last",
       "type": "article",
-      "accessed_at": "2026-11-06",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Source for year_start 2023 and the 614% search increase.",
-        "es": "Fuente de year_start 2023 y del aumento del 614% en las búsquedas."
+        "es": "Fuente de year_start 2023 y del aumento del 614 % en las búsquedas."
       }
     },
     {
       "title": "Quiet Luxury UI Design Style, daisyUI trends",
       "url": "https://trends.daisyui.com/trend/quiet-luxury/",
       "type": "other",
-      "accessed_at": "2026-11-06"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "\"Ceramics Pottery\", photo by Barn Images (StockSnap)",

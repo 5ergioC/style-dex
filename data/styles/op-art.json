@@ -2,16 +2,14 @@
   "slug": "op-art",
   "name": {
     "en": "Op Art",
-    "es": "Op Art"
+    "es": "Op art"
   },
   "aliases": {
     "en": [
-      "Optical art",
-      "op art"
+      "Optical art"
     ],
     "es": [
-      "arte óptico",
-      "op art"
+      "Op Art"
     ]
   },
   "kinds": [
@@ -36,7 +34,7 @@
   ],
   "summary": {
     "en": "Op Art on the web is a hero graphic or background of high-contrast stripes, checks, circles or dots that warp, bulge or seem to vibrate, usually in black and white or two clashing colours, built with CSS gradients, SVG or canvas around otherwise plain content.",
-    "es": "El Op Art en la web es un gráfico de portada o un fondo de rayas, damero, círculos o puntos de alto contraste que se curvan, se abomban o parecen vibrar, casi siempre en blanco y negro o en dos colores enfrentados, hecho con degradados CSS, SVG o canvas alrededor de un contenido por lo demás sobrio."
+    "es": "El op art en la web es un gráfico de portada o un fondo de rayas, damero, círculos o puntos de alto contraste que se curvan, se abomban o parecen vibrar, casi siempre en blanco y negro o en dos colores enfrentados, hecho con degradados CSS, SVG o canvas alrededor de un contenido por lo demás sobrio."
   },
   "traits": {
     "en": [
@@ -59,10 +57,9 @@
   "origin": {
     "era": "late 1950s-1960s",
     "notes": {
-      "en": "Tate: a major development of painting in the 1960s that used geometric forms to create optical effects, with Victor Vasarely among the originators. Britannica: the movement emerged in the late 1950s and '60s and first attracted international attention with MoMA's 1965 exhibition The Responsive Eye. Spanish: Museo Thyssen writes 'Op Art' untranslated; the alias 'arte óptico' was not found on an institutional page [unverified]. year_start 1955: National Galleries of Scotland says Op Art and Kinetic Art were both launched at the 1955 Le Mouvement exhibition in Paris, a founding exhibition; this agrees with Britannica's 'late 1950s'. Alternatives: 1964: term coined by Time magazine (same NGS page: 'Time Magazine coined the term in 1964'). 1965: MoMA's The Responsive Eye first drew international attention (Britannica, https://www.britannica.com/art/Op-art). Britannica: emerged 'in the late 1950s and '60s'. Tate and MoMA: 1960s, no year.",
-      "es": "Tate: un desarrollo importante de la pintura de los años sesenta que usó formas geométricas para crear efectos ópticos, con Victor Vasarely entre sus iniciadores. Britannica: el movimiento surgió a finales de los cincuenta y en los sesenta y atrajo atención internacional por primera vez con la exposición The Responsive Eye del MoMA en 1965. Español: el Museo Thyssen escribe 'Op Art' sin traducir; el alias 'arte óptico' no se encontró en una página institucional [sin verificar]. year_start 1955: National Galleries of Scotland dice que el Op Art y el arte cinético se lanzaron ambos en la exposición Le Mouvement de París en 1955, una exposición fundacional; concuerda con el 'finales de los cincuenta' de Britannica. Alternativas: 1964: término acuñado por la revista Time (misma página de NGS: 'Time Magazine coined the term in 1964'). 1965: The Responsive Eye del MoMA atrajo por primera vez atención internacional (Britannica, https://www.britannica.com/art/Op-art). Britannica: surgió 'in the late 1950s and '60s'. Tate y MoMA: años sesenta, sin año."
-    },
-    "year_start": 1955
+      "en": "Tate describes op art as a major development of 1960s painting that used geometric forms to create optical effects, with Victor Vasarely among its originators. Britannica says the movement emerged in the late 1950s and 60s and gives 'optical art' as its other name. The National Galleries of Scotland says Op Art and Kinetic Art were both launched at the group exhibition Le Mouvement in Paris in 1955, that Time magazine coined the term in 1964, and that both were celebrated in the New York exhibition The Responsive Eye in 1965.",
+      "es": "La Tate describe el op art como un desarrollo importante de la pintura de los años sesenta que usó formas geométricas para crear efectos ópticos, con Victor Vasarely entre sus iniciadores. Britannica dice que el movimiento surgió a finales de los cincuenta y en los sesenta, y da «optical art» como su otro nombre. Las National Galleries of Scotland afirman que el op art y el arte cinético se lanzaron ambos en la exposición colectiva Le Mouvement, en París en 1955, que la revista Time acuñó el término en 1964 y que ambos se celebraron en la exposición neoyorquina The Responsive Eye en 1965."
+    }
   },
   "use_when": {
     "en": [
@@ -174,22 +171,22 @@
       "url": "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
       "type": "site",
       "note": {
-        "en": "Demo, not production: a free Framer Marketplace component (published 16 Oct 2026) of wave-distorted red-orange stripes on cream with a cursor magnifying lens, presented for hero sections and backgrounds. Its page lists reduced-motion support. Framer marketplace license: 'Limited'. Live preview at https://opartstripes.framer.website/ (opened 2026-11-04, full-screen wavy stripes).",
-        "es": "Demo, no producción: un componente gratuito del Framer Marketplace (publicado el 16 de octubre de 2026) de franjas rojo-naranja deformadas en ondas sobre crema con una lupa que sigue al cursor, presentado para heros y fondos. Su página indica soporte de movimiento reducido. Licencia del Framer Marketplace: 'Limited'. Vista previa en vivo en https://opartstripes.framer.website/ (abierta el 2026-11-04, franjas onduladas a pantalla completa)."
+        "en": "Library demo, not a production site: a free Framer Marketplace component (published 16 Oct 2026) of wave-distorted red-orange stripes on cream with a cursor magnifying lens, presented for hero sections and backgrounds. Its page lists reduced-motion support. Framer marketplace license: 'Limited'. Live preview at https://opartstripes.framer.website/ (opened 2026-12-16: full-screen wavy red-orange and cream stripes).",
+        "es": "Demo de biblioteca, no un sitio en producción: un componente gratuito del Framer Marketplace (publicado el 16 de octubre de 2026) de franjas rojo-naranja deformadas en ondas sobre crema con una lupa que sigue al cursor, presentado para heros y fondos. Su página indica soporte de movimiento reducido. Licencia del Framer Marketplace: 'Limited'. Vista previa en vivo en https://opartstripes.framer.website/ (abierta el 2026-12-16: franjas onduladas rojo-naranja y crema a pantalla completa)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "CSS Optical Illusions (Alvaro Montoro, 2026-01-22)",
       "url": "https://alvaromontoro.com/blog/68091/css-optical-illusions",
       "type": "article",
       "note": {
-        "en": "Demo, not production: 50+ live CSS optical illusions (Poggendorff, induced gradients, Cornsweet and others) with a CodePen collection. Related to Op Art perception effects rather than the Riley or Vasarely look applied to a site. License of the pens not verified.",
-        "es": "Demo, no producción: más de 50 ilusiones ópticas en CSS en vivo (Poggendorff, degradados inducidos, Cornsweet y otras) con una colección en CodePen. Relacionado con los efectos de percepción del Op Art más que con el aspecto de Riley o Vasarely aplicado a un sitio. Licencia de los pens sin verificar."
+        "en": "Tutorial, not a production site: 50+ live CSS optical illusions (Poggendorff, induced gradients, Cornsweet and others) with a CodePen collection; opened 2026-12-16, the article opens with a field of fine coloured lines with discs that read as different colours. Related to Op Art perception effects rather than the Riley or Vasarely look applied to a site. License of the pens not verified.",
+        "es": "Tutorial, no un sitio en producción: más de 50 ilusiones ópticas en CSS en vivo (Poggendorff, degradados inducidos, Cornsweet y otras) con una colección en CodePen; abierto el 2026-12-16, el artículo empieza con un campo de líneas finas de colores con discos que se perciben de colores distintos. Relacionado con los efectos de percepción del Op Art más que con el aspecto de Riley o Vasarely aplicado a un sitio. Licencia de los pens sin verificar."
       },
       "license": null,
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [

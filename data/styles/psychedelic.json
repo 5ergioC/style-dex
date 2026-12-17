@@ -7,7 +7,6 @@
   "aliases": {
     "en": [
       "psychedelic design",
-      "60s psychedelic posters",
       "psychedelia"
     ],
     "es": [
@@ -56,8 +55,8 @@
     "era": "1960s (San Francisco, London)",
     "place": "United States and United Kingdom",
     "notes": {
-      "en": "Tate associates psychedelic art with the 1960s and work made under the influence of LSD. Wikipedia (summary read 2026-11-05) says the term 'psychedelic', meaning 'mind revealing', was coined by the psychologist Humphry Osmond. Neither gives a single start year, so year_start is empty; daisyUI says mid-1960s to early 1970s. The daisyUI catalog demo was replaced on 2026-11-06 by a production site found through One Page Love's 'psychedelic' tag. Spanish name and aliases are drafts.",
-      "es": "Tate asocia el arte psicodélico con los años sesenta y con obras hechas bajo la influencia del LSD. Wikipedia (resumen leído el 2026-11-05) dice que el término 'psicodélico', 'que revela la mente', lo acuñó el psicólogo Humphry Osmond. Ninguna da un único año de inicio, así que year_start queda vacío; daisyUI dice de mediados de los sesenta a principios de los setenta. La demo de catálogo de daisyUI se sustituyó el 2026-11-06 por un sitio en producción encontrado con la etiqueta 'psychedelic' de One Page Love. El nombre y los alias en español son borradores."
+      "en": "Tate associates psychedelic art with the 1960s and with artists working under the influence of LSD, and describes bright, anti-naturalistic, often Day-glo colour and swirling patterns, much of it growing out of the hippy community in San Francisco. Wikipedia says the term 'psychedelic', meaning 'mind revealing', was coined by the psychologist Humphry Osmond, and dates the San Francisco poster style to about 1966 to 1972. AIGA's Eye on Design says the poster artist Wes Wilson, one of the first to experiment with hard-to-read lettering, built on Alfred Roller's Vienna Secession posters by curving, twisting and varying the size of rectangular letters. No source gives a single start year.",
+      "es": "La Tate asocia el arte psicodélico con los años sesenta y con artistas que trabajaban bajo los efectos del LSD, y describe colores vivos, antinaturalistas y a menudo fluorescentes, y patrones en remolino, buena parte surgida de la comunidad hippie de San Francisco. Wikipedia dice que el término «psicodélico», «que revela la mente», lo acuñó el psicólogo Humphry Osmond, y fecha el estilo de carteles de San Francisco entre 1966 y 1972 aproximadamente. Eye on Design, de AIGA, cuenta que el cartelista Wes Wilson, uno de los primeros en experimentar con letras difíciles de leer, partió de los carteles de la Secesión vienesa de Alfred Roller y curvó, retorció y varió el tamaño de las letras rectangulares. Ninguna fuente da un único año de inicio."
     }
   },
   "use_when": {
@@ -156,11 +155,22 @@
       "url": "https://www.rhiannin.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: full-screen background video of tie-dye-like marbled colour with floating iridescent bubbles behind the artist's name. Tagged 'psychedelic' by One Page Love. A soft, modern take: no warped lettering.",
-        "es": "Abierto el 2026-11-06: vídeo de fondo a pantalla completa con color marmoleado tipo tie-dye y burbujas iridiscentes flotando detrás del nombre de la artista. One Page Love lo etiqueta como 'psychedelic'. Es una versión suave y actual: sin letras deformadas."
+        "en": "Production site of a musician, opened 2026-12-16: a full-screen background of blurred, saturated blue and violet colour with glowing green and white bubbles around a performer, and the name in white capitals. Listed under One Page Love's 'psychedelic' tag (tag page checked 2026-11-06). A soft, modern take: watercolour-like colour wash and glowing bubbles; it lacks warped lettering and vibrating colour pairs, so it matches only the mood.",
+        "es": "Sitio en producción de una música, abierto el 2026-12-16: un fondo a pantalla completa de color azul y violeta saturados y desenfocados, con burbujas verdes y blancas brillantes alrededor de la artista, y el nombre en mayúsculas blancas. Figura en la etiqueta 'psychedelic' de One Page Love (página de la etiqueta revisada el 2026-11-06). Una versión suave y actual: una mancha de color tipo acuarela y burbujas brillantes; carece de letras deformadas y de pares de colores que vibren, así que solo coincide en el ambiente."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Celebrating the 50th Anniversary of the Summer of Love with Seminal Psychedelic Posters (AIGA Eye on Design)",
+      "url": "https://eyeondesign.aiga.org/celebrating-the-50th-anniversary-of-the-summer-of-love-with-seminal-psychedelic-posters/",
+      "type": "article",
+      "note": {
+        "en": "Historical reference, not a web example: an article on the 1960s San Francisco concert poster artists (Wes Wilson, Alton Kelley, Stanley Mouse, Victor Moscoso, Rick Griffin) and their warped, hard-to-read lettering. Read 2026-12-16; the article's posters are the source of the look and are not reproduced here.",
+        "es": "Referencia histórica, no un ejemplo web: un artículo sobre los cartelistas de conciertos de San Francisco de los años sesenta (Wes Wilson, Alton Kelley, Stanley Mouse, Victor Moscoso, Rick Griffin) y su rotulación deformada y difícil de leer. Leído el 2026-12-16; los carteles del artículo son el origen del aspecto y no se reproducen aquí."
+      },
+      "license": null,
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -203,6 +213,18 @@
         "en": "Where the example was found.",
         "es": "Donde se encontró el ejemplo."
       }
+    },
+    {
+      "title": "psicodélico, Diccionario de la lengua española (RAE)",
+      "url": "https://dle.rae.es/psicod%C3%A9lico",
+      "type": "docs",
+      "accessed_at": "2026-12-16"
+    },
+    {
+      "title": "Celebrating the 50th Anniversary of the Summer of Love with Seminal Psychedelic Posters (AIGA Eye on Design)",
+      "url": "https://eyeondesign.aiga.org/celebrating-the-50th-anniversary-of-the-summer-of-love-with-seminal-psychedelic-posters/",
+      "type": "article",
+      "accessed_at": "2026-12-16"
     }
   ],
   "provenance": {

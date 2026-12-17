@@ -8,10 +8,8 @@
     "en": [
       "Jugendstil",
       "Sezessionstil",
-      "Vienna Secession style",
       "Stile Liberty",
-      "Stile Floreale",
-      "Modernisme"
+      "Stile Floreale"
     ],
     "es": [
       "modernismo",
@@ -61,10 +59,9 @@
   "origin": {
     "era": "1890s to 1910s, Europe",
     "place": "Europe (Brussels, Paris, Vienna, Munich, Barcelona, Glasgow)",
-    "year_start": 1890,
     "notes": {
-      "en": "Tate: emerged in the 1890s, with sinuous lines and flowing organic shapes based on plant forms, ended by the First World War. Britannica: known as Jugendstil in Germany, Sezessionstil in Austria, Modernista in Spain and Stile Liberty or Stile Floreale in Italy, with Art Nouveau as the general term. Spanish: RAE 'modernismo' (2.b) names the same current; FundéuRAE writes 'art nouveau' without hyphen and in italics, so name.es is 'Art nouveau' with a capital only as a display title. No production web example verified; the Klimt Wine site (Awwwards, 2026) shows the style mostly in its label art, not in the page, so it is not counted. A new search on 2026-11-06 (web search, One Page Love tags, Framer and Webflow template listings) found no production site in the style, so the daisyUI demo stays.",
-      "es": "Tate: surgió en la década de 1890, con líneas sinuosas y formas orgánicas basadas en las plantas, y terminó con la Primera Guerra Mundial. Britannica: se conoce como Jugendstil en Alemania, Sezessionstil en Austria, Modernista en España y Stile Liberty o Stile Floreale en Italia, con Art Nouveau como término general. Español: la RAE ('modernismo', 2.b) nombra la misma corriente; FundéuRAE escribe 'art nouveau' sin guion y en cursiva, así que name.es es 'Art nouveau' con mayúscula solo como título de presentación. No se verificó ningún ejemplo web en producción; el sitio de Klimt Wine (Awwwards, 2026) muestra el estilo sobre todo en la etiqueta, no en la página, así que no cuenta. Una nueva búsqueda el 2026-11-06 (búsqueda web, etiquetas de One Page Love, listados de plantillas de Framer y Webflow) no encontró ningún sitio en producción con el estilo, así que se mantiene la demo de daisyUI."
+      "en": "Tate says Art Nouveau emerged in the 1890s, with sinuous lines and flowing organic shapes based on plant forms, and that it was killed off by the First World War. Britannica notes that it is known as Jugendstil in Germany, Sezessionstil in Austria, Modernista in Spain and Stile Liberty or Stile Floreale in Italy, with Art Nouveau as the general term. The Spanish dictionary (RAE) has its own entry for 'art nouveau', defined as a movement that arose within 'modernismo' in architecture and the decorative arts, characterised by sinuous lines and plant motifs; 'modernismo' (sense 2.b) names the wider Spanish-language current.",
+      "es": "Según la Tate, el art nouveau surgió en la década de 1890, con líneas sinuosas y formas orgánicas basadas en las plantas, y lo acabó la Primera Guerra Mundial. Britannica recoge que se conoce como Jugendstil en Alemania, Sezessionstil en Austria, Modernista en España y Stile Liberty o Stile Floreale en Italia, y que Art Nouveau es el término general. El diccionario de la RAE tiene entrada propia para «art nouveau», definido como un movimiento surgido dentro del modernismo en la arquitectura y las artes decorativas, caracterizado por líneas sinuosas y motivos vegetales; «modernismo» (acepción 2.b) nombra la corriente más amplia en español."
     }
   },
   "use_when": {
@@ -161,15 +158,26 @@
   },
   "examples": [
     {
+      "title": "Mucha Museum official online shop (buy.mucha.cz)",
+      "url": "https://buy.mucha.cz/",
+      "type": "site",
+      "note": {
+        "en": "Production shop, opened 2026-12-16: a banner of Alphonse Mucha poster panels with ornamental borders and flowing botanical lines behind a serif heading, inside a terracotta-coloured frame. The Art Nouveau comes from the artwork; the shop layout itself is a conventional store.",
+        "es": "Tienda en producción, abierta el 2026-12-16: un banner con paneles de carteles de Alphonse Mucha, con orlas ornamentales y líneas vegetales fluidas tras un titular con serif, dentro de un marco color terracota. El art nouveau viene de las obras; la maqueta de la tienda es la de un comercio convencional."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Art Nouveau admin demo, daisyUI UI trends",
       "url": "https://trends.daisyui.com/art-nouveau/admin/demo/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: daisyUI's shared admin-panel template recoloured for the style; cream tones, a serif display face and a botanical lily photo; no ornament or arched frames. A catalog demo, not a production site, and only a light signal of the style (accepted per batch-2 question 3).",
-        "es": "Abierto el 2026-11-05: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo; tonos crema, una letra de exhibición serif y una foto botánica de un lirio; sin ornamento ni marcos en arco. Es una demo de catálogo, no un sitio en producción, y solo una señal débil del estilo (aceptada según la pregunta 3 de la tanda 2)."
+        "en": "Catalog demo, not a production site. Opened 2026-12-16: daisyUI's shared admin-panel template recoloured for the style: cream and tan tones, a serif display heading ('Let the season unfold.') and a botanical lily photo; no whiplash ornament or arched frames. Only a light signal of the style.",
+        "es": "Demo de catálogo, no un sitio en producción. Abierto el 2026-12-16: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo: tonos crema y beis, un titular con serif ('Let the season unfold.') y una foto botánica de un lirio; sin ornamento en látigo ni marcos en arco. Solo una señal débil del estilo."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -201,6 +209,13 @@
         "en": "Spanish name of the movement (sense 2.b).",
         "es": "Nombre en español del movimiento (acepción 2.b)."
       }
+    },
+    {
+      "title": "art nouveau, Diccionario de la lengua española (RAE)",
+      "lang": "es",
+      "url": "https://dle.rae.es/art%20nouveau",
+      "type": "other",
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Art Nouveau UI Design Style, daisyUI trends",

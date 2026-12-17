@@ -12,8 +12,7 @@
     ],
     "es": [
       "estilo 8 bits",
-      "interfaz de 8 bits",
-      "estilo pixelado"
+      "interfaz de 8 bits"
     ]
   },
   "kinds": [
@@ -34,7 +33,7 @@
   ],
   "summary": {
     "en": "Interfaces built from visible pixels: bitmap fonts, chunky stepped borders, sprite-like icons and limited palettes recalling 8-bit consoles and early home computers.",
-    "es": "Interfaces construidas con píxeles visibles: fuentes de mapa de bits, bordes gruesos escalonados, iconos tipo sprite y paletas limitadas que recuerdan a las consolas de 8 bits y a los primeros ordenadores domésticos."
+    "es": "Interfaces construidas con píxeles visibles: fuentes de mapa de bits, bordes gruesos escalonados, iconos tipo sprite y paletas limitadas que recuerdan a las consolas de 8 bits y a las primeras computadoras domésticas."
   },
   "traits": {
     "en": [
@@ -46,16 +45,15 @@
     "es": [
       "Fuentes de píxel (tipo Press Start 2P) para el texto de interfaz",
       "Bordes escalonados con muescas, hechos de píxeles cuadrados",
-      "Iconos tipo sprite escalados con vecino más cercano",
+      "Iconos tipo sprite escalados con interpolación por vecino más próximo",
       "Paleta limitada, rellenos planos, sin suavizado"
     ]
   },
   "origin": {
     "era": "Late-1970s and 1980s video games and early computers; web UI kits from the 2010s",
-    "year_start": 1982,
     "notes": {
-      "en": "year_start 1982 is when, per Wikipedia, the term 'pixel art' was first published (Adele Goldberg and Robert Flegal, Xerox PARC); the practice is older (SuperPaint, 1972) and the year is not the start of the UI style. NES.css ('NES-style CSS Framework', MIT) was created 2018-09-24 and had about 21.9k stars on 2026-11-05 (GitHub API). Spanish name and aliases are drafts.",
-      "es": "year_start 1982 es, según Wikipedia, cuando se publicó por primera vez el término 'pixel art' (Adele Goldberg y Robert Flegal, Xerox PARC); la práctica es anterior (SuperPaint, 1972) y el año no marca el inicio del estilo de interfaz. NES.css ('NES-style CSS Framework', MIT) se creó el 2018-09-24 y tenía unas 21.900 estrellas el 2026-11-05 (API de GitHub). El nombre y los alias en español son borradores."
+      "en": "Wikipedia says the term 'pixel art' was first published in a 1982 journal letter by Adele Goldberg and Robert Flegal of Xerox PARC, and that the practice goes back at least to Richard Shoup's SuperPaint in 1972. Neither date marks the start of the UI style, so no start year is given. NES.css ('NES-style CSS Framework', MIT, created September 2018) is the best-known web framework for it. The listed examples are a framework page and a portfolio that only borrows pixel type.",
+      "es": "Wikipedia dice que el término 'pixel art' se publicó por primera vez en una carta a una revista de 1982 de Adele Goldberg y Robert Flegal, de Xerox PARC, y que la práctica se remonta al menos al SuperPaint de Richard Shoup en 1972. Ninguna de las dos fechas marca el inicio del estilo de interfaz, así que no se da año de inicio. NES.css ('NES-style CSS Framework', MIT, creado en septiembre de 2018) es el framework web más conocido para él. Los ejemplos citados son la página de un framework y un portafolio que solo toma prestada la tipografía de píxel."
     }
   },
   "use_when": {
@@ -160,11 +158,22 @@
       "url": "https://nostalgic-css.github.io/NES.css/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: documentation page in the style itself, with pixel font, notched-border containers and coloured pixel buttons.",
-        "es": "Abierto el 2026-11-05: página de documentación en el propio estilo, con fuente de píxel, contenedores con bordes de muescas y botones de píxel de colores."
+        "en": "Documentation page in the style itself: pixel font, bordered containers with labelled titles and flat coloured pixel buttons (Normal, Primary, Success). A framework's docs, not a production site.",
+        "es": "Página de documentación en el propio estilo: fuente de píxel, contenedores con borde y título rotulado y botones de píxel de colores planos (Normal, Primary, Success). Documentación de un framework, no un sitio en producción."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Harry Design Studio (portfolio)",
+      "url": "https://noeinoi.com/",
+      "type": "site",
+      "note": {
+        "en": "Production portfolio of a product designer and front-end developer. Seen at a narrow viewport: a bitmap-style pixel wordmark and tags, binary-style numbering ('00000001'), and project cards in thick black frames. It borrows pixel type and counters rather than a full 8-bit interface, so it is a light example of the style.",
+        "es": "Portafolio en producción de un diseñador de producto y desarrollador front-end. Visto en un viewport estrecho: un logotipo y etiquetas de estilo mapa de bits con píxeles, una numeración de tipo binario ('00000001') y tarjetas de proyecto en marcos negros gruesos. Toma prestados la tipografía de píxel y los contadores, no una interfaz completa de 8 bits, así que es un ejemplo débil del estilo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [

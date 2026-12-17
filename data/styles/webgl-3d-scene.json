@@ -7,8 +7,6 @@
   "aliases": {
     "en": [
       "Three.js scene",
-      "react-three-fiber scene",
-      "R3F",
       "interactive 3D",
       "3D hero",
       "real-time 3D"
@@ -59,10 +57,10 @@
     ]
   },
   "origin": {
-    "era": "2010s onward; React renderers from 2019",
+    "era": "2010s onward; React renderer from 2019",
     "notes": {
-      "en": "The three.js GitHub repository was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (GitHub API, Phase A); these are repository creation dates, not first releases. react-three-fiber docs: 'React-three-fiber is a React renderer for three.js'; v8 pairs with React 18 and v9 with React 19; v9.8.2 shown, v10 in alpha (read 2026-11-04). Kept as a technique entry by Sergio's decision (coverage.md, answer 10). year_start 2011: Khronos released the final WebGL 1.0 specification on 3 March 2011, the first spec of the web 3D API the technique rests on. Alternatives: 2010: three.js GitHub repo created 2010-03-23 (census, GitHub API, not re-opened today; repo creation, not a release). 2019: react-three-fiber repo created (census).",
-      "es": "El repositorio de three.js en GitHub se creó el 2010-03-23 y el de react-three-fiber el 2019-02-25 (API de GitHub, fase A); son fechas de creación de repositorios, no primeros lanzamientos. Documentación de react-three-fiber: 'React-three-fiber is a React renderer for three.js'; v8 va con React 18 y v9 con React 19; se muestra v9.8.2, v10 en alfa (leído el 2026-11-04). Se mantiene como entrada de técnica por decisión de Sergio (coverage.md, respuesta 10). year_start 2011: Khronos publicó la especificación final de WebGL 1.0 el 3 de marzo de 2011, la primera especificación de la API 3D web sobre la que se apoya la técnica. Alternativas: 2010: repositorio de three.js creado el 2010-03-23 (censo, API de GitHub, no reabierto hoy; creación del repositorio, no un lanzamiento). 2019: repositorio de react-three-fiber creado (censo)."
+      "en": "The Khronos Group released the final WebGL 1.0 specification on 3 March 2011, to bring hardware-accelerated 3D graphics to HTML5 browsers without plug-ins (Khronos), which is why year_start is 2011. The three.js repository on GitHub was created on 2010-03-23 and react-three-fiber's on 2019-02-25 (their repositories); those are repository creation dates, not first releases. The React Three Fiber docs describe it as a React renderer for three.js.",
+      "es": "El Khronos Group publicó la especificación final de WebGL 1.0 el 3 de marzo de 2011 para llevar gráficos 3D acelerados por hardware a los navegadores HTML5 sin plugins (Khronos), y por eso year_start es 2011. El repositorio de three.js en GitHub se creó el 2010-03-23 y el de react-three-fiber el 2019-02-25 (sus repositorios); son fechas de creación de repositorios, no primeros lanzamientos. La documentación de React Three Fiber lo describe como un renderizador de React para three.js."
     },
     "year_start": 2011
   },
@@ -169,8 +167,8 @@
       }
     ],
     "notes": {
-      "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Each canvas holds a GPU context, so keep one or two per page and always provide a static fallback. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
-      "es": "three.js es el renderizador base; react-three-fiber expresa la escena como componentes React y drei añade utilidades (controles, cargadores, entornos). R3F v9 necesita React 19, v8 React 18. Cada canvas ocupa un contexto de GPU, así que usa uno o dos por página y ofrece siempre un respaldo estático. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
+      "en": "three.js is the base renderer; react-three-fiber expresses the scene as React components and drei adds helpers (controls, loaders, environments). R3F v9 needs React 19, v8 React 18. Keep the number of canvases per page low and always provide a static fallback. Vanta.js (MIT on npm and in the GitHub API) has a maintenance risk: the last repository push was 2024-03-03, the latest npm release (0.5.24) dates from 2022-09-16, and its site uses three.js r134. Its site recommends a static fallback and no more than one or two effects per page.",
+      "es": "three.js es el renderizador base; react-three-fiber expresa la escena como componentes React y drei añade utilidades (controles, cargadores, entornos). R3F v9 necesita React 19, v8 React 18. Mantén bajo el número de canvas por página y ofrece siempre una alternativa estática. Vanta.js (MIT en npm y en la API de GitHub) tiene un riesgo de mantenimiento: el último cambio en el repositorio es del 2024-03-03, la última versión en npm (0.5.24) es del 2022-09-16 y su sitio usa three.js r134. El propio sitio recomienda una alternativa estática y no más de uno o dos efectos por página."
     }
   },
   "ratings": {
@@ -192,22 +190,33 @@
       "url": "https://bruno-simon.com/",
       "type": "site",
       "note": {
-        "en": "Production personal portfolio rendered as a real-time 3D scene in a single full-page WebGL canvas (a lit grid floor and glowing ring at load); the page reports three.js revision 187 via window.__THREE__ today.",
-        "es": "Portafolio personal en producción renderizado como escena 3D en tiempo real en un único canvas WebGL a página completa (un suelo de retícula iluminado y un anillo brillante al cargar); hoy la página reporta la revisión 187 de three.js vía window.__THREE__."
+        "en": "Production personal portfolio. Opened 2026-12-16 in a browser: a live 3D loading scene, then a low-poly island with a drivable truck and a 'Click to start' prompt; the markup has a WebGL canvas and an on-page options panel (audio, quality, respawn). Not driven or tested on mobile.",
+        "es": "Portafolio personal en producción. Abierto el 2026-12-16 en un navegador: una escena 3D de carga en vivo y después una isla low-poly con un camión conducible y el aviso 'Click to start'; el marcado tiene un canvas WebGL y un panel de opciones en la página (audio, calidad, reaparecer). No se condujo ni se probó en móvil."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "React Three Fiber examples (pmndrs)",
       "url": "https://r3f.docs.pmnd.rs/getting-started/examples",
       "type": "site",
       "note": {
-        "en": "Demo gallery, not production: dozens of live R3F scenes tagged by technique (soft shadows, caustics, transmission, portals, scroll, physics).",
-        "es": "Galería de demos, no producción: decenas de escenas R3F en vivo etiquetadas por técnica (sombras suaves, cáusticas, transmisión, portales, scroll, física)."
+        "en": "Demo gallery, not production. Opened 2026-12-16: still loads; lists live react-three-fiber examples.",
+        "es": "Galería de demos, no producción. Abierto el 2026-12-16: sigue cargando; lista ejemplos en vivo de react-three-fiber."
       },
       "license": "MIT",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "ThreeUI, Three.js component catalog",
+      "url": "https://threeui.com/",
+      "type": "site",
+      "note": {
+        "en": "Catalog demo, not a production site. Opened 2026-12-16: a catalog of copy-ready Three.js components, website templates and WebGL backgrounds, grouped by type (3D assets, backgrounds, hero sections and more). Its Community source is MIT per the GitHub repository MengTo/threeui. Components were not viewed rendered. No code copied.",
+        "es": "Demo de catálogo, no un sitio en producción. Abierto el 2026-12-16: un catálogo de componentes de Three.js listos para copiar, plantillas web y fondos WebGL, agrupados por tipo (recursos 3D, fondos, secciones hero y más). Su código de la comunidad es MIT según el repositorio de GitHub MengTo/threeui. No se vieron los componentes renderizados. No se copió código."
+      },
+      "license": "MIT",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -221,27 +230,27 @@
       "title": "three.js, JavaScript 3D library",
       "url": "https://threejs.org/",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "mrdoob/three.js",
       "url": "https://github.com/mrdoob/three.js",
       "type": "repo",
       "license": "MIT",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Introduction, React Three Fiber docs",
       "url": "https://r3f.docs.pmnd.rs/getting-started/introduction",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "pmndrs/react-three-fiber",
       "url": "https://github.com/pmndrs/react-three-fiber",
       "type": "repo",
       "license": "MIT",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "drei documentation (Poimandres)",
@@ -253,7 +262,7 @@
       "title": "Khronos Releases Final WebGL 1.0 Specification (Khronos Group press release)",
       "url": "https://www.khronos.org/news/press/khronos-releases-final-webgl-1.0-specification",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Vanta.js, animated 3D backgrounds",

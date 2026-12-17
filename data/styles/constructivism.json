@@ -62,8 +62,8 @@
     "place": "Russia",
     "year_start": 1915,
     "notes": {
-      "en": "Tate: founded by Vladimir Tatlin and Alexander Rodchenko in Russia around 1915; year_start 1915 is that approximate date. RAE: an avant-garde movement that arose in Russia after the First World War. 'Russian Constructivism' is the name practitioners usually use. The visual vocabulary used on the web comes mainly from its posters and graphic design; its political context should be handled with care in branding.",
-      "es": "Tate: fundado por Vladímir Tatlin y Aleksandr Ródchenko en Rusia hacia 1915; year_start 1915 es esa fecha aproximada. RAE: movimiento de vanguardia surgido en Rusia tras la Primera Guerra Mundial. 'Constructivismo ruso' es el nombre que suelen usar los profesionales. El vocabulario visual que se usa en la web viene sobre todo de sus carteles y su diseño gráfico; su contexto político debe tratarse con cuidado en el branding."
+      "en": "Tate says Constructivism was founded by Vladimir Tatlin and Alexander Rodchenko in Russia around 1915, as an austere branch of abstract art whose artists believed art should reflect the modern industrial world; it was suppressed in Russia in the 1920s. The Spanish dictionary (RAE) describes it as an avant-garde movement that arose in Russia after the First World War, especially interested in the organisation of planes and volumes. On the web the look comes mainly from its posters and graphic design; its political context should be handled with care in branding.",
+      "es": "Según la Tate, el constructivismo lo fundaron Vladímir Tatlin y Aleksandr Ródchenko en Rusia hacia 1915, como una rama austera del arte abstracto cuyos artistas creían que el arte debía reflejar el mundo industrial moderno; fue reprimido en Rusia en los años veinte. El diccionario de la RAE lo define como un movimiento artístico de vanguardia surgido en Rusia tras la Primera Guerra Mundial, interesado especialmente por la organización de los planos y volúmenes. En la web, el aspecto viene sobre todo de sus carteles y su diseño gráfico; su contexto político conviene tratarlo con cuidado en el branding."
     }
   },
   "use_when": {
@@ -174,22 +174,22 @@
       "url": "https://www.behance.net/gallery/147414847/Online-museum-of-constructivism",
       "type": "site",
       "note": {
-        "en": "Concept, not production: a Behance UI/UX case study (published 4 Jul 2022) with no live link. The mock-up shows the style clearly: huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), red blocks on off-white paper, thin rules and a quote panel. Marked 'All Rights Reserved'. Re-checked 2026-11-04 in a browser (curl gets 403 from bot protection): still live, mock-up still shows the style.",
-        "es": "Concepto, no producción: un caso de estudio UI/UX en Behance (publicado el 4 de julio de 2022) sin enlace en vivo. La maqueta muestra el estilo con claridad: enormes mayúsculas geométricas negras ('МУЗЕЙ КОНСТРУКТИВИЗМА'), bloques rojos sobre papel blanco roto, filetes finos y un panel de cita. Marcado 'All Rights Reserved'. Revisado de nuevo el 2026-11-04 en un navegador (curl recibe 403 por protección antibots): sigue en línea y la maqueta sigue mostrando el estilo."
+        "en": "Concept, not production: a Behance UI/UX case study by Svetlana Fochenkova (published 4 Jul 2022) with no live link. Re-opened 2026-12-16 in a browser (curl and fetch tools get 403 from bot protection): the mock-up shows a terracotta-red page with huge black geometric capitals ('МУЗЕЙ КОНСТРУКТИВИЗМА'), thin black rules and a white quote panel. Marked 'All Rights Reserved'.",
+        "es": "Concepto, no producción: un caso de estudio UI/UX de Svetlana Fochenkova en Behance (publicado el 4 de julio de 2022) sin enlace en vivo. Reabierto el 2026-12-16 en un navegador (curl y las herramientas de descarga reciben 403 por protección antibots): la maqueta muestra una página rojo terracota con enormes mayúsculas geométricas negras ('МУЗЕЙ КОНСТРУКТИВИЗМА'), filetes negros finos y un panel de cita blanco. Marcado 'All Rights Reserved'."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "daisyUI UI trends: Constructivism admin demo ('Assembly Office')",
       "url": "https://trends.daisyui.com/constructivism/admin/demo/",
       "type": "site",
       "note": {
-        "en": "Demo, not production. Dashboard on kraft-paper cream with a black sidebar, heavy condensed capitals ('BUILD THE NEXT SHIFT.'), a red primary button and black-and-white industrial photo. No diagonals in the first screen. No open license shown on the trends site.",
-        "es": "Demo, no producción. Panel sobre crema de papel kraft con barra lateral negra, mayúsculas condensadas pesadas ('BUILD THE NEXT SHIFT.'), un botón principal rojo y una foto industrial en blanco y negro. Sin diagonales en la primera pantalla. El sitio de tendencias no muestra licencia abierta."
+        "en": "Catalog demo, not a production site. Opened 2026-12-16: a dashboard on kraft-paper cream with a black sidebar, heavy condensed capitals ('BUILD THE NEXT SHIFT.'), a red primary button and a black-and-white photo of a steel structure. No diagonals in the first screen. No open license shown on the trends site.",
+        "es": "Demo de catálogo, no un sitio en producción. Abierta el 2026-12-16: un panel sobre crema de papel kraft con barra lateral negra, mayúsculas condensadas pesadas ('BUILD THE NEXT SHIFT.'), un botón principal rojo y una foto en blanco y negro de una estructura de acero. Sin diagonales en la primera pantalla. El sitio de tendencias no muestra licencia abierta."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -224,8 +224,8 @@
       "type": "other",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "About constructivist architecture; the live site wtower.ru rendered almost unstyled in Phase A, so it is not an example.",
-        "es": "Sobre arquitectura constructivista; el sitio wtower.ru se mostró casi sin estilos en la fase A, así que no es un ejemplo."
+        "en": "About constructivist architecture; the live site wtower.ru rendered almost unstyled on 2026-11-04, so it is not an example.",
+        "es": "Sobre arquitectura constructivista; el sitio wtower.ru se mostró casi sin estilos el 2026-11-04, así que no es un ejemplo."
       }
     },
     {

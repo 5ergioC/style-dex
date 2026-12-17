@@ -8,15 +8,11 @@
     "en": [
       "Grainy gradients",
       "grain gradient",
-      "film grain",
       "noise texture",
-      "grain texture UI",
       "noisy gradients"
     ],
     "es": [
       "degradados granulados",
-      "ruido",
-      "grano",
       "textura de ruido"
     ]
   },
@@ -40,32 +36,32 @@
     "calm"
   ],
   "summary": {
-    "en": "A layer of fine random noise laid over flat colour or gradients so the surface reads as printed, filmic or tactile instead of digitally smooth. It also breaks up the colour banding that large gradients show on screens.",
-    "es": "Una capa de ruido fino y aleatorio sobre colores planos o degradados para que la superficie se lea como impresa, cinematográfica o táctil en lugar de digitalmente lisa. También rompe el banding que muestran los degradados grandes en pantalla."
+    "en": "A layer of fine random noise laid over flat colour or gradients so the surface reads as printed, filmic or tactile instead of digitally smooth. It can also help hide the colour banding that long, subtle gradients show on screens.",
+    "es": "Una capa de ruido fino y aleatorio sobre colores planos o degradados para que la superficie se lea como impresa, cinematográfica o táctil en lugar de digitalmente lisa. También puede ayudar a disimular las bandas de color que muestran los degradados largos y suaves en pantalla."
   },
   "traits": {
     "en": [
       "Fine, evenly spread speckle across backgrounds, cards or gradients",
       "Low opacity: the grain is felt more than seen at normal viewing distance",
-      "Often paired with soft gradients, where it hides banding",
-      "Blended with overlay, soft-light or multiply so it tints rather than covers",
-      "Static in most uses; an animated flicker suggests film",
+      "Often paired with soft gradients, where it can help hide banding",
+      "Blended with overlay or multiply so it tints rather than covers",
+      "Usually static",
       "Heavier, coarser grain for risograph, photocopy or film-poster looks"
     ],
     "es": [
       "Moteado fino y uniforme sobre fondos, tarjetas o degradados",
       "Opacidad baja: el grano se siente más que se ve a distancia normal",
-      "Suele ir con degradados suaves, donde oculta el banding",
-      "Fusionado con overlay, soft-light o multiply para que tiña en vez de tapar",
-      "Estático en la mayoría de usos; un parpadeo animado sugiere película",
-      "Grano más grueso para looks de risografía, fotocopia o cartel de cine"
+      "Suele ir con degradados suaves, donde puede ayudar a disimular las bandas de color",
+      "Fusionado con overlay o multiply para que tiña en vez de tapar",
+      "Normalmente estático",
+      "Grano más grueso para aspectos de risografía, fotocopia o cartel de cine"
     ]
   },
   "origin": {
     "era": "2020s web, borrowing from print and film",
     "notes": {
-      "en": "No coiner and no canonical name. The most cited web source, Jimmy Chion's 'Grainy Gradients' (CSS-Tricks, 2021-09-13), says designers on Dribbble and Behance use noise but that it was rarely used in web design, and builds it with SVG feTurbulence plus CSS filters. MDN describes feTurbulence as Perlin turbulence, widely available since July 2015. Per the census (via Wikipedia's Fluent page), Microsoft's Fluent Acrylic material includes a noise layer, a related precedent. The 2021 date is the article's, not an origin, so year_start is omitted. Merged from two census entries (see coverage.md, merge decision 9). Spanish name unsourced (draft). year_start left empty (checked 2026-11-04): The key web source (CSS-Tricks, 2021) gives no start year and only notes noise is rarely used in web design; no coiner or founding work found.",
-      "es": "Sin autor ni nombre canónico. La fuente web más citada, 'Grainy Gradients' de Jimmy Chion (CSS-Tricks, 2021-09-13), dice que en Dribbble y Behance se usa el ruido pero que rara vez se usaba en diseño web, y lo construye con feTurbulence de SVG más filtros CSS. MDN describe feTurbulence como turbulencia de Perlin, ampliamente disponible desde julio de 2015. Según el censo (vía la página de Fluent en Wikipedia), el material Acrylic de Fluent de Microsoft incluye una capa de ruido, un precedente relacionado. La fecha de 2021 es la del artículo, no un origen, así que se omite year_start. Fusionado a partir de dos entradas del censo (ver coverage.md, decisión de fusión 9). Nombre en español sin fuente (borrador). year_start vacío (revisado 2026-11-04): la fuente web clave (CSS-Tricks, 2021) no da año de inicio y solo señala que el ruido rara vez se usa en diseño web; no se encontró autor ni obra fundacional."
+      "en": "There is no coiner and no canonical name. Jimmy Chion's 'Grainy Gradients' (CSS-Tricks, 2021-09-13) says designers on Dribbble and Behance use noise to add texture, but that noise is rarely used in web design, and builds it with SVG feTurbulence, CSS filters and blend modes. MDN says feTurbulence creates an image with the Perlin turbulence function and has worked across browsers since July 2015. The 2021 date is the article's, not an origin, so no start year is given.",
+      "es": "No hay un autor ni un nombre canónico. 'Grainy Gradients' de Jimmy Chion (CSS-Tricks, 2021-09-13) dice que en Dribbble y Behance se usa el ruido para dar textura, pero que rara vez se usa en diseño web, y lo construye con feTurbulence de SVG, filtros CSS y modos de fusión. MDN dice que feTurbulence crea una imagen con la función de turbulencia de Perlin y que funciona en los navegadores desde julio de 2015. La fecha de 2021 es la del artículo, no un origen, así que no se indica año de inicio."
     }
   },
   "use_when": {
@@ -186,33 +182,33 @@
       "url": "https://linear.app/",
       "type": "site",
       "note": {
-        "en": "Production site. The dark product-screenshot panels carry a tiled grain image layer (classes named 'grain' and 'grainOverlay') at 0.6 opacity with mix-blend-mode: overlay, giving the panels a faint texture. Subtle; visible mainly on the panel surfaces.",
-        "es": "Sitio en producción. Los paneles oscuros con capturas del producto llevan una capa de imagen de grano en mosaico (clases llamadas 'grain' y 'grainOverlay') con opacidad 0.6 y mix-blend-mode: overlay, que da a los paneles una textura tenue. Sutil; se ve sobre todo en las superficies de los paneles."
+        "en": "Production site, dark page. A grain overlay element (classes 'grain', 'windowGrain') sits over the hero app-window frame, at 0.6 opacity with mix-blend-mode: overlay and a tiled image as background (checked in the DOM 2026-12-16). The effect is faint and could not be picked out by eye at normal size.",
+        "es": "Sitio en producción, página oscura. Un elemento de grano (clases 'grain', 'windowGrain') cubre el marco de ventana de la aplicación en el hero, con opacidad 0.6, mix-blend-mode: overlay y una imagen en mosaico como fondo (comprobado en el DOM el 2026-12-16). El efecto es tenue y no se distingue a simple vista a tamaño normal."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Grainy Gradients (Jimmy Chion, CSS-Tricks)",
       "url": "https://css-tricks.com/grainy-gradients/",
       "type": "article",
       "note": {
-        "en": "Tutorial with live examples of gradients made grainy with SVG feTurbulence, contrast and brightness filters and blend modes.",
-        "es": "Tutorial con ejemplos en vivo de degradados granulados con feTurbulence de SVG, filtros de contraste y brillo y modos de fusión."
+        "en": "Opened 2026-12-16. Tutorial, not production: Jimmy Chion adds noise to gradients with SVG feTurbulence, contrast and brightness filters and blend modes, with an interactive playground.",
+        "es": "Abierto el 2026-12-16. Tutorial, no producción: Jimmy Chion añade ruido a degradados con feTurbulence de SVG, filtros de contraste y brillo y modos de fusión, con un playground interactivo."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Grain gradient (Paper Shaders docs)",
       "url": "https://shaders.paper.design/grain-gradient",
       "type": "site",
       "note": {
-        "en": "Live animated grain gradient: violet, pink and cyan bands on black with heavy noise, adjustable softness, intensity and noise. Library demo.",
-        "es": "Degradado granulado animado en vivo: franjas violeta, rosa y cian sobre negro con mucho ruido, con suavidad, intensidad y ruido ajustables. Demo de biblioteca."
+        "en": "Opened 2026-12-16: live grain-gradient shader showing violet, lilac, cyan and blue shapes on black with a heavy grain, and controls for colours, softness, intensity and noise. Library demo, not a production site.",
+        "es": "Abierto el 2026-12-16: shader de degradado granulado en vivo que muestra formas violeta, lila, cian y azul sobre negro con mucho grano, y controles de color, suavidad, intensidad y ruido. Demo de biblioteca, no un sitio en producción."
       },
       "license": "Apache-2.0",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -230,13 +226,13 @@
       "url": "https://css-tricks.com/grainy-gradients/",
       "type": "article",
       "license": "proprietary",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "<feTurbulence> (MDN)",
       "url": "https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/feTurbulence",
       "type": "docs",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Perlin turbulence; Baseline widely available since July 2015. Footer: content available under a Creative Commons licence.",
         "es": "Turbulencia de Perlin; Baseline ampliamente disponible desde julio de 2015. Pie de página: contenido disponible bajo una licencia Creative Commons."
@@ -261,13 +257,13 @@
       "accessed_at": "2026-11-04"
     },
     {
-      "title": "Acrylic material - Windows apps (Microsoft Learn)",
-      "url": "https://learn.microsoft.com/en-us/windows/apps/design/style/acrylic",
-      "type": "docs",
-      "accessed_at": "2026-11-04",
+      "title": "Dither, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Dither",
+      "type": "other",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "From the census: Fluent Acrylic as a related precedent with a noise layer (not re-opened in Phase B).",
-        "es": "Del censo: Acrylic de Fluent como precedente relacionado con una capa de ruido (no se volvió a abrir en la fase B)."
+        "en": "Dither is noise used to prevent large-scale patterns such as color banding; supports the banding claim.",
+        "es": "El dither es ruido usado para evitar patrones a gran escala como las bandas de color; respalda la afirmación sobre las bandas."
       }
     }
   ],

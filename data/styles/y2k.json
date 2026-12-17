@@ -38,8 +38,8 @@
     "nostalgic"
   ],
   "summary": {
-    "en": "The techno-optimist look of the turn of the millennium: chrome and silver surfaces, translucent candy-coloured plastics, glossy bubble buttons and blobby forms tied to the hopes and fears around the year 2000. Since the late 2010s it has come back as Neo-Y2K, with brighter colours and liquid chrome shapes.",
-    "es": "El aspecto tecno-optimista del cambio de milenio: superficies cromadas y plateadas, plásticos translúcidos de colores caramelo, botones de burbuja brillantes y formas blandas ligadas a las esperanzas y miedos en torno al año 2000. Desde finales de los 2010 ha vuelto como Neo-Y2K, con colores más vivos y formas de cromo líquido."
+    "en": "The techno-optimist look of the turn of the millennium: chrome and silver surfaces, translucent candy-coloured plastics, glossy bubble buttons and blobby forms tied to the hopes and fears around the year 2000. Since the late 2010s it has come back as Neo-Y2K, with more saturated colours and more Eastern graphic-design influence (CARI).",
+    "es": "El aspecto tecno-optimista del cambio de milenio: superficies cromadas y plateadas, plásticos translúcidos de colores caramelo, botones de burbuja brillantes y formas blandas ligadas a las esperanzas y miedos en torno al año 2000. Desde finales de los 2010 ha vuelto como Neo-Y2K, con colores más saturados y más influencia del diseño gráfico oriental (CARI)."
   },
   "traits": {
     "en": [
@@ -57,15 +57,15 @@
       "Superficies de plástico translúcido de colores caramelo y paneles esmerilados",
       "Formas blandas, infladas o líquidas y curvas envolventes",
       "Acentos azul eléctrico, azul hielo, rosa intenso, lima y plata sobre fondos blancos o pálidos",
-      "Destellos, estrellas, lens flares y órbitas como decoración",
+      "Destellos, estrellas, reflejos de lente (lens flares) y órbitas como decoración",
       "Tipografía display redondeada, futurista o pixelada; letras de burbuja"
     ]
   },
   "origin": {
     "era": "Late 1990s to early 2000s; revival (Neo-Y2K) from the late 2010s",
     "notes": {
-      "en": "Dates are disputed. CARI's Y2K Aesthetic page gives 'Early 1990s - Late 1990s' and names the style after the Y2K bug; Wikipedia and popular usage extend it into the 2000s; daisyUI UI Trends says mid-1990s to about 2001 as a source style. Webflow's guide places Y2K web design in late-1990s to early-2000s internet culture. CARI's Neo-Y2K page describes a revival from the late 2010s. McBling (CARI: about 2000-2008) is often mislabelled as Y2K and is kept apart. No single start year, so year_start is omitted. The Spanish name is unsourced (draft); es.wikipedia has no 'Estética Y2K' page. year_start left empty (checked 2026-11-04): CARI gives only a decade-range period of relevance ('Early 1990s - Late 1990s') and other sources extend it into the 2000s, so no single start year.",
-      "es": "Las fechas están en disputa. La página Y2K Aesthetic de CARI da 'Early 1990s - Late 1990s' y dice que el estilo toma su nombre del efecto 2000; Wikipedia y el uso popular lo extienden a los 2000; UI Trends de daisyUI dice de mediados de los noventa a cerca de 2001 como estilo de origen. La guía de Webflow sitúa el diseño web Y2K en la cultura de internet de finales de los noventa a principios de los 2000. La página Neo-Y2K de CARI describe un resurgimiento desde finales de los 2010. El McBling (CARI: hacia 2000-2008) suele etiquetarse mal como Y2K y se mantiene aparte. No hay año de inicio único, así que se omite year_start. El nombre en español no tiene fuente (borrador); es.wikipedia no tiene página 'Estética Y2K'. year_start vacío (revisado 2026-11-04): CARI solo da un periodo de relevancia por décadas ('Early 1990s - Late 1990s') y otras fuentes lo extienden a los 2000, así que no hay un año de inicio único."
+      "en": "The name comes from the 'Y2K bug', the worry about date malfunctions on 1 January 2000; Wikipedia and CARI both attribute the abbreviation to programmer David Eddy. Wikipedia describes the aesthetic as an internet look based on products, styles and fashion of the late 1990s and early 2000s, preceded by Memphis design and followed by Frutiger Aero. Dates are disputed: CARI gives 'Early 1990s - Late 1990s' as its period of relevance, while Webflow places Y2K web design in late-1990s to early-2000s internet culture, so no start year is given. CARI treats the revival as a separate entry, Neo-Y2K, from the late 2010s.",
+      "es": "El nombre viene del 'efecto 2000' (Y2K bug), el temor a fallos de fecha el 1 de enero de 2000; Wikipedia y CARI atribuyen la abreviatura al programador David Eddy. Wikipedia describe la estética como un aspecto de internet basado en productos, estilos y moda de finales de los noventa y principios de los 2000, precedido por el diseño Memphis y seguido por el frutiger aero. Las fechas están en disputa: CARI da 'Early 1990s - Late 1990s' como periodo de relevancia, mientras que Webflow sitúa el diseño web Y2K en la cultura de internet de finales de los noventa y principios de los 2000, así que no se indica año de inicio. CARI trata el resurgimiento como una entrada aparte, Neo-Y2K, desde finales de los 2010."
     }
   },
   "use_when": {
@@ -188,22 +188,22 @@
       "url": "https://vapor95.com/",
       "type": "site",
       "note": {
-        "en": "Production store in a Neo-Y2K look: icy-blue hero with chrome 'VAPOR' lettering and four-point sparkles, and glossy pill category buttons whose CSS splits a white highlight across the top half over a light-blue gradient. The store calls itself 'Vaporwave & Aesthetic Clothing', so it also overlaps vaporwave.",
-        "es": "Tienda en producción con aspecto Neo-Y2K: hero azul hielo con letras cromadas 'VAPOR' y destellos de cuatro puntas, y botones de categoría en forma de píldora brillante cuyo CSS divide un brillo blanco en la mitad superior sobre un degradado azul claro. La tienda se llama a sí misma 'Vaporwave & Aesthetic Clothing', así que también se solapa con el vaporwave."
+        "en": "Production clothing store. The home page opens on a 'Best Sellers' banner with chrome lettering over a pastel lilac-and-ice-blue gradient with sparkles, followed by a carousel of glossy blue pill-shaped category buttons. The store calls itself 'Vaporwave & Aesthetic Clothing' and its menu has a 'Y2K//Frutiger Aero' category, so it also overlaps with vaporwave and frutiger aero.",
+        "es": "Tienda de ropa en producción. La página de inicio abre con un banner 'Best Sellers' con letras cromadas sobre un degradado pastel lila y azul hielo con destellos, seguido de un carrusel de botones de categoría en forma de píldora azul brillante. La tienda se llama a sí misma 'Vaporwave & Aesthetic Clothing' y su menú tiene una categoría 'Y2K//Frutiger Aero', así que también se solapa con el vaporwave y el frutiger aero."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Y2K admin panel demo (daisyUI UI Trends)",
       "url": "https://trends.daisyui.com/y2k/admin/demo/",
       "type": "site",
       "note": {
-        "en": "Catalog demo, not a production site: ice-blue rounded panels, a hot-pink pill button, an iridescent CD image and a rounded techno display face. Trend page: https://trends.daisyui.com/trend/y2k/. No license stated on the page.",
-        "es": "Demo de catálogo, no un sitio en producción: paneles redondeados azul hielo, un botón píldora rosa intenso, una imagen de CD iridiscente y una tipografía de exhibición techno redondeada. Página de tendencia: https://trends.daisyui.com/trend/y2k/. La página no indica licencia."
+        "en": "Catalog demo, not a production site: a 'Disc Club' admin dashboard with ice-blue rounded panels, a hot-pink pill button, a rounded techno display face and an iridescent disc image. Trend page: https://trends.daisyui.com/trend/y2k/. No license stated on the page. No production replacement besides Vapor95 was found.",
+        "es": "Demo de catálogo, no un sitio en producción: un panel de administración 'Disc Club' con paneles redondeados azul hielo, un botón de píldora rosa intenso, una tipografía de exhibición techno redondeada y una imagen de disco iridiscente. Página de tendencia: https://trends.daisyui.com/trend/y2k/. La página no indica licencia. No se encontró otro sitio en producción aparte de Vapor95."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -243,8 +243,8 @@
       "type": "dataset",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Revival 'Late 2010s - present' (from the census; not re-opened in Phase B).",
-        "es": "Resurgimiento 'Late 2010s - present' (del censo; no se volvió a abrir en la fase B)."
+        "en": "Revival 'Late 2010s - present' (from the census).",
+        "es": "Resurgimiento 'Late 2010s - present' (del censo)."
       }
     },
     {

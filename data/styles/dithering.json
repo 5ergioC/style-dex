@@ -13,8 +13,7 @@
     ],
     "es": [
       "tramado",
-      "tramado ordenado",
-      "aspecto de 1 bit"
+      "tramado ordenado"
     ]
   },
   "kinds": [
@@ -37,7 +36,7 @@
   ],
   "summary": {
     "en": "An image or 3D scene is reduced to a few colours and the missing tones are faked with patterns of dots (an ordered Bayer grid or error diffusion), giving a retro 1-bit or printed look. Revived on the web through real-time shaders. Distinct from halftone, which varies dot size on a regular screen.",
-    "es": "Una imagen o escena 3D se reduce a pocos colores y los tonos que faltan se simulan con patrones de puntos (una retícula Bayer ordenada o difusión de error), con un aire retro de 1 bit o impreso. Ha vuelto a la web mediante shaders en tiempo real. Es distinto del semitono, que varía el tamaño del punto sobre una trama regular."
+    "es": "Una imagen o escena 3D se reduce a pocos colores y los tonos que faltan se simulan con patrones de puntos (una matriz de Bayer ordenada o difusión de error), con un aire retro de 1 bit o impreso. Ha vuelto a la web mediante shaders en tiempo real. Es distinto del semitono, que varía el tamaño del punto sobre una trama regular."
   },
   "traits": {
     "en": [
@@ -54,10 +53,10 @@
     ]
   },
   "origin": {
-    "era": "Technique from early computer graphics; revived in 2020s web shaders",
+    "era": "Technique from early computer graphics and printing; revived in 2020s web shaders",
     "notes": {
-      "en": "Wikipedia (summary read 2026-11-05) defines dither as intentionally applied noise used to randomise quantisation error and prevent large-scale patterns such as banding. The census gave year_start 2025 from niccolofanton/dithering-shader (created 2025-05-10, MIT, 'Real-time ordered (Bayer) dithering post-processing effect for 3D scenes'), but that only dates one web revival while the technique is decades older, so year_start is left empty instead of misleading. Distinct from halftone; the halftone entry's note mentioning dithering as an alias should be updated. Spanish: the English term is used as name.es on purpose (no Spanish source; 'tramado' clashes with the halftone screen), with 'tramado' as an alias; see glossary-es.md.",
-      "es": "Wikipedia (resumen leído el 2026-11-05) define el dither como ruido aplicado a propósito para aleatorizar el error de cuantización y evitar patrones a gran escala como las bandas. El censo daba year_start 2025 a partir de niccolofanton/dithering-shader (creado el 2025-05-10, MIT, 'Real-time ordered (Bayer) dithering post-processing effect for 3D scenes'), pero eso solo fecha una recuperación en la web y la técnica es décadas anterior, así que year_start queda vacío para no inducir a error. Es distinto del semitono; hay que actualizar la nota de la entrada halftone que menciona el dithering como alias. Español: se usa a propósito el término inglés como name.es (no hay fuente en español; 'tramado' choca con la trama de semitonos), con 'tramado' como alias; ver glossary-es.md."
+      "en": "Wikipedia defines dither as intentionally applied noise that randomises quantisation error and prevents patterns such as colour banding. It says the technique, in the general sense of added noise, was in use at least as early as 1915 under another name, that by 1964 'dither' had its modern meaning, that early image dithering reduced pictures to 1-bit black and white, that an ordered dither with a Bayer matrix gives a cross-hatch pattern, and that Floyd-Steinberg (1975) is a popular error-diffusion method. The web revival shows in real-time shaders such as Paper Shaders and niccolofanton/dithering-shader, and Low-tech Magazine (2018) dithers every image on its site to cut energy use. The technique is decades older than any of these, so no start year is given. Spanish keeps the English term as the name; 'tramado' is an alias but can be confused with the halftone screen.",
+      "es": "Wikipedia define el dither como ruido aplicado a propósito que aleatoriza el error de cuantización y evita patrones como las bandas de color. Dice que la técnica, en el sentido general de ruido añadido, se usaba al menos desde 1915 con otro nombre, que hacia 1964 'dither' ya tenía su sentido actual, que el tramado de imágenes primitivo las reducía a blanco y negro de 1 bit, que un tramado ordenado con matriz de Bayer da un patrón de trama cruzada y que Floyd-Steinberg (1975) es un método popular de difusión de error. La recuperación en la web se ve en shaders en tiempo real como Paper Shaders y niccolofanton/dithering-shader, y Low-tech Magazine (2018) aplica tramado a todas las imágenes de su sitio para gastar menos energía. La técnica es décadas anterior a todos ellos, así que no se indica año de inicio. En español se mantiene el término inglés como nombre; 'tramado' es un alias, pero puede confundirse con la trama del semitono."
     }
   },
   "use_when": {
@@ -161,26 +160,37 @@
   },
   "examples": [
     {
+      "title": "Low-tech Magazine (solar-powered website)",
+      "url": "https://solar.lowtechmagazine.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16: a production magazine site whose photographs and illustrations are dithered images (a blue-tinted dithered photo of the book on the home page); an earlier article on the site explains the choice and offers 'View original image' and 'View dithered image' links.",
+        "es": "Abierto el 2026-12-16: revista en producción cuyas fotografías e ilustraciones son imágenes tramadas (una foto tramada con tinte azul del libro en la portada); un artículo anterior del sitio explica la decisión y ofrece enlaces 'View original image' y 'View dithered image'."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Paper Shaders: dithering",
       "url": "https://shaders.paper.design/dithering",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: live shader playground showing a sphere rendered in two colours with a dithered pattern, with controls for colours, shape and pixel size.",
-        "es": "Abierto el 2026-11-05: playground de shader en vivo que muestra una esfera dibujada a dos colores con patrón tramado, con controles de color, forma y tamaño de píxel."
+        "en": "Opened 2026-12-16: live shader playground showing a cyan-blue sphere on black drawn with a dither pattern, with controls for colours, type, shape and size. Library demo, not a production site.",
+        "es": "Abierto el 2026-12-16: playground de shader en vivo que muestra una esfera azul cian sobre negro dibujada con un patrón de tramado, con controles de color, tipo, forma y tamaño. Demo de biblioteca, no un sitio en producción."
       },
       "license": "Apache-2.0",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "niccolofanton/dithering-shader (GitHub)",
       "url": "https://github.com/niccolofanton/dithering-shader",
       "type": "repo",
       "note": {
-        "en": "README read 2026-11-06: a 3D model rendered through a 4x4 Bayer dither pass, with a Leva control panel; MIT. The live demo (dithering.niccolofanton.dev) loaded, but its WebGL canvas did not draw in the browser used.",
-        "es": "README leído el 2026-11-06: un modelo 3D pasado por un tramado Bayer de 4x4, con un panel de control Leva; MIT. La demo en vivo (dithering.niccolofanton.dev) cargó, pero su canvas WebGL no se dibujó en el navegador usado."
+        "en": "Opened 2026-12-16: the repository describes a real-time ordered (Bayer) dithering post-processing effect for 3D scenes, built with React Three Fiber and Three.js; MIT per the earlier check. The live demo (dithering.niccolofanton.dev) answers 200, but its canvas was not viewed.",
+        "es": "Abierto el 2026-12-16: el repositorio describe un efecto de posprocesado de tramado ordenado (Bayer) en tiempo real para escenas 3D, hecho con React Three Fiber y Three.js; MIT según la comprobación anterior. La demo en vivo (dithering.niccolofanton.dev) responde 200, pero no se vio su canvas."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -196,10 +206,10 @@
       "title": "Dither, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Dither",
       "type": "other",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
-        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+        "en": "Read 2026-12-16 (page fetch): definition, 1915, 1964 and 1975 dates, Bayer and error-diffusion methods.",
+        "es": "Leído el 2026-12-16 (descarga de la página): definición, fechas de 1915, 1964 y 1975, métodos Bayer y de difusión de error."
       }
     },
     {
@@ -216,6 +226,16 @@
       "note": {
         "en": "Creation date, description and MIT license read from the GitHub API on 2026-11-05.",
         "es": "Fecha de creación, descripción y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "How to Build a Low-tech Website?, Low-tech Magazine (2018-09)",
+      "url": "https://solar.lowtechmagazine.com/2018/09/how-to-build-a-low-tech-website/",
+      "type": "article",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Read 2026-12-16: the site converts images to black and white with four levels of grey by dithering, which makes them about ten times less resource-intensive.",
+        "es": "Leído el 2026-12-16: el sitio convierte las imágenes a blanco y negro con cuatro niveles de gris mediante tramado, lo que las hace unas diez veces menos pesadas."
       }
     },
     {

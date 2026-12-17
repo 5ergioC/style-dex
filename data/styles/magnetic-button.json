@@ -32,29 +32,28 @@
     "elegant"
   ],
   "summary": {
-    "en": "A button or link drifts toward the pointer when the pointer comes near, as if attracted, and springs back to rest when it leaves. Often the label moves a little more than the button for a sense of depth.",
-    "es": "Un botón o enlace se desplaza hacia el puntero cuando este se acerca, como atraído, y vuelve a su sitio con un rebote al alejarse. A menudo la etiqueta se mueve un poco más que el botón para dar sensación de profundidad."
+    "en": "A button or link drifts toward the pointer when the pointer comes near, as if attracted, and springs back to rest when it leaves. Often the label moves by a different amount than the button, for a sense of depth.",
+    "es": "Un botón o enlace se desplaza hacia el puntero cuando este se acerca, como atraído, y vuelve a su sitio con un rebote al alejarse. A menudo la etiqueta se mueve una cantidad distinta que el botón para dar sensación de profundidad."
   },
   "traits": {
     "en": [
       "Element translates a fraction of the pointer's offset from its centre",
       "Activation area larger than the visible button",
       "Elastic return when the pointer leaves",
-      "Inner label moves more than the outer shape (parallax)"
+      "Inner label moves by a different amount than the outer shape (parallax)"
     ],
     "es": [
       "El elemento se desplaza una fracción de la distancia del puntero a su centro",
       "Zona de activación más grande que el botón visible",
       "Vuelta elástica cuando el puntero se va",
-      "La etiqueta interior se mueve más que la forma exterior (parallax)"
+      "La etiqueta interior se mueve una cantidad distinta que la forma exterior (paralaje)"
     ]
   },
   "origin": {
-    "era": "2020s agency and portfolio sites",
-    "year_start": 2020,
+    "era": "Agency and portfolio sites, documented from 2020",
     "notes": {
-      "en": "year_start 2020 is an evidence floor: codrops/MagneticButtons ('A set of buttons with a magnetic interaction and a hover effect', MIT) was created 2020-08-05; codrops/3DGridContentPreview ('magnetic hover effect', MIT) on 2021-04-21 (GitHub API, 2026-11-05). A search snippet said the README credits Cuberto's site as inspiration; the README was not opened, so that is unverified. Spanish name and aliases are drafts.",
-      "es": "year_start 2020 es un mínimo con evidencia: codrops/MagneticButtons ('A set of buttons with a magnetic interaction and a hover effect', MIT) se creó el 2020-08-05; codrops/3DGridContentPreview ('magnetic hover effect', MIT), el 2021-04-21 (API de GitHub, 2026-11-05). Un fragmento de búsqueda decía que el README atribuye la inspiración al sitio de Cuberto; el README no se abrió, así que eso está sin verificar. El nombre y los alias en español son borradores."
+      "en": "The README of Codrops' MagneticButtons repository (created August 2020, MIT) says the buttons are inspired by the button animation seen on Cuberto, and the Codrops article by Manoela Ilic says the idea came from seeing a nice one on Cuberto. Cuberto later published the code of its own Cursor and Magnetic component (Cuberto blog, 2021). Codrops' 3DGridContentPreview (2021) applies a magnetic hover effect to a grid of image cards.",
+      "es": "El README del repositorio MagneticButtons de Codrops (creado en agosto de 2020, MIT) dice que los botones se inspiran en la animación de botones vista en Cuberto, y el artículo de Codrops de Manoela Ilic cuenta que la idea nació al ver uno muy bonito en Cuberto. Cuberto publicó después el código de su propio componente Cursor and Magnetic (blog de Cuberto, 2021). El repositorio 3DGridContentPreview de Codrops (2021) aplica un hover magnético a una retícula de tarjetas de imagen."
     }
   },
   "use_when": {
@@ -135,26 +134,37 @@
   },
   "examples": [
     {
+      "title": "Dennis Snellenberg (freelance designer and developer)",
+      "url": "https://dennissnellenberg.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16 at 1440 px: the navigation and footer links carry a 'magnetic' class with strength attributes (for example 24 for the link and 12 for its label). The page's script moves the link and its inner label toward the pointer by different amounts on mouse move and eases them back with an elastic curve on mouse leave, only above 540 px wide. Confirmed from markup and script; the motion was not seen on screen (simulated events did not trigger it).",
+        "es": "Abierto el 2026-12-16 a 1440 px: los enlaces de navegación y del pie llevan una clase 'magnetic' con atributos de intensidad (por ejemplo 24 para el enlace y 12 para su etiqueta). El script de la página mueve el enlace y su etiqueta interior hacia el puntero en cantidades distintas al mover el ratón y los devuelve con una curva elástica al salir, solo a partir de 540 px de ancho. Confirmado a partir del marcado y del script; no se vio el movimiento en pantalla (los eventos simulados no lo activaron)."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Magnetic Buttons, Codrops demo",
       "url": "https://tympanus.net/Development/MagneticButtons/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: a single centred button on a plain ground with a pager to several variants; the pull only shows on hover, so a still screenshot shows a resting button.",
-        "es": "Abierto el 2026-11-05: un único botón centrado sobre un fondo liso con un paginador hacia varias variantes; la atracción solo se ve al pasar el cursor, así que una captura fija muestra el botón en reposo."
+        "en": "Reopened 2026-12-16: still loads, titled 'Magnetic Buttons with Hover Effects | Demo 1 | Codrops'. Content as read on 2026-11-05: a single centred button on a plain ground with a pager to several variants; the pull only shows on hover, so a still screenshot shows a resting button.",
+        "es": "Reabierto el 2026-12-16: sigue cargando, con el título 'Magnetic Buttons with Hover Effects | Demo 1 | Codrops'. Contenido según la lectura del 2026-11-05: un único botón centrado sobre un fondo liso con un paginador hacia varias variantes; la atracción solo se ve al pasar el cursor, así que una captura fija muestra el botón en reposo."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "3D Grid Interaction with Content Preview, Codrops demo",
       "url": "https://tympanus.net/Development/3DGridContentPreview/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a large month heading and image cards in a grid that respond to the pointer with a magnetic hover; the pull only shows while hovering. MIT (GitHub API).",
-        "es": "Abierto el 2026-11-06: un gran titular de mes y tarjetas de imagen en una retícula que responden al puntero con un hover magnético; la atracción solo se ve al pasar el cursor. MIT (API de GitHub)."
+        "en": "Reopened 2026-12-16: still loads, titled '3D Grid Interaction with Content Preview | Codrops'. Content as read on 2026-11-06: a large month heading and image cards in a grid that respond to the pointer with a magnetic hover; the pull only shows while hovering. MIT (GitHub API).",
+        "es": "Reabierto el 2026-12-16: sigue cargando, con el título '3D Grid Interaction with Content Preview | Codrops'. Contenido según la lectura del 2026-11-06: un gran titular de mes y tarjetas de imagen en una retícula que responden al puntero con un hover magnético; la atracción solo se ve al pasar el cursor. MIT (API de GitHub)."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -166,20 +176,40 @@
       "title": "codrops/MagneticButtons (GitHub)",
       "url": "https://github.com/codrops/MagneticButtons",
       "type": "repo",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
-        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+        "en": "Description, creation date and MIT license read from the GitHub API; README read on 2026-12-16 (credits Cuberto as the inspiration).",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub; README leído el 2026-12-16 (atribuye la inspiración a Cuberto)."
       }
     },
     {
       "title": "codrops/3DGridContentPreview (GitHub)",
       "url": "https://github.com/codrops/3DGridContentPreview",
       "type": "repo",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Read from the GitHub API on 2026-11-05.",
         "es": "Leído en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "Magnetic Buttons, Manoela Ilic, Codrops (2020)",
+      "url": "https://tympanus.net/codrops/2020/08/05/magnetic-buttons/",
+      "type": "article",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Says the idea came from a button seen on Cuberto. The page itself shows no publication date; 2020-08 comes from its URL.",
+        "es": "Dice que la idea surgió de un botón visto en Cuberto. La propia página no muestra fecha de publicación; 2020-08 sale de su URL."
+      }
+    },
+    {
+      "title": "Cursor and Magnetic JS component, Cuberto blog (2021)",
+      "url": "https://cuberto.com/blog/cursor-magnetic-js-component/",
+      "type": "article",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Post gives the source of Cuberto's Cursor and Magnetic component that the agency says it uses in its projects; it names no license and no author.",
+        "es": "La entrada ofrece el código del componente Cursor and Magnetic de Cuberto, que la agencia dice usar en sus proyectos; no indica licencia ni autor."
       }
     }
   ],

@@ -5,14 +5,9 @@
     "es": "Lienzo infinito"
   },
   "aliases": {
-    "en": [
-      "zoomable canvas",
-      "whiteboard canvas",
-      "spatial canvas"
-    ],
+    "en": [],
     "es": [
-      "pizarra infinita",
-      "lienzo con zoom"
+      "canvas infinito"
     ]
   },
   "kinds": [
@@ -46,7 +41,7 @@
       "Overview at low zoom, detail at high zoom"
     ],
     "es": [
-      "Desplazamiento arrastrando y zoom con la rueda o con pinza",
+      "Desplazamiento arrastrando y zoom con la rueda o con un gesto de pellizco",
       "Fondo de puntos o líneas que escala con el zoom",
       "Objetos colocados por coordenadas, no por el flujo del documento",
       "Barras de herramientas flotantes y poco marco fijo",
@@ -54,10 +49,10 @@
     ]
   },
   "origin": {
-    "era": "2010s and 2020s product UI (whiteboards, design and node tools)",
+    "era": "Product UI pattern; a history timeline starts in 1963; common in whiteboard and design tools since the 2010s",
     "notes": {
-      "en": "year_start is empty: the evidence found only gives floors for specific tools (excalidraw repo created 2020-01-02, MIT; tldraw repo 2021-05-09; GitHub API, 2026-11-05), and the pattern is clearly older; the infinitecanvas.tools history page was not checked. Kept as an entry by Sergio's decision (coverage.md, answer 9): a product pattern rather than a marketing-site layout. Webflow's 2026 trend list names 'the infinite canvas' for sites. 'spatial canvas' is an inferred alias, not seen verbatim. Spanish name and aliases are drafts.",
-      "es": "year_start queda vacío: la evidencia encontrada solo da mínimos para herramientas concretas (repositorio de excalidraw creado el 2020-01-02, MIT; repositorio de tldraw, 2021-05-09; API de GitHub, 2026-11-05), y el patrón es claramente anterior; no se revisó la página de historia de infinitecanvas.tools. Se mantiene como entrada por decisión de Sergio (coverage.md, respuesta 9): es un patrón de producto más que un diseño de sitio de marketing. La lista de tendencias 2026 de Webflow incluye 'the infinite canvas' para sitios. 'spatial canvas' es un alias inferido, no visto literalmente. El nombre y los alias en español son borradores."
+      "en": "infinitecanvas.tools describes these tools as an expansive workspace where people organize content their own way, zoom out for an overview and in for detail, and move and edit objects directly. Its history timeline starts with Sketchpad in 1963 and says the term \"Infinite Canvas\" was coined in 2000 (it does not say by whom). The Infinite Canvas Tutorial lists Figma, tldraw and Excalidraw as examples, and the GitHub repositories of Excalidraw (created 2020) and tldraw (2021) give a floor for the open-source whiteboards. Webflow's 2026 trends article treats the infinite canvas as a look for websites too, built from motifs such as blank canvases, dot grids and connected nodes.",
+      "es": "infinitecanvas.tools describe estas herramientas como un espacio de trabajo amplio donde cada persona organiza el contenido a su manera, aleja la vista para ver el conjunto y se acerca para el detalle, y mueve y edita los objetos directamente. Su cronología empieza con Sketchpad en 1963 y dice que el término \"Infinite Canvas\" se acuñó en 2000 (no dice quién). El Infinite Canvas Tutorial cita Figma, tldraw y Excalidraw como ejemplos, y los repositorios de GitHub de Excalidraw (creado en 2020) y tldraw (2021) dan una fecha mínima para las pizarras de código abierto. El artículo de tendencias 2026 de Webflow trata el lienzo infinito también como un aspecto para sitios web, hecho con motivos como lienzos en blanco, retículas de puntos y nodos conectados."
     }
   },
   "use_when": {
@@ -169,22 +164,33 @@
       "url": "https://excalidraw.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: open whiteboard with a floating toolbar, hand-drawn style and a pannable, zoomable canvas.",
-        "es": "Abierto el 2026-11-05: pizarra abierta con barra de herramientas flotante, estilo dibujado a mano y un lienzo que se desplaza y amplía."
+        "en": "Opened 2026-12-16 at 1440 px: the whiteboard loads with a toolbar, two canvas layers and a zoom control at 100% (read from the page).",
+        "es": "Abierto el 2026-12-16 a 1440 px: la pizarra carga con una barra de herramientas, dos capas de lienzo y un control de zoom al 100% (leído de la página)."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "tldraw (whiteboard app)",
+      "url": "https://www.tldraw.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16 at 1440 px: the app itself is a canvas with a toolbar and a zoom indicator at 100%, a sign-in prompt to share, and a link to build with the SDK. Panning and zooming were not tried.",
+        "es": "Abierto el 2026-12-16 a 1440 px: la propia aplicación es un lienzo con una barra de herramientas y un indicador de zoom al 100%, una invitación a iniciar sesión para compartir y un enlace para construir con el SDK. No se probó el desplazamiento ni el zoom."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     },
     {
       "title": "tldraw, infinite canvas SDK for React",
       "url": "https://tldraw.dev/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05 as text: the SDK's marketing site ('Build infinite canvas apps in React'); the canvas itself was not tried on this page.",
-        "es": "Abierto el 2026-11-05 como texto: el sitio comercial del SDK ('Build infinite canvas apps in React'); el lienzo en sí no se probó en esta página."
+        "en": "Reopened 2026-12-16: still loads. The SDK's marketing site ('Build infinite canvas apps in React') with a code sample and a customer list; the page text has no live canvas.",
+        "es": "Reabierto el 2026-12-16: sigue cargando. El sitio comercial del SDK ('Build infinite canvas apps in React') con un ejemplo de código y una lista de clientes; el texto de la página no incluye un lienzo en vivo."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -197,13 +203,13 @@
       "title": "Infinite Canvas: Tools that work the way we think",
       "url": "https://infinitecanvas.tools/",
       "type": "other",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "What is an infinite canvas, Infinite Canvas Tutorial (Yuqi Pan)",
       "url": "https://infinite-canvas-tutorial.pages.dev/guide/what-is-an-infinite-canvas",
       "type": "docs",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "MIT-licensed tutorial; source for the defining traits.",
         "es": "Tutorial con licencia MIT; fuente de los rasgos que lo definen."
@@ -213,13 +219,13 @@
       "title": "8 web design trends to watch in 2026, Leah Retta, Webflow blog (2025-12-23)",
       "url": "https://webflow.com/blog/web-design-trends-2026",
       "type": "article",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "excalidraw/excalidraw and tldraw/tldraw (GitHub API)",
       "url": "https://github.com/excalidraw/excalidraw",
       "type": "repo",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Creation dates and licenses read on 2026-11-05.",
         "es": "Fechas de creación y licencias leídas el 2026-11-05."

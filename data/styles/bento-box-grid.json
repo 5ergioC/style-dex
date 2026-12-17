@@ -12,8 +12,7 @@
       "bento layout"
     ],
     "es": [
-      "cuadrícula bento",
-      "bento"
+      "cuadrícula bento"
     ]
   },
   "kinds": [
@@ -48,7 +47,7 @@
     ],
     "es": [
       "Tarjetas de tamaños mezclados (anchas, altas, cuadradas) encajadas en una retícula sin huecos sobrantes",
-      "Radio de esquina grande y constante (aprox. 16–28px)",
+      "Radio de esquina grande y constante (aprox. 16–28 px)",
       "Medianiles uniformes y bastante estrechos entre tarjetas",
       "Una idea por tarjeta: un titular breve más una imagen, cifra, gráfico o ilustración",
       "Fondo de página neutro con tarjetas en blanco, gris claro o tintes de marca",
@@ -58,8 +57,8 @@
   "origin": {
     "era": "2020s product-marketing web, popularised by Apple product pages and keynote graphics (origin disputed)",
     "notes": {
-      "en": "freeCodeCamp traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and credits CSS Grid for its spread; it does not claim Apple originated it. WebDesignerDepot (2023) says 'the origin is disputed', with some crediting Apple and others Microsoft's Metro UI. A 2022 start (Apple's iPhone 14 page) appears only in unopened search snippets, so year_start is omitted. 2026 trend reports (Fireart, DesignRush) treat bento as continuing; no source uses 'Bento 2.0'. year_start left empty (checked 2026-11-04): WebDesignerDepot (2023) says the origin is disputed (Apple vs Microsoft Metro) and gives no start year; no opened source dates a founding work or coinage.",
-      "es": "freeCodeCamp atribuye el nombre a la caja bento japonesa, dice que Apple usa el patrón en videos promocionales e infografías y atribuye su difusión a CSS Grid; no afirma que Apple lo originara. WebDesignerDepot (2023) dice que 'el origen es discutido': unos lo atribuyen a Apple y otros a Metro UI de Microsoft. Un inicio en 2022 (la página del iPhone 14 de Apple) aparece solo en fragmentos de búsqueda no abiertos, así que se omite year_start. Los informes de tendencias de 2026 (Fireart, DesignRush) tratan el bento como vigente; ninguna fuente usa 'Bento 2.0'. year_start vacío (revisado 2026-11-04): WebDesignerDepot (2023) dice que el origen es discutido (Apple frente a Metro de Microsoft) y no da año de inicio; ninguna fuente abierta fecha una obra fundacional ni la acuñación."
+      "en": "freeCodeCamp (2024) traces the name to the Japanese bento box, says Apple uses the pattern in promotional videos and infographics, and says the trend gained popularity with CSS Grid Layout. WebDesignerDepot (2023) says the origin is disputed: some credit Apple, others point out that Microsoft's Metro UI was effectively bento. No opened source dates a first use or coinage, so no start year is set. DesignRush's 2026 trend report lists bento grids as a trend, while Fireart's 2026 report calls them a 'paradox', heavily promoted by site builders.",
+      "es": "freeCodeCamp (2024) atribuye el nombre a la caja bento japonesa, dice que Apple usa el patrón en videos promocionales e infografías y que la tendencia ganó popularidad con CSS Grid Layout. WebDesignerDepot (2023) dice que el origen es discutido: unos lo atribuyen a Apple y otros señalan que Metro UI de Microsoft era en la práctica un bento. Ninguna fuente abierta fecha un primer uso ni la acuñación, así que no se indica año de inicio. El informe de tendencias de 2026 de DesignRush incluye las cuadrículas bento como tendencia, mientras que el de Fireart las llama una 'paradoja', muy promovida por los constructores de sitios."
     }
   },
   "use_when": {
@@ -181,26 +180,37 @@
   },
   "examples": [
     {
+      "title": "Linear homepage",
+      "url": "https://linear.app/",
+      "type": "site",
+      "note": {
+        "en": "Dark product page whose feature sections are bento-style grids: markup with --bento-columns variables sets rows of three equal cells, then 2:1 and 1:1 splits, each cell holding one feature with a short caption. The cells are joined by hairline dividers with square corners, so it is the flat, gapless end of the pattern rather than rounded cards. Seen at 1280 px wide on 2026-12-16.",
+        "es": "Página de producto oscura cuyas secciones de funciones son retículas de estilo bento: el código usa variables --bento-columns para fijar filas de tres celdas iguales y luego divisiones 2:1 y 1:1, y cada celda contiene una función con un texto breve. Las celdas se unen con líneas finas y esquinas rectas, así que es el extremo plano y sin huecos del patrón y no tarjetas redondeadas. Vista a 1280 px de ancho el 2026-12-16."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Stripe homepage",
       "url": "https://stripe.com/",
       "type": "site",
       "note": {
-        "en": "The 'modular solutions' section is a bento grid: cards with class names 'modular-solutions-bento-card' laid out as one wide plus one narrow card, then three equal cards, then one full-width card (payments, billing, agentic commerce, issuing, crypto, connect). Card corners are small (about 6px) rather than the typical large radius. Redirects by locale (opened as /es-us).",
-        "es": "La sección 'modular solutions' es una retícula bento: tarjetas con la clase 'modular-solutions-bento-card' dispuestas como una ancha y una estrecha, luego tres iguales y luego una de ancho completo (pagos, facturación, comercio agéntico, emisión, cripto, connect). Las esquinas son pequeñas (unos 6px) en lugar del radio grande habitual. Redirige según la región (se abrió como /es-us)."
+        "en": "The 'modular solutions' section is a bento grid: cards with class names 'modular-solutions-bento-card' laid out as one wide plus one narrow card, then three equal cards, then one full-width card (still present on 2026-12-16, with cards about 800 px wide and 670 px tall). Card corners are small (about 6 px) rather than the typical large radius. Redirects by locale (opened as /es-us).",
+        "es": "La sección 'modular solutions' es una retícula bento: tarjetas con la clase 'modular-solutions-bento-card' dispuestas como una ancha y una estrecha, luego tres iguales y luego una de ancho completo (todavía presente el 2026-12-16, con tarjetas de unos 800 px de ancho por 670 px de alto). Las esquinas son pequeñas (unos 6 px) en lugar del radio grande habitual. Redirige según la región (se abrió como /es-us)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Procreate",
       "url": "https://procreate.com/",
       "type": "site",
       "note": {
-        "en": "Homepage product grid ('home-grid') of rounded tiles (24px radius) with half, quarter and three-quarter width variants on a 12-column grid, one app per tile.",
-        "es": "Retícula de productos de la portada ('home-grid') con mosaicos redondeados (radio de 24px) en variantes de media, cuarta y tres cuartas partes de ancho sobre una retícula de 12 columnas, una app por mosaico."
+        "en": "Homepage product grid ('home-grid'): four rounded tiles (24 px radius), one app per tile, in two rows of two; at 1280 px the row widths are about 576 + 577 and 374 + 779 px, on a dark page. Checked in a browser on 2026-12-16.",
+        "es": "Retícula de productos de la portada ('home-grid'): cuatro mosaicos redondeados (radio de 24 px), una app por mosaico, en dos filas de dos; a 1280 px los anchos por fila son de unos 576 + 577 y 374 + 779 px, sobre una página oscura. Comprobada en un navegador el 2026-12-16."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [

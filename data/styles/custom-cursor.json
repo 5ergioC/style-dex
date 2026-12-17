@@ -13,7 +13,8 @@
     ],
     "es": [
       "cursor animado",
-      "seguidor del cursor"
+      "seguidor del cursor",
+      "custom cursor"
     ]
   },
   "kinds": [
@@ -42,22 +43,21 @@
     "en": [
       "A dot or ring that trails the pointer with easing",
       "Grows, inverts colour or shows a label over interactive elements",
-      "Often uses mix-blend-mode: difference to stay visible on any ground",
+      "Often uses a CSS blend mode such as difference or exclusion to stay visible on any ground",
       "Hidden on touch devices"
     ],
     "es": [
       "Un punto o anillo que sigue al puntero con suavizado",
       "Crece, invierte el color o muestra una etiqueta sobre los elementos interactivos",
-      "Suele usar mix-blend-mode: difference para verse sobre cualquier fondo",
+      "Suele usar un modo de fusión de CSS, como difference o exclusion, para verse sobre cualquier fondo",
       "Oculto en dispositivos táctiles"
     ]
   },
   "origin": {
-    "era": "2020s portfolio and agency sites",
-    "year_start": 2020,
+    "era": "Animated versions in 2020s portfolio and agency sites; CSS image cursors earlier",
     "notes": {
-      "en": "year_start 2020 is only an evidence floor: codrops/AnimatedCustomCursor ('interactive custom cursor animations using SVG filters', MIT) was created 2020-03-24 (GitHub API). Replacing the cursor image with CSS cursor: url() is far older, but no dated source for it was opened. codrops/GooeyCursor (2023, MIT) and fuzionix/curzr (2022, no license file per the GitHub API) are later. Spanish name and aliases are drafts.",
-      "es": "year_start 2020 es solo un mínimo con evidencia: codrops/AnimatedCustomCursor ('interactive custom cursor animations using SVG filters', MIT) se creó el 2020-03-24 (API de GitHub). Sustituir la imagen del cursor con cursor: url() en CSS es muy anterior, pero no se abrió ninguna fuente fechada. codrops/GooeyCursor (2023, MIT) y fuzionix/curzr (2022, sin archivo de licencia según la API de GitHub) son posteriores. El nombre y los alias en español son borradores."
+      "en": "CSS lets a page replace the pointer image: the cursor property accepts url() images with a keyword fallback, and MDN recommends keeping them at 32 by 32 pixels or smaller and making sure the cursor still shows which action is available (MDN). The animated variant, a separate element that follows the mouse, appears in Codrops' AnimatedCustomCursor experiments (SVG filters; repository created March 2020) and its GooeyCursor (2023, GitHub). The Cuberto agency publishes the code of its Cursor and Magnetic component, which it says it uses in its projects (Cuberto blog, 2021).",
+      "es": "CSS permite sustituir la imagen del puntero: la propiedad cursor acepta imágenes con url() y un valor de respaldo, y MDN recomienda que midan 32 por 32 píxeles o menos y que el cursor siga indicando qué acción hay disponible (MDN). La variante animada, un elemento aparte que sigue al ratón, aparece en los experimentos AnimatedCustomCursor de Codrops (con filtros SVG; repositorio creado en marzo de 2020) y en su GooeyCursor (2023, GitHub). La agencia Cuberto publica el código de su componente Cursor and Magnetic, que dice usar en sus proyectos (blog de Cuberto, 2021)."
     }
   },
   "use_when": {
@@ -151,22 +151,33 @@
       "url": "https://tympanus.net/Development/AnimatedCustomCursor/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: portfolio-style demo page whose cursor is a drawn element distorted with SVG filters over the large headline links. The cursor only shows while moving the mouse, so a still screenshot shows little.",
-        "es": "Abierto el 2026-11-05: página de demo tipo portafolio cuyo cursor es un elemento dibujado y deformado con filtros SVG sobre los grandes enlaces del titular. El cursor solo aparece al mover el ratón, así que una captura fija muestra poco."
+        "en": "Reopened 2026-12-16: still loads, titled 'Animated Custom Cursor Effect | Demo 1 | Codrops'. Content as read on 2026-11-05: portfolio-style demo whose cursor is a drawn element distorted with SVG filters over the large headline links; the cursor only shows while moving the mouse, so a still screenshot shows little.",
+        "es": "Reabierto el 2026-12-16: sigue cargando, con el título 'Animated Custom Cursor Effect | Demo 1 | Codrops'. Contenido según la lectura del 2026-11-05: página de demo tipo portafolio cuyo cursor es un elemento dibujado y deformado con filtros SVG sobre los grandes enlaces del titular; el cursor solo aparece al mover el ratón, así que una captura fija muestra poco."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Cuberto (design and development agency)",
+      "url": "https://cuberto.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16 at 1440 px: the page carries a fixed, non-interactive 'Cursor' element that stays hidden until the pointer moves, then follows it. It is drawn as a white dot (a 10 rem circle scaled to 0.1) with mix-blend-mode: exclusion, grows over links and when pressed, and is hidden on touch devices. Confirmed from the page's markup and styles with simulated pointer events, not by watching it on screen.",
+        "es": "Abierto el 2026-12-16 a 1440 px: la página incluye un elemento 'Cursor' fijo y no interactivo que permanece oculto hasta que se mueve el puntero y entonces lo sigue. Se dibuja como un punto blanco (un círculo de 10 rem a escala 0,1) con mix-blend-mode: exclusion, crece sobre los enlaces y al pulsar, y se oculta en dispositivos táctiles. Confirmado a partir del marcado y los estilos de la página con eventos de puntero simulados, no viéndolo en pantalla."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     },
     {
       "title": "fuzionix/curzr, custom cursor library (GitHub)",
       "url": "https://github.com/fuzionix/curzr",
       "type": "repo",
       "note": {
-        "en": "Repo page read 2026-11-05 ('A library of fascinating high quality custom cursor and interactive effect'). No license file per the GitHub API, so treat the code as all rights reserved.",
-        "es": "Página del repositorio leída el 2026-11-05 ('A library of fascinating high quality custom cursor and interactive effect'). Sin archivo de licencia según la API de GitHub, así que el código se considera con todos los derechos reservados."
+        "en": "Repo page reopened 2026-12-16 ('A library of fascinating high quality custom cursor and interactive effect'). The GitHub API still shows no license, so treat the code as all rights reserved.",
+        "es": "Página del repositorio reabierta el 2026-12-16 ('A library of fascinating high quality custom cursor and interactive effect'). La API de GitHub sigue sin mostrar licencia, así que el código se considera con todos los derechos reservados."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -179,13 +190,13 @@
       "title": "cursor, MDN",
       "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/cursor",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "codrops/AnimatedCustomCursor (GitHub)",
       "url": "https://github.com/codrops/AnimatedCustomCursor",
       "type": "repo",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Creation date and MIT license read from the GitHub API on 2026-11-05.",
         "es": "Fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
@@ -195,7 +206,7 @@
       "title": "codrops/GooeyCursor (GitHub)",
       "url": "https://github.com/codrops/GooeyCursor",
       "type": "repo",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "\"Building Construction\", photo by Leeroy (StockSnap)",
@@ -217,6 +228,16 @@
       "note": {
         "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
         "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Cursor and Magnetic JS component, Cuberto blog (2021)",
+      "url": "https://cuberto.com/blog/cursor-magnetic-js-component/",
+      "type": "article",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Post gives the source of Cuberto's Cursor and Magnetic component (jQuery and GSAP 3) that the agency says it uses in its projects; it names no license and no author.",
+        "es": "La entrada ofrece el código del componente Cursor and Magnetic de Cuberto (jQuery y GSAP 3), que la agencia dice usar en sus proyectos; no indica licencia ni autor."
       }
     }
   ],

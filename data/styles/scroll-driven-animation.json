@@ -7,17 +7,12 @@
   "aliases": {
     "en": [
       "scroll-linked animation",
-      "scroll-triggered animation",
       "scroll-based animation",
-      "scrubbed animation",
-      "ScrollTrigger",
-      "scroll timeline",
-      "view timeline"
+      "scrubbed animation"
     ],
     "es": [
-      "animación impulsada por el scroll",
       "animación ligada al scroll",
-      "animación al hacer scroll"
+      "animación basada en el scroll"
     ]
   },
   "kinds": [
@@ -39,7 +34,7 @@
   ],
   "summary": {
     "en": "An animation whose progress follows the scroll position of a container, or an element's progress through the viewport, instead of time. Native CSS does it with animation-timeline: scroll() or view() and can run off the main thread; JavaScript libraries such as GSAP ScrollTrigger cover the same ground with more control.",
-    "es": "Una animación cuyo avance sigue la posición de scroll de un contenedor, o el paso de un elemento por la ventana, en lugar del tiempo. El CSS nativo lo hace con animation-timeline: scroll() o view() y puede ejecutarse fuera del hilo principal; librerías JavaScript como GSAP ScrollTrigger cubren lo mismo con más control."
+    "es": "Una animación cuyo avance sigue la posición de scroll de un contenedor, o el paso de un elemento por la ventana, en lugar del tiempo. El CSS nativo lo hace con animation-timeline: scroll() o view() y puede ejecutarse fuera del hilo principal; bibliotecas de JavaScript como GSAP ScrollTrigger cubren lo mismo con más control."
   },
   "traits": {
     "en": [
@@ -63,8 +58,8 @@
     "era": "JavaScript scroll libraries in the 2010s; CSS specification from 2022",
     "year_start": 2022,
     "notes": {
-      "en": "2022 is the W3C First Public Working Draft of Scroll-driven Animations (2022-10-25); the current TR is the Working Draft of 2023-06-06. JS scroll animation is older; GSAP ScrollTrigger's first release version is [unverified]. Naming: the W3C title is 'Scroll-driven Animations'; GSAP says 'scroll-based' and separates trigger (play once at a threshold) from scrub (progress follows scroll). Spanish names are unsourced drafts; the Spanish MDN pages were empty in Phase A.",
-      "es": "2022 es el First Public Working Draft del W3C de Scroll-driven Animations (2022-10-25); el TR actual es el Working Draft del 2023-06-06. La animación por scroll con JS es anterior; la versión del primer lanzamiento de GSAP ScrollTrigger está [sin verificar]. Nombres: el título del W3C es 'Scroll-driven Animations'; GSAP dice 'scroll-based' y separa trigger (se reproduce una vez al cruzar un umbral) de scrub (el progreso sigue al scroll). Los nombres en español son borradores sin fuente; las páginas de MDN en español estaban vacías en la fase A."
+      "en": "The W3C published the First Public Working Draft of Scroll-driven Animations on 2022-10-25, and the current report is the Working Draft of 2023-06-06 (W3C). Chrome for Developers (Bramus, 2023) says the declarative CSS APIs arrive from Chrome 115 and, because they build on CSS Animations and the Web Animations API, scroll-driven animations can run off the main thread, unlike animations driven by scroll events. JavaScript libraries cover the same ground: the GSAP docs describe ScrollTrigger as a way to scrub, pin, snap or trigger anything scroll-related, so one tool covers both triggering once and following the scroll position.",
+      "es": "El W3C publicó el First Public Working Draft de Scroll-driven Animations el 2022-10-25, y el documento vigente es el Working Draft del 2023-06-06 (W3C). Chrome for Developers (Bramus, 2023) dice que las APIs declarativas de CSS llegan desde Chrome 115 y que, como se apoyan en CSS Animations y en la Web Animations API, las animaciones guiadas por el scroll pueden ejecutarse fuera del hilo principal, a diferencia de las movidas por eventos de scroll. Las bibliotecas de JavaScript cubren lo mismo: la documentación de GSAP describe ScrollTrigger como una forma de vincular al scroll, fijar, encajar en posiciones o disparar cualquier cosa relacionada con él, de modo que una sola herramienta cubre tanto el disparo único como el seguimiento de la posición."
     }
   },
   "use_when": {
@@ -164,7 +159,7 @@
     ],
     "notes": {
       "en": "Browser support (read 2026-11-04): the Chrome for Developers article's support badges show Chrome 115, Edge 115, Firefox 159 and Safari 26; MDN's animation-timeline page marks it 'Baseline 2026, Newly available', since October 2026. Older browsers need the flackr/scroll-timeline polyfill or a JS library. MDN notes the animation shorthand resets animation-timeline, so declare the timeline after it. The JS APIs are ScrollTimeline and ViewTimeline, passed to element.animate(). React Bits components are listed as a reference only: their license is MIT + Commons Clause 1.0, which forbids selling or redistributing the components themselves.",
-      "es": "Soporte (leído el 2026-11-04): las insignias del artículo de Chrome for Developers muestran Chrome 115, Edge 115, Firefox 159 y Safari 26; la página de MDN de animation-timeline lo marca como 'Baseline 2026, Newly available', desde octubre de 2026. Los navegadores anteriores necesitan el polyfill flackr/scroll-timeline o una librería JS. MDN advierte que el atajo animation reinicia animation-timeline, así que declara la línea de tiempo después. Las APIs JS son ScrollTimeline y ViewTimeline, que se pasan a element.animate(). Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
+      "es": "Soporte (leído el 2026-11-04): las insignias del artículo de Chrome for Developers muestran Chrome 115, Edge 115, Firefox 159 y Safari 26; la página de MDN de animation-timeline lo marca como 'Baseline 2026, Newly available', desde octubre de 2026. Los navegadores anteriores necesitan el polyfill flackr/scroll-timeline o una biblioteca de JS. MDN advierte que el atajo animation reinicia animation-timeline, así que declara la línea de tiempo después. Las APIs JS son ScrollTimeline y ViewTimeline, que se pasan a element.animate(). Los componentes de React Bits figuran solo como referencia: su licencia es MIT + Commons Clause 1.0, que prohíbe vender o redistribuir los componentes en sí."
     }
   },
   "ratings": {
@@ -186,22 +181,22 @@
       "url": "https://www.redbus.my/things-to-do/",
       "type": "site",
       "note": {
-        "en": "Production: the page's stylesheets use animation-timeline: view() with animation-range: entry on its image slider and search widget (inspected 2026-11-04). Chrome for Developers profiles redBus, Tokopedia and Policybazaar as adopters.",
-        "es": "Producción: las hojas de estilo de la página usan animation-timeline: view() con animation-range: entry en su carrusel de imágenes y su buscador (inspeccionado el 2026-11-04). Chrome for Developers presenta a redBus, Tokopedia y Policybazaar como adoptantes."
+        "en": "Production. Opened 2026-12-16: the page's home stylesheet declares animation-timeline: view() with animation-range: entry. Chrome for Developers (case studies) profiles redBus, Tokopedia and Policybazaar as adopters. What the effect looks like on screen was not viewed.",
+        "es": "Producción. Abierto el 2026-12-16: la hoja de estilos principal de la página declara animation-timeline: view() con animation-range: entry. Chrome for Developers (casos de estudio) presenta a redBus, Tokopedia y Policybazaar como adoptantes. No se vio cómo luce el efecto en pantalla."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Scroll-driven Animations demos, Bramus",
       "url": "https://scroll-driven-animations.style/",
       "type": "site",
       "note": {
-        "en": "Demo collection, not production: reading progress indicator, carousel indicators, image reveals, cover-to-header, contact list, each in CSS and JS versions. Licence not found.",
-        "es": "Colección de demos, no producción: indicador de progreso de lectura, indicadores de carrusel, revelado de imágenes, portada que se vuelve cabecera, lista de contactos, cada uno en versión CSS y JS. No se encontró licencia."
+        "en": "Demo collection by Bramus, not production. Opened 2026-12-16: its intro defines scroll-driven animations as linked to the scroll position of a scroll container, with demos and tools. Licence not found.",
+        "es": "Colección de demos de Bramus, no producción. Abierto el 2026-12-16: su introducción define las animaciones guiadas por el scroll como ligadas a la posición de scroll de un contenedor, con demos y herramientas. No se encontró licencia."
       },
       "license": null,
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -213,23 +208,23 @@
       "title": "Scroll-driven Animations, W3C Working Draft (2023-06-06)",
       "url": "https://www.w3.org/TR/scroll-animations-1/",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Scroll-driven Animations Module Level 1, publication history (W3C)",
       "url": "https://www.w3.org/standards/history/scroll-animations-1/",
       "type": "docs",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Opened in Phase A: First Public Working Draft 2022-10-25.",
-        "es": "Abierta en la fase A: First Public Working Draft 2022-10-25."
+        "en": "Opened 2026-12-16: First Public Working Draft 2022-10-25.",
+        "es": "Abierta el 2026-12-16: First Public Working Draft 2022-10-25."
       }
     },
     {
       "title": "Animate elements on scroll with Scroll-driven animations, Bramus, Chrome for Developers (2023-05-05)",
       "url": "https://developer.chrome.com/docs/css-ui/scroll-driven-animations",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Scroll-driven animations case studies, Chrome for Developers",
@@ -257,7 +252,7 @@
       "title": "ScrollTrigger, GSAP docs",
       "url": "https://gsap.com/docs/v3/Plugins/ScrollTrigger/",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "\"Ocean Waves\", photo by JJ Skys the Limit (StockSnap)",

@@ -233,7 +233,7 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Opened in Phase A; returned HTTP 403 when re-checked on 2026-11-04.",
+        "en": "Returned HTTP 403 to automated checks on 2026-11-04.",
         "es": "Abierta en la fase A; devolvió HTTP 403 al revisarla el 2026-11-04."
       }
     },
