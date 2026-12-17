@@ -10,24 +10,26 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
   const styles = viewsOf(getStyles(), locale);
 
   return (
-    <div className="wrap">
+    <>
       <HomeHero locale={locale as Locale} styles={styles} kindLabels={m.common.kinds} labels={{ ...m.home, pick: m.nav.pick }} />
-      <h2 id="styles" className="gallery-heading">
-        {m.gallery.title}
-      </h2>
-      <Gallery
-        locale={locale}
-        styles={styles}
-        kindLabels={m.common.kinds}
-        labels={{
-          ...m.gallery,
-          any: m.common.any,
-          draft: m.common.draft,
-          verified: m.common.verified,
-          notTranslated: m.common.notTranslated,
-          decade: m.common.decade,
-        }}
-      />
-    </div>
+      <div className="wrap">
+        <h2 id="styles" className="gallery-heading">
+          {m.gallery.title}
+        </h2>
+        <Gallery
+          locale={locale}
+          styles={styles}
+          kindLabels={m.common.kinds}
+          labels={{
+            ...m.gallery,
+            any: m.common.any,
+            draft: m.common.draft,
+            verified: m.common.verified,
+            notTranslated: m.common.notTranslated,
+            decade: m.common.decade,
+          }}
+        />
+      </div>
+    </>
   );
 }

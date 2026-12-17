@@ -57,6 +57,7 @@ export function HeroMosaic({
   const [matches, setMatches] = useState<Set<string> | null>(null);
   const [activeKinds, setActiveKinds] = useState<string[]>([]);
   const stage = useRef<HTMLDivElement>(null);
+  const view = useRef<HTMLDivElement>(null);
   const offset = useRef(0);
   const drag = useRef<{ x: number; start: number } | null>(null);
 
@@ -72,7 +73,8 @@ export function HeroMosaic({
     return () => window.removeEventListener(RESULTS_EVENT, onResults);
   }, []);
 
-  // One rAF loop slides the wall back and forth through a CSS variable; no React render per frame.
+  // One rAF loop slides the wall back and forth and, as the page scrolls toward the gallery, lays it
+  // flatter and pushes it away (--exit, 0 to 1). CSS variables only; no React render per frame.
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -81,7 +83,12 @@ export function HeroMosaic({
       const dt = Math.min(now - last, 64);
       last = now;
       if (!drag.current && !reduce.matches) offset.current += dt * 0.006;
-      stage.current?.style.setProperty("--slide", `${Math.sin(offset.current / 40) * 12}rem`);
+      const box = view.current?.getBoundingClientRect();
+      if (box && box.bottom > 0) {
+        stage.current?.style.setProperty("--slide", `${Math.sin(offset.current / 40) * 12}rem`);
+        const exit = reduce.matches ? 0 : Math.min(Math.max(-box.top / box.height, 0), 1);
+        stage.current?.style.setProperty("--exit", exit.toFixed(3));
+      }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
@@ -118,6 +125,7 @@ export function HeroMosaic({
     <div className={css.mosaic}>
       <div
         className={css.viewport}
+        ref={view}
         tabIndex={0}
         aria-label={labels.mosaicLabel}
         data-filtered={matches ? "" : undefined}

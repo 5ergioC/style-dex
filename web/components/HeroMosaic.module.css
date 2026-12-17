@@ -1,17 +1,15 @@
-/* Home hero mosaic: a tilted wall of emblems. Only transforms and opacity animate. */
+/* Home hero mosaic: a tilted wall of emblems filling the whole hero behind the copy.
+   Only transforms and opacity animate. */
 .mosaic {
-  display: grid;
-  gap: 0.75rem;
-  min-width: 0;
+  position: absolute;
+  inset: 0;
 }
 
 .viewport {
-  position: relative;
-  height: clamp(20rem, 34vw, 28rem);
+  position: absolute;
+  inset: 0;
   overflow: hidden;
-  border: var(--border-w) solid var(--fg);
-  border-radius: var(--radius);
-  background: radial-gradient(120% 90% at 50% 40%, #1d1f29, #08090d);
+  background: radial-gradient(120% 90% at 60% 40%, #1d1f29, #08090d);
   perspective: 1400px;
   cursor: grab;
   touch-action: pan-y;
@@ -24,21 +22,23 @@
 
 .viewport:focus-visible {
   outline: 3px solid var(--focus, #5cc8ff);
-  outline-offset: 3px;
+  outline-offset: -4px;
 }
 
 .stage {
   --slide: 0rem;
+  --exit: 0;
   position: absolute;
-  inset: 50% auto auto 50%;
+  inset: 50% auto auto 58%;
   width: 0;
   height: 0;
   transform-style: preserve-3d;
-  transform: rotateX(52deg) rotateZ(-28deg) translateX(var(--slide));
+  /* --exit grows as the page scrolls on: the wall lies flatter and sinks away. */
+  transform: translateZ(calc(var(--exit) * -24rem)) rotateX(calc(52deg + var(--exit) * 16deg)) rotateZ(-28deg) translateX(var(--slide));
 }
 
 .tile {
-  --w: 10.5rem;
+  --w: 11rem;
   position: absolute;
   left: calc(var(--w) / -2);
   top: calc(var(--w) * -0.3125);
@@ -104,9 +104,14 @@
 }
 
 .chips {
+  position: absolute;
+  inset: auto var(--gutter) 1.5rem auto;
+  z-index: 2;
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 0.4rem;
+  max-width: min(40rem, 60%);
 }
 
 .chip {
@@ -116,14 +121,15 @@
   padding: 0.25rem 0.75rem;
   border: var(--border-w) solid var(--fg);
   border-radius: 999px;
-  background: transparent;
+  background: rgb(8 9 13 / 0.55);
+  backdrop-filter: blur(6px);
   color: inherit;
   cursor: pointer;
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--fg);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .chip:focus-visible {
@@ -148,12 +154,28 @@
   }
 }
 
-@media (max-width: 40rem) {
-  .viewport {
-    height: 18rem;
+@media (max-width: 60rem) {
+  .stage {
+    inset: 38% auto auto 50%;
   }
+  /* One row that scrolls sideways, so the chips never climb into the claim. */
+  .chips {
+    inset: auto 0 1rem 0;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    max-width: none;
+    overflow-x: auto;
+    padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+  .chip {
+    flex: none;
+  }
+}
+
+@media (max-width: 40rem) {
   /* Shrink the whole wall rather than the tiles, so the gaps shrink with them. */
   .stage {
-    transform: scale(0.68) rotateX(52deg) rotateZ(-28deg) translateX(var(--slide));
+    transform: scale(0.68) translateZ(calc(var(--exit) * -24rem)) rotateX(calc(52deg + var(--exit) * 16deg)) rotateZ(-28deg) translateX(var(--slide));
   }
 }
