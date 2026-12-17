@@ -99,3 +99,47 @@ export const shader = (program: ProgramName, className: string, interactive = fa
   Shader.displayName = `Shader(${program})`;
   return Shader;
 };
+
+/**
+ * Liquid glass: an SVG displacement filter that the sample's CSS uses as a backdrop filter, so the backdrop
+ * bends behind each panel instead of only blurring. Chromium applies it; other browsers keep the plain blur.
+ */
+export function LiquidGlassDecor() {
+  return (
+    <svg className={css.filterDefs} aria-hidden="true" focusable="false">
+      <filter id="sd-liquid-glass" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
+        <feDisplacementMap in="SourceGraphic" in2="soft" scale="42" xChannelSelector="R" yChannelSelector="G" result="bent" />
+        <feGaussianBlur in="bent" stdDeviation="3" />
+      </filter>
+    </svg>
+  );
+}
+
+/**
+ * Pixel filter: snaps whatever uses it (`filter: url(#sd-pixel-<size>)`) to a grid of square, hard-edged
+ * pixels, so large type reads as a bitmap font without loading one. Samples a dot per cell, grows it to fill
+ * the cell, then hard-thresholds alpha. Used by pixel-art-ui and classic-mac-ui for display type only.
+ */
+export const pixelFilter = (size: number): DecorComponent => {
+  const half = Math.floor(size / 2);
+  function PixelFilter() {
+    return (
+      <svg className={css.filterDefs} aria-hidden="true" focusable="false">
+        <filter id={`sd-pixel-${size}`} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feFlood x={half} y={half} width="1" height="1" />
+          <feComposite width={size} height={size} />
+          <feTile result="grid" />
+          <feComposite in="SourceGraphic" in2="grid" operator="in" />
+          <feMorphology operator="dilate" radius={half} />
+          <feComponentTransfer>
+            <feFuncA type="discrete" tableValues="0 1 1 1" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
+    );
+  }
+  PixelFilter.displayName = "PixelFilter";
+  return PixelFilter;
+};

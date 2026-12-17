@@ -78,3 +78,11 @@
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 62% 40%, #000 30%, transparent 75%);
   mask-image: radial-gradient(ellipse 70% 70% at 62% 40%, #000 30%, transparent 75%);
 }
+
+/* Holds SVG filter definitions only: takes no space and is never seen. */
+.filterDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}

@@ -86,6 +86,18 @@
   font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
 }
 
+/* Without Chicago installed, display type is snapped to a 3px grid (pixelFilter(3)) so it reads as a bitmap face. */
+.root [data-part="title"],
+.root [data-part="glyphs"] {
+  font-family: Chicago, Charcoal, Geneva, Arial, sans-serif;
+  font-weight: 700;
+  filter: url(#sd-pixel-3);
+}
+
+.root {
+  -webkit-font-smoothing: none;
+}
+
 /* Default button: the thick rounded outline of the classic dialog. */
 .root [data-part="button"][data-variant="primary"] {
   background: #fff;

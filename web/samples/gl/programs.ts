@@ -34,7 +34,7 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-/** Liquid metal: greyscale reflection bands flowing through a wobbling ring, with red/blue dispersion. */
+/** Liquid metal: greyscale reflection bands flowing through a wobbling ring, with thin red/blue fringes at the edge. */
 const METAL = `${HEADER}
 float bands(float f) {
   float s = 0.5 + 0.5 * sin(f * 6.2831);
@@ -49,8 +49,10 @@ void main() {
   float alpha = smoothstep(0.006, -0.006, ring);
   float edge = smoothstep(-0.12, 0.0, ring);
   float f = p.y * 2.0 + 0.35 * sin(p.x * 4.0 + t) + edge * 0.6 * sin(angle * 2.0 + t) - t * 0.25;
-  float disp = 0.05 + edge * 0.08;
+  // Thin red/blue fringes only near the edge; the body stays greyscale chrome.
+  float disp = edge * edge * 0.035;
   vec3 col = vec3(bands(f + disp), bands(f), bands(f - disp));
+  col = mix(col, vec3(dot(col, vec3(0.333))), 0.55 * (1.0 - edge));
   col = mix(col, vec3(0.1), edge * edge * 0.5);
   gl_FragColor = vec4(col * alpha, alpha);
 }`;
@@ -142,8 +144,10 @@ void main() {
   float d = length(delta);
   float wave = sin(d * 38.0 - u_time * 6.0) * exp(-d * 4.0) * 0.038 * u_hover;
   vec2 dir = d > 0.0001 ? delta / d / aspect : vec2(0.0);
-  vec2 offset = dir * wave;
-  vec3 col = vec3(picture(uv + offset * 1.25).r, picture(uv + offset).g, picture(uv + offset * 0.75).b);
+  // A slow liquid drift is always on, so the distortion reads even before the pointer arrives.
+  vec2 drift = vec2(sin(uv.y * 10.0 + u_time * 0.9), cos(uv.x * 8.0 - u_time * 0.7)) * 0.016 * (1.0 - 0.6 * u_hover);
+  vec2 offset = dir * wave + drift;
+  vec3 col = vec3(picture(uv + offset * 1.4).r, picture(uv + offset).g, picture(uv + offset * 0.6).b);
   gl_FragColor = vec4(col * u_ready, u_ready);
 }`;
 

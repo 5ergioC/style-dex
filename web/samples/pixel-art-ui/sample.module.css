@@ -72,15 +72,24 @@
     inset calc(var(--px) * -1) calc(var(--px) * -1) 0 0 rgb(0 0 0 / 0.3);
 }
 
+/* Display type is snapped to a 4px pixel grid by the SVG filter in pixelFilter(4): a bitmap look with no font download. */
+.root [data-part="title"],
+.root [data-part="glyphs"] {
+  font-family: "Arial Black", "Arial Bold", Gadget, sans-serif;
+  font-weight: 900;
+  filter: url(#sd-pixel-4);
+}
+
 .root [data-part="title"] {
-  font-size: clamp(1.25rem, 4cqi, 2rem);
+  font-size: clamp(2rem, 6cqi, 3.25rem);
   line-height: 1.4;
   color: #f7d51d;
   text-shadow: var(--px) var(--px) 0 #c0442b;
+  letter-spacing: 0.08em;
 }
 
 .root [data-part="glyphs"] {
-  font-size: 2rem;
+  font-size: 2.5rem;
 }
 
 .root [data-part="eyebrow"]::after {

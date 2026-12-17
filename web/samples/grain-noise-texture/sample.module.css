@@ -35,8 +35,10 @@
   z-index: 0;
   inset: 0;
   background-image: var(--grain);
-  background-size: 200px;
-  opacity: 0.3;
+  background-size: 180px;
+  /* Strong enough to read at a glance: contrast pushes the noise to near black and white before blending. */
+  filter: contrast(170%) brightness(105%);
+  opacity: 0.7;
   mix-blend-mode: overlay;
   pointer-events: none;
 }

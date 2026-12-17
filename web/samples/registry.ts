@@ -15,7 +15,7 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { art, photo, PointillismDecor, PopArtDecor, shader, UkiyoeDecor } from "./decor";
+import { art, photo, PointillismDecor, PopArtDecor, shader, UkiyoeDecor, LiquidGlassDecor, pixelFilter } from "./decor";
 import antiDesign from "./anti-design/sample.module.css";
 import artNouveau from "./art-nouveau/sample.module.css";
 import brokenGridLayout from "./broken-grid-layout/sample.module.css";
@@ -111,7 +111,7 @@ const SAMPLES: Record<string, Sample> = {
   "art-nouveau": css(artNouveau, photo("/sample-img/mucha-lorenzaccio.webp", artNouveau.art)),
   "broken-grid-layout": css(brokenGridLayout),
   "card-based-layout": css(cardBasedLayout),
-  "classic-mac-ui": css(classicMacUi),
+  "classic-mac-ui": css(classicMacUi, pixelFilter(3)),
   "collage": css(collage),
   "custom-cursor": css(customCursor, CustomCursorDecor),
   "dithering": css(dithering, art(Dither, dithering.art)),
@@ -129,7 +129,7 @@ const SAMPLES: Record<string, Sample> = {
   "mid-century-modern": css(midCenturyModern),
   "parallax-scrolling": css(parallaxScrolling, ParallaxDecor),
   "particle-effects": css(particleEffects, ParticlesDecor),
-  "pixel-art-ui": css(pixelArtUi),
+  "pixel-art-ui": css(pixelArtUi, pixelFilter(4)),
   "psychedelic": css(psychedelic, art(Psychedelic, psychedelic.art)),
   "retro-windows-ui": css(retroWindowsUi),
   "scrollytelling": css(scrollytelling, ScrollytellingDecor),
@@ -160,7 +160,7 @@ const SAMPLES: Record<string, Sample> = {
   "cyberpunk-ui": css(cyberpunkUi),
   "flat-design": css(flatDesign),
   glassmorphism: css(glassmorphism),
-  "liquid-glass": css(liquidGlass),
+  "liquid-glass": css(liquidGlass, LiquidGlassDecor),
   "memphis-design": css(memphisDesign),
   "minimalism-swiss": css(minimalismSwiss),
   neubrutalism: css(neubrutalism),
