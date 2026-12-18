@@ -345,7 +345,10 @@ export function InfiniteCanvasDecor({ copy }: Props) {
   );
 }
 
-/** Particle effects: a 2D canvas of drifting, linked particles that shy away from the pointer. */
+/**
+ * Particle effects: a 2D canvas of drifting particles that glow and link when close. The pointer gathers the
+ * nearest ones and draws lines to them; a click sends a burst outward. Density follows the sample's area.
+ */
 export function ParticlesDecor() {
   const ref = useRef<HTMLCanvasElement>(null);
 
@@ -355,60 +358,119 @@ export function ParticlesDecor() {
     if (!canvas || !context) return;
     const still = reducedMotion();
     const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    const LINK = 120;
+    const REACH = 170;
+    const colors = ["#ffffff", "#ffffff", "#5ce1e6", "#5ce1e6", "#ff5c8a"];
     let width = 0;
     let height = 0;
     let frame = 0;
     let running = false;
-    const pointer = { x: -999, y: -999 };
+    const pointer = { x: -999, y: -999, inside: false };
     let seed = 42;
     const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-    const particles = Array.from({ length: 80 }, () => ({ x: rand(), y: rand(), vx: (rand() - 0.5) * 0.0004, vy: (rand() - 0.5) * 0.0004 }));
+    type Particle = { x: number; y: number; vx: number; vy: number; r: number; color: string };
+    let particles: Particle[] = [];
 
+    // One soft glow sprite per colour, drawn once and stamped per particle (cheaper than shadowBlur).
+    const sprites = new Map<string, HTMLCanvasElement>();
+    for (const color of new Set(colors)) {
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 32;
+      const g = sprite.getContext("2d")!;
+      const glow = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+      glow.addColorStop(0, color);
+      glow.addColorStop(0.18, color);
+      glow.addColorStop(0.32, `${color}55`);
+      glow.addColorStop(1, `${color}00`);
+      g.fillStyle = glow;
+      g.fillRect(0, 0, 32, 32);
+      sprites.set(color, sprite);
+    }
+
+    const populate = () => {
+      const count = Math.round(Math.min(220, Math.max(70, (width * height) / 4200)));
+      while (particles.length < count) {
+        particles.push({ x: rand() * width, y: rand() * height, vx: (rand() - 0.5) * 0.3, vy: (rand() - 0.5) * 0.3, r: 0.8 + rand() * 1.4, color: colors[Math.floor(rand() * colors.length)] });
+      }
+      particles = particles.slice(0, count);
+    };
     const resize = () => {
+      const oldW = width || 1;
+      const oldH = height || 1;
       width = canvas.clientWidth;
       height = canvas.clientHeight;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (const p of particles) {
+        p.x *= width / oldW;
+        p.y *= height / oldH;
+      }
+      populate();
       draw();
     };
     const draw = () => {
       context.clearRect(0, 0, width, height);
-      const points = particles.map((p) => ({ x: p.x * width, y: p.y * height }));
-      context.lineWidth = 0.6;
-      for (let i = 0; i < points.length; i++) {
-        for (let j = i + 1; j < points.length; j++) {
-          const d = Math.hypot(points[i].x - points[j].x, points[i].y - points[j].y);
-          if (d < 110) {
-            context.strokeStyle = `rgba(92, 225, 230, ${(1 - d / 110) * 0.5})`;
+      context.lineWidth = 0.7;
+      for (let i = 0; i < particles.length; i++) {
+        const a = particles[i];
+        for (let j = i + 1; j < particles.length; j++) {
+          const b = particles[j];
+          const dx = a.x - b.x;
+          if (dx > LINK || dx < -LINK) continue;
+          const d = Math.hypot(dx, a.y - b.y);
+          if (d < LINK) {
+            context.strokeStyle = `rgba(92, 225, 230, ${(1 - d / LINK) * 0.55})`;
             context.beginPath();
-            context.moveTo(points[i].x, points[i].y);
-            context.lineTo(points[j].x, points[j].y);
+            context.moveTo(a.x, a.y);
+            context.lineTo(b.x, b.y);
             context.stroke();
           }
         }
       }
-      context.fillStyle = "#ffffff";
-      for (const point of points) {
-        context.beginPath();
-        context.arc(point.x, point.y, 1.6, 0, Math.PI * 2);
-        context.fill();
+      if (pointer.inside) {
+        context.lineWidth = 1;
+        for (const p of particles) {
+          const d = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+          if (d < REACH) {
+            context.strokeStyle = `rgba(255, 209, 102, ${(1 - d / REACH) * 0.8})`;
+            context.beginPath();
+            context.moveTo(pointer.x, pointer.y);
+            context.lineTo(p.x, p.y);
+            context.stroke();
+          }
+        }
+      }
+      for (const p of particles) {
+        const size = p.r * 9;
+        context.drawImage(sprites.get(p.color)!, p.x - size / 2, p.y - size / 2, size, size);
       }
     };
     const tick = () => {
       for (const p of particles) {
-        const dx = p.x * width - pointer.x;
-        const dy = p.y * height - pointer.y;
-        const d = Math.hypot(dx, dy);
-        if (d < 90 && d > 0) {
-          p.vx += (dx / d) * 0.00006;
-          p.vy += (dy / d) * 0.00006;
+        if (pointer.inside) {
+          const dx = pointer.x - p.x;
+          const dy = pointer.y - p.y;
+          const d = Math.hypot(dx, dy);
+          // Gather toward the pointer, but keep a small clear ring around it.
+          if (d < REACH && d > 0) {
+            const pull = d > 46 ? 0.012 : -0.05;
+            p.vx += (dx / d) * pull;
+            p.vy += (dy / d) * pull;
+          }
         }
-        p.vx *= 0.99;
-        p.vy *= 0.99;
-        p.x = (p.x + p.vx + 1) % 1;
-        p.y = (p.y + p.vy + 1) % 1;
-        if (Math.abs(p.vx) < 0.0001) p.vx += (rand() - 0.5) * 0.00004;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        if (Math.hypot(p.vx, p.vy) < 0.12) {
+          p.vx += (rand() - 0.5) * 0.04;
+          p.vy += (rand() - 0.5) * 0.04;
+        }
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+        if (p.y < -10) p.y = height + 10;
+        if (p.y > height + 10) p.y = -10;
       }
       draw();
       frame = requestAnimationFrame(tick);
@@ -420,12 +482,32 @@ export function ParticlesDecor() {
       if (running) frame = requestAnimationFrame(tick);
     };
     const root = canvas.parentElement!;
-    const move = (event: PointerEvent) => {
+    const locate = (event: PointerEvent) => {
       const box = canvas.getBoundingClientRect();
       pointer.x = event.clientX - box.left;
       pointer.y = event.clientY - box.top;
     };
-    const leave = () => ((pointer.x = -999), (pointer.y = -999));
+    const move = (event: PointerEvent) => {
+      locate(event);
+      pointer.inside = event.pointerType === "mouse";
+    };
+    const leave = () => {
+      pointer.inside = false;
+    };
+    const burst = (event: PointerEvent) => {
+      if (still) return;
+      locate(event);
+      for (const p of particles) {
+        const dx = p.x - pointer.x;
+        const dy = p.y - pointer.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 260 && d > 0) {
+          const kick = (1 - d / 260) * 7;
+          p.vx += (dx / d) * kick;
+          p.vy += (dy / d) * kick;
+        }
+      }
+    };
     const sizer = new ResizeObserver(resize);
     sizer.observe(canvas);
     const observer = new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting && document.visibilityState === "visible"));
@@ -434,6 +516,7 @@ export function ParticlesDecor() {
     document.addEventListener("visibilitychange", visibility);
     root.addEventListener("pointermove", move);
     root.addEventListener("pointerleave", leave);
+    root.addEventListener("pointerdown", burst);
     canvas.dataset.ready = "true";
     return () => {
       cancelAnimationFrame(frame);
@@ -442,6 +525,7 @@ export function ParticlesDecor() {
       document.removeEventListener("visibilitychange", visibility);
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", leave);
+      root.removeEventListener("pointerdown", burst);
     };
   }, []);
 

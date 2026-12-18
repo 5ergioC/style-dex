@@ -1,5 +1,5 @@
 /*
- * WebGL image distortion: a photo rippled by the pointer with a slight red/blue split (lazy WebGL island,
+ * WebGL image distortion: a photo filling the sample, rippled by the pointer with a red/blue split (lazy WebGL island,
  * "distort"; the CC0 "Flower Closeup" photo the emblem also uses). The ripple eases in and settles back when
  * the pointer leaves. Fallback (no WebGL, before load) is the same photo in CSS; under reduced motion the
  * plain photo shows with no ripple. Real text stays in the DOM (data: traits, motion, tokens).
@@ -28,11 +28,9 @@
 }
 
 .gl {
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
   width: 100%;
-  height: clamp(13rem, 46cqi, 24rem);
+  height: 100%;
   background: url("/sample-img/flower-closeup.webp") center / cover, #d8d2e4;
 }
 
@@ -40,13 +38,49 @@
   background: none;
 }
 
+/* A scrim over the photo (above the canvas, below the content) keeps the text readable without a box. */
+.root::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to top, rgb(18 15 36 / 0.92) 0, rgb(18 15 36 / 0.55) 28%, transparent 48%),
+    linear-gradient(100deg, rgb(18 15 36 / 0.9) 0, rgb(18 15 36 / 0.8) 42%, transparent 66%);
+}
+
 .root [data-part="hero"] {
   justify-self: start;
-  max-width: min(34rem, 80cqi);
-  margin-top: clamp(8rem, 32cqi, 17rem);
-  padding: 1rem 1.25rem;
-  border-radius: 6px;
-  background: rgb(18 15 36 / 0.86);
+  max-width: min(32rem, 56cqi);
+  min-height: clamp(12rem, 34cqi, 21rem);
+  align-content: center;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background: rgb(18 15 36 / 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+@container (max-width: 36rem) {
+  .root::after {
+    background: linear-gradient(to top, rgb(18 15 36 / 0.95) 0, rgb(18 15 36 / 0.88) 70%, transparent 94%);
+  }
+  /* On a tall sample a full-height photo would be cropped to a blur; keep it a band behind the hero instead. */
+  .gl {
+    height: calc(62cqi + 16rem);
+    bottom: auto;
+    -webkit-mask-image: linear-gradient(#000 55%, transparent);
+    mask-image: linear-gradient(#000 55%, transparent);
+  }
+  .root [data-part="hero"] {
+    max-width: none;
+    min-height: 0;
+    padding-top: 62cqi;
+  }
 }
 
 .root [data-part="title"] {

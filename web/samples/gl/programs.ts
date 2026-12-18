@@ -34,31 +34,74 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-/** Liquid metal: greyscale reflection bands flowing through a wobbling ring, with thin red/blue fringes at the edge. */
+/**
+ * Liquid metal: a pool of merging chrome drops (a metaball field) filling the right of the sample, or the foot of it
+ * when the sample is tall. Each drop is shaded as a curved mirror over a studio environment of soft bands, with
+ * thin red/blue fringes where the surface turns away; one drop follows the pointer and pulls the pool with it.
+ */
 const METAL = `${HEADER}
+uniform vec2 u_mouse;
+uniform float u_hover;
 float bands(float f) {
   float s = 0.5 + 0.5 * sin(f * 6.2831);
-  return mix(0.08, 1.0, smoothstep(0.15, 0.95, s)) * (0.75 + 0.25 * smoothstep(0.92, 1.0, s));
+  return mix(0.06, 1.0, smoothstep(0.1, 0.95, s)) * (0.78 + 0.22 * smoothstep(0.9, 1.0, s));
+}
+vec2 size() { return u_res / min(u_res.x, u_res.y); }
+vec2 anchor() {
+  vec2 sz = size();
+  float wide = smoothstep(0.95, 1.3, u_res.x / u_res.y);
+  return mix(vec2(sz.x * 0.6, sz.y - 0.5), vec2(sz.x * 0.75, sz.y * 0.5), wide);
+}
+float blob(vec2 p, vec2 c, float r, inout vec2 grad) {
+  vec2 d = p - c;
+  float q = max(dot(d, d), 1e-4);
+  grad -= 2.0 * r * r * d / (q * q);
+  return r * r / q;
+}
+float field(vec2 p, out vec2 grad) {
+  float t = u_time * 0.4;
+  vec2 a = anchor();
+  grad = vec2(0.0);
+  float f = blob(p, a + vec2(0.13 * sin(t * 0.7), 0.1 * cos(t * 0.9)), 0.24, grad);
+  f += blob(p, a + vec2(0.2 * cos(t * 0.5 + 1.0), 0.16 * sin(t * 0.6 + 2.0)), 0.17, grad);
+  f += blob(p, a + vec2(-0.18 * sin(t * 0.4 + 3.0), 0.2 * cos(t * 0.55)), 0.15, grad);
+  f += blob(p, a + vec2(0.25 * cos(t * 0.3 + 4.0), -0.18 * sin(t * 0.45 + 1.0)), 0.12, grad);
+  vec2 home = a + vec2(-0.27 + 0.05 * sin(t * 0.8), 0.15 * sin(t * 0.35));
+  f += blob(p, mix(home, u_mouse * size(), u_hover), 0.11, grad);
+  return f;
 }
 void main() {
-  vec2 p = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+  float unit = min(u_res.x, u_res.y);
+  vec2 p = gl_FragCoord.xy / unit;
   float t = u_time * 0.35;
-  float angle = atan(p.y, p.x);
-  float r = length(p) + 0.025 * sin(angle * 3.0 + t * 1.5) + 0.015 * sin(angle * 5.0 - t);
-  float ring = abs(r - 0.3) - 0.12;
-  float alpha = smoothstep(0.006, -0.006, ring);
-  float edge = smoothstep(-0.12, 0.0, ring);
-  float f = p.y * 2.0 + 0.35 * sin(p.x * 4.0 + t) + edge * 0.6 * sin(angle * 2.0 + t) - t * 0.25;
-  // Thin red/blue fringes only near the edge; the body stays greyscale chrome.
-  float disp = edge * edge * 0.035;
-  vec3 col = vec3(bands(f + disp), bands(f), bands(f - disp));
-  col = mix(col, vec3(dot(col, vec3(0.333))), 0.55 * (1.0 - edge));
-  col = mix(col, vec3(0.1), edge * edge * 0.5);
-  gl_FragColor = vec4(col * alpha, alpha);
+  vec2 grad;
+  float f = field(p, grad);
+  // Antialiased edge: the distance to f = 1 is about (f - 1) / |grad|.
+  float alpha = clamp((f - 1.0) / (length(grad) / unit * 1.5) + 0.5, 0.0, 1.0);
+  // Flat on top, steep at the rim, like a drop of mercury; a slow ripple keeps the reflections moving.
+  float edge = 1.0 - smoothstep(1.0, 3.2, f);
+  vec2 slope = -normalize(grad + 1e-5) * edge * 0.96;
+  slope += 0.07 * vec2(sin(p.y * 7.0 + t * 1.3), cos(p.x * 6.0 - t)) * (1.0 - edge);
+  vec3 n = normalize(vec3(slope, sqrt(max(1.0 - dot(slope, slope), 0.02))));
+  vec3 r = reflect(vec3(0.0, 0.0, -1.0), n);
+  float g = r.y * 1.4 + 0.3 * sin(r.x * 3.0 + t) - t * 0.12;
+  float disp = edge * edge * edge * 0.04;
+  vec3 col = vec3(bands(g + disp), bands(g), bands(g - disp));
+  col = mix(col, vec3(dot(col, vec3(0.333))), 0.85 - 0.5 * edge * edge);
+  col *= 0.82 + 0.18 * n.z;
+  // A soft contact shadow under the pool, so it sits on the grey instead of floating.
+  vec2 g2;
+  float shade = smoothstep(0.35, 1.0, field(p + vec2(-0.02, 0.05), g2)) * 0.28;
+  gl_FragColor = vec4(col * alpha, alpha + shade * (1.0 - alpha));
 }`;
 
-/** WebGL 3D scene: a raymarched torus and orbiting sphere over a reflective floor, lit softly. */
+/**
+ * WebGL 3D scene: a raymarched torus and orbiting sphere over a grid floor, lit softly. The canvas fills the sample;
+ * on wide samples the objects sit right of the text, and the camera orbits a little toward the pointer.
+ */
 const SCENE = `${HEADER}
+uniform vec2 u_mouse;
+uniform float u_hover;
 mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 float torus(vec3 p, vec2 t) { vec2 q = vec2(length(p.xz) - t.x, p.y); return length(q) - t.y; }
 vec3 orbit() { float T = u_time; return vec3(1.3 * cos(T * 0.8), 0.25 + 0.2 * sin(T * 1.6), 1.3 * sin(T * 0.8)); }
@@ -84,10 +127,17 @@ float shadow(vec3 ro, vec3 rd) {
   return clamp(res, 0.0, 1.0);
 }
 void main() {
-  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / min(u_res.x, u_res.y);
+  float aspect = u_res.x / u_res.y;
+  // Wide: push the objects right of the text. Tall: lift them into the top of the sample, above the text.
+  uv.x -= clamp((aspect - 1.0) * 0.45, 0.0, 0.55);
+  if (aspect < 1.0) uv.y -= 0.5 / aspect - 0.62;
   vec3 ro = vec3(0.0, 0.6, 3.6);
   vec3 rd = normalize(vec3(uv, -1.5));
   rd.yz = rot(0.16) * rd.yz;
+  float yaw = (u_mouse.x - 0.5) * 1.1 * u_hover;
+  ro.xz = rot(yaw) * ro.xz;
+  rd.xz = rot(yaw) * rd.xz;
   vec3 bg = vec3(0.043, 0.043, 0.059);
   float t = 0.0;
   bool hit = false;
@@ -120,7 +170,7 @@ void main() {
 
 /**
  * WebGL image distortion: a CC0 photo (StockSnap "Flower Closeup", the same one the style's emblem shows)
- * sampled through a ripple that follows the pointer, with a slight red/blue split at the ripple.
+ * filling the whole sample, sampled through a ripple that follows the pointer, with a red/blue split at the ripple.
  * u_mouse is the eased pointer in 0..1 UV space; u_hover eases 0..1 while the pointer is over the sample.
  * The canvas stays transparent (u_ready 0) until the image has loaded, so the CSS fallback shows first.
  */
@@ -142,12 +192,12 @@ void main() {
   vec2 aspect = vec2(u_res.x / u_res.y, 1.0);
   vec2 delta = (uv - u_mouse) * aspect;
   float d = length(delta);
-  float wave = sin(d * 38.0 - u_time * 6.0) * exp(-d * 4.0) * 0.038 * u_hover;
+  float wave = sin(d * 38.0 - u_time * 6.0) * exp(-d * 3.2) * 0.065 * u_hover;
   vec2 dir = d > 0.0001 ? delta / d / aspect : vec2(0.0);
   // A slow liquid drift is always on, so the distortion reads even before the pointer arrives.
   vec2 drift = vec2(sin(uv.y * 10.0 + u_time * 0.9), cos(uv.x * 8.0 - u_time * 0.7)) * 0.016 * (1.0 - 0.6 * u_hover);
   vec2 offset = dir * wave + drift;
-  vec3 col = vec3(picture(uv + offset * 1.4).r, picture(uv + offset).g, picture(uv + offset * 0.6).b);
+  vec3 col = vec3(picture(uv + offset * 1.7).r, picture(uv + offset).g, picture(uv + offset * 0.35).b);
   gl_FragColor = vec4(col * u_ready, u_ready);
 }`;
 

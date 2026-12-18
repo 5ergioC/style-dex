@@ -1,7 +1,7 @@
 /*
- * Particle effects: a 2D canvas (ParticlesDecor) of slowly drifting particles linked when close, nudged away
- * by the pointer; paused off-screen or in a hidden tab, one still frame under reduced motion. Without
- * script the CSS dot field below shows (data: traits, motion, tokens).
+ * Particle effects: a 2D canvas (ParticlesDecor) of glowing particles linked when close, gathered by the pointer
+ * and scattered by a click; paused off-screen or in a hidden tab, one still frame under reduced motion. Without
+ * script the CSS dot field below shows. Frosted panels let the field run behind the content (data: traits, motion, tokens).
  */
 .root,
 .site {
@@ -41,6 +41,7 @@
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgb(18 26 58 / 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }

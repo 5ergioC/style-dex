@@ -1,7 +1,8 @@
 /*
- * Liquid metal: one chrome object with flowing reflections and red/blue fringes on flat grey; quiet extended type.
- * The object is a lazy WebGL island (samples/gl/programs.ts, "metal"); .gl carries the static masked-gradient
- * fallback used without WebGL, before the shader loads and under reduced motion (data: traits, tokens, css_hints).
+ * Liquid metal: a pool of merging chrome drops with flowing reflections and red/blue fringes on flat grey, one drop
+ * following the pointer; quiet extended type on the calm side. The pool is a lazy WebGL island filling the sample
+ * (samples/gl/programs.ts, "metal"); .gl carries a static chrome-drop fallback used without WebGL and before the
+ * shader loads; under reduced motion the shader draws one still frame (data: traits, tokens, css_hints).
  */
 .root,
 .site {
@@ -28,24 +29,46 @@
 }
 
 .gl {
-  top: clamp(0.5rem, 3cqi, 2rem);
-  right: clamp(0.5rem, 3cqi, 2rem);
-  width: clamp(9rem, 36cqi, 20rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: linear-gradient(160deg, #ffffff 0%, #8a8a90 35%, #1a1a1c 50%, #d8d8dc 70%, #ffffff 100%);
-  -webkit-mask: radial-gradient(circle, transparent 0 28%, #000 28.5% 70%, transparent 70.5%);
-  mask: radial-gradient(circle, transparent 0 28%, #000 28.5% 70%, transparent 70.5%);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 74% 50%, #ffffff 0, #d8d8dc 7%, #8a8a90 12%, #1a1a1c 16%, #6e6e74 19%, #e4e4e8 22%, #9a9aa0 24%, transparent 24.4%),
+    radial-gradient(circle at 74% 56%, rgb(0 0 0 / 0.22) 0 22%, transparent 27%);
+}
+
+@container (max-width: 36rem) {
+  .gl {
+    background: radial-gradient(circle 32cqi at 60% 46cqi, #ffffff 0, #d8d8dc 30%, #8a8a90 50%, #1a1a1c 66%, #6e6e74 78%, #e4e4e8 92%, #9a9aa0 99%, transparent 100%);
+  }
 }
 
 .gl[data-ready] {
   background: none;
-  -webkit-mask: none;
-  mask: none;
+}
+
+/* Frosted cards let the pool show through as a blur instead of cutting it off. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background: rgb(206 206 210 / 0.55);
+  backdrop-filter: blur(14px) saturate(1.1);
+  -webkit-backdrop-filter: blur(14px) saturate(1.1);
 }
 
 .root [data-part="hero"] {
-  max-width: min(34rem, 60cqi);
+  max-width: min(34rem, 52cqi);
+  min-height: clamp(12rem, 34cqi, 21rem);
+  align-content: center;
+}
+
+/* Tall (phone) samples: the pool takes the top of the sample and the text follows below it. */
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: none;
+    min-height: 0;
+    padding-top: 84cqi;
+  }
 }
 
 .root [data-part="title"] {
