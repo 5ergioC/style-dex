@@ -1,7 +1,10 @@
 /*
- * Glitch: red/cyan channel split, horizontal slices jumping sideways in short irregular bursts, scan lines.
- * Bursts run 240ms on hover and once every 7s, far under three flashes per second (WCAG 2.3.1); none under
- * reduced motion (data: traits, motion, tokens, ratings "risky").
+ * Glitch: red/cyan channel split, horizontal slices jumping sideways in short irregular bursts, scan lines and
+ * noise (data: traits, motion, tokens, ratings "risky"). GlitchDecor (./Decor.tsx) is a corrupted video still
+ * beside the headline: split channels, displaced slices, noise and a rolling scan band. The type specimen
+ * carries sliced red and cyan copies; the title and card burst now and then. Bursts last 240 to 300 ms, a few
+ * every 5 to 9 s, far under three flashes per second (WCAG 2.3.1). Loops run only while the sample is on
+ * screen ([data-run] set by the decor) and never under reduced motion; the still frame stays.
  */
 .root,
 .site {
@@ -27,6 +30,17 @@
   color-scheme: dark;
 }
 
+.root {
+  /* Width of the decor's still; the hero is at least as tall, so the cards never slide under it. */
+  --gl-still-w: clamp(8.5rem, 30cqi, 15rem);
+}
+
+.root [data-part="hero"] {
+  max-width: min(40rem, 58cqi);
+  min-height: calc(var(--gl-still-w) * 1.25);
+  align-content: start;
+}
+
 .root [data-part="title"] {
   text-transform: uppercase;
   text-shadow: -3px 0 #ff003c, 3px 0 #00f0ff;
@@ -44,13 +58,58 @@
   border-left: 3px solid #ff003c;
 }
 
+/* Type specimen: red and cyan copies of the glyphs, each showing only a band, offset sideways. */
 .root [data-part="glyphs"] {
+  position: relative;
+  display: inline-block;
+  justify-self: start;
   text-shadow: -2px 0 #ff003c, 2px 0 #00f0ff;
 }
 
+.root [data-part="glyphs"]::before,
+.root [data-part="glyphs"]::after {
+  content: "Aa Gg";
+  position: absolute;
+  inset: 0;
+  background: var(--surface);
+  text-shadow: none;
+}
+
+.root [data-part="glyphs"]::before {
+  color: #ff003c;
+  clip-path: inset(12% 0 62% 0);
+  transform: translateX(-4px);
+}
+
+.root [data-part="glyphs"]::after {
+  color: #00f0ff;
+  clip-path: inset(58% 0 18% 0);
+  transform: translateX(4px);
+}
+
+/* Narrow samples: the decor's still is a strip across the top, so the content starts below it. */
+@container (max-width: 36rem) {
+  .root {
+    padding-top: calc(6.5rem + clamp(1rem, 4cqi, 2.5rem));
+  }
+  .root [data-part="hero"] {
+    max-width: none;
+    min-height: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .root [data-part="title"] {
+  .root:has([data-run="on"]) [data-part="title"] {
     animation: burst 7s steps(1) infinite;
+  }
+  .root:has([data-run="on"]) [data-part="card"] {
+    animation: card-burst 8.9s steps(1) infinite 3.1s;
+  }
+  .root:has([data-run="on"]) [data-part="glyphs"]::before {
+    animation: glyph-red 5.9s steps(1) infinite 0.8s;
+  }
+  .root:has([data-run="on"]) [data-part="glyphs"]::after {
+    animation: glyph-cyan 5.9s steps(1) infinite 0.8s;
   }
   .root [data-part="hero"]:hover [data-part="title"],
   .root [data-part="specimen"]:hover [data-part="glyphs"] {
@@ -83,5 +142,66 @@
   66% {
     clip-path: polygon(0 10%, 100% 10%, 100% 100%, 0 100%);
     translate: -3px 0;
+  }
+}
+
+/* The whole card block tears: a band drops out and the rest jumps sideways, twice, then settles. */
+@keyframes card-burst {
+  0%,
+  97% {
+    clip-path: none;
+    translate: 0 0;
+  }
+  97.5% {
+    clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%, 0 44%, 100% 44%, 100% 100%, 0 100%);
+    translate: -8px 0;
+  }
+  98.8% {
+    clip-path: polygon(0 0, 100% 0, 100% 66%, 0 66%, 0 74%, 100% 74%, 100% 100%, 0 100%);
+    translate: 5px 0;
+  }
+  99.8% {
+    clip-path: none;
+    translate: 0 0;
+  }
+}
+
+@keyframes glyph-red {
+  0%,
+  95% {
+    clip-path: inset(12% 0 62% 0);
+    transform: translateX(-4px);
+  }
+  96% {
+    clip-path: inset(40% 0 38% 0);
+    transform: translateX(-10px);
+  }
+  97.5% {
+    clip-path: inset(70% 0 6% 0);
+    transform: translateX(6px);
+  }
+  99% {
+    clip-path: inset(12% 0 62% 0);
+    transform: translateX(-4px);
+  }
+}
+
+@keyframes glyph-cyan {
+  0%,
+  95% {
+    clip-path: inset(58% 0 18% 0);
+    transform: translateX(4px);
+  }
+  96% {
+    clip-path: inset(8% 0 70% 0);
+    transform: translateX(9px);
+  }
+  97.5% {
+    clip-path: inset(30% 0 50% 0);
+    transform: translateX(-6px);
+  }
+  99% {
+    clip-path: inset(58% 0 18% 0);
+    transform: translateX(4px);
   }
 }

@@ -231,7 +231,13 @@
     "canvasZoomIn": "Acercar",
     "canvasZoomOut": "Alejar",
     "canvasZoomReset": "Volver al zoom de 100%",
-    "canvasFit": "Encuadrar todo"
+    "canvasFit": "Encuadrar todo",
+    "geoConstruction": "En construcción",
+    "geoVisitors": "Visitantes",
+    "geoWebring": "Anillo web",
+    "winStart": "Inicio",
+    "winComputer": "Mi PC",
+    "winTrash": "Papelera"
   },
   "brief": {
     "kinds": "Tipos",

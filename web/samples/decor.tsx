@@ -22,34 +22,6 @@ export const art = (Art: () => ReactNode, className: string): DecorComponent => 
   return ArtLayer;
 };
 
-/** A public-domain or CC0 photo (in public/sample-img) as a static decor layer, framed by the sample's class. */
-export const photo = (src: string, className: string): DecorComponent => {
-  function PhotoLayer() {
-    return (
-      <div className={cx(css.layer, className)} aria-hidden="true">
-        <img className={css.photo} src={src} alt="" loading="lazy" decoding="async" />
-      </div>
-    );
-  }
-  PhotoLayer.displayName = "PhotoLayer";
-  return PhotoLayer;
-};
-
-/** Ukiyo-e: a band of Hokusai's Great Wave (The Met 45434, public domain) and a vertical cartouche with a seal. */
-export function UkiyoeDecor() {
-  return (
-    <>
-      <div className={cx(css.layer, css.wave)} aria-hidden="true">
-        <img className={css.photo} src="/sample-img/great-wave.webp" alt="" loading="lazy" decoding="async" />
-      </div>
-      <div className={cx(css.layer, css.cartouche)} aria-hidden="true">
-        <span lang="ja">浮世絵</span>
-        <i className={css.seal} />
-      </div>
-    </>
-  );
-}
-
 /**
  * Pointillism: irregular dabs of pure hue (complements side by side) that resolve into a sun over water
  * only from a distance. Placed and masked away from the text column.
@@ -99,23 +71,6 @@ export const shader = (program: ProgramName, className: string, interactive = fa
   Shader.displayName = `Shader(${program})`;
   return Shader;
 };
-
-/**
- * Liquid glass: an SVG displacement filter that the sample's CSS uses as a backdrop filter, so the backdrop
- * bends behind each panel instead of only blurring. Chromium applies it; other browsers keep the plain blur.
- */
-export function LiquidGlassDecor() {
-  return (
-    <svg className={css.filterDefs} aria-hidden="true" focusable="false">
-      <filter id="sd-liquid-glass" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="7" result="noise" />
-        <feGaussianBlur in="noise" stdDeviation="2" result="soft" />
-        <feDisplacementMap in="SourceGraphic" in2="soft" scale="42" xChannelSelector="R" yChannelSelector="G" result="bent" />
-        <feGaussianBlur in="bent" stdDeviation="3" />
-      </filter>
-    </svg>
-  );
-}
 
 /**
  * Pixel filter: snaps whatever uses it (`filter: url(#sd-pixel-<size>)`) to a grid of square, hard-edged

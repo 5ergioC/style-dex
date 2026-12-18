@@ -1,4 +1,4 @@
-/* Risograph: two fluorescent spot inks overprinting (multiply), slight misregistration and visible grain; dark solid text (data: traits, tokens, css_hints). */
+/* Risograph: two fluorescent spot inks overprinting (multiply) with halftone fills, bleeding off the edge (RisographDecor); every outline printed twice out of register; grain over the whole sheet; dark solid text (data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #f5f0e6;
@@ -17,54 +17,61 @@
   --display-weight: 800;
   --display-tracking: -0.02em;
   --btn-border: #1a1a1a;
+  --btn-shadow: -2px 2px 0 #0078bf;
   --btn2-fg: #1a1a1a;
   --btn2-border: #0078bf;
+  --btn2-shadow: 2px -2px 0 #ff48b0;
   --field-bg: #ffffff;
   --focus: #0078bf;
 }
 
-/* Two ink layers on one element, blended with each other (background-blend-mode) and with the paper. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: 4%;
-  top: 6%;
-  width: clamp(10rem, 46cqi, 26rem);
-  aspect-ratio: 5 / 4;
-  background:
-    radial-gradient(circle at 34% 46%, #ff48b0 0 32%, transparent 32.5%),
-    linear-gradient(#0078bf, #0078bf) 62% 58% / 52% 56% no-repeat;
-  background-blend-mode: multiply;
-  mix-blend-mode: multiply;
-  transform: rotate(-6deg);
-}
-
-/* Paper-coloured speckle over the inks: gaps where the ink did not take. Text sits above it, solid. */
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.96 0 0 0 0 0.94 0 0 0 0 0.9 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px;
-  opacity: 0.7;
-  pointer-events: none;
+/* The copy keeps to the left, clear of the inks on the right. */
+.root [data-part="hero"] {
+  max-width: min(40rem, 60cqi);
 }
 
 .root [data-part="title"] {
-  max-width: 70cqi;
   font-size: clamp(2rem, 7cqi, 3.75rem);
   text-shadow: 3px -2px 0 rgb(255 72 176 / 0.8), -2px 2px 0 rgb(0 120 191 / 0.45);
 }
 
-.root [data-part="card"] {
-  border-color: #ff48b0;
-  box-shadow: 4px -3px 0 rgb(0 120 191 / 0.5);
+/* Each box is printed in one ink and its outline again in the other, 2px out of register. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
 }
 
-.root [data-part="specimen"] {
-  box-shadow: -3px 3px 0 rgb(255 72 176 / 0.6);
+.root [data-part="card"] {
+  border-color: #ff48b0;
+}
+
+.root [data-part="card"]::after,
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after {
+  content: "";
+  position: absolute;
+  inset: calc(-1 * var(--border-w));
+  border: var(--border-w) solid #ff48b0;
+  border-radius: inherit;
+  translate: 2px -2px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.root [data-part="card"]::after {
+  border-color: #0078bf;
+  translate: -2px 2px;
+}
+
+/* A halftone band at the top of the card, in the pink ink. */
+.root [data-part="card"]::before {
+  content: "";
+  height: 1.5rem;
+  margin: -1.25rem -1.25rem 0.25rem;
+  background: radial-gradient(circle, #ff48b0 1.8px, transparent 2.3px) 0 0 / 6px 6px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
 }
 
 .root [data-part="glyphs"] {
@@ -72,9 +79,18 @@
   text-shadow: 3px -2px 0 rgb(255 72 176 / 0.85);
 }
 
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: none;
+  }
+  .root [data-part="title"] {
+    max-width: 60cqi;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="button"]:hover {
     transform: translate(2px, -1px);
-    box-shadow: -2px 2px 0 #0078bf;
+    box-shadow: -4px 3px 0 #0078bf;
   }
 }

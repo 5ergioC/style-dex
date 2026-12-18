@@ -15,7 +15,6 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 type Props = { copy: SampleCopy };
 
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const finePointer = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
 /** Returns the sample root that contains the element behind `ref`. */
 const rootOf = (ref: RefObject<HTMLElement | null>) => ref.current?.parentElement ?? null;
@@ -23,46 +22,6 @@ const rootOf = (ref: RefObject<HTMLElement | null>) => ref.current?.parentElemen
 /** Shows the hint, or the reduced-motion note when the effect is switched off. */
 function Hint({ text, copy, off }: { text: string; copy: SampleCopy; off: boolean }) {
   return <p className={css.hint}>{off ? copy.reduced : text}</p>;
-}
-
-/** Magnetic buttons: each button leans toward the pointer inside an enlarged field and springs back. */
-export function MagneticDecor({ copy }: Props) {
-  const marker = useRef<HTMLSpanElement>(null);
-  const off = useReducedMotion();
-
-  useEffect(() => {
-    const root = rootOf(marker);
-    if (!root) return;
-    if (off || !finePointer()) return;
-    const buttons = [...root.querySelectorAll<HTMLElement>('[data-part="button"]')];
-    const strength = 0.4;
-    const reach = 80;
-    const move = (event: PointerEvent) => {
-      for (const button of buttons) {
-        const box = button.getBoundingClientRect();
-        const dx = event.clientX - (box.left + box.width / 2);
-        const dy = event.clientY - (box.top + box.height / 2);
-        const inField = Math.abs(dx) < box.width / 2 + reach && Math.abs(dy) < box.height / 2 + reach;
-        button.style.transform = inField ? `translate(${dx * strength}px, ${dy * strength}px)` : "";
-        button.dataset.magnet = inField ? "on" : "";
-      }
-    };
-    const reset = () => buttons.forEach((button) => ((button.style.transform = ""), (button.dataset.magnet = "")));
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerleave", reset);
-    return () => {
-      reset();
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerleave", reset);
-    };
-  }, [off]);
-
-  return (
-    <>
-      <Hint text={copy.magnetHint} copy={copy} off={off} />
-      <span ref={marker} hidden />
-    </>
-  );
 }
 
 /**

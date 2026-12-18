@@ -32,6 +32,13 @@ export type SampleCopy = {
   canvasZoomOut: string;
   canvasZoomReset: string;
   canvasFit: string;
+  /** Geocities and Windows 95 samples: decor labels. */
+  geoConstruction: string;
+  geoVisitors: string;
+  geoWebring: string;
+  winStart: string;
+  winComputer: string;
+  winTrash: string;
 };
 
 type Props = {

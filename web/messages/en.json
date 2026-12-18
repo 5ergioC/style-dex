@@ -231,7 +231,13 @@
     "canvasZoomIn": "Zoom in",
     "canvasZoomOut": "Zoom out",
     "canvasZoomReset": "Reset zoom to 100%",
-    "canvasFit": "Fit everything in view"
+    "canvasFit": "Fit everything in view",
+    "geoConstruction": "Under construction",
+    "geoVisitors": "Visitors",
+    "geoWebring": "Webring",
+    "winStart": "Start",
+    "winComputer": "My Computer",
+    "winTrash": "Recycle Bin"
   },
   "brief": {
     "kinds": "Kinds",

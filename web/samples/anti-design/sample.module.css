@@ -1,12 +1,12 @@
 /*
- * Anti-design: clashing colours and textures, many faces and sizes, awkward overlaps, raw boxes, humour.
- * Motion: one slow jitter on hover only, off under reduced motion; one high-contrast pair kept for reading
- * (data: traits, palette, tokens, ratings "risky").
+ * Anti-design: clashing colours and textures, many faces and sizes in one line, awkward overlaps, cropped giant
+ * glyphs, raw default widgets, humour. Motion: one short jitter on hover only, off under reduced motion; one
+ * high-contrast pair kept for reading (data: traits, palette, tokens, css_hints, ratings "risky").
  */
 .root,
 .site {
   --bg: #c6ff00;
-  --bg-image: repeating-linear-gradient(90deg, rgb(255 143 171 / 0.55) 0 40px, transparent 40px 80px);
+  --bg-image: repeating-linear-gradient(90deg, #ff8fab 0 40px, #c6ff00 40px 80px);
   --fg: #000000;
   --muted: #111111;
   --surface: #ffffff;
@@ -27,6 +27,20 @@
   --focus: #0000ee;
 }
 
+/* A giant "?!" behind the hero, cropped by the sample's edges. */
+.root::before {
+  content: "?!" / "";
+  position: absolute;
+  z-index: 0;
+  top: -0.12em;
+  right: -0.14em;
+  font: 400 clamp(11rem, 60cqi, 34rem) / 0.8 Impact, "Arial Black", sans-serif;
+  color: #00a3a3;
+  -webkit-text-stroke: 4px #000;
+  rotate: 9deg;
+  pointer-events: none;
+}
+
 .root [data-part="hero"] {
   padding: 1rem;
   background: #ffffff;
@@ -35,17 +49,42 @@
   justify-self: start;
 }
 
+/* Three faces in one headline: an Impact initial, a Times italic first line, Comic Sans after it. */
 .root [data-part="title"] {
+  max-width: 13ch;
   font-size: clamp(2rem, 7cqi, 4rem);
+  line-height: 1.05;
   text-decoration: underline wavy #d70f0f 3px;
+  text-underline-offset: 0.12em;
 }
 
-.root [data-part="eyebrow"] {
-  font: 700 1rem/1 Impact, sans-serif;
-  text-transform: uppercase;
+.root [data-part="title"]::first-line {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+
+.root [data-part="title"]::first-letter {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.6em;
+  letter-spacing: 0;
   color: #d70f0f;
-  rotate: 3deg;
+}
+
+/* The style name as a sticker slapped over the hero's top edge. */
+.root [data-part="eyebrow"] {
   justify-self: end;
+  margin: calc(-1rem - 0.9em) -1.75rem 0 0;
+  padding: 0.35rem 0.6rem;
+  background: #c6ff00;
+  border: 3px solid #000;
+  font: 400 1rem/1 Impact, "Arial Black", sans-serif;
+  text-transform: uppercase;
+  color: #000;
+  rotate: 7deg;
 }
 
 .root [data-part="button"][data-variant="primary"] {
@@ -53,21 +92,45 @@
   rotate: 2deg;
 }
 
+/* A plain grey system button next to a styled one. */
+.root [data-part="button"][data-variant="secondary"] {
+  background: #e9e9ed;
+  border: 2px outset #8f8f9d;
+  font: 400 0.9375rem/1 Arial, sans-serif;
+  color: #000;
+}
+
 .root [data-part="card"] {
+  padding-bottom: 2.25rem;
   background: #d70f0f;
   color: #ffffff;
   rotate: 3deg;
   translate: 0.75rem 0;
 }
 
+.root [data-part="card-title"] {
+  font: 400 1.75rem/1 Impact, "Arial Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+/* The specimen box overlaps the card. */
 .root [data-part="specimen"] {
+  position: relative;
+  z-index: 2;
+  margin-top: -1.5rem;
   background: #00a3a3;
   border-style: dashed;
   rotate: -1.5deg;
-  margin-top: -1rem;
 }
 
+/* Stretched display type (css_hints: scaleY). */
 .root [data-part="glyphs"] {
+  display: inline-block;
+  justify-self: start;
+  margin-top: 1.25rem;
+  transform: scaleY(1.6);
+  transform-origin: left bottom;
   font-family: "Brush Script MT", "Comic Sans MS", cursive;
   font-weight: 400;
 }
@@ -75,6 +138,26 @@
 .root [data-part="field"] {
   font-family: Arial, sans-serif;
   outline: 6px solid #ff8fab;
+  rotate: -1deg;
+}
+
+/* A raw browser-default input, left as the user agent draws it. */
+.root [data-part="input"] {
+  all: revert;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 1.75rem;
+  font-size: 1rem;
+}
+
+/* Wide: the specimen also slides sideways over the card's right edge. */
+@container (min-width: 46rem) {
+  .root [data-part="card"] {
+    padding-right: 3rem;
+  }
+  .root [data-part="specimen"] {
+    margin: 1rem 0 0 -2.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -86,5 +169,11 @@
 @keyframes jitter {
   50% {
     transform: translate(2px, -2px) rotate(-3deg);
+  }
+}
+
+@media (forced-colors: active) {
+  .root::before {
+    display: none;
   }
 }

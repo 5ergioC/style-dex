@@ -58,8 +58,148 @@
   border-bottom-color: #0f6cbd;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .root [data-part="button"]:hover {
-    filter: brightness(1.06);
+/*
+ * Wallpaper bloom: a soft, folded ribbon of the palette's blues and violet behind the panels, so the
+ * Acrylic has shapes to blur (static; painted once).
+ */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 28%;
+  right: -18%;
+  top: 22%;
+  bottom: -30%;
+  border-radius: 55% 45% 0 0 / 70% 60% 0 0;
+  background:
+    radial-gradient(60% 50% at 40% 30%, rgb(255 255 255 / 0.55), transparent 70%),
+    conic-gradient(from 200deg at 45% 95%, #0f6cbd, #6aa6e8, #c4dcf7, #7d5cc9, #4f3aa8, #0f6cbd);
+  filter: blur(18px);
+  opacity: 0.85;
+  transform: rotate(-14deg);
+  pointer-events: none;
+}
+
+/*
+ * Reveal highlight. Decor.tsx sets --rx/--ry on each panel and button: the light's position in px
+ * from that element's own top-left corner. ::before paints the border ring lit around that point
+ * (a 1.5px ring cut out with a mask); ::after is the soft glow on the surface under the pointer.
+ * Defaults put a parked light at the top left before the script runs.
+ */
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"],
+.root [data-part="button"] {
+  --rx: 30%;
+  --ry: -6px;
+  --reveal-edge: rgb(0 0 0 / 0.42);
+  --reveal-glow: rgb(255 255 255 / 0.85);
+  --reveal-size: 7rem;
+  --reveal-on: 0.75;
+  position: relative;
+}
+
+.root[data-reveal="on"] {
+  --reveal-on: 1;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  --reveal-edge: rgb(255 255 255 / 0.9);
+  --reveal-glow: rgb(255 255 255 / 0.22);
+  --reveal-size: 4.5rem;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  --reveal-size: 4.5rem;
+}
+
+.root [data-part="hero"]::before,
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before,
+.root [data-part="button"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: radial-gradient(circle var(--reveal-size) at var(--rx) var(--ry), var(--reveal-edge), transparent 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: var(--reveal-on);
+  pointer-events: none;
+}
+
+/* Hover glow: only while the pointer is over the sample, and only on the surface it is over. */
+.root [data-part="card"]::after,
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after,
+.root [data-part="button"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle calc(var(--reveal-size) * 0.8) at var(--rx) var(--ry), var(--reveal-glow), transparent 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.root[data-reveal="on"] [data-part="card"]:hover::after,
+.root[data-reveal="on"] [data-part="specimen"]:hover::after,
+.root[data-reveal="on"] [data-part="field"]:hover::after,
+.root[data-reveal="on"] [data-part="button"]:hover::after {
+  opacity: 1;
+}
+
+/* The glow sits under the text: panels are stacking contexts already (backdrop-filter), buttons become one. */
+.root [data-part="button"] {
+  isolation: isolate;
+}
+
+/*
+ * Depth: hovered panels and buttons come forward on the z-axis, a 2px lift and the deeper
+ * shadow-16 ramp; a press sinks them back.
+ */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  transition:
+    transform var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .root [data-part="card"]:hover,
+  .root [data-part="specimen"]:hover,
+  .root [data-part="field"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 0.14), 0 0 2px rgb(0 0 0 / 0.12);
+  }
+
+  .root [data-part="button"][data-variant]:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgb(0 0 0 / 0.14), 0 0 2px rgb(0 0 0 / 0.12);
+  }
+
+  .root [data-part="button"][data-variant]:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 0 2px rgb(0 0 0 / 0.12);
+  }
+}
+
+@media (forced-colors: active) {
+  .root::before,
+  .root [data-part]::before,
+  .root [data-part]::after {
+    display: none;
   }
 }

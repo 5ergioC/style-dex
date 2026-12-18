@@ -1,0 +1,274 @@
+/*
+ * Glitch decor (GlitchDecor). Doubled class beats the template's ".root > *" rule. The still frame is the
+ * resting state; bursts only run while [data-run="on"] (set on screen, never under reduced motion).
+ */
+.block.block {
+  --gl-img: url("/sample-img/model-pose.webp");
+  position: absolute;
+  z-index: 0;
+  top: clamp(1rem, 4cqi, 2.5rem);
+  right: clamp(1rem, 4cqi, 2.5rem);
+  width: var(--gl-still-w);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid #333;
+  background: #000;
+  box-shadow: -3px 0 0 #ff003c, 3px 0 0 #00f0ff;
+  pointer-events: none;
+}
+
+/* The photo, dimmed for the dark ground. Its channels and slices are composited inside, then filtered. */
+.picture {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background: #000;
+  filter: contrast(1.25) brightness(0.62);
+}
+
+.channel,
+.slice {
+  position: absolute;
+  inset: 0;
+  background: var(--gl-img) 50% 30% / cover;
+}
+
+/* Each channel keeps only its own colour (multiply by pure red or cyan); screened together they rebuild
+   the photo, so any offset between them shows as red and cyan fringes. */
+.channel {
+  background-blend-mode: multiply;
+  mix-blend-mode: screen;
+}
+
+.channel[data-channel="red"] {
+  background-color: #f00;
+  transform: translateX(-5px);
+}
+
+.channel[data-channel="cyan"] {
+  background-color: #0ff;
+  transform: translateX(5px);
+}
+
+/* Horizontal slices of the photo, displaced sideways. */
+.slice[data-slice="1"] {
+  clip-path: inset(17% 0 75% 0);
+  transform: translateX(16px);
+}
+
+.slice[data-slice="2"] {
+  background-color: #0ff;
+  background-blend-mode: multiply;
+  clip-path: inset(46% 0 50% 0);
+  transform: translateX(-12px);
+}
+
+.slice[data-slice="3"] {
+  background-color: #f00;
+  background-blend-mode: multiply;
+  clip-path: inset(79% 0 14% 0);
+  transform: translateX(8px);
+}
+
+.noise {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.2;
+}
+
+/* Scan lines, plus a faint band that rolls down the frame. */
+.scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(rgb(0 0 0 / 0.45) 0 1px, transparent 1px 3px);
+}
+
+.scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 18%;
+  background: linear-gradient(transparent, rgb(255 255 255 / 0.09) 60%, transparent);
+  transform: translateY(160%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .block[data-run="on"] .channel[data-channel="red"] {
+    animation: split-red 5.3s steps(1) infinite;
+  }
+  .block[data-run="on"] .channel[data-channel="cyan"] {
+    animation: split-cyan 5.3s steps(1) infinite;
+  }
+  .block[data-run="on"] .slice[data-slice="1"] {
+    animation: slice-1 6.1s steps(1) infinite;
+  }
+  .block[data-run="on"] .slice[data-slice="2"] {
+    animation: slice-2 4.7s steps(1) infinite 1.3s;
+  }
+  .block[data-run="on"] .slice[data-slice="3"] {
+    animation: slice-3 7.3s steps(1) infinite 2.2s;
+  }
+  .block[data-run="on"] .noise {
+    animation: jitter 5.3s steps(1) infinite;
+  }
+  .block[data-run="on"] .scan::after {
+    animation: roll 6s linear infinite;
+  }
+  /* Pointer entry: one 260ms burst of every slice at once. */
+  .block[data-run="on"][data-burst="on"] .slice {
+    animation: burst 260ms steps(1) 1;
+  }
+}
+
+@keyframes split-red {
+  0%,
+  94.5% {
+    transform: translateX(-5px);
+  }
+  95% {
+    transform: translateX(-14px);
+  }
+  96.5% {
+    transform: translate(9px, 2px);
+  }
+  98% {
+    transform: translateX(-5px);
+  }
+}
+
+@keyframes split-cyan {
+  0%,
+  94.5% {
+    transform: translateX(5px);
+  }
+  95% {
+    transform: translateX(13px);
+  }
+  96.5% {
+    transform: translate(-8px, -2px);
+  }
+  98% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes slice-1 {
+  0%,
+  92% {
+    clip-path: inset(17% 0 75% 0);
+    transform: translateX(16px);
+  }
+  93% {
+    clip-path: inset(6% 0 82% 0);
+    transform: translateX(-24px);
+  }
+  95% {
+    clip-path: inset(31% 0 58% 0);
+    transform: translateX(20px);
+  }
+  97% {
+    clip-path: inset(17% 0 75% 0);
+    transform: translateX(16px);
+  }
+}
+
+@keyframes slice-2 {
+  0%,
+  91% {
+    clip-path: inset(46% 0 50% 0);
+    transform: translateX(-12px);
+  }
+  92% {
+    clip-path: inset(52% 0 36% 0);
+    transform: translateX(26px);
+  }
+  95% {
+    clip-path: inset(46% 0 50% 0);
+    transform: translateX(-12px);
+  }
+}
+
+@keyframes slice-3 {
+  0%,
+  93% {
+    clip-path: inset(79% 0 14% 0);
+    transform: translateX(8px);
+  }
+  94% {
+    clip-path: inset(64% 0 24% 0);
+    transform: translateX(-18px);
+  }
+  95.5% {
+    clip-path: inset(86% 0 4% 0);
+    transform: translateX(22px);
+  }
+  97% {
+    clip-path: inset(79% 0 14% 0);
+    transform: translateX(8px);
+  }
+}
+
+@keyframes jitter {
+  0%,
+  94.5% {
+    transform: none;
+  }
+  95% {
+    transform: translate(-7px, 3px);
+  }
+  96.5% {
+    transform: translate(5px, -4px);
+  }
+  98% {
+    transform: none;
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(560%);
+  }
+}
+
+@keyframes burst {
+  0% {
+    transform: translateX(-20px);
+  }
+  33% {
+    transform: translateX(24px);
+  }
+  66% {
+    transform: translateX(-9px);
+  }
+}
+
+/* Narrow samples: the still becomes a wide strip across the top, above the headline. */
+@container (max-width: 36rem) {
+  .block.block {
+    top: 0;
+    right: 0;
+    left: 0;
+    width: auto;
+    height: 6.5rem;
+    aspect-ratio: auto;
+    border-width: 0 0 1px;
+    box-shadow: 0 3px 0 #ff003c, 0 -3px 0 #00f0ff inset;
+  }
+  .channel,
+  .slice {
+    background-position: 50% 22%;
+  }
+}
+
+@media (forced-colors: active) {
+  .block.block {
+    display: none;
+  }
+}

@@ -1,0 +1,29 @@
+/* Memphis shapes sit behind the template (doubled class beats `.root > *`) and never take pointer events. */
+.shapes.shapes {
+  position: absolute;
+  z-index: 0;
+  display: block;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Top right, half behind the hero panel. */
+.cluster {
+  top: clamp(0.25rem, 2cqi, 1.25rem);
+  right: clamp(0.25rem, 2cqi, 1.5rem);
+  width: clamp(8rem, 36cqi, 18rem);
+}
+
+/* Bottom left, peeking out from behind the card. */
+.corner {
+  left: -1.25rem;
+  bottom: -1.5rem;
+  width: clamp(6rem, 22cqi, 10rem);
+  rotate: -12deg;
+}
+
+@media (forced-colors: active) {
+  .shapes.shapes {
+    display: none;
+  }
+}

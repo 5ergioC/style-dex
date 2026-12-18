@@ -15,7 +15,7 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { art, photo, HalftoneDecor, PointillismDecor, PopArtDecor, shader, UkiyoeDecor, LiquidGlassDecor, pixelFilter } from "./decor";
+import { art, HalftoneDecor, PointillismDecor, PopArtDecor, shader, pixelFilter } from "./decor";
 import antiDesign from "./anti-design/sample.module.css";
 import artNouveau from "./art-nouveau/sample.module.css";
 import brokenGridLayout from "./broken-grid-layout/sample.module.css";
@@ -59,7 +59,6 @@ import { DitherDecor } from "./dithering/Decor";
 import { OpArtDecor } from "./op-art/Decor";
 import {
   HandDrawnDecor,
-  MagneticDecor,
   ParallaxDecor,
   ParticlesDecor,
   ScrollytellingDecor,
@@ -69,6 +68,20 @@ import { CustomCursorDecor } from "./custom-cursor/Decor";
 import { InfiniteCanvasSampleDecor } from "./infinite-canvas/Decor";
 import { KineticTypeDecor } from "./kinetic-typography/Decor";
 import { ViewTransitionsDecor } from "./view-transitions/Decor";
+import { MemphisDecor } from "./memphis-design/Decor";
+import { RisographDecor } from "./risograph/Decor";
+import { ArtNouveauDecor } from "./art-nouveau/Decor";
+import { GlitchDecor } from "./glitch-effect/Decor";
+import { MagneticDecor } from "./magnetic-button/Decor";
+import { UkiyoeDecor } from "./ukiyo-e/Decor";
+import { LiquidGlassLensDecor } from "./liquid-glass/Decor";
+import { FluentRevealDecor } from "./fluent-design/Decor";
+import { MaterialRippleDecor } from "./material-design/Decor";
+import { GeocitiesDecor } from "./web-1-0-geocities/Decor";
+import { RetroWindowsDecor } from "./retro-windows-ui/Decor";
+import { Y2kDecor } from "./y2k/Decor";
+import { FrutigerAeroDecor } from "./frutiger-aero/Decor";
+import { SkeuomorphismDecor } from "./skeuomorphism/Decor";
 
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
@@ -111,7 +124,7 @@ const SAMPLES: Record<string, Sample> = {
   "quiet-luxury": css(quietLuxury),
   "webgl-image-distortion": css(webglImageDistortion, shader("distort", webglImageDistortion.gl, true)),
   "anti-design": css(antiDesign),
-  "art-nouveau": css(artNouveau, photo("/sample-img/mucha-lorenzaccio.webp", artNouveau.art)),
+  "art-nouveau": css(artNouveau, ArtNouveauDecor),
   "broken-grid-layout": css(brokenGridLayout),
   "card-based-layout": css(cardBasedLayout),
   "classic-mac-ui": css(classicMacUi, pixelFilter(3)),
@@ -119,14 +132,14 @@ const SAMPLES: Record<string, Sample> = {
   "custom-cursor": css(customCursor, CustomCursorDecor),
   "dithering": css(dithering, DitherDecor),
   "duotone": css(duotone),
-  "fluent-design": css(fluentDesign),
-  "frutiger-aero": css(frutigerAero),
-  "glitch-effect": css(glitchEffect),
+  "fluent-design": css(fluentDesign, FluentRevealDecor),
+  "frutiger-aero": css(frutigerAero, FrutigerAeroDecor),
+  "glitch-effect": css(glitchEffect, GlitchDecor),
   "infinite-canvas": css(infiniteCanvas, InfiniteCanvasSampleDecor),
   "kinetic-typography": css(kineticTypography, KineticTypeDecor),
   "magnetic-button": css(magneticButton, MagneticDecor),
   "masonry-layout": css(masonryLayout),
-  "material-design": css(materialDesign),
+  "material-design": css(materialDesign, MaterialRippleDecor),
   "material-you": css(materialYou),
   "maximalism-web": css(maximalismWeb),
   "mid-century-modern": css(midCenturyModern),
@@ -134,13 +147,13 @@ const SAMPLES: Record<string, Sample> = {
   "particle-effects": css(particleEffects, ParticlesDecor),
   "pixel-art-ui": css(pixelArtUi, pixelFilter(4)),
   "psychedelic": css(psychedelic, art(Psychedelic, psychedelic.art)),
-  "retro-windows-ui": css(retroWindowsUi),
+  "retro-windows-ui": css(retroWindowsUi, RetroWindowsDecor),
   "scrollytelling": css(scrollytelling, ScrollytellingDecor),
   "smooth-scroll": css(smoothScroll, SmoothScrollDecor),
   "split-screen-layout": css(splitScreenLayout),
   "synthwave-outrun": css(synthwaveOutrun, art(Synthwave, synthwaveOutrun.art)),
   "view-transitions": css(viewTransitions, ViewTransitionsDecor),
-  "web-1-0-geocities": css(web10Geocities),
+  "web-1-0-geocities": css(web10Geocities, GeocitiesDecor),
   "art-deco": css(artDeco),
   bauhaus: css(bauhaus),
   constructivism: css(constructivism),
@@ -151,7 +164,7 @@ const SAMPLES: Record<string, Sample> = {
   "op-art": css(opArt, OpArtDecor),
   pointillism: css(pointillism, PointillismDecor),
   "pop-art": css(popArt, PopArtDecor),
-  risograph: css(risograph),
+  risograph: css(risograph, RisographDecor),
   "scroll-driven-animation": css(scrollDrivenAnimation),
   "shader-mesh-gradient": css(shaderMeshGradient, shader("mesh", shaderMeshGradient.gl)),
   "ukiyo-e": css(ukiyoE, UkiyoeDecor),
@@ -163,14 +176,14 @@ const SAMPLES: Record<string, Sample> = {
   "cyberpunk-ui": css(cyberpunkUi),
   "flat-design": css(flatDesign),
   glassmorphism: css(glassmorphism),
-  "liquid-glass": css(liquidGlass, LiquidGlassDecor),
-  "memphis-design": css(memphisDesign),
+  "liquid-glass": css(liquidGlass, LiquidGlassLensDecor),
+  "memphis-design": css(memphisDesign, MemphisDecor),
   "minimalism-swiss": css(minimalismSwiss),
   neubrutalism: css(neubrutalism),
   neumorphism: css(neumorphism),
-  skeuomorphism: css(skeuomorphism),
+  skeuomorphism: css(skeuomorphism, SkeuomorphismDecor),
   vaporwave: css(vaporwave),
-  y2k: css(y2k),
+  y2k: css(y2k, Y2kDecor),
 };
 
 export const getSample = (slug: string): Sample | undefined => SAMPLES[slug];

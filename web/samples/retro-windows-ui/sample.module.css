@@ -1,4 +1,10 @@
-/* Retro Windows (95/98): silver surfaces with light and dark bevels, navy-to-blue title bars, raised buttons, sunken fields, small system font, teal desktop (data: traits, palette, tokens). */
+/*
+ * Retro Windows (95/98): silver surfaces with light and dark bevels, navy-to-blue title bars with minimise,
+ * maximise and close buttons, raised buttons, sunken fields, small system font, teal desktop with icons and a
+ * taskbar (./Decor.tsx). The panels cascade as overlapping windows: the hero is the active window, the rest
+ * are inactive (grey title bars); the frontmost one has a scrollbar with a dithered track
+ * (data: traits, palette, tokens, css_hints). Button and arrow art are inline SVGs drawn for StyleDex.
+ */
 .root,
 .site {
   --bg: #008080;
@@ -25,49 +31,58 @@
 }
 
 .root {
+  --title-h: 1.375rem;
+  --pad: clamp(1rem, 4cqi, 2.5rem);
   font-size: 0.9375rem;
+  /* Room for the taskbar. */
+  padding-bottom: calc(var(--pad) + 2.25rem);
 }
 
-/* Every panel is a window with a gradient title bar and a close button. */
+/* Every panel is a window: bevelled frame, title bar, caption buttons. */
 .root [data-part="hero"],
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
+  --title-bar: linear-gradient(90deg, #808080, #b5b5b5);
   position: relative;
-  padding: 2.25rem 1rem 1rem;
+  padding: calc(var(--title-h) + 0.875rem) 1rem 1rem;
   background:
-    linear-gradient(90deg, #000080, #1084d0) 3px 3px / calc(100% - 6px) 1.375rem no-repeat,
+    var(--title-bar) 3px 3px / calc(100% - 6px) var(--title-h) no-repeat,
     #c0c0c0;
   box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #dfdfdf, inset -2px -2px 0 #808080, inset 2px 2px 0 #fff;
 }
 
+/* The active window. */
 .root [data-part="hero"] {
+  --title-bar: linear-gradient(90deg, #000080, #1084d0);
+  z-index: 3;
   justify-self: start;
-  max-width: min(38rem, 80cqi);
+  max-width: min(38rem, calc(100% - 7rem));
 }
 
+/* Minimise, maximise and close, drawn as one strip. */
 .root [data-part="hero"]::after,
 .root [data-part="card"]::after,
 .root [data-part="specimen"]::after,
 .root [data-part="field"]::after {
-  content: "×" / "";
+  content: "";
   position: absolute;
-  top: 5px;
+  top: 7px;
   right: 6px;
-  width: 1rem;
-  height: 0.875rem;
-  display: grid;
-  place-items: center;
-  font: 700 0.75rem/1 Tahoma, sans-serif;
-  background: #c0c0c0;
-  box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080;
+  width: 52px;
+  height: 14px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='14' shape-rendering='crispEdges'%3E%3Cg id='b'%3E%3Crect width='16' height='14' fill='%23000'/%3E%3Crect width='15' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='14' height='12' fill='%23808080'/%3E%3Crect x='1' y='1' width='13' height='11' fill='%23c0c0c0'/%3E%3C/g%3E%3Cuse href='%23b' x='16'/%3E%3Cuse href='%23b' x='36'/%3E%3Crect x='4' y='9' width='6' height='2'/%3E%3Crect x='19' y='2' width='9' height='2'/%3E%3Crect x='19' y='2' width='1' height='9'/%3E%3Crect x='27' y='2' width='1' height='9'/%3E%3Crect x='19' y='10' width='9' height='1'/%3E%3Cpath d='M40.5 3.5l7 6m0-6l-7 6' stroke='%23000' stroke-width='2' shape-rendering='geometricPrecision'/%3E%3C/svg%3E") no-repeat;
 }
 
 /* The eyebrow becomes the hero's title-bar caption. */
 .root [data-part="eyebrow"] {
   position: absolute;
-  top: 6px;
+  top: 7px;
   left: 10px;
+  right: 64px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   color: #ffffff;
   font: 700 0.8125rem/1 var(--font);
 }
@@ -91,6 +106,7 @@
   transform: none;
 }
 
+/* Windows 95 focus: a dotted rectangle inside the control, not a glow. */
 .root [data-part="button"]:focus-visible {
   outline: 1px dotted #000;
   outline-offset: -5px;
@@ -98,4 +114,63 @@
 
 .root [data-part="input"] {
   border: 0;
+}
+
+.root [data-part="input"]:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 1px;
+}
+
+/* Frontmost window: a vertical scrollbar with arrow buttons, a raised thumb and a dithered track. */
+.root [data-part="field"] {
+  padding-right: calc(1rem + 19px);
+}
+
+.root [data-part="field"]::before {
+  content: "";
+  position: absolute;
+  top: calc(3px + var(--title-h) + 1px);
+  right: 3px;
+  bottom: 3px;
+  width: 16px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16'/%3E%3Crect width='15' height='15' fill='%23dfdfdf'/%3E%3Crect x='1' y='1' width='14' height='14' fill='%23808080'/%3E%3Crect x='1' y='1' width='13' height='13' fill='%23c0c0c0'/%3E%3Crect x='7' y='5' width='1' height='1'/%3E%3Crect x='6' y='6' width='3' height='1'/%3E%3Crect x='5' y='7' width='5' height='1'/%3E%3Crect x='4' y='8' width='7' height='1'/%3E%3C/svg%3E") 0 0 / 16px 16px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16'/%3E%3Crect width='15' height='15' fill='%23dfdfdf'/%3E%3Crect x='1' y='1' width='14' height='14' fill='%23808080'/%3E%3Crect x='1' y='1' width='13' height='13' fill='%23c0c0c0'/%3E%3Crect x='4' y='6' width='7' height='1'/%3E%3Crect x='5' y='7' width='5' height='1'/%3E%3Crect x='6' y='8' width='3' height='1'/%3E%3Crect x='7' y='9' width='1' height='1'/%3E%3C/svg%3E") 0 100% / 16px 16px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='28' shape-rendering='crispEdges'%3E%3Crect width='16' height='28'/%3E%3Crect width='15' height='27' fill='%23dfdfdf'/%3E%3Crect x='1' y='1' width='14' height='26' fill='%23808080'/%3E%3Crect x='1' y='1' width='13' height='25' fill='%23c0c0c0'/%3E%3C/svg%3E") 0 16px / 16px 28px no-repeat,
+    repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+}
+
+/* Wide samples: the three windows cascade, each overlapping the one before, tucked under the hero. */
+@container (min-width: 46rem) {
+  .root [data-part="grid"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin-top: calc(-1 * clamp(1rem, 3cqi, 1.75rem) - 0.75rem);
+    padding-left: 1.5rem;
+  }
+
+  .root [data-part="card"],
+  .root [data-part="specimen"] {
+    padding-right: 2.75rem;
+  }
+
+  .root [data-part="card"] {
+    z-index: 1;
+  }
+
+  .root [data-part="specimen"] {
+    z-index: 2;
+    margin: 1.75rem 0 0 -2rem;
+  }
+
+  .root [data-part="field"] {
+    z-index: 3;
+    margin: 3.5rem 0 0 -2rem;
+  }
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: 100%;
+  }
 }
