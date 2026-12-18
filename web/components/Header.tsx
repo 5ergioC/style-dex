@@ -97,6 +97,30 @@ function useHeroPassed(active: boolean) {
   return passed;
 }
 
+/**
+ * On the demos the revealed header would cover the top of the pinned scenes (three rows on a phone),
+ * so it tucks away while the reader scrolls down and returns on the first scroll up.
+ */
+function useScrollingDown(active: boolean) {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    if (!active) {
+      setDown(false);
+      return;
+    }
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return; // ignore jitter and tiny nudges
+      setDown(y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [active]);
+  return down;
+}
+
 export function Header({ locale, locales, labels, markSvg }: Props) {
   const pathname = usePathname();
   const links = [
@@ -108,9 +132,10 @@ export function Header({ locale, locales, labels, markSvg }: Props) {
   // Home and full-screen demos own the first screen; the header waits off-screen there.
   const overlay = path === `/${locale}/` || path.endsWith("/demo/");
   const revealed = useHeroPassed(overlay);
+  const tucked = useScrollingDown(overlay && path.endsWith("/demo/"));
 
   return (
-    <header className="site-header" data-overlay={overlay || undefined} data-revealed={revealed || undefined}>
+    <header className="site-header" data-overlay={overlay || undefined} data-revealed={revealed || undefined} data-tucked={tucked || undefined}>
       <div className="wrap">
         <Link href={`/${locale}/`} className="brand" aria-label={labels.home}>
           <TriedLogo svg={markSvg} size="2rem" />

@@ -195,6 +195,11 @@ kbd {
   transform: none;
 }
 
+/* Demos: scrolling down tucks the revealed header away again; scrolling up or focusing it brings it back. */
+.site-header[data-overlay][data-tucked]:not(:focus-within) {
+  transform: translateY(-100%);
+}
+
 /* The header stays put while pages crossfade under it. */
 .site-header {
   view-transition-name: site-header;
