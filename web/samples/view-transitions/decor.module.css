@@ -1,0 +1,74 @@
+/* View transitions sample toolbar: the demo's gradient chips on the left, "Swap layout" on the right. */
+.toolbar {
+  order: -2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgb(30 30 60 / 0.12);
+}
+
+.swap {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+  padding: 0.375rem 1rem 0.375rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font: 600 0.875rem/1 var(--font);
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgb(90 80 240 / 0.25);
+}
+
+.swap:hover {
+  background: #4a40de;
+}
+
+.swap:focus-visible {
+  outline: 3px solid var(--focus, var(--accent));
+  outline-offset: 3px;
+}
+
+/* A small layout glyph: three bars (grid), stacked rows (list) or one wide block (detail). */
+.glyph {
+  width: 1rem;
+  height: 0.875rem;
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 28% 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 50% 0 / 28% 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 0 / 28% 100% no-repeat;
+  opacity: 0.9;
+}
+
+.swap[data-layout="list"] .glyph {
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 26% no-repeat,
+    linear-gradient(currentColor, currentColor) 0 50% / 100% 26% no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 26% no-repeat;
+}
+
+.swap[data-layout="detail"] .glyph {
+  background:
+    linear-gradient(currentColor, currentColor) 0 0 / 100% 60% no-repeat,
+    linear-gradient(currentColor, currentColor) 0 100% / 45% 26% no-repeat,
+    linear-gradient(currentColor, currentColor) 100% 100% / 45% 26% no-repeat;
+}

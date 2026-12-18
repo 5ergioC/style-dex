@@ -10,7 +10,8 @@ import css from "./demo.module.css";
  * of text scroll over it on flat strips. Screens 1 and 2 show the bulging checkerboard (the boxed sample's
  * field, from the same ./op-art/art.ts), screen 3 ripple stripes whose wave scroll moves, screen 4 ring
  * moiré. Fields change with a circular wipe from the lens; every field is half ink, half paper, so a fast
- * scroll never flashes. The lens slowly follows the pointer. Nothing moves on its own. Under reduced motion
+ * scroll never flashes. The lens slowly follows the pointer while it is over the scene (not the closing text
+ * below it) and drifts back to rest when it leaves. Nothing moves on its own. Under reduced motion
  * the lens stays put, the wave is fixed and the fields swap with a plain cut.
  */
 
@@ -23,7 +24,7 @@ type Field = "checker" | "stripes" | "rings";
 /** Field shown at scroll position f (0 = intro screen, 3 = last step), and the wipe boundaries between them. */
 const FIELDS: Field[] = ["checker", "stripes", "rings"];
 const BOUNDS = [1.5, 2.5];
-const WIPE = 0.25;
+const WIPE = 0.35;
 
 export function OpArtDemo({ name, copy }: DemoProps) {
   // `copy.opArt` is merged into the messages files later; read it loosely until then.
@@ -52,8 +53,9 @@ export function OpArtDemo({ name, copy }: DemoProps) {
       const f = progress * 3;
 
       const rest = { x: w * (w < 640 ? 0.6 : 0.68), y: h * 0.45 };
-      const target = !still && pointer ? pointer : rest;
-      lens = !lens || still ? target : { x: approach(lens.x, target.x), y: approach(lens.y, target.y) };
+      // Only a pointer over the visible part of the scene steers the lens; past its end the lens drifts home.
+      const target = !still && pointer && pointer.y < box.bottom ? pointer : rest;
+      lens = !lens || still ? target : { x: approach(lens.x, target.x, 0.07), y: approach(lens.y, target.y, 0.07) };
       const bulge: Lens = { ...lens, radius: Math.min(w, h) * 0.4, strength: still ? 0.9 : 0.55 + 0.4 * smooth(f) };
       const phase = still ? 0 : f * Math.PI * 1.5;
       const ringCentre = { x: w * 0.42 - (still ? 0 : (f - 3) * w * 0.08), y: h * 0.5 };
@@ -87,19 +89,25 @@ export function OpArtDemo({ name, copy }: DemoProps) {
       pointer = { x: event.clientX, y: event.clientY };
       schedule();
     };
+    const onLeave = () => {
+      pointer = null;
+      schedule();
+    };
 
     draw();
     const sizer = new ResizeObserver(schedule);
     sizer.observe(canvas);
     window.addEventListener("scroll", schedule, { passive: true });
-    node.addEventListener("pointermove", onPointer);
-    node.addEventListener("pointerdown", onPointer);
+    scene.addEventListener("pointermove", onPointer);
+    scene.addEventListener("pointerdown", onPointer);
+    scene.addEventListener("pointerleave", onLeave);
     reduce.addEventListener("change", schedule);
     return () => {
       sizer.disconnect();
       window.removeEventListener("scroll", schedule);
-      node.removeEventListener("pointermove", onPointer);
-      node.removeEventListener("pointerdown", onPointer);
+      scene.removeEventListener("pointermove", onPointer);
+      scene.removeEventListener("pointerdown", onPointer);
+      scene.removeEventListener("pointerleave", onLeave);
       reduce.removeEventListener("change", schedule);
       cancelAnimationFrame(frame);
     };

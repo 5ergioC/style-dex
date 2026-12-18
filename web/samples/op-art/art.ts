@@ -142,7 +142,7 @@ export function drawStripes(ctx: CanvasRenderingContext2D, w: number, h: number,
  * fine stripes are a known trigger for visual discomfort).
  */
 export function drawRings(ctx: CanvasRenderingContext2D, w: number, h: number, fixed: Point, moving: Point) {
-  const ring = Math.round(Math.min(44, Math.max(26, w / 40)));
+  const ring = Math.round(Math.min(44, Math.max(30, w / 36)));
   const rings = (centre: Point) => {
     const reach = Math.hypot(Math.max(centre.x, w - centre.x), Math.max(centre.y, h - centre.y));
     const path = new Path2D();
@@ -158,7 +158,7 @@ export function drawRings(ctx: CanvasRenderingContext2D, w: number, h: number, f
   ctx.fill(rings(fixed), "evenodd");
   ctx.save();
   ctx.globalCompositeOperation = "difference";
-  ctx.globalAlpha = 0.45;
+  ctx.globalAlpha = 0.32;
   ctx.fillStyle = OP_PAPER;
   ctx.fill(rings(moving), "evenodd");
   ctx.restore();

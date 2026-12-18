@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
-import { flushSync } from "react-dom";
 import css from "./interactive.module.css";
 import { RIDGE_VIEWBOX, RIDGES } from "./parallax-art";
 import type { SampleCopy } from "./Template";
@@ -24,56 +23,6 @@ const rootOf = (ref: RefObject<HTMLElement | null>) => ref.current?.parentElemen
 /** Shows the hint, or the reduced-motion note when the effect is switched off. */
 function Hint({ text, copy, off }: { text: string; copy: SampleCopy; off: boolean }) {
   return <p className={css.hint}>{off ? copy.reduced : text}</p>;
-}
-
-/** Custom cursor: an eased follower ring that grows over interactive parts. The native cursor stays. */
-export function CustomCursorDecor({ copy }: Props) {
-  const dot = useRef<HTMLSpanElement>(null);
-  const off = useReducedMotion();
-
-  useEffect(() => {
-    const follower = dot.current;
-    const root = rootOf(dot);
-    if (!follower || !root) return;
-    if (off || !finePointer()) return;
-    let frame = 0;
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
-    const step = () => {
-      current.x += (target.x - current.x) * 0.2;
-      current.y += (target.y - current.y) * 0.2;
-      follower.style.transform = `translate(${current.x}px, ${current.y}px)`;
-      frame = Math.hypot(target.x - current.x, target.y - current.y) > 0.3 ? requestAnimationFrame(step) : 0;
-    };
-    const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
-      const box = root.getBoundingClientRect();
-      target.x = event.clientX - box.left;
-      target.y = event.clientY - box.top;
-      if (!follower.dataset.visible) {
-        current.x = target.x;
-        current.y = target.y;
-        follower.dataset.visible = "true";
-      }
-      follower.dataset.hover = (event.target as Element).closest("button, input, a, label") ? "true" : "";
-      if (!frame) frame = requestAnimationFrame(step);
-    };
-    const leave = () => delete follower.dataset.visible;
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerleave", leave);
-    return () => {
-      cancelAnimationFrame(frame);
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerleave", leave);
-    };
-  }, [off]);
-
-  return (
-    <>
-      <Hint text={copy.cursorHint} copy={copy} off={off} />
-      <span ref={dot} className={css.cursor} aria-hidden="true" />
-    </>
-  );
 }
 
 /** Magnetic buttons: each button leans toward the pointer inside an enlarged field and springs back. */
@@ -219,39 +168,6 @@ export function ParallaxDecor({ copy }: Props) {
   );
 }
 
-/**
- * View transitions: a button swaps the sample's layout. With the View Transition API the named parts
- * morph to their new place; without it (or under reduced motion, see globals.css) the swap is instant.
- */
-export function ViewTransitionDecor({ copy }: Props) {
-  const marker = useRef<HTMLDivElement>(null);
-  const [alt, setAlt] = useState(false);
-
-  const swap = () => {
-    const root = marker.current?.parentElement;
-    const apply = () =>
-      flushSync(() => {
-        setAlt((value) => {
-          const next = !value;
-          if (root) root.dataset.layout = next ? "alt" : "";
-          return next;
-        });
-      });
-    const start = (document as Document & { startViewTransition?: (update: () => void) => unknown }).startViewTransition;
-    // Hidden documents and reduced motion swap instantly; the API would skip or delay the update there.
-    if (start && !document.hidden && !reducedMotion()) start.call(document, apply);
-    else apply();
-  };
-
-  return (
-    <div ref={marker} className={css.toolbar}>
-      <button type="button" className={css.swap} aria-pressed={alt} onClick={swap}>
-        {copy.swap}
-      </button>
-    </div>
-  );
-}
-
 /** Scrollytelling: text steps scroll past a sticky chart; the step in view decides which bar is highlighted. */
 export function ScrollytellingDecor({ copy }: Props) {
   const box = useRef<HTMLDivElement>(null);
@@ -289,59 +205,6 @@ export function ScrollytellingDecor({ copy }: Props) {
         ))}
       </div>
     </div>
-  );
-}
-
-/** Infinite canvas: drag the empty board to pan it; notes and the dot grid move together. */
-export function InfiniteCanvasDecor({ copy }: Props) {
-  const board = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const layer = board.current;
-    const root = layer?.parentElement;
-    if (!layer || !root) return;
-    let pan = { x: 0, y: 0 };
-    let start: { x: number; y: number; px: number; py: number } | null = null;
-    const apply = () => {
-      layer.style.transform = `translate(${pan.x}px, ${pan.y}px)`;
-      root.style.backgroundPosition = `${pan.x}px ${pan.y}px`;
-    };
-    const down = (event: PointerEvent) => {
-      if ((event.target as Element).closest("button, input, a, label, [data-part='card'], [data-part='specimen'], [data-part='field']")) return;
-      start = { x: event.clientX, y: event.clientY, px: pan.x, py: pan.y };
-      root.setPointerCapture(event.pointerId);
-      root.dataset.panning = "true";
-    };
-    const move = (event: PointerEvent) => {
-      if (!start) return;
-      pan = { x: start.px + event.clientX - start.x, y: start.py + event.clientY - start.y };
-      apply();
-    };
-    const up = () => {
-      start = null;
-      delete root.dataset.panning;
-    };
-    root.addEventListener("pointerdown", down);
-    root.addEventListener("pointermove", move);
-    root.addEventListener("pointerup", up);
-    root.addEventListener("pointercancel", up);
-    return () => {
-      root.removeEventListener("pointerdown", down);
-      root.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerup", up);
-      root.removeEventListener("pointercancel", up);
-    };
-  }, []);
-
-  return (
-    <>
-      <p className={css.hint}>{copy.panHint}</p>
-      <div ref={board} className={css.board} aria-hidden="true">
-        <span style={{ left: "62%", top: "8%", background: "#ffe27a", rotate: "-3deg" }} />
-        <span style={{ left: "80%", top: "26%", background: "#9fd8ff" }} data-selected="true" />
-        <span style={{ left: "70%", top: "48%", background: "#ffc2d1", rotate: "4deg" }} />
-      </div>
-    </>
   );
 }
 

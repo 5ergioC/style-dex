@@ -136,6 +136,13 @@
 }
 
 /* Calm ground after the pattern: plain text on paper, where the advice for the style lives. */
+/* The moire screen stays a little longer before the closing text slides over it. */
+.screen:last-child {
+  min-height: 150vh;
+  min-height: 150svh;
+  align-items: flex-start;
+}
+
 .end {
   position: relative;
   z-index: 1;

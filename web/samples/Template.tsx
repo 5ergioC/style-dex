@@ -25,6 +25,13 @@ export type SampleCopy = {
   step1: string;
   step2: string;
   step3: string;
+  /** Infinite canvas sample: board hint and toolbar labels. */
+  canvasHint: string;
+  canvasTools: string;
+  canvasZoomIn: string;
+  canvasZoomOut: string;
+  canvasZoomReset: string;
+  canvasFit: string;
 };
 
 type Props = {

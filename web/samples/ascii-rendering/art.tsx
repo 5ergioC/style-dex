@@ -325,7 +325,10 @@ export function useAsciiField(options: FieldOptions) {
     const move = (event: Event) => {
       const { clientX, clientY } = event as PointerEvent;
       const box = pre.getBoundingClientRect();
-      light = { x: (clientX - box.left) / box.width, y: (clientY - box.top) / box.height };
+      const x = (clientX - box.left) / box.width;
+      const y = (clientY - box.top) / box.height;
+      // A pointer past the field (over the text that follows it) no longer steers the light.
+      light = x >= 0 && x <= 1 && y >= 0 && y <= 1 ? { x, y } : null;
     };
     const leave = () => (light = null);
     pointerTarget.addEventListener("pointermove", move, { passive: true });

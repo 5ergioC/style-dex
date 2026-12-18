@@ -1,0 +1,413 @@
+/*
+ * Kinetic typography full-screen demo. Same palette, type and shapes as the kinetic-typography sample: peach page,
+ * rust Impact display type, outlined repeats, black marquee band, white square cards with 2px black borders and pill
+ * buttons. Letter and marquee motion comes from samples/kinetic-typography/kinetic.module.css.
+ */
+.demo {
+  --bg: #f6d6c8;
+  --fg: #111111;
+  --muted: #2b211c;
+  --surface: #ffffff;
+  --accent: #c43d12;
+  --display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --gutter: clamp(1.25rem, 6vw, 5rem);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+.demo h2 {
+  margin: 0 0 1rem;
+  font: 400 clamp(2.25rem, 5vw, 4rem) / 0.95 var(--display);
+  text-transform: uppercase;
+}
+
+.demo p {
+  margin: 0;
+}
+
+/* ---------- Screen 1: the show ---------- */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  /* Top padding leaves room for the "back" pill over the first screen. */
+  padding-top: clamp(4.5rem, 10vh, 6.5rem);
+}
+
+/* Big outlined repeat of the theme, sliding left behind the title. */
+.ghostRow {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  top: clamp(4rem, 14vh, 8rem);
+  pointer-events: none;
+}
+
+.ghost {
+  font: 400 clamp(6rem, 24vw, 22rem) / 1 var(--display);
+  text-transform: uppercase;
+  --stroke: 2px;
+  --stroke-color: rgb(17 17 17 / 0.22);
+}
+
+.copy {
+  align-self: center;
+  display: grid;
+  gap: clamp(1rem, 2.5vh, 1.5rem);
+  padding: 0 var(--gutter) 2rem;
+}
+
+.eyebrow {
+  font: 400 1rem / 1 var(--display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* --kx (-1..1) follows the pointer across the hero (art.ts); unset under reduced motion and on touch. */
+.titleBox {
+  font-size: clamp(4rem, 15vw, 14rem);
+  transform-origin: 0 100%;
+  transform: skewX(calc(var(--kx, 0) * -7deg));
+  transition: transform 500ms var(--ease);
+}
+
+.title {
+  margin: 0;
+  max-width: 11ch;
+  color: var(--accent);
+  font: 400 1em / 0.86 var(--display);
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+.cue {
+  justify-self: end;
+  padding: 0 var(--gutter) 0.75rem;
+  font: 400 0.875rem / 1 var(--display);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Solid band sliding right along the bottom of the first screen. */
+.band {
+  padding-block: 0.7rem 0.55rem;
+  background: var(--fg);
+  color: var(--bg);
+  font: 400 clamp(1.75rem, 4vw, 3.25rem) / 1 var(--display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* ---------- Buttons and controls (the sample's pill buttons) ---------- */
+
+.pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--fg);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease),
+    color 160ms var(--ease);
+}
+
+.pill:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.primary:hover {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: #ffffff;
+}
+
+.pill:focus-visible,
+.slider input:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.5rem;
+}
+
+.slider {
+  display: grid;
+  gap: 0.4rem;
+  width: min(100%, 20rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.slider span {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.slider output {
+  font-family: var(--mono);
+  font-weight: 400;
+}
+
+.slider input {
+  width: 100%;
+  min-height: 1.75rem;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* ---------- Screens 2 and 3: labs (text beside a white card) ---------- */
+
+.lab {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+  padding: clamp(4rem, 12vh, 7.5rem) var(--gutter);
+  border-top: 2px solid var(--fg);
+}
+
+@media (min-width: 900px) {
+  .lab {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+
+  .lab[data-flip] .text {
+    order: 2;
+  }
+}
+
+.text {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+}
+
+.note {
+  padding-left: 1rem;
+  border-left: 4px solid var(--accent);
+  color: var(--muted);
+}
+
+.bench {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--surface);
+  border: 2px solid var(--fg);
+}
+
+.splitWord {
+  padding-bottom: 1.75rem;
+  color: var(--accent);
+  font: 400 clamp(3.5rem, 10vw, 8.5rem) / 1 var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Each letter boxed and numbered, so the split is visible. */
+.indexed {
+  position: relative;
+  outline: 1.5px dashed rgb(17 17 17 / 0.4);
+  outline-offset: -1px;
+}
+
+.indexed::after {
+  content: attr(data-i);
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0.35rem;
+  color: var(--fg);
+  font: 400 0.8125rem / 1 var(--mono);
+}
+
+.code {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  background: var(--bg);
+  font: 400 0.875rem / 1.4 var(--mono);
+  overflow-wrap: anywhere;
+}
+
+.stretchArea {
+  /* Room above for the letters to grow upward (they scale from the baseline). */
+  padding-top: 0.5em;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+}
+
+.stretchWord {
+  font: 400 1em / 1 var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Screen 4: words assemble with the scroll ---------- */
+
+.assemble {
+  position: relative;
+  height: 300vh;
+  height: 300svh;
+  border-top: 2px solid var(--fg);
+}
+
+.assembleStage {
+  position: sticky;
+  top: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.5rem;
+  height: 100vh;
+  height: 100svh;
+  padding: clamp(4rem, 10vh, 6rem) var(--gutter) clamp(1.5rem, 5vh, 3rem);
+  overflow: clip;
+}
+
+.assembleStage > .text {
+  position: relative;
+  z-index: 1;
+}
+
+.assembleLine {
+  align-self: center;
+  justify-self: center;
+  max-width: 13ch;
+  font: 400 clamp(2.75rem, 8vw, 7.5rem) / 0.95 var(--display);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* --p (0..1) is written by the demo's scroll listener; unset means 1, everything in place. Each word lands over
+   its own slice of the scroll (--span), starting at --at. */
+.landing {
+  --t: clamp(0, (var(--p, 1) - var(--at, 0)) / var(--span, 0.45), 1);
+  display: inline-block;
+  translate: calc((1 - var(--t)) * var(--dx, 0px)) calc((1 - var(--t)) * var(--dy, 0px));
+  rotate: calc((1 - var(--t)) * var(--r, 0deg));
+  opacity: calc(0.25 + 0.75 * var(--t));
+}
+
+.assembleLine > span:last-child .landing {
+  color: var(--accent);
+}
+
+.meter {
+  height: 6px;
+  background: rgb(17 17 17 / 0.15);
+}
+
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 1));
+}
+
+/* ---------- Screen 5: repeat, stack, outline ---------- */
+
+.stack {
+  display: grid;
+  gap: clamp(2rem, 5vh, 3rem);
+  padding: clamp(4rem, 12vh, 7.5rem) 0;
+  border-top: 2px solid var(--fg);
+}
+
+.stack > .text,
+.outro {
+  padding-inline: var(--gutter);
+}
+
+.outro {
+  display: grid;
+  gap: 1rem;
+}
+
+.wall {
+  font: 400 clamp(3.5rem, 12vw, 10rem) / 0.95 var(--display);
+  text-transform: uppercase;
+  --stroke: 2px;
+  --stroke-color: var(--fg);
+}
+
+.wallAccent {
+  color: var(--accent);
+}
+
+.wallInk {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.end {
+  max-width: 40rem;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+}
+
+/* ---------- Reduced motion ---------- */
+
+.reduced {
+  display: none;
+  max-width: 34rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--fg);
+  background: var(--surface);
+  font-size: 0.9375rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reduced {
+    display: block;
+  }
+
+  .motionOnly,
+  .meter {
+    display: none;
+  }
+
+  .titleBox {
+    transition: none;
+  }
+}

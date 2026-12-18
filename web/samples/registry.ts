@@ -58,16 +58,17 @@ import { AsciiFieldDecor } from "./ascii-rendering/Decor";
 import { DitherDecor } from "./dithering/Decor";
 import { OpArtDecor } from "./op-art/Decor";
 import {
-  CustomCursorDecor,
   HandDrawnDecor,
-  InfiniteCanvasDecor,
   MagneticDecor,
   ParallaxDecor,
   ParticlesDecor,
   ScrollytellingDecor,
   SmoothScrollDecor,
-  ViewTransitionDecor,
 } from "./interactive";
+import { CustomCursorDecor } from "./custom-cursor/Decor";
+import { InfiniteCanvasSampleDecor } from "./infinite-canvas/Decor";
+import { KineticTypeDecor } from "./kinetic-typography/Decor";
+import { ViewTransitionsDecor } from "./view-transitions/Decor";
 
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
@@ -121,8 +122,8 @@ const SAMPLES: Record<string, Sample> = {
   "fluent-design": css(fluentDesign),
   "frutiger-aero": css(frutigerAero),
   "glitch-effect": css(glitchEffect),
-  "infinite-canvas": css(infiniteCanvas, InfiniteCanvasDecor),
-  "kinetic-typography": css(kineticTypography),
+  "infinite-canvas": css(infiniteCanvas, InfiniteCanvasSampleDecor),
+  "kinetic-typography": css(kineticTypography, KineticTypeDecor),
   "magnetic-button": css(magneticButton, MagneticDecor),
   "masonry-layout": css(masonryLayout),
   "material-design": css(materialDesign),
@@ -138,7 +139,7 @@ const SAMPLES: Record<string, Sample> = {
   "smooth-scroll": css(smoothScroll, SmoothScrollDecor),
   "split-screen-layout": css(splitScreenLayout),
   "synthwave-outrun": css(synthwaveOutrun, art(Synthwave, synthwaveOutrun.art)),
-  "view-transitions": css(viewTransitions, ViewTransitionDecor),
+  "view-transitions": css(viewTransitions, ViewTransitionsDecor),
   "web-1-0-geocities": css(web10Geocities),
   "art-deco": css(artDeco),
   bauhaus: css(bauhaus),

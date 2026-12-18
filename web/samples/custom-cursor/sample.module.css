@@ -1,7 +1,9 @@
 /*
- * Custom cursor: a follower ring (samples/interactive.tsx, CustomCursorDecor) that eases toward the pointer,
- * inverts with mix-blend-mode: difference and grows over interactive parts. The native cursor is kept;
- * the follower is off on touch devices and under reduced motion (data: traits, motion, tokens).
+ * Custom cursor: the drawn cursor of cursor.tsx (shared with the full-screen demo), mounted by Decor.tsx.
+ * White with mix-blend-mode: difference, eased toward the pointer; it trails dots over the hero, locks onto
+ * the buttons, labels the card, inverts the specimen and leaves the email field its text cursor. Off on
+ * touch devices and under reduced motion, where a still picture of the states shows (data: traits, motion,
+ * tokens). The page tokens below are the demo's too (samples/demos/custom-cursor/demo.module.css).
  */
 .root,
 .site {

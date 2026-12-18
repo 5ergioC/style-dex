@@ -1,7 +1,8 @@
 /*
- * View transitions: "Swap layout" (ViewTransitionDecor) toggles data-layout on the sample inside
- * document.startViewTransition, so the named parts morph to their new place. Without the API the swap is
- * instant; under reduced motion globals.css removes the animation (data: traits, motion, tokens).
+ * View transitions: "Swap layout" (ViewTransitionsDecor in Decor.tsx) cycles data-layout on the sample
+ * through grid, list and a full-bleed detail of the card, inside document.startViewTransition, so the
+ * named parts fly to their new place. The decor names the parts only while a morph runs, with names unique
+ * to the sample. Without the API the swap is instant; under reduced motion the decor skips the animation.
  */
 .root,
 .site {
@@ -25,51 +26,83 @@
   --focus: #5a50f0;
 }
 
-.root [data-part="card"] {
-  view-transition-name: sdx-vt-card;
+.root {
+  --vt-pad: clamp(1rem, 4cqi, 2.5rem);
+  padding: var(--vt-pad);
 }
 
-.root [data-part="specimen"] {
-  view-transition-name: sdx-vt-specimen;
-}
-
-.root [data-part="field"] {
-  view-transition-name: sdx-vt-field;
-}
-
-.root [data-part="title"] {
-  view-transition-name: sdx-vt-title;
-}
-
+/* The card's colour block: the demo's first gallery tile (Decor.tsx sets --vt-tile from morph.tsx). */
 .root [data-part="card"]::before {
   content: "";
   display: block;
   aspect-ratio: 16 / 7;
   margin: -1.25rem -1.25rem 0.5rem;
-  border-radius: 14px 14px 0 0;
-  background: linear-gradient(135deg, #5a50f0, #3ec1d3);
+  border-radius: 13px 13px 0 0;
+  background: var(--vt-tile, linear-gradient(135deg, #5a50f0, #3ec1d3));
 }
 
-/* Alternate layout: the card becomes the large detail view, the others line up beside it. */
-.root[data-layout="alt"] [data-part="grid"] {
-  grid-template-columns: 2fr 1fr;
+/* List: one column; the card becomes a row with its colour block on the left, like the demo's list. */
+.root[data-layout="list"] [data-part="grid"] {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.root[data-layout="alt"] [data-part="card"] {
-  grid-row: span 2;
-  order: 2;
+.root[data-layout="list"] [data-part="card"] {
+  grid-template-columns: minmax(5rem, 28%) minmax(0, 1fr);
+  column-gap: 1.25rem;
 }
 
-.root[data-layout="alt"] [data-part="card"]::before {
-  aspect-ratio: 16 / 10;
+.root[data-layout="list"] [data-part="card"]::before {
+  grid-row: 1 / span 2;
+  aspect-ratio: auto;
+  min-height: 5rem;
+  margin: -1.25rem 0 -1.25rem -1.25rem;
+  border-radius: 13px 0 0 13px;
 }
 
-.root[data-layout="alt"] [data-part="title"] {
-  font-size: clamp(1.25rem, 3.5cqi, 2rem);
+/* Detail: the card bleeds to the sample's edges above everything, as the demo's detail view fills the
+   screen; the hero moves below and the other parts sit side by side. */
+.root[data-layout="detail"] [data-part="grid"] {
+  order: -1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.root[data-layout="detail"] [data-part="card"] {
+  grid-column: 1 / -1;
+  margin-inline: calc(-1 * var(--vt-pad));
+  padding-inline: var(--vt-pad);
+  border-inline: 0;
+  border-radius: 0;
+}
+
+.root[data-layout="detail"] [data-part="card"]::before {
+  aspect-ratio: 16 / 5;
+  margin: -1.25rem calc(-1 * var(--vt-pad)) 0.75rem;
+  border-radius: 0;
+}
+
+.root[data-layout="detail"] [data-part="card-title"] {
+  font-size: clamp(1.5rem, 5cqi, 2.5rem);
+  letter-spacing: -0.02em;
+}
+
+.root[data-layout="detail"] [data-part="title"] {
+  font-size: clamp(1.375rem, 4cqi, 2.25rem);
 }
 
 @container (max-width: 36rem) {
-  .root[data-layout="alt"] [data-part="grid"] {
-    grid-template-columns: 1fr;
+  .root[data-layout="detail"] [data-part="grid"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .root[data-layout="list"] [data-part="card"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .root[data-layout="list"] [data-part="card"]::before {
+    grid-row: auto;
+    aspect-ratio: 16 / 5;
+    min-height: 0;
+    margin: -1.25rem -1.25rem 0.5rem;
+    border-radius: 13px 13px 0 0;
   }
 }
