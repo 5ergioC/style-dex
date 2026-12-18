@@ -99,7 +99,7 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Lake Mountains", photo by Elliott Chau | [StockSnap, found through Openverse](https://stocksnap.io/photo/lake-mountains-VZBJUVPO25) | CC0 1.0 | `fluent-design` |
 | "Building Construction", photo by Leeroy | [StockSnap, found through Openverse](https://stocksnap.io/photo/building-construction-Q309TP8KY1) | CC0 1.0 | `custom-cursor` |
 | "Urban Fashion", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/urban-fashion-7IOQMO7JTF) | CC0 1.0 | `custom-cursor` |
-| "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout` |
+| "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout`, `glitch-effect` |
 | NASA Blue Marble 2007 West | [NASA image library, GSFC_20171208_Archive_e002131](https://images.nasa.gov/details/GSFC_20171208_Archive_e002131) | Public domain (NASA) | `cybercore` |
 | Alphonse Mucha, Lorenzaccio, 1896-1900 | [Cleveland Museum of Art, 1973.1018](https://clevelandart.org/art/1973.1018) | CC0 | `art-nouveau` |
 | Marble portrait of the emperor Augustus, ca. 14-37 CE | [The Metropolitan Museum of Art, 247993](https://www.metmuseum.org/art/collection/search/247993) | Public domain (Open Access, CC0) | `classic-mac-ui` |
