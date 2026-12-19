@@ -99,11 +99,11 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Lake Mountains", photo by Elliott Chau | [StockSnap, found through Openverse](https://stocksnap.io/photo/lake-mountains-VZBJUVPO25) | CC0 1.0 | `fluent-design` |
 | "Building Construction", photo by Leeroy | [StockSnap, found through Openverse](https://stocksnap.io/photo/building-construction-Q309TP8KY1) | CC0 1.0 | `custom-cursor` |
 | "Urban Fashion", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/urban-fashion-7IOQMO7JTF) | CC0 1.0 | `custom-cursor` |
-| "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout`, `glitch-effect` |
+| "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout`, `glitch-effect`, `pop-art` |
 | NASA Blue Marble 2007 West | [NASA image library, GSFC_20171208_Archive_e002131](https://images.nasa.gov/details/GSFC_20171208_Archive_e002131) | Public domain (NASA) | `cybercore` |
 | Alphonse Mucha, Lorenzaccio, 1896-1900 | [Cleveland Museum of Art, 1973.1018](https://clevelandart.org/art/1973.1018) | CC0 | `art-nouveau` |
 | Marble portrait of the emperor Augustus, ca. 14-37 CE | [The Metropolitan Museum of Art, 247993](https://www.metmuseum.org/art/collection/search/247993) | Public domain (Open Access, CC0) | `classic-mac-ui` |
-| Marble portrait bust of a woman, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `ascii-rendering` |
+| Marble portrait bust of a woman, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `ascii-rendering`, `collage` |
 | Georges Seurat, Circus Sideshow | [The Metropolitan Museum of Art, 437654](https://www.metmuseum.org/art/collection/search/437654) | Public domain (Open Access, CC0) | `pointillism` |
 | "Oldman Portrait", photo by George Desipris | [StockSnap, found through Openverse](https://stocksnap.io/photo/oldman-portrait-TTOM5R7SFF) | CC0 1.0 | `constructivism` |
 | "Neon Tokyo", photo by Burst | [StockSnap, found through Openverse](https://stocksnap.io/photo/neon-tokyo-VWWBOFQBGZ) | CC0 1.0 | `cyberpunk-ui` |
@@ -112,7 +112,7 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Guy Man", photo by Francisco Moreno | [StockSnap, found through Openverse](https://stocksnap.io/photo/guy-man-IX7PKCRKDK) | CC0 1.0 | `glitch-effect` |
 | "Male Musician", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/male-musician-NEQHET7SVA) | CC0 1.0 | `halftone` |
 | "Colorful Flower", photo by Bianka Csenki | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flower-A4V8PNTRGI) | CC0 1.0 | `liquid-glass` |
-| "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `quiet-luxury` |
+| "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `quiet-luxury`, `card-based-layout` |
 | "Succulent Plant", photo by Kelly Ishmael | [StockSnap, found through Openverse](https://stocksnap.io/photo/succulent-plant-T57PJUYFWM) | CC0 1.0 | `risograph` |
 | "Gray Cat", photo by Snapwire | [StockSnap, found through Openverse](https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7) | CC0 1.0 | `dithering` |
 | "Woman Smile", photo by Kristin Hardwick | [StockSnap, found through Openverse](https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ) | CC0 1.0 | `pop-art` |
@@ -122,7 +122,7 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Library Books", photo by Josh Felise | [StockSnap, found through Openverse](https://stocksnap.io/photo/library-books-4TDHSPIMJ6) | CC0 1.0 | `masonry-layout` |
 | "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `masonry-layout` |
 | "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `masonry-layout` |
-| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `masonry-layout` |
+| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `masonry-layout`, `card-based-layout` |
 | "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `masonry-layout` |
 | "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `bento-box-grid` |
 | "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `bento-box-grid` |
