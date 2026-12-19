@@ -1,0 +1,53 @@
+/* Seed row: top right, inside the hero's padding (doubled class beats `.root > *`). */
+.seeds.seeds {
+  position: absolute;
+  z-index: 2;
+  top: calc(clamp(1rem, 4cqi, 2.5rem) + clamp(1.25rem, 4cqi, 2rem) - 0.375rem);
+  right: calc(clamp(1rem, 4cqi, 2.5rem) + clamp(1.25rem, 4cqi, 2rem) - 0.375rem);
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.25rem;
+  border-radius: 9999px;
+  background: var(--md-surface);
+  transition: background-color 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.seed {
+  appearance: none;
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    border-radius 350ms cubic-bezier(0.2, 1.4, 0.4, 1),
+    transform 350ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Selected: a rounded square with a ring in the on-surface tone (shape morph, M3 Expressive). */
+.seed:checked {
+  border-radius: 0.5rem;
+  box-shadow:
+    0 0 0 2px var(--md-surface),
+    0 0 0 4px var(--md-on-surface);
+}
+
+.seed:focus-visible {
+  outline: 3px solid var(--md-on-surface);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .seed:hover {
+    transform: scale(1.12);
+  }
+}
+
+@media (forced-colors: active) {
+  .seed {
+    appearance: auto;
+    forced-color-adjust: auto;
+  }
+}

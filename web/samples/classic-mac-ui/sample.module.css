@@ -1,4 +1,9 @@
-/* Classic Mac OS: striped title bars with a close box, 1px black outlines, hard drop shadows, Chicago-like type, dithered grey desktop, menu bar (data: traits, tokens). */
+/*
+ * Classic Mac OS: striped title bars with a close box (and a zoom box on the front window) and a centred
+ * title chip, 1px black outlines, hard drop shadows, Chicago-like type, dithered grey desktop with icons,
+ * a menu bar with an apple and the Finder menus (./Decor.tsx), a modal dialog with a double frame, rounded
+ * push buttons with the thick default-button ring (data: traits, tokens, css_hints).
+ */
 .root,
 .site {
   --bg: #ffffff;
@@ -14,6 +19,7 @@
   --radius: 0px;
   --radius-btn: 6px;
   --font: Chicago, Charcoal, "Geneva", "Lucida Grande", "Segoe UI", sans-serif;
+  --font-display: Chicago, Charcoal, "ChicagoFLF", Geneva, Arial, sans-serif;
   --font-mono: Monaco, "Courier New", monospace;
   --display-weight: 700;
   --display-tracking: 0;
@@ -28,81 +34,96 @@
 }
 
 .root {
+  /* Title-bar parts, drawn for StyleDex: the close box and the zoom box, each in its white gap. */
+  --close-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='11' height='11'/%3E%3Crect x='2' y='2' width='9' height='9' fill='%23fff'/%3E%3C/svg%3E");
+  --zoom-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='11' height='11'/%3E%3Crect x='2' y='2' width='9' height='9' fill='%23fff'/%3E%3Crect x='2' y='2' width='6' height='6'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23fff'/%3E%3C/svg%3E");
+  --title-rule: linear-gradient(#000, #000) 0 19px / 100% 1px no-repeat;
+  --stripes: repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 2px 4px / calc(100% - 4px) 11px no-repeat;
   background-size: 2px 2px;
+  /* Room for the menu bar (./Decor.tsx). */
   padding-top: calc(clamp(1rem, 4cqi, 2.5rem) + 1.5rem);
+  -webkit-font-smoothing: none;
 }
 
-/* Menu bar. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0 0 auto 0;
-  height: 1.25rem;
-  background: #fff;
-  border-bottom: 1px solid #000;
-}
-
-/* Every panel is a window: striped title bar with a close box. */
+/* Windows: a striped title bar with the close box on the left, a 1px frame and a hard shadow. */
 .root [data-part="hero"],
 .root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
+.root [data-part="specimen"] {
   position: relative;
   padding: 2rem 1rem 1rem;
   background:
-    linear-gradient(#fff, #fff) 6px 4px / 12px 12px no-repeat,
-    repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 0 3px / 100% 14px no-repeat,
+    var(--close-box) 8px 3px / 13px 13px no-repeat,
+    var(--title-rule),
+    var(--stripes),
     #fff;
   border: 1px solid #000;
   box-shadow: 2px 2px 0 #000;
 }
 
-.root [data-part="hero"]::before,
-.root [data-part="card"]::before,
-.root [data-part="specimen"]::before,
-.root [data-part="field"]::before {
-  content: "";
+/* The front window also has a zoom box, and room on its right for the desktop icons. */
+.root [data-part="hero"] {
+  max-width: min(40rem, calc(100% - 7.5rem));
+  background:
+    var(--close-box) 8px 3px / 13px 13px no-repeat,
+    var(--zoom-box) right 8px top 3px / 13px 13px no-repeat,
+    var(--title-rule),
+    var(--stripes),
+    #fff;
+}
+
+/* The eyebrow becomes the window title: a white chip centred on the stripes. */
+.root [data-part="eyebrow"] {
   position: absolute;
-  left: 7px;
-  top: 4px;
-  width: 11px;
-  height: 11px;
-  border: 1px solid #000;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100% - 4.5rem);
+  padding: 0 0.5rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
   background: #fff;
+  color: #000;
+  font: 700 0.75rem/16px var(--font-display);
 }
 
-.root [data-part="hero"]::after,
-.root [data-part="card"]::after,
-.root [data-part="specimen"]::after,
-.root [data-part="field"]::after {
-  content: "";
-  position: absolute;
-  inset: 19px 0 auto 0;
-  border-top: 1px solid #000;
+/* The field is a modal dialog: no title bar, the double frame of a classic alert. */
+.root [data-part="field"] {
+  padding: 1.25rem;
+  background: #fff;
+  border: 1px solid #000;
+  box-shadow:
+    inset 0 0 0 2px #fff,
+    inset 0 0 0 5px #000,
+    2px 2px 0 #000;
 }
 
+/* Title: Chicago where installed, a bold grotesque elsewhere. No filter on the title, so it always paints. */
 .root [data-part="title"] {
   font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
+  line-height: 1.15;
 }
 
-/* Without Chicago installed, display type is snapped to a 3px grid (pixelFilter(3)) so it reads as a bitmap face. */
-.root [data-part="title"],
+/* Only the decorative specimen glyphs are snapped to a 3px grid (pixelFilter(3), rendered by ./Decor.tsx). */
 .root [data-part="glyphs"] {
-  font-family: Chicago, Charcoal, Geneva, Arial, sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   filter: url(#sd-pixel-3);
 }
 
-.root {
-  -webkit-font-smoothing: none;
+/* Push buttons: a rounded rectangle with a 1px black outline, system type. */
+.root [data-part="button"] {
+  min-height: 2.25rem;
+  padding: 0.25rem 1.25rem;
+  border: 1px solid #000;
+  border-radius: 6px;
+  background: #fff;
+  color: #000;
+  font: 700 0.875rem/1.2 var(--font-display);
 }
 
 /* Default button: the thick rounded outline of the classic dialog. */
 .root [data-part="button"][data-variant="primary"] {
-  background: #fff;
-  color: #000;
-  border: 1px solid #000;
   box-shadow: 0 0 0 1px #fff, 0 0 0 4px #000;
   margin: 3px;
 }
@@ -110,4 +131,18 @@
 .root [data-part="button"]:active {
   background: #000;
   color: #fff;
+  transform: none;
+}
+
+/* Text fields were square: a 1px black box. */
+.root [data-part="input"] {
+  min-height: 2.25rem;
+  border: 1px solid #000;
+  border-radius: 0;
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: 100%;
+  }
 }

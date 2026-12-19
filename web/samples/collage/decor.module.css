@@ -1,0 +1,163 @@
+/* The cut-out pile. One layer behind the template (doubled class beats `.root > *`); pieces are placed against
+   the sample box, sized with cqi so the pile keeps its shape at every width. */
+.pile.pile {
+  --photo-top: clamp(1rem, 4cqi, 2rem);
+  --photo-right: 5cqi;
+  --photo-w: clamp(9rem, 32cqi, 18rem);
+  --photo-h: calc(var(--photo-w) * 0.75);
+
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  display: block;
+}
+
+/* Torn newsprint: two columns of grey "type" lines and a headline bar, ripped on every edge. */
+.news {
+  top: calc(var(--photo-top) - 0.75rem);
+  right: calc(var(--photo-right) + var(--photo-w) * 0.42);
+  width: calc(var(--photo-w) * 0.7);
+  aspect-ratio: 3 / 4;
+  background:
+    linear-gradient(#3b352c, #3b352c) 12% 9% / 70% 9px no-repeat,
+    linear-gradient(90deg, transparent 47%, #f2eee4 47% 53%, transparent 53%),
+    repeating-linear-gradient(#b9b1a2 0 2px, transparent 2px 7px) 0 22% / 100% 78% no-repeat,
+    #f2eee4;
+  background-origin: content-box;
+  padding: 0.75rem;
+  clip-path: polygon(0 3%, 9% 0, 22% 2%, 37% 0, 55% 3%, 70% 0, 86% 2%, 100% 0, 98% 18%, 100% 37%, 97% 58%, 100% 79%, 98% 100%, 80% 97%, 63% 100%, 45% 97%, 26% 100%, 9% 98%, 0 100%, 2% 76%, 0 52%, 3% 30%);
+  rotate: -7deg;
+  filter: drop-shadow(1px 2px 3px rgb(0 0 0 / 0.25));
+}
+
+/* The focal cut-out: a torn photo. */
+.photo {
+  top: var(--photo-top);
+  right: var(--photo-right);
+  width: var(--photo-w);
+  height: var(--photo-h);
+  background: url("/sample-img/fenton.webp") 50% 30% / cover;
+  clip-path: polygon(0 4%, 12% 0, 30% 3%, 52% 0, 76% 4%, 100% 1%, 98% 30%, 100% 62%, 97% 100%, 60% 96%, 34% 100%, 8% 97%, 2% 64%);
+  rotate: 4deg;
+  filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 0.3));
+}
+
+/* Translucent tape across the photo's top edge. */
+.tape {
+  top: calc(var(--photo-top) - 0.5rem);
+  right: calc(var(--photo-right) + var(--photo-w) * 0.55);
+  width: 5rem;
+  height: 1.25rem;
+  background: rgb(255 240 190 / 0.8);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 18% 0, 100% 0, 96% 22%, 100% 45%, 95% 70%, 100% 100%, 0 100%, 4% 70%, 0 40%);
+  rotate: -12deg;
+}
+
+/* Red rubber stamp, inked over the photo's top right corner. */
+.stamp {
+  top: calc(var(--photo-top) - 0.75rem);
+  right: calc(var(--photo-right) - 1rem);
+  width: clamp(3rem, 9cqi, 4.5rem);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 3px solid #d02c3a;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5.5px #d02c3a;
+  color: #d02c3a;
+  font: 700 clamp(1.25rem, 4cqi, 2rem) / 1 Georgia, serif;
+  rotate: 14deg;
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+.stamp::after {
+  content: "\2605";
+}
+
+/* Halftone cut-out: a greyscale bust screened through a paper-coloured dot grid (lighten keeps the dark dots),
+   cut round with a white paper edge and stuck over the photo's lower corner. */
+.halftone {
+  top: calc(var(--photo-top) + var(--photo-h) * 0.55);
+  right: 1.5cqi;
+  width: clamp(4.5rem, 14cqi, 8rem);
+  aspect-ratio: 1;
+  border: 4px solid #fffdf7;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 2px 4px 6px rgb(0 0 0 / 0.3);
+  rotate: -6deg;
+}
+
+.halftoneImage {
+  position: absolute;
+  inset: 0;
+  background: url("/sample-img/bust-woman.webp") 50% 30% / cover;
+  filter: grayscale(1) contrast(1.5) brightness(1.05);
+}
+
+.halftone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, transparent 1.3px, #efe9dc 2.1px) 0 0 / 4px 4px;
+  mix-blend-mode: lighten;
+}
+
+/* Ransom-note glyphs, each cut from a different paper in a different face. */
+.letters {
+  top: calc(var(--photo-top) + var(--photo-h) + 0.5rem);
+  right: calc(var(--photo-right) + var(--photo-w) * 0.45);
+  display: flex;
+  align-items: flex-end;
+  gap: 0.2rem;
+}
+
+.letters > span {
+  display: block;
+  padding: 0.05em 0.2em;
+  line-height: 1;
+  box-shadow: 1px 2px 3px rgb(0 0 0 / 0.25);
+}
+
+.letters > span:nth-child(1) {
+  background: #1a1a1a;
+  color: #efe9dc;
+  font: 700 2.25rem/1 Impact, "Arial Black", sans-serif;
+  rotate: -8deg;
+}
+
+.letters > span:nth-child(2) {
+  background: #2a9d8f;
+  color: #ffffff;
+  font: italic 700 1.75rem/1 Georgia, serif;
+  rotate: 6deg;
+}
+
+.letters > span:nth-child(3) {
+  background: #fff3b0;
+  color: #d02c3a;
+  font: 700 2rem/1 "Courier New", monospace;
+  rotate: -3deg;
+}
+
+/* Phones: one small photo with its tape; the rest of the pile would crowd the headline. */
+@container (max-width: 40rem) {
+  .pile.pile {
+    --photo-top: 1rem;
+    --photo-right: 0.75rem;
+    --photo-w: 6.5rem;
+  }
+  .news,
+  .stamp,
+  .halftone,
+  .letters {
+    display: none;
+  }
+}

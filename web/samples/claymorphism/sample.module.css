@@ -32,6 +32,88 @@
   --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
+/*
+ * Inflated clay pieces behind the hero: a lilac blob, a blue ball and a peach capsule, each lit top-left with a
+ * light inner shadow, darkened bottom-right with a tinted one, and lifted by a soft outer shadow. They float up
+ * a little when the sample is hovered and spring back.
+ */
+.root::before,
+.root::after,
+.root [data-part="hero"]::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  transition: transform 600ms var(--ease);
+}
+
+.root::before {
+  top: clamp(0.75rem, 5cqi, 2.5rem);
+  right: 7%;
+  width: clamp(5.5rem, 22cqi, 11rem);
+  aspect-ratio: 1;
+  border-radius: 58% 42% 55% 45% / 50% 58% 42% 50%;
+  background: radial-gradient(circle at 34% 28%, #f3edff, #c9b6ff 42%, #a891f0);
+  box-shadow:
+    inset 10px 10px 18px rgb(255 255 255 / 0.75),
+    inset -12px -14px 22px rgb(86 58 160 / 0.3),
+    14px 20px 32px rgb(90 60 140 / 0.25);
+}
+
+.root::after {
+  top: clamp(5rem, 24cqi, 12rem);
+  right: 19%;
+  width: clamp(3rem, 11cqi, 5.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff, #a9cbff 38%, #7fb2ff);
+  box-shadow:
+    inset 6px 6px 12px rgb(255 255 255 / 0.8),
+    inset -8px -9px 14px rgb(40 80 160 / 0.28),
+    10px 14px 24px rgb(60 80 150 / 0.25);
+}
+
+.root [data-part="hero"]::after {
+  z-index: -1;
+  left: calc(100% + 5cqi);
+  bottom: 6%;
+  width: clamp(4.5rem, 15cqi, 7.5rem);
+  aspect-ratio: 2.4;
+  border-radius: 999px;
+  background: radial-gradient(ellipse at 32% 26%, #fff3ef, #fdbcb4 50%, #f59e93);
+  box-shadow:
+    inset 5px 5px 10px rgb(255 255 255 / 0.75),
+    inset -6px -7px 12px rgb(170 70 60 / 0.25),
+    8px 12px 20px rgb(150 70 90 / 0.22);
+  transform: rotate(-18deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root:hover::before {
+    transform: translateY(-10px) rotate(-6deg) scale(1.03);
+  }
+
+  .root:hover::after {
+    transform: translateY(-14px) scale(1.05);
+  }
+
+  .root:hover [data-part="hero"]::after {
+    transform: translateY(-8px) rotate(-10deg);
+  }
+}
+
+/* The hero keeps to the left two thirds so the clay pieces never sit under body text. */
+.root [data-part="hero"] {
+  max-width: min(44rem, 62cqi);
+}
+
+/* Puffy display type; the soft shadows also give the title clean, fringe-free edges. */
+.root [data-part="title"] {
+  text-shadow:
+    0 2px 0 rgb(255 255 255 / 0.9),
+    0 8px 18px rgb(90 60 140 / 0.22);
+}
+
 .root [data-part="specimen"] {
   background: #add8e6;
 }
@@ -42,6 +124,26 @@
 
 .root [data-part="button"]:active {
   transform: scale(0.96);
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: none;
+  }
+
+  .root::before {
+    right: -6%;
+    top: 0.5rem;
+  }
+
+  .root::after {
+    right: 18%;
+    top: 4.5rem;
+  }
+
+  .root [data-part="hero"]::after {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

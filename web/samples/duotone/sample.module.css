@@ -1,13 +1,22 @@
-/* Duotone: two flat colours replace a photo's colour, dark in shadows, bright in highlights; poster-like (data: traits, palette, tokens). The "photo" is a CSS gradient scene mapped to the two tones. */
+/*
+ * Duotone: two flat inks replace a photo's colour, dark in shadows, bright in highlights; poster-like. The
+ * portrait (Decor.tsx) is mapped to the inks by an SVG filter; hovering the sample swaps the whole page to the
+ * second pair (deep purple and yellow), photo included, to show the same image under two palettes
+ * (data: traits, palette, tokens, motion).
+ */
 .root,
 .site {
-  --bg: #1e2a5a;
+  /* The current pair: shadow ink, highlight ink, and the text that sits on the highlight ink. */
+  --duo-dark: #1e2a5a;
+  --duo-light: #d41a4f;
+  --duo-on-light: #ffffff;
+  --bg: var(--duo-dark);
   --fg: #ffffff;
   --muted: #e4e7f5;
   --surface: #ffffff;
-  --surface-fg: #1e2a5a;
-  --accent: #d41a4f;
-  --accent-fg: #ffffff;
+  --surface-fg: var(--duo-dark);
+  --accent: var(--duo-light);
+  --accent-fg: var(--duo-on-light);
   --border: #ffffff;
   --border-w: 2px;
   --radius: 0px;
@@ -17,35 +26,37 @@
   --btn2-fg: #ffffff;
   --btn2-border: #ffffff;
   --field-bg: #ffffff;
-  --field-fg: #1e2a5a;
+  --field-fg: var(--duo-dark);
   --focus: #ffd60a;
 }
 
-/* The duotone image: a sun and hills, rendered only in the two inks. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  width: 48%;
-  height: clamp(10rem, 36cqi, 20rem);
-  background:
-    url("/sample-img/portrait-duotone.webp") 50% 20% / cover,
-    #1e2a5a;
+/* Second pair from the style's palette; the photo cross-fades in step (Decor.tsx). */
+@media (hover: hover) {
+  .root:hover {
+    --duo-dark: #2d1b69;
+    --duo-light: #ffd60a;
+    --duo-on-light: #2d1b69;
+    --focus: #ff5fa2;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .root::before {
-    transition: filter 400ms var(--ease);
-  }
-  .root:hover::before {
-    filter: saturate(1.25);
+  .root,
+  .root [data-part="card"],
+  .root [data-part="glyphs"],
+  .root [data-part="button"] {
+    transition:
+      background-color 600ms var(--ease),
+      color 600ms var(--ease),
+      border-color 600ms var(--ease),
+      text-shadow 600ms var(--ease),
+      transform var(--dur) var(--ease);
   }
 }
 
 .root [data-part="hero"] {
-  max-width: min(32rem, 50cqi);
+  max-width: min(30rem, 46cqi);
+  padding-block: clamp(0.5rem, 4cqi, 3rem);
 }
 
 .root [data-part="title"] {
@@ -54,14 +65,30 @@
   line-height: 0.92;
 }
 
+/* The card is printed in the highlight ink. */
 .root [data-part="card"] {
-  background: #d41a4f;
-  color: #ffffff;
-  border-color: #d41a4f;
+  background: var(--duo-light);
+  color: var(--duo-on-light);
+  border-color: var(--duo-light);
+}
+
+/* Specimen glyphs as a two-ink print: dark ink offset under the bright one. */
+.root [data-part="glyphs"] {
+  color: var(--duo-dark);
+  text-shadow: 4px 4px 0 var(--duo-light);
 }
 
 /* The field sits on a white card: helper and placeholder need a dark muted tone there (4.5:1). */
 .root [data-part="field"] {
   --surface-muted: #5a6070;
   --field-placeholder: #6b7280;
+}
+
+/* Narrow samples: the photo is a header band (decor) and the hero starts below it, full width. */
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: none;
+    padding-top: 10rem;
+    padding-bottom: 0;
+  }
 }

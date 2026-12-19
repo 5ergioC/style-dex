@@ -237,7 +237,16 @@
     "geoWebring": "Anillo web",
     "winStart": "Inicio",
     "winComputer": "Mi PC",
-    "winTrash": "Papelera"
+    "winTrash": "Papelera",
+    "macFile": "Archivo",
+    "macEdit": "Edición",
+    "macView": "Visualización",
+    "macSpecial": "Especial",
+    "macDisk": "Disco duro",
+    "macTrash": "Papelera",
+    "seedColor": "Color semilla",
+    "popArtPow": "¡PAM!",
+    "handDrawnNote": "¡me encanta!"
   },
   "brief": {
     "kinds": "Tipos",

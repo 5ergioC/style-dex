@@ -237,7 +237,16 @@
     "geoWebring": "Webring",
     "winStart": "Start",
     "winComputer": "My Computer",
-    "winTrash": "Recycle Bin"
+    "winTrash": "Recycle Bin",
+    "macFile": "File",
+    "macEdit": "Edit",
+    "macView": "View",
+    "macSpecial": "Special",
+    "macDisk": "Hard Disk",
+    "macTrash": "Trash",
+    "seedColor": "Seed colour",
+    "popArtPow": "POW!",
+    "handDrawnNote": "love this!"
   },
   "brief": {
     "kinds": "Kinds",

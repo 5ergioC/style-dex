@@ -1,4 +1,4 @@
-/* Card-based layout: repeated containers with the same structure, media on top, rounded corners, soft shadow, reflowing grid (data: traits, tokens). */
+/* Card-based layout: repeated containers with the same structure, media on top, rounded corners, soft shadow, whole card as one link, reflowing grid (data: traits, tokens). Decor.tsx adds a fanned deck of the same cards beside the hero. */
 .root,
 .site {
   --bg: #eef0f3;
@@ -21,9 +21,24 @@
   --focus: #2f5fe0;
 }
 
+/* Leave room for the deck on the right while it shows. */
+@container (min-width: 44rem) {
+  .root [data-part="hero"] {
+    max-width: min(38rem, 60cqi);
+  }
+}
+
 .root [data-part="grid"] {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
   gap: 24px;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
+  padding-bottom: 2.75rem;
+  transition: box-shadow 200ms var(--ease), transform 200ms var(--ease);
 }
 
 /* Every card gets the same media slot on top. */
@@ -46,10 +61,35 @@
   background: url("/sample-img/flowers-sill.webp") center / cover;
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  transition: box-shadow 200ms var(--ease), transform 200ms var(--ease);
+/* The same action slot at the foot of every card: the whole card reads as one link. */
+.root [data-part="card"]::after,
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after {
+  content: "\2192";
+  content: "\2192" / "";
+  position: absolute;
+  right: 1rem;
+  bottom: 0.875rem;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: #e8eefc;
+  color: #2f5fe0;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+}
+
+/* The first card is the top of a small stack: two more cards peek out below it. */
+.root [data-part="card"] {
+  box-shadow:
+    0 1px 3px rgb(0 0 0 / 0.12),
+    0 7px 0 -4px #ffffff,
+    0 8px 0 -3px #d3d8e1,
+    0 14px 0 -8px #fbfbfc,
+    0 15px 0 -7px #d3d8e1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -58,5 +98,23 @@
   .root [data-part="field"]:hover {
     transform: translateY(-3px);
     box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+  }
+
+  /* The stack spreads as the top card lifts. */
+  .root [data-part="card"]:hover {
+    box-shadow:
+      0 8px 20px rgb(0 0 0 / 0.12),
+      0 11px 0 -4px #ffffff,
+      0 12px 0 -3px #d3d8e1,
+      0 22px 0 -8px #fbfbfc,
+      0 23px 0 -7px #d3d8e1;
+  }
+
+  .root [data-part="card"]:hover::after,
+  .root [data-part="specimen"]:hover::after,
+  .root [data-part="field"]:hover::after {
+    transform: translateX(3px);
+    background: #2f5fe0;
+    color: #ffffff;
   }
 }

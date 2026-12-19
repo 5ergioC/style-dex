@@ -39,6 +39,18 @@ export type SampleCopy = {
   winStart: string;
   winComputer: string;
   winTrash: string;
+  /** Classic Mac sample: menu bar and desktop icon labels. */
+  macFile: string;
+  macEdit: string;
+  macView: string;
+  macSpecial: string;
+  macDisk: string;
+  macTrash: string;
+  /** Material You sample: name of the seed colour picker. */
+  seedColor: string;
+  /** Pop art and hand-drawn samples: decor words. */
+  popArtPow: string;
+  handDrawnNote: string;
 };
 
 type Props = {

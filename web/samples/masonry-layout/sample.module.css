@@ -1,4 +1,6 @@
-/* Masonry: fixed column widths, variable heights, no row lines, even gutters; CSS columns, so the order runs down each column (data: traits, tokens, ratings). */
+/* Masonry: fixed column widths, variable heights, no row lines, even gutters; CSS columns, so the order runs down each column (data: traits, tokens, ratings).
+ * Two extra photo pins come from the grid's own ::before and ::after, so they flow in the same columns as the
+ * template parts; Decor.tsx adds a small wall of pins beside the hero. */
 .root,
 .site {
   --bg: #f6f5f2;
@@ -22,6 +24,15 @@
   --focus: #b86b54;
 }
 
+/* Leave room for the wall of pins while it shows. */
+@container (min-width: 44rem) {
+  .root [data-part="hero"] {
+    max-width: min(36rem, 56cqi);
+    min-height: clamp(10rem, 24cqi, 13rem);
+    align-content: center;
+  }
+}
+
 .root [data-part="grid"] {
   display: block;
   columns: 3 14rem;
@@ -30,9 +41,26 @@
 
 .root [data-part="card"],
 .root [data-part="specimen"],
-.root [data-part="field"] {
+.root [data-part="field"],
+.root [data-part="grid"]::before,
+.root [data-part="grid"]::after {
   break-inside: avoid;
   margin-bottom: 16px;
+}
+
+/* Extra pins: photo-only tiles in the same column flow (first and last in the order). */
+.root [data-part="grid"]::before,
+.root [data-part="grid"]::after {
+  content: "";
+  display: block;
+  border-radius: 8px;
+  aspect-ratio: 4 / 5;
+  background: url("/sample-img/cat-pet.webp") center / cover;
+}
+
+.root [data-part="grid"]::after {
+  aspect-ratio: 1 / 1;
+  background: url("/sample-img/library-books.webp") center / cover;
 }
 
 /* Photo tiles (CC0, the same set as the emblem) of mixed aspect ratios, part of the stagger. */
@@ -58,4 +86,34 @@
   color: #f6f5f2;
   --surface-muted: #d5dbe3;
   padding-block: 2.5rem;
+}
+
+/* Phones keep two columns of pins; the form field spans both so the input stays wide enough. */
+@container (max-width: 30rem) {
+  .root [data-part="grid"] {
+    columns: 2;
+    column-gap: 12px;
+  }
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"],
+  .root [data-part="grid"]::before {
+    margin-bottom: 12px;
+  }
+  .root [data-part="card"],
+  .root [data-part="specimen"] {
+    padding: 0.875rem;
+  }
+  .root [data-part="card"]::before {
+    margin: -0.875rem -0.875rem 0.625rem;
+  }
+  .root [data-part="glyphs"] {
+    font-size: 2.25rem;
+  }
+  .root [data-part="field"] {
+    column-span: all;
+  }
+  .root [data-part="grid"]::after {
+    display: none;
+  }
 }

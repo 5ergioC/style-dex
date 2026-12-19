@@ -15,7 +15,7 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { art, HalftoneDecor, PointillismDecor, PopArtDecor, shader, pixelFilter } from "./decor";
+import { HalftoneDecor, shader } from "./decor";
 import antiDesign from "./anti-design/sample.module.css";
 import artNouveau from "./art-nouveau/sample.module.css";
 import brokenGridLayout from "./broken-grid-layout/sample.module.css";
@@ -53,12 +53,10 @@ import editorialLayout from "./editorial-layout/sample.module.css";
 import handDrawnUi from "./hand-drawn-ui/sample.module.css";
 import quietLuxury from "./quiet-luxury/sample.module.css";
 import webglImageDistortion from "./webgl-image-distortion/sample.module.css";
-import { Psychedelic, Synthwave } from "./emblem-art";
 import { AsciiFieldDecor } from "./ascii-rendering/Decor";
 import { DitherDecor } from "./dithering/Decor";
 import { OpArtDecor } from "./op-art/Decor";
 import {
-  HandDrawnDecor,
   ParallaxDecor,
   ParticlesDecor,
   ScrollytellingDecor,
@@ -82,6 +80,20 @@ import { RetroWindowsDecor } from "./retro-windows-ui/Decor";
 import { Y2kDecor } from "./y2k/Decor";
 import { FrutigerAeroDecor } from "./frutiger-aero/Decor";
 import { SkeuomorphismDecor } from "./skeuomorphism/Decor";
+import { PixelArtDecor } from "./pixel-art-ui/Decor";
+import { ClassicMacDecor } from "./classic-mac-ui/Decor";
+import { CybercoreDecor } from "./cybercore/Decor";
+import { MaterialYouDecor } from "./material-you/Decor";
+import { CardDeckDecor } from "./card-based-layout/Decor";
+import { BentoTilesDecor } from "./bento-box-grid/Decor";
+import { MasonryWallDecor } from "./masonry-layout/Decor";
+import { CollageDecor } from "./collage/Decor";
+import { PopArtPanelDecor } from "./pop-art/Decor";
+import { PointillismFieldDecor } from "./pointillism/Decor";
+import { HandDrawnUiDecor } from "./hand-drawn-ui/Decor";
+import { PsychedelicDecor } from "./psychedelic/Decor";
+import { SynthwaveDecor } from "./synthwave-outrun/Decor";
+import { DuotoneDecor } from "./duotone/Decor";
 
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
@@ -118,40 +130,40 @@ function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent): 
 
 const SAMPLES: Record<string, Sample> = {
   "ascii-rendering": css(asciiRendering, AsciiFieldDecor),
-  cybercore: css(cybercore),
+  cybercore: css(cybercore, CybercoreDecor),
   "editorial-layout": css(editorialLayout),
-  "hand-drawn-ui": css(handDrawnUi, HandDrawnDecor),
+  "hand-drawn-ui": css(handDrawnUi, HandDrawnUiDecor),
   "quiet-luxury": css(quietLuxury),
   "webgl-image-distortion": css(webglImageDistortion, shader("distort", webglImageDistortion.gl, true)),
   "anti-design": css(antiDesign),
   "art-nouveau": css(artNouveau, ArtNouveauDecor),
   "broken-grid-layout": css(brokenGridLayout),
-  "card-based-layout": css(cardBasedLayout),
-  "classic-mac-ui": css(classicMacUi, pixelFilter(3)),
-  "collage": css(collage),
+  "card-based-layout": css(cardBasedLayout, CardDeckDecor),
+  "classic-mac-ui": css(classicMacUi, ClassicMacDecor),
+  "collage": css(collage, CollageDecor),
   "custom-cursor": css(customCursor, CustomCursorDecor),
   "dithering": css(dithering, DitherDecor),
-  "duotone": css(duotone),
+  "duotone": css(duotone, DuotoneDecor),
   "fluent-design": css(fluentDesign, FluentRevealDecor),
   "frutiger-aero": css(frutigerAero, FrutigerAeroDecor),
   "glitch-effect": css(glitchEffect, GlitchDecor),
   "infinite-canvas": css(infiniteCanvas, InfiniteCanvasSampleDecor),
   "kinetic-typography": css(kineticTypography, KineticTypeDecor),
   "magnetic-button": css(magneticButton, MagneticDecor),
-  "masonry-layout": css(masonryLayout),
+  "masonry-layout": css(masonryLayout, MasonryWallDecor),
   "material-design": css(materialDesign, MaterialRippleDecor),
-  "material-you": css(materialYou),
+  "material-you": css(materialYou, MaterialYouDecor),
   "maximalism-web": css(maximalismWeb),
   "mid-century-modern": css(midCenturyModern),
   "parallax-scrolling": css(parallaxScrolling, ParallaxDecor),
   "particle-effects": css(particleEffects, ParticlesDecor),
-  "pixel-art-ui": css(pixelArtUi, pixelFilter(4)),
-  "psychedelic": css(psychedelic, art(Psychedelic, psychedelic.art)),
+  "pixel-art-ui": css(pixelArtUi, PixelArtDecor),
+  "psychedelic": css(psychedelic, PsychedelicDecor),
   "retro-windows-ui": css(retroWindowsUi, RetroWindowsDecor),
   "scrollytelling": css(scrollytelling, ScrollytellingDecor),
   "smooth-scroll": css(smoothScroll, SmoothScrollDecor),
   "split-screen-layout": css(splitScreenLayout),
-  "synthwave-outrun": css(synthwaveOutrun, art(Synthwave, synthwaveOutrun.art)),
+  "synthwave-outrun": css(synthwaveOutrun, SynthwaveDecor),
   "view-transitions": css(viewTransitions, ViewTransitionsDecor),
   "web-1-0-geocities": css(web10Geocities, GeocitiesDecor),
   "art-deco": css(artDeco),
@@ -162,15 +174,15 @@ const SAMPLES: Record<string, Sample> = {
   halftone: css(halftone, HalftoneDecor),
   "liquid-metal": css(liquidMetal, shader("metal", liquidMetal.gl, true)),
   "op-art": css(opArt, OpArtDecor),
-  pointillism: css(pointillism, PointillismDecor),
-  "pop-art": css(popArt, PopArtDecor),
+  pointillism: css(pointillism, PointillismFieldDecor),
+  "pop-art": css(popArt, PopArtPanelDecor),
   risograph: css(risograph, RisographDecor),
   "scroll-driven-animation": css(scrollDrivenAnimation),
   "shader-mesh-gradient": css(shaderMeshGradient, shader("mesh", shaderMeshGradient.gl)),
   "ukiyo-e": css(ukiyoE, UkiyoeDecor),
   "webgl-3d-scene": css(webgl3dScene, shader("scene", webgl3dScene.gl, true)),
   "aurora-ui": css(auroraUi),
-  "bento-box-grid": css(bentoBoxGrid),
+  "bento-box-grid": css(bentoBoxGrid, BentoTilesDecor),
   brutalism: css(brutalism),
   claymorphism: css(claymorphism),
   "cyberpunk-ui": css(cyberpunkUi),

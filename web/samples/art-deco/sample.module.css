@@ -1,9 +1,9 @@
-/* Art Deco: centred symmetry, gold sunburst, double frame lines, arched panels, wide-tracked caps (data: traits, tokens, css_hints). */
+/* Art Deco: centred symmetry, gold sunburst, double frame with stepped (ziggurat) corner ornaments, a fan crest over the title, a chevron rule, arched / stepped / fan-cornered panels, wide-tracked caps (data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #0e1420;
   --bg-image:
-    repeating-conic-gradient(from -90deg at 50% 100%, rgb(201 161 74 / 0.22) 0 1.5deg, transparent 1.5deg 9deg),
+    repeating-conic-gradient(from -90deg at 50% 100%, rgb(201 161 74 / 0.34) 0 1.5deg, transparent 1.5deg 9deg),
     radial-gradient(circle at 50% 100%, #14342b, #0e1420 70%);
   --fg: #f3e9d2;
   --muted: #d8cba9;
@@ -24,23 +24,72 @@
   --field-border: #c9a14a;
   --focus: #e6c77a;
   --dur: 600ms;
+  --frame-inset: clamp(0.5rem, 2cqi, 1rem);
+}
+
+/* Room inside the frame for the corner ornaments. */
+.root {
+  padding: clamp(1.75rem, 6cqi, 3.5rem);
 }
 
 .root::before {
   content: "";
   position: absolute;
   z-index: 0;
-  inset: clamp(0.5rem, 2cqi, 1rem);
+  inset: var(--frame-inset);
   border: 3px double #c9a14a;
   outline: 1px solid rgb(201 161 74 / 0.6);
   outline-offset: 6px;
   pointer-events: none;
 }
 
+/* Stepped (ziggurat) ornaments in the four inner corners of the frame: a solid stair and a line stair. */
+.root::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: calc(var(--frame-inset) + 7px);
+  pointer-events: none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cpath d='M0 0H36V6H30V12H24V18H18V24H12V30H6V36H0Z' fill='%23c9a14a'/%3E%3Cpath d='M0 48H8V40H16V32H24V24H32V16H40V8H48V0' fill='none' stroke='%23c9a14a' stroke-width='1.5'/%3E%3C/svg%3E") left top / var(--corner) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg transform='matrix(-1 0 0 1 56 0)'%3E%3Cpath d='M0 0H36V6H30V12H24V18H18V24H12V30H6V36H0Z' fill='%23c9a14a'/%3E%3Cpath d='M0 48H8V40H16V32H24V24H32V16H40V8H48V0' fill='none' stroke='%23c9a14a' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") right top / var(--corner) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg transform='matrix(1 0 0 -1 0 56)'%3E%3Cpath d='M0 0H36V6H30V12H24V18H18V24H12V30H6V36H0Z' fill='%23c9a14a'/%3E%3Cpath d='M0 48H8V40H16V32H24V24H32V16H40V8H48V0' fill='none' stroke='%23c9a14a' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") left bottom / var(--corner) no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 56'%3E%3Cg transform='matrix(-1 0 0 -1 56 56)'%3E%3Cpath d='M0 0H36V6H30V12H24V18H18V24H12V30H6V36H0Z' fill='%23c9a14a'/%3E%3Cpath d='M0 48H8V40H16V32H24V24H32V16H40V8H48V0' fill='none' stroke='%23c9a14a' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") right bottom / var(--corner) no-repeat;
+  --corner: clamp(1.75rem, 6cqi, 3.5rem);
+}
+
 .root [data-part="hero"] {
   justify-items: center;
   text-align: center;
   margin-inline: auto;
+}
+
+/* A gold fan rising over the eyebrow, the crest of the symmetric hero. */
+.root [data-part="hero"]::before {
+  content: "";
+  width: clamp(5rem, 20cqi, 9rem);
+  aspect-ratio: 2 / 1;
+  margin-bottom: -0.25rem;
+  background:
+    radial-gradient(circle at 50% 100%, #f1d68f 0 22%, #0e1420 22% 26%, transparent 26%),
+    repeating-conic-gradient(from -90deg at 50% 100%, #c9a14a 0 7deg, transparent 7deg 15deg),
+    radial-gradient(circle at 50% 100%, transparent 0 66%, #c9a14a 66% 70%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 70%, transparent 70.5%);
+  mask-image: radial-gradient(circle at 50% 100%, #000 70%, transparent 70.5%);
+}
+
+/* Chevron (zigzag) rule closing the hero, with a diamond at its centre. */
+.root [data-part="hero"]::after {
+  content: "";
+  width: min(26rem, 80%);
+  height: 14px;
+  margin-top: 0.75rem;
+  background:
+    linear-gradient(45deg, transparent 38%, #e6c77a 38% 62%, transparent 62%) center / 14px 14px no-repeat,
+    linear-gradient(-45deg, transparent 38%, #e6c77a 38% 62%, transparent 62%) center / 14px 14px no-repeat,
+    linear-gradient(#0e1420, #0e1420) center / 24px 14px no-repeat,
+    linear-gradient(135deg, #c9a14a 25%, transparent 25%) -7px 0 / 14px 14px repeat-x,
+    linear-gradient(225deg, #c9a14a 25%, transparent 25%) -7px 0 / 14px 14px repeat-x;
 }
 
 .root [data-part="title"],
@@ -63,6 +112,12 @@
   color: #e6c77a;
 }
 
+/* A plain plate under the lead so the rays never cross the reading text. */
+.root [data-part="lead"] {
+  padding: 0.25rem 0.75rem;
+  background: rgb(14 20 32 / 0.85);
+}
+
 .root [data-part="actions"] {
   justify-content: center;
 }
@@ -76,19 +131,42 @@
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
+  position: relative;
   border-style: double;
   justify-items: center;
   text-align: center;
 }
 
+/* Three panel silhouettes: an arch, a stepped (ziggurat) top and a fan corner. */
 .root [data-part="card"] {
   border-radius: 50% 50% 0 0 / 3.5rem 3.5rem 0 0;
   padding-top: 2.5rem;
 }
 
+.root [data-part="specimen"]::before {
+  content: "";
+  width: 4.5rem;
+  height: 1.25rem;
+  background: linear-gradient(#f1d68f, #b8913f);
+  clip-path: polygon(0 100%, 0 70%, 18% 70%, 18% 40%, 34% 40%, 34% 0, 66% 0, 66% 40%, 82% 40%, 82% 70%, 100% 70%, 100% 100%);
+}
+
 .root [data-part="field"] {
   justify-items: stretch;
   text-align: left;
+}
+
+.root [data-part="field"]::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(from 180deg at 100% 0, #c9a14a 0 6deg, transparent 6deg 15deg);
+  -webkit-mask-image: radial-gradient(circle 2.25rem at 100% 0, #000 97%, transparent 100%);
+  mask-image: radial-gradient(circle 2.25rem at 100% 0, #000 97%, transparent 100%);
+  pointer-events: none;
 }
 
 .root [data-part="glyphs"] {

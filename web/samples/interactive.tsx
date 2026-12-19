@@ -353,28 +353,3 @@ export function ParticlesDecor() {
 
   return <canvas ref={ref} className={css.particles} aria-hidden="true" />;
 }
-
-/* ---------- Hand-drawn UI ---------- */
-
-/**
- * Hand-drawn decor: an SVG roughness filter (referenced by the sample's border layers) and an annotation
- * arrow and circle that draw themselves in. Original drawing; the look follows the hand-drawn style that
- * libraries such as Drawably (MIT) produce, without using their code.
- */
-export function HandDrawnDecor() {
-  return (
-    <>
-      <svg className={css.defs} aria-hidden="true" focusable="false">
-        <filter id="sdx-hand-rough" x="-5%" y="-5%" width="110%" height="110%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" result="noise" />
-          <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </svg>
-      <svg className={css.annotation} viewBox="0 0 220 120" aria-hidden="true" focusable="false">
-        <path data-draw="1" d="M18 92 C 40 60, 90 40, 150 46" fill="none" stroke="#e03131" strokeWidth="3" strokeLinecap="round" filter="url(#sdx-hand-rough)" />
-        <path data-draw="2" d="M138 34 L 152 46 L 136 58" fill="none" stroke="#e03131" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <ellipse data-draw="3" cx="186" cy="48" rx="28" ry="20" fill="none" stroke="#3b5bdb" strokeWidth="2.5" filter="url(#sdx-hand-rough)" transform="rotate(-8 186 48)" />
-      </svg>
-    </>
-  );
-}

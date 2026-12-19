@@ -1,7 +1,7 @@
 /*
- * Psychedelic: vibrating complementary colours, swirling wavy bands (the emblem drawing as decor), lettering
- * warped to a shape for the short headline only; reading stays on a calm cream panel. Slow hue drift, never
- * flashing, off under reduced motion (data: traits, palette, tokens, ratings "risky").
+ * Psychedelic: vibrating complementary colours, a full-bleed swirl of wavy bands that swims and drifts through
+ * the hue wheel (Decor.tsx), lettering warped to a shape for the short headline only; reading stays on small
+ * calm cream tags. Slow, never flashing, still under reduced motion (data: traits, palette, tokens, motion).
  */
 .root,
 .site {
@@ -27,36 +27,71 @@
   --focus: #38e54d;
 }
 
-.art {
-  inset: 0;
-}
-
+/*
+ * No panel: the swirl owns the sample (Decor.tsx). Each hero line is its own small cream tag with a wobbly
+ * outline, so reading stays calm while the bands show between and around them.
+ */
 .root [data-part="hero"] {
   justify-self: start;
-  max-width: min(36rem, 70cqi);
-  padding: 1.25rem 1.5rem;
+  justify-items: start;
+  max-width: min(30rem, 60cqi);
+  gap: 0.6rem;
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="title"],
+.root [data-part="lead"] {
   background: #f6edd9;
-  border-radius: 40px 72px 40px 72px;
   border: 3px solid #2a0f3d;
+  box-shadow: 4px 4px 0 #2a0f3d;
+}
+
+.root [data-part="eyebrow"] {
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  color: #2a0f3d;
+  font-weight: 700;
 }
 
 /* Warped headline: bulged with a skew and a wavy stretch, short text only. */
 .root [data-part="title"] {
-  font-size: clamp(2rem, 7cqi, 4rem);
+  padding: 0.35rem 0.9rem 0.5rem;
+  border-radius: 28px 52px 30px 56px / 40px 30px 52px 34px;
+  font-size: clamp(2rem, 6.5cqi, 3.75rem);
   color: #b0109a;
   -webkit-text-stroke: 1px #2a0f3d;
   text-shadow: 2px 2px 0 #38e54d;
   transform: perspective(300px) rotateX(10deg) skewX(-6deg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .art {
-    animation: drift 24s linear infinite;
-  }
+.root [data-part="lead"] {
+  padding: 0.6rem 0.9rem;
+  border-radius: 22px 40px 24px 36px;
+  font-size: 0.95rem;
 }
 
-@keyframes drift {
-  to {
-    filter: hue-rotate(360deg);
+.root [data-part="button"] {
+  border-width: 3px;
+  box-shadow: 3px 3px 0 #2a0f3d;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-width: 3px;
+  box-shadow: 5px 5px 0 #2a0f3d;
+}
+
+.root [data-part="card"] {
+  border-radius: 24px 48px 24px 40px;
+}
+
+.root [data-part="specimen"] {
+  border-radius: 44px 24px 40px 24px;
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: none;
   }
 }

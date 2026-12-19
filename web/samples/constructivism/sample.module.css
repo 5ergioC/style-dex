@@ -1,4 +1,4 @@
-/* Constructivism: diagonal axes, red wedge, black circle and bars, huge condensed caps on kraft paper (data: traits, tokens, css_hints). */
+/* Constructivism: diagonal axes, a red wedge driving at a black circle, crossing black bars, a rotated stripe of type, huge condensed caps on kraft paper, panels knocked off square (data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #f1e9da;
@@ -24,30 +24,36 @@
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-/* Rotated elements stay inside: the template frame already clips overflow. */
+/* Rotated elements stay inside: the template frame already clips overflow.
+   The red wedge enters from the right and points at the copy, its tip stopping short of the lead. */
 .root::before {
   content: "";
   position: absolute;
   z-index: 0;
-  right: -12%;
-  top: 4%;
-  width: 70%;
-  height: clamp(6rem, 30cqi, 15rem);
+  right: -6%;
+  top: 1%;
+  width: 50%;
+  height: clamp(7rem, 30cqi, 15rem);
   background: #d52b1e;
-  clip-path: polygon(0 0, 100% 30%, 100% 70%, 0 100%);
+  clip-path: polygon(0 52%, 100% 0, 100% 100%);
   transform: rotate(-12deg);
 }
 
+/* The black circle the wedge drives into. */
 .root::after {
   content: "";
   position: absolute;
   z-index: 0;
-  right: 8%;
-  top: clamp(8rem, 34cqi, 18rem);
-  width: clamp(3rem, 12cqi, 6rem);
+  right: 6%;
+  top: clamp(9rem, 34cqi, 18rem);
+  width: clamp(3.5rem, 14cqi, 7rem);
   aspect-ratio: 1;
   border-radius: 50%;
   background: #111;
+}
+
+.root [data-part="hero"] {
+  max-width: min(40rem, 56cqi);
 }
 
 .root [data-part="title"] {
@@ -58,6 +64,12 @@
   transform-origin: 0 100%;
   margin-block: 0.5rem 1rem;
   max-width: 60cqi;
+}
+
+.root [data-part="lead"] {
+  max-width: min(32rem, 50cqi);
+  border-left: 6px solid #d52b1e;
+  padding-left: 0.625rem;
 }
 
 .root [data-part="eyebrow"] {
@@ -71,6 +83,42 @@
   text-transform: uppercase;
 }
 
+/* A second diagonal: a black bar crossing the page against the wedge's slope, behind the panels. */
+.root [data-part="grid"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -15%;
+  right: -15%;
+  top: 38%;
+  height: clamp(10px, 2cqi, 18px);
+  background: #111;
+  transform: rotate(9deg);
+}
+
+/* A stripe of type along the wedge's slope: the style name (already the eyebrow) repeated, cream on black. */
+.root [data-part="hero"]::after {
+  content: attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label);
+  content: attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label) / "";
+  position: absolute;
+  z-index: -1;
+  left: calc(100% + 1.5rem);
+  bottom: 8%;
+  width: 60cqi;
+  padding: 0.25rem 0.75rem;
+  overflow: hidden;
+  white-space: nowrap;
+  background: #111;
+  color: #f1e9da;
+  font-family: var(--font-display);
+  font-size: clamp(0.75rem, 2cqi, 1rem);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+
 .root [data-part="card-title"] {
   text-transform: uppercase;
   font-size: 1.5rem;
@@ -81,18 +129,33 @@
   letter-spacing: 0.06em;
 }
 
+/* Panels set off square, as on a poster. */
 .root [data-part="card"] {
   border-top: 24px solid #d52b1e;
+  rotate: -2deg;
 }
 
 .root [data-part="specimen"] {
   background: #111;
   color: #f1e9da;
   --surface-muted: #e2d6c2;
+  rotate: 1.5deg;
+  translate: 0 0.75rem;
 }
 
 .root [data-part="glyphs"] {
   color: #d52b1e;
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"],
+  .root [data-part="lead"] {
+    max-width: 64cqi;
+  }
+
+  .root [data-part="specimen"] {
+    translate: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -1,13 +1,31 @@
-/* Material You (M3): tonal palette from one seed (purple), surfaces separated by tone not shadow, large radii, pill buttons and chips, springy motion (data: traits, palette, tokens). */
+/* Material You (M3): tonal palette from one seed (purple), surfaces separated by tone not shadow, large radii, pill buttons and chips, springy motion (data: traits, palette, tokens).
+ * The seed row (Decor.tsx) swaps every role at once, which is the point of dynamic colour. The three extra
+ * schemes are hand-picked tones in the M3 role structure (primary, containers, surfaces), not output of
+ * Material's colour utilities. */
 .root,
 .site {
-  --bg: #fef7ff;
-  --fg: #1d1b20;
-  --muted: #49454f;
-  --surface: #f3edf7;
-  --surface-fg: #1d1b20;
-  --accent: #6750a4;
-  --accent-fg: #ffffff;
+  /* Roles for the default purple seed (the data palette). */
+  --md-primary: #6750a4;
+  --md-on-primary: #ffffff;
+  --md-primary-container: #eaddff;
+  --md-on-primary-container: #21005d;
+  --md-secondary-container: #e8def8;
+  --md-on-secondary-container: #1d192b;
+  --md-tertiary-container: #ffd8e4;
+  --md-on-tertiary-container: #31111d;
+  --md-surface: #fef7ff;
+  --md-surface-container: #f3edf7;
+  --md-surface-variant: #e7e0ec;
+  --md-on-surface: #1d1b20;
+  --md-on-surface-variant: #49454f;
+
+  --bg: var(--md-surface);
+  --fg: var(--md-on-surface);
+  --muted: var(--md-on-surface-variant);
+  --surface: var(--md-surface-container);
+  --surface-fg: var(--md-on-surface);
+  --accent: var(--md-primary);
+  --accent-fg: var(--md-on-primary);
   --border: transparent;
   --border-w: 0px;
   --radius: 28px;
@@ -15,22 +33,70 @@
   --font: "Google Sans", Roboto, "Segoe UI", system-ui, sans-serif;
   --display-weight: 500;
   --display-tracking: -0.01em;
-  --btn2-bg: #e8def8;
-  --btn2-fg: #1d192b;
-  --btn2-border: #e8def8;
-  --field-bg: #e7e0ec;
+  --btn2-bg: var(--md-secondary-container);
+  --btn2-fg: var(--md-on-secondary-container);
+  --btn2-border: var(--md-secondary-container);
+  --field-bg: var(--md-surface-variant);
   --field-border: transparent;
-  --focus: #6750a4;
+  --focus: var(--md-primary);
   --dur: 350ms;
   --ease: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+/* Green seed. */
+.root:has([data-seed="green"]:checked) {
+  --md-primary: #386a20;
+  --md-primary-container: #b7f397;
+  --md-on-primary-container: #042100;
+  --md-secondary-container: #d7e8cd;
+  --md-on-secondary-container: #121f0e;
+  --md-tertiary-container: #bcebec;
+  --md-on-tertiary-container: #002020;
+  --md-surface: #f8faf0;
+  --md-surface-container: #eceee4;
+  --md-surface-variant: #dfe4d7;
+  --md-on-surface: #1a1c18;
+  --md-on-surface-variant: #43483e;
+}
+
+/* Blue seed. */
+.root:has([data-seed="blue"]:checked) {
+  --md-primary: #0061a4;
+  --md-primary-container: #d1e4ff;
+  --md-on-primary-container: #001d36;
+  --md-secondary-container: #d7e3f7;
+  --md-on-secondary-container: #101c2b;
+  --md-tertiary-container: #f2daff;
+  --md-on-tertiary-container: #251431;
+  --md-surface: #f8f9ff;
+  --md-surface-container: #eceef4;
+  --md-surface-variant: #dfe2eb;
+  --md-on-surface: #191c20;
+  --md-on-surface-variant: #43474e;
+}
+
+/* Orange seed. */
+.root:has([data-seed="orange"]:checked) {
+  --md-primary: #9c4323;
+  --md-primary-container: #ffdbcf;
+  --md-on-primary-container: #380d00;
+  --md-secondary-container: #f7dfd5;
+  --md-on-secondary-container: #2c160d;
+  --md-tertiary-container: #f3e4a7;
+  --md-on-tertiary-container: #221b00;
+  --md-surface: #fff8f6;
+  --md-surface-container: #fceae5;
+  --md-surface-variant: #f5ded7;
+  --md-on-surface: #201a18;
+  --md-on-surface-variant: #53433e;
 }
 
 .root [data-part="hero"] {
   max-width: none;
   padding: clamp(1.25rem, 4cqi, 2rem);
   border-radius: 28px;
-  background: #eaddff;
-  color: #21005d;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
 }
 
 .root [data-part="title"] {
@@ -44,22 +110,36 @@
 }
 
 .root [data-part="card"] {
-  background: #f3edf7;
+  background: var(--md-surface-container);
 }
 
 .root [data-part="specimen"] {
-  background: #ffd8e4;
-  color: #31111d;
+  background: var(--md-tertiary-container);
+  color: var(--md-on-tertiary-container);
   border-radius: 28px 28px 28px 8px;
 }
 
 .root [data-part="field"] {
-  background: #e8def8;
+  background: var(--md-secondary-container);
 }
 
 .root [data-part="input"] {
   border-radius: 4px 4px 0 0;
-  border-bottom: 2px solid #6750a4;
+  border-bottom: 2px solid var(--md-primary);
+}
+
+/* The whole scheme eases to the new seed together. */
+.root,
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"],
+.root [data-part="input"] {
+  transition:
+    background-color 450ms cubic-bezier(0.2, 0, 0, 1),
+    color 450ms cubic-bezier(0.2, 0, 0, 1),
+    border-color 450ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius var(--dur) var(--ease);
 }
 
 @media (prefers-reduced-motion: no-preference) {

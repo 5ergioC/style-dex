@@ -1,0 +1,102 @@
+/* Extra bento tiles: real grid items of the sample root, placed by grid-area (sample.module.css). */
+.tile {
+  display: grid;
+  min-width: 0;
+  padding: 1.25rem;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 0.05);
+  overflow: hidden;
+}
+
+/* One number: the style's corner radius, with the corner itself drawn. */
+.stat {
+  grid-area: stat;
+  align-content: space-between;
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.corner {
+  width: 2rem;
+  height: 2rem;
+  fill: none;
+  stroke: #2f6fde;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.number {
+  font-size: clamp(2rem, 7cqi, 3rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.number small {
+  margin-left: 0.125rem;
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #55555b;
+}
+
+/* One icon on the brand tint. */
+.icon {
+  grid-area: icon;
+  place-items: center;
+  background: #2f6fde;
+}
+
+.icon svg {
+  width: clamp(2.5rem, 9cqi, 3.5rem);
+  height: auto;
+  fill: #ffffff;
+}
+
+/* One chart on the dark tile. */
+.chart {
+  grid-area: chart;
+  align-content: space-between;
+  gap: 0.75rem;
+  background: #1d1d1f;
+}
+
+.chart svg {
+  width: 100%;
+  height: 2.5rem;
+}
+
+.spark {
+  fill: none;
+  stroke: #7fb0ff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 6%;
+  height: 2.75rem;
+}
+
+.bars span {
+  flex: 1;
+  border-radius: 4px 4px 2px 2px;
+  background: #3a3a3f;
+}
+
+.bars span:last-child {
+  background: #ffffff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile {
+    transition: transform 200ms ease;
+  }
+  .tile:hover {
+    transform: scale(1.02);
+  }
+}

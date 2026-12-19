@@ -1,0 +1,73 @@
+/* Hidden filter defs: take no space, never seen. */
+.defs.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Margin note top right, beside the headline (doubled class beats `.root > *`). */
+.note.note {
+  position: absolute;
+  z-index: 0;
+  top: clamp(1rem, 5cqi, 3rem);
+  right: clamp(0.75rem, 4cqi, 3rem);
+  display: grid;
+  justify-items: end;
+  width: clamp(7rem, 24cqi, 12rem);
+  pointer-events: none;
+  rotate: -5deg;
+}
+
+.noteText {
+  order: -1;
+  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  font-size: clamp(0.9375rem, 2.6cqi, 1.25rem);
+  line-height: 1.2;
+  text-align: right;
+  color: #3b5bdb;
+}
+
+.noteArrow {
+  width: 72%;
+  height: auto;
+  margin-top: 0.125rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .noteArrow [data-draw] {
+    stroke-dasharray: 120;
+    stroke-dashoffset: 120;
+    animation: draw 800ms ease-out 900ms forwards;
+  }
+  .noteArrow [data-draw="2"] {
+    animation-delay: 1600ms;
+  }
+  .noteText {
+    animation: write 500ms ease-out 400ms both;
+  }
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes write {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+  }
+}
+
+/* Narrow samples: the headline takes the width; the note would crowd it. */
+@container (max-width: 34rem) {
+  .note.note {
+    display: none;
+  }
+}

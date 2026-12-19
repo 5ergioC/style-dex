@@ -11,28 +11,6 @@
   height: 100%;
 }
 
-.burst {
-  top: clamp(0.5rem, 3cqi, 2rem);
-  right: clamp(0.5rem, 3cqi, 2rem);
-  width: clamp(6rem, 24cqi, 12rem);
-  height: auto;
-}
-
-@media (max-width: 30rem) {
-  .burst {
-    opacity: 0.35;
-  }
-}
-
-.points {
-  top: 0;
-  right: 0;
-  width: 66%;
-  height: 100%;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 62% 40%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 70% at 62% 40%, #000 30%, transparent 75%);
-}
-
 /* Holds SVG filter definitions only: takes no space and is never seen. */
 .filterDefs.filterDefs {
   position: absolute;

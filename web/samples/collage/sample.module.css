@@ -1,4 +1,4 @@
-/* Collage: cut-out pieces with paper edges and drop shadows, slight rotations, tape, mixed type like cut letters, one focal cut-out (data: traits, palette, tokens). */
+/* Collage: cut-out pieces with ripped paper edges and drop shadows, slight rotations, tape, a stamp, a halftone cut-out, mixed type like cut letters, one focal cut-out (data: traits, palette, tokens). */
 .root,
 .site {
   --bg: #efe9dc;
@@ -24,60 +24,103 @@
   --focus: #2a9d8f;
 }
 
-/* The focal cut-out: a torn "photo". */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 6%;
-  right: 5%;
-  width: clamp(9rem, 34cqi, 18rem);
-  aspect-ratio: 4 / 3;
-  background: url("/sample-img/fenton.webp") 50% 30% / cover;
-  clip-path: polygon(0 4%, 12% 0, 30% 3%, 52% 0, 76% 4%, 100% 1%, 98% 30%, 100% 62%, 97% 100%, 60% 96%, 34% 100%, 8% 97%, 2% 64%);
-  rotate: 4deg;
-  filter: drop-shadow(2px 4px 6px rgb(0 0 0 / 0.3));
+/* The cut-out pile (photo, newsprint, tape, stamp, halftone bust, ransom glyphs) is CollageDecor in Decor.tsx. */
+
+.root [data-part="hero"] {
+  max-width: min(44rem, 56cqi);
+  isolation: isolate;
 }
 
-.root::after {
+/* Second paper layer: a kraft strip with a ripped top edge, pasted behind the lead and buttons. */
+.root [data-part="hero"]::before {
   content: "";
   position: absolute;
-  z-index: 0;
-  top: 5%;
-  right: 22%;
-  width: 5rem;
-  height: 1.25rem;
-  background: rgb(255 240 190 / 0.8);
-  rotate: -12deg;
+  z-index: -1;
+  left: calc(-1 * clamp(0.75rem, 3cqi, 1.75rem));
+  right: 6%;
+  bottom: -0.75rem;
+  height: 58%;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.04) 1px, transparent 1px) 0 0 / 5px 100%,
+    #c8a97e;
+  clip-path: polygon(0 9%, 6% 3%, 11% 8%, 17% 1%, 24% 7%, 31% 2%, 37% 9%, 44% 4%, 52% 10%, 58% 2%, 66% 8%, 73% 0, 80% 7%, 87% 3%, 93% 9%, 100% 4%, 100% 100%, 0 100%);
+  rotate: -1.5deg;
 }
 
+/* Block, not flex: ::first-letter only applies to block containers. */
 .root [data-part="title"] {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  max-width: 60cqi;
   font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
   line-height: 1.15;
 }
 
+/* Ransom-note capital: the first letter cut from a black strip in another face and size. */
 .root [data-part="title"]::first-letter {
+  margin-right: 0.08em;
+  padding: 0 0.14em;
   background: #1a1a1a;
   color: #efe9dc;
-  padding: 0 0.15em;
-  font-family: Impact, sans-serif;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+  font-size: 1.12em;
+  border-right: 3px solid #d02c3a;
+  border-bottom: 3px solid #d02c3a;
 }
 
+/* The lead: a strip torn out of white paper (ragged left and right edges stay inside the padding). */
 .root [data-part="lead"] {
   justify-self: start;
   background: #fff;
-  padding: 0.5rem 0.75rem;
-  box-shadow: var(--shadow);
+  padding: 0.5rem 1rem;
+  clip-path: polygon(1.5% 0, 99% 2%, 100% 22%, 98.5% 45%, 100% 70%, 98.8% 100%, 0.8% 98%, 0 76%, 1.4% 50%, 0 24%);
+  filter: drop-shadow(2px 3px 3px rgb(0 0 0 / 0.25));
   rotate: -1deg;
 }
 
+/* The card: paper with a ripped bottom edge. The paper is a clipped layer and the shadow a filter on the card,
+   so the shadow follows the tear. */
 .root [data-part="card"] {
+  position: relative;
+  isolation: isolate;
   rotate: -2deg;
+  background: transparent;
+  box-shadow: none;
+  padding-bottom: 1.75rem;
+  filter: drop-shadow(2px 4px 4px rgb(0 0 0 / 0.25));
+}
+
+.root [data-part="card"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
   background: #fffdf7;
+  clip-path: polygon(0 0, 100% 0, 100% 92%, 94% 97%, 88% 91%, 81% 98%, 73% 93%, 66% 100%, 58% 92%, 50% 97%, 43% 91%, 35% 99%, 27% 93%, 19% 98%, 12% 92%, 5% 97%, 0 93%);
+}
+
+/* Tape holding the specimen and the field down. */
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
+}
+
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.1rem;
+  translate: -50% 0;
+  background: rgb(255 240 190 / 0.8);
+  rotate: 4deg;
+}
+
+.root [data-part="field"]::after {
+  left: auto;
+  right: -0.75rem;
+  translate: 0;
+  rotate: 38deg;
 }
 
 .root [data-part="specimen"] {
@@ -106,13 +149,8 @@
   }
 }
 
-/* Phones: a smaller cut-out so it does not cover the headline. */
+/* Phones: the small photo stays top right (see decor.module.css), so the hero keeps clear of it. */
 @container (max-width: 40rem) {
-  .root::before {
-    top: 1rem;
-    right: 0.75rem;
-    width: 6.5rem;
-  }
   .root [data-part="hero"] {
     max-width: 66cqi;
   }

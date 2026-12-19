@@ -1,4 +1,6 @@
-/* Split screen: two full-height halves, image against a flat text panel, each with one job; stacks below 48rem (data: traits, tokens). */
+/* Split screen: two full-height halves, image against a flat text panel, each with one job; the image half stays pinned while the text half scrolls; panels slide in on load (data: traits, tokens, motion).
+ * The data breakpoint (48rem) switches the ratio from 1fr 1fr to a narrower photo; the halves only stack
+ * below 30rem, so the split still reads in the small Compare columns. */
 .root,
 .site {
   --bg: #f4efe7;
@@ -22,37 +24,128 @@
 }
 
 .root {
+  --pad: clamp(1rem, 4cqi, 3rem);
   grid-template-columns: 1fr 1fr;
-  column-gap: clamp(1.5rem, 5cqi, 4rem);
-  padding-left: calc(50% + clamp(1rem, 3cqi, 2rem));
+  grid-template-rows: auto 1fr;
+  column-gap: 0;
+  padding: 0;
+  counter-reset: split;
 }
 
-/* The image half: a full-height "photo" on the left. */
+/* The image half: a real grid column spanning both rows, pinned to the top of the viewport while the
+   text half scrolls past (sticky; the frame clips without becoming a scroll container). */
 .root::before {
   content: "";
-  position: absolute;
+  grid-column: 1;
+  grid-row: 1 / -1;
+  align-self: start;
+  position: sticky;
+  top: 0;
   z-index: 0;
-  inset: 0 50% 0 0;
+  height: min(100%, 100svh);
+  min-height: 14rem;
   background:
     url("/sample-img/model-pose.webp") 50% 25% / cover,
     #1d2d3b;
 }
 
-.root > * {
-  grid-column: 1 / -1;
+/* The text half: one flat panel, one job. */
+.root > [data-part="hero"],
+.root > [data-part="grid"] {
+  grid-column: 2;
+  margin-inline: var(--pad);
+}
+
+.root > [data-part="hero"] {
+  margin-top: var(--pad);
+}
+
+.root > [data-part="grid"] {
+  align-content: start;
+  margin-bottom: var(--pad);
 }
 
 .root [data-part="grid"] {
   grid-template-columns: minmax(0, 1fr);
+  gap: 0;
 }
 
+/* Numbered rows on hairlines instead of three boxed cards. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
+  padding: 1.25rem 0 1.25rem 2.75rem;
+  border: 0;
+  border-top: 1px solid #c9bfae;
+  background: transparent;
+  box-shadow: none;
+  counter-increment: split;
+}
+
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: counter(split, decimal-leading-zero);
+  content: counter(split, decimal-leading-zero) / "";
+  position: absolute;
+  top: 1.4rem;
+  left: 0;
+  font: 400 0.8125rem/1 var(--font-mono);
+  color: #b04a25;
+}
+
+/* Narrower photo below the data breakpoint, so the text half keeps a readable measure. */
 @container (max-width: 48rem) {
   .root {
-    padding-left: clamp(1rem, 4cqi, 2.5rem);
-    padding-top: 14rem;
+    grid-template-columns: 2fr 3fr;
+  }
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    padding-left: 2.25rem;
+  }
+}
+
+/* Very narrow: the halves stack, the photo as a band on top. */
+@container (max-width: 30rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
   }
   .root::before {
-    inset: 0 0 auto 0;
-    height: 12rem;
+    grid-row: 1;
+    position: relative;
+    height: 13rem;
+    min-height: 0;
+  }
+  .root > [data-part="hero"],
+  .root > [data-part="grid"] {
+    grid-column: 1;
+  }
+}
+
+/* On load the halves slide in from their outer edges. */
+@media (prefers-reduced-motion: no-preference) {
+  .root::before {
+    animation: split-photo 900ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+  .root > [data-part="hero"],
+  .root > [data-part="grid"] {
+    animation: split-text 900ms 120ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes split-photo {
+  from {
+    opacity: 0;
+    transform: translateX(-6%);
+  }
+}
+
+@keyframes split-text {
+  from {
+    opacity: 0;
+    transform: translateX(4%);
   }
 }

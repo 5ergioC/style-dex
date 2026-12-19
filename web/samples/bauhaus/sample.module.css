@@ -1,4 +1,4 @@
-/* Bauhaus: visible grid and rules, primaries as flat blocks, circle/square/triangle, geometric sans, no shadows (data: traits, tokens, css_hints). */
+/* Bauhaus: type-driven composition (the style name set vertically on a black bar, a huge lowercase title), primaries as flat blocks, circle/square/triangle overlapping on a bar across the hero, visible grid and rules, geometric sans, no shadows (data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #f4f0e6;
@@ -21,52 +21,86 @@
   --focus: #1f4e9c;
   --dur: 140ms;
   --ease: cubic-bezier(0.3, 0, 0, 1);
+  --shape: clamp(6rem, 30cqi, 16rem);
 }
 
 .root {
   border-top: 14px solid #111;
 }
 
+/* Circle over square, overprinted (multiply), on the right of the hero. */
 .root::before {
   content: "";
   position: absolute;
   z-index: 0;
-  top: clamp(1rem, 5cqi, 3rem);
-  right: clamp(1rem, 6cqi, 4rem);
-  width: clamp(5rem, 22cqi, 12rem);
+  top: clamp(1.5rem, 5cqi, 3rem);
+  right: clamp(1rem, 5cqi, 3.5rem);
+  width: var(--shape);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: #d7261e;
+  background:
+    radial-gradient(circle at 64% 38%, #d7261e 0 35%, transparent 35.5%),
+    linear-gradient(#1f4e9c, #1f4e9c) 6% 94% / 46% 46% no-repeat;
+  background-blend-mode: multiply;
+  transition: rotate 700ms var(--ease);
 }
 
+/* A yellow triangle overprinting the circle's lower edge. */
 .root::after {
   content: "";
   position: absolute;
   z-index: 0;
-  top: clamp(4rem, 16cqi, 9rem);
-  right: clamp(4rem, 20cqi, 12rem);
-  width: clamp(3.5rem, 14cqi, 8rem);
-  aspect-ratio: 1;
-  background: #1f4e9c;
+  top: calc(clamp(1.5rem, 5cqi, 3rem) + var(--shape) * 0.5);
+  right: calc(clamp(1rem, 5cqi, 3.5rem) - var(--shape) * 0.06);
+  width: calc(var(--shape) * 0.52);
+  aspect-ratio: 1 / 0.9;
+  background: #f2b705;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
   mix-blend-mode: multiply;
+  transition: rotate 700ms var(--ease);
+  transform-origin: 50% 66%;
 }
 
+/* The hero is a two-column grid: the style name runs vertically on a black bar beside the type. */
 .root [data-part="hero"] {
-  max-width: min(36rem, 62cqi);
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: clamp(0.75rem, 3cqi, 1.5rem);
+  max-width: min(38rem, 64cqi);
+}
+
+.root [data-part="hero"] > * {
+  grid-column: 2;
+}
+
+.root [data-part="eyebrow"] {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: stretch;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+  padding: 0.75rem 0.375rem;
+  background: #111;
+  color: #f4f0e6;
+  font-family: var(--font);
+  font-size: clamp(0.875rem, 2.4cqi, 1.25rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
 }
 
 .root [data-part="title"] {
   text-transform: lowercase;
-  line-height: 0.95;
-  font-size: clamp(2rem, 7cqi, 3.75rem);
+  line-height: 0.9;
+  font-size: clamp(2.25rem, 8.5cqi, 4.75rem);
 }
 
-.root [data-part="eyebrow"] {
-  font-family: var(--font);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: #111;
+/* The bar the shapes stand on, spanning the hero and running on to the right edge. */
+.root [data-part="hero"]::after {
+  content: "";
+  grid-column: 1 / -1;
+  height: 12px;
+  margin-top: 0.75rem;
+  margin-right: calc(-1 * (100cqi - 100%));
+  background: linear-gradient(90deg, #d7261e 0 clamp(2rem, 10cqi, 5rem), #111 0);
 }
 
 .root [data-part="grid"] {
@@ -91,23 +125,35 @@
   --surface-muted: #e6ecf7;
 }
 
+/* A red square marks the field's corner on the grid, instead of a shape sitting in the form. */
 .root [data-part="field"] {
   position: relative;
+  border-left: 12px solid #d7261e;
 }
 
-.root [data-part="field"]::after {
-  content: "";
-  position: absolute;
-  right: 1rem;
-  top: 1rem;
-  width: 1.75rem;
-  height: 1.5rem;
-  background: #d7261e;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+@container (max-width: 36rem) {
+  .root {
+    --shape: clamp(4.5rem, 26cqi, 7rem);
+  }
+
+  .root [data-part="hero"] {
+    max-width: none;
+    padding-right: calc(var(--shape) * 0.9);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="button"]:hover {
     transform: translateX(4px);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .root:hover::before {
+    rotate: 90deg;
+  }
+
+  .root:hover::after {
+    rotate: -12deg;
   }
 }
