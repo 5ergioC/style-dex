@@ -39,7 +39,7 @@
   ],
   "summary": {
     "en": "Art Deco on the web is symmetrical, stepped geometry with sunbursts, chevrons and fan motifs, gold or brass accents on deep dark or cream grounds, thin double frame lines and tall, high-contrast geometric display lettering.",
-    "es": "El art déco en la web es geometría simétrica y escalonada con soles radiantes, chebrones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
+    "es": "El art déco en la web es geometría simétrica y escalonada con soles radiantes, chevrones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
   },
   "traits": {
     "en": [
@@ -52,7 +52,7 @@
     ],
     "es": [
       "Simetría central marcada y siluetas escalonadas (zigurat)",
-      "Motivos de soles radiantes, abanicos, chebrones (en V) y zigzag",
+      "Motivos de soles radiantes, abanicos, chevrones (en V) y zigzag",
       "Acentos dorados, de latón o champán sobre negro, azul marino, esmeralda o crema",
       "Marcos finos de doble o triple línea y adornos en las esquinas",
       "Tipografía de exhibición geométrica alta, condensada o de alto contraste, a menudo en mayúsculas con espaciado amplio",
@@ -257,5 +257,10 @@
     "license": "CC-BY-4.0",
     "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

@@ -272,5 +272,10 @@
     "license": "MIT",
     "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

@@ -2,7 +2,7 @@
   "slug": "anti-design",
   "name": {
     "en": "Anti-design",
-    "es": "Anti-design"
+    "es": "Antidiseño"
   },
   "aliases": {
     "en": [
@@ -11,7 +11,8 @@
       "ugly design"
     ],
     "es": [
-      "anti design"
+      "anti-diseño",
+      "anti-design"
     ]
   },
   "kinds": [
@@ -218,5 +219,10 @@
     "license": "CC-BY-4.0",
     "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

@@ -12,7 +12,8 @@
     ],
     "es": [
       "animación ligada al scroll",
-      "animación basada en el scroll"
+      "animación basada en el scroll",
+      "animaciones basadas en desplazamientos"
     ]
   },
   "kinds": [
@@ -271,5 +272,10 @@
     "license": "CC-BY-4.0",
     "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-20"
+  }
 }

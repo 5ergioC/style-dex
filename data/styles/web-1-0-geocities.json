@@ -224,5 +224,10 @@
     "license": "CC-BY-4.0",
     "note": "Written for StyleDex from the sources listed on this page. The visual traits in the summary are descriptive and observed from the listed examples; none of the listed sources states them."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }
