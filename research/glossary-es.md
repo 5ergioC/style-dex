@@ -20,7 +20,7 @@ Política vigente (coverage.md, respuesta 6): usar la forma española cuando exi
 | Web Brutalism | Brutalismo web | brutalismo; diseño web brutalista | Artículo revisado por pares en español usa ambas formas. | con fuente |
 | Claymorphism | Claymorfismo | claymorphism | Una sola mención de paso (KeepCoding). Sigue el patrón de "neumorfismo". | con fuente (débil) |
 | Constructivism | Constructivismo | constructivismo ruso; diseño constructivista | RAE. | con fuente |
-| Cyberpunk UI | Interfaz cyberpunk | interfaz ciberpunk; UI cyberpunk | "UI" se traduce como "interfaz"; "cyberpunk" se deja en inglés porque "ciberpunk" solo se vio en resultados de búsqueda. | borrador |
+| Cyberpunk UI | Interfaz ciberpunk | interfaz cyberpunk; UI cyberpunk | "UI" se traduce como "interfaz"; "cyberpunk" se deja en inglés porque "ciberpunk" solo se vio en resultados de búsqueda. | borrador |
 | De Stijl | De Stijl | neoplasticismo; estilo Mondrian | Nombre propio del grupo y la revista; "neoplasticismo" (RAE) es la teoría, no un sinónimo exacto, así que va como alias. | con fuente |
 | Flat Design | Diseño plano | flat design | Fuente en español: "flat design, también conocida como diseño plano". | con fuente |
 | Glassmorphism | Glassmorphism | glassmorfismo; vidrio esmerilado | **Decisión** de Sergio (respuesta 6): domina la forma inglesa (KeepCoding, Platzi); Cyberclick usa "glassmorfismo". La petición de esta tanda cita "glassmorfismo" como ejemplo: si Sergio prefiere la forma castellanizada, se invierten nombre y alias. | decisión |
@@ -105,7 +105,7 @@ Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso
 |---|---|---|---|
 | Scrollytelling | Scrollytelling | Cyberclick lo deja sin traducir; política de la respuesta 6. | con fuente |
 | Masonry layout | Diseño masonry | "masonry" se usa sin traducir en desarrollo; alias "retícula en cascada". | borrador |
-| Split-screen layout | Pantalla dividida | Traducción directa. | borrador |
+| Split-screen layout | Diseño de pantalla dividida | Traducción directa. | borrador |
 | Infinite canvas | Lienzo infinito | Traducción directa. | borrador |
 | Card-based layout | Diseño de tarjetas | MDN es usa "tarjeta" y "tarjetas"; el nombre completo es mío. | con fuente (parcial) |
 | Broken grid layout | Retícula rota | Sigue "grid = retícula" de la sección 2. | borrador |
@@ -127,7 +127,7 @@ Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso
 | Maximalism (web) | Maximalismo (web) | es.wikipedia tiene la página "Maximalismo" (solo título). | con fuente (débil) |
 | Art Nouveau | Art nouveau | FundéuRAE: "art nouveau", sin guion y en cursiva; alias RAE "modernismo". | con fuente |
 | Psychedelic art | Arte psicodélico | Traducción directa; alias "psicodelia". | borrador |
-| Mid-century modern | Moderno de mediados de siglo | Sin fuente en español; el término inglés va como primer alias. **Alternativa**: dejar "Mid-century modern". | borrador |
+| Mid-century modern | Mid-century modern | Sin fuente en español; el término inglés va como primer alias. **Alternativa**: dejar "Mid-century modern". | borrador |
 | Collage | Collage digital | "collage" tiene fuente (Museo Thyssen); "digital" separa el estilo web de la técnica artística. Aprobado por Sergio el 2026-11-05. | decisión |
 | Glitch effect | Efecto glitch | Igual que "efecto parallax". | borrador |
 | Kinetic typography | Tipografía cinética | Traducción directa. | borrador |
