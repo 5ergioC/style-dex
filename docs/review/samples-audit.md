@@ -85,12 +85,16 @@ Done 2026-11-13 on branch `finish`, against the static build (`web/out`) in head
 | `split-screen-layout` | two full-height halves, photo left and text right; stacks on phones | pass, min 5.45:1 | pass | pass, vs `minimalism-swiss` | pass |
 | `synthwave-outrun` | striped low sun; magenta grid; cyan wireframe hills; palms; chrome italic title | pass, min 1.13:1 measured (large text at 3:1, or text on a gradient or photo, checked in the screenshot) | pass | pass, vs `vaporwave` | pass |
 | `ukiyo-e` | band of Hokusai's Great Wave; vertical cartouche with seal; flat ink fills on a paper tone | pass, min 4.97:1 | pass | pass, vs `flat-design` | pass |
-| `vaporwave` | old-OS window chrome; marble bust; pastel pink-to-cyan; spaced Latin; scanlines | pass, min 6.17:1 | pass | pass, vs `y2k` | pass |
+| `vaporwave` | cut-out marble bust; old-OS window with drag trail; pastel pink-to-cyan; katakana; chequered plaza floor; scanlines | pass, min 6.17:1 | pass | pass, vs `y2k` | pass |
 | `view-transitions` | cards that morph between layouts on 'Swap layout' (interactive.tsx); cross-fade | pass, min 5.47:1 | pass | pass, vs `scroll-driven-animation` | pass |
 | `web-1-0-geocities` | tiled star background; centred table layout; yellow Comic Sans; construction stripe | pass, min 10.05:1 | pass | pass, vs `y2k` | pass |
 | `webgl-3d-scene` | WebGL 3D objects with lighting over a grid floor; DOM text over the canvas | pass, min 6.04:1 | pass | pass, vs `shader-mesh-gradient` | pass |
 | `webgl-image-distortion` | WebGL ripple around the pointer over a photo, with a red/blue split | pass, min 12.13:1 | pass | pass, vs `webgl-3d-scene` | pass |
 | `y2k` | chrome headline; glossy candy pills; translucent pastel panels; sparkles | pass, min 9.69:1 | pass | pass, vs `vaporwave` | pass |
+
+## Since this audit
+
+The table describes the samples as audited on 2026-11-13. In December, 48 samples were reworked and vaporwave was redone (2026-12-23), so contrast figures for those are from before the rework. A sweep on 2026-12-23 found no console errors and no horizontal overflow on any page at the sizes listed in `web/NOTES.md`.
 
 ## Not checked
 
