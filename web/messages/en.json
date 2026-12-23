@@ -307,24 +307,6 @@
     "issue": "Open an issue on GitHub",
     "repo": "See the source on GitHub"
   },
-  "lab": {
-    "title": "Hero lab",
-    "lead": "Seven prototypes for a home hero that shows every style at once. Drag to move, click an emblem to open its style. Compare two side by side to choose. Not linked from the site yet.",
-    "variants": "Prototype",
-    "dome": "Dome",
-    "helix": "Helix",
-    "tiles": "Tilted tiles",
-    "hint": "Drag or use the arrow keys to turn. Motion stops when your system asks for reduced motion.",
-    "reel": "Reel",
-    "inverted": "Inverted dome",
-    "passage": "Passage",
-    "grid": "Grid motion",
-    "mode": "View",
-    "single": "One at a time",
-    "compare": "Compare two",
-    "left": "Left",
-    "right": "Right"
-  },
   "demo": {
     "open": "Open the full-screen demo",
     "back": "Back to the style",

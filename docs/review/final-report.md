@@ -8,6 +8,7 @@ Closed 2026-12-23 on branch `finish`. Plan: `plan-finish.md`.
 - **Emblems:** all 67 are rendered mini pages. Vaporwave, the last one waiting, was redone on 2026-12-23.
 - **Samples:** all 67 were audited (`samples-audit.md`), then 48 were reworked in December (19 scored 3, 29 scored 4), plus vaporwave.
 - **Demos:** 11 styles have a full-screen demo.
+- **Removed:** the `/lab/hero` prototype page and its code, on Sergio's request.
 - **Spanish:** Sergio's name, alias and interface text corrections are applied. The review sheet and glossary match the data.
 
 ## Checks on the closing build
@@ -17,7 +18,7 @@ Closed 2026-12-23 on branch `finish`. Plan: `plan-finish.md`.
 | `npm run validate` | 67 files match the schema |
 | `npm run typecheck` (root) | clean |
 | `npm run build` | clean, including i18n:check |
-| `npm run i18n:scan` | 150 Spanish pages, 0 English texts outside marked passages |
+| `npm run i18n:scan` | 149 Spanish pages, 0 English texts outside marked passages |
 | Page sweep, headless Chrome | 172 loads, 0 exceptions, console errors, failed requests or horizontal overflow (coverage in `web/NOTES.md`) |
 
 ## Verified with weak examples
@@ -36,7 +37,6 @@ The plan asked six entries to say that no production site was found. `mid-centur
 ## Open decisions for Sergio
 
 - Spanish aliases: keep or drop the English ones, and the ones with no source ("bitono", "retícula en cascada", "efecto magnético" and others listed in `sergio-answers.md`).
-- `/lab/hero`, the hero prototype page, still ships in the build (unlinked, `noindex`). Remove it or keep it.
 
 ## Requests (paths this branch does not own)
 

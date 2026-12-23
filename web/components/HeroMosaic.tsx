@@ -26,7 +26,7 @@ export type KindDetail = { kind: string | null };
 const COLUMNS = 9;
 
 /** Tile i on the wall: columns, with odd columns dropped half a tile like a wall of prints. */
-export function mosaicPlace(i: number): string {
+function mosaicPlace(i: number): string {
   const col = i % COLUMNS;
   const x = (col - (COLUMNS - 1) / 2) * 11.5;
   const y = (Math.floor(i / COLUMNS) - 3.5) * 7.6 + (col % 2 ? 3.8 : 0);

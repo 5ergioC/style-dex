@@ -28,7 +28,7 @@ npx serve out      # or any static server pointed at web/out
 
 | Path | What |
 |---|---|
-| `app/(site)/[locale]/` | Gallery, `styles/[slug]`, `styles/[slug]/demo`, `compare`, `pick`, `about`, and `lab/hero` (home hero prototypes: unlinked and `noindex`, but still in the build) |
+| `app/(site)/[locale]/` | Gallery, `styles/[slug]`, `styles/[slug]/demo`, `compare`, `pick`, `about` |
 | `app/styles.json`, `app/llms.txt`, `app/styles/[file]` | English machine-readable outputs (`/styles.json`, `/llms.txt`, `/styles/<slug>.md`) |
 | `app/(site)/[locale]/{llms.txt,styles.json,briefs/[file]}` | The same per language for every non-English locale: `/es/llms.txt`, `/es/styles.json` (one-language records, English fallback per field), `/es/briefs/<slug>.md` |
 | `lib/` | Data loading, i18n (Intl plurals, dates, lists, collation, `localize()` for string-or-`{en, es}` notes), derived fields, briefs, machine outputs |
