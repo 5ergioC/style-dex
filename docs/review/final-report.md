@@ -30,13 +30,13 @@ The plan asked six entries to say that no production site was found. `mid-centur
 ## Not verified
 
 - Contrast was not measured again on the samples reworked after the audit; it was judged from screenshots.
-- Pointer feel, except where Sergio tried it by hand. That hand test is still in progress.
+- Sergio's hand test is done (`sergio-answers.md`, section 4). Two demos changed after it and still need his second look: the word assembly in `kinetic-typography` and the "View" zone in `custom-cursor`.
 - Safari, Firefox, real phones and screen readers.
 - Example links were last opened between 2026-11-04 and 2026-12-16.
 
 ## Open decisions for Sergio
 
-- Spanish aliases: keep or drop the English ones, and the ones with no source ("bitono", "retícula en cascada", "efecto magnético" and others listed in `sergio-answers.md`).
+None. The Spanish aliases were settled on 2026-12-23 (`sergio-answers.md`, section 2) and applied.
 
 ## Requests (paths this branch does not own)
 
