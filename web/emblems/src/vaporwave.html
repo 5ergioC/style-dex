@@ -63,26 +63,23 @@
     box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff;
     color: #000; font: 700 11px/16px Tahoma, sans-serif; text-align: center; font-style: normal;
   }
-  .photo { left: 120px; top: 150px; width: 380px; }
+  /* Chequered plaza floor */
+  .floor {
+    position: absolute; left: -50%; right: -50%; bottom: 30px; height: 420px;
+    background: conic-gradient(#fff 25%, #ff9edb 0 50%, #fff 0 75%, #ff9edb 0) 50% 100% / 130px 130px;
+    transform: perspective(360px) rotateX(62deg); transform-origin: 50% 100%;
+    mask-image: linear-gradient(transparent 5%, #000 70%); opacity: 0.75;
+  }
+  /* The window and the trail it left while being dragged on a frozen desktop */
+  .photo { left: 230px; top: 178px; width: 330px; height: 340px; translate: calc(var(--s) * -30px) calc(var(--s) * -17px); }
   .photo .bar { background: linear-gradient(90deg, #8b2fd6, #ff71ce); }
   .photo .view {
-    height: 380px;
-    margin-top: 3px;
+    height: 309px; margin-top: 3px;
     box-shadow: inset 1px 1px #808080, inset -1px -1px #fff;
-    background: radial-gradient(circle at 50% 45%, #ff71ce 0, #b967ff 45%, #2d1b4e 100%);
-    overflow: hidden;
-    position: relative;
+    background: linear-gradient(#01cdfe, #b967ff 55%, #ff71ce);
   }
-  .photo img {
-    position: absolute;
-    left: 50%;
-    top: 14px;
-    width: 300px;
-    translate: -50% 0;
-    mix-blend-mode: screen;
-    filter: contrast(1.15) brightness(1.05);
-  }
-  .dialog { left: 540px; top: 250px; width: 330px; }
+  .bust { position: absolute; left: 262px; bottom: 46px; height: 520px; }
+  .dialog { left: 520px; top: 318px; width: 330px; }
   .dialog .bar { background: linear-gradient(90deg, #008080, #01cdfe); }
   .dialog .body { display: flex; gap: 14px; padding: 18px 16px 14px; font-size: 14px; color: #000; align-items: flex-start; }
   .dialog .icon {
@@ -110,12 +107,16 @@
 </style>
 </head>
 <body>
+  <div class="floor"></div>
   <div class="big">ＡＥＳＴＨＥＴＩＣ</div>
   <div class="kana">ヴェイパーウェイヴ</div>
-  <div class="win photo">
-    <div class="bar">ｓｔａｔｕｅ．ｂｍｐ <i>×</i></div>
-    <div class="view"><img src="img/bust-woman-met-248897.jpg" alt=""></div>
-  </div>
+  <div class="win photo" style="--s:5"><div class="bar">２４８８９７．ｂｍｐ <i>×</i></div><div class="view"></div></div>
+  <div class="win photo" style="--s:4"><div class="bar">２４８８９７．ｂｍｐ <i>×</i></div><div class="view"></div></div>
+  <div class="win photo" style="--s:3"><div class="bar">２４８８９７．ｂｍｐ <i>×</i></div><div class="view"></div></div>
+  <div class="win photo" style="--s:2"><div class="bar">２４８８９７．ｂｍｐ <i>×</i></div><div class="view"></div></div>
+  <div class="win photo" style="--s:1"><div class="bar">２４８８９７．ｂｍｐ <i>×</i></div><div class="view"></div></div>
+  <div class="win photo" style="--s:0"><div class="bar">２４８８９７．ｂｍｐ <i>×</i></div><div class="view"></div></div>
+  <img class="bust" src="img/bust-woman-met-248897-cutout.webp" alt="">
   <div class="win dialog">
     <div class="bar">Ｍａｌｌ ９５ <i>×</i></div>
     <div class="body"><div class="icon">i</div><p>Welcome to the plaza. The fountain is closed for the night.</p></div>

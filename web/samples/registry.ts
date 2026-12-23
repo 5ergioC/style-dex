@@ -94,6 +94,7 @@ import { HandDrawnUiDecor } from "./hand-drawn-ui/Decor";
 import { PsychedelicDecor } from "./psychedelic/Decor";
 import { SynthwaveDecor } from "./synthwave-outrun/Decor";
 import { DuotoneDecor } from "./duotone/Decor";
+import { VaporwaveDecor } from "./vaporwave/Decor";
 
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
@@ -194,7 +195,7 @@ const SAMPLES: Record<string, Sample> = {
   neubrutalism: css(neubrutalism),
   neumorphism: css(neumorphism),
   skeuomorphism: css(skeuomorphism, SkeuomorphismDecor),
-  vaporwave: css(vaporwave),
+  vaporwave: css(vaporwave, VaporwaveDecor),
   y2k: css(y2k, Y2kDecor),
 };
 

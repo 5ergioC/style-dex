@@ -1,7 +1,7 @@
 /*
- * Vaporwave: a collage of old operating-system windows on a pastel pink-to-cyan desktop, a marble bust
- * (The Met 248897, public domain; the same photo as the emblem), full-width Latin, vertical katakana and
- * scanlines. No sunset or perspective grid, which belong to synthwave (data: traits, palette, css_hints).
+ * Vaporwave: a frozen old operating system on a pastel pink-to-cyan desktop. A cut-out marble bust in front of a
+ * window and its drag trail, a chequered plaza floor and vertical katakana (Decor.tsx), a wide classical serif
+ * title and scanlines. No sunset or neon grid, which belong to synthwave (data: traits, palette, css_hints).
  */
 .root,
 .site {
@@ -19,9 +19,9 @@
   --radius: 0px;
   --radius-btn: 0px;
   --font: Tahoma, "MS Sans Serif", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Arial Black", Tahoma, system-ui, sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.04em;
+  --font-display: "Times New Roman", Georgia, serif;
+  --display-weight: 700;
+  --display-tracking: 0.06em;
   --shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
   --btn2-fg: #111111;
   --btn2-border: #808080;
@@ -45,26 +45,8 @@
   pointer-events: none;
 }
 
-/* A picture window: gradient title bar over the bust, with bevelled chrome */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: clamp(1rem, 4cqi, 2.5rem);
-  right: clamp(1rem, 5cqi, 3rem);
-  width: clamp(8rem, 24cqi, 14rem);
-  aspect-ratio: 3 / 4;
-  border: 3px solid #c0c0c0;
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, 2px 2px 0 #0a0a0a;
-  background:
-    linear-gradient(90deg, #8b2fd6, #ff71ce) top / 100% 1.25rem no-repeat,
-    url("/sample-img/bust-woman.webp") center 70% / cover,
-    #2d1b4e;
-  pointer-events: none;
-}
-
 .root [data-part="hero"] {
-  max-width: min(32rem, 62cqi);
+  max-width: min(34rem, 54cqi);
 }
 
 .root [data-part="eyebrow"] {
@@ -109,21 +91,18 @@
   box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
 }
 
-.root [data-part="button"][data-variant="secondary"] {
+.root.root [data-part="button"][data-variant="secondary"] {
   background: #c0c0c0;
+  border-color: transparent;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
 }
 
 .root [data-part="glyphs"] {
   color: #8b2fd6;
 }
 
-/* Phones: a smaller picture window beside the headline. */
+/* Phones: the window sits beside the headline (Decor.tsx). */
 @container (max-width: 40rem) {
-  .root::before {
-    top: 0.75rem;
-    right: 0.75rem;
-    width: 5.5rem;
-  }
   .root [data-part="hero"] {
     max-width: 64cqi;
   }
