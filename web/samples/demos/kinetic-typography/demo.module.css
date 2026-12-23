@@ -287,8 +287,8 @@
 
 .assemble {
   position: relative;
-  height: 190vh;
-  height: 190svh;
+  height: 140vh;
+  height: 140svh;
   border-top: 2px solid var(--fg);
 }
 

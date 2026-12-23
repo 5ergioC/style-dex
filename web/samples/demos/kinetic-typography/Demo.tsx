@@ -14,7 +14,7 @@ const LAND_SPAN = 0.45;
 /** The words start landing this share of a screen before the section pins, so the pin never opens on a still frame. */
 const LEAD_IN = 0.35;
 /** Every word is in place at this share of the pinned scroll; the rest holds the finished line for reading. */
-const SETTLED_AT = 0.8;
+const SETTLED_AT = 0.55;
 
 /**
  * Kinetic typography, full screen, sharing letters, swell and marquees with the boxed sample
