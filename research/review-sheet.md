@@ -1059,7 +1059,7 @@ Ejemplos:
 | | English | Español |
 |---|---|---|
 | Nombre | Liquid metal | Metal líquido |
-| Alias | liquid chrome; chrome effect; liquid logo; molten chrome | cromado líquido; efecto cromado; cromo líquido |
+| Alias | liquid chrome; chrome effect; liquid logo; molten chrome |  |
 | Resumen | A shader effect that makes a logo, shape or whole background look like flowing, reflective chrome: bright and dark metallic bands slide across the form, bend at its edges and sometimes split into thin rainbow fringes. | Un efecto de shader que hace que un logotipo, una forma o todo un fondo parezcan cromo fluido y reflectante: bandas metálicas claras y oscuras se deslizan por la forma, se doblan en sus bordes y a veces se separan en finos bordes de arcoíris. |
 | Rasgo 1 | Greyscale metallic bands with sharp highlights and deep shadows | Bandas metálicas en escala de grises con brillos nítidos y sombras profundas |
 | Rasgo 2 | Reflections that flow continuously across the surface | Reflejos que fluyen sin parar por la superficie |
@@ -1084,7 +1084,7 @@ Ejemplos:
 | | English | Español |
 |---|---|---|
 | Nombre | Magnetic button | Botón magnético |
-| Alias | magnetic hover; magnetic cursor effect | efecto magnético; hover magnético |
+| Alias | magnetic hover; magnetic cursor effect |  |
 | Resumen | A button or link drifts toward the pointer when the pointer comes near, as if attracted, and springs back to rest when it leaves. Often the label moves by a different amount than the button, for a sense of depth. | Un botón o enlace se desplaza hacia el puntero cuando este se acerca, como atraído, y vuelve a su sitio con un rebote al alejarse. A menudo la etiqueta se mueve una cantidad distinta que el botón para dar sensación de profundidad. |
 | Rasgo 1 | Element translates a fraction of the pointer's offset from its centre | El elemento se desplaza una fracción de la distancia del puntero a su centro |
 | Rasgo 2 | Activation area larger than the visible button | Zona de activación más grande que el botón visible |
@@ -1201,7 +1201,7 @@ Ejemplos:
 | | English | Español |
 |---|---|---|
 | Nombre | Mid-century modern | Mid-century modern |
-| Alias | MCM; Midcentury modern | moderno de mediados de siglo; diseño de mediados de siglo; estilo mid-century |
+| Alias | MCM; Midcentury modern | moderno de mediados de siglo; estilo mid-century |
 | Resumen | On the web, mid-century modern appears as warm muted palettes (mustard, teal, burnt orange, walnut), clean geometry mixed with organic blob and boomerang shapes, flat optimistic illustration and friendly, functional layouts. | En la web, el moderno de mediados de siglo aparece como paletas cálidas y apagadas (mostaza, verde azulado, naranja tostado, nogal), geometría limpia mezclada con formas orgánicas de mancha y bumerán, ilustración plana y optimista y diseños amables y funcionales. |
 | Rasgo 1 | Mustard, teal, burnt orange, olive and walnut on cream | Mostaza, verde azulado, naranja tostado, oliva y nogal sobre crema |
 | Rasgo 2 | Simple geometric and organic shapes (circles, kidneys, boomerangs, starbursts) | Formas geométricas y orgánicas sencillas (círculos, riñones, bumeranes, estrellas radiantes) |

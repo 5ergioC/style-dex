@@ -27,7 +27,7 @@ Política vigente (coverage.md, respuesta 6): usar la forma española cuando exi
 | Noise / grain overlay | Textura de grano | degradados granulados; ruido; grano; textura de ruido | Descripción directa; ningún nombre consolidado ni en inglés. | borrador |
 | Halftone | Semitono | trama de semitonos; puntos Ben-Day; puntos benday | "Semitono" es el término de artes gráficas para la trama; "puntos benday" tiene fuente (Museo Thyssen) pero nombra solo la variante de cómic. | borrador (alias con fuente) |
 | Liquid Glass | Liquid Glass | cristal líquido | Nombre de producto de Apple; la sala de prensa de Apple en español no lo traduce. | con fuente |
-| Liquid metal | Metal líquido | cromo líquido; efecto cromo | Traducción literal; ningún uso en español encontrado. | borrador |
+| Liquid metal | Metal líquido | — | Traducción literal; ningún uso en español encontrado. Sin alias en español (decisión de Sergio, 2026-12-23). | borrador |
 | Memphis Design | Estilo Memphis | grupo Memphis; Memphis Milano; diseño Memphis | Neo2 usa "estilo Memphis" y "grupo Memphis"; "diseño Memphis" no se vio en fuentes abiertas. | con fuente |
 | Swiss Style | Estilo tipográfico internacional | Estilo suizo; gráfica suiza | Nombre histórico en español. | con fuente |
 | Neubrutalism | Neo-brutalism | neubrutalism; neobrutalismo | Por la política: Platzi usa "neo-brutalism"; ninguna página en español abierta usa "neobrutalismo" (búsqueda del 2026-11-05: resultados casi todos en inglés). La petición de esta tanda cita "neobrutalismo": si Sergio la prefiere, se invierten nombre y alias. | decisión |
@@ -104,14 +104,14 @@ Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso
 | Inglés | `name.es` elegido | Motivo | Evidencia |
 |---|---|---|---|
 | Scrollytelling | Scrollytelling | Cyberclick lo deja sin traducir; política de la respuesta 6. | con fuente |
-| Masonry layout | Diseño masonry | "masonry" se usa sin traducir en desarrollo; alias "retícula en cascada". | borrador |
+| Masonry layout | Diseño masonry | "masonry" se usa sin traducir en desarrollo; alias "masonry" y "grid lanes". | borrador |
 | Split-screen layout | Diseño de pantalla dividida | Traducción directa. | borrador |
 | Infinite canvas | Lienzo infinito | Traducción directa. | borrador |
 | Card-based layout | Diseño de tarjetas | MDN es usa "tarjeta" y "tarjetas"; el nombre completo es mío. | con fuente (parcial) |
 | Broken grid layout | Retícula rota | Sigue "grid = retícula" de la sección 2. | borrador |
 | Custom cursor | Cursor personalizado | Traducción directa. | borrador |
 | View transitions | Transiciones de vista | Traducción directa del nombre de la API. | borrador |
-| Magnetic button | Botón magnético | Traducción directa. | borrador |
+| Magnetic button | Botón magnético | Traducción directa. Sin alias en español (decisión de Sergio, 2026-12-23). | borrador |
 | Smooth scroll | Scroll suave | "scroll" sin traducir (sección 2). | borrador |
 | Parallax scrolling | Efecto parallax | Decisión de Sergio (respuesta 6); Thepower e IONOS. | decisión |
 | Frutiger Aero | Frutiger Aero | Nombre propio; es.wikipedia. | con fuente |
@@ -132,7 +132,7 @@ Escritos el 2026-11-05. Todos son **borrador** salvo donde se indica fuente. Uso
 | Glitch effect | Efecto glitch | Igual que "efecto parallax". | borrador |
 | Kinetic typography | Tipografía cinética | Traducción directa. | borrador |
 | Particle effects | Efecto de partículas | Traducción directa. | borrador |
-| Duotone | Duotono | Alias "bitono" (propuesta del censo). | borrador |
+| Duotone | Duotono | Alias "duotone". | borrador |
 | Dithering | Dithering | "tramado" choca con la trama de semitonos (sección 2); queda como alias. Aprobado por Sergio el 2026-11-05. | decisión |
 
 ### Nombres iguales al inglés (15)
