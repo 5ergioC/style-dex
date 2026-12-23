@@ -199,7 +199,8 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
   };
   const onUp = () => delete layer.dataset.pressed;
 
-  const onScroll = () => {
+  /** After a scroll or a click the element under a resting pointer may have changed. */
+  const recheckZone = () => {
     if (!visible) return;
     hitTest = true;
     moved = true;
@@ -217,7 +218,8 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
   host.addEventListener("pointerleave", onLeave);
   host.addEventListener("pointerdown", onDown);
   window.addEventListener("pointerup", onUp);
-  window.addEventListener("scroll", onScroll, { passive: true });
+  host.addEventListener("click", recheckZone);
+  window.addEventListener("scroll", recheckZone, { passive: true });
   document.addEventListener("visibilitychange", onVisibility);
 
   return () => {
@@ -229,7 +231,8 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
     host.removeEventListener("pointerleave", onLeave);
     host.removeEventListener("pointerdown", onDown);
     window.removeEventListener("pointerup", onUp);
-    window.removeEventListener("scroll", onScroll);
+    host.removeEventListener("click", recheckZone);
+    window.removeEventListener("scroll", recheckZone);
     document.removeEventListener("visibilitychange", onVisibility);
   };
 }

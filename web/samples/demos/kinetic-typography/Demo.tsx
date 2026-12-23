@@ -11,10 +11,8 @@ type KineticCopy = DemoProps["copy"]["kineticType"];
 
 /** Each scattered word lands over this share of the scroll, starting at its own point (`--at`). */
 const LAND_SPAN = 0.45;
-/** The words start landing this share of a screen before the section pins, so the pin never opens on a still frame. */
-const LEAD_IN = 0.35;
-/** Every word is in place at this share of the pinned scroll; the rest holds the finished line for reading. */
-const SETTLED_AT = 0.55;
+/** The meter fills at this share of the pinned scroll, about one screen of it; the rest holds the finished line for reading. */
+const SETTLED_AT = 0.8;
 
 /**
  * Kinetic typography, full screen, sharing letters, swell and marquees with the boxed sample
@@ -93,7 +91,7 @@ export function KineticTypeDemo({ name, copy }: DemoProps) {
     };
   }, [applyFocus]);
 
-  // Assemble: progress from just before the pin until the line is settled, 0 to 1, as --p. Without JS or under reduced motion --p is unset,
+  // Assemble: progress from the moment the section fills the screen until the line is settled, 0 to 1, as --p. Without JS or under reduced motion --p is unset,
   // which the CSS reads as 1: every word in place.
   useEffect(() => {
     const node = assemble.current;
@@ -108,8 +106,7 @@ export function KineticTypeDemo({ name, copy }: DemoProps) {
       }
       const box = node.getBoundingClientRect();
       const travel = Math.max(box.height - window.innerHeight, 1);
-      const lead = window.innerHeight * LEAD_IN;
-      const progress = Math.min(Math.max((lead - box.top) / (lead + travel * SETTLED_AT), 0), 1);
+      const progress = Math.min(Math.max(-box.top / (travel * SETTLED_AT), 0), 1);
       node.style.setProperty("--p", progress.toFixed(4));
     };
     const onScroll = () => {

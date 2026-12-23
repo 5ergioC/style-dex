@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import { useCallback, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { CursorLayer, CursorStill, DEFAULT_EASE, useCustomCursor } from "../../custom-cursor/cursor";
@@ -9,6 +10,8 @@ import css from "./demo.module.css";
 type CursorCopy = DemoProps["copy"]["customCursor"];
 
 const STRIP_ITEMS = 8;
+const PICTURES = ["sun", "lines", "rings"] as const;
+type Picture = (typeof PICTURES)[number];
 /** Arrow-key step for the spotlight and the reveal, in percent of the zone (Shift moves further). */
 const KEY_STEP = 6;
 const KEY_STEP_BIG = 18;
@@ -18,7 +21,7 @@ const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
 /**
  * Custom cursor, full screen: a playground of zones where the same drawn cursor as the boxed sample
  * (samples/custom-cursor/cursor.tsx) changes its job: a headline it reveals, a label ring over pictures
- * and over a draggable strip, a trail of fading dots, a spotlight that shows an inverted layer through a
+ * that a click enlarges and over a draggable strip, a trail of fading dots, a spotlight that shows an inverted layer through a
  * mask, and a magnetic button. Below, a live easing slider and a blend-mode switch explain how it works.
  * The native cursor is hidden only inside zones and only on fine pointers; on touch screens and under
  * reduced motion every zone shows a still picture of its state, and the cursor never runs.
@@ -33,6 +36,9 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
   const strip = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; scroll: number } | null>(null);
 
+  const pictures = useRef<Partial<Record<Picture, HTMLButtonElement | null>>>({});
+
+  const [enlarged, setEnlarged] = useState<Picture | null>(null);
   const [ease, setEase] = useState(DEFAULT_EASE);
   const [magnet, setMagnet] = useState(true);
   const [blend, setBlend] = useState<"difference" | "normal">("difference");
@@ -57,6 +63,15 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
     zone.dataset.ky = String(y);
     zone.style.setProperty("--cx", `${x}%`);
     zone.style.setProperty("--cy", `${y}%`);
+  };
+
+  const pictureNames: Record<Picture, string> = { sun: t.viewSun, lines: t.viewLines, rings: t.viewRings };
+  /** Closes the enlarged picture and gives focus back to the one it came from. */
+  const closePicture = () => {
+    if (!enlarged) return;
+    // The gallery is inert until React commits, and an inert button cannot take focus.
+    flushSync(() => setEnlarged(null));
+    pictures.current[enlarged]?.focus({ preventScroll: true });
   };
 
   // The strip scrolls natively (touch, trackpad, keyboard); a mouse can also drag it.
@@ -114,11 +129,36 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
           </li>
 
           <li className={`${css.zone} ${css.view}`} data-cursor="label" data-cursor-label={t.viewLabel}>
-            <div className={css.gallery} aria-hidden="true">
-              <span className={css.tile} data-art="sun" />
-              <span className={css.tile} data-art="lines" />
-              <span className={css.tile} data-art="rings" />
+            <div className={css.gallery} inert={enlarged !== null}>
+              {PICTURES.map((picture) => (
+                <button
+                  key={picture}
+                  ref={(node) => {
+                    pictures.current[picture] = node;
+                  }}
+                  type="button"
+                  className={css.tile}
+                  data-art={picture}
+                  aria-label={`${t.viewLabel}: ${pictureNames[picture]}`}
+                  onClick={() => setEnlarged(picture)}
+                />
+              ))}
             </div>
+            {enlarged ? (
+              <button
+                type="button"
+                autoFocus
+                className={`${css.tile} ${css.enlarged}`}
+                data-art={enlarged}
+                data-cursor="label"
+                data-cursor-label={t.viewClose}
+                aria-label={`${t.viewClose}: ${pictureNames[enlarged]}`}
+                onClick={closePicture}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape") closePicture();
+                }}
+              />
+            ) : null}
             <CursorStill label={t.viewLabel} dots={0} className={css.zoneStill} />
             {caption("02", t.viewName, t.viewTip)}
           </li>
