@@ -1,0 +1,214 @@
+{
+  "slug": "terminal-ui",
+  "name": {
+    "en": "Terminal UI",
+    "es": "Interfaz de terminal"
+  },
+  "aliases": {
+    "en": [
+      "Technical Mono",
+      "code brutalism"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "monospace",
+    "command-line",
+    "developer",
+    "retro-computing",
+    "text-first",
+    "crt"
+  ],
+  "moods": [
+    "technical",
+    "serious",
+    "raw",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "Web interfaces that borrow the look of a text terminal: one monospaced face for everything, prompts, numbered lines and flat, high-contrast color. Scan lines, glow and a curved CRT screen are optional extras, not part of the base style.",
+    "es": "Interfaces web que toman el aspecto de una terminal de texto: una sola letra monoespaciada para todo, prompts, líneas numeradas y color plano de alto contraste. Las líneas de barrido, el brillo y la pantalla CRT curva son añadidos opcionales, no parte del estilo base."
+  },
+  "traits": {
+    "en": [
+      "Monospaced type for headings, body and controls",
+      "Prompts, cursors, numbered lines or numbered menus",
+      "Text-first layout aligned to a character grid",
+      "Flat black or near-white ground with strong contrast",
+      "Optional CRT effect: scan lines, phosphor glow, curvature"
+    ],
+    "es": [
+      "Letra monoespaciada en titulares, texto y controles",
+      "Prompts, cursores, líneas o menús numerados",
+      "Composición basada en texto, alineada a una cuadrícula de caracteres",
+      "Fondo plano negro o casi blanco con contraste fuerte",
+      "Efecto CRT opcional: líneas de barrido, brillo de fósforo, curvatura"
+    ]
+  },
+  "origin": {
+    "era": "2010s-2020s web use of an older computing look",
+    "notes": {
+      "en": "Ioana Adriana Teleanu (2025) names the look 'Technical Mono' or 'code brutalism' and ties it to terminal windows. It is a trend article: no source opened here dates the style on the web, and our period is an estimate. Oskar Wickström's The Monospace Web links the taste for monospace to nostalgia and years in terminals, without naming a style.",
+      "es": "Ioana Adriana Teleanu (2025) llama a este aspecto 'Technical Mono' o 'code brutalism' y lo relaciona con las ventanas de terminal. Es un artículo de tendencias: ninguna fuente abierta aquí fecha el estilo en la web, y el periodo es una estimación nuestra. The Monospace Web, de Oskar Wickström, une el gusto por la monoespaciada con la nostalgia y los años en terminales, sin nombrar un estilo."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Developer tools, APIs and command-line products",
+      "Technical documentation and changelogs",
+      "Personal sites of people who write code"
+    ],
+    "es": [
+      "Herramientas para desarrolladores, API y productos de línea de comandos",
+      "Documentación técnica y registros de cambios",
+      "Sitios personales de quienes programan"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Audiences who may think they must type commands",
+      "Image-led or emotional products",
+      "Very long articles in monospace"
+    ],
+    "es": [
+      "Público que pueda creer que debe escribir comandos",
+      "Productos basados en imagen o emoción",
+      "Artículos muy largos en monoespaciada"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Black with white and one or two grays, or the reverse on a light theme. Green or amber on black gives the phosphor version.",
+      "es": "Negro con blanco y uno o dos grises, o al revés en tema claro. Verde o ámbar sobre negro da la versión de fósforo."
+    },
+    "swatches": [
+      "#000000",
+      "#ffffff",
+      "#8a8a8a",
+      "#33ff66",
+      "#ffb000"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "One monospaced family in one or two weights. Build hierarchy with spacing, symbols and brightness, not with size.",
+      "es": "Una familia monoespaciada en uno o dos pesos. Crea la jerarquía con espacio, símbolos y brillo, no con el tamaño."
+    }
+  },
+  "motion": {
+    "en": "A blinking cursor or a short typing effect. Show the full text at once under prefers-reduced-motion, and keep scan lines still.",
+    "es": "Un cursor que parpadea o un efecto breve de escritura. Muestra todo el texto de una vez con prefers-reduced-motion y deja quietas las líneas de barrido."
+  },
+  "tokens": {
+    "--term-bg": "#000000",
+    "--term-ink": "#ffffff",
+    "--term-dim": "#8a8a8a",
+    "--term-accent": "#33ff66",
+    "--term-font": "ui-monospace, \"JetBrains Mono\", Menlo, Consolas, monospace"
+  },
+  "css_hints": [
+    "body { font: 16px/1.5 var(--term-font); max-width: 80ch; }",
+    "ol.lines { counter-reset: n; } ol.lines li::before { counter-increment: n; content: counter(n); color: var(--term-dim); }",
+    ".cursor { animation: blink 1.1s steps(1) infinite; } @media (prefers-reduced-motion: reduce) { .cursor { animation: none; } }",
+    "Optional CRT layer: repeating-linear-gradient(rgb(0 0 0 / 0.25) 0 1px, transparent 1px 3px) with pointer-events: none"
+  ],
+  "checklist": {
+    "en": [
+      "One monospaced family is used everywhere",
+      "Links and buttons work with a mouse, not only as commands",
+      "Gray text still passes contrast on black",
+      "The page still reads well with the CRT layer off"
+    ],
+    "es": [
+      "Se usa una sola familia monoespaciada en todo",
+      "Los enlaces y botones funcionan con el ratón, no solo como comandos",
+      "El texto gris sigue cumpliendo el contraste sobre negro",
+      "La página se lee bien con la capa CRT apagada"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS only. A CRT curve needs an SVG filter or a shader and is rarely worth its cost.",
+      "es": "Solo CSS. La curvatura CRT necesita un filtro SVG o un shader y rara vez compensa su coste."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "aa",
+    "notes": {
+      "en": "Can be very accessible when contrast is kept. Glow, scan lines and dim gray text are the usual failures.",
+      "es": "Puede ser muy accesible si se cuida el contraste. Los fallos habituales son el brillo, las líneas de barrido y el texto gris apagado."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a terminal: black background, one monospaced font for everything, white text with gray for secondary lines, numbered lines in the hero, a prompt with a still or slowly blinking cursor and links written as commands but clickable. Align everything to a character grid, use no images and no rounded corners. Leave scan lines and glow off unless asked.",
+    "es": "Rediseña esta página como una terminal: fondo negro, una sola fuente monoespaciada para todo, texto blanco con gris para las líneas secundarias, líneas numeradas en el hero, un prompt con el cursor quieto o con parpadeo lento y enlaces escritos como comandos, pero en los que se pueda hacer clic. Alinea todo a una cuadrícula de caracteres, sin imágenes ni esquinas redondeadas. Deja apagados el barrido y el brillo salvo que se pidan."
+  },
+  "examples": [
+    {
+      "title": "terminal.shop",
+      "url": "https://www.terminal.shop/",
+      "type": "site",
+      "note": {
+        "en": "Coffee shop that also sells over SSH. Black page, monospaced type, numbered lines and the command 'ssh terminal.shop' as the main call to action.",
+        "es": "Tienda de café que también vende por SSH. Página negra, letra monoespaciada, líneas numeradas y el comando 'ssh terminal.shop' como llamada principal."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "OpenCode",
+      "url": "https://opencode.ai/",
+      "type": "site",
+      "note": {
+        "en": "Site of a coding agent. Monospaced headings, a menu numbered [1] to [7] and pictures of a terminal, on a light theme and with some sans-serif text. A softer version of the look; the reading is ours.",
+        "es": "Sitio de un agente de programación. Titulares monoespaciados, un menú numerado del [1] al [7] e imágenes de una terminal, en tema claro y con algo de texto en sans. Una versión más suave del aspecto; la lectura es nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "ascii-rendering",
+    "brutalism",
+    "pixel-art-ui",
+    "cyberpunk-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Aesthetics in the AI era: Visual + web design trends for 2026 (Ioana Adriana Teleanu, Medium, 2025-11-20)",
+      "url": "https://medium.com/design-bootcamp/aesthetics-in-the-ai-era-visual-web-design-trends-for-2026-5a0f75a10e98",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "The Monospace Web (Oskar Wickström)",
+      "url": "https://owickstrom.github.io/the-monospace-web",
+      "type": "other",
+      "license": "MIT",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Swordfish90/cool-retro-term (GitHub)",
+      "url": "https://github.com/Swordfish90/cool-retro-term",
+      "type": "repo",
+      "accessed_at": "2026-11-04",
+      "note": {
+        "en": "Desktop terminal that imitates old cathode displays; reference for the optional CRT effect only.",
+        "es": "Terminal de escritorio que imita las pantallas de tubo antiguas; referencia solo para el efecto CRT opcional."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

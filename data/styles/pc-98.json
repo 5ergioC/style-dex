@@ -1,0 +1,229 @@
+{
+  "slug": "pc-98",
+  "name": {
+    "en": "PC-98",
+    "es": "PC-98"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "pixel-art",
+    "japan",
+    "anime",
+    "dithering",
+    "visual-novel",
+    "1980s",
+    "1990s",
+    "retro-computing"
+  ],
+  "moods": [
+    "nostalgic",
+    "dreamy",
+    "technical"
+  ],
+  "summary": {
+    "en": "Pixel art in the manner of games for the Japanese NEC PC-9800 computers: hand-placed dithering, a short palette, anime portraits, framed dialogue boxes and night cities. Current sites use it as a homage.",
+    "es": "Pixel art al estilo de los juegos para los ordenadores japoneses NEC PC-9800: tramado colocado a mano, paleta corta, retratos anime, cajas de diálogo con marco y ciudades de noche. Los sitios actuales lo usan como homenaje."
+  },
+  "traits": {
+    "en": [
+      "Dithered gradients made from visible pixel patterns",
+      "A short palette, often navy, magenta and cyan",
+      "Anime character portraits beside text",
+      "Framed dialogue boxes, as in a visual novel",
+      "Night skylines with small lit windows"
+    ],
+    "es": [
+      "Degradados tramados con patrones de píxeles visibles",
+      "Una paleta corta, a menudo azul marino, magenta y cian",
+      "Retratos de personajes anime junto al texto",
+      "Cajas de diálogo con marco, como en una novela visual",
+      "Horizontes nocturnos con ventanitas encendidas"
+    ]
+  },
+  "origin": {
+    "era": "PC-9800 series games, 1980s and 1990s",
+    "place": "Japan",
+    "notes": {
+      "en": "NEC announced the PC-9801, the first machine in the series, in October 1982 (IPSJ Computer Museum). Strange Comforts says the art style is known, 'shorthand, as PC-98' and describes hand-made gradients drawn pixel by pixel. The machines chose their colors from 4,096; the limit of 16 on screen comes from a catalog and a reader comment, not from a primary source. The example sites are recent and were not made in the period.",
+      "es": "NEC anunció el PC-9801, la primera máquina de la serie, en octubre de 1982 (IPSJ Computer Museum). Strange Comforts dice que el estilo se conoce, abreviado, como 'PC-98' y describe degradados hechos a mano, píxel a píxel. Las máquinas elegían sus colores entre 4.096; el límite de 16 en pantalla sale de un catálogo y del comentario de un lector, no de una fuente primaria. Los sitios de ejemplo son recientes, no de la época."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Indie games, visual novels and streamers",
+      "Cyberpunk or city-at-night stories",
+      "Fan pages and music with a retro Japanese tone"
+    ],
+    "es": [
+      "Juegos independientes, novelas visuales y streamers",
+      "Historias cyberpunk o de ciudad nocturna",
+      "Páginas de fans y música con tono retro japonés"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Photo-led or luxury products",
+      "Long text set in pixel fonts",
+      "Copying art from the original games, many of them adult titles"
+    ],
+    "es": [
+      "Productos basados en fotografía o de lujo",
+      "Textos largos en fuentes de píxel",
+      "Copiar arte de los juegos originales, muchos de ellos para adultos"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Start from near-black navy and add a few saturated colors: magenta, cyan, a warm window yellow. Mix tones with dithering, not with smooth gradients.",
+      "es": "Parte de un azul marino casi negro y añade pocos colores saturados: magenta, cian, un amarillo cálido de ventana. Mezcla los tonos con tramado, no con degradados suaves."
+    },
+    "swatches": [
+      "#0a0a1f",
+      "#1f3a8a",
+      "#ff2e63",
+      "#3fe0d0",
+      "#ffe08a"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "A pixel font for titles, names and menus. Use a clean monospace or sans for paragraphs.",
+      "es": "Una fuente de píxel para títulos, nombres y menús. Usa una monoespaciada o sans limpia para los párrafos."
+    }
+  },
+  "motion": {
+    "en": "Text that types into the dialogue box, blinking cursors and light rain. Show all text at once under prefers-reduced-motion.",
+    "es": "Texto que se escribe en la caja de diálogo, cursores que parpadean y lluvia ligera. Muestra todo el texto de una vez con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--pc98-bg": "#0a0a1f",
+    "--pc98-blue": "#1f3a8a",
+    "--pc98-pink": "#ff2e63",
+    "--pc98-cyan": "#3fe0d0",
+    "--pc98-ink": "#f4f4ff"
+  },
+  "css_hints": [
+    "img, canvas { image-rendering: pixelated; }",
+    "Checker dither: repeating-conic-gradient(var(--pc98-blue) 0 25%, var(--pc98-bg) 0 50%) 0 0 / 4px 4px",
+    ".dialogue { border: 2px solid var(--pc98-cyan); outline: 2px solid var(--pc98-bg); background: #0a0a1f; }",
+    "Scale pixel art only by whole numbers"
+  ],
+  "checklist": {
+    "en": [
+      "Pixel art scales by whole numbers and stays sharp",
+      "Dithering is visible, with no smooth gradients",
+      "Paragraphs are not set in a tiny pixel font",
+      "All character art is original or licensed"
+    ],
+    "es": [
+      "El pixel art se escala en números enteros y queda nítido",
+      "El tramado se ve y no hay degradados suaves",
+      "Los párrafos no van en una fuente de píxel diminuta",
+      "Todo el arte de personajes es original o tiene licencia"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain CSS handles frames and dithering. Portraits and cityscapes need original pixel art.",
+      "es": "El CSS básico resuelve marcos y tramado. Los retratos y las ciudades necesitan pixel art original."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Pixel fonts and dithered backgrounds lower legibility at small sizes.",
+      "es": "Las fuentes de píxel y los fondos tramados reducen la legibilidad en tamaños pequeños."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page like a PC-98 visual novel: near-black navy background, a dithered pixel-art city at night in the hero, a framed dialogue box with an original anime-style portrait, magenta and cyan accents and a pixel font for titles and menus. Use visible checker dithering instead of smooth gradients, scale pixel art by whole numbers and set paragraphs in a readable monospace.",
+    "es": "Rediseña esta página como una novela visual de PC-98: fondo azul marino casi negro, una ciudad nocturna en pixel art tramado en el hero, una caja de diálogo con marco y un retrato original de estilo anime, acentos magenta y cian y una fuente de píxel para títulos y menús. Usa tramado de damero visible en lugar de degradados suaves, escala el pixel art en números enteros y pon los párrafos en una monoespaciada legible."
+  },
+  "examples": [
+    {
+      "title": "VA-11 HALL-A",
+      "url": "https://waifubartending.com/",
+      "type": "site",
+      "note": {
+        "en": "Official site of the game. A dithered pixel skyline at night, an anime character and a neon logo. The site says its graphics are inspired by Japanese PC-98 adventure games.",
+        "es": "Sitio oficial del juego. Horizonte nocturno en píxel con tramado, un personaje anime y un logotipo de neón. El sitio dice que sus gráficos se inspiran en juegos de aventura japoneses de PC-98."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "JessCeeLee",
+      "url": "https://jessceelee.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Personal site tagged pc98 on Neocities. Dithered night city, katakana under the logo and cyan bars with scrolling text.",
+        "es": "Sitio personal con la etiqueta pc98 en Neocities. Ciudad nocturna tramada, katakana bajo el logotipo y barras cian con texto que se desplaza."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Cyberpunk Fish (karasevuy)",
+      "url": "https://karasevuy.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Personal site close to VA-11 HALL-A: a pixel portrait beside a dialogue line, dark blue panels, and switches for scan lines, rain and rain sound, which were off when we opened it. The PC-98 reading is ours.",
+        "es": "Sitio personal cercano a VA-11 HALL-A: un retrato en píxel junto a una línea de diálogo, paneles azul oscuro e interruptores de líneas de barrido, lluvia y sonido de lluvia, apagados al abrirlo. Leerlo como PC-98 es cosa nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "pixel-art-ui",
+    "dithering",
+    "cyberpunk-ui",
+    "retro-windows-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "The strange world of Japan's PC-98 computer (Biz, Strange Comforts, 2021-11-25)",
+      "url": "https://strangecomforts.com/the-strange-world-of-japans-pc-98-computer/",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "The article also describes adult and violent games of the period.",
+        "es": "El artículo también describe juegos para adultos y violentos de la época."
+      }
+    },
+    {
+      "title": "PC-9801 (IPSJ Computer Museum)",
+      "url": "https://museum.ipsj.or.jp/en/computer/personal/0011.html",
+      "type": "museum",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "The Strange World Of Japan's PC-98 Computer Ecosystem (Maya Posch, Hackaday, 2023-12-26)",
+      "url": "https://hackaday.com/2023/12/26/the-strange-world-of-japans-pc-98-computer-ecosystem/",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "VA-11 HALL-A Designer On How Japanese Cyberpunk Influenced The Game (Siliconera)",
+      "url": "https://www.siliconera.com/va-11-hall-designer-japanese-cyberpunk-influenced-game/",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

@@ -1,0 +1,225 @@
+{
+  "slug": "lain-web",
+  "name": {
+    "en": "Lain web",
+    "es": "Web Lain"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "anime",
+    "serial-experiments-lain",
+    "scanlines",
+    "glitch",
+    "neocities",
+    "breakcore",
+    "lainpilled",
+    "dark"
+  ],
+  "moods": [
+    "raw",
+    "technical",
+    "nostalgic",
+    "serious"
+  ],
+  "summary": {
+    "en": "Dark, noisy personal pages built around the 1998 anime Serial Experiments Lain and its virtual world, the Wired: scan lines, split color, overlapping old windows and very small text. 'Lain web' is StyleDex's own name, because no source found names this look as a web style.",
+    "es": "Páginas personales oscuras y ruidosas en torno al anime de 1998 Serial Experiments Lain y su mundo virtual, the Wired: líneas de barrido, color separado, ventanas antiguas superpuestas y texto muy pequeño. 'Lain web' es un nombre propio de StyleDex, porque ninguna fuente encontrada nombra este aspecto como estilo web."
+  },
+  "traits": {
+    "en": [
+      "Black pages with horizontal scan lines",
+      "Anime stills with RGB split or washed color",
+      "Overlapping old-style windows, some without a purpose",
+      "Tiny, widely spaced or boot-screen text",
+      "Slogans about being connected, wired or alone"
+    ],
+    "es": [
+      "Páginas negras con líneas de barrido horizontales",
+      "Fotogramas de anime con separación RGB o color lavado",
+      "Ventanas de estilo antiguo superpuestas, algunas sin función",
+      "Texto diminuto, muy espaciado o de arranque de sistema",
+      "Lemas sobre estar conectado, cableado o solo"
+    ]
+  },
+  "origin": {
+    "era": "Contemporary fan sites; the series is from 1998",
+    "place": "Neocities and other personal sites",
+    "notes": {
+      "en": "The name is ours. The closest documented term is 'lainpilled': Dazed (2022) uses it for TikTok videos and memes about the series, not for websites, so we list it as related and not as a synonym. Breakcore is the associated music scene: Bandcamp Daily (2022) describes covers that combine breaks with Lain fan art, and reports that some see this as diluting the term. We found no date for the start of the look.",
+      "es": "El nombre es nuestro. El término documentado más cercano es 'lainpilled': Dazed (2022) lo usa para vídeos de TikTok y memes sobre la serie, no para sitios web, así que lo damos como relacionado y no como sinónimo. El breakcore es la escena musical asociada: Bandcamp Daily (2022) describe portadas que unen breaks con dibujos de fans de Lain y cuenta que hay quien ve en ello una dilución del término. No encontramos fecha para el inicio de este aspecto."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Fan pages, net labels and breakcore releases",
+      "Personal sites with a lonely, late-night tone",
+      "Fiction set inside a network"
+    ],
+    "es": [
+      "Páginas de fans, sellos en línea y lanzamientos de breakcore",
+      "Sitios personales con tono solitario y nocturno",
+      "Ficción ambientada dentro de una red"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Services people depend on",
+      "Text that must be read quickly",
+      "Commercial work that needs rights to the anime images"
+    ],
+    "es": [
+      "Servicios de los que depende la gente",
+      "Textos que deban leerse rápido",
+      "Trabajos comerciales que necesiten derechos sobre las imágenes del anime"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Black first. Add faded red and blue stripes, a cold monitor cyan or violet, and dim beige or pink text raised to readable contrast.",
+      "es": "Primero negro. Añade franjas rojas y azules apagadas, un cian o violeta frío de monitor y texto beige o rosa tenue, subido hasta un contraste legible."
+    },
+    "swatches": [
+      "#000000",
+      "#59cfff",
+      "#7a2f4a",
+      "#2c2f6b",
+      "#d9c7a3"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Small serif or pixel type with wide tracking for titles and menus. Set real reading text larger, in a plain monospace.",
+      "es": "Serif pequeña o letra de píxel muy espaciada para títulos y menús. Pon el texto de lectura más grande, en una monoespaciada sencilla."
+    }
+  },
+  "motion": {
+    "en": "Slow scan-line drift and an occasional one-frame color split. No strobing, and everything still under prefers-reduced-motion.",
+    "es": "Deriva lenta de las líneas de barrido y alguna separación de color de un solo fotograma. Sin estrobo y todo quieto con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--wired-bg": "#000000",
+    "--wired-ink": "#d9c7a3",
+    "--wired-cyan": "#59cfff",
+    "--wired-red": "#7a2f4a",
+    "--wired-blue": "#2c2f6b"
+  },
+  "css_hints": [
+    "body { background: repeating-linear-gradient(#2c2f6b 0 2px, #000 2px 4px, #7a2f4a 4px 6px, #000 6px 8px); }",
+    ".split { text-shadow: -2px 0 #ff2050, 2px 0 #20d0ff; }",
+    ".window { position: absolute; border: 2px outset #bdbdbd; background: #000; } with one main window kept in normal flow",
+    "Put stripes around the reading panel, never behind the text"
+  ],
+  "checklist": {
+    "en": [
+      "One solid black panel holds the reading text",
+      "Decorative windows are not needed to navigate",
+      "No flicker faster than three times per second",
+      "No frames from the series without permission"
+    ],
+    "es": [
+      "Un panel negro sólido contiene el texto de lectura",
+      "No hacen falta las ventanas decorativas para navegar",
+      "Ningún parpadeo más rápido que tres veces por segundo",
+      "Ningún fotograma de la serie sin permiso"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS stripes, text-shadow and positioned windows cover it. Use original art: the series is copyrighted.",
+      "es": "Bastan franjas CSS, text-shadow y ventanas con posición absoluta. Usa arte original: la serie tiene derechos de autor."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Fine stripes, tiny dim text and overlapping windows are hard for many people. The examples seen do not solve this.",
+      "es": "Las franjas finas, el texto diminuto y apagado y las ventanas superpuestas son difíciles para muchas personas. Los ejemplos vistos no lo resuelven."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in StyleDex's 'Lain web' look: black background with fine dim red and blue scan lines around a solid black reading panel, a few overlapping gray windows with title bars, an original anime-style portrait lit by a monitor with a slight RGB split, wide-tracked small titles and a boot-text intro. Keep reading text at 16px or more with strong contrast. No strobing, no autoplaying sound and no images from the anime.",
+    "es": "Rediseña esta página con el aspecto que StyleDex llama 'Lain web': fondo negro con finas líneas de barrido rojas y azules apagadas alrededor de un panel de lectura negro sólido, unas cuantas ventanas grises superpuestas con barra de título, un retrato original de estilo anime iluminado por un monitor con leve separación RGB, títulos pequeños muy espaciados y una entrada con texto de arranque. Deja el texto de lectura a 16px o más con buen contraste. Sin estrobo, sin sonido automático y sin imágenes del anime."
+  },
+  "examples": [
+    {
+      "title": "A.HERETIC'S.WIRED",
+      "url": "https://a-heretics-wired.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Personal site and the clearest case: overlapping retro windows, scan lines over everything, washed anime images and a music player bar. The player may start sound. The style label is ours.",
+        "es": "Sitio personal y el caso más claro: ventanas retro superpuestas, líneas de barrido sobre todo, imágenes de anime lavadas y una barra de reproductor de música. El reproductor puede iniciar sonido. La etiqueta del estilo es nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Wired Sound for Wired People (fauux)",
+      "url": "https://fauux.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Fan site for the series, cited by Dazed as visited over 35 million times. Red and blue scan-line stripes around a black panel, tiny spaced text and a music track list. The fine stripes can be uncomfortable to look at.",
+        "es": "Sitio de fans de la serie; Dazed lo cita y dice que suma más de 35 millones de visitas. Franjas de barrido rojas y azules alrededor de un panel negro, texto diminuto y espaciado y una lista de pistas de música. Las franjas finas pueden molestar a la vista."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Into The Wired",
+      "url": "https://intothewired.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Fan site for the series, marked as under construction. Large anime background with RGB split, pixel type and a plain side menu.",
+        "es": "Sitio de fans de la serie, marcado como en construcción. Fondo anime grande con separación RGB, letra de píxel y un menú lateral sencillo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "glitch-effect",
+    "cybercore",
+    "cyberpunk-ui",
+    "retro-windows-ui",
+    "web-1-0-geocities",
+    "terminal-ui",
+    "pc-98"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Are you lainpilled? How Serial Experiments Lain took over the memescape (Günseli Yalcinkaya, Dazed, 2022-11-24)",
+      "url": "https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "Source for 'lainpilled', about memes and videos. It does not name a web style.",
+        "es": "Fuente de 'lainpilled', sobre memes y vídeos. No nombra un estilo web."
+      }
+    },
+    {
+      "title": "Demystifying the Internet's Breakcore Revival (James Gui, Bandcamp Daily, 2022-04-20)",
+      "url": "https://daily.bandcamp.com/lists/breakcore-revival-list",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "About breakcore as a music genre.",
+        "es": "Sobre el breakcore como género musical."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The name of the style is StyleDex's own. The Spanish text is a draft."
+  },
+  "status": "draft"
+}
