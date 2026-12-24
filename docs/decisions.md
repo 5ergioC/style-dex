@@ -49,3 +49,11 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - 15 styles have live samples (the seeded ones). The 15 added by research show the neutral template with a "no live sample yet" note. Writing them is the next job for the web chat.
 - Schema: added optional `moods` (controlled vocabulary `MOODS`) for the picker. `origin.year_start` already exists and is filled for 14 of 30 styles; research fills the rest.
 - Sergio still has to review English and Spanish before any style becomes `verified`.
+
+### 2026-12-23: finish plan closed and merged
+- `finish` merged into `main` through PR #1 (commit `43eacba`). This entry replaces the counts and pending items in the 2026-11-04 entry, which stays as history.
+- 67 styles, all `verified`: Sergio approved each one by name between 2026-12-18 and 2026-12-23, in English and Spanish. All 67 have a live sample and an emblem; 11 have a full-screen demo.
+- The finish chat is closed and its temporary permissions in `CLAUDE.md` are removed.
+- Sergio accepted 13 styles knowing that none of their examples is a production site. The list is in `docs/review/final-report.md`, "Verified with weak examples".
+- Not verified yet: Safari, Firefox, real phones, screen readers, contrast on the reworked samples, and some of the long sentences in the demos.
+- The `research`, `web` and `review` branches are behind `main`. Each chat merges `main` into its own branch before working again.
