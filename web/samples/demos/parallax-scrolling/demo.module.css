@@ -1,0 +1,218 @@
+/* Parallax full-screen demo. Palette follows the parallax sample (dusk peach to deep plum). */
+.demo {
+  --p: 0;
+  color: #2a1b36;
+  background: #2a1b36;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+/* Tall section; its stage sticks for the whole height, so scrolling only moves the layers. */
+.scene {
+  position: relative;
+  height: 220vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#ffb784 0%, #ffd2a6 45%, #ffe9d2 75%);
+}
+
+/* Every moving layer rises by --speed screens over the scene. */
+.sun,
+.copy,
+.ridge {
+  transform: translate3d(0, calc(var(--p) * var(--speed) * -100vh), 0);
+  will-change: transform;
+}
+
+.sun {
+  position: absolute;
+  top: 18%;
+  left: 62%;
+  width: clamp(7rem, 16vw, 14rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff3df;
+  box-shadow: 0 0 80px 20px rgb(255 243 223 / 0.75);
+  z-index: 1;
+}
+
+.copy {
+  position: absolute;
+  z-index: 3;
+  top: 16%;
+  left: clamp(1.25rem, 7vw, 6rem);
+  max-width: 38rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.5rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+
+.lead {
+  margin: 1.25rem 0 0;
+  max-width: 30rem;
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  line-height: 1.5;
+}
+
+/* The hills take the top 40% of each SVG (62vh on screen); the rest is solid fill below the fold. */
+.ridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -93vh;
+  width: 100%;
+  height: 155vh;
+}
+
+/* The nearest ridge starts lower and climbs in, so the last screen is all foreground. */
+.ridge:last-of-type {
+  bottom: -123vh;
+  height: 175vh;
+}
+
+.cue {
+  position: absolute;
+  z-index: 10;
+  bottom: 1.5rem;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+  color: #fff3df;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: calc(1 - var(--p) * 6);
+}
+
+.planes {
+  position: relative;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 7vw, 6rem) clamp(5rem, 12vw, 10rem);
+  color: #fff3df;
+  overflow: hidden;
+}
+
+.planesIntro {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+}
+
+.planesIntro h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  letter-spacing: -0.03em;
+}
+
+.planesIntro p {
+  margin: 1rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: #e8cfe0;
+}
+
+.planeRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2.5rem);
+  margin-top: clamp(5rem, 12vw, 9rem);
+  min-height: 34rem;
+  align-items: center;
+}
+
+.planeSlot {
+  display: grid;
+}
+
+.plane {
+  display: grid;
+  place-items: end start;
+  aspect-ratio: 3 / 4;
+  padding: 1.25rem;
+  border-radius: 18px;
+  font-weight: 650;
+  will-change: transform;
+}
+
+.plane[data-depth="0"] {
+  background: linear-gradient(160deg, #c98aa0, #9c5f8c);
+  transform-origin: center;
+  scale: 0.82;
+  opacity: 0.85;
+}
+
+.plane[data-depth="1"] {
+  background: linear-gradient(160deg, #9c5f8c, #6d3f79);
+  scale: 0.92;
+}
+
+.plane[data-depth="2"] {
+  background: linear-gradient(160deg, #ffb784, #c98aa0);
+  color: #2a1b36;
+  box-shadow: 0 30px 60px rgb(0 0 0 / 0.35);
+}
+
+.end {
+  max-width: 34rem;
+  margin: clamp(3rem, 8vw, 6rem) 0 0;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
+}
+
+.reduced {
+  display: none;
+  margin-top: 1.5rem;
+  color: #e8cfe0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun,
+  .copy,
+  .ridge,
+  .plane {
+    transform: none !important;
+  }
+  .ridge:last-of-type {
+    bottom: -98vh;
+    height: 160vh;
+  }
+  .scene {
+    height: 100vh;
+    height: 100svh;
+  }
+  .reduced {
+    display: block;
+  }
+}
+
+@media (max-width: 40rem) {
+  .planeRow {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .plane {
+    aspect-ratio: 16 / 10;
+  }
+}

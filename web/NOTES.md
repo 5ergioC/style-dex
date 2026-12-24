@@ -28,16 +28,18 @@ npx serve out      # or any static server pointed at web/out
 
 | Path | What |
 |---|---|
-| `app/(site)/[locale]/` | Gallery, `styles/[slug]`, `compare`, `pick` |
+| `app/(site)/[locale]/` | Gallery, `styles/[slug]`, `styles/[slug]/demo`, `compare`, `pick`, `about` |
 | `app/styles.json`, `app/llms.txt`, `app/styles/[file]` | English machine-readable outputs (`/styles.json`, `/llms.txt`, `/styles/<slug>.md`) |
 | `app/(site)/[locale]/{llms.txt,styles.json,briefs/[file]}` | The same per language for every non-English locale: `/es/llms.txt`, `/es/styles.json` (one-language records, English fallback per field), `/es/briefs/<slug>.md` |
 | `lib/` | Data loading, i18n (Intl plurals, dates, lists, collation, `localize()` for string-or-`{en, es}` notes), derived fields, briefs, machine outputs |
 | `messages/<locale>.json` | UI strings. Add a language: new JSON file plus one line in `lib/i18n.ts`. Missing keys fall back to English |
 | `samples/Template.tsx` | The one shared sample (hero, card, button, type specimen, form field) |
 | `samples/<slug>/sample.module.css` | One per style. `.root` restyles the template; `.site` sets the same tokens on `<body>` for "try this style" |
-| `samples/registry.ts` | Maps slugs to samples; optional `Decor` component for what CSS cannot draw (`samples/decor.tsx`) |
-| `samples/Emblem.tsx`, `samples/emblems.module.css` | The flagship piece on gallery cards and picker results: one small composition per style, not the sample. Styles without one get a generic emblem from swatches and first trait |
-| `samples/interactive.tsx`, `samples/emblem-art.tsx` | Interactive decor for the interaction samples, and SVG emblem drawings (some reused as sample decor via `art()` in `decor.tsx`) |
+| `samples/registry.ts` | Maps slugs to samples; optional `Decor` component for what CSS cannot draw (`samples/<slug>/Decor.tsx`; the few shared ones are in `samples/decor.tsx` and `samples/interactive.tsx`) |
+| `samples/Emblem.tsx`, `samples/emblems.module.css` | The flagship piece on gallery cards and picker results: one small composition per style, not the sample. All 67 styles are listed in `RENDERED` and show a rendered mini page (below); a new style without one gets a generic emblem from its swatches and first trait |
+| `emblems/src/<slug>.html`, `scripts/render-emblems.mjs`, `public/emblems/<slug>.webp` | Rendered emblems: a 960x600 page written in the style, rendered by headless Chrome (DevTools Protocol, SwiftShader for WebGL pages via `emblems/src/gl.js`) to WebP. Run `node scripts/render-emblems.mjs [slug ...]` and then `npm run emblems:thumbs` by hand after editing a page, and commit the WebP files; the site build does not need Chrome. Images in `emblems/src/img/` are public domain or CC0, each credited in the entry's `sources` and in `ATTRIBUTION.md` |
+| `samples/demos/<slug>/Demo.tsx`, `samples/demos/registry.ts` | Full-screen demos at `/styles/<slug>/demo/`, for 11 styles whose effect needs a whole page |
+| `public/sample-img/` | Photos and artworks used inside samples; public domain or CC0, credited in `ATTRIBUTION.md` |
 | `public/` | Copies of `../brand` files: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `social-card.png`. Re-copy when the brand changes |
 | `components/Logo.tsx`, `lib/brand.ts` | The header logo: `brand/mark-themable.svg` inlined (read at build time) with `brand/skins.css`, sized by `--sx-size`. Icons, manifest and Open Graph metadata |
 | `AGENTS.md` | Written by `next dev` (Next.js agent rules); committed so the tree stays clean, as the file itself recommends |
@@ -52,7 +54,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
 
 ## Assumptions (please review)
 
-- **Moods** use the schema's `moods` when an entry records them. No entry does yet, so every style currently gets moods inferred by keyword from English traits and summary (`lib/derive.ts`), mapped to the schema vocabulary; the picker marks them "inferred".
+- **Moods** come from the schema's `moods`, recorded in all 67 entries. An entry without them gets moods inferred by keyword from its English traits and summary (`lib/derive.ts`), and the picker marks them "inferred".
 - **Era filter** buckets `origin.era` free text into decades ("2007-2012 iOS" becomes 2000s, "Y2K 2000s" becomes 2000s).
 - **Tech** is "CSS only" unless `tech.libraries` is non-empty. All 15 seeds are CSS only.
 - **CSS hints**: the seed split hints on commas (`rgba(255`, `255`, `0.15)`). The site rejoins fragments until parentheses balance, for display and briefs only. Data is untouched.
@@ -62,23 +64,25 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
 - **Samples** are interpretations of each entry's traits, palette, motion, tokens and css hints. All colors, gradients and the skeuomorphism noise texture are written here; nothing is copied from a site. Specific calls:
   - Neumorphism: the data lists the shadow colors reversed (dark top-left); the sample uses light top-left, which matches the "light source" trait.
   - Liquid glass is a web approximation (blur, saturate, layered highlights, morphing blob). It is not Apple's material.
-  - Glassmorphism and Vaporwave gradients were darkened from the listed swatches so white text keeps contrast.
+  - The Glassmorphism gradient was darkened from the listed swatches so white text keeps contrast. Vaporwave keeps pastels and sets dark violet text on them.
   - Brutalism and Neubrutalism use pure `#000`/`#fff` because the data asks for it.
   - Bento brand accent is a generic blue focus ring; the data gives no brand.
   - System font stacks only: no web fonts are loaded, so type is approximate (for example Futura falls back to Century Gothic or Trebuchet).
 - **Footer and about page**: the footer mark is a second inline copy without `<defs>` (`brandMark({ defs: false })`), so the page has one set of pattern and filter ids. "Contribute", "Licenses" and "Markdown per style" point to sections of the about page, which links CONTRIBUTING.md, ATTRIBUTION.md, LICENSE and an example brief. The about page counts entries and verified entries from the data at build time. GitHub links assume the repository is public; README.md still calls it private.
 - **Logo skins**: while a style is tried, the header mark takes its skin: neubrutalism, claymorphism, glassmorphism, halftone, pixel-art-ui (pixel), hand-drawn-ui (sketch) and minimalism-swiss (swiss); every other style uses the default neubrutalism skin. The map lives in `lib/skins.ts`, and the build fails if it names a slug that is not in `data/styles`. The link's accessible name is localized ("StyleDex, página de inicio"); the mark itself is aria-hidden. Skin changes cross-fade over 0.35s, and skins.css drops the transition under reduced motion. The mark's pattern and filter ids are fixed (skins.css refers to them), so only one inline mark per page.
 - **Open Graph image** URLs are absolute only with `NEXT_PUBLIC_SITE_URL` set (or on Vercel, where Next falls back to the production URL); a local build shows localhost.
-- **Batch 3** (ASCII rendering, cybercore, editorial layout, hand-drawn UI, quiet luxury, WebGL image distortion). ASCII: a `<pre>` redrawn about 24 times a second from a lit sphere and wave field, brighter under the pointer; the server renders frame 0, which is the fallback without script and under reduced motion; paused off-screen. WebGL image distortion: the `distort` shader ripples a picture drawn in the shader itself (no third-party photo) around the eased pointer, with a red/blue split; the CSS fallback is the same picture; reduced motion shows it without ripple. Hand-drawn: an SVG roughness filter on border pseudo-elements only, so text stays crisp, and annotation strokes that draw in; the look follows kits like Drawably (MIT), with no code taken from them.
+- **Batch 3** (ASCII rendering, cybercore, editorial layout, hand-drawn UI, quiet luxury, WebGL image distortion). ASCII: a `<pre>` redrawn about 24 times a second from a lit sphere and wave field, brighter under the pointer; the server renders frame 0, which is the fallback without script and under reduced motion; paused off-screen. WebGL image distortion: the `distort` shader ripples a CC0 flower photo around the eased pointer, with a red/blue split; the CSS fallback is the same photo; reduced motion shows it without ripple. Hand-drawn: an SVG roughness filter on border pseudo-elements only, so text stays crisp, and annotation strokes that draw in; the look follows kits like Drawably (MIT), with no code taken from them.
 - **Interaction samples** (custom cursor, magnetic button, smooth scroll, view transitions, parallax, scrollytelling, plus infinite-canvas pan and particles) live in `samples/interactive.tsx`. The native cursor is never hidden. Smooth scroll is scoped to the sample's own scroll box and passes the wheel to the page at either end, so it never traps the reader. Emblem fix on the way: `cqi` on an emblem itself resolved against the viewport, so emblem-level padding, gaps and patterned grounds now use `%` or `::before`.
-- **New samples** (art deco, Bauhaus, constructivism, De Stijl, op art, pop art, pointillism, halftone, risograph, ukiyo-e, grain, liquid metal, mesh gradient, scroll-driven animation, WebGL 3D scene) follow the same rules. Calls: op art is static because the data rates it "risky"; the ukiyo-e wave is an original drawing, not Hokusai's, and the cartouche reads 浮世絵 (ukiyo-e); pointillism dots are seeded-random SVG; scroll-driven uses CSS scroll timelines only and stays fully visible without support.
+- **New samples** (art deco, Bauhaus, constructivism, De Stijl, op art, pop art, pointillism, halftone, risograph, ukiyo-e, grain, liquid metal, mesh gradient, scroll-driven animation, WebGL 3D scene) follow the same rules. Calls: op art is static because the data rates it "risky"; the ukiyo-e wave is Hokusai's Great Wave from a public-domain museum image, and the cartouche reads 浮世絵 (ukiyo-e); pointillism dots are seeded-random SVG; scroll-driven uses CSS scroll timelines only and stays fully visible without support.
 - While a style is tried on the whole site, contrast may drop below AA; the undo banner keeps fixed neutral colors and says so.
 
 ## Checked in a browser (local static server on web/out)
 
-- Gallery filters (kind multi-select, era, search) and URL query sync; tag filter is disabled with a note because no entry has tags yet.
+- Gallery filters (kind multi-select, era, search) and URL query sync. The tag filter is on: all 67 entries have tags.
 - Style page, copy buttons, "try this style" (persists across pages, samples stay isolated, undo restores the shell), Compare with 2 and 3 styles, Picker counts.
 - Light and dark (system and manual), 375px phone width with no horizontal scroll, skip link and visible focus on Tab.
+- 2026-12-23 (closing sweep): 172 page loads in headless Chrome with no exceptions, console errors, failed requests or horizontal overflow. Covers the gallery, compare, pick, about, 67 style pages and 11 demos in both languages: Spanish at 375px dark, English at 1280px light; the four main pages also at the other width.
+- 2026-12-18 to 2026-12-23: every reworked sample screenshotted at 1280px and 375px. Pointer feel and animation were judged from stills, except where Sergio tried them by hand.
 - 2026-11-06 (footer): about page in English and Spanish at 1280px and 375px with no horizontal scroll; footer columns stack on phones; the footer mark follows the tried style like the header; i18n:check and i18n:scan at 0.
 - 2026-11-06 (batch 3): six samples screenshotted; ASCII frames change live and stay still under reduced motion; the distortion image changes under the pointer and not under reduced motion (Chrome DevTools Protocol screenshots). Gallery neighbours of the six new cards checked in English and Spanish order. Logo skin map now `hand-drawn-ui` to sketch, checked against the data at build time.
 - 2026-11-06 (brand): header logo checked in six skins (neubrutalism, claymorphism, glassmorphism, halftone, pixel, swiss) by trying each style; untried and unmapped styles (art deco) keep the default; transition 0.35s, 0s under reduced motion. Head tags checked: icons, apple-touch-icon, manifest, og:image 1200x630 with Spanish alt on /es.

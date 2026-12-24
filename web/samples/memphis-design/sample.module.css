@@ -1,4 +1,4 @@
-/* Memphis design: playful geometric shapes, dot patterns, tilted blocks, dashed borders, bold sans (data: tokens, css_hints). */
+/* Memphis design: a collage of bold primitives (triangle, half-moon, terrazzo, stripes, squiggles, zigzags; MemphisDecor) on a dot pattern, tilted outlined blocks, dashed borders, bold sans; text kept on plain panels (data: traits, palette guidance, tokens, css_hints). */
 .root,
 .site {
   --bg: #fffaf2;
@@ -29,35 +29,21 @@
   background-size: 20px 20px;
 }
 
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: 6%;
-  top: 8%;
-  width: 7rem;
-  height: 7rem;
-  background: #ffce5c;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  transform: rotate(15deg);
-}
-
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: 22%;
-  top: 30%;
-  width: 4.5rem;
-  height: 4.5rem;
-  border-radius: 50%;
-  background: repeating-linear-gradient(45deg, #ff71ce 0 6px, transparent 6px 12px);
+/* The copy sits on a plain outlined panel, clear of the dots; the shape cluster tucks in behind its right edge. */
+.root [data-part="hero"] {
+  justify-self: start;
+  margin-right: clamp(4.5rem, 28cqi, 14rem);
+  padding: clamp(1rem, 3cqi, 1.75rem);
+  background: #ffffff;
   border: 3px solid #1f1a3d;
+  box-shadow: 8px 8px 0 #ff71ce;
 }
 
+/* A marker stroke under each line of the headline. */
 .root [data-part="title"] {
-  display: inline;
-  background: linear-gradient(transparent 60%, #86ccca 60%);
+  text-decoration: underline 0.32em #86ccca;
+  text-decoration-skip-ink: none;
+  text-underline-offset: -0.14em;
 }
 
 .root [data-part="card"] {

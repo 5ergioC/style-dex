@@ -6,9 +6,7 @@
   },
   "aliases": {
     "en": [
-      "skeuomorphic design",
-      "realism",
-      "realistic UI"
+      "skeuomorphic design"
     ],
     "es": [
       "esqueuomorfismo",
@@ -56,8 +54,8 @@
   "origin": {
     "era": "Early graphical interfaces; peaked in early-2010s mobile UI, before iOS 7 (2013)",
     "notes": {
-      "en": "NN/g (2024) defines skeuomorphism as designing interfaces to resemble real-world counterparts and names a visual trend popular in the early 2010s, with examples such as ereader bookshelves and a leather-bound notepad; macOS folder and document icons survive. The census also records NN/g as dating the trend to the early 2000s, which this pass did not re-confirm [unverified], so year_start is omitted. Wikipedia says skeuomorphs appear in GUIs from the 1980s and that Apple moved away from them with iOS 7 at WWDC 2013. Neumorphism later revived a soft, monochrome slice of it. Spanish spelling is disputed: 'esqueumorfismo' (es.wikipedia title, chosen by Sergio), 'esqueuomorfismo' (Linearity ES, also in es.wikipedia), 'skeumorfismo' (KeepCoding), 'skeuomorfismo' (Elementor ES); no FundéuRAE ruling found. year_start left empty (checked 2026-11-04): NN/g dates the UI trend only by decade ('early 2000's') and its peak to the early 2010s; no single start year.",
-      "es": "NN/g (2024) define el esqueumorfismo como diseñar interfaces que se parecen a sus equivalentes del mundo real y nombra una tendencia visual popular a principios de la década de 2010, con ejemplos como las estanterías de los lectores electrónicos y un bloc de notas forrado en cuero; los iconos de carpetas y documentos de macOS sobreviven. El censo también registra que NN/g fecha la tendencia a principios de los 2000, lo que esta pasada no volvió a confirmar [sin verificar], así que se omite year_start. Wikipedia dice que los esqueuomorfos aparecen en las interfaces gráficas desde los años ochenta y que Apple se alejó de ellos con iOS 7 en la WWDC 2013. El neumorfismo revivió después una porción suave y monocroma del estilo. La grafía en español está en disputa: 'esqueumorfismo' (título de es.wikipedia, elegida por Sergio), 'esqueuomorfismo' (Linearity ES, también en es.wikipedia), 'skeumorfismo' (KeepCoding), 'skeuomorfismo' (Elementor ES); no se encontró dictamen de FundéuRAE. year_start vacío (revisado 2026-11-04): NN/g fecha la tendencia de UI solo por década ('early 2000's') y su auge a principios de los 2010; no hay un año de inicio único."
+      "en": "Nielsen Norman Group (Chan, 2024) defines skeuomorphism as designing interfaces to resemble their real-world counterparts. It says that in the early 2000s interfaces mimicked physical objects with realistic textures, shadows and gradients, and that the style peaked in the early 2010s, with ereader bookshelves and a leather-bound notepad app as examples. Wikipedia says skeuomorphs have been a design convention in graphical interfaces since the 1980s and that Apple officially moved away from them with iOS 7, announced at WWDC in 2013. NN/g describes neumorphism as a later evolution that reintroduces subtle skeuomorphic elements. No source gives a single start year, so none is set. Spanish spelling varies: es.wikipedia is titled 'Esqueumorfismo' and also uses 'esqueuomorfismo', Linearity's Spanish glossary uses 'esqueuomorfismo', KeepCoding 'skeumorfismo' and Elementor 'skeuomorfismo'. None of these forms is in the DLE (24th ed., checked 2026-12-16), and a FundéuRAE site search found nothing.",
+      "es": "Nielsen Norman Group (Chan, 2024) define el esqueumorfismo como diseñar interfaces que se parecen a sus equivalentes del mundo real. Dice que a principios de los 2000 las interfaces imitaban objetos físicos con texturas, sombras y degradados realistas, y que el estilo alcanzó su auge a principios de los 2010, con ejemplos como las estanterías de los lectores electrónicos y una app de bloc de notas forrada en cuero. Wikipedia dice que los esqueumorfos son una convención de diseño en las interfaces gráficas desde los años ochenta y que Apple se alejó oficialmente de ellos con iOS 7, anunciado en la WWDC de 2013. NN/g describe el neumorfismo como una evolución posterior que reintroduce elementos esqueumórficos sutiles. Ninguna fuente da un único año de inicio, así que no se indica. La grafía en español varía: es.wikipedia se titula 'Esqueumorfismo' y también usa 'esqueuomorfismo', el glosario en español de Linearity usa 'esqueuomorfismo', KeepCoding 'skeumorfismo' y Elementor 'skeuomorfismo'. Ninguna de estas formas figura en el DLE (24.ª ed., consultado el 2026-12-16) y una búsqueda en el sitio de la FundéuRAE no dio resultados."
     }
   },
   "use_when": {
@@ -172,11 +170,11 @@
       "url": "https://arrowdynamics.dev/",
       "type": "site",
       "note": {
-        "en": "After a loading screen, the hero is a dark hardware console: rows of knobs, a speaker grille, a status bar with battery readout and a side gauge with a needle, all with textured surfaces and shadows. Found through One Page Love's skeuomorphism tag.",
-        "es": "Tras una pantalla de carga, el hero es una consola de hardware oscura: filas de perillas, una rejilla de altavoz, una barra de estado con lectura de batería y un indicador lateral con aguja, todo con superficies texturizadas y sombras. Encontrado a través de la etiqueta de esqueumorfismo de One Page Love."
+        "en": "After a dark loading screen, the hero is a hardware console: rows of round knobs, a speaker grille and a side gauge with a needle, with textured surfaces and shadows, around a centred logo and buttons. Found through One Page Love's skeuomorphism listing.",
+        "es": "Tras una pantalla de carga oscura, el hero es una consola de hardware: filas de perillas redondas, una rejilla de altavoz y un indicador lateral con aguja, con superficies texturizadas y sombras, alrededor de un logo y botones centrados. Encontrado a través del listado de esqueumorfismo de One Page Love."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Skeuomorphism (NN/g, Megan Chan)",
@@ -187,7 +185,7 @@
         "es": "Explicación ilustrada de la tendencia de principios de los 2010: estanterías de lectores electrónicos, una app de bloc de notas forrada en cuero e iconos de macOS que sobreviven, con los compromisos de usabilidad."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -217,8 +215,8 @@
       "accessed_at": "2026-11-04"
     },
     {
-      "title": "Skeuomorphism websites (One Page Love tag)",
-      "url": "https://onepagelove.com/tag/skeuomorphism",
+      "title": "Skeuomorphism website design examples (One Page Love)",
+      "url": "https://onepagelove.com/style/skeuomorphism",
       "type": "other",
       "accessed_at": "2026-11-04",
       "note": {
@@ -264,7 +262,12 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): Spanish draft, sources, examples, tokens and CSS hints."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

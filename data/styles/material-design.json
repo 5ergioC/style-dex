@@ -6,13 +6,11 @@
   },
   "aliases": {
     "en": [
-      "Material",
       "Material Design 1",
       "Material Design 2",
       "Quantum Paper (codename)"
     ],
     "es": [
-      "diseño Material",
       "Material 2"
     ]
   },
@@ -48,7 +46,7 @@
     "es": [
       "Superficies planas con sombras de elevación coherentes (niveles en dp)",
       "Un color primario intenso más un acento; botón de acción flotante",
-      "Retícula base de 8dp y líneas clave",
+      "Retícula base de 8 dp y líneas clave",
       "Escala tipográfica con Roboto",
       "Respuesta en onda (ripple) al tocar"
     ]
@@ -58,8 +56,8 @@
     "place": "Google, Mountain View",
     "year_start": 2014,
     "notes": {
-      "en": "Announced on 2014-06-25 at Google I/O, with Matías Duarte leading the redesign (Xataka Móvil, same day; Wikipedia). es.wikipedia gives the codename 'Quantum Paper'. A Duarte quote about digital material is only known through Wikipedia, so it is not reproduced. Kept separate from material-you by Sergio's decision (coverage.md, answer 6). m2.material.io, opened 2026-11-05, still hosts the Material 2 guidelines with a banner pointing to Material 3. Spanish practitioners keep the English name (Xataka Móvil, es.wikipedia), so name.es equals the English name on purpose (proper name).",
-      "es": "Se anunció el 2014-06-25 en Google I/O, con Matías Duarte al frente del rediseño (Xataka Móvil, el mismo día; Wikipedia). es.wikipedia da el nombre en clave 'Quantum Paper'. Una cita de Duarte sobre el material digital solo se conoce a través de Wikipedia, así que no se reproduce. Se mantiene separado de material-you por decisión de Sergio (coverage.md, respuesta 6). m2.material.io, abierto el 2026-11-05, sigue alojando las pautas de Material 2 con un aviso que remite a Material 3. En español se mantiene el nombre inglés (Xataka Móvil, es.wikipedia), así que name.es coincide a propósito con el inglés (nombre propio)."
+      "en": "Google announced Material Design on 25 June 2014 at Google I/O, and Xataka Móvil reported the same day that Matías Duarte led the redesign. Wikipedia describes it as a design language developed by Google in 2014 and gives the codename 'Quantum Paper'; es.wikipedia gives the same codename. Versions 1 and 2 are documented at m2.material.io, which now carries a notice that Material 2 is no longer maintained and points to Material 3 (see material-you). Xataka Móvil and es.wikipedia keep the English name, so the Spanish name is the same on purpose.",
+      "es": "Google presentó Material Design el 25 de junio de 2014 en Google I/O, y Xataka Móvil informó ese mismo día de que Matías Duarte encabezaba el rediseño. Wikipedia lo describe como un lenguaje de diseño desarrollado por Google en 2014 y da el nombre en clave 'Quantum Paper'; es.wikipedia da el mismo nombre en clave. Las versiones 1 y 2 están documentadas en m2.material.io, que ahora muestra un aviso de que Material 2 ya no se mantiene y remite a Material 3 (ver material-you). Xataka Móvil y es.wikipedia mantienen el nombre inglés, así que el nombre en español es el mismo a propósito."
     }
   },
   "use_when": {
@@ -160,15 +158,26 @@
   },
   "examples": [
     {
+      "title": "Material UI (MUI) documentation",
+      "url": "https://mui.com/material-ui/",
+      "type": "site",
+      "note": {
+        "en": "Catalog demo, not a production site. Documentation and marketing page of Material UI, a third-party React library that implements Google's Material Design. The page chrome uses MUI's own theme (IBM Plex Sans, 10 px radii); only the live demo widgets (stepper, accordion, alert, switches, bottom navigation, uppercase buttons) show the Material look.",
+        "es": "Demo de catálogo, no un sitio en producción. Página de documentación y promoción de Material UI, una biblioteca React de terceros que implementa el Material Design de Google. El marco de la página usa el tema propio de MUI (IBM Plex Sans, esquinas de 10 px); solo los widgets de demostración (stepper, acordeón, alerta, interruptores, navegación inferior, botones en mayúsculas) muestran el aspecto Material."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Material Design 2 guidelines (m2.material.io)",
       "url": "https://m2.material.io/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: Google's Material 2 documentation site, still online, now opening with a banner and hero that promote Material 3. Official documentation, not a third-party product.",
-        "es": "Abierto el 2026-11-05: sitio de documentación de Material 2 de Google, todavía en línea, que ahora abre con un aviso y un hero que promocionan Material 3. Documentación oficial, no un producto de terceros."
+        "en": "Google's Material 2 documentation site, still online. It now opens with a banner saying Material 2 is no longer maintained and a hero urging an update to Material Design 3. Official documentation, not a third-party product.",
+        "es": "Sitio de documentación de Material 2 de Google, todavía en línea. Ahora abre con un aviso que dice que Material 2 ya no se mantiene y un hero que invita a actualizar a Material Design 3. Documentación oficial, no un producto de terceros."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -207,7 +216,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

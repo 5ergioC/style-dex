@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>classic-mac-ui emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  /* 50% dither desktop instead of a real grey */
+  body { position: relative; font: 700 15px/1.2 Chicago, "Geneva", "Courier New", monospace; color: #000; -webkit-font-smoothing: none;
+    background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px; }
+  .menubar { position: absolute; left: 0; right: 0; top: 0; height: 26px; background: #fff; border-bottom: 1px solid #000; display: flex; align-items: center; gap: 22px; padding: 0 16px; }
+  .menubar .apple { font-size: 18px; }
+  .menubar .on { background: #000; color: #fff; padding: 2px 6px; }
+  .win { position: absolute; background: #fff; border: 1px solid #000; box-shadow: 2px 2px 0 #000; }
+  .title { height: 22px; border-bottom: 1px solid #000; position: relative; display: flex; align-items: center; justify-content: center;
+    background: repeating-linear-gradient(#fff 0 2px, #000 2px 3px) 0 4px / 100% 14px no-repeat, #fff; }
+  .title span { background: #fff; padding: 0 8px; position: relative; }
+  .title i { position: absolute; left: 10px; top: 4px; width: 13px; height: 13px; border: 1px solid #000; background: #fff; }
+  .paint { left: 70px; top: 60px; width: 470px; height: 470px; }
+  .tools { position: absolute; left: 6px; top: 30px; width: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #000; }
+  .tools b { height: 26px; border: 1px solid #000; display: grid; place-items: center; font-size: 13px; }
+  .tools b.sel { background: #000; color: #fff; }
+  .canvas { position: absolute; left: 72px; top: 30px; right: 8px; bottom: 8px; border: 1px solid #000; background: #fff; display: grid; place-items: center; overflow: hidden; }
+  .canvas img { image-rendering: pixelated; width: 280px; }
+  .dialog { left: 560px; top: 250px; width: 340px; padding: 18px; border: 2px solid #000; box-shadow: 3px 3px 0 #000; }
+  .dialog .row { display: flex; gap: 14px; }
+  .dialog .icon { flex: none; width: 36px; height: 36px; border: 2px solid #000; border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+  .dialog p { font-size: 15px; line-height: 1.35; }
+  .btns { margin-top: 16px; display: flex; justify-content: flex-end; gap: 12px; }
+  .btns span { padding: 4px 16px; border: 1px solid #000; border-radius: 8px; }
+  .btns .def { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #000; }
+  .icons { position: absolute; right: 30px; top: 50px; display: grid; gap: 26px; justify-items: center; }
+  .ic { display: grid; justify-items: center; gap: 4px; }
+  .ic div { width: 40px; height: 32px; border: 1px solid #000; background: #fff; }
+  .ic span { background: #fff; padding: 0 3px; font-size: 13px; }
+  .ic.disk div { width: 36px; height: 36px; }
+  .ic.trash div { width: 30px; height: 38px; border-radius: 0 0 4px 4px; }
+</style>
+</head>
+<body>
+  <div class="menubar"><span class="apple"></span><span class="on">File</span><span>Edit</span><span>Goodies</span><span>Font</span><span>Style</span></div>
+  <div class="win paint">
+    <div class="title"><i></i><span>untitled</span></div>
+    <div class="tools"><b>A</b><b class="sel">▭</b><b>○</b><b>✎</b><b>◢</b><b>∴</b><b>⌒</b><b>▦</b></div>
+    <div class="canvas"><img src="img/augustus-met-247993-dither.png" alt=""></div>
+  </div>
+  <div class="win dialog"><div class="row"><div class="icon">!</div><p>Save changes to "untitled" before closing?</p></div><div class="btns"><span>Cancel</span><span>No</span><span class="def">Yes</span></div></div>
+  <div class="icons"><div class="ic disk"><div></div><span>System</span></div><div class="ic"><div></div><span>Pictures</span></div><div class="ic trash"><div></div><span>Trash</span></div></div>
+</body>
+</html>

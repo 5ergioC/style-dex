@@ -7,13 +7,10 @@
   "aliases": {
     "en": [
       "broken grid",
-      "asymmetric layout",
-      "overlapping layers layout",
       "anti-grid layout"
     ],
     "es": [
-      "diseño asimétrico",
-      "retícula quebrada"
+      "broken grid"
     ]
   },
   "kinds": [
@@ -53,10 +50,10 @@
     ]
   },
   "origin": {
-    "era": "Late-2010s web design trend, enabled by CSS Grid",
+    "era": "Web design pattern named in 2020s sources; origin date not found",
     "notes": {
-      "en": "HubSpot (Jamie Juviler, updated 2025) defines it as a layout that 'defies some standard of a traditional grid layout' and lists varied alignment, layering, containers, white space and gutters; this entry merges the census's 'asymmetric' and 'overlapping layers' candidates. A search snippet suggested a 2018 trend peak (a Japanese article) that was not opened, so year_start is empty. DesignRush's 2026 'anti-grid layouts' trend is listed as an alias. marble.com.au, one of HubSpot's examples, was opened on 2026-11-05 and now uses a conventional centred layout, so it was dropped. Spanish name is a draft. A second example was searched for on 2026-11-06 (web search, One Page Love) without a verified result.",
-      "es": "HubSpot (Jamie Juviler, actualizado en 2025) lo define como un diseño que desafía alguna norma de la retícula tradicional y enumera alineación variada, capas, contenedores, espacio en blanco y medianiles; esta entrada fusiona los candidatos 'asymmetric' y 'overlapping layers' del censo. Un fragmento de búsqueda apuntaba a un pico de la tendencia en 2018 (un artículo japonés) que no se abrió, así que year_start queda vacío. La tendencia 'anti-grid layouts' de DesignRush para 2026 figura como alias. marble.com.au, uno de los ejemplos de HubSpot, se abrió el 2026-11-05 y hoy usa un diseño centrado convencional, así que se descartó. El nombre en español es un borrador. El 2026-11-06 se buscó un segundo ejemplo (búsqueda web, One Page Love) sin un resultado verificado."
+      "en": "HubSpot (Jamie Juviler, updated May 2025) describes a broken grid layout as one that departs from the conventions of a standard grid: resized columns or rows, layered items that intersect, motion effects and similar techniques. It does not say when or where the approach began, so no start year is given. DesignRush lists \"anti-grid layouts\" among its 2026 web design trends and advises testing overlapping elements at each breakpoint.",
+      "es": "HubSpot (Jamie Juviler, actualizado en mayo de 2025) describe el diseño de retícula rota como uno que se aparta de las convenciones de una retícula estándar: columnas o filas de tamaño distinto, elementos en capas que se cruzan, efectos de movimiento y técnicas parecidas. No dice cuándo ni dónde empezó, así que no se da un año de inicio. DesignRush incluye los \"anti-grid layouts\" entre sus tendencias de diseño web de 2026 y aconseja probar los elementos solapados en cada punto de ruptura."
     }
   },
   "use_when": {
@@ -151,11 +148,22 @@
       "url": "https://lmchabot.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: images of different sizes scattered at uneven heights and offsets across a white page, with a wordmark and filters above. One of HubSpot's examples; still matches.",
-        "es": "Abierto el 2026-11-05: imágenes de distintos tamaños repartidas a alturas y desplazamientos desiguales sobre una página blanca, con logotipo y filtros arriba. Es uno de los ejemplos de HubSpot y sigue coincidiendo."
+        "en": "Opened 2026-12-16 at 1440 px: blocks of very different sizes (coloured placeholders when opened on 2026-12-16; the project thumbnails did not load) (about 283 to 545 px wide) sit at staggered horizontal and vertical offsets down a white page, under a header with Work, Bio and Contact links and All, Motion and Stills filters. One of HubSpot's examples in the earlier note; still matches.",
+        "es": "Abierto el 2026-12-16 a 1440 px: bloques de tamaños muy distintos (marcadores de color al abrirla el 2026-12-16; las miniaturas de los proyectos no cargaron) (de unos 283 a 545 px de ancho) repartidas con desplazamientos horizontales y verticales desiguales por una página blanca, bajo una cabecera con enlaces a Work, Bio y Contact y filtros All, Motion y Stills. Era uno de los ejemplos de HubSpot de la nota anterior; sigue coincidiendo."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Dash (tech company)",
+      "url": "https://thisisdash.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16 at 1440 px: the home page repeats pairs of identically sized photos (about 420 by 462 px) offset diagonally so one overlaps the other, between large uppercase headings. The overlap was measured; the whole page was not scrolled.",
+        "es": "Abierto el 2026-12-16 a 1440 px: la portada repite parejas de fotos del mismo tamaño (unos 420 por 462 px) desplazadas en diagonal, de modo que una se solapa con la otra, entre grandes titulares en mayúsculas. Se midió el solapamiento; no se recorrió toda la página."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -170,23 +178,61 @@
       "title": "Broken Grid Layouts, Jamie Juviler, HubSpot (updated 2025-05-01)",
       "url": "https://blog.hubspot.com/website/broken-grid-layouts",
       "type": "article",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "17 Web Design Trends for 2026, Nicole Causapin, DesignRush (modified 2026-10-20)",
       "url": "https://www.designrush.com/agency/website-design-development/trends/web-design-trends",
       "type": "article",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Source for the 'anti-grid layouts' alias.",
         "es": "Fuente del alias 'anti-grid layouts'."
+      }
+    },
+    {
+      "title": "\"Library Books\", photo by Josh Felise (StockSnap)",
+      "url": "https://stocksnap.io/photo/library-books-4TDHSPIMJ6",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "\"Clothes Sneakers\", photo by Kasia Serbin (StockSnap)",
+      "url": "https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "\"Cat Pet\", photo by Jonas Nilsson Lee (StockSnap)",
+      "url": "https://stocksnap.io/photo/cat-pet-C9D795487E",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
       }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>editorial-layout emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { background: #f6f3ee; font-family: Georgia, "Times New Roman", serif; color: #111; display: grid; grid-template-columns: 420px 1fr; }
+  .photo { position: relative; overflow: hidden; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; filter: grayscale(1) contrast(1.1); }
+  .photo span { position: absolute; left: 20px; bottom: 16px; font: 12px "Segoe UI", sans-serif; color: #fff; letter-spacing: 0.04em; }
+  .text { padding: 26px 40px 0 36px; }
+  .kicker { font: 700 12px "Segoe UI", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #c8102e; }
+  h1 { margin-top: 10px; font-size: 54px; line-height: 0.98; font-weight: 400; letter-spacing: -0.02em; }
+  h1 em { font-style: italic; }
+  .dek { margin-top: 14px; font-size: 19px; line-height: 1.35; color: #444; font-style: italic; }
+  .by { margin-top: 12px; padding-bottom: 14px; border-bottom: 1px solid #111; font: 12px "Segoe UI", sans-serif; letter-spacing: 0.06em; text-transform: uppercase; }
+  .cols { margin-top: 16px; columns: 2; column-gap: 26px; font-size: 14.5px; line-height: 1.5; text-align: justify; hyphens: auto; }
+  .cols p::first-letter { float: left; font-size: 58px; line-height: 0.8; padding: 6px 8px 0 0; color: #c8102e; }
+  .pull { break-inside: avoid; margin: 10px 0; padding: 10px 0; border-top: 3px solid #c8102e; border-bottom: 1px solid #111; font-size: 22px; line-height: 1.2; font-style: italic; text-align: left; }
+</style>
+</head>
+<body>
+  <div class="photo"><img src="img/sultry-beautiful-stocksnap-YEEUJSIGVP.jpg" alt=""><span>Studio portrait</span></div>
+  <div class="text">
+    <div class="kicker">Profile</div>
+    <h1>The quiet <em>after</em> the runway</h1>
+    <div class="dek">She left modelling at twenty-four. Now she photographs the people who stayed.</div>
+    <div class="by">By Marta Ilves · 12 min read</div>
+    <div class="cols"><p>The studio is a converted print shop with one window and a radiator that knocks all afternoon. She shoots on film, slowly, and asks every sitter the same question before she lifts the camera.</p><div class="pull">“I wanted to be on the other side of the lens.”</div><p>Most of her subjects are former colleagues. Some still work; most have moved on to quieter jobs.</p></div>
+  </div>
+</body>
+</html>

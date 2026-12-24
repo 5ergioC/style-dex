@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>flat-design emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { background: #fff; font-family: "Segoe UI", "Open Sans", Arial, sans-serif; color: #34495e; }
+  nav { height: 64px; background: #34495e; color: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; font-size: 15px; }
+  nav b { font-size: 20px; }
+  nav div { display: flex; gap: 24px; }
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 40px; gap: 30px; background: #1abc9c; color: #fff; height: 300px; }
+  .hero h1 { font-size: 46px; line-height: 1.05; font-weight: 700; }
+  .hero p { margin-top: 12px; font-size: 18px; opacity: 0.95; }
+  .hero .btn { display: inline-block; margin-top: 22px; padding: 12px 22px; background: #2ecc71; color: #fff; font-weight: 700; border-radius: 3px; }
+  .art { position: relative; height: 230px; }
+  .phone { position: absolute; left: 110px; top: 0; width: 140px; height: 230px; background: #34495e; border-radius: 6px; }
+  .screen { position: absolute; left: 10px; right: 10px; top: 22px; bottom: 30px; background: #ecf0f1; }
+  .screen i { position: absolute; left: 12px; right: 12px; height: 26px; border-radius: 3px; }
+  .bubble { position: absolute; left: 230px; top: 40px; width: 120px; height: 70px; background: #e67e22; border-radius: 4px; }
+  .bubble::after { content: ""; position: absolute; left: 14px; bottom: -16px; border: 8px solid transparent; border-top-color: #e67e22; }
+  .sun { position: absolute; left: 20px; top: 30px; width: 70px; height: 70px; border-radius: 50%; background: #f1c40f; }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; padding: 34px 40px; }
+  .f { display: flex; gap: 16px; align-items: flex-start; }
+  .f i { flex: none; width: 52px; height: 52px; border-radius: 50%; }
+  .f h3 { font-size: 18px; }
+  .f p { margin-top: 4px; font-size: 14px; line-height: 1.45; color: #7f8c8d; }
+</style>
+</head>
+<body>
+  <nav><b>Ticktock</b><div><span>Features</span><span>Pricing</span><span>Sign in</span></div></nav>
+  <section class="hero">
+    <div><h1>Shifts and rotas without the spreadsheet</h1><p>Plan the week for your café in ten minutes.</p><span class="btn">Try it free</span></div>
+    <div class="art"><div class="sun"></div><div class="phone"><div class="screen"><i style="top:12px;background:#3498db"></i><i style="top:46px;background:#9b59b6"></i><i style="top:80px;background:#1abc9c"></i><i style="top:114px;background:#e74c3c"></i></div></div><div class="bubble"></div></div>
+  </section>
+  <section class="features">
+    <div class="f"><i style="background:#3498db"></i><div><h3>Drag to schedule</h3><p>Move a shift and everyone is told.</p></div></div>
+    <div class="f"><i style="background:#9b59b6"></i><div><h3>Swap requests</h3><p>Staff trade shifts, you approve.</p></div></div>
+    <div class="f"><i style="background:#e74c3c"></i><div><h3>Hours report</h3><p>Ready for payroll on Friday.</p></div></div>
+  </section>
+</body>
+</html>

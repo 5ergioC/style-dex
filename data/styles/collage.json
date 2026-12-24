@@ -9,16 +9,11 @@
       "cut-paper",
       "papier collé",
       "digital collage",
-      "mixed media",
-      "cut and paste",
-      "scrapbook",
-      "sticker UI",
       "scrapbook / sticker UI"
     ],
     "es": [
       "collage",
       "papier collé",
-      "técnica mixta",
       "álbum de recortes",
       "estilo scrapbook"
     ]
@@ -63,12 +58,10 @@
     ]
   },
   "origin": {
-    "era": "About 1912, Paris (Cubism); web revival in the 2020s",
-    "place": "Paris",
-    "year_start": 1912,
+    "era": "Early 20th century, Europe; web revival in the 2020s",
     "notes": {
-      "en": "Tate: 'collage' derives from the French 'papiers collés' (pasted papers). year_start 1912 (Picasso and Braque) comes from daisyUI; the Tate page opened did not give the year, so the date rests on a secondary source. Figma's 2026 trends list collage. SEATED (Awwwards Honorable Mention) is described there as a website built using collage, hand-drawn elements and typography; the live site URL was not found, so the Awwwards page is the example. Replaces surrealism in batch 2. Spanish: the Museo Thyssen uses 'collage'; name.es 'Collage digital' adds 'digital' to separate the web style from the art technique and is a draft (plain 'collage' is kept as the first alias). Scrapbook / sticker UI (census candidate, daisyUI trend page) is folded in here as an alias by Sergio's decision of 2026-11-06: it is the tape-and-sticker variant of the same layered, cut-out look.",
-      "es": "Tate: 'collage' viene del francés 'papiers collés' (papeles pegados). year_start 1912 (Picasso y Braque) viene de daisyUI; la página de Tate que se abrió no daba el año, así que la fecha se apoya en una fuente secundaria. Las tendencias 2026 de Figma incluyen el collage. SEATED (mención de honor de Awwwards) se describe allí como un sitio construido con collage, elementos dibujados a mano y tipografía; no se encontró la URL del sitio en vivo, así que el ejemplo es la página de Awwwards. Sustituye al surrealismo en la tanda 2. Español: el Museo Thyssen usa 'collage'; name.es 'Collage digital' añade 'digital' para separar el estilo web de la técnica artística y es un borrador ('collage' a secas se mantiene como primer alias). Scrapbook / sticker UI (candidato del censo, página de tendencia de daisyUI) se integra aquí como alias por decisión de Sergio del 2026-11-06: es la variante con cinta adhesiva y pegatinas del mismo aspecto de recortes en capas."
+      "en": "Tate says the word 'collage' comes from the French 'papiers collés' (pasted papers) and began to be used for an artists' technique in the early twentieth century; it also describes photomontage as a type of collage built from photographs. The Spanish dictionary (RAE) defines 'collage', a French word, as a technique of composing a work by joining images, fragments, objects and materials of different origins. Figma's 2026 web design trends describe collage as bringing scrapbook creativity to digital experiences, with sticker graphics, torn textures, cut-out photos and hand-drawn fonts. Scrapbook / sticker UI, the tape-and-sticker variant, is covered here as an alias (daisyUI trends).",
+      "es": "La Tate dice que la palabra «collage» viene del francés «papiers collés» (papeles pegados) y que empezó a usarse para una técnica de artistas a principios del siglo XX; también describe el fotomontaje como un tipo de collage hecho con fotografías. El diccionario de la RAE define «collage», voz francesa, como una técnica que consiste en componer una obra uniendo imágenes, fragmentos, objetos y materiales de procedencias diversas. Las tendencias de diseño web 2026 de Figma describen el collage como una forma de llevar la creatividad del scrapbook a las experiencias digitales, con gráficos de pegatinas, texturas desgarradas, fotos recortadas y fuentes dibujadas a mano. Scrapbook / sticker UI, la variante con cinta adhesiva y pegatinas, se recoge aquí como alias (daisyUI trends)."
     }
   },
   "use_when": {
@@ -162,26 +155,37 @@
   },
   "examples": [
     {
+      "title": "SEATED, culinary studio (seated.nyc)",
+      "url": "https://www.seated.nyc/",
+      "type": "site",
+      "note": {
+        "en": "Production site, opened 2026-12-16: a pale page with loose hand-drawn sketches (a wine pour, a pink cocktail glass), handwritten quotes set at an angle, a huge ghosted 'SEATED' wordmark and caps text. Awwwards describes it as built with collage and hand-drawn elements; what the page shows is closer to hand-drawn layering than to cut-paper collage.",
+        "es": "Sitio en producción, abierto el 2026-12-16: una página clara con bocetos dibujados a mano sueltos (un vino sirviéndose, una copa de cóctel rosa), citas manuscritas inclinadas, un enorme logotipo 'SEATED' difuminado y texto en mayúsculas. Awwwards lo describe como construido con collage y elementos dibujados a mano; lo que muestra la página se parece más a capas dibujadas a mano que a un collage de papel recortado."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "davesocozy (davesocozy.com)",
+      "url": "https://davesocozy.com/",
+      "type": "site",
+      "note": {
+        "en": "Production personal studio site, opened 2026-12-16: cut-out objects (a microphone, a synth, a tilted portrait photo) pasted onto a green cutting-mat canvas as you scroll, over a blurred studio-desk photo, with monospace text. Listed under One Page Love's 'collage' tag (checked 2026-12-16). A light, tidy take on collage.",
+        "es": "Sitio personal de estudio en producción, abierto el 2026-12-16: objetos recortados (un micrófono, un sintetizador, un retrato inclinado) pegados sobre un lienzo verde tipo tabla de corte al hacer scroll, sobre una foto desenfocada de un escritorio de estudio, con texto monoespaciado. Figura en la etiqueta 'collage' de One Page Love (comprobada el 2026-12-16). Es una versión ligera y ordenada del collage."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "SEATED, Awwwards Honorable Mention (Valeriia Babichova)",
       "url": "https://www.awwwards.com/sites/seated",
       "type": "article",
       "note": {
-        "en": "Opened 2026-11-05: Awwwards' page for the site, with a screenshot and credits; Awwwards describes it as built with collage, hand-drawn elements and typography. The live site URL was not found.",
-        "es": "Abierto el 2026-11-05: la página de Awwwards del sitio, con captura y créditos; Awwwards lo describe como construido con collage, elementos dibujados a mano y tipografía. No se encontró la URL del sitio en vivo."
+        "en": "Opened 2026-12-16: Awwwards' Honorable Mention page for SEATED (Valeriia Babichova), with a screenshot and credits; Awwwards describes the site as using collage, hand-drawn elements and typography. The live site is https://www.seated.nyc/ (listed separately).",
+        "es": "Abierto el 2026-12-16: la página de mención de honor de Awwwards para SEATED (Valeriia Babichova), con captura y créditos; Awwwards describe el sitio como construido con collage, elementos dibujados a mano y tipografía. El sitio en vivo es https://www.seated.nyc/ (listado aparte)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
-    },
-    {
-      "title": "Collage UI Design Style, daisyUI trends",
-      "url": "https://trends.daisyui.com/trend/collage/",
-      "type": "site",
-      "note": {
-        "en": "Read 2026-11-06: daisyUI catalog page for the style (cutout photography, torn edges, overlapping fragments, mixed media). A catalog page, not a production site.",
-        "es": "Leído el 2026-11-06: página de catálogo de daisyUI para el estilo (fotografía recortada, bordes rasgados, fragmentos solapados, técnica mixta). Es una página de catálogo, no un sitio en producción."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -205,8 +209,8 @@
       "type": "other",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Secondary source for the 1912 date.",
-        "es": "Fuente secundaria para la fecha de 1912."
+        "en": "Secondary source for the style description.",
+        "es": "Fuente secundaria para la descripción del estilo."
       }
     },
     {
@@ -235,12 +239,45 @@
         "en": "Source for the scrapbook alias.",
         "es": "Fuente del alias scrapbook."
       }
+    },
+    {
+      "title": "Roger Fenton, Self-Portrait, 1852 (The Metropolitan Museum of Art, 286386)",
+      "url": "https://www.metmuseum.org/art/collection/search/286386",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. It appears in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Butterflies on Roses, 1700-1750 (Cleveland Museum of Art, 2025.112)",
+      "url": "https://clevelandart.org/art/2025.112",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 under the Cleveland Museum of Art Open Access. It appears in the gallery preview.",
+        "es": "CC0 según el Open Access del Cleveland Museum of Art. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "collage, Diccionario de la lengua española (RAE)",
+      "url": "https://dle.rae.es/collage",
+      "type": "docs",
+      "accessed_at": "2026-12-16"
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

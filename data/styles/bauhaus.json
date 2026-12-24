@@ -49,7 +49,7 @@
       "Retícula modular visible, a menudo trazada con filetes finos o gruesos",
       "Colores primarios (rojo, amarillo, azul) con negro, blanco y blanco roto",
       "Formas geométricas básicas: círculo, cuadrado, triángulo",
-      "Sans serif geométrica, con frecuencia en minúsculas o en mayúsculas",
+      "Sans serif geométrica, a menudo solo en minúsculas o solo en mayúsculas",
       "Composición asimétrica pero equilibrada",
       "Sin ornamento, degradados ni sombras suaves"
     ]
@@ -59,8 +59,8 @@
     "place": "Germany",
     "year_start": 1919,
     "notes": {
-      "en": "Tate: the school was established by Walter Gropius at Weimar in 1919, moved to Dessau in 1925-6 and was closed in Berlin by the Nazis in 1933. On the web the label is used loosely and overlaps with De Stijl (primary colours, grid) and with the Swiss Style (grid, sans-serif).",
-      "es": "Tate: Walter Gropius fundó la escuela en Weimar en 1919; se trasladó a Dessau en 1925-26 y los nazis la cerraron en Berlín en 1933. En la web la etiqueta se usa de forma laxa y se solapa con De Stijl (colores primarios, retícula) y con el estilo suizo (retícula, sans serif)."
+      "en": "Walter Gropius founded the Bauhaus school in Weimar in 1919; it moved to Dessau in 1925-26 and was closed in Berlin by the Nazis in 1933 (Tate). On the web the label is used loosely and overlaps with De Stijl (primary colours, grid) and with the Swiss Style (grid, sans-serif).",
+      "es": "Walter Gropius fundó la escuela de la Bauhaus en Weimar en 1919; se trasladó a Dessau en 1925-26 y los nazis la cerraron en Berlín en 1933 (Tate). En la web la etiqueta se usa de forma laxa y se solapa con De Stijl (colores primarios, retícula) y con el estilo suizo (retícula, sans serif)."
     }
   },
   "use_when": {
@@ -178,7 +178,7 @@
         "es": "Sitio en producción. Retícula visible de filetes grises, titulares grandes en sans serif sencilla ('Poetik / Technik / Praktik', '100') y paneles de color plano. La referencia Bauhaus la llevan la retícula y la tipografía más que los colores primarios (hoy la paleta es gris y rosa). Ganó el TYPO3 Award 2019 por sus 'claras referencias al estilo Bauhaus histórico' (según la noticia de la universidad)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "Nike x The Bauhaus",
@@ -189,18 +189,7 @@
         "es": "Mención honorífica de Awwwards, 15 de enero de 2024, de byfugu.com. Abre sobre un fondo claro con un cuadrado amarillo, un círculo azul y cuñas azules y amarillas compuestas alrededor de un trazo rojo. No consta si fue un encargo de Nike o un concepto del estudio [sin verificar]."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
-    },
-    {
-      "title": "daisyUI UI trends: Bauhaus admin demo",
-      "url": "https://trends.daisyui.com/bauhaus/admin/demo/",
-      "type": "site",
-      "note": {
-        "en": "Demo, not production. Admin dashboard with off-white ground, black rules, a red primary button, a red stat card and a blue card. No open license shown on the trends site.",
-        "es": "Demo, no producción. Panel de administración con fondo blanco roto, filetes negros, un botón principal rojo, una tarjeta de estadística roja y una tarjeta azul. El sitio de tendencias no muestra licencia abierta."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
@@ -256,7 +245,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry written from the Phase A census and notes plus a new example check on 2026-11-04. Spanish text is a draft."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

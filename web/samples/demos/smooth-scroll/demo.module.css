@@ -1,0 +1,450 @@
+/* Smooth scroll full-screen demo. Same look as the boxed sample: warm paper, ink, italic Georgia display,
+   ruled reading lines, pill controls and the orange scrollbar accent (samples/smooth-scroll). */
+.demo {
+  --bg: #f4f1ec;
+  --fg: #1c1c1c;
+  --muted: #4a463f;
+  --surface: #ffffff;
+  --border: #dcd6cc;
+  --rule: #e3ddd2;
+  --accent: #d95d39;
+  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.25rem, 7vw, 6rem);
+  --rail: clamp(1.75rem, 4vw, 3rem);
+  position: relative;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+/* Ruled reading lines, the sample's motif, fading out to the right. */
+.hero::after,
+.boxLines {
+  background: repeating-linear-gradient(transparent 0 1.25rem, var(--rule) 1.25rem 1.5rem, transparent 1.5rem 2.25rem);
+  -webkit-mask-image: linear-gradient(90deg, #000 70%, transparent);
+  mask-image: linear-gradient(90deg, #000 70%, transparent);
+}
+
+/* The rail: a sticky strip on the right edge plotting this demo's target (ring) and position (dot). */
+.railWrap {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  margin-left: auto;
+  width: var(--rail);
+  pointer-events: none;
+}
+
+.rail {
+  position: absolute;
+  top: 5rem;
+  bottom: 6rem;
+  left: 50%;
+  width: 1px;
+  background: var(--border);
+}
+
+.positionMark,
+.targetMark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.positionMark {
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-top: 0.15rem;
+  background: var(--accent);
+}
+
+.targetMark {
+  width: 1rem;
+  height: 1rem;
+  border: 1.5px solid var(--fg);
+}
+
+.hero,
+.section {
+  position: relative;
+  padding: clamp(5rem, 10vw, 8rem) calc(var(--gutter) + var(--rail)) clamp(4rem, 8vw, 6rem) var(--gutter);
+}
+
+.hero {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  isolation: isolate;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: var(--gutter);
+  right: calc(var(--gutter) + var(--rail));
+  bottom: 4rem;
+  z-index: -1;
+  height: 24%;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 8.5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 1.75rem 0 0;
+  max-width: 34rem;
+  font-size: clamp(1.0625rem, 1.6vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.hint {
+  display: inline-block;
+  justify-self: start;
+  margin: 1.75rem 0 0;
+  max-width: 34rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px dashed var(--muted);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: var(--gutter);
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.section {
+  display: grid;
+  align-content: center;
+  gap: clamp(2rem, 5vw, 3.5rem);
+  min-height: 90vh;
+  min-height: 90svh;
+  border-top: 1px solid var(--border);
+}
+
+.text {
+  max-width: 40rem;
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.body {
+  margin: 1.25rem 0 0;
+  max-width: 38rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Lerp decay: each bar is the gap still left after that frame, as a share of the first one. */
+.decay {
+  margin: 0;
+  max-width: 56rem;
+}
+
+.decayBars {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(2px, 0.5vw, 6px);
+  height: clamp(10rem, 30vh, 16rem);
+  border-top: 1px dashed var(--muted);
+  border-bottom: 1px solid var(--fg);
+}
+
+.decayBar {
+  flex: 1 1 0;
+  height: 100%;
+  background: var(--fg);
+  transform-origin: bottom;
+}
+
+.decayBar:first-child {
+  background: var(--accent);
+}
+
+.caption {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Side by side: two scroll boxes with the same page, one native, one eased. */
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.boxFrame {
+  margin: 0;
+  min-width: 0;
+}
+
+.boxLabel {
+  margin-bottom: 0.6rem;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font-size: 0.875rem;
+}
+
+.box {
+  height: min(60vh, 34rem);
+  height: min(60svh, 34rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.box:focus-visible,
+.switch:focus-visible,
+.anchor:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.boxTitle {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.boxRow {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.boxNumber {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  font-style: italic;
+  line-height: 1;
+}
+
+.boxLines {
+  height: 9rem;
+}
+
+/* What stays native: italic serif numerals, like the sample's display face. */
+.keep {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 44rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: keep;
+}
+
+.keep li {
+  position: relative;
+  padding: 0 0 1.25rem 3.25rem;
+  border-bottom: 1px solid var(--border);
+  font-size: 1.125rem;
+  line-height: 1.55;
+  counter-increment: keep;
+}
+
+.keep li::before {
+  content: counter(keep);
+  position: absolute;
+  left: 0;
+  top: -0.35rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-style: italic;
+}
+
+.anchor {
+  color: var(--fg);
+  font-weight: 650;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.end {
+  min-height: 70vh;
+  min-height: 70svh;
+}
+
+.endTitle {
+  margin: 0;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 6.5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+/* Dock: sticks to the bottom of the screen through the demo, then settles at its end. */
+.dock {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 6;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  width: fit-content;
+  max-width: calc(100% - 2rem);
+  margin: 0 auto 1rem;
+  padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+  border-radius: 999px;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.875rem;
+  box-shadow: 0 12px 30px rgb(28 28 28 / 0.18);
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--bg);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.switch:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.switchTrack {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  border-radius: 999px;
+  background: #6b665e;
+  transition: background-color 160ms ease;
+}
+
+.switchThumb {
+  position: absolute;
+  top: 0.15rem;
+  left: 0.15rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 160ms ease;
+}
+
+.switch[aria-checked="true"] .switchTrack {
+  background: var(--accent);
+}
+
+.switch[aria-checked="true"] .switchThumb {
+  transform: translateX(1rem);
+}
+
+.switchState {
+  min-width: 2ch;
+}
+
+.legend {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.legendDot,
+.legendRing {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+}
+
+.legendDot {
+  background: var(--accent);
+}
+
+.legendRing {
+  margin-left: 0.6rem;
+  border: 1.5px solid var(--bg);
+}
+
+.lagLabel {
+  margin-left: 0.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railWrap,
+  .legend {
+    display: none;
+  }
+  .switchTrack,
+  .switchThumb {
+    transition: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .box {
+    height: 45vh;
+    height: 45svh;
+  }
+  .lagLabel {
+    display: none;
+  }
+}

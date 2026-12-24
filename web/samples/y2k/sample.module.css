@@ -1,4 +1,8 @@
-/* Y2K: bubblegum pink, cyan, chrome silver, glossy bubble buttons, iridescent glow, sparkles (data: palette, css_hints, tokens). */
+/*
+ * Y2K: bubblegum pink, cyan, chrome silver, glossy bubble buttons, iridescent glow. Bright banded chrome
+ * title with a blue outline; a chrome star, a glossy orb with an orbit line, sparkles and a sticker strip
+ * come from ./Decor.tsx (data: traits, palette, css_hints, tokens).
+ */
 .root,
 .site {
   --bg: #f3ecff;
@@ -29,13 +33,36 @@
   --focus: #9400d3;
 }
 
+/* Leave room on the right for the chrome cluster. */
+.root [data-part="hero"] {
+  max-width: min(44rem, 64cqi);
+}
+
+/* Bright chrome: white, sky blue and pink bands split by a dark horizon, repeated on every line, with a
+   navy outline and drop so the large text keeps its edge on the pale background. */
 .root [data-part="title"] {
-  color: #2a2a3a;
-  background: linear-gradient(180deg, #3a3a4c 0%, #8f8fa8 48%, #2a2a3a 52%, #6e6e88 100%);
+  color: #1a3a9e;
+  background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #d6f4ff 20%,
+      #5ac8ff 44%,
+      #1a3a9e 49%,
+      #ff8fcf 54%,
+      #ffd4ec 78%,
+      #ffffff 100%
+    )
+    0 0 / 100% 1.05em repeat-y;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 6px rgb(255 105 180 / 0.6));
+  -webkit-text-stroke: 1.5px #1a3a9e;
+  filter: drop-shadow(0 2px 0 #1a3a9e) drop-shadow(0 6px 10px rgb(255 105 180 / 0.45));
+}
+
+/* Cards come after the decor's sticker strip. */
+.root [data-part="grid"] {
+  order: 2;
 }
 
 .root [data-part="button"] {
@@ -71,5 +98,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="button"]:hover {
     filter: drop-shadow(0 0 10px rgb(0 255 255 / 0.6));
+  }
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: none;
   }
 }

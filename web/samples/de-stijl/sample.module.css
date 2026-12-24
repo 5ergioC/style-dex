@@ -1,4 +1,4 @@
-/* De Stijl: only horizontals and verticals, thick black rules, unequal cells, flat primaries in a few blocks (data: traits, tokens, css_hints). */
+/* De Stijl: only horizontals and verticals, thick black rules running across the whole sample, unequal cells, flat primaries in a few blocks (data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #ffffff;
@@ -21,48 +21,46 @@
   --field-border: #111111;
   --focus: #e10600;
   --dur: 200ms;
+  /* Rule thickness, page padding, the right column's width and the height of its red cell. */
+  --rule: 10px;
+  --pad: clamp(1rem, 4cqi, 2.5rem);
+  --col: 26%;
+  --red-h: clamp(6rem, 28cqi, 12rem);
+  --edge: clamp(0.75rem, 3cqi, 1.75rem);
 }
 
 .root {
-  border: 10px solid #111;
+  border: var(--rule) solid #111;
+  gap: 0;
 }
 
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 0;
-  right: 0;
-  width: 26%;
-  height: clamp(6rem, 28cqi, 12rem);
-  background: #e10600;
-  border-left: 10px solid #111;
-  border-bottom: 10px solid #111;
-}
-
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: clamp(6rem, 28cqi, 12rem);
-  right: 26%;
-  width: 10px;
-  height: clamp(3rem, 10cqi, 5rem);
-  background: #111;
-}
-
+/* The hero fills the whole top band edge to edge and carries the composition as flat blocks: a red cell top right,
+   a yellow cell bottom right, a blue cell down the left edge, all bounded by black rules. The right column's rule
+   lines up with the grid's last column below, so it reads as one line through the page. */
 .root [data-part="hero"] {
-  max-width: 66%;
+  max-width: none;
+  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
+  padding: var(--pad) calc(var(--col) + var(--pad)) var(--pad) calc(var(--edge) + var(--rule) + var(--pad));
+  /* Every block is anchored to a corner and painted over black underlays, so the rules are what shows between them. */
+  background:
+    linear-gradient(#e10600 0 0) right top / var(--col) var(--red-h) no-repeat,
+    linear-gradient(#ffd500 0 0) right bottom / calc(var(--col) * 0.55) 38% no-repeat,
+    linear-gradient(#111 0 0) right bottom / calc(var(--col) * 0.55 + var(--rule)) calc(38% + var(--rule)) no-repeat,
+    linear-gradient(#fff 0 0) right bottom / var(--col) calc(100% - var(--red-h) - var(--rule)) no-repeat,
+    linear-gradient(#0047ab 0 0) left top / var(--edge) 58% no-repeat,
+    linear-gradient(#fff 0 0) left bottom / var(--edge) calc(42% - var(--rule)) no-repeat,
+    linear-gradient(#111 0 0) right top / calc(var(--col) + var(--rule)) 100% no-repeat,
+    linear-gradient(#111 0 0) left top / calc(var(--edge) + var(--rule)) 100% no-repeat;
 }
 
-/* The grid's black background shows through the gaps as the rules. */
+/* The grid's black background shows through the gaps as the rules; its columns line up with the hero's right column. */
 .root [data-part="grid"] {
-  grid-template-columns: 3fr 1fr 2fr;
-  gap: 10px;
+  grid-template-columns: 50fr 24fr 26fr;
+  gap: var(--rule);
   background: #111;
-  margin-inline: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
-  margin-bottom: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
-  border-top: 10px solid #111;
+  margin-inline: calc(-1 * var(--pad));
+  margin-bottom: calc(-1 * var(--pad));
+  border-top: var(--rule) solid #111;
 }
 
 .root [data-part="card"],
@@ -82,6 +80,12 @@
 }
 
 @container (max-width: 40rem) {
+  .root {
+    --col: 15%;
+    --red-h: 5rem;
+    --edge: 0.5rem;
+  }
+
   .root [data-part="grid"] {
     grid-template-columns: 1fr;
   }

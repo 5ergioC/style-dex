@@ -29,30 +29,156 @@
   color-scheme: dark;
 }
 
-.root::before {
+/*
+ * Three soft orbs drift slowly behind the glass. Each one straddles a panel edge, so the same shape
+ * shows sharp outside the panel and frosted inside it: the blur is visible even in a still frame.
+ * Two hang off the panel row itself (the grid is a stacking context, so a z-index -1 pseudo paints
+ * behind its panels and under their glass); they cross the panels' top-right and bottom-left edges,
+ * away from the text that starts top left in each panel. The third hangs from the hero.
+ */
+.root [data-part="grid"]::before,
+.root [data-part="grid"]::after,
+.root [data-part="hero"]::before {
   content: "";
   position: absolute;
-  width: 14rem;
-  height: 14rem;
-  right: 8%;
-  top: 10%;
-  z-index: 0;
+  z-index: -1;
   border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* Pink-orange orb: above the right-hand panel, its lower tip behind that panel's top edge. */
+.root [data-part="grid"]::before {
+  width: clamp(8rem, 26cqi, 13rem);
+  aspect-ratio: 1;
+  right: -1rem;
+  bottom: calc(100% - 3rem);
   background: linear-gradient(135deg, #ff1493, #ff8a00);
   opacity: 0.85;
+  animation: glass-drift-a 26s ease-in-out infinite alternate;
+}
+
+/* Teal orb: below the first panel, its upper part behind that panel's bottom-left corner. */
+.root [data-part="grid"]::after {
+  width: clamp(7rem, 20cqi, 10rem);
+  aspect-ratio: 1;
+  left: -1rem;
+  top: calc(100% - 3rem);
+  background: radial-gradient(circle at 35% 30%, #5ee6dc, #20b2aa 55%, #0b6f6a);
+  opacity: 0.9;
+  animation: glass-drift-b 32s ease-in-out infinite alternate;
+}
+
+/* Blue orb: hangs from the hero, right of its buttons, down behind the middle panel's top edge. */
+.root [data-part="hero"]::before {
+  width: clamp(6rem, 18cqi, 9rem);
+  aspect-ratio: 1;
+  left: 50%;
+  bottom: -5.5rem;
+  background: radial-gradient(circle at 30% 30%, #6fb6ff, #0080ff 50%, #2a3fd0);
+  opacity: 0.9;
+  animation: glass-drift-c 22s ease-in-out infinite alternate;
+}
+
+@keyframes glass-drift-a {
+  to {
+    transform: translate(-2.5rem, 1.5rem) scale(1.06);
+  }
+}
+
+@keyframes glass-drift-b {
+  to {
+    transform: translate(3rem, -1.25rem) scale(0.94);
+  }
+}
+
+@keyframes glass-drift-c {
+  to {
+    transform: translate(-3.5rem, 0.75rem);
+  }
+}
+
+/*
+ * Glass panels: the data's 15% white tint, over a faint violet base so white text keeps its contrast
+ * where an orb passes behind. Top-edge highlight comes from --shadow; a short text shadow is the
+ * usual glassmorphism safeguard for white type on a moving backdrop.
+ */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"],
+.root [data-part="button"][data-variant="secondary"] {
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background:
+    linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08)),
+    rgb(30 10 90 / 0.24);
+  border-top-color: rgb(255 255 255 / 0.55);
+  border-left-color: rgb(255 255 255 / 0.4);
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"],
-.root [data-part="button"][data-variant="secondary"] {
-  backdrop-filter: blur(15px) saturate(140%);
-  -webkit-backdrop-filter: blur(15px) saturate(140%);
+.root [data-part="hero"] {
+  text-shadow: 0 1px 2px rgb(20 0 60 / 0.35);
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  text-shadow: none;
+}
+
+@container (max-width: 36rem) {
+  /*
+   * Panels stack, and the space above the first one is the hero's buttons: the pink orb moves to
+   * the last panel's bottom-right corner, the teal one is dropped, the blue one tucks off the right edge.
+   */
+  .root [data-part="grid"]::before {
+    bottom: auto;
+    top: calc(100% - 3rem);
+    right: -4rem;
+  }
+
+  .root [data-part="grid"]::after {
+    display: none;
+  }
+
+  .root [data-part="hero"]::before {
+    left: auto;
+    right: -3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root [data-part="grid"]::before,
+  .root [data-part="grid"]::after,
+  .root [data-part="hero"]::before {
+    animation: none;
+    will-change: auto;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .root {
     --surface: rgb(40 18 110 / 0.92);
     --field-bg: rgb(40 18 110 / 0.92);
+  }
+
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    background: rgb(40 18 110 / 0.92);
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="grid"]::before,
+  .root [data-part="grid"]::after,
+  .root [data-part="hero"]::before {
+    display: none;
   }
 }

@@ -58,8 +58,8 @@
     "place": "Google",
     "year_start": 2021,
     "notes": {
-      "en": "Google's 2021 Android 12 beta post (Sameer Samat) announces 'a single design language called Material You'. Wikipedia treats Material Design 3 and Material You as one version. The 2025-05-13 Google post (Mindy Brooks) presents Material 3 Expressive as an update that builds on it, so Expressive is an alias here rather than its own entry. The m3.material.io pages render only with JavaScript; the cards page was opened in a browser on 2026-11-05. All examples are Google's own sites; no third-party site was verified. Spanish keeps the brand name, so name.es equals the English name on purpose (proper name); 'Material 3 expresivo' was seen only in an unopened URL slug.",
-      "es": "La entrada de Google sobre la beta de Android 12 (Sameer Samat, 2021) anuncia un único lenguaje de diseño llamado Material You. Wikipedia trata Material Design 3 y Material You como una sola versión. La entrada de Google del 2025-05-13 (Mindy Brooks) presenta Material 3 Expressive como una actualización que se apoya en él, así que aquí Expressive es un alias y no una entrada propia. Las páginas de m3.material.io solo se muestran con JavaScript; la página de tarjetas se abrió en un navegador el 2026-11-05. Todos los ejemplos son sitios de Google; no se verificó ningún sitio de terceros. En español se mantiene el nombre de marca, así que name.es coincide a propósito con el inglés (nombre propio); 'Material 3 expresivo' solo apareció en la URL de una página que no se abrió."
+      "en": "Google's Android 12 beta post (Sameer Samat, 18 May 2021) announces a single design language called Material You, and describes choosing a wallpaper from which the system extracts dominant colours and applies them across the OS. Wikipedia treats Material Design 3 and Material You as one version. Google's 13 May 2025 post (Mindy Brooks) says Material 3 Expressive builds on Material You, so Expressive is listed here as an alias rather than its own entry. The Spanish name is the brand name, kept in English on purpose.",
+      "es": "La entrada de Google sobre la beta de Android 12 (Sameer Samat, 18 de mayo de 2021) anuncia un único lenguaje de diseño llamado Material You, y describe cómo, al elegir un fondo de pantalla, el sistema extrae los colores dominantes y los aplica en todo el sistema operativo. Wikipedia trata Material Design 3 y Material You como una sola versión. La entrada de Google del 13 de mayo de 2025 (Mindy Brooks) dice que Material 3 Expressive se apoya en Material You, así que aquí Expressive es un alias y no una entrada propia. El nombre en español es el nombre de marca, mantenido en inglés a propósito."
     }
   },
   "use_when": {
@@ -161,26 +161,37 @@
   },
   "examples": [
     {
+      "title": "Material Web (material-web.dev)",
+      "url": "https://material-web.dev/",
+      "type": "site",
+      "note": {
+        "en": "Documentation site of Google's Material 3 web components. The page is a warm cream tonal surface with a large rounded content panel. It notes that the library is in maintenance mode. Official documentation.",
+        "es": "Sitio de documentación de los componentes web de Material 3 de Google. La página es una superficie tonal crema cálida con un panel de contenido grande y redondeado. Indica que la biblioteca está en modo de mantenimiento. Documentación oficial."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "Material Design 3 (m3.material.io), Cards page",
       "url": "https://m3.material.io/components/cards/overview",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05 in a browser: Google's M3 documentation, with tonal lavender surfaces, a pill-shaped navigation rail and large rounded cards. Official documentation.",
-        "es": "Abierto el 2026-11-05 en un navegador: documentación de M3 de Google, con superficies tonales lavanda, un riel de navegación con forma de píldora y tarjetas grandes y redondeadas. Documentación oficial."
+        "en": "Google's M3 documentation (Cards page). The content loads with JavaScript after a few seconds: pale lavender page, navigation rail of round icon buttons with a pill-shaped search button, then a 'Cards' hero with a phone mockup. Official documentation.",
+        "es": "Documentación de M3 de Google (página de Cards). El contenido carga con JavaScript tras unos segundos: página lavanda pálido, riel de navegación de botones de icono redondos con un botón de búsqueda en forma de píldora y luego un hero 'Cards' con una maqueta de teléfono. Documentación oficial."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Material 3 Expressive design language, Wear OS (Android Developers)",
       "url": "https://developer.android.com/design/ui/wear/guides/get-started/design-language",
       "type": "article",
       "note": {
-        "en": "Read 2026-11-06 (the browser was served Google's machine-translated es-419 version): page on Material 3 Expressive for Wear OS, covering deeper tonal palettes, more colour tokens and variable-font axes used for expressive motion.",
-        "es": "Leído el 2026-11-06 (el navegador recibió la versión es-419 traducida automáticamente por Google): página sobre Material 3 Expressive en Wear OS, con paletas tonales más profundas, más tokens de color y ejes de fuente variable usados para el movimiento expresivo."
+        "en": "Wear OS design guide (text page, not a showing of the look) on Material 3 Expressive: deeper tonal palettes, a wider colour-token set and variable-font axes for more expressive type.",
+        "es": "Guía de diseño de Wear OS (página de texto, no una muestra del aspecto) sobre Material 3 Expressive: paletas tonales más profundas, un conjunto más amplio de tokens de color y ejes de fuente variable para una tipografía más expresiva."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -220,7 +231,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

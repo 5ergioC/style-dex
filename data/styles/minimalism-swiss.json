@@ -11,7 +11,7 @@
       "International Style"
     ],
     "es": [
-      "Estilo suizo",
+      "estilo suizo",
       "gráfica suiza"
     ]
   },
@@ -63,8 +63,8 @@
     "place": "Switzerland and Germany",
     "year_start": 1950,
     "notes": {
-      "en": "Swiss National Library: 'The International Style 1950-1970', 'also referred to as the International Typographic Style or the Swiss Style'; it describes 'rational composition with zero ornamentation', a typographic grid, sans-serif type and mostly black-and-white photography, names Armin Hofmann and the Basel and Zurich schools, and says the style was superseded in the 1970s and 1980s. That page places it in Switzerland only; Germany comes from Britannica ('designers in Switzerland and Germany codified Modernist graphic design ... Swiss Design, or the International Typographic Style'; opened in Phase A, returned 403 on 2026-11-04). 'International Style' alone clashes with the architectural International Style. Web minimalism, merged into this seed earlier, is out of scope here and belongs to a future `minimalism` entry.",
-      "es": "Biblioteca Nacional Suiza: 'The International Style 1950-1970', 'también llamado Estilo Tipográfico Internacional o Estilo Suizo'; describe una 'composición racional sin ningún ornamento', una retícula tipográfica, tipos sans serif y fotografía mayormente en blanco y negro, nombra a Armin Hofmann y las escuelas de Basilea y Zúrich, y dice que el estilo fue superado en los años setenta y ochenta. Esa página lo sitúa solo en Suiza; Alemania viene de Britannica ('designers in Switzerland and Germany codified Modernist graphic design ... Swiss Design, or the International Typographic Style'; abierta en la fase A, devolvió 403 el 2026-11-04). 'Estilo Internacional' a secas choca con el Estilo Internacional de la arquitectura. El minimalismo web, fusionado antes en esta semilla, queda fuera de alcance aquí y corresponde a una futura entrada `minimalism`."
+      "en": "The Swiss National Library describes 'The International Style 1950-1970', also called the International Typographic Style or Swiss Style: rational composition with no ornament, a typographic grid, sans-serif type and mostly black-and-white photography, around Armin Hofmann and the schools of Basel and Zurich, superseded in the 1970s and 1980s. Britannica adds that designers in both Switzerland and Germany codified it. 'International Style' on its own also names a movement in architecture.",
+      "es": "La Biblioteca Nacional Suiza describe 'The International Style 1950-1970', también llamado estilo tipográfico internacional o estilo suizo: composición racional sin ornamento, retícula tipográfica, tipos sans serif y fotografía sobre todo en blanco y negro, en torno a Armin Hofmann y las escuelas de Basilea y Zúrich, superado en los años setenta y ochenta. Britannica añade que lo codificaron diseñadores de Suiza y de Alemania. 'Estilo internacional' a secas también nombra un movimiento de arquitectura."
     }
   },
   "use_when": {
@@ -185,10 +185,10 @@
       "type": "site",
       "note": {
         "en": "CSS and JS recreations of International Typographic Style posters, e.g. Hans Neuburg's 'Konstruktive Grafik' (1958), set in Helvetica Neue with links to each pen on CodePen. A homage project, not a commercial production site.",
-        "es": "Recreaciones en CSS y JS de carteles del Estilo Tipográfico Internacional, por ejemplo 'Konstruktive Grafik' (1958) de Hans Neuburg, compuestas en Helvetica Neue, con enlaces a cada pen en CodePen. Un proyecto de homenaje, no un sitio comercial en producción."
+        "es": "Recreaciones en CSS y JS de carteles del estilo tipográfico internacional, por ejemplo 'Konstruktive Grafik' (1958) de Hans Neuburg, compuestas en Helvetica Neue, con enlaces a cada pen en CodePen. Un proyecto de homenaje, no un sitio comercial en producción."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "The International Style 1950-1970 (Swiss National Library)",
@@ -199,7 +199,7 @@
         "es": "Página de la biblioteca sobre el estilo, ilustrada con un cartel de exposición de la época."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
@@ -233,7 +233,7 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Opened in Phase A; returned HTTP 403 when re-checked on 2026-11-04.",
+        "en": "Returned HTTP 403 to automated checks on 2026-11-04.",
         "es": "Abierta en la fase A; devolvió HTTP 403 al revisarla el 2026-11-04."
       }
     },
@@ -270,7 +270,12 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max as 'Minimalism & Swiss Style'; re-scoped to the Swiss Style / International Typographic Style and researched in Phase B (2026-11-04), per Sergio's answers 3 and 4 in research/coverage.md. Slug unchanged. Spanish text is a draft pending review."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

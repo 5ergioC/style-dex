@@ -11,57 +11,69 @@
   height: 100%;
 }
 
-.wave {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  width: 100%;
-  height: clamp(5rem, 22cqi, 11rem);
+/* Holds SVG filter definitions only: takes no space and is never seen. */
+.filterDefs.filterDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
-.cartouche {
-  top: clamp(1rem, 4cqi, 2.5rem);
-  right: clamp(1rem, 4cqi, 2.5rem);
-  display: flex;
-  gap: 0.5rem;
-  align-items: flex-start;
+/* Halftone (HalftoneDecor). Doubled class beats the template's ".root > *" rule. Tone images are white
+   where the paper should stay clean (behind the copy). */
+.halftone.halftone {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-.cartouche span {
-  writing-mode: vertical-rl;
-  padding: 0.5rem 0.25rem;
-  border: 2px solid #1b1b1b;
-  background: #f2e8d5;
-  color: #1b1b1b;
-  font: 600 1rem/1 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
-  letter-spacing: 0.15em;
+.ink {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  mix-blend-mode: multiply;
+  /* White base: anything the rotated screen leaves uncovered stays paper, not solid ink. */
+  background: #fff;
 }
 
-.seal {
-  width: 1.75rem;
-  height: 1.75rem;
-  background: #c8402e;
-  box-shadow: inset 0 0 0 3px #c8402e, inset 0 0 0 5px #f2e8d5;
+/* A square much larger than the sample, centred, so it still covers every corner once rotated. */
+.screen {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(250%, 160rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background:
+    radial-gradient(closest-side, #000, #fff) 0 0 / var(--cell) var(--cell),
+    var(--tone);
+  background-blend-mode: screen;
+  filter: contrast(28);
+  transform: rotate(var(--angle));
 }
 
-.burst {
-  top: clamp(0.5rem, 3cqi, 2rem);
-  right: clamp(0.5rem, 3cqi, 2rem);
-  width: clamp(6rem, 24cqi, 12rem);
-  height: auto;
+/* Colours the thresholded screen: black dots become the ink, white stays white (vanishes on multiply). */
+.ink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink-colour);
+  mix-blend-mode: screen;
 }
 
-@media (max-width: 30rem) {
-  .burst {
-    opacity: 0.35;
-  }
+.ink[data-ink="red"] {
+  --ink-colour: #e63946;
+  --cell: 11px;
+  --angle: 15deg;
+  /* Tone in the screen's own (rotated, oversized) box, so the stops are small percentages. */
+  --tone: radial-gradient(circle at 56% 47%, #000 0%, #222 6%, #999 12%, #fff 17%);
 }
 
-.points {
-  top: 0;
-  right: 0;
-  width: 66%;
-  height: 100%;
-  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 62% 40%, #000 30%, transparent 75%);
-  mask-image: radial-gradient(ellipse 70% 70% at 62% 40%, #000 30%, transparent 75%);
+.ink[data-ink="blue"] {
+  --ink-colour: #1d6fd8;
+  --cell: 9px;
+  --angle: 75deg;
+  --tone: radial-gradient(circle at 45% 43%, #111 0%, #555 5%, #ccc 10%, #fff 14%);
 }

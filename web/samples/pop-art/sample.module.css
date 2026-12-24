@@ -32,13 +32,50 @@
   background-size: 12px 12px;
 }
 
+/* The hero is a comic panel: flat yellow (text never sits on dots), thick frame, hard shadow. A second panel
+   and the starburst are PopArtPanelDecor (Decor.tsx). */
 .root [data-part="hero"] {
   justify-self: start;
-  max-width: min(36rem, 70cqi);
+  max-width: min(34rem, 60cqi);
   padding: clamp(1rem, 3cqi, 1.75rem);
-  background: #fff;
+  background: #ffe600;
   border: 4px solid #111;
   box-shadow: 8px 8px 0 #111;
+}
+
+/* Lead as a speech bubble: white balloon, black outline, tail down left (outline triangle under a fill triangle). */
+.root [data-part="lead"] {
+  position: relative;
+  justify-self: start;
+  margin-bottom: 0.875rem;
+  padding: 0.625rem 1rem;
+  background: #ffffff;
+  color: #111;
+  border: 3px solid #111;
+  border-radius: 1.5rem;
+}
+
+.root [data-part="lead"]::before,
+.root [data-part="lead"]::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 1.75rem;
+  width: 1.5rem;
+  height: 1.125rem;
+  clip-path: polygon(0 0, 100% 0, 15% 100%);
+}
+
+.root [data-part="lead"]::before {
+  background: #111;
+}
+
+.root [data-part="lead"]::after {
+  top: calc(100% - 3px);
+  left: calc(1.75rem + 4px);
+  width: calc(1.5rem - 9px);
+  height: calc(1.125rem - 4px);
+  background: #ffffff;
 }
 
 .root [data-part="title"] {
@@ -49,9 +86,17 @@
   text-shadow: 3px 3px 0 #111;
 }
 
+/* Eyebrow as the panel's caption box, snapped into the top left corner. */
 .root [data-part="eyebrow"] {
+  justify-self: start;
+  margin: calc(-1 * clamp(1rem, 3cqi, 1.75rem)) 0 0.25rem calc(-1 * clamp(1rem, 3cqi, 1.75rem));
+  padding: 0.25rem 0.75rem;
+  background: #ffffff;
+  border-right: 4px solid #111;
+  border-bottom: 4px solid #111;
   font-family: var(--font-display);
   font-size: 1rem;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #111;
 }
@@ -105,5 +150,11 @@
   .root [data-part="button"]:hover {
     transform: translate(-2px, -2px) scale(1.04);
     box-shadow: 6px 6px 0 #111;
+  }
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: 72cqi;
   }
 }

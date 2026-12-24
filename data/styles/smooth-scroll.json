@@ -7,12 +7,12 @@
   "aliases": {
     "en": [
       "inertia scroll",
-      "Lenis scroll",
       "scroll smoothing"
     ],
     "es": [
       "desplazamiento suave",
-      "scroll con inercia"
+      "scroll con inercia",
+      "scroll suavizado"
     ]
   },
   "kinds": [
@@ -50,11 +50,10 @@
     ]
   },
   "origin": {
-    "era": "2020s agency sites",
-    "year_start": 2022,
+    "era": "JavaScript smooth-scroll libraries; Lenis from 2022",
     "notes": {
-      "en": "year_start 2022 is an evidence floor: the darkroomengineering/lenis repository ('Smooth scroll as it should be', MIT) was created 2022-02-21 (GitHub API). The Lenis site, which now redirects to lenis.dev, calls itself 'The smooth scroll library by darkroom.engineering' and says smooth scroll 'used to be a hard sell'. GSAP ScrollSmoother exists but its docs were not opened. The pejorative 'scrolljacking' has no opened source. Spanish name and aliases are drafts.",
-      "es": "year_start 2022 es un mínimo con evidencia: el repositorio darkroomengineering/lenis ('Smooth scroll as it should be', MIT) se creó el 2022-02-21 (API de GitHub). El sitio de Lenis, que ahora redirige a lenis.dev, se presenta como la librería de scroll suave de darkroom.engineering y dice que el scroll suave antes costaba vender. Existe GSAP ScrollSmoother, pero no se abrió su documentación. El término peyorativo 'scrolljacking' no tiene fuente abierta. El nombre y los alias en español son borradores."
+      "en": "The Lenis repository, described as 'Smooth scroll as it should be', was created on GitHub on 2022-02-21 under the MIT license (Lenis repository). The Lenis site says smooth scroll used to be a hard sell, calls the library now the standard behind some ambitious sites, and says it began as an internal tool for keeping WebGL and the DOM in sync; these are its own claims, not independent ones. The Pudding (2017) uses 'scrolljacking' for manipulating the browser's scroll mechanics with JavaScript and calls it generally bad practice, so care around native scrollbars and accessibility is an old concern.",
+      "es": "El repositorio de Lenis, descrito como 'Smooth scroll as it should be', se creó en GitHub el 2022-02-21 con licencia MIT (repositorio de Lenis). El sitio de Lenis dice que el scroll suave antes era difícil de vender, llama a la biblioteca ahora el estándar detrás de algunos sitios ambiciosos y dice que nació como una herramienta interna para sincronizar WebGL y el DOM; son afirmaciones propias, no independientes. The Pudding (2017) usa 'scrolljacking' para manipular con JavaScript la mecánica de scroll del navegador y lo califica de mala práctica en general, así que el cuidado con las barras de scroll nativas y la accesibilidad es una preocupación antigua."
     }
   },
   "use_when": {
@@ -133,14 +132,25 @@
   "examples": [
     {
       "title": "Lenis, smooth scroll library (darkroom.engineering)",
-      "url": "https://lenis.darkroom.engineering/",
+      "url": "https://lenis.dev/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: redirects to lenis.dev; an animated intro, then a long scroll page that uses the library itself. Site design is proprietary; the library is MIT.",
-        "es": "Abierto el 2026-11-05: redirige a lenis.dev; una intro animada y luego una página larga que usa la propia librería. El diseño del sitio es propietario; la librería es MIT."
+        "en": "Opened 2026-12-16: the library's own site ('The smooth scroll library by darkroom.engineering', with a showcase and templates). Site design is proprietary; the library is MIT.",
+        "es": "Abierto el 2026-12-16: el sitio de la propia biblioteca ('The smooth scroll library by darkroom.engineering', con showcase y plantillas). El diseño del sitio es propietario; la biblioteca es MIT."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Lando Norris (official site)",
+      "url": "https://landonorris.com/",
+      "type": "site",
+      "note": {
+        "en": "Production, listed in the Lenis showcase. Opened 2026-12-16 in a browser: the html element has the class 'lenis', and a single wheel tick of about 100 px settled as an eased glide in roughly 0.6 s instead of one jump. Not judged beyond that.",
+        "es": "Producción, incluido en el showcase de Lenis. Abierto el 2026-12-16 en un navegador: el elemento html tiene la clase 'lenis', y un solo giro de rueda de unos 100 px terminó como un deslizamiento suavizado en aproximadamente 0,6 s en lugar de un salto. No se juzgó nada más."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -154,7 +164,7 @@
       "title": "Lenis, Smooth Scroll",
       "url": "https://lenis.dev/",
       "type": "docs",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Read 2026-11-05.",
         "es": "Leído el 2026-11-05."
@@ -164,17 +174,54 @@
       "title": "darkroomengineering/lenis (GitHub)",
       "url": "https://github.com/darkroomengineering/lenis",
       "type": "repo",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Creation date and MIT license read from the GitHub API on 2026-11-05.",
         "es": "Fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+      }
+    },
+    {
+      "title": "\"Skylight Building\", photo by Liam Andrew (StockSnap)",
+      "url": "https://stocksnap.io/photo/skylight-building-52E91D0C67",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "\"Brickwall Building\", photo by Tony Diaz (StockSnap)",
+      "url": "https://stocksnap.io/photo/brickwall-building-UVSNXMW1SY",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "How to implement scrollytelling with six different libraries, Russell Samora, The Pudding (January 2017)",
+      "url": "https://pudding.cool/process/how-to-implement-scrollytelling/",
+      "type": "article",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Source for the term 'scrolljacking': manipulating the browser's scroll mechanics with JavaScript, which it calls generally bad practice.",
+        "es": "Fuente del término 'scrolljacking': manipular con JavaScript la mecánica de scroll del navegador, que califica de mala práctica en general."
       }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-20"
+  }
 }

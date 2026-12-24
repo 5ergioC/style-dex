@@ -1,0 +1,33 @@
+/* Kinetic typography decor: the marquee rows from ./Kinetic, sized for the boxed sample. */
+
+/* Behind the template parts. The doubled class beats the template's `.root > *` (position: relative; z-index: 1). */
+.layer.layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Big outlined copy of the title, sliding left behind the hero. */
+.ghost {
+  position: absolute;
+  inset-inline: 0;
+  top: clamp(1.75rem, 7cqi, 3.5rem);
+  font: 400 clamp(4rem, 18cqi, 10rem) / 1 var(--font-display);
+  text-transform: uppercase;
+  --stroke: 1.5px;
+  --stroke-color: rgb(17 17 17 / 0.32);
+}
+
+/* Solid band sliding right, full bleed between the hero and the cards (grid `order` in sample.module.css). */
+.band {
+  order: 1;
+  margin-inline: calc(-1 * var(--kt-pad));
+  padding-block: 0.55rem 0.45rem;
+  background: #111111;
+  color: #f6d6c8;
+  font: 400 clamp(1.25rem, 4cqi, 2rem) / 1 var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}

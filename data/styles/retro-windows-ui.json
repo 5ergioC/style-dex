@@ -50,7 +50,7 @@
       "Superficies gris plata (#c0c0c0) con bordes biselados claros y oscuros",
       "Barras de título en degradado de azul marino a azul con minimizar, maximizar y cerrar",
       "Botones en relieve y campos hundidos",
-      "Fuente de sistema sans pequeña (tipo MS Sans Serif)",
+      "Fuente de sistema sin serifas, pequeña (tipo MS Sans Serif)",
       "Metáforas de escritorio: barra de tareas, iconos, cuadros de diálogo"
     ]
   },
@@ -59,8 +59,8 @@
     "place": "Microsoft",
     "year_start": 1995,
     "notes": {
-      "en": "year_start 1995: Windows 95 was released to manufacturing on 14 July 1995 and to retail on 24 August 1995 (Wikipedia summary, read 2026-11-05). 98.css ('A design system for building faithful recreations of old UIs', MIT) was created 2020-04-17; it uses no JavaScript and points to XP.css and 7.css as siblings. 7.css belongs to frutiger-aero. windows93.net is JavaScript-only and was not verified. Could be merged with classic-mac-ui into one retro-OS entry; kept separate by editorial decision. Spanish name and aliases are drafts.",
-      "es": "year_start 1995: Windows 95 salió a fabricación el 14 de julio de 1995 y a la venta el 24 de agosto de 1995 (resumen de Wikipedia, leído el 2026-11-05). 98.css ('A design system for building faithful recreations of old UIs', MIT) se creó el 2020-04-17; no usa JavaScript y remite a XP.css y 7.css como proyectos hermanos. 7.css pertenece a frutiger-aero. windows93.net solo funciona con JavaScript y no se verificó. Podría fusionarse con classic-mac-ui en una sola entrada de sistemas retro; se mantiene separado por decisión editorial. El nombre y los alias en español son borradores."
+      "en": "Wikipedia says Windows 95 was released to manufacturing on 14 July 1995 and to retail on 24 August 1995, which is why year_start is 1995. 98.css (MIT, created 17 April 2020) calls itself 'A design system for building faithful recreations of old UIs', ships no JavaScript and points to XP.css and 7.css as sibling projects (its README). XP.css (MIT, created 14 May 2020) offers Windows XP and Windows 98 themes. The listed examples are CSS libraries and their documentation, not production sites.",
+      "es": "Wikipedia dice que Windows 95 salió a fabricación el 14 de julio de 1995 y a la venta el 24 de agosto de 1995, por eso year_start es 1995. 98.css (MIT, creado el 17 de abril de 2020) se define como 'A design system for building faithful recreations of old UIs', no incluye JavaScript y remite a XP.css y 7.css como proyectos hermanos (su README). XP.css (MIT, creado el 14 de mayo de 2020) ofrece temas de Windows XP y de Windows 98. Los ejemplos citados son bibliotecas CSS y su documentación, no sitios en producción."
     }
   },
   "use_when": {
@@ -171,22 +171,22 @@
       "url": "https://jdan.github.io/98.css/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: documentation in the style itself, with silver-grey surfaces, a sample Windows 98 dialog with navy title bar and bevelled buttons.",
-        "es": "Abierto el 2026-11-05: documentación en el propio estilo, con superficies gris plata y un cuadro de diálogo de Windows 98 de ejemplo con barra de título azul marino y botones biselados."
+        "en": "Documentation in the style itself: silver-grey surfaces, a tree-style contents panel, and a sample Windows 98 dialog ('My First VB4 Program') with a navy title bar and bevelled buttons. A library's docs, not a production site.",
+        "es": "Documentación en el propio estilo: superficies gris plata, un panel de contenidos en forma de árbol y un cuadro de diálogo de Windows 98 de ejemplo ('My First VB4 Program') con barra de título azul marino y botones biselados. Documentación de una biblioteca, no un sitio en producción."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "XP.css, Windows XP design system",
       "url": "https://botoxparty.github.io/XP.css/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: documentation page with a sample Windows XP dialog (blue rounded title bar, Luna-style buttons) beside a tree-view navigation. MIT.",
-        "es": "Abierto el 2026-11-06: página de documentación con un cuadro de diálogo de Windows XP de ejemplo (barra de título azul redondeada, botones estilo Luna) junto a una navegación en árbol. MIT."
+        "en": "Documentation page with a theme selector (Windows XP shown by default), a sample XP dialog with a blue rounded title bar and Luna-style buttons, and a tree-view navigation. MIT. A library's docs, not a production site.",
+        "es": "Página de documentación con un selector de tema (Windows XP por defecto), un cuadro de diálogo XP de ejemplo con barra de título azul redondeada y botones estilo Luna, y una navegación en árbol. MIT. Documentación de una biblioteca, no un sitio en producción."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -204,15 +204,15 @@
       "type": "repo",
       "accessed_at": "2026-11-05",
       "note": {
-        "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
-        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
+        "en": "Description, creation date and MIT license read from the GitHub API; README read 2026-12-16 (no JavaScript, links to XP.css and 7.css).",
+        "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub; README leído el 2026-12-16 (sin JavaScript, enlaza a XP.css y 7.css)."
       }
     },
     {
       "title": "Windows 95, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Windows_95",
       "type": "other",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Summary read through the Wikipedia REST API on 2026-11-05 for the release dates.",
         "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05 para las fechas de lanzamiento."
@@ -222,7 +222,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

@@ -3,7 +3,7 @@
 .site {
   --bg: #ffffff;
   --fg: #2c3e50;
-  --muted: #4a5d70;
+  --muted: #3f5163;
   --surface: #ecf0f1;
   --accent: #c0392b;
   --accent-fg: #ffffff;
@@ -22,11 +22,49 @@
   --dur: 150ms;
 }
 
+/* Hero: a flat yellow panel in two columns, copy on the left and a flat illustration (::after) on the right. */
 .root [data-part="hero"] {
   max-width: none;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: clamp(1rem, 4cqi, 2.5rem);
   padding: 1.5rem;
   background: #f1c40f;
   color: #2c3e50;
+}
+
+.root [data-part="hero"] > * {
+  grid-column: 1;
+}
+
+/*
+ * Flat illustration: three solid shapes (sun, two hills) and a 45-degree long shadow under the sun, the
+ * classic flat-era tell. No gradients, no outlines.
+ */
+.root [data-part="hero"]::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  align-self: center;
+  width: clamp(7rem, 24cqi, 13rem);
+  aspect-ratio: 6 / 5;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpolygon points='95.3,18.7 72.7,41.3 132.7,101.3 155.3,78.7' fill='%23d4ac0d'/%3E%3Ccircle cx='84' cy='30' r='16' fill='%23e67e22'/%3E%3Cpolygon points='6,100 46,38 86,100' fill='%231abc9c'/%3E%3Cpolygon points='54,100 82,58 110,100' fill='%2316a085'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Long shadow on the headline: stacked hard offsets in a darker yellow, no blur. */
+.root [data-part="title"] {
+  margin-bottom: 0.375rem;
+  text-shadow:
+    1px 1px 0 #d4ac0d,
+    2px 2px 0 #d4ac0d,
+    3px 3px 0 #d4ac0d,
+    4px 4px 0 #d4ac0d,
+    5px 5px 0 #d4ac0d,
+    6px 6px 0 #d4ac0d,
+    7px 7px 0 #d4ac0d,
+    8px 8px 0 #d4ac0d,
+    9px 9px 0 #d4ac0d,
+    10px 10px 0 #d4ac0d;
 }
 
 .root [data-part="lead"] {
@@ -36,6 +74,38 @@
 .root [data-part="card"] {
   background: #2471a3;
   color: #ffffff;
+}
+
+/* Pictographic icon chips: a solid square with a white glyph, colour only. */
+.root [data-part="card-title"]::before {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%231abc9c'/%3E%3Crect x='11' y='13' width='22' height='18' fill='%23ffffff'/%3E%3Crect x='14' y='17' width='16' height='3' fill='%231abc9c'/%3E%3Crect x='14' y='23' width='10' height='3' fill='%231abc9c'/%3E%3C/svg%3E")
+    center / cover;
+}
+
+.root [data-part="label"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.root [data-part="label"]::before {
+  content: "";
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border-radius: 2px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%239b59b6'/%3E%3Crect x='6' y='8' width='16' height='12' fill='%23ffffff'/%3E%3Cpolygon points='6,8 14,15 22,8' fill='%23d7bde2'/%3E%3C/svg%3E")
+    center / cover;
+}
+
+.root [data-part="glyphs"] {
+  color: #c0392b;
 }
 
 .root [data-part="specimen"] {
@@ -56,4 +126,18 @@
 
 .root [data-part="button"][data-variant="secondary"]:hover {
   background: #23633d;
+}
+
+/* Narrow samples: the copy takes the whole panel and the illustration sits small above it. */
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"]::after {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: end;
+    width: 5.5rem;
+    margin-bottom: -0.5rem;
+  }
 }

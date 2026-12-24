@@ -1,8 +1,10 @@
 /*
  * ASCII rendering: a monospace character grid as the only drawing medium, brightness mapped to the ramp
- * " .:-=+*#%@", green on black. AsciiDecor redraws it about 24 times a second and brightens it under the
- * pointer; frame 0 is the static fallback (no script, reduced motion). Content stays real, readable text
- * (data: traits, palette, tokens, motion).
+ * " .:-=+*#%@", green on black. AsciiFieldDecor (./Decor.tsx, scene in ./art.tsx, shared with the
+ * full-screen demo) fills the whole sample with a live torus over terrain and draws the hero, card,
+ * specimen and field frames in box-drawing characters inside the grid, blank inside so text reads on black.
+ * Without script the parts keep plain dark panels; once the grid is drawn ([data-ready]) the panels go
+ * transparent and the character frames take over.
  */
 .root,
 .site {
@@ -31,9 +33,10 @@
 
 .root [data-part="hero"] {
   justify-self: start;
-  max-width: min(30rem, 50cqi);
-  padding: 0.75rem 1rem;
-  background: rgb(0 0 0 / 0.82);
+  max-width: min(34rem, 56cqi);
+  padding: clamp(1.25rem, 3cqi, 2rem) clamp(1.25rem, 3.5cqi, 2.25rem);
+  background: #000000;
+  border: 1px solid var(--border);
 }
 
 .root [data-part="title"] {
@@ -46,14 +49,31 @@
   color: #f0f0f0;
 }
 
+.root [data-part="button"][data-variant="secondary"]::before {
+  content: "[ " / "";
+}
+
+.root [data-part="button"][data-variant="secondary"]::after {
+  content: " ]" / "";
+}
+
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  background: rgb(11 11 11 / 0.92);
+  padding: clamp(1.25rem, 2.5cqi, 1.75rem);
+  background: #000000;
+}
+
+/* The character grid is drawn: frames come from box-drawing characters, insides are blank cells. */
+.root:has([data-ascii-field][data-ready]) :is([data-part="hero"], [data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 }
 
 @container (max-width: 40rem) {
   .root [data-part="hero"] {
     max-width: none;
+    margin-top: 5rem;
   }
 }

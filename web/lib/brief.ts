@@ -11,6 +11,17 @@ function section(title: string, body: string | undefined): string {
 /** Path of a style's brief file. English keeps the original /styles/<slug>.md. */
 export const briefPath = (slug: string, locale: Locale) => (locale === DEFAULT_LOCALE ? `/styles/${slug}.md` : `/${locale}/briefs/${slug}.md`);
 
+/** English and Spanish aliases together, without repeats (many are the same word in both). */
+export function uniqueAliases(style: Style): string[] {
+  const seen = new Set<string>();
+  return [...style.aliases.en, ...style.aliases.es].filter((alias) => {
+    const key = alias.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 /**
  * Markdown brief for an AI agent, in the reader's language with English fallback per field.
  * Used by the copy buttons and by the static /styles/<slug>.md (English) and /<locale>/briefs/<slug>.md files.
@@ -20,9 +31,9 @@ export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_
   const b = m.brief;
   const t = <T,>(field: { en: T } | undefined) => pick(field, locale)?.value;
   const name = t(style.name)!;
-  const aliases = [...style.aliases.en, ...style.aliases.es];
+  const aliases = uniqueAliases(style);
   const facts = [
-    `- ${b.kinds}: ${style.kinds.join(", ")}`,
+    `- ${b.kinds}: ${style.kinds.map((kind) => m.common.kinds[kind]).join(", ")}`,
     aliases.length ? `- ${b.alsoCalled}: ${aliases.join(", ")}` : "",
     `- ${b.era}: ${style.origin.era}`,
     `- ${b.status}: ${m.common[style.status]}${style.status === "draft" ? ` (${b.draftNote})` : ""}`,

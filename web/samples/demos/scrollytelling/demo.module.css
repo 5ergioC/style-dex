@@ -1,0 +1,478 @@
+/*
+ * Scrollytelling full-screen demo. Tokens, type and the bar-chart motif follow the scrollytelling sample:
+ * warm paper background, serif body, Helvetica display, grey bars that turn crimson when a step points at them,
+ * and a crimson rule marking the active step. Only opacity and transform transition.
+ */
+.demo {
+  --bg: #f7f5f0;
+  --fg: #2b2b2b;
+  --muted: #55524b;
+  --surface: #ffffff;
+  --accent: #b8394b;
+  --accent-fg: #ffffff;
+  --border: #e2ddd3;
+  --bar: #c9c4ba;
+  --radius: 6px;
+  --font: Georgia, "Times New Roman", serif;
+  --font-display: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --gutter: clamp(1.25rem, 6vw, 5.5rem);
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+}
+
+/* ---- Hero ---- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 5rem var(--gutter) 6rem;
+  overflow: hidden;
+}
+
+.eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  max-width: 14ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 8vw, 6.75rem);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  position: relative;
+  z-index: 1;
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  font-size: clamp(1.0625rem, 1.6vw, 1.3125rem);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* The sample's chart, large and quiet behind the hero; the peak bar is already crimson. */
+.heroBars {
+  position: absolute;
+  right: var(--gutter);
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 3%;
+  width: min(44vw, 38rem);
+  height: 50%;
+  border-bottom: 1px solid var(--fg);
+}
+
+.heroBars span {
+  flex: 1;
+  background: var(--border);
+}
+
+.heroBars span[data-on] {
+  background: var(--accent);
+  opacity: 0.85;
+}
+
+.cue {
+  position: absolute;
+  left: var(--gutter);
+  bottom: 1.75rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---- Story: sticky graphic beside the steps ---- */
+.story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  border-top: 1px solid var(--border);
+}
+
+.graphic {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100svh;
+  padding: 5rem var(--gutter) 2.5rem;
+  background: var(--bg);
+}
+
+.chartHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.counter {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.frame {
+  flex: 1;
+  min-height: 0;
+  margin-top: 1rem;
+  padding-top: 3rem;
+  overflow: hidden;
+}
+
+.plot {
+  position: relative;
+  height: 100%;
+  border-bottom: 1px solid var(--fg);
+  transform-origin: 57% 100%;
+  transition: transform 800ms var(--ease);
+}
+
+.plot[data-zoom] {
+  transform: scale(1.4);
+}
+
+/* A grey bar with a crimson fill on top that fades in; the bar grows a touch when it lights up. */
+.bar {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--x) - 6%);
+  width: 12%;
+  height: var(--h);
+  transform-origin: 50% 100%;
+  transition: transform 450ms var(--ease);
+}
+
+.bar::before,
+.bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.bar::before {
+  background: var(--bar);
+}
+
+.bar::after {
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 450ms var(--ease);
+}
+
+.bar[data-on] {
+  transform: scaleY(1.04);
+}
+
+.bar[data-on]::after {
+  opacity: 1;
+}
+
+/* Labels pointing down at a bar. */
+.note,
+.layerLabel {
+  position: absolute;
+  left: var(--x);
+  bottom: calc(var(--h) + 0.9rem);
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius);
+  background: var(--fg);
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.note {
+  opacity: 0;
+  transform: translate(-50%, 0.5rem);
+  transition: opacity 400ms var(--ease), transform 400ms var(--ease);
+}
+
+.note::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 6px solid transparent;
+  border-top-color: var(--fg);
+  transform: translateX(-50%);
+}
+
+.note[data-on] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* The added layer: a dashed second series with crimson points, over the greyed bars. */
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(0.75rem);
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  pointer-events: none;
+}
+
+.layer[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.layer svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.layer polyline {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot {
+  position: absolute;
+  left: var(--x);
+  bottom: var(--h);
+  width: 0.95rem;
+  aspect-ratio: 1;
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+  background: var(--surface);
+  transform: translate(-50%, 50%) scale(0);
+  transition: transform 400ms var(--ease) var(--delay);
+}
+
+.layer[data-on] .dot {
+  transform: translate(-50%, 50%) scale(1);
+}
+
+.layerLabel {
+  bottom: calc(var(--h) + 1rem);
+  background: var(--accent);
+  color: var(--accent-fg);
+  transform: translateX(-85%);
+}
+
+/* Progress: one segment per step, filled up to the active one. */
+.rail {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.375rem;
+  margin-top: 1.25rem;
+}
+
+.rail span {
+  height: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.rail span::before {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 450ms var(--ease);
+}
+
+.rail span[data-on]::before {
+  transform: scaleX(1);
+}
+
+/* Steps: one per screen; the active one gets full ink and a crimson rule, as in the sample. */
+.steps {
+  margin: 0;
+  padding: 0 var(--gutter) 0 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+.card {
+  position: relative;
+  max-width: 28rem;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  opacity: 0.7;
+  transition: opacity 400ms var(--ease);
+}
+
+.card::before,
+.card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+}
+
+.card::before {
+  background: var(--border);
+}
+
+.card::after {
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  transition: transform 500ms var(--ease);
+}
+
+.steps li[data-active] .card {
+  opacity: 1;
+}
+
+.steps li[data-active] .card::after {
+  transform: scaleY(1);
+}
+
+.number {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--accent);
+}
+
+.card h2 {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.card p {
+  margin: 0.875rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* ---- End ---- */
+.end {
+  padding: clamp(4rem, 10vw, 8rem) var(--gutter);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.end h2 {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.end p {
+  max-width: 38rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.end .reduced {
+  display: none;
+  font-size: 1rem;
+}
+
+/* ---- Phones and narrow screens: chart pinned on top, steps scroll under it as cards ---- */
+@media (max-width: 48rem) {
+  .heroBars {
+    width: calc(100% - 2 * var(--gutter));
+    height: 30%;
+    opacity: 0.6;
+  }
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .graphic {
+    z-index: 1;
+    height: 50vh;
+    height: 50svh;
+    padding: 4rem var(--gutter) 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .frame {
+    padding-top: 2.25rem;
+  }
+  .steps {
+    padding: 0 var(--gutter);
+  }
+  .steps li {
+    min-height: 80vh;
+    min-height: 80svh;
+  }
+  .steps li:last-child {
+    padding-bottom: 30svh;
+  }
+  .card {
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    opacity: 0.8;
+  }
+  .card::before,
+  .card::after {
+    top: -1px;
+    bottom: -1px;
+    left: -1px;
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plot,
+  .bar,
+  .bar::after,
+  .note,
+  .layer,
+  .dot,
+  .rail span::before,
+  .card,
+  .card::after {
+    transition: none;
+  }
+  .end .reduced {
+    display: block;
+  }
+}

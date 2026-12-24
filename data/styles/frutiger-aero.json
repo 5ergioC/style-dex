@@ -6,13 +6,10 @@
   },
   "aliases": {
     "en": [
-      "Aero",
-      "Web 2.0 Gloss",
-      "Web 2.0 aesthetic"
+      "Web 2.0 Gloss"
     ],
     "es": [
-      "estética Frutiger Aero",
-      "estética Web 2.0"
+      "estética Frutiger Aero"
     ]
   },
   "kinds": [
@@ -54,11 +51,11 @@
     ]
   },
   "origin": {
-    "era": "Mid-2000s to early 2010s; named in 2018; revival from 2023",
+    "era": "Mid-2000s to early 2010s; named around 2017-2018; revival from 2023",
     "year_start": 2004,
     "notes": {
-      "en": "CARI (Consumer Aesthetics Research Institute) names Windows Vista's 'Aero' guidelines and Adrian Frutiger's typeface as the namesakes and dates the look to about 2005 to 2013. English Wikipedia says it was named in 2018 by Sofi Xian (formerly Sofia Lee) of CARI and that most critics date it 2004 to 2013; year_start 2004 follows Wikipedia. The look returned around 2023 as a nostalgia aesthetic. Overlaps skeuomorphism and glassmorphism. Spanish: es.wikipedia uses 'Frutiger Aero' unchanged, so name.es equals the English name on purpose (proper name).",
-      "es": "CARI (Consumer Aesthetics Research Institute) señala como origen del nombre las pautas 'Aero' de Windows Vista y la tipografía de Adrian Frutiger, y fecha el estilo entre 2005 y 2013 aproximadamente. La Wikipedia en inglés dice que lo bautizó en 2018 Sofi Xian (antes Sofia Lee), de CARI, y que la mayoría de críticos lo sitúan entre 2004 y 2013; year_start 2004 sigue a Wikipedia. El estilo volvió hacia 2023 como estética nostálgica. Se solapa con el esqueumorfismo y el glassmorphism. Español: es.wikipedia usa 'Frutiger Aero' sin traducir, así que name.es coincide a propósito con el nombre inglés (nombre propio)."
+      "en": "CARI (Consumer Aesthetics Research Institute) says the name combines the 'Aero' design guideline of Windows Vista with Adrian Frutiger's typeface, credits the term to Sofi Lee (its attribution box also lists Froyo Tam and Sofi Xian), and describes the corporate-tech look as popular from about 2005 through 2013. Wikipedia says it was named in 2018 by Sofi Xian (formerly Sofia Lee) of CARI (es.wikipedia says 2017), that most critics date its period of influence from 2004 to 2013, that its reflective elements also led to the name Web 2.0 Gloss, and that it re-emerged around 2023 as an internet aesthetic. The start year 2004 follows Wikipedia. es.wikipedia keeps the English name, so the Spanish name is the same on purpose.",
+      "es": "CARI (Consumer Aesthetics Research Institute) dice que el nombre combina la pauta de diseño 'Aero' de Windows Vista con la tipografía de Adrian Frutiger, atribuye el término a Sofi Lee (su cuadro de atribución también cita a Froyo Tam y a Sofi Xian) y describe el aspecto corporativo y tecnológico como popular desde 2005 hasta 2013 aproximadamente. Wikipedia dice que lo bautizó en 2018 Sofi Xian (antes Sofia Lee), de CARI (es.wikipedia dice 2017), que la mayoría de críticos sitúan su periodo de influencia entre 2004 y 2013, que sus elementos reflectantes le dieron también el nombre Web 2.0 Gloss y que volvió hacia 2023 como estética de internet. El año de inicio 2004 sigue a Wikipedia. es.wikipedia mantiene el nombre inglés, así que el nombre en español es el mismo a propósito."
     }
   },
   "use_when": {
@@ -162,26 +159,15 @@
   },
   "examples": [
     {
-      "title": "The Frutiger Aero Archive",
-      "url": "https://frutigeraeroarchive.org/",
-      "type": "site",
-      "note": {
-        "en": "Opened 2026-11-05: fan archive built in the style itself, with a grass-and-sky photo background, glossy dark-green panels, Windows-style icons and a glassy header. Found through a web search on 2026-11-05.",
-        "es": "Abierto el 2026-11-05: archivo de fans construido en el propio estilo, con fondo de foto de césped y cielo, paneles verde oscuro brillantes, iconos al estilo Windows y una cabecera vidriosa. Encontrado con una búsqueda web el 2026-11-05."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-05"
-    },
-    {
       "title": "7.css, Windows 7 UI framework (Khang Nguyen)",
       "url": "https://khang-nd.github.io/7.css/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: documentation page with Windows 7 Aero windows, glass title bars and glossy buttons. Shows the UI chrome only, not the nature imagery.",
-        "es": "Abierto el 2026-11-05: página de documentación con ventanas Aero de Windows 7, barras de título de vidrio y botones brillantes. Muestra solo el marco de interfaz, no las imágenes de naturaleza."
+        "en": "Documentation page of a CSS framework that recreates Windows 7 components, with an Aero-style window with a glass frame in the intro and a Glass frame section. Shows the UI chrome only, not the nature imagery.",
+        "es": "Página de documentación de un framework CSS que recrea componentes de Windows 7, con una ventana de estilo Aero con marco de vidrio en la introducción y una sección Glass frame. Muestra solo el marco de interfaz, no las imágenes de naturaleza."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -215,12 +201,39 @@
         "en": "Source for keeping the name in Spanish.",
         "es": "Fuente para mantener el nombre en español."
       }
+    },
+    {
+      "title": "\"Mountains Valleys\", photo by Antonio Grosz (StockSnap)",
+      "url": "https://stocksnap.io/photo/mountains-valleys-0MOCM0IQIE",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "The Frutiger Aero Archive",
+      "lang": "en",
+      "url": "https://frutigeraeroarchive.org/",
+      "type": "other",
+      "accessed_at": "2026-11-05",
+      "note": {
+        "en": "Fan archive that describes itself as a digital museum and tribute to 2000s aesthetics, Frutiger Aero above all. Returns HTTP 200 to curl on 2026-12-16; automated browsers get 403.",
+        "es": "Archivo de fans que se describe como museo digital y homenaje a las estéticas de los años 2000, sobre todo al Frutiger Aero. Devuelve HTTP 200 a curl el 2026-12-16; los navegadores automatizados reciben 403."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

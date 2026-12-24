@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grain-noise-texture emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; font-family: "Segoe UI", system-ui, sans-serif; color: #2a1712;
+    background: radial-gradient(circle at 72% 38%, #f6b18a 0, #e0704a 26%, #8c3b3b 55%, #3b1d2a 100%); }
+  /* Coarse film grain over the whole page, blended so it tints instead of covering. The noise tile is drawn at
+     half size and scaled up, so each grain is about 2px and still reads after the card thumbnail is downscaled. */
+  body::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.9; mix-blend-mode: overlay; background-size: 240px 240px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .sun { position: absolute; left: 560px; top: 90px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #ffe2c4, #f49a6a 60%, #d9634a); filter: blur(1px); }
+  nav { position: absolute; z-index: 2; left: 40px; right: 40px; top: 26px; display: flex; justify-content: space-between; font-size: 15px; color: #fbe6d8; }
+  nav b { letter-spacing: 0.2em; }
+  h1 { position: absolute; z-index: 2; left: 40px; top: 300px; font: 400 104px/0.9 Georgia, serif; letter-spacing: -0.04em; color: #fbe6d8; }
+  h1 em { font-style: italic; }
+  .card { position: absolute; z-index: 2; right: 40px; bottom: 40px; width: 300px; padding: 22px; border-radius: 4px; background: #fbe6d8; color: #2a1712; font-size: 15px; line-height: 1.45; }
+  .card b { display: block; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; color: #8c3b3b; }
+</style>
+</head>
+<body>
+  <div class="sun"></div>
+  <nav><b>FILM 35</b><span>Programme · Venue · Members</span></nav>
+  <h1>Late <em>summer</em><br>screenings</h1>
+  <div class="card"><b>Friday double bill</b>Two restored prints on the rooftop, blankets provided, doors at 20:30.</div>
+</body>
+</html>

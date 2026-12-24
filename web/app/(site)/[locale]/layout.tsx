@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import "../../globals.css";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const m = getMessages(locale);
   return {
     ...brandMetadata(locale, m.meta.title, m.meta.description, m.meta.ogAlt),
-    title: { default: m.meta.title, template: `%s · ${m.meta.title}` },
+    title: { default: `${m.meta.title} · ${m.gallery.title}`, template: `%s · ${m.meta.title}` },
     description: m.meta.description,
     alternates: { languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/`])) },
   };
@@ -41,7 +41,8 @@ export default async function LocaleLayout({ children, params }: Params & { chil
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="alternate" type="text/plain" href={llmsPath(locale)} title="llms.txt" />
       </head>
-      <body>
+      {/* The try-style script (components/TryStyle.tsx) may add a class before hydration. */}
+      <body suppressHydrationWarning>
         <a className="skip-link" href="#main">
           {m.nav.skip}
         </a>
@@ -53,7 +54,9 @@ export default async function LocaleLayout({ children, params }: Params & { chil
             markSvg={brandMark()}
           />
           <main id="main" tabIndex={-1}>
-            {children}
+            {/* Every navigation crossfades the page; named elements (the emblem) morph instead. The "page"
+                class lets globals.css turn off the size morph between pages of different heights. */}
+            <ViewTransition default="page">{children}</ViewTransition>
           </main>
           <SiteFooter locale={locale} m={m} markSvg={brandMark({ defs: false })} />
         </TryStyleProvider>

@@ -1,0 +1,25 @@
+/* Custom cursor sample decor (Decor.tsx). The cursor itself is drawn by cursor.module.css. */
+.hint {
+  margin: 0;
+  justify-self: start;
+  padding: 0.25rem 0.625rem;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  font: 500 0.8125rem/1.4 var(--font);
+  color: var(--muted);
+}
+
+/* The still picture sits in the hero's empty right side: a trail rising into the labelled ring. */
+.still.still {
+  top: clamp(2.5rem, 9cqi, 5rem);
+  right: clamp(1rem, 5cqi, 3rem);
+  width: clamp(9rem, 30cqi, 17rem);
+  height: clamp(7rem, 22cqi, 12rem);
+}
+
+/* Narrow samples: the title takes the full width, so the picture would run over it. */
+@container (max-width: 40rem) {
+  .still.still {
+    display: none;
+  }
+}

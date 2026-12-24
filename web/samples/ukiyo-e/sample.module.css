@@ -1,4 +1,9 @@
-/* Ukiyo-e: flat colour fields, bold outlines, banded bokashi sky, wave, cartouche and red seal on warm paper (data: traits, tokens, css_hints). The wave and cartouche are in samples/decor.tsx. */
+/*
+ * Ukiyo-e: flat colour fields, bold outlines, banded bokashi sky, wave and cloud patterns, cartouche and red
+ * seal on warm washi paper (data: traits, tokens, css_hints). The decor (./Decor.tsx) adds the seigaiha
+ * band, kasumi cloud, paper grain, the Great Wave across the lower half and the cartouche; the cards are
+ * paper and ink blocks printed over the wave, with the outline colour as their key block.
+ */
 .root,
 .site {
   --bg: #f2e8d5;
@@ -24,14 +29,29 @@
 }
 
 .root {
-  padding-bottom: clamp(6rem, 24cqi, 12rem);
+  --uk-band: clamp(1.25rem, 4cqi, 2rem);
+  /* Bokashi sky: indigo banded down to mid blue and into the paper, starting under the seigaiha band. */
+  --bg-image: linear-gradient(
+    to bottom,
+    #1f3a5f 0 var(--uk-band),
+    rgb(31 58 95 / 0.7) var(--uk-band),
+    rgb(62 110 156 / 0.45) calc(var(--uk-band) + 9%),
+    rgb(62 110 156 / 0.12) calc(var(--uk-band) + 22%),
+    transparent 36%
+  );
+  padding-top: calc(var(--uk-band) + clamp(1.25rem, 4cqi, 2.5rem));
+  padding-bottom: clamp(5rem, 18cqi, 9rem);
 }
 
 .root [data-part="hero"] {
-  max-width: min(36rem, 70cqi);
+  max-width: min(34rem, 64cqi);
 }
 
 .root [data-part="eyebrow"] {
+  justify-self: start;
+  padding: 0.15rem 0.5rem;
+  border: 2px solid #1b1b1b;
+  background: #f8f1e3;
   font-family: var(--font-display);
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -42,15 +62,39 @@
   color: #1f3a5f;
 }
 
+/* Woodblock prints: flat blocks with a black key-block outline and a thin inner rule. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  outline: 1px solid currentColor;
+  outline-offset: -7px;
+  box-shadow: 5px 5px 0 #1b1b1b;
+}
+
+/* Cards printed over the wave: nearly opaque ink and paper, so the wave shows at the edges only. */
 .root [data-part="card"] {
-  background: #1f3a5f;
+  background: rgb(31 58 95 / 0.94);
   color: #f2e8d5;
 }
 
 .root [data-part="specimen"] {
-  background: #d9a441;
+  background: rgb(217 164 65 / 0.95);
+}
+
+.root [data-part="field"] {
+  background: rgb(248 241 227 / 0.94);
 }
 
 .root [data-part="specimen"] [data-part="glyphs"] {
   color: #1f3a5f;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  box-shadow: 3px 3px 0 #1b1b1b;
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"] {
+    max-width: calc(100% - 5.5rem);
+  }
 }

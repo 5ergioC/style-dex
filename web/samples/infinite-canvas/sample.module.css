@@ -1,6 +1,8 @@
 /*
- * Infinite canvas: a dot-grid board you pan by dragging (InfiniteCanvasDecor), notes placed by coordinates,
- * a floating toolbar, minimal fixed chrome. Panning is direct manipulation, so it stays on under reduced
+ * Infinite canvas: the whole sample is a dot-grid board (InfiniteCanvasSampleDecor in ./Decor.tsx). The hero,
+ * the cards, sticky notes and connectors sit on it and pan (drag) and zoom (Ctrl/⌘ + wheel, pinch, toolbar)
+ * together through the camera shared with the full-screen demo (./camera.ts, ./art.tsx). A floating toolbar
+ * and a minimap are the only fixed chrome. Panning is direct manipulation, so it stays on under reduced
  * motion; nothing animates on its own (data: traits, tokens, ratings).
  */
 .root,
@@ -53,25 +55,8 @@
   box-shadow: var(--shadow);
 }
 
-/* Floating toolbar. */
-.root [data-part="grid"]::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -3.5rem;
-  width: 10rem;
-  height: 2.5rem;
-  translate: -50% 0;
-  border-radius: 10px;
-  background:
-    radial-gradient(circle, #4f6bed 0 6px, transparent 7px) 18% 50% / 2.5rem 2.5rem no-repeat,
-    radial-gradient(circle, #9a9a96 0 5px, transparent 6px) 50% 50% / 2.5rem 2.5rem no-repeat,
-    radial-gradient(circle, #9a9a96 0 5px, transparent 6px) 82% 50% / 2.5rem 2.5rem no-repeat,
-    #fff;
-  box-shadow: 0 4px 14px rgb(0 0 0 / 0.14);
-}
-
+/* Room for the floating toolbar (Decor.tsx) under the cards at 100%. */
 .root [data-part="grid"] {
   position: relative;
-  margin-bottom: 4rem;
+  margin-bottom: 3.5rem;
 }

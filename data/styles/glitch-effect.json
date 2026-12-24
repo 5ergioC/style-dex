@@ -7,9 +7,7 @@
   "aliases": {
     "en": [
       "digital glitch",
-      "RGB split",
-      "datamosh look",
-      "glitch art"
+      "RGB split"
     ],
     "es": [
       "glitch",
@@ -52,11 +50,10 @@
     ]
   },
   "origin": {
-    "era": "2010s web, from glitch art",
-    "year_start": 2017,
+    "era": "Glitch art with 20th-century roots; CSS and WebGL glitch effects on the web",
     "notes": {
-      "en": "Wikipedia (summary read 2026-11-05) describes glitch art as a movement that uses digital or analog errors for aesthetic purposes, retrospectively traced to 20th-century practices. year_start 2017 is an evidence floor for the web effect only: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') was created 2017-12-21, with no license per the GitHub API; its demo now lives at tympanus.net/Tutorials/CSSGlitchEffect/ (the Development/ URL returned a 404). The three.js glitch example opens behind a photosensitivity warning, which is itself a sign of the accessibility risk. Overlaps cyberpunk-ui. Spanish name is a draft.",
-      "es": "Wikipedia (resumen leído el 2026-11-05) describe el glitch art como un movimiento que usa errores digitales o analógicos con fines estéticos, rastreado retrospectivamente hasta prácticas del siglo XX. year_start 2017 es un mínimo con evidencia solo para el efecto web: codrops/CSSGlitchEffect ('powered by CSS animations and the clip-path property') se creó el 2017-12-21, sin licencia según la API de GitHub; su demo está ahora en tympanus.net/Tutorials/CSSGlitchEffect/ (la URL bajo Development/ devolvía 404). El ejemplo de glitch de three.js se abre tras un aviso de fotosensibilidad, lo que ya indica el riesgo de accesibilidad. Se solapa con cyberpunk-ui. El nombre en español es un borrador."
+      "en": "Wikipedia describes glitch art as a movement that uses digital or analogue errors for aesthetic purposes. It names Len Lye's A Colour Box (1935) and Nam June Paik's TV Magnet (1965) as precursors and says the word became associated with glitch music in the mid-1990s; it does not mention web effects. Codrops' CSSGlitchEffect repository ('powered by CSS animations and the clip-path property') is one web recipe, but it dates a repository, not the effect, so no start year is given. The three.js glitch example opens behind a warning that it may trigger seizures in people with photosensitive epilepsy.",
+      "es": "Wikipedia describe el glitch art como un movimiento que usa errores digitales o analógicos con fines estéticos. Nombra A Colour Box de Len Lye (1935) y TV Magnet de Nam June Paik (1965) como precursores y dice que la palabra se asoció con la música glitch a mediados de los noventa; no menciona efectos web. El repositorio CSSGlitchEffect de Codrops ('powered by CSS animations and the clip-path property') es una receta web, pero fecha un repositorio y no el efecto, así que no se indica año de inicio. El ejemplo de glitch de three.js se abre tras un aviso de que puede provocar convulsiones en personas con epilepsia fotosensible."
     }
   },
   "use_when": {
@@ -167,22 +164,22 @@
       "url": "https://threejs.org/examples/webgl_postprocessing_glitch.html",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: the page opens behind a photosensitivity warning with an 'OK' button; the effect itself was not viewed. Official three.js example.",
-        "es": "Abierto el 2026-11-05: la página se abre tras un aviso de fotosensibilidad con un botón 'OK'; no se vio el efecto en sí. Ejemplo oficial de three.js."
+        "en": "Official three.js example. The page opens behind a warning that it may trigger seizures for people with photosensitive epilepsy; the effect starts after pressing 'Okay'.",
+        "es": "Ejemplo oficial de three.js. La página se abre tras un aviso de que puede provocar convulsiones en personas con epilepsia fotosensible; el efecto empieza al pulsar 'Okay'."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Image Glitch Effect, Codrops demo (CSSGlitchEffect)",
       "url": "https://tympanus.net/Tutorials/CSSGlitchEffect/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a dark full-screen image titled 'Haunted' broken into CSS clip-path glitch slices. The earlier Development/ URL returned a 404; this is the demo's current address. No license per the GitHub API, so the code is all rights reserved.",
-        "es": "Abierto el 2026-11-06: una imagen oscura a pantalla completa titulada 'Haunted', partida en cortes glitch hechos con clip-path en CSS. La URL anterior bajo Development/ devolvía 404; esta es la dirección actual de la demo. Sin licencia según la API de GitHub, así que el código tiene todos los derechos reservados."
+        "en": "Codrops demo: a dark full-screen forest photograph titled 'Haunted' with serif text, built to show CSS clip-path glitch slices (the demo page says 'CSS only image glitching with clip-path'). Demo, not production. The repository's licence is not stated, so treat the code as all rights reserved.",
+        "es": "Demo de Codrops: una fotografía oscura de bosque a pantalla completa titulada 'Haunted', con texto serif, hecha para mostrar cortes glitch con clip-path en CSS (la propia demo dice 'CSS only image glitching with clip-path'). Demo, no producción. El repositorio no indica licencia, así que el código tiene todos los derechos reservados."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -197,29 +194,45 @@
       "title": "Glitch art, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Glitch_art",
       "type": "other",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
-        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+        "en": "Read 2026-12-16 (page fetch): definition, precursors (1935, 1965) and the mid-1990s link with glitch music.",
+        "es": "Leído el 2026-12-16 (descarga de la página): definición, precursores (1935, 1965) y el vínculo con la música glitch a mediados de los noventa."
       }
     },
     {
       "title": "codrops/CSSGlitchEffect (GitHub)",
       "url": "https://github.com/codrops/CSSGlitchEffect",
       "type": "repo",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "three.js example: postprocessing / digital glitch",
       "url": "https://threejs.org/examples/webgl_postprocessing_glitch.html",
       "type": "docs",
       "accessed_at": "2026-11-05"
+    },
+    {
+      "title": "\"Guy Man\", photo by Francisco Moreno (StockSnap)",
+      "url": "https://stocksnap.io/photo/guy-man-IX7PKCRKDK",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

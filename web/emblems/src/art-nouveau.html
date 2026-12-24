@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>art-nouveau emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f3ead7; font-family: Georgia, serif; color: #3b4a2f; }
+  /* Ornamental border: double gold rule with rounded inner corners */
+  .border { position: absolute; inset: 16px; border: 3px double #b8862b; border-radius: 6px; pointer-events: none; }
+  .border::after { content: ""; position: absolute; inset: 8px; border: 1px solid #7a8b5a; border-radius: 40px 4px 40px 4px; }
+  svg.vines { position: absolute; inset: 0; width: 960px; height: 600px; }
+  nav { position: absolute; left: 60px; right: 470px; top: 46px; display: flex; justify-content: space-between; font: italic 16px Georgia, serif; color: #4a3426; }
+  h1 { position: absolute; left: 58px; top: 120px; font: 400 80px/0.95 Gabriola, "Palatino Linotype", Georgia, serif; color: #4a3426; letter-spacing: 0.01em; }
+  h1 span { display: block; color: #b8862b; font-size: 0.62em; }
+  p { position: absolute; left: 62px; top: 392px; width: 340px; font-size: 17px; line-height: 1.55; color: #3b4a2f; }
+  .cta { position: absolute; left: 62px; top: 480px; padding: 12px 26px; border: 1.5px solid #4a3426; border-radius: 999px; font: italic 16px Georgia, serif; color: #4a3426; background: #efe1c2; }
+  /* Arched frame around the poster */
+  .arch { position: absolute; left: 520px; top: 38px; width: 360px; height: 524px; border-radius: 180px 180px 8px 8px; padding: 14px; background: #7a8b5a; box-shadow: inset 0 0 0 3px #b8862b, 0 14px 30px rgb(74 52 38 / 0.25); }
+  .arch .inner { width: 100%; height: 100%; border-radius: 166px 166px 4px 4px; overflow: hidden; box-shadow: 0 0 0 2px #f3ead7; }
+  .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+</style>
+</head>
+<body>
+  <svg class="vines" viewBox="0 0 960 600" fill="none" stroke-linecap="round">
+    <path d="M34 560 C 66 500, 28 440, 56 380 S 66 280, 38 230" stroke="#7a8b5a" stroke-width="3" />
+    <path d="M470 580 C 430 500, 510 450, 470 380 S 420 300, 490 250 S 520 160, 470 110" stroke="#b8862b" stroke-width="2.5" />
+    <path d="M470 380 c 18 -8, 30 -24, 26 -44 c -16 6, -26 22, -26 44 z M490 250 c -20 -4, -34 -18, -36 -38 c 18 2, 32 16, 36 38 z" fill="#7a8b5a" stroke="none" />
+    <circle cx="470" cy="104" r="9" fill="#c9a0a0" stroke="#4a3426" stroke-width="1.5" />
+  </svg>
+  <div class="border"></div>
+  <nav><span>Exhibitions</span><span>Collection</span><span>Visit</span></nav>
+  <h1><span>The posters of</span>Alphonse<br>Mucha</h1>
+  <p>Lithographs, decorative panels and theatre posters from the 1890s.</p>
+  <span class="cta">Plan your visit</span>
+  <div class="arch"><div class="inner"><img src="img/mucha-lorenzaccio-cma-1973-1018.jpg" alt=""></div></div>
+</body>
+</html>

@@ -5,15 +5,9 @@
     "es": "Arte pop"
   },
   "aliases": {
-    "en": [
-      "pop art",
-      "Pop",
-      "comic pop",
-      "Lichtenstein style"
-    ],
+    "en": [],
     "es": [
-      "pop art",
-      "estilo pop"
+      "pop art"
     ]
   },
   "kinds": [
@@ -62,8 +56,8 @@
     "era": "mid-1950s Britain, late 1950s United States",
     "place": "United Kingdom and United States",
     "notes": {
-      "en": "Tate dates pop art to the mid 1950s in Britain and the late 1950s in the United States; it also cites Richard Hamilton's 1957 letter listing pop art's characteristics, which the census used as year_start; the key is omitted here because it is not a founding date. Spelling: Tate writes 'pop art'; Museo Thyssen uses both 'arte pop' and 'pop art'. On the web the comic (Lichtenstein) look overlaps with the halftone entry. year_start left empty (checked 2026-11-04): Tate gives 'mid 1950s in Britain' and Britannica 'late 1950s', with no founding year; the 1957 Hamilton letter is a description, not a start, and accounts of the term's first use conflict.",
-      "es": "Tate fecha el pop art a mediados de los cincuenta en Gran Bretaña y a finales de los cincuenta en Estados Unidos; también cita la carta de Richard Hamilton de 1957 que enumera las características del pop art, que el censo usó como year_start; aquí se omite la clave porque no es una fecha fundacional. Grafía: Tate escribe 'pop art'; el Museo Thyssen usa tanto 'arte pop' como 'pop art'. En la web el aspecto de cómic (Lichtenstein) se solapa con la entrada de halftone. year_start vacío (revisado 2026-11-04): Tate da 'mediados de los cincuenta en Gran Bretaña' y Britannica 'finales de los cincuenta', sin año fundacional; la carta de Hamilton de 1957 es una descripción, no un inicio, y los relatos sobre el primer uso del término se contradicen."
+      "en": "Tate dates pop art to Britain in the mid-1950s and the United States in the late 1950s, with sources in Hollywood films, advertising, packaging, pop music and comic books; it cites Richard Hamilton's 1957 list describing it as designed for a mass audience, short-lived, low-cost, witty and glamorous. The Museo Thyssen says Roy Lichtenstein made his first large works from comic images in 1961, imitating Ben-Day dots, an industrial printing process, and painting almost only in primary colours. The Spanish dictionary (RAE) lists 'arte pop' under the entry 'pop'.",
+      "es": "La Tate sitúa el pop art en Gran Bretaña a mediados de los años cincuenta y en Estados Unidos a finales de esa década, con fuentes en el cine de Hollywood, la publicidad, los envases, la música pop y los cómics; cita la lista de Richard Hamilton de 1957, que lo describe como pensado para un público de masas, efímero, barato, ingenioso y glamuroso. El Museo Thyssen dice que Roy Lichtenstein realizó en 1961 sus primeras obras de gran formato con imágenes de cómics, imitando los puntos Ben-Day, un proceso de impresión industrial, y pintando casi solo con colores primarios. El diccionario de la RAE recoge «arte pop» dentro de la entrada «pop»."
     }
   },
   "use_when": {
@@ -175,26 +169,37 @@
   },
   "examples": [
     {
+      "title": "WarholArts, concept showcase by BL/S Studio (Webflow)",
+      "url": "https://warhol-arts.webflow.io/",
+      "type": "site",
+      "note": {
+        "en": "Concept showcase for a Warhol exhibition built in Webflow, shown on its webflow.io address; it is not a live institution or client site. The page uses Warhol imagery under no stated licence, so do not copy it. Opened 2026-12-16: a near-black page with a huge cream condensed 'WARHOL' title and a pink lips sticker; further down, silkscreen-style Elvis panels in flat colour and a Campbell's soup can. The pop art comes from the Warhol imagery and bold type; the page itself is dark and editorial, with no Ben-Day dots.",
+        "es": "Proyecto conceptual de una exposición de Warhol hecho en Webflow, en su dirección webflow.io; no es el sitio de una institución ni de un cliente. Usa imágenes de Warhol sin licencia indicada; no se debe copiar nada. Abierto el 2026-12-16: una página casi negra con un enorme título condensado 'WARHOL' en crema y una pegatina de labios rosa; más abajo, paneles de Elvis al estilo serigrafía en color plano y una lata de sopa Campbell's. El arte pop viene de las imágenes de Warhol y la tipografía audaz; la página en sí es oscura y editorial, sin puntos Ben-Day."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
       "title": "daisyUI UI trends: Pop Art admin demo ('Shelf Pop')",
       "url": "https://trends.daisyui.com/pop-art/admin/demo/",
       "type": "site",
       "note": {
-        "en": "Demo, not production. Yellow sidebar, black outlines on stat cards, heavy condensed capitals ('BIG PRINTS. GOOD NUMBERS.'), a red primary button and a photo of repeated supermarket products. No Ben-Day dots in the first screen. No open license shown on the trends site.",
-        "es": "Demo, no producción. Barra lateral amarilla, contornos negros en las tarjetas de estadística, mayúsculas condensadas pesadas ('BIG PRINTS. GOOD NUMBERS.'), un botón principal rojo y una foto de productos de supermercado repetidos. Sin puntos Ben-Day en la primera pantalla. El sitio de tendencias no muestra licencia abierta."
+        "en": "Catalog demo, not a production site. Opened 2026-12-16: yellow sidebar, black outlines on stat cards, heavy condensed capitals ('BIG PRINTS. GOOD NUMBERS.'), a red primary button and a photo of repeated supermarket products. No Ben-Day dots in the first screen. No open license shown on the trends site.",
+        "es": "Demo de catálogo, no un sitio en producción. Abierta el 2026-12-16: barra lateral amarilla, contornos negros en las tarjetas de estadística, mayúsculas condensadas pesadas ('BIG PRINTS. GOOD NUMBERS.'), un botón principal rojo y una foto de productos de supermercado repetidos. Sin puntos Ben-Day en la primera pantalla. El sitio de tendencias no muestra licencia abierta."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Pop Art Website (Cody Hartleben, Behance)",
       "url": "https://www.behance.net/gallery/7956539/Pop-Art-Website",
       "type": "site",
       "note": {
-        "en": "Concept, not production: an art-history and design project published 3 Apr 2013, shown as screen mock-ups with no live link. The mock-up shows blue halftone dots, a magenta panel, a 'POP ART' wordmark, a speech bubble and a Warhol-style soup can. No license shown on the project page; treated as all rights reserved. Re-checked 2026-11-04 in a browser (curl gets 403 from bot protection): still live; halftone dots, POP ART wordmark, soup can and speech bubble visible.",
-        "es": "Concepto, no producción: un proyecto de historia del arte y diseño publicado el 3 de abril de 2013, mostrado como maquetas de pantalla sin enlace en vivo. La maqueta muestra puntos de semitono azules, un panel magenta, un logotipo 'POP ART', un globo de diálogo y una lata de sopa al estilo Warhol. La página del proyecto no muestra licencia; se trata como todos los derechos reservados. Revisado de nuevo el 2026-11-04 en un navegador (curl recibe 403 por protección antibots): sigue en línea; se ven los puntos de semitono, el logotipo POP ART, la lata de sopa y el globo de diálogo."
+        "en": "Concept, not production: an art-history and design project by Cody Hartleben (published 3 Apr 2013), shown as screen mock-ups with no live link. Re-opened 2026-12-16 in a browser (curl and fetch tools get 403): the mock-ups show a Warhol-style soup can, a Warhol-style portrait in blocks of blue, magenta and yellow, and speech bubbles reading 'CHECK IT OUT!'. No license shown on the project page; treated as all rights reserved.",
+        "es": "Concepto, no producción: un proyecto de historia del arte y diseño de Cody Hartleben (publicado el 3 de abril de 2013), mostrado como maquetas de pantalla sin enlace en vivo. Reabierto el 2026-12-16 en un navegador (curl y las herramientas de descarga reciben 403): las maquetas muestran una lata de sopa al estilo Warhol, un retrato al estilo Warhol en bloques de azul, magenta y amarillo, y globos de diálogo con el texto 'CHECK IT OUT!'. La página del proyecto no muestra licencia; se trata como todos los derechos reservados."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -250,12 +255,34 @@
       "url": "https://www.culturagenial.com/es/movimientos-artisticos-del-siglo-xx/",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "\"Woman Smile\", photo by Kristin Hardwick (StockSnap)",
+      "url": "https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "pop, Diccionario de la lengua española (RAE)",
+      "url": "https://dle.rae.es/pop",
+      "type": "docs",
+      "accessed_at": "2026-12-16"
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry written from the Phase A census and notes plus a new example search on 2026-11-04 (Awwwards queries for pop art, comic, warhol, lichtenstein, halftone; CSS Design Awards; Behance). No production example found: Warhol Arts and waaarhol.com take Warhol as subject (waaarhol.com is down), comic.modular.com is cartoon illustration rather than Pop Art. Spanish text is a draft."
+    "note": "Written for StyleDex from the sources listed on this page. No production website using the style was found; the examples are demos or reference works."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

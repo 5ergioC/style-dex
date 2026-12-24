@@ -26,25 +26,48 @@
 }
 
 .root {
+  --photo-w: clamp(9rem, 34cqi, 20rem);
   padding: clamp(1.5rem, 7cqi, 5rem);
+  padding-right: calc(var(--photo-w) + clamp(1.5rem, 6cqi, 4rem));
   gap: clamp(2rem, 6cqi, 4rem);
 }
 
-/* A tall, muted photograph with generous margins. */
+/* A tall, muted photograph bleeding off the top, right and bottom edges. */
 .root::before {
   content: "";
   position: absolute;
   z-index: 0;
-  top: clamp(1.5rem, 7cqi, 5rem);
-  right: clamp(1.5rem, 7cqi, 5rem);
-  width: clamp(7rem, 26cqi, 15rem);
-  aspect-ratio: 3 / 4;
-  background: linear-gradient(175deg, #d9d2c5, #8a8073 75%, #6f665b);
+  inset: 0 0 0 auto;
+  width: var(--photo-w);
+  background: url("/sample-img/ceramics.webp") 30% 50% / cover;
+  filter: saturate(0.6);
+}
+
+/* A plate number on a hairline, set in the margin beside the photograph. */
+.root::after {
+  content: "01";
+  content: "01" / "";
+  position: absolute;
+  z-index: 0;
+  right: calc(var(--photo-w) + 0.75rem);
+  bottom: clamp(1.5rem, 7cqi, 5rem);
+  padding-top: 6.5rem;
+  writing-mode: vertical-rl;
+  font: 500 0.6875rem/1 var(--font);
+  letter-spacing: 0.24em;
+  color: #5d564d;
+  background: linear-gradient(#b9b0a2, #b9b0a2) 50% 0 / 1px 5.75rem no-repeat;
 }
 
 .root [data-part="hero"] {
-  max-width: min(30rem, 52cqi);
+  max-width: 30rem;
   gap: 1.25rem;
+}
+
+/* Hairline rows beside the photograph, two across when there is room. */
+.root [data-part="grid"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  column-gap: clamp(1.25rem, 4cqi, 2.5rem);
 }
 
 .root [data-part="eyebrow"] {
@@ -96,13 +119,43 @@
   padding-inline: 0;
 }
 
+/* Narrow samples: the photograph becomes a full-bleed band across the top; the plate number goes. */
+@container (max-width: 36rem) {
+  .root {
+    --photo-h: clamp(10rem, 56cqi, 14rem);
+    padding-top: calc(var(--photo-h) + clamp(1.5rem, 7cqi, 5rem));
+    padding-right: clamp(1.5rem, 7cqi, 5rem);
+  }
+  .root::before {
+    inset: 0 0 auto 0;
+    width: auto;
+    height: var(--photo-h);
+    background-position: 50% 40%;
+  }
+  .root::after {
+    display: none;
+  }
+}
+
+/* A slow reveal: the photograph fades in while it settles from a slight scale; nothing bounces. */
 @media (prefers-reduced-motion: no-preference) {
   .root::before {
-    animation: settle 1.6s var(--ease) both;
+    transform-origin: 50% 30%;
+    animation: settle 2.4s var(--ease) both;
+  }
+  .root::after {
+    animation: settle-caption 2.4s 0.6s var(--ease) both;
   }
 }
 
 @keyframes settle {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes settle-caption {
   from {
     opacity: 0;
   }

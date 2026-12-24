@@ -35,29 +35,46 @@
   z-index: 0;
   inset: 0;
   background-image: var(--grain);
-  background-size: 200px;
-  opacity: 0.3;
+  background-size: 180px;
+  /* Strong enough to read at a glance: contrast pushes the noise to near black and white before blending. */
+  filter: contrast(170%) brightness(105%);
+  opacity: 0.7;
   mix-blend-mode: overlay;
   pointer-events: none;
 }
 
+/*
+ * The grainy gradient sphere owns the hero: large, bleeding off the top right, lit from the side that faces the
+ * text so the dark headline always sits on its pale limb. A coarser grain is baked into the sphere itself.
+ */
 .root::before {
   content: "";
   position: absolute;
   z-index: 0;
-  right: 6%;
-  top: 8%;
-  width: clamp(7rem, 30cqi, 16rem);
+  right: -14%;
+  top: -22%;
+  width: clamp(16rem, 68cqi, 40rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffe2c4, #e2725b 45%, #4a2a5c 95%);
+  background:
+    var(--grain) 0 0 / 120px,
+    radial-gradient(circle at 26% 46%, #fff0dc, #f4b48f 24%, #e2725b 50%, #8d4a6e 76%, #4a2a5c 100%);
+  background-blend-mode: soft-light, normal;
+  box-shadow: -2.5rem 3rem 5rem rgb(74 42 92 / 0.28);
+  pointer-events: none;
 }
 
 .root [data-part="title"] {
-  max-width: 62cqi;
+  max-width: 58cqi;
   font-size: clamp(2rem, 6.5cqi, 3.5rem);
 }
 
+.root [data-part="lead"] {
+  max-width: 58cqi;
+}
+
+/* Each surface takes the grain differently: a fine soft-light speckle on the card, a coarse multiply on the
+   specimen, a faint fine tooth on the field (the input itself stays clean). */
 .root [data-part="card"] {
   background:
     linear-gradient(135deg, rgb(255 250 244 / 0.72), rgb(255 250 244 / 0.45)),
@@ -66,10 +83,47 @@
   background-blend-mode: normal, soft-light, normal;
 }
 
-/* Film look: the grain tile jumps a few times per second. Off under reduced motion. */
+.root [data-part="specimen"] {
+  background:
+    linear-gradient(160deg, rgb(253 243 234 / 0.82), rgb(244 214 196 / 0.7)),
+    var(--grain) 0 0 / 90px,
+    #d9a58d;
+  background-blend-mode: normal, multiply, normal;
+}
+
+.root [data-part="field"] {
+  background:
+    linear-gradient(rgb(255 250 244 / 0.86), rgb(255 250 244 / 0.86)),
+    var(--grain) 0 0 / 260px,
+    #cdb7d6;
+  background-blend-mode: normal, overlay, normal;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  background:
+    var(--grain) 0 0 / 140px,
+    linear-gradient(135deg, #5a3d80, #3f2a5e);
+  background-blend-mode: soft-light, normal;
+}
+
+@container (max-width: 36rem) {
+  .root::before {
+    right: -30%;
+    top: -12%;
+    width: 78cqi;
+    opacity: 0.85;
+  }
+
+  .root [data-part="title"],
+  .root [data-part="lead"] {
+    max-width: none;
+  }
+}
+
+/* Film look: the grain tile jumps under three times per second. Off under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
   .root::after {
-    animation: film 0.8s steps(1) infinite;
+    animation: film 1.4s steps(1) infinite;
   }
 }
 

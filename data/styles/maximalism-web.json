@@ -7,14 +7,11 @@
   "aliases": {
     "en": [
       "maximalist web design",
-      "more is more",
-      "dopamine design",
-      "dopamine UI"
+      "dopamine design"
     ],
     "es": [
       "diseño maximalista",
-      "dopamina visual",
-      "diseño dopamínico"
+      "diseño dopamina"
     ]
   },
   "kinds": [
@@ -58,8 +55,8 @@
   "origin": {
     "era": "2020s web trend, as a reaction to minimalism",
     "notes": {
-      "en": "Envato Tuts+ (Brenda Barron, 2024) contrasts maximalism's 'more is more' with 'less is more' and lists vibrant colour schemes, eclectic typography and rich textures. 'Dopamine design' is folded in: daisyUI calls it a recent popular label, not a scientific theory, so the name should not be read as a proven neurological effect. Figma, DesignRush and Webflow list maximalism or dopamine design among 2026 trends; their named sites were not opened. No dated origin was found, so year_start is empty. The example teardwn.com comes from One Page Love's 'maximalist' tag; monomono.studio from the same tag was opened and rejected (a single repeated-type pattern, not maximalism). Spanish: es.wikipedia has a 'Maximalismo' page (title only checked); the alias 'dopamina visual' is sourced (InfoNegocios). A second example was searched for on 2026-11-06: the One Page Love 'maximalist' tag's other entry (Annina Schepping) only survives in the Wayback Machine, so it was not used.",
-      "es": "Envato Tuts+ (Brenda Barron, 2024) contrapone el 'más es más' del maximalismo al 'menos es más' y enumera esquemas de color vibrantes, tipografía ecléctica y texturas ricas. Se integra 'dopamine design': daisyUI lo llama una etiqueta popular reciente, no una teoría científica, así que el nombre no debe leerse como un efecto neurológico probado. Figma, DesignRush y Webflow incluyen el maximalismo o el dopamine design entre las tendencias de 2026; no se abrieron los sitios que citan. No se encontró un origen fechado, así que year_start queda vacío. El ejemplo teardwn.com sale de la etiqueta 'maximalist' de One Page Love; monomono.studio, de la misma etiqueta, se abrió y se descartó (un único patrón de tipografía repetida, no maximalismo). Español: es.wikipedia tiene una página 'Maximalismo' (solo se comprobó el título); el alias 'dopamina visual' tiene fuente (InfoNegocios). El 2026-11-06 se buscó un segundo ejemplo: la otra entrada de la etiqueta 'maximalist' de One Page Love (Annina Schepping) solo sobrevive en la Wayback Machine, así que no se usó."
+      "en": "Envato Tuts+ (Brenda Barron, 2024) describes web maximalism as a 'more is more' style that fills the page instead of leaving white space, with vibrant colour schemes, eclectic typography and rich textures, presented as a response to minimalism. It links the roots to Art Nouveau patterns of the 1890s and to postmodernism, and compares today's maximalist web with the cluttered web of the late 1990s and early 2000s. Figma's 2026 trends list maximalism too, citing intense colour, layered visuals, bold fonts and dense compositions. 'Dopamine design' is folded in: daisyUI calls it a recent popular label, not a scientific theory, so the name should not be read as a proven neurological effect.",
+      "es": "Envato Tuts+ (Brenda Barron, 2024) describe el maximalismo web como un estilo de «más es más» que llena la página en lugar de dejar espacio en blanco, con esquemas de color vibrantes, tipografía ecléctica y texturas ricas, y lo presenta como una respuesta al minimalismo. Sitúa sus raíces en los patrones del art nouveau de la década de 1890 y en el posmodernismo, y compara el maximalismo web actual con la web recargada de finales de los noventa y principios de los 2000. Las tendencias 2026 de Figma también incluyen el maximalismo y citan colores intensos, imágenes superpuestas, fuentes audaces y composiciones densas. Se integra el «dopamine design»: daisyUI lo llama una etiqueta popular reciente, no una teoría científica, así que el nombre no debe leerse como un efecto neurológico probado. En el diccionario de la RAE, «maximalismo» solo recoge el sentido político; el sentido de diseño se apoya aquí en InfoNegocios."
     }
   },
   "use_when": {
@@ -159,11 +156,22 @@
       "url": "https://teardwn.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: painted blue sky texture, scattered black sticker shapes, a cut-out portrait and text set on torn pink-paper strips. Found through One Page Love's 'maximalist' tag.",
-        "es": "Abierto el 2026-11-05: textura de cielo azul pintado, pegatinas negras dispersas, un retrato recortado y texto sobre tiras de papel rosa rasgado. Encontrado con la etiqueta 'maximalist' de One Page Love."
+        "en": "Production personal site of an eCommerce copywriter, opened 2026-12-16: a painted blue sky texture, scattered black sticker shapes (blobs and an X), a cut-out portrait and text set on torn pink-paper strips. Also listed under One Page Love's 'maximalist' and 'collage' tags. Sparse in places; closer to collage than to dense maximalism.",
+        "es": "Sitio personal en producción de un redactor de eCommerce, abierto el 2026-12-16: textura de cielo azul pintado, formas de pegatina negras dispersas (manchas y una X), un retrato recortado y texto sobre tiras de papel rosa rasgado. También figura en las etiquetas 'maximalist' y 'collage' de One Page Love. Poco densa en algunas zonas; más cercana al collage que al maximalismo denso."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Curry Cafe, Northcote (curry.cafe)",
+      "url": "https://curry.cafe/",
+      "type": "site",
+      "note": {
+        "en": "Production restaurant site, opened 2026-12-16: a saturated yellow ground framed by orange and green bands with vertical lettering, scrolling marquee strips, and a faded white 'CURRY CAFE' wordmark over a cropped street photo (food photos further down). The page is slow to fill in. Webflow's maximalism post lists it ('bold colors, shapes, images, animations, and repeating calls to action'); it is a looser, flatter take than layered-sticker maximalism.",
+        "es": "Sitio en producción de un restaurante, abierto el 2026-12-16: un fondo amarillo saturado enmarcado por bandas naranjas y verdes con rotulación vertical, marquesinas que se desplazan y un logotipo blanco desvaído 'CURRY CAFE' sobre una foto recortada de la calle (las fotos de comida vienen más abajo). La página tarda en llenarse. La publicación de Webflow sobre maximalismo lo incluye ('colores, formas, imágenes, animaciones y llamadas a la acción repetidas'); es una versión más suelta y plana que la de pegatinas en capas."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -180,6 +188,12 @@
       "url": "https://webdesign.tutsplus.com/the-maximalist-design-trend-what-to-know-for-2024--cms-108482a",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Maximalism: How designers are turning up the volume of their work, Webflow blog",
+      "url": "https://webflow.com/blog/maximalism-web-design",
+      "type": "article",
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Dopamine Design UI Design Style, daisyUI trends",
@@ -199,6 +213,12 @@
       }
     },
     {
+      "title": "Top Web design trends for 2026, Figma resource library",
+      "url": "https://www.figma.com/resource-library/web-design-trends/",
+      "type": "article",
+      "accessed_at": "2026-12-16"
+    },
+    {
       "title": "Maximalist, One Page Love",
       "url": "https://onepagelove.com/tag/maximalist",
       "type": "other",
@@ -207,12 +227,50 @@
         "en": "Where the example was found (2026-11-05).",
         "es": "Donde se encontró el ejemplo (2026-11-05)."
       }
+    },
+    {
+      "title": "\"Colorful Flowers\", photo by Gemma Evans (StockSnap)",
+      "url": "https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "\"Cat Pet\", photo by Jonas Nilsson Lee (StockSnap)",
+      "url": "https://stocksnap.io/photo/cat-pet-C9D795487E",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "\"Clothes Sneakers\", photo by Kasia Serbin (StockSnap)",
+      "url": "https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

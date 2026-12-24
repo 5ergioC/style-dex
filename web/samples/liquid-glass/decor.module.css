@@ -1,0 +1,44 @@
+/* Holds the SVG filter definitions only: takes no space and is never seen. */
+.filterDefs.filterDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/*
+ * The lens: a glass drop behind the text panels (z-index 0; doubled class beats `.root > *`).
+ * Chromium bends the photo through #sd-liquid-lens; other browsers get a clear, brightened drop.
+ * Before the script runs, `translate` puts it at its resting place, top right.
+ */
+.lens.lens {
+  --lens-size: clamp(5.5rem, 20cqi, 9.5rem);
+  --lens-inset: clamp(1rem, 4cqi, 2.5rem);
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  width: var(--lens-size);
+  height: var(--lens-size);
+  border-radius: 50%;
+  pointer-events: none;
+  translate: calc(100cqi - var(--lens-size) - var(--lens-inset)) var(--lens-inset);
+  backdrop-filter: saturate(170%) brightness(1.06);
+  -webkit-backdrop-filter: saturate(170%) brightness(1.06);
+  backdrop-filter: url(#sd-liquid-lens) saturate(170%) brightness(1.06);
+  background: radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.4), transparent 38%);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 0.9),
+    inset -1.5px -1.5px 0 rgb(255 255 255 / 0.45),
+    inset 0 0 22px rgb(255 255 255 / 0.4),
+    inset -6px -8px 16px rgb(0 200 255 / 0.12),
+    inset 6px 8px 16px rgb(255 0 120 / 0.1),
+    0 14px 34px rgb(40 30 90 / 0.28);
+  will-change: translate, transform;
+}
+
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .lens.lens {
+    display: none;
+  }
+}

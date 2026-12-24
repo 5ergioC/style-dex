@@ -1,0 +1,116 @@
+/* Frutiger Aero decor (FrutigerAeroDecor): one layer behind the copy. Doubled class beats ".root > *". */
+.layer.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Sun in the top corner, with a soft halo. */
+.sun {
+  position: absolute;
+  top: -9rem;
+  right: -7rem;
+  width: 24rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #ffffff 0 9%,
+    rgb(255 255 255 / 0.8) 14%,
+    rgb(255 250 215 / 0.35) 28%,
+    rgb(255 255 255 / 0.08) 48%,
+    transparent 66%
+  );
+}
+
+.flare {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, transparent 52%, var(--tint) 62% 72%, transparent 74%), radial-gradient(circle, var(--tint), transparent 70%);
+}
+
+.cloud {
+  position: absolute;
+  height: auto;
+  filter: drop-shadow(0 6px 8px rgb(0 70 120 / 0.15));
+}
+
+.cloudA {
+  top: 18%;
+  right: 14%;
+  width: clamp(7rem, 22cqi, 13rem);
+  opacity: 0.92;
+}
+
+.cloudB {
+  top: 4%;
+  left: 40%;
+  width: clamp(5rem, 14cqi, 8.5rem);
+  opacity: 0.75;
+}
+
+/* Glossy bubble: bright highlight top left, clear middle, aqua rim and a faint bottom reflection. */
+.bubble {
+  position: absolute;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.85);
+  background:
+    radial-gradient(ellipse 34% 22% at 36% 24%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 100%),
+    radial-gradient(ellipse 40% 16% at 56% 86%, rgb(255 255 255 / 0.45), transparent),
+    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.05) 55%, rgb(140 225 255 / 0.35) 80%, rgb(255 255 255 / 0.7));
+  box-shadow: inset -3px -4px 8px rgb(0 120 180 / 0.18);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bubble {
+    animation: bob var(--dur, 8s) ease-in-out infinite alternate;
+  }
+
+  .cloudA {
+    animation: drift 40s ease-in-out infinite alternate;
+  }
+
+  .cloudB {
+    animation: drift 52s ease-in-out infinite alternate-reverse;
+  }
+
+  .layer[data-offscreen] :is(.bubble, .cloud) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes bob {
+  to {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-2.5rem);
+  }
+}
+
+/* Narrow samples: smaller sun, no flare discs, the far cloud and the smallest bubbles step back. */
+@container (max-width: 36rem) {
+  .sun {
+    width: 16rem;
+    top: -7rem;
+    right: -6rem;
+  }
+
+  .flare,
+  .cloudB {
+    display: none;
+  }
+
+  .bubble {
+    opacity: 0.7;
+  }
+}

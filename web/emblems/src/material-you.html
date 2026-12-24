@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>material-you emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  /* Tonal palette from one seed (#6750a4): surfaces separated by tone, not shadow */
+  body { background: #fef7ff; font-family: "Google Sans", Roboto, "Segoe UI", system-ui, sans-serif; color: #1d1b20; display: grid; grid-template-columns: 96px 1fr 320px; gap: 0; }
+  .rail { background: #f3edf7; display: flex; flex-direction: column; align-items: center; gap: 22px; padding-top: 26px; font-size: 12px; font-weight: 500; color: #49454f; }
+  .fab { width: 56px; height: 56px; border-radius: 16px; background: #eaddff; color: #21005d; display: grid; place-items: center; font-size: 28px; }
+  .dest { display: grid; justify-items: center; gap: 4px; }
+  .dest i { width: 56px; height: 32px; border-radius: 16px; display: grid; place-items: center; font-style: normal; font-size: 16px; }
+  .dest.on i { background: #e8def8; color: #1d192b; }
+  main { padding: 26px 30px; }
+  .search { height: 56px; border-radius: 28px; background: #ece6f0; display: flex; align-items: center; padding: 0 22px; font-size: 16px; color: #49454f; }
+  h1 { margin-top: 26px; font-size: 36px; font-weight: 400; }
+  .chips { margin-top: 14px; display: flex; gap: 8px; }
+  .chips span { padding: 7px 14px; border-radius: 8px; border: 1px solid #79747e; font-size: 14px; font-weight: 500; color: #49454f; }
+  .chips .on { background: #e8def8; border-color: #e8def8; color: #1d192b; }
+  .cards { margin-top: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border-radius: 24px; padding: 20px; min-height: 150px; }
+  .card h3 { font-size: 20px; font-weight: 500; }
+  .card p { margin-top: 6px; font-size: 14px; line-height: 1.4; }
+  .c1 { background: #6750a4; color: #fff; }
+  .c2 { background: #eaddff; color: #21005d; }
+  .c3 { background: #ffd8e4; color: #31111d; }
+  .c4 { background: #e7e0ec; }
+  .pill { display: inline-block; margin-top: 14px; padding: 10px 20px; border-radius: 20px; background: #fff; color: #6750a4; font-size: 14px; font-weight: 600; }
+  aside { background: #f7f2fa; padding: 26px 22px; }
+  aside h2 { font-size: 22px; font-weight: 400; }
+  .ev { margin-top: 16px; display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 20px; background: #fef7ff; }
+  .ev b { width: 48px; height: 48px; border-radius: 50% 50% 50% 14px; background: #d0bcff; display: grid; place-items: center; font-weight: 500; color: #21005d; }
+  .ev small { display: block; color: #49454f; font-size: 13px; }
+  .shape { margin: 26px auto 0; width: 150px; height: 150px; background: #7d5260; border-radius: 42% 58% 60% 40% / 40% 45% 55% 60%; }
+</style>
+</head>
+<body>
+  <nav class="rail"><div class="fab">✎</div><div class="dest on"><i>◉</i>Today</div><div class="dest"><i>☰</i>Plans</div><div class="dest"><i>♡</i>Saved</div></nav>
+  <main>
+    <div class="search">Search trips and notes</div>
+    <h1>Good morning, Teo</h1>
+    <div class="chips"><span class="on">All</span><span>Trips</span><span>Notes</span><span>Lists</span></div>
+    <div class="cards">
+      <div class="card c1"><h3>Lisbon in May</h3><p>4 days, 3 bookings confirmed</p><span class="pill">Open trip</span></div>
+      <div class="card c2"><h3>Packing list</h3><p>12 of 18 packed</p></div>
+      <div class="card c3"><h3>Restaurant notes</h3><p>Seven places to try in Alfama</p></div>
+      <div class="card c4"><h3>Budget</h3><p>€640 left this month</p></div>
+    </div>
+  </main>
+  <aside><h2>Coming up</h2><div class="ev"><b>12</b><div>Flight to Lisbon<small>Thu, 07:40</small></div></div><div class="ev"><b>14</b><div>Tram tour<small>Sat, 10:00</small></div></div><div class="shape"></div></aside>
+</body>
+</html>

@@ -8,7 +8,8 @@
     "start": "npx serve out",
     "typecheck": "tsc --noEmit",
     "i18n:check": "node scripts/i18n-check.mjs",
-    "i18n:scan": "node scripts/i18n-scan.mjs"
+    "i18n:scan": "node scripts/i18n-scan.mjs",
+    "emblems:thumbs": "node scripts/emblem-thumbs.mjs"
   },
   "dependencies": {
     "next": "^16.4.5",

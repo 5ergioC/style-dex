@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { combinedBrief } from "@/lib/combined-brief";
-import { format, formatList, langAttr } from "@/lib/i18n";
+import { format, langAttr } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Local, Untranslated } from "./Local";
 import { SampleTemplate, type SampleCopy } from "@/samples/Template";
 import { CopyButton } from "./CopyButton";
 import { StatusBadge } from "./StatusBadge";
+import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
   slot: string;
@@ -36,8 +37,10 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
   const bySlug = useMemo(() => new Map(styles.map((s) => [s.slug, s])), [styles]);
 
   useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("s")?.split(",") ?? [];
-    const valid = requested.filter((s) => bySlug.has(s)).slice(0, MAX);
+    // Both ?s=a,b and ?s=a&s=b are read; the page itself writes the first form.
+    const requested = new URLSearchParams(window.location.search).getAll("s").flatMap((value) => value.split(","));
+    // Deduped: ?s=a,a would render one style twice, with duplicate ids and view-transition names.
+    const valid = [...new Set(requested)].filter((s) => bySlug.has(s)).slice(0, MAX);
     // Pre-fill with related styles so a single ?s=slug from a style page shows a useful comparison.
     for (const slug of [...valid]) {
       for (const rel of bySlug.get(slug)?.related ?? []) if (valid.length < 2 && bySlug.has(rel) && !valid.includes(rel)) valid.push(rel);
@@ -47,10 +50,8 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
 
   const chosen = slots.filter(Boolean).map((s) => bySlug.get(s)!).filter(Boolean);
 
-  useEffect(() => {
-    const value = slots.filter(Boolean).join(",");
-    window.history.replaceState(null, "", value ? `?s=${value}` : window.location.pathname);
-  }, [slots]);
+  const chosenSlugs = slots.filter(Boolean).join(",");
+  useQuerySync(chosenSlugs ? `s=${chosenSlugs}` : "");
 
   const setSlot = (index: number, slug: string) => setSlots((current) => current.map((s, i) => (i === index ? slug : s)));
 
@@ -94,10 +95,12 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                 <div className="compare-table">
                   <div>
                     <h3>{labels.traits}</h3>
-                    <p lang={langAttr(style.traits, locale)}>
-                      {formatList(style.traits.value, locale)}
-                      <Untranslated field={style.traits} locale={locale} note={labels.notTranslated} />
-                    </p>
+                    <ul lang={langAttr(style.traits, locale)}>
+                      {style.traits.value.map((trait) => (
+                        <li key={trait}>{trait}</li>
+                      ))}
+                    </ul>
+                    <Untranslated field={style.traits} locale={locale} note={labels.notTranslated} />
                   </div>
                   <div>
                     <h3>{labels.palette}</h3>

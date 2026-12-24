@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pixel-art-ui emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #212529; font: 700 18px/1.4 "Courier New", monospace; color: #fff; image-rendering: pixelated; }
+  canvas { position: absolute; image-rendering: pixelated; }
+  /* Notched pixel borders: a box-shadow ring with the corners left out */
+  .px { position: absolute; background: #fff; color: #212529; box-shadow: 0 -6px 0 0 #fff, 0 6px 0 0 #fff, -6px 0 0 0 #fff, 6px 0 0 0 #fff, 0 -12px 0 0 #000, 0 12px 0 0 #000, -12px 0 0 0 #000, 12px 0 0 0 #000, 6px 6px 0 0 #000, -6px 6px 0 0 #000, 6px -6px 0 0 #000, -6px -6px 0 0 #000; }
+  .px.dark { background: #212529; color: #fff; box-shadow: 0 -6px 0 0 #212529, 0 6px 0 0 #212529, -6px 0 0 0 #212529, 6px 0 0 0 #212529, 0 -12px 0 0 #fff, 0 12px 0 0 #fff, -12px 0 0 0 #fff, 12px 0 0 0 #fff, 6px 6px 0 0 #fff, -6px 6px 0 0 #fff, 6px -6px 0 0 #fff, -6px -6px 0 0 #fff; }
+  .title { left: 40px; top: 40px; padding: 6px 14px; font-size: 30px; letter-spacing: 0.06em; }
+  .title span { color: #e76e55; }
+  .dialog { left: 52px; top: 360px; width: 520px; padding: 12px 18px; font-size: 18px; line-height: 1.6; }
+  .dialog b { color: #209cee; }
+  .menu { left: 640px; top: 300px; width: 260px; padding: 12px 18px; font-size: 18px; line-height: 2; }
+  .menu .sel::before { content: "▶ "; color: #e76e55; }
+  .hud { position: absolute; left: 640px; top: 60px; display: grid; gap: 14px; font-size: 16px; }
+  .bar { width: 260px; height: 20px; background: #000; padding: 3px; }
+  .bar i { display: block; height: 100%; }
+  .btn { position: absolute; left: 40px; top: 520px; padding: 8px 18px; background: #92cc41; color: #212529; box-shadow: inset -6px -6px 0 0 #4aa52e; }
+  .btn2 { position: absolute; left: 260px; top: 520px; padding: 8px 18px; background: #209cee; color: #fff; box-shadow: inset -6px -6px 0 0 #006bb3; }
+</style>
+</head>
+<body>
+  <canvas id="scene" width="96" height="40" style="left:40px; top:120px; width:576px; height:240px"></canvas>
+  <div class="px title">QUEST <span>♥</span> LOG</div>
+  <div class="hud"><div>HP 32/40</div><div class="bar"><i style="width:80%;background:#e76e55"></i></div><div>MP 12/30</div><div class="bar"><i style="width:40%;background:#209cee"></i></div><div>GOLD <span style="color:#f7d51d">0420</span></div></div>
+  <div class="px dark dialog">A slime blocks the bridge!<br>What will <b>RUNA</b> do?</div>
+  <div class="px menu"><div class="sel">FIGHT</div><div>ITEMS</div><div>MAGIC</div><div>RUN</div></div>
+  <span class="btn">PLAY NOW</span><span class="btn2">LOAD</span>
+<script>
+  // A tiny tile scene drawn at 96x40 and scaled up with nearest-neighbour: sky, hills, bridge, hero and slime.
+  const c = document.getElementById("scene").getContext("2d");
+  const px = (x, y, w, h, col) => { c.fillStyle = col; c.fillRect(x, y, w, h); };
+  px(0, 0, 96, 40, "#209cee");
+  for (let x = 0; x < 96; x++) { const h = 6 + Math.round(4 * Math.sin(x / 7) + 3 * Math.sin(x / 3)); px(x, 26 - h, 1, h + 14, "#4aa52e"); }
+  px(0, 30, 96, 10, "#92cc41");
+  for (let x = 0; x < 96; x += 4) px(x, 30, 2, 1, "#4aa52e");
+  px(38, 28, 24, 3, "#8b5a2b"); for (let x = 38; x < 62; x += 3) px(x, 28, 1, 3, "#5c3a1b");
+  px(30, 31, 40, 9, "#209cee"); px(30, 33, 40, 1, "#8fd3ff");
+  const hero = ["..3333..", ".333333.", ".311311.", ".333333.", "..2222..", ".222222.", "..2..2.."];
+  hero.forEach((row, y) => [...row].forEach((ch, x) => ch !== "." && px(40 + x, 20 + y, 1, 1, { 3: "#f7d51d", 1: "#212529", 2: "#e76e55" }[ch])));
+  const slime = ["..555..", ".55555.", "5515155", "5555555"];
+  slime.forEach((row, y) => [...row].forEach((ch, x) => ch !== "." && px(52 + x, 24 + y, 1, 1, ch === "5" ? "#92cc41" : "#212529")));
+  px(12, 4, 6, 2, "#fff"); px(10, 6, 10, 2, "#fff"); px(70, 8, 8, 2, "#fff"); px(68, 10, 12, 2, "#fff");
+</script>
+</body>
+</html>

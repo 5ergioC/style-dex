@@ -62,7 +62,7 @@ function ThemeSelect({ labels }: { labels: Props["labels"] }) {
 function LanguageSelect({ locale, locales, label }: { locale: string; locales: Props["locales"]; label: string }) {
   const pathname = usePathname();
   const router = useRouter();
-  const swap = (code: string) => pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${code}`) + window.location.search;
+  const swap = (code: string) => pathname.replace(new RegExp(`^/${locale}(?=/|$)`), `/${code}`) + window.location.search + window.location.hash;
   return (
     <label>
       <span className="visually-hidden">{label}</span>
@@ -77,6 +77,50 @@ function LanguageSelect({ locale, locales, label }: { locale: string; locales: P
   );
 }
 
+/**
+ * On the home page and the full-screen demos the first screen is the show, so the header waits off-screen
+ * and slides in once most of that first screen has scrolled away (it also appears whenever keyboard focus enters it; see globals.css).
+ */
+function useHeroPassed(active: boolean) {
+  const [passed, setPassed] = useState(false);
+  useEffect(() => {
+    // The home hero, or on demo pages a first-screen marker (see the demo route).
+    const hero = active ? document.querySelector(".hero, .demo-first-screen") : null;
+    if (!hero) {
+      setPassed(false);
+      return;
+    }
+    const observer = new IntersectionObserver(([entry]) => setPassed(entry.intersectionRatio < 0.15), { threshold: [0, 0.15, 0.3] });
+    observer.observe(hero);
+    return () => observer.disconnect();
+  }, [active]);
+  return passed;
+}
+
+/**
+ * On the demos the revealed header would cover the top of the pinned scenes (three rows on a phone),
+ * so it tucks away while the reader scrolls down and returns on the first scroll up.
+ */
+function useScrollingDown(active: boolean) {
+  const [down, setDown] = useState(false);
+  useEffect(() => {
+    if (!active) {
+      setDown(false);
+      return;
+    }
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return; // ignore jitter and tiny nudges
+      setDown(y > last);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [active]);
+  return down;
+}
+
 export function Header({ locale, locales, labels, markSvg }: Props) {
   const pathname = usePathname();
   const links = [
@@ -85,9 +129,13 @@ export function Header({ locale, locales, labels, markSvg }: Props) {
     { href: `/${locale}/pick/`, label: labels.pick, match: (p: string) => p.startsWith(`/${locale}/pick`) },
   ];
   const path = pathname.endsWith("/") ? pathname : `${pathname}/`;
+  // Home and full-screen demos own the first screen; the header waits off-screen there.
+  const overlay = path === `/${locale}/` || path.endsWith("/demo/");
+  const revealed = useHeroPassed(overlay);
+  const tucked = useScrollingDown(overlay && path.endsWith("/demo/"));
 
   return (
-    <header className="site-header">
+    <header className="site-header" data-overlay={overlay || undefined} data-revealed={revealed || undefined} data-tucked={tucked || undefined}>
       <div className="wrap">
         <Link href={`/${locale}/`} className="brand" aria-label={labels.home}>
           <TriedLogo svg={markSvg} size="2rem" />

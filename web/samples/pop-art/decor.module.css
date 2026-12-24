@@ -1,0 +1,105 @@
+/* Second comic panel and starburst, behind the template (doubled class beats `.root > *`). */
+.layer.layer {
+  --pad: clamp(1rem, 4cqi, 2.5rem);
+  --panel-w: clamp(7rem, 26cqi, 15rem);
+  --burst-w: clamp(5.5rem, 19cqi, 10.5rem);
+
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* The panel: thick black frame and hard shadow, a 2x2 grid of the same portrait. */
+.panel {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: var(--panel-w);
+  aspect-ratio: 4 / 5;
+  padding: 4px;
+  background: #111;
+  box-shadow: 8px 8px 0 #111;
+  rotate: 2deg;
+}
+
+/* One tile: greyscale photo, screened through white with round holes (lighten keeps the dark dots), then
+   multiplied by the tile's colourway. */
+.tile {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  background: url("/sample-img/model-pose.webp") 50% 18% / cover;
+  filter: grayscale(1) contrast(1.6) brightness(1.1);
+}
+
+.tile::before,
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.tile::before {
+  background: radial-gradient(circle, transparent 1.2px, #ffffff 2px) 0 0 / 4px 4px;
+  mix-blend-mode: lighten;
+}
+
+.tile::after {
+  background: var(--tint);
+  mix-blend-mode: multiply;
+}
+
+/* The starburst over the panel's lower left corner. */
+.burst {
+  position: absolute;
+  top: calc(var(--pad) + var(--panel-w) * 1.25 - var(--burst-w) * 0.6);
+  right: calc(var(--pad) + var(--panel-w) - var(--burst-w) * 0.4);
+  width: var(--burst-w);
+  height: auto;
+  overflow: visible;
+  rotate: -8deg;
+}
+
+.word {
+  fill: #e4002b;
+  stroke: #111;
+  stroke-width: 2px;
+  paint-order: stroke fill;
+  font-family: Bangers, Anton, Impact, "Arial Black", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .burst {
+    animation: pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms both;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.4;
+    opacity: 0;
+  }
+}
+
+/* Narrow samples: the hero takes most of the width, so only a small burst stays in the corner. */
+@container (max-width: 36rem) {
+  .panel {
+    display: none;
+  }
+  .burst {
+    top: 0.5rem;
+    right: 0.25rem;
+    width: 5rem;
+  }
+}

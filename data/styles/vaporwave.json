@@ -58,8 +58,8 @@
   "origin": {
     "era": "Early 2010s internet music microgenre and aesthetic, drawing on 1980s-1990s imagery",
     "notes": {
-      "en": "Whelan and Nowak (Open Cultural Studies, 2018) write that vaporwave was 'first emerging in the early 2010s' and that audio and visual markers of the 1980s and 1990s, office workspaces, media technology and advertising are prominent in the aesthetic. Pavan (Revista Aedos, 2025) lists Greco-Roman statues, obsolete electronics, computer graphics and corporate logos. English Wikipedia also says early 2010s; Spanish Wikipedia says mid-2010s. Readings of the style as a critique of capitalism are disputed (Whelan and Nowak). The 'vapourwave' alias is unsourced. Spanish name sourced from es.wikipedia only. year_start 2010: AIGA Eye on Design explicitly dates vaporwave's emergence to 2010; Pen dates the early work Eccojams Vol. 1 to 2010. Alternatives: Same page: 'really started to accelerate around 2010 and 2011'. Pen (https://pen-online.com/culture/vaporwave-an-obsession-with-the-1980s, 2021): Eccojams Vol. 1 in 2010, Floral Shoppe 2011, genre 'emerged online in the 2010s'. Whelan & Nowak 2018: early 2010s. Spanish Wikipedia: mid-2010s.",
-      "es": "Whelan y Nowak (Open Cultural Studies, 2018) escriben que el vaporwave fue 'first emerging in the early 2010s' y que en la estética destacan marcas sonoras y visuales de los años ochenta y noventa, espacios de oficina, tecnología de medios y publicidad. Pavan (Revista Aedos, 2025) enumera estatuas grecorromanas, electrónica obsoleta, gráficos por computadora y logotipos corporativos. Wikipedia en inglés también dice principios de los 2010; Wikipedia en español dice mediados de los 2010. Las lecturas del estilo como crítica del capitalismo están en disputa (Whelan y Nowak). El alias 'vapourwave' no tiene fuente. Nombre en español con fuente solo en es.wikipedia. year_start 2010: AIGA Eye on Design fecha explícitamente el surgimiento del vaporwave en 2010; Pen fecha la obra temprana Eccojams Vol. 1 en 2010. Alternativas: la misma página: 'really started to accelerate around 2010 and 2011'. Pen (https://pen-online.com/culture/vaporwave-an-obsession-with-the-1980s, 2021): Eccojams Vol. 1 en 2010, Floral Shoppe 2011, el género 'emerged online in the 2010s'. Whelan y Nowak 2018: principios de los 2010. Wikipedia en español: mediados de los 2010."
+      "en": "Vaporwave emerged in the early 2010s as a music microgenre and the visual aesthetic around it (Whelan and Nowak, 2018); AIGA Eye on Design dates its emergence to around 2010, and Wikipedia names Eccojams Vol. 1 (2010) and Floral Shoppe (2011) as early works. Its imagery draws on the 1980s and 1990s: office spaces, media technology, advertising, Greco-Roman statues, obsolete electronics and early computer graphics (Whelan and Nowak; Pavan, 2025). Readings of it as a critique of capitalism are disputed.",
+      "es": "El vaporwave surgió a principios de los 2010 como microgénero musical y la estética visual que lo acompaña (Whelan y Nowak, 2018); AIGA Eye on Design fecha su aparición hacia 2010, y Wikipedia cita Eccojams Vol. 1 (2010) y Floral Shoppe (2011) como obras tempranas. Sus imágenes vienen de los años ochenta y noventa: oficinas, tecnología de medios, publicidad, estatuas grecorromanas, electrónica obsoleta y primeros gráficos por computadora (Whelan y Nowak; Pavan, 2025). Las lecturas del estilo como crítica del capitalismo están en disputa."
     },
     "year_start": 2010
   },
@@ -188,7 +188,7 @@
         "es": "Demo de tema en vivo que sus autores describen como 'a blog theme with a bold vaporwave aesthetic': foto de atardecer rosa-violeta de una piscina con palmeras, tarjetas de entradas rosas translúcidas, logotipo en letra de pincel con subtítulo en japonés. Página del tema: https://wordpress.org/themes/feelingood/ (v1.0.2, última actualización 2024-04-30)."
       },
       "license": "GPL-2.0-or-later",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "Vaporwave admin panel demo (daisyUI UI Trends)",
@@ -199,7 +199,7 @@
         "es": "Demo de catálogo, no un sitio en producción: un panel de sello discográfico con rosa, violeta y cian sobre base lavanda, tipografías de exhibición Zen Dots y Monoton. La página de tendencia enlazada (https://trends.daisyui.com/trend/vaporwave/) explica el estilo. La página no indica licencia."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
@@ -297,12 +297,28 @@
       "url": "https://eyeondesign.aiga.org/vaporwave-is-dead-long-live-vaporwave/",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "Marble portrait bust of a woman, ca. 100-120 CE (The Metropolitan Museum of Art, 248897)",
+      "url": "https://www.metmuseum.org/art/collection/search/248897",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. Its photo is the bust in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Su foto es el busto de la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04): non-Wikipedia sources, examples, Spanish drafts, tokens and CSS hints."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-23"
+  }
 }

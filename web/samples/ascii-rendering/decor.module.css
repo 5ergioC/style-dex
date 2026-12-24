@@ -1,0 +1,15 @@
+/* The live character grid fills the whole sample, behind the template (doubled class beats `.root > *`). */
+.field.field {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  margin: 0;
+  overflow: hidden;
+  contain: strict;
+  font: 400 clamp(8px, 1.1cqi, 12px) / 1 "Cascadia Mono", Consolas, "Courier New", monospace;
+  letter-spacing: 0;
+  white-space: pre;
+  color: var(--ascii-ink, #00ff66);
+  pointer-events: none;
+  user-select: none;
+}

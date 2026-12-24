@@ -37,7 +37,7 @@
   ],
   "summary": {
     "en": "De Stijl on the web is an asymmetric layout cut only by thick black horizontal and vertical lines into rectangles of white, grey and flat red, yellow and blue. CSS Grid with unequal tracks and black gaps or borders is the natural way to build it.",
-    "es": "De Stijl en la web es una composición asimétrica dividida solo por gruesas líneas negras horizontales y verticales en rectángulos blancos, grises y de rojo, amarillo y azul planos. CSS Grid con pistas desiguales y huecos o bordes negros es la forma natural de construirla."
+    "es": "De Stijl en la web es una composición asimétrica dividida solo por gruesas líneas negras horizontales y verticales en rectángulos blancos y grises, con bloques planos de rojo, amarillo y azul. CSS Grid con pistas desiguales y huecos o bordes negros es la forma natural de construirla."
   },
   "traits": {
     "en": [
@@ -62,8 +62,8 @@
     "place": "Netherlands",
     "year_start": 1917,
     "notes": {
-      "en": "Tate: founded in 1917 by Piet Mondrian and Theo van Doesburg, originally as a magazine published until 1931; 'De Stijl' means 'style' in Dutch, and Mondrian's term neo-plasticism became the name of the style. RAE defines 'neoplasticismo' as founded by Mondrian 'hacia 1917'. Group and magazine (De Stijl) and theory (neo-plasticism) are not exact synonyms. On the web it overlaps with Bauhaus (primary colours, grid).",
-      "es": "Tate: fundado en 1917 por Piet Mondrian y Theo van Doesburg, en origen como una revista publicada hasta 1931; 'De Stijl' significa 'el estilo' en neerlandés, y el término de Mondrian, neoplasticismo, pasó a nombrar el estilo. La RAE define 'neoplasticismo' como fundado por Mondrian 'hacia 1917'. El grupo y la revista (De Stijl) y la teoría (neoplasticismo) no son sinónimos exactos. En la web se solapa con la Bauhaus (colores primarios, retícula)."
+      "en": "Tate says De Stijl was founded in 1917 by Piet Mondrian and Theo van Doesburg, beginning as a magazine that Van Doesburg kept going until 1931; the name means 'style' in Dutch. Neo-plasticism is the term Mondrian used in the magazine's first articles, and it became the name of the abstract art he and the group practised (Tate). The Spanish dictionary (RAE) defines 'neoplasticismo' as a current founded by Mondrian around 1917 that promotes geometric abstraction through straight lines and primary colours.",
+      "es": "Según la Tate, De Stijl lo fundaron en 1917 Piet Mondrian y Theo van Doesburg, y empezó como una revista que Van Doesburg mantuvo hasta 1931; el nombre significa «el estilo» en neerlandés. «Neoplasticismo» es el término que Mondrian usó en los primeros artículos de la revista y pasó a nombrar el arte abstracto que él y el grupo practicaron (Tate). El diccionario de la RAE define «neoplasticismo» como una corriente fundada por Mondrian hacia 1917 que promueve la abstracción geométrica mediante líneas rectas y colores primarios."
     }
   },
   "use_when": {
@@ -179,22 +179,22 @@
       "url": "https://stijldemo.wordpress.com/",
       "type": "site",
       "note": {
-        "en": "Released product theme, shown on its official demo site; the closest to production found. Black frame lines divide an off-white page into a modular grid with flat red, yellow and blue blocks and a heavy sans-serif ('The Geometry of Reading'). It also uses green, which strict De Stijl excludes. Announced on ThemeShaper (https://themeshaper.com/stijl/). License not stated on the theme page [unverified]; WordPress.com is a commercial service.",
-        "es": "Tema de producto publicado, mostrado en su sitio demo oficial; lo más cercano a producción que se encontró. Filetes negros dividen una página blanco roto en una retícula modular con bloques planos rojos, amarillos y azules y una sans serif pesada ('The Geometry of Reading'). También usa verde, que De Stijl estricto excluye. Anunciado en ThemeShaper (https://themeshaper.com/stijl/). La página del tema no indica licencia [sin verificar]; WordPress.com es un servicio comercial."
+        "en": "Released product theme, shown on its official demo site; the closest to production found. Opened 2026-12-16: black frame lines divide an off-white page into a grid of flat red, yellow and blue blocks, with a heavy sans-serif ('The Geometry of Reading') and a logo of triangles that also uses green, which strict De Stijl excludes. Announced on ThemeShaper (https://themeshaper.com/stijl/). License not stated on the theme page [unverified]; WordPress.com is a commercial service.",
+        "es": "Tema de producto publicado, mostrado en su sitio demo oficial; lo más cercano a producción que se encontró. Abierto el 2026-12-16: filetes negros dividen una página blanco roto en una retícula de bloques planos rojos, amarillos y azules, con una sans serif pesada ('The Geometry of Reading') y un logotipo de triángulos que también usa verde, que De Stijl estricto excluye. Anunciado en ThemeShaper (https://themeshaper.com/stijl/). La página del tema no indica licencia [sin verificar]; WordPress.com es un servicio comercial."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "CSS Grid Mondrian Challenge (Luanna Falcão)",
       "url": "https://luannafalcao.github.io/mondrian-challenge",
       "type": "site",
       "note": {
-        "en": "Demo, not production. A front-end study that recreates Mondrian's Composition No. III with Red, Blue, Yellow and Black (1929) in HTML and CSS Grid, with a black background showing through as the lines; the page also shows the original painting for comparison. Repo github.com/luannafalcao/mondrian-challenge has no license file (GitHub API, 2026-11-04).",
-        "es": "Demo, no producción. Un ejercicio de front-end que recrea Composición n.º III con rojo, azul, amarillo y negro (1929) de Mondrian en HTML y CSS Grid, con un fondo negro que asoma como las líneas; la página también muestra el cuadro original para comparar. El repositorio github.com/luannafalcao/mondrian-challenge no tiene archivo de licencia (API de GitHub, 2026-11-04)."
+        "en": "Tutorial, not a production site. Opened 2026-12-16: a front-end study that recreates Mondrian's Composition No. III with Red, Blue, Yellow and Black (1929) using only HTML and CSS Grid, on a dark page theme; it shows the original painting for comparison and a resizable demo box. Repo github.com/luannafalcao/mondrian-challenge had no license file when checked on 2026-11-04.",
+        "es": "Tutorial, no un sitio en producción. Abierta el 2026-12-16: un ejercicio de front-end que recrea Composición n.º III con rojo, azul, amarillo y negro (1929) de Mondrian solo con HTML y CSS Grid, sobre una página de tema oscuro; muestra el cuadro original para comparar y una caja de demostración redimensionable. El repositorio github.com/luannafalcao/mondrian-challenge no tenía archivo de licencia al comprobarlo el 2026-11-04."
       },
       "license": null,
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -254,7 +254,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry written from the Phase A census and notes plus a new example search on 2026-11-04. Spanish text is a draft."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

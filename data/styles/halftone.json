@@ -6,16 +6,10 @@
   },
   "aliases": {
     "en": [
-      "Ben-Day dots",
-      "Benday dots",
-      "halftone comic book",
-      "comic dots",
       "dot screen"
     ],
     "es": [
-      "puntos benday",
-      "trama de semitonos",
-      "puntos Ben-Day"
+      "trama de semitonos"
     ]
   },
   "kinds": [
@@ -39,14 +33,14 @@
   ],
   "summary": {
     "en": "Tone and image rendered as a grid of dots whose size changes with lightness, borrowed from newspaper and comic printing. On the web it is built with repeating radial gradients, masks and blend modes, or with a shader that samples an image and draws one dot per cell.",
-    "es": "Tono e imagen dibujados como una retícula de puntos cuyo tamaño cambia con la luminosidad, tomada de la impresión de periódicos y cómics. En la web se construye con gradientes radiales repetidos, máscaras y modos de fusión, o con un shader que muestrea una imagen y dibuja un punto por celda."
+    "es": "Tonos e imágenes dibujados como una retícula de puntos cuyo tamaño varía con la luminosidad, técnica heredada de la impresión de periódicos y cómics. En la web se construye con gradientes radiales repetidos, máscaras y modos de fusión, o con un shader que muestrea una imagen y dibuja un punto por celda."
   },
   "traits": {
     "en": [
       "Regular grid of round dots, often at an angle",
       "Dot size grows in dark areas and shrinks in light areas",
       "One or two flat ink colours on a paper-like ground",
-      "Comic and pop-print associations (Ben-Day fills)",
+      "Comic and pop-print associations (related Ben-Day fills, with equal-size dots)",
       "Works as a fill, a fade between sections, or an image treatment",
       "Crisp, high-contrast edges"
     ],
@@ -54,18 +48,17 @@
       "Retícula regular de puntos redondos, a menudo inclinada",
       "El punto crece en las zonas oscuras y se encoge en las claras",
       "Una o dos tintas planas sobre un fondo tipo papel",
-      "Asociación con el cómic y el pop (rellenos Ben-Day)",
+      "Asociación con el cómic y el pop (rellenos Ben-Day relacionados, con puntos del mismo tamaño)",
       "Sirve como relleno, como transición entre secciones o como tratamiento de imagen",
       "Bordes nítidos y de alto contraste"
     ]
   },
   "origin": {
-    "era": "Late 19th-century commercial printing; CSS recreations documented from 2022",
+    "era": "Commercial printing from the late 19th century; CSS recreations documented from 2022",
     "place": "Europe and the United States",
-    "year_start": 1879,
     "notes": {
-      "en": "1879 is the date daisyUI gives for Benjamin Day's related line-and-dot methods, not for halftone screening as a whole; it is a secondary source and no museum page for the date was opened. Halftone dots vary in size to render tone, while Ben-Day dots are uniform comic fills; web usage blurs the two, so they share one entry. 'puntos benday' is sourced (Museo Thyssen, Lichtenstein page); 'semitono' and 'trama de semitonos' are unsourced Spanish drafts. Dithering has its own entry (patterned pixels at a few colours, not dots of varying size).",
-      "es": "1879 es la fecha que daisyUI da para los métodos de líneas y puntos de Benjamin Day, relacionados, no para el tramado de semitonos en general; es una fuente secundaria y no se abrió ninguna página de museo para esa fecha. Los puntos de semitono varían de tamaño para representar el tono, mientras que los puntos Ben-Day son rellenos uniformes de cómic; el uso web mezcla ambos, así que comparten entrada. 'puntos benday' tiene fuente (Museo Thyssen, página de Lichtenstein); 'semitono' y 'trama de semitonos' son borradores en español sin fuente. El dithering tiene su propia entrada (píxeles en patrón con pocos colores, no puntos de tamaño variable)."
+      "en": "Wikipedia describes halftone as a reprographic technique that simulates continuous-tone imagery with dots that vary in size or spacing. Its Ben-Day dots page says the Ben Day process, developed in 1879 by the illustrator and printer Benjamin Henry Day Jr., makes grey or coloured areas with fine patterns of ink. That date belongs to the Ben Day process, which Wikipedia says differs from halftone because its dots are all the same size; web designers often mix the two looks, so this entry covers both and gives no start year. The Museo Thyssen's page on Roy Lichtenstein says his technique imitated 'puntos benday', an industrial printing process used in comics.",
+      "es": "Wikipedia describe el semitono como una técnica reprográfica que simula imágenes de tono continuo con puntos que varían de tamaño o de separación. Su página sobre los puntos Ben-Day dice que el proceso Ben Day, desarrollado en 1879 por el ilustrador e impresor Benjamin Henry Day Jr., produce zonas grises o de color con tramas finas de tinta. Esa fecha corresponde al proceso Ben Day, que según Wikipedia se distingue del semitono porque sus puntos tienen todos el mismo tamaño; en la web ambos aspectos suelen mezclarse, así que esta entrada recoge los dos y no indica año de inicio. La página del Museo Thyssen sobre Roy Lichtenstein dice que su técnica imitaba los 'puntos benday', un proceso de impresión industrial usado en los cómics."
     }
   },
   "use_when": {
@@ -191,22 +184,22 @@
       "url": "https://muhammad-tanveer-dev.vercel.app/",
       "type": "site",
       "note": {
-        "en": "Live personal site: the hero portrait and large headings are drawn as halftone dots in WebGL over real DOM text. The author describes the build in a DEV Community post ('Halftone type in WebGL, one draw call per headline'), including a static SVG fallback and a reduced-motion mode.",
-        "es": "Sitio personal en vivo: el retrato del hero y los titulares grandes se dibujan como puntos de semitono en WebGL sobre texto real del DOM. El autor describe la construcción en un post de DEV Community ('Halftone type in WebGL, one draw call per headline'), con una alternativa SVG estática y un modo de movimiento reducido."
+        "en": "Personal developer portfolio: the hero portrait is rendered as a field of halftone dots beside a large cream 'FULL-STACK DEVELOPER' heading. The author's DEV Community post says every large title is drawn as halftone dots over real HTML text, with an SVG fallback; the heading looked solid in the first screen, so only the portrait was confirmed by eye.",
+        "es": "Portafolio personal de un desarrollador: el retrato del hero se dibuja como un campo de puntos de semitono junto a un gran titular crema 'FULL-STACK DEVELOPER'. El post del autor en DEV Community dice que todos los titulares grandes se dibujan como puntos de semitono sobre texto HTML real, con una alternativa en SVG; en la primera pantalla el titular parecía sólido, así que solo se confirmó a simple vista el retrato."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "CSS Halftone Patterns, Michelle Barker (CSS { In Real Life }, 2022-10-07)",
       "url": "https://css-irl.info/css-halftone-patterns/",
       "type": "article",
       "note": {
-        "en": "Tutorial, not production: recreates Ana Tudor's halftone patterns in vanilla CSS with radial gradients, masks, a contrast filter and blend modes. Linked CodePens were not opened (CodePen previews did not render).",
-        "es": "Tutorial, no producción: recrea los patrones de semitono de Ana Tudor en CSS puro con degradados radiales, máscaras, un filtro de contraste y modos de fusión. No se abrieron los CodePen enlazados (las vistas previas de CodePen no se mostraron)."
+        "en": "Opened 2026-12-16. Tutorial, not production: Michelle Barker recreates Ana Tudor's halftone patterns in vanilla CSS with radial gradients, masks, a contrast filter and blend modes. The linked CodePens were not opened.",
+        "es": "Abierto el 2026-12-16. Tutorial, no producción: Michelle Barker recrea los patrones de semitono de Ana Tudor en CSS puro con degradados radiales, máscaras, un filtro de contraste y modos de fusión. No se abrieron los CodePen enlazados."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -220,6 +213,26 @@
   "derived_from": [],
   "sources": [
     {
+      "title": "Halftone, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Halftone",
+      "type": "other",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Lead definition read 2026-12-16 through the Wikipedia REST API.",
+        "es": "Definición inicial leída el 2026-12-16 con la API REST de Wikipedia."
+      }
+    },
+    {
+      "title": "Ben Day dots, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ben-Day_dots",
+      "type": "other",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Lead read 2026-12-16 through the Wikipedia REST API: developed in 1879 by Benjamin Henry Day Jr.",
+        "es": "Inicio leído el 2026-12-16 con la API REST de Wikipedia: desarrollado en 1879 por Benjamin Henry Day Jr."
+      }
+    },
+    {
       "title": "CSS Halftone Patterns, Michelle Barker, CSS { In Real Life } (2022-10-07)",
       "url": "https://css-irl.info/css-halftone-patterns/",
       "type": "article",
@@ -229,10 +242,10 @@
       "title": "Halftone Comic Book UI Design Style, daisyUI trends",
       "url": "https://trends.daisyui.com/trend/halftone-comic-book/",
       "type": "other",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Secondary source for the 1879 Benjamin Day date and the late-19th-century print origin.",
-        "es": "Fuente secundaria para la fecha de 1879 de Benjamin Day y el origen en la imprenta de finales del siglo XIX."
+        "en": "Secondary source for the late-19th-century print origin and the comic-book association; it also dates Benjamin Day's methods to 1879.",
+        "es": "Fuente secundaria para el origen en la imprenta de finales del siglo XIX y la asociación con el cómic; también fecha los métodos de Benjamin Day en 1879."
       }
     },
     {
@@ -250,23 +263,46 @@
       "title": "Retro Comic Book Art: Using Ben Day Dots in Web Design, Elegant Themes",
       "url": "https://www.elegantthemes.com/blog/design/retro-comic-book-art-using-ben-day-dots-in-web-design",
       "type": "article",
-      "accessed_at": "2026-11-04",
-      "note": {
-        "en": "Opened in Phase A, not re-opened in Phase B.",
-        "es": "Abierto en la fase A, no se volvió a abrir en la fase B."
-      }
+      "accessed_at": "2026-11-04"
     },
     {
       "title": "Halftone type in WebGL, one draw call per headline, Muhammad Tanveer (DEV Community)",
       "url": "https://dev.to/tanveer_cs/halftone-type-in-webgl-one-draw-call-per-headline-1gjl",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "\"Male Musician\", photo by Matt Moloney (StockSnap)",
+      "url": "https://stocksnap.io/photo/male-musician-NEQHET7SVA",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Semitono (impresión), Wikipedia en español",
+      "lang": "es",
+      "url": "https://es.wikipedia.org/wiki/Semitono_(impresi%C3%B3n)",
+      "type": "other",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Spanish name of the technique: 'Los semitonos (en inglés halftone) son una técnica reprográfica…'.",
+        "es": "Nombre en español de la técnica: 'Los semitonos (en inglés halftone) son una técnica reprográfica…'."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry written from the Phase A notes (art-movements-pop-print) plus examples opened on 2026-11-04."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

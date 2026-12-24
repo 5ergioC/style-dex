@@ -1,0 +1,190 @@
+/*
+ * Op art full-screen demo. Same palette, type and text strips as the op-art sample: black, white, #f04e23,
+ * a heavy grotesque in uppercase, every line of text on its own flat panel over the pattern.
+ */
+.demo {
+  color: #000;
+  background: #fff;
+  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+.scene {
+  position: relative;
+}
+
+/* The canvas sticks for the whole scene; the negative margin lets the text screens scroll over it. */
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  /* Static checkerboard until the canvas draws (and without JS). */
+  background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) center / 40px 40px;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.screen {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: clamp(4.5rem, 10vh, 6rem) clamp(1.25rem, 6vw, 5rem);
+  pointer-events: none;
+}
+
+.screen[data-side="end"] {
+  justify-content: flex-end;
+}
+
+.copy {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  max-width: min(40rem, 100%);
+  pointer-events: auto;
+}
+
+.screen[data-side="end"] .copy {
+  justify-items: end;
+  text-align: right;
+}
+
+/* Text strips, as in the sample. */
+.eyebrow,
+.title,
+.heading,
+.body,
+.hint,
+.count {
+  margin: 0;
+  border: 2px solid #000;
+}
+
+.eyebrow,
+.hint {
+  padding: 0.125rem 0.5rem;
+  background: #fff;
+  font-size: 0.875rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hint {
+  background: #f04e23;
+}
+
+.title,
+.heading {
+  padding: 0.08em 0.3em 0.14em;
+  background: #000;
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  font-size: clamp(2.5rem, 8vw, 6.5rem);
+}
+
+.heading {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+
+.count {
+  padding: 0.125rem 0.5rem;
+  background: #f04e23;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.body {
+  max-width: 32rem;
+  padding: 0.625rem 0.875rem;
+  background: #fff;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  line-height: 1.5;
+  text-align: left;
+}
+
+.cue {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  transform: translateX(-50%);
+  background: #000;
+  color: #fff;
+  font-size: 0.875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Calm ground after the pattern: plain text on paper, where the advice for the style lives. */
+/* The moire screen stays a little longer before the closing text slides over it. */
+.screen:last-child {
+  min-height: 150vh;
+  min-height: 150svh;
+  align-items: flex-start;
+}
+
+.end {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1rem;
+  padding: clamp(4rem, 10vw, 8rem) clamp(1.25rem, 6vw, 5rem);
+  background: #fff;
+  border-top: 12px solid #000;
+}
+
+.endTitle {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.endBody {
+  margin: 0;
+  max-width: 40rem;
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  line-height: 1.55;
+}
+
+.reduced {
+  display: none;
+  margin: 0;
+  max-width: 40rem;
+  color: #2a2a2a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reduced {
+    display: block;
+  }
+}
+
+@media (forced-colors: active) {
+  .stage {
+    display: none;
+  }
+}

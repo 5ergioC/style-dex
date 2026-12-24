@@ -2,17 +2,15 @@
   "slug": "mid-century-modern",
   "name": {
     "en": "Mid-century modern",
-    "es": "Moderno de mediados de siglo"
+    "es": "Mid-century modern"
   },
   "aliases": {
     "en": [
-      "Mid-Century Modern",
       "MCM",
       "Midcentury modern"
     ],
     "es": [
-      "mid-century modern",
-      "diseño de mediados de siglo",
+      "moderno de mediados de siglo",
       "estilo mid-century"
     ]
   },
@@ -43,13 +41,13 @@
     "en": [
       "Mustard, teal, burnt orange, olive and walnut on cream",
       "Simple geometric and organic shapes (circles, kidneys, boomerangs, starbursts)",
-      "Flat illustration with slight print texture",
+      "Flat illustration with simple silhouettes",
       "Clean grids and functional layouts"
     ],
     "es": [
       "Mostaza, verde azulado, naranja tostado, oliva y nogal sobre crema",
-      "Formas geométricas y orgánicas sencillas (círculos, riñones, bumeranes, estallidos)",
-      "Ilustración plana con una ligera textura de impresión",
+      "Formas geométricas y orgánicas sencillas (círculos, riñones, bumeranes, estrellas radiantes)",
+      "Ilustración plana con siluetas sencillas",
       "Retículas limpias y diseños funcionales"
     ]
   },
@@ -58,8 +56,8 @@
     "place": "United States and Europe",
     "year_start": 1933,
     "notes": {
-      "en": "Britannica: design defined by clean lines, organic shapes and functionality, made from about 1933 to 1965; the term is often said to have been coined by Cara Greenberg for her 1984 book, but Merriam-Webster indicates it first appeared in print in 1953. A retrospective label, not a self-declared movement. No production web example verified; the only example is a daisyUI catalog demo. Spanish: no source found. name.es is a draft translation ('Moderno de mediados de siglo'); the English term, which may be what Spanish design writing actually uses, is kept as the first alias [unverified]. A new search on 2026-11-06 (web search, One Page Love tags, Framer and Webflow template listings) found no production site in the style, so the daisyUI demo stays.",
-      "es": "Britannica: diseño definido por líneas limpias, formas orgánicas y funcionalidad, producido aproximadamente entre 1933 y 1965; se suele decir que el término lo acuñó Cara Greenberg para su libro de 1984, pero Merriam-Webster indica que apareció impreso por primera vez en 1953. Es una etiqueta retrospectiva, no un movimiento que se declarase como tal. No se verificó ningún ejemplo web en producción; el único ejemplo es una demo de catálogo de daisyUI. Español: no se encontró fuente. name.es es una traducción en borrador ('Moderno de mediados de siglo'); el término inglés, que puede ser el que realmente usa la escritura sobre diseño en español, se mantiene como primer alias [sin verificar]. Una nueva búsqueda el 2026-11-06 (búsqueda web, etiquetas de One Page Love, listados de plantillas de Framer y Webflow) no encontró ningún sitio en producción con el estilo, así que se mantiene la demo de daisyUI."
+      "en": "Britannica says mid-century modern design is defined by clean lines, organic shapes and functionality, and was made from about 1933 to 1965. It reports that the term is often said to have been coined by Cara Greenberg for her 1984 book Mid-Century Modern: Furniture of the 1950s, but that Merriam-Webster indicates it first appeared in print in 1953. No source in the entry gives a Spanish name; the English term is kept as an alias because Spanish design writing may use it.",
+      "es": "Britannica dice que el diseño moderno de mediados de siglo se define por líneas limpias, formas orgánicas y funcionalidad, y que se produjo aproximadamente entre 1933 y 1965. Informa de que se suele decir que el término lo acuñó Cara Greenberg para su libro de 1984 Mid-Century Modern: Furniture of the 1950s, pero que Merriam-Webster indica que apareció impreso por primera vez en 1953. Ninguna fuente de la entrada da un nombre en español; el término inglés se mantiene como alias porque la escritura sobre diseño en español puede usarlo."
     }
   },
   "use_when": {
@@ -159,11 +157,11 @@
       "url": "https://trends.daisyui.com/mid-century-modern/admin/demo/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: daisyUI's shared admin-panel template recoloured for the style; warm beige surfaces, a burnt-orange button and a photo of a wooden lounge chair; no organic shapes or illustration. A catalog demo, not a production site, and only a light signal of the style (accepted per batch-2 question 3).",
-        "es": "Abierto el 2026-11-05: la plantilla compartida de panel de administración de daisyUI recoloreada para el estilo; superficies beige cálidas, un botón naranja tostado y una foto de una butaca de madera; sin formas orgánicas ni ilustración. Es una demo de catálogo, no un sitio en producción, y solo una señal débil del estilo (aceptada según la pregunta 3 de la tanda 2)."
+        "en": "Catalog demo, not a production site: daisyUI's admin-panel template recoloured for the style ('Walnut Workshop'), with warm beige surfaces, a serif headline, a burnt-orange button and a line chart; a chair picture but no organic shapes, so only a light signal of the style. No production site was found (searches of design roundups on 2026-12-16 turned up no site that could be confirmed).",
+        "es": "Demo de catálogo, no un sitio en producción: la plantilla de panel de administración de daisyUI recoloreada para el estilo ('Walnut Workshop'), con superficies beige cálidas, un titular serif, un botón naranja tostado y un gráfico de líneas; con una imagen de una silla pero sin formas orgánicas, así que es solo una señal débil del estilo. No se encontró ningún sitio en producción (las búsquedas en recopilaciones de diseño del 2026-12-16 no dieron ninguno que se pudiera confirmar)."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -190,7 +188,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-22"
+  }
 }

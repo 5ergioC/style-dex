@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>kinetic-typography emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #111; font-family: "Arial Black", Impact, sans-serif; color: #f6d6c8; }
+  nav { position: absolute; z-index: 5; left: 36px; right: 36px; top: 24px; display: flex; justify-content: space-between; font: 600 14px "Segoe UI", sans-serif; letter-spacing: 0.1em; text-transform: uppercase; }
+  .stack { position: absolute; left: -20px; top: 70px; }
+  .line { font-size: 128px; line-height: 0.84; letter-spacing: -0.04em; white-space: nowrap; }
+  .outline { color: transparent; -webkit-text-stroke: 2px #f6d6c8; }
+  .solid { color: #e84a1b; }
+  /* Split letters caught mid-stagger: each one is at a different point of its rise */
+  .split span { display: inline-block; }
+  .s1 { translate: 0 0; } .s2 { translate: 0 -14px; rotate: -3deg; } .s3 { translate: 0 -30px; rotate: -6deg; } .s4 { translate: 0 -44px; rotate: -4deg; opacity: 0.85; } .s5 { translate: 0 -60px; rotate: 2deg; opacity: 0.6; } .s6 { translate: 0 -74px; opacity: 0.35; }
+  .l1 { translate: 120px 0; }
+  .l3 { translate: -60px 0; }
+  .l4 { translate: 60px 0; }
+  .marquee { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; background: #e84a1b; color: #111; display: flex; align-items: center; font-size: 30px; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; }
+  .marquee span { padding-left: 24px; translate: -140px 0; }
+</style>
+</head>
+<body>
+  <nav><span>Type Week 25</span><span>Talks · Workshops · Tickets</span></nav>
+  <div class="stack">
+    <div class="line outline l1">MOVE TYPE</div>
+    <div class="line solid split"><span class="s1">M</span><span class="s2">O</span><span class="s3">T</span><span class="s4">I</span><span class="s5">O</span><span class="s6">N</span></div>
+    <div class="line outline l3">MOVE TYPE MOVE</div>
+    <div class="line l4">IN MOTION</div>
+  </div>
+  <div class="marquee"><span>MOTION ✶ TYPE ✶ RHYTHM ✶ MOTION ✶ TYPE ✶ RHYTHM ✶ MOTION ✶ TYPE ✶ RHYTHM</span></div>
+</body>
+</html>

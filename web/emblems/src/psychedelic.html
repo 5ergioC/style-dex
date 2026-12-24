@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>psychedelic emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #2a0f3d; font-family: "Cooper Black", "Arial Black", serif; color: #f6edd9; }
+  canvas { position: absolute; inset: 0; width: 960px; height: 600px; display: block; }
+  svg.type { position: absolute; left: 0; top: 0; width: 960px; height: 600px; }
+  .info { position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font: 700 22px "Segoe UI", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: #f6edd9; text-shadow: 0 2px 0 #2843ff; }
+</style>
+</head>
+<body>
+  <canvas id="c"></canvas>
+  <!-- Lettering warped along arcs so it fills the shape, outlined so the edges vibrate -->
+  <svg class="type" viewBox="0 0 960 600">
+    <defs>
+      <path id="arcTop" d="M120 300 C 200 40, 760 40, 840 300" />
+      <path id="arcBot" d="M200 360 C 300 520, 660 520, 760 360" />
+    </defs>
+    <text font-family="Cooper Black, Arial Black, serif" font-size="104" fill="#ff2bd6" stroke="#38e54d" stroke-width="5" paint-order="stroke" letter-spacing="2">
+      <textPath href="#arcTop" startOffset="50%" text-anchor="middle">FAR OUT</textPath>
+    </text>
+    <text font-family="Cooper Black, Arial Black, serif" font-size="58" fill="#ff6b1a" stroke="#2843ff" stroke-width="4" paint-order="stroke">
+      <textPath href="#arcBot" startOffset="50%" text-anchor="middle">festival of sound</textPath>
+    </text>
+  </svg>
+  <div class="info">Saturday · Golden Meadow · 4 pm till late</div>
+<script src="gl.js"></script>
+<script>
+drawShader(document.getElementById("c"), `
+// Marbled swirl: polar twist plus domain warping, mapped to vibrating complementary bands.
+void main() {
+  vec2 uv = (gl_FragCoord.xy - 0.5 * u_res) / u_res.y;
+  float r = length(uv), a = atan(uv.y, uv.x);
+  a += 3.2 * exp(-r * 1.6);
+  vec2 p = vec2(cos(a), sin(a)) * r;
+  for (int i = 1; i < 4; i++) { float f = float(i); p += 0.18 / f * vec2(sin(f * 3.1 * p.y + 1.3), cos(f * 2.7 * p.x + 0.7)); }
+  float band = fract(length(p) * 5.0 + 0.25 * sin(a * 6.0));
+  vec3 c1 = vec3(1.0, 0.42, 0.10), c2 = vec3(0.16, 0.26, 1.0), c3 = vec3(1.0, 0.17, 0.84), c4 = vec3(0.22, 0.90, 0.30);
+  vec3 col = band < 0.25 ? c1 : band < 0.5 ? c2 : band < 0.75 ? c3 : c4;
+  col = mix(col, vec3(0.165, 0.06, 0.24), smoothstep(0.75, 1.1, r));
+  gl_FragColor = vec4(col, 1.0);
+}
+`);
+</script>
+</body>
+</html>

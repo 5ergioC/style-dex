@@ -1,0 +1,87 @@
+/* Synthwave decor: sky above --horizon (set by the sample), grid floor below it. Behind the content (z-index 1). */
+.layer.layer {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--horizon, 12rem);
+  display: block;
+}
+
+.floor {
+  position: absolute;
+  top: var(--horizon, 12rem);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  perspective: 220px;
+  perspective-origin: 50% 0%;
+  -webkit-mask-image: linear-gradient(#000 0, #000 55%, rgb(0 0 0 / 0.35));
+  mask-image: linear-gradient(#000 0, #000 55%, rgb(0 0 0 / 0.35));
+}
+
+/*
+ * The floor plane, hinged on the horizon. One cell (28px) extends above the hinge so the roll can shift by
+ * exactly one cell and loop seamlessly; its depth stays short of the perspective distance (no plane behind
+ * the eye), which still covers about 600px of floor on screen.
+ */
+.grid {
+  position: absolute;
+  top: -28px;
+  left: -80%;
+  right: -80%;
+  height: 240px;
+  background:
+    linear-gradient(#ff2a6d 2px, transparent 2px) 0 0 / 100% 28px,
+    linear-gradient(90deg, #ff2a6d 2px, transparent 2px) 50% 0 / 56px 100%;
+  opacity: 0.6;
+  transform-origin: 50% 28px;
+  transform: rotateX(60deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grid {
+    animation: roll 2.4s linear infinite;
+  }
+
+  .bars {
+    animation: bars 3.2s linear infinite;
+  }
+
+  .layer[data-offscreen] :is(.grid, .bars) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes roll {
+  from {
+    transform: rotateX(60deg) translateY(0);
+  }
+  to {
+    transform: rotateX(60deg) translateY(28px);
+  }
+}
+
+/* SVG user units: the bars slide down one period (4.5 units) through the lower half of the sun. */
+@keyframes bars {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(4.5px);
+  }
+}
+
+@media (forced-colors: active) {
+  .layer.layer {
+    display: none;
+  }
+}

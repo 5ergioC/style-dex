@@ -9,15 +9,13 @@
       "mesh gradient",
       "animated mesh gradient",
       "Stripe gradient",
-      "animated gradient",
       "WebGL gradient",
       "shader gradient"
     ],
     "es": [
       "mesh gradient",
       "mesh gradient animado",
-      "degradado de malla",
-      "degradado animado"
+      "degradado de malla"
     ]
   },
   "kinds": [
@@ -63,8 +61,8 @@
   "origin": {
     "era": "2020s WebGL hero backgrounds; name taken from vector-tool gradient meshes",
     "notes": {
-      "en": "The term 'mesh gradient' comes from design tools: Adobe's 2017-08-24 blog describes Illustrator's Mesh tool, where colour is assigned to mesh points that blend across a shape. Web shader libraries reuse the name for blob-blended backgrounds with no editable mesh. Kevin Hufnagl's tutorial (page footer '© 2020') reverse-engineers 'the Stripe website gradient' and credits the Stripe team and their minimal WebGL code; the census notes that today's stripe.com no longer shows it. 2020 is an evidence floor, not an origin, so year_start is omitted. Kept separate from aurora-ui, which is the CSS blurred-gradient visual style; this entry is the live shader technique. Spanish: Morphic ES keeps 'mesh gradient' untranslated and 'degradado de malla' was not found, so name.es keeps the English term per the Spanish name policy (draft). year_start left empty (checked 2026-11-04): Hufnagl's tutorial calls it Stripe's 'new website' and shows only a '© 2020' footer; no opened source dates the start of the shader technique.",
-      "es": "El término 'mesh gradient' viene de las herramientas de diseño: el blog de Adobe del 2017-08-24 describe la herramienta Malla de Illustrator, donde el color se asigna a puntos de una malla que se funden a lo largo de una forma. Las bibliotecas de shaders web reutilizan el nombre para fondos de manchas fundidas sin malla editable. El tutorial de Kevin Hufnagl (pie de página '© 2020') hace ingeniería inversa del 'degradado del sitio web de Stripe' y da crédito al equipo de Stripe y a su código WebGL mínimo; el censo señala que stripe.com ya no lo muestra. 2020 es un piso de evidencia, no un origen, así que se omite year_start. Se mantiene separado de aurora-ui, que es el estilo visual de degradado desenfocado con CSS; esta entrada es la técnica de shader en vivo. Español: Morphic ES mantiene 'mesh gradient' sin traducir y no se encontró 'degradado de malla', así que name.es mantiene el término en inglés según la política de nombres en español (borrador). year_start vacío (revisado 2026-11-04): el tutorial de Hufnagl lo llama el 'nuevo sitio web' de Stripe y solo muestra un pie '© 2020'; ninguna fuente abierta fecha el inicio de la técnica de shader."
+      "en": "The name comes from vector design tools: Adobe's blog (2017-08-24) describes Illustrator's Mesh tool, where colour assigned to mesh points blends across a shape (Adobe). Web shader libraries reuse it for blended colour spots with no editable mesh, for example Paper Shaders' MeshGradient, which takes up to ten colours plus speed, distortion, swirl and grain settings (Paper Shaders). Kevin Hufnagl's tutorial (page footer 2020) reverse-engineers 'the Stripe website gradient' and credits the Stripe team (Hufnagl); that dates one case, not the start of the technique, so year_start is left out. This is the live shader technique; the blurred CSS look is aurora-ui.",
+      "es": "El nombre viene de las herramientas de diseño vectorial: el blog de Adobe (2017-08-24) describe la herramienta Malla de Illustrator, donde el color asignado a puntos de una malla se funde a lo largo de una forma (Adobe). Las bibliotecas de shaders web lo reutilizan para manchas de color fundidas sin malla editable, por ejemplo MeshGradient de Paper Shaders, que admite hasta diez colores más ajustes de velocidad, distorsión, remolino y grano (Paper Shaders). El tutorial de Kevin Hufnagl (pie de página 2020) hace ingeniería inversa del 'degradado del sitio web de Stripe' y da crédito al equipo de Stripe (Hufnagl); eso fecha un caso, no el inicio de la técnica, por eso se omite year_start. Esta es la técnica de shader en vivo; el aspecto difuminado en CSS es aurora-ui. Morphic (versión en español) mantiene 'mesh gradient' sin traducir."
     }
   },
   "use_when": {
@@ -153,7 +151,7 @@
       "Hay un fallback estático en CSS o imagen cuando no hay WebGL",
       "prefers-reduced-motion muestra un fotograma quieto",
       "El render se detiene fuera de pantalla y en pestañas ocultas",
-      "Se mide el peso de la librería de shaders"
+      "Se mide el peso de la biblioteca de shaders"
     ]
   },
   "tech": {
@@ -180,8 +178,8 @@
       }
     ],
     "notes": {
-      "en": "Paper Shaders (@paper-design/shaders-react 0.0.82 on npm, Apache-2.0) is a zero-dependency canvas option; its MeshGradient takes up to 10 colours plus distortion, swirl, grain and speed props. Its README warns of breaking changes under 0.0.x, so pin the version. ShaderGradient (@shadergradient/react 2.4.20, MIT on npm; the GitHub repo reports no license file) builds on three.js and react-three-fiber and adds plane, sphere and water shapes, so it is heavier. A CSS radial-gradient stack is the static fallback.",
-      "es": "Paper Shaders (@paper-design/shaders-react 0.0.82 en npm, Apache-2.0) es una opción en canvas sin dependencias; su MeshGradient acepta hasta 10 colores y props de distorsión, remolino, grano y velocidad. Su README avisa de cambios incompatibles en 0.0.x, así que fija la versión. ShaderGradient (@shadergradient/react 2.4.20, MIT en npm; el repositorio de GitHub no tiene archivo de licencia) se apoya en three.js y react-three-fiber y añade formas de plano, esfera y agua, así que pesa más. Una pila de radial-gradient en CSS sirve de fallback estático."
+      "en": "Paper Shaders (@paper-design/shaders-react 0.0.84 on npm, Apache-2.0) is a zero-dependency canvas option; its MeshGradient takes up to 10 colours plus distortion, swirl, grain and speed props. Its README warns of breaking changes under 0.0.x, so pin the version. ShaderGradient (@shadergradient/react 2.4.20, MIT on npm; the GitHub repo reports no license file) builds on three.js and react-three-fiber and adds plane, sphere and water shapes, so it is heavier. A CSS radial-gradient stack is the static fallback.",
+      "es": "Paper Shaders (@paper-design/shaders-react 0.0.84 en npm, Apache-2.0) es una opción en canvas sin dependencias; su MeshGradient acepta hasta 10 colores y props de distorsión, remolino, grano y velocidad. Su README avisa de cambios incompatibles en 0.0.x, así que fija la versión. ShaderGradient (@shadergradient/react 2.4.20, MIT en npm; el repositorio de GitHub no tiene archivo de licencia) se apoya en three.js y react-three-fiber y añade formas de plano, esfera y agua, así que pesa más. Una pila de radial-gradient en CSS sirve de fallback estático."
     }
   },
   "ratings": {
@@ -203,22 +201,22 @@
       "url": "https://shadergradient.co/",
       "type": "site",
       "note": {
-        "en": "The tool's own site: a full-screen animated gradient in orange, pink, lilac and pale blue with visible grain, drawn on WebGL canvases, promoting 'moving gradients' for Framer, Figma and React.",
-        "es": "El sitio de la propia herramienta: un degradado animado a pantalla completa en naranja, rosa, lila y azul pálido con grano visible, dibujado en canvas WebGL, que promociona 'moving gradients' para Framer, Figma y React."
+        "en": "The tool's own site, not a client production site. Opened 2026-12-16: it describes itself as a tool for moving gradients in Figma, Framer and React. In a browser pane the gradient did not render, so the style was not confirmed.",
+        "es": "El sitio de la propia herramienta, no un sitio de cliente en producción. Abierto el 2026-12-16: se presenta como una herramienta de degradados en movimiento para Figma, Framer y React. En un panel de navegador el degradado no se dibujó, así que no se confirmó el estilo."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Mesh gradient shader (Paper Shaders docs)",
       "url": "https://shaders.paper.design/mesh-gradient",
       "type": "site",
       "note": {
-        "en": "Live, adjustable MeshGradient demo: violet, indigo, pink and pale-blue spots blending and swirling, with sliders for distortion, swirl, grain and speed. Library demo rather than a production site.",
-        "es": "Demo de MeshGradient en vivo y ajustable: manchas violeta, índigo, rosa y azul pálido que se funden y arremolinan, con controles de distorsión, remolino, grano y velocidad. Demo de biblioteca, no un sitio en producción."
+        "en": "Library demo, not a production site. Opened 2026-12-16: the page shows a MeshGradient component (@paper-design/shaders-react) with props for up to 10 colours, speed, distortion, swirl and grain. Rendered with four colours (pale blue, indigo, pink, violet) and sliders for speed, scale, distortion, swirl and grain; the motion was not watched.",
+        "es": "Demo de biblioteca, no un sitio en producción. Abierto el 2026-12-16: la página muestra un componente MeshGradient (@paper-design/shaders-react) con propiedades para hasta 10 colores, velocidad, distorsión, remolino y grano. Se dibujó con cuatro colores (azul pálido, índigo, rosa, violeta) y controles de velocidad, escala, distorsión, remolino y grano; no se vio el movimiento."
       },
       "license": "Apache-2.0",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -235,10 +233,10 @@
       "url": "https://kevinhufnagl.com/how-to-stripe-website-gradient-effect/",
       "type": "article",
       "license": "proprietary",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Page footer '© 2020 Kevin Hufnagl'; the census recorded 2020-07-22 from page metadata. Credits the Stripe team.",
-        "es": "Pie de página '© 2020 Kevin Hufnagl'; el censo registró 2020-07-22 a partir de los metadatos de la página. Da crédito al equipo de Stripe."
+        "en": "Page footer '© 2020 Kevin Hufnagl'; page metadata gives 2020-07-22. Credits the Stripe team.",
+        "es": "Pie de página '© 2020 Kevin Hufnagl'; los metadatos de la página dan 2020-07-22. Da crédito al equipo de Stripe."
       }
     },
     {
@@ -246,14 +244,14 @@
       "url": "https://shaders.paper.design/mesh-gradient",
       "type": "docs",
       "license": "Apache-2.0",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "paper-design/shaders (GitHub)",
       "url": "https://github.com/paper-design/shaders",
       "type": "repo",
       "license": "Apache-2.0",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "ruucm/shadergradient (GitHub)",
@@ -291,7 +289,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "New entry written in Phase B (2026-11-04) from the census entry and re-opened sources."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-20"
+  }
 }

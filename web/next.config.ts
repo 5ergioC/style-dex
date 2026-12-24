@@ -11,7 +11,9 @@ const config: NextConfig = {
   output: "export",
   trailingSlash: true,
   images: { unoptimized: true },
-  experimental: { externalDir: true },
+  // globalNotFound: one 404 page for the whole site; the app has two root layouts ((root) and (site)),
+  // so a plain not-found.tsx has no single layout to render in.
+  experimental: { externalDir: true, globalNotFound: true },
   turbopack: {
     root: repoRoot,
     // Turbopack aliases are relative to turbopack.root (the repo).

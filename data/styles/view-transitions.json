@@ -7,14 +7,10 @@
   "aliases": {
     "en": [
       "View Transition API",
-      "page transitions",
-      "shared-element transition",
-      "cross-document view transition",
-      "morphing page transition"
+      "shared-element transition"
     ],
     "es": [
       "API de View Transitions",
-      "transiciones entre páginas",
       "transición de elemento compartido"
     ]
   },
@@ -58,8 +54,8 @@
     "era": "2020s browser-native API",
     "year_start": 2022,
     "notes": {
-      "en": "year_start 2022: the W3C publication history gives the First Public Working Draft of CSS View Transitions Module Level 1 as 2022-10-25. Chrome docs: same-document transitions from Chrome 111, cross-document from Chrome 126. The demo collection by Bramus (Chrome DevRel), read 2026-11-05, lists support per demo across Chrome, Safari and Firefox. Pre-API JavaScript page transitions are older (codrops/PageTransitions, 2013; MorphingPageTransition, 2017). Kept as a technique entry by Sergio's decision (coverage.md, answer 10). Spanish name and aliases are drafts.",
-      "es": "year_start 2022: el historial de publicación del W3C da el 2022-10-25 como First Public Working Draft de CSS View Transitions Module Level 1. Documentación de Chrome: transiciones dentro del mismo documento desde Chrome 111 y entre documentos desde Chrome 126. La colección de demos de Bramus (Chrome DevRel), leída el 2026-11-05, indica la compatibilidad de cada demo en Chrome, Safari y Firefox. Las transiciones de página con JavaScript anteriores a la API son más antiguas (codrops/PageTransitions, 2013; MorphingPageTransition, 2017). Se mantiene como entrada de técnica por decisión de Sergio (coverage.md, respuesta 10). El nombre y los alias en español son borradores."
+      "en": "The W3C publication history lists the First Public Working Draft of CSS View Transitions Module Level 1 on 2022-10-25 (W3C). Chrome for Developers says same-document transitions are supported from Chrome 111 and cross-document transitions, which both pages must opt into, from Chrome 126; its support table also lists Safari from 18 and 18.2 respectively. MDN describes the API as the way to animate between views in single-page and multi-page apps, where cross-document transitions were historically impossible. Before the API such transitions were built by hand with JavaScript and CSS; no source here dates that earlier work. The same table lists Firefox from 144 for same-document transitions.",
+      "es": "El historial de publicación del W3C recoge el First Public Working Draft de CSS View Transitions Module Level 1 el 2022-10-25 (W3C). Chrome for Developers dice que las transiciones dentro del mismo documento se admiten desde Chrome 111 y las transiciones entre documentos, que ambas páginas deben activar, desde Chrome 126; su tabla de compatibilidad indica además Safari desde la 18 y la 18.2 respectivamente. MDN describe la API como la forma de animar entre vistas en apps de una sola página y de varias, donde las transiciones entre documentos eran históricamente imposibles. Antes de la API, estas transiciones se hacían a mano con JavaScript y CSS; ninguna fuente de aquí fecha ese trabajo anterior. La misma tabla indica Firefox desde la 144 para las transiciones dentro del mismo documento."
     }
   },
   "use_when": {
@@ -119,7 +115,7 @@
     "libraries": [],
     "notes": {
       "en": "Native API, no library. Astro and other frameworks wrap it. Progressive enhancement: unsupported browsers just navigate.",
-      "es": "API nativa, sin librería. Astro y otros frameworks la envuelven. Mejora progresiva: los navegadores sin soporte simplemente navegan."
+      "es": "API nativa, sin biblioteca. Astro y otros frameworks la envuelven. Mejora progresiva: los navegadores sin soporte simplemente navegan."
     }
   },
   "ratings": {
@@ -141,22 +137,22 @@
       "url": "https://view-transitions.chrome.dev/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: collection of same- and cross-document demos (pagination, stack navigator, cards, video zoom, circle reveal) with per-browser support notes. Source on GitHub under Apache-2.0, per the page footer.",
-        "es": "Abierto el 2026-11-05: colección de demos dentro del documento y entre documentos (paginación, navegador en pila, tarjetas, zoom de vídeo, revelado circular) con notas de compatibilidad por navegador. Código en GitHub con licencia Apache-2.0, según el pie de la página."
+        "en": "Demo collection by Bramus (Chrome DevRel), not production. Opened 2026-12-16: it says it shows smooth transitions between two states of a site, triggered with document.startViewTransition() or by navigating between pages, plus a feature-support explorer. Code licensed Apache-2.0 per the page footer (read 2026-11-05; not re-read today).",
+        "es": "Colección de demos de Bramus (Chrome DevRel), no producción. Abierto el 2026-12-16: dice que muestra transiciones suaves entre dos estados de un sitio, activadas con document.startViewTransition() o al navegar entre páginas, más un explorador de compatibilidad. Código con licencia Apache-2.0 según el pie de página (leído el 2026-11-05; no releído hoy)."
       },
       "license": "Apache-2.0",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "codrops/astro-shop-view-transitions (GitHub)",
       "url": "https://github.com/codrops/astro-shop-view-transitions",
       "type": "repo",
       "note": {
-        "en": "README read 2026-11-05: a minimalist shop built with Astro and the View Transitions API, with a demo video and a live demo link; MIT.",
-        "es": "README leído el 2026-11-05: una tienda minimalista hecha con Astro y la API de View Transitions, con vídeo y enlace a una demo en vivo; MIT."
+        "en": "Opened 2026-12-16: repository described as a minimalist shop with the browser View Transitions API and Astro for smoother navigation; MIT per the README read earlier. A demo project, not a production site.",
+        "es": "Abierto el 2026-12-16: repositorio descrito como una tienda minimalista con la API de View Transitions del navegador y Astro para una navegación más fluida; MIT según el README leído antes. Proyecto de demostración, no un sitio en producción."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -170,35 +166,73 @@
       "title": "CSS View Transitions Module Level 1, publication history (W3C)",
       "url": "https://www.w3.org/standards/history/css-view-transitions-1/",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Smooth transitions with the View Transition API, Chrome for Developers",
       "url": "https://developer.chrome.com/docs/web-platform/view-transitions",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "View Transition API, MDN",
       "url": "https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "View Transitions demos, Bramus",
       "url": "https://view-transitions.chrome.dev/",
       "type": "docs",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Read 2026-11-05 for per-demo browser support.",
-        "es": "Leído el 2026-11-05 para la compatibilidad de cada demo."
+        "en": "Read 2026-12-16: intro and a feature-support explorer; says some demos need features that ship separately in each browser.",
+        "es": "Leído el 2026-12-16: introducción y explorador de compatibilidad; dice que algunas demos necesitan funciones que cada navegador publica por separado."
+      }
+    },
+    {
+      "title": "Factory of Olivier de Sorra, Vase, ca. 1885 (The Metropolitan Museum of Art, 208035)",
+      "url": "https://www.metmuseum.org/art/collection/search/208035",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. It appears in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Haviland & Co., Vase with rooster, ca. 1884 (The Metropolitan Museum of Art, 239358)",
+      "url": "https://www.metmuseum.org/art/collection/search/239358",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. It appears in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Georges Hoentschel, Vase, ca. 1890-1900 (The Metropolitan Museum of Art, 238560)",
+      "url": "https://www.metmuseum.org/art/collection/search/238560",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. It appears in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Aparece en la vista previa de la galería."
       }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-20"
+  }
 }

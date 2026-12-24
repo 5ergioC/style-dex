@@ -10,7 +10,7 @@
       "iOS 26 design"
     ],
     "es": [
-      "cristal líquido"
+      "Liquid Glass de Apple"
     ]
   },
   "kinds": [
@@ -34,7 +34,7 @@
   ],
   "summary": {
     "en": "Apple's 2025 design language, built on a translucent material that bends (refracts) and reflects what is behind it, shows bright specular edges, and adapts its tint to the content and to light or dark mode. Controls and navigation float on it as a separate layer above the content.",
-    "es": "El lenguaje de diseño de Apple de 2025, basado en un material translúcido que curva (refracta) y refleja lo que tiene detrás, muestra cantos con brillos especulares y adapta su tinte al contenido y al modo claro u oscuro. Los controles y la navegación flotan sobre él como una capa separada por encima del contenido."
+    "es": "El lenguaje de diseño de Apple de 2025, basado en un material translúcido que refracta, como una lente, y refleja lo que tiene detrás, muestra cantos con brillos especulares y adapta su tinte al contenido y al modo claro u oscuro. Los controles y la navegación flotan sobre él como una capa separada por encima del contenido."
   },
   "traits": {
     "en": [
@@ -57,8 +57,8 @@
     "place": "Cupertino, United States (Apple)",
     "year_start": 2025,
     "notes": {
-      "en": "Apple Newsroom (2025-06-09) describes a translucent material that reflects and refracts its surroundings across iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 and tvOS 26, inspired by visionOS. In the iOS 27 era, apple.com/os announces 'more uniform refraction and improved contrast' and a slider 'from ultraclear to fully tinted', so the style is still evolving. The style lives in Apple's operating systems; on the web it is approximated. glass refraction shaders (WebGL) and glassmorphism (CSS blur) are separate entries. Apple's Spanish newsroom keeps the English name; 'cristal líquido' appears once on pauta.cl.",
-      "es": "Apple Newsroom (2025-06-09) describe un material translúcido que refleja y refracta su entorno en iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 y tvOS 26, inspirado en visionOS. En la etapa de iOS 27, apple.com/os anuncia 'refracción más uniforme y mejor contraste' y un control deslizante 'de ultratransparente a totalmente tintado', así que el estilo sigue evolucionando. El estilo vive en los sistemas operativos de Apple; en la web se aproxima. Los shaders de refracción de vidrio (WebGL) y el glassmorphism (desenfoque CSS) son entradas aparte. La sala de prensa de Apple en español mantiene el nombre en inglés; 'cristal líquido' aparece una vez en pauta.cl."
+      "en": "Apple introduced Liquid Glass on 9 June 2025 as a translucent material that reflects and refracts its surroundings across iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 and tvOS 26, inspired by visionOS (Apple Newsroom). With iOS 27 Apple announced more uniform refraction, better contrast and a control from clear to fully tinted, so the material is still changing. It lives in Apple's operating systems; on the web it can only be approximated.",
+      "es": "Apple presentó Liquid Glass el 9 de junio de 2025 como un material translúcido que refleja y refracta su entorno en iOS 26, iPadOS 26, macOS Tahoe 26, watchOS 26 y tvOS 26, inspirado en visionOS (Apple Newsroom). Con iOS 27 Apple anunció una refracción más uniforme, mejor contraste y un control de transparente a totalmente teñido, así que el material sigue cambiando. Vive en los sistemas operativos de Apple; en la web solo puede aproximarse."
     }
   },
   "use_when": {
@@ -185,11 +185,11 @@
       "url": "https://www.apple.com/os/",
       "type": "site",
       "note": {
-        "en": "Device screenshots show the Liquid Glass control layer across iPhone, iPad and Mac; the 'Design refinements' text describes more uniform refraction, improved contrast and a slider from ultraclear to fully tinted. Page now leads with the iOS 27-era release.",
-        "es": "Las capturas de dispositivos muestran la capa de controles de Liquid Glass en iPhone, iPad y Mac; el texto 'Design refinements' describe una refracción más uniforme, mejor contraste y un control de ultratransparente a totalmente tintado. La página ahora abre con la versión de la etapa de iOS 27."
+        "en": "Apple's OS overview. It now leads with Siri AI; the 'Design refinements' section describes Liquid Glass (more uniform refraction, improved contrast, a slider from ultraclear to fully tinted) next to device screenshots.",
+        "es": "Resumen de los sistemas de Apple. Ahora abre con Siri AI; la sección 'Design refinements' describe Liquid Glass (refracción más uniforme, mejor contraste, un control de ultratransparente a totalmente teñido) junto a capturas de dispositivos."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     },
     {
       "title": "Apple iOS page (apple.com/os/ios)",
@@ -200,7 +200,7 @@
         "es": "Describe la actualización de Liquid Glass en iOS 27 (refracción uniforme, mejor contraste, control de tinte) con imágenes de la interfaz. El estilo se muestra en capturas del sistema operativo, no está construido en la propia página web."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
@@ -275,12 +275,28 @@
       "url": "https://www.applesfera.com/apple-1/nuevo-ios-26-no-simple-rediseno-proyecto-que-lleva-tiempo-cocinandose-laboratorio-secreto",
       "type": "article",
       "accessed_at": "2026-11-04"
+    },
+    {
+      "title": "\"Colorful Flower\", photo by Bianka Csenki (StockSnap)",
+      "url": "https://stocksnap.io/photo/colorful-flower-A4V8PNTRGI",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max, then researched and rewritten in Phase B (2026-11-04) around Apple's sources: the seed's iridescent and chromatic-aberration traits were dropped because Apple's description does not support them."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

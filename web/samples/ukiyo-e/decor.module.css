@@ -1,0 +1,109 @@
+/* Ukiyo-e decor layers. Doubled classes beat the template's ".root > *" rule (position: relative; z-index: 1). */
+.grain.grain,
+.seigaiha.seigaiha,
+.kasumi.kasumi,
+.wave.wave,
+.cartouche.cartouche {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Washi fibre and faint woodgrain, multiplied onto everything below the content. */
+.grain.grain {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
+}
+
+/* Seigaiha border band along the top, ruled off by the outline colour. */
+.seigaiha.seigaiha {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--uk-band);
+  border-bottom: 2.5px solid #1b1b1b;
+}
+
+/* Kasumi: flat banded cloud in the bokashi sky, right of the headline. */
+.kasumi.kasumi {
+  top: calc(var(--uk-band) + clamp(2.5rem, 10cqi, 5rem));
+  right: clamp(4.5rem, 18cqi, 10rem);
+  width: clamp(9rem, 32cqi, 18rem);
+  height: auto;
+  fill: #e9cf98;
+  opacity: 0.9;
+}
+
+/* The Great Wave across the whole lower part; its crest fades up into the paper, the cards sit over it. */
+.wave.wave {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(13rem, 56%, 30rem);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
+  mask-image: linear-gradient(to bottom, transparent, #000 22%);
+}
+
+.wave img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 28% 58%;
+}
+
+/* Vertical cartouche and red seal, in the top right corner under the band. */
+.cartouche.cartouche {
+  top: calc(var(--uk-band) + clamp(0.75rem, 3cqi, 1.75rem));
+  right: clamp(1rem, 4cqi, 2.5rem);
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.cartouche span {
+  writing-mode: vertical-rl;
+  padding: 0.75rem 0.4rem;
+  border: 2.5px solid #1b1b1b;
+  outline: 1px solid #1b1b1b;
+  outline-offset: 3px;
+  background: #f8f1e3;
+  color: #1b1b1b;
+  font: 700 clamp(1.1rem, 3.4cqi, 1.75rem) / 1 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+  letter-spacing: 0.2em;
+}
+
+/* Seal: vermilion block with a paper rule inside and a worn edge. */
+.seal {
+  display: block;
+  width: clamp(2rem, 6cqi, 3.25rem);
+  aspect-ratio: 1;
+  margin-top: clamp(4rem, 12cqi, 7rem);
+  background: #c8402e;
+  border-radius: 3px 1px 4px 2px;
+  box-shadow:
+    inset 0 0 0 4px #c8402e,
+    inset 0 0 0 6px #f2e8d5,
+    inset 0 0 0 10px #c8402e,
+    inset 0 0 0 11px rgb(242 232 213 / 0.7);
+}
+
+@container (max-width: 36rem) {
+  .kasumi.kasumi {
+    right: 3.5rem;
+    opacity: 0.6;
+  }
+  .wave.wave {
+    height: clamp(11rem, 48%, 18rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .grain.grain,
+  .kasumi.kasumi {
+    display: none;
+  }
+}

@@ -29,11 +29,29 @@
   --dur: 150ms;
 }
 
+/* Data tokens: raised 9px/16px, pressed inset 6px/10px, both from one top-left light. */
+.root {
+  --raised: -9px -9px 16px rgb(255 255 255 / 0.9), 9px 9px 16px rgb(163 177 198 / 0.7);
+  --raised-sm: -5px -5px 10px rgb(255 255 255 / 0.95), 5px 5px 10px rgb(163 177 198 / 0.75);
+  --pressed: inset 6px 6px 10px rgb(163 177 198 / 0.7), inset -6px -6px 10px rgb(255 255 255 / 0.9);
+  --shadow: var(--raised);
+  --btn-shadow: var(--raised-sm);
+  --btn2-shadow: var(--raised-sm);
+  --field-shadow: var(--pressed);
+}
+
 .root [data-part="hero"] {
+  position: relative;
   padding: 1.5rem;
   border-radius: var(--radius);
   box-shadow: var(--shadow);
   max-width: none;
+}
+
+/* Buttons: raised at rest, sink into the surface (inset) on press over the data's 150ms. */
+.root [data-part="button"] {
+  border-radius: 999px;
+  padding-inline: 1.5rem;
 }
 
 .root [data-part="button"][data-variant="primary"] {
@@ -41,12 +59,84 @@
   background: linear-gradient(145deg, #f0f3f9, #d8dde6);
 }
 
-.root [data-part="button"]:active {
-  transform: scale(0.98);
-  box-shadow: inset 4px 4px 8px rgb(163 177 198 / 0.6), inset -4px -4px 8px rgb(255 255 255 / 0.85);
+.root [data-part="button"][data-variant]:hover {
+  box-shadow: -7px -7px 14px rgb(255 255 255 / 0.95), 7px 7px 14px rgb(163 177 198 / 0.8);
 }
 
+.root [data-part="button"][data-variant]:active {
+  transform: none;
+  background: #e6e9ef;
+  box-shadow: var(--pressed);
+}
+
+/*
+ * A switch, drawn: the track is pressed into the surface (inset), the knob is raised from it and
+ * carries the one accent. Raised and pressed side by side, so the still sample shows both states.
+ */
+.root [data-part="hero"]::before,
+.root [data-part="hero"]::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.root [data-part="hero"]::before {
+  top: 1.5rem;
+  right: 1.5rem;
+  width: 5.25rem;
+  height: 2.625rem;
+  border-radius: 999px;
+  box-shadow: var(--pressed);
+}
+
+.root [data-part="hero"]::after {
+  top: calc(1.5rem + 0.35rem);
+  right: calc(1.5rem + 0.35rem);
+  width: 1.925rem;
+  height: 1.925rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #4a6cf7 0 0.3rem, transparent 0.33rem),
+    linear-gradient(145deg, #f0f3f9, #d8dde6);
+  box-shadow: -3px -3px 6px rgb(255 255 255 / 0.95), 3px 3px 6px rgb(163 177 198 / 0.85);
+}
+
+/* Keep the title clear of the switch. */
+.root [data-part="title"] {
+  padding-right: 6.25rem;
+}
+
+/*
+ * Type specimen: dark glyphs (about 6:1 on the surface) set in a pressed well, so the soft shadows
+ * stay on the shape and the letters stay legible. A 1px light edge gives them a letterpress feel.
+ */
 .root [data-part="glyphs"] {
-  color: #e6e9ef;
-  text-shadow: -2px -2px 3px rgb(255 255 255 / 0.9), 2px 2px 4px rgb(140 150 170 / 0.8);
+  justify-self: start;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  box-shadow: var(--pressed);
+  color: #3d4556;
+  text-shadow: 1px 1px 0 rgb(255 255 255 / 0.9);
+}
+
+.root [data-part="label"] {
+  color: #2f3542;
+}
+
+@container (max-width: 36rem) {
+  .root [data-part="hero"]::before,
+  .root [data-part="hero"]::after {
+    display: none;
+  }
+
+  .root [data-part="title"] {
+    padding-right: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="hero"]::before,
+  .root [data-part="hero"]::after {
+    display: none;
+  }
 }

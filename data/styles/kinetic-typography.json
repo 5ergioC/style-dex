@@ -7,9 +7,9 @@
   "aliases": {
     "en": [
       "kinetic type",
-      "motion typography",
+      "moving text",
       "animated typography",
-      "split-text animation"
+      "motion typography"
     ],
     "es": [
       "tipografía en movimiento",
@@ -52,10 +52,10 @@
     ]
   },
   "origin": {
-    "era": "Film and motion graphics before the web; web demos 2010s to 2020s",
+    "era": "Film titles and motion graphics before the web; open-source web experiments from the 2020s in the sources",
     "notes": {
-      "en": "Wikipedia (summary read 2026-11-05) calls kinetic typography the technical name for 'moving text', an animation technique mixing motion and text. The term predates the web and no source for its origin was opened, so year_start is empty. Codrops repos: LetterEffects (2016, no license), KineticTypePageTransition (2021-09-29, MIT) and RepetitiveTypography (2021, MIT, after a kinetic type design by Domagoj Štrok). GSAP's 3.13 post (2025-04-29) says GSAP, including SplitText, is now free, even for commercial use; its license is GreenSock's own 'no charge' standard license, not an OSI one. Spanish name and aliases are drafts.",
-      "es": "Wikipedia (resumen leído el 2026-11-05) llama a la tipografía cinética el nombre técnico del 'texto en movimiento', una técnica de animación que mezcla movimiento y texto. El término es anterior a la web y no se abrió ninguna fuente sobre su origen, así que year_start queda vacío. Repositorios de Codrops: LetterEffects (2016, sin licencia), KineticTypePageTransition (2021-09-29, MIT) y RepetitiveTypography (2021, MIT, a partir de un diseño de tipografía cinética de Domagoj Štrok). La entrada de la versión 3.13 de GSAP (2025-04-29) dice que GSAP, SplitText incluido, es ahora gratuito, también para uso comercial; su licencia es la licencia estándar 'sin coste' de GreenSock, no una licencia OSI. El nombre y los alias en español son borradores."
+      "en": "Wikipedia defines kinetic typography as \"moving text\", an animation technique that combines motion and text to convey ideas or evoke emotion. The earliest example it cites is animated letterforms in Georges Méliès's advertising work in 1899, and it says scholars recognise Alfred Hitchcock's North by Northwest (1959), whose opening titles were made by Saul Bass, as the first feature film to use it extensively. On the web, Codrops published open-source experiments such as a kinetic-typography page transition (repository created September 2021) and a repetitive-typography animation based on a design by Domagoj Štrok (2021). GSAP's SplitText plugin splits an element's text into characters, words or lines so each piece can be animated on its own.",
+      "es": "Wikipedia define la tipografía cinética como \"moving text\" (texto en movimiento), una técnica de animación que combina movimiento y texto para transmitir ideas o provocar emoción. El ejemplo más antiguo que cita son las letras animadas de la publicidad de Georges Méliès en 1899, y dice que los especialistas reconocen North by Northwest (1959), de Alfred Hitchcock, cuyos títulos de crédito creó Saul Bass, como la primera película de largometraje que la usó de forma extensa. En la web, Codrops publicó experimentos de código abierto, como una transición de página con tipografía cinética (repositorio creado en septiembre de 2021) y una animación de tipografía repetitiva basada en un diseño de Domagoj Štrok (2021). El plugin SplitText de GSAP divide el texto de un elemento en caracteres, palabras o líneas para animar cada pieza por separado."
     }
   },
   "use_when": {
@@ -162,22 +162,33 @@
       "url": "https://tympanus.net/Development/KineticTypePageTransition/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-05: huge repeated outlined serif type fills the orange background behind a row of portrait cards; the type animates during page transitions.",
-        "es": "Abierto el 2026-11-05: una enorme tipografía serif repetida en contorno llena el fondo naranja detrás de una fila de tarjetas con retratos; la tipografía se anima en las transiciones de página."
+        "en": "Opened 2026-12-16 at 1440 px: huge repeated type lines (\"BONJOUR BONJOUR ...\", about 169 px) fill an orange background behind the content; the type animates during page transitions (the transition itself was not triggered).",
+        "es": "Abierto el 2026-12-16 a 1440 px: enormes líneas de tipografía repetida (\"BONJOUR BONJOUR ...\", de unos 169 px) llenan un fondo naranja detrás del contenido; la tipografía se anima en las transiciones de página (no se activó la transición)."
       },
       "license": "MIT",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Repetitive Typography Animation, Manoela Ilic, Codrops (2021-10-20)",
       "url": "https://tympanus.net/codrops/2021/10/20/repetitive-typography-animation/",
       "type": "article",
       "note": {
-        "en": "Read 2026-11-06: article with demo and code links for an animation in which words are duplicated many times, based on a kinetic type design by Domagoj Štrok for HOLOGRAPHIK. The author calls it a non-responsive proof of concept. Code MIT.",
-        "es": "Leído el 2026-11-06: artículo con enlaces a la demo y al código de una animación en la que las palabras se duplican muchas veces, basada en un diseño de tipografía cinética de Domagoj Štrok para HOLOGRAPHIK. La autora lo llama prueba de concepto no adaptable. Código MIT."
+        "en": "Reopened 2026-12-16: still loads, titled 'Repetitive Typography Animation'. Content as read on 2026-11-06: article with demo and code links for an animation in which words are duplicated many times, based on a kinetic type design by Domagoj Štrok for HOLOGRAPHIK; the author calls it a non-responsive proof of concept. Its code repository could not be located on 2026-12-16, so its license is not confirmed.",
+        "es": "Reabierto el 2026-12-16: sigue cargando, con el título 'Repetitive Typography Animation'. Contenido según la lectura del 2026-11-06: artículo con enlaces a la demo y al código de una animación en la que las palabras se duplican muchas veces, basada en un diseño de tipografía cinética de Domagoj Štrok para HOLOGRAPHIK; la autora la llama prueba de concepto no adaptable. No se localizó su repositorio de código el 2026-12-16, así que su licencia no está confirmada."
       },
-      "license": "MIT",
-      "checked_at": "2026-11-06"
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "'kin (interiors and branding studio)",
+      "url": "https://by-kin.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16 at 1440 px: the intro sentence (\"'kin are a creative commercial interiors, branding and graphic design studio.\") is split into one element per word, each animated in with an offset (one word was 29 px off its resting position mid-animation), under a menu of oversized links of about 49 px. A restrained split-text reveal rather than full-screen kinetic type.",
+        "es": "Abierto el 2026-12-16 a 1440 px: la frase de presentación (\"'kin are a creative commercial interiors, branding and graphic design studio.\") está dividida en un elemento por palabra, cada una animada con un desplazamiento (una palabra estaba a 29 px de su posición de reposo a mitad de animación), bajo un menú de enlaces sobredimensionados de unos 49 px. Es una revelación de texto dividido contenida, no tipografía cinética a pantalla completa."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -192,7 +203,7 @@
       "title": "Kinetic typography, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Kinetic_typography",
       "type": "other",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
         "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
@@ -202,7 +213,7 @@
       "title": "codrops/KineticTypePageTransition (GitHub)",
       "url": "https://github.com/codrops/KineticTypePageTransition",
       "type": "repo",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Description, creation date and MIT license read from the GitHub API on 2026-11-05.",
         "es": "Descripción, fecha de creación y licencia MIT leídas en la API de GitHub el 2026-11-05."
@@ -212,13 +223,18 @@
       "title": "SplitText, GSAP docs",
       "url": "https://gsap.com/docs/v3/Plugins/SplitText/",
       "type": "docs",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>claymorphism emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #eaf2ff; font-family: "Segoe UI", "Nunito", system-ui, sans-serif; color: #24305e; }
+  /* Clay: a light inner shadow top-left, a dark one bottom-right, and a big soft outer shadow */
+  .clay { border-radius: 36px; box-shadow: inset 8px 8px 16px rgb(255 255 255 / 0.6), inset -10px -10px 20px rgb(0 0 0 / 0.12), 18px 24px 40px rgb(36 48 94 / 0.18); }
+  nav { position: absolute; left: 36px; right: 36px; top: 24px; height: 62px; background: #fff; display: flex; align-items: center; justify-content: space-between; padding: 0 26px; font-weight: 700; border-radius: 31px; }
+  nav b { font-size: 22px; color: #7fb2ff; }
+  nav span.cta { padding: 10px 20px; background: #7fb2ff; color: #fff; border-radius: 22px; }
+  h1 { position: absolute; left: 50px; top: 130px; width: 420px; font-size: 54px; line-height: 1.02; font-weight: 800; letter-spacing: -0.02em; }
+  p.lead { position: absolute; left: 52px; top: 310px; width: 380px; font-size: 18px; line-height: 1.45; color: #4b5785; }
+  .btn { position: absolute; left: 52px; top: 400px; padding: 18px 34px; background: #fdbcb4; font-size: 18px; font-weight: 800; color: #24305e; }
+  .card { position: absolute; padding: 22px 24px; font-weight: 700; font-size: 18px; }
+  .c1 { left: 520px; top: 120px; width: 200px; height: 200px; background: #98e8c1; }
+  .c2 { left: 740px; top: 150px; width: 180px; height: 150px; background: #c9b6ff; }
+  .c3 { left: 560px; top: 350px; width: 340px; height: 160px; background: #fff; }
+  .card small { display: block; font-weight: 500; font-size: 14px; color: #4b5785; margin-top: 4px; }
+  .blob { position: absolute; border-radius: 50%; }
+  .ball { left: 676px; top: 92px; width: 70px; height: 70px; background: #ffd166; box-shadow: inset 6px 6px 12px rgb(255 255 255 / 0.7), inset -8px -8px 14px rgb(0 0 0 / 0.15), 8px 12px 20px rgb(36 48 94 / 0.2); }
+  .bar { position: relative; margin-top: 18px; height: 22px; border-radius: 11px; background: #eaf2ff; box-shadow: inset 4px 4px 8px rgb(0 0 0 / 0.1), inset -4px -4px 8px rgb(255 255 255 / 0.8); }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 68%; border-radius: 11px; background: #7fb2ff; box-shadow: inset 4px 4px 8px rgb(255 255 255 / 0.5), inset -4px -4px 8px rgb(0 0 0 / 0.12); }
+  .big { font-size: 46px; font-weight: 800; margin-top: 16px; }
+</style>
+</head>
+<body>
+  <nav class="clay"><b>Pebble</b><span>Lessons · Parents · Pricing</span><span class="cta clay">Sign up</span></nav>
+  <h1>Maths practice that feels like play</h1>
+  <p class="lead">Ten minutes a day of puzzles for ages six to ten, with stickers for every streak.</p>
+  <span class="btn clay">Start free</span>
+  <div class="card c1 clay">Streak<div class="big">12 days</div></div>
+  <div class="blob ball"></div>
+  <div class="card c2 clay">Stickers<small>18 collected</small></div>
+  <div class="card c3 clay">This week's goal<small>Fractions, level 3</small><div class="bar"><i></i></div></div>
+</body>
+</html>

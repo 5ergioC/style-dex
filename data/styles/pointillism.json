@@ -8,9 +8,7 @@
     "en": [
       "Neo-Impressionism",
       "Divisionism",
-      "chromo-luminarism",
-      "stippling (related)",
-      "dot painting"
+      "chromo-luminarism"
     ],
     "es": [
       "neoimpresionismo",
@@ -60,10 +58,9 @@
   "origin": {
     "era": "1880s France (Neo-Impressionism)",
     "place": "France",
-    "year_start": 1884,
     "notes": {
-      "en": "1884: Britannica dates Seurat's Bathers at Asnières to 1884 and La Grande Jatte to 1884/86, and the group founded the Société des Artistes Indépendants in 1884; Britannica's pointillism page gives c. 1885 to c. 1910. Naming dispute: Tate calls the technique divisionism, 'often popularly but incorrectly called pointillism, a term Paul Signac repudiated'; Britannica says both terms originated in descriptions of Seurat's technique. The slug keeps 'pointillism' because it is the term web designers search for. Spanish 'puntillismo' appears only as an es.wikipedia title (supporting evidence), so it is a draft; Museo Thyssen confirms 'Neoimpresionismo'.",
-      "es": "1884: Britannica fecha Bañistas en Asnières de Seurat en 1884 y La Grande Jatte en 1884/86, y el grupo fundó la Société des Artistes Indépendants en 1884; la página de puntillismo de Britannica da c. 1885 a c. 1910. Disputa de nombre: Tate llama a la técnica divisionismo, 'a menudo llamada popular pero incorrectamente puntillismo, un término que Paul Signac repudió'; Britannica dice que ambos términos nacieron de descripciones de la técnica de Seurat. El slug mantiene 'pointillism' porque es el término que buscan los diseñadores web. 'Puntillismo' en español aparece solo como título de es.wikipedia (evidencia de apoyo), así que es borrador; el Museo Thyssen confirma 'Neoimpresionismo'."
+      "en": "Tate calls the technique divisionism: colours are not mixed on the palette but placed as separate dabs that mix in the viewer's eye. It adds that the technique is often popularly but incorrectly called pointillism, a term Paul Signac rejected. Britannica defines pointillism as applying small strokes or dots of colour so they blend from a distance, associates it with Georges Seurat (A Sunday on La Grande Jatte, 1884/86, and Bathers at Asnières, 1884) and says Neo-Impressionism flourished from the late 1880s to the first decade of the 20th century. The Spanish dictionary (RAE) lists 'puntillismo' as a 19th-century school derived from impressionism, with 'divisionismo' as a synonym. This entry keeps 'pointillism' because it is the term designers search for.",
+      "es": "La Tate llama divisionismo a la técnica: los colores no se mezclan en la paleta, sino que se colocan como toques separados que se mezclan en el ojo del espectador. Añade que a menudo se la llama popularmente, pero de forma incorrecta, puntillismo, un término que Paul Signac rechazó. Britannica define el puntillismo como la aplicación de pequeños toques o puntos de color que se funden a cierta distancia, lo asocia con Georges Seurat (Un domingo en la Grande Jatte, 1884/86, y Bañistas en Asnières, 1884) y dice que el neoimpresionismo floreció desde finales de la década de 1880 hasta la primera década del siglo XX. El diccionario de la RAE recoge «puntillismo» como una escuela pictórica del siglo XIX derivada del impresionismo, con «divisionismo» como sinónimo. Esta entrada mantiene «pointillism» porque es el término que buscan los diseñadores."
     }
   },
   "use_when": {
@@ -194,30 +191,30 @@
       "url": "https://sciartio.github.io/stippling/",
       "type": "site",
       "note": {
-        "en": "Demo, not production: a Three.js app that redraws a sample portrait as dense black dots, with live parameter controls. It shows monochrome stippling, the dot-rendering technique closest to pointillism, not colour divisionism. Code MIT (sciartio/stippling); the README links henrykang.github.io/stippling as the live address.",
-        "es": "Demo, no producción: una app de Three.js que redibuja un retrato de muestra como puntos negros densos, con controles de parámetros en vivo. Muestra stippling monocromo, la técnica de representación con puntos más cercana al puntillismo, no el divisionismo de color. Código MIT (sciartio/stippling); el README enlaza henrykang.github.io/stippling como dirección en vivo."
+        "en": "Library demo, not a production site. Opened 2026-12-16: a Three.js app that redraws a sample portrait as dense black dots on white, with live parameter controls and an upload box. It shows monochrome stippling, the dot-rendering technique closest to pointillism, not colour divisionism. Code MIT (sciartio/stippling); the README links henrykang.github.io/stippling as the live address.",
+        "es": "Demo de biblioteca, no un sitio en producción. Abierta el 2026-12-16: una app de Three.js que redibuja un retrato de muestra como puntos negros densos sobre blanco, con controles de parámetros en vivo y un cuadro para subir imágenes. Muestra stippling monocromo, la técnica de representación con puntos más cercana al puntillismo, no el divisionismo de color. Código MIT (sciartio/stippling); el README enlaza henrykang.github.io/stippling como dirección en vivo."
       },
       "license": "MIT",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Dotfield, trinlol",
       "url": "https://trinlol.github.io/dotfield/",
       "type": "site",
       "note": {
-        "en": "Demo and library gallery, not production: a full-page field of small coloured dots on a cream ground that drifts in named motion modes. Self-described as a 'stipple / pointillism particle field'; it is a dot texture, not an image resolved from dots. Code MIT.",
-        "es": "Demo y galería de biblioteca, no producción: un campo a página completa de pequeños puntos de color sobre fondo crema que se desplaza en modos de movimiento con nombre. Se describe como 'stipple / pointillism particle field'; es una textura de puntos, no una imagen formada por puntos. Código MIT."
+        "en": "Library demo, not a production site. Opened 2026-12-16: a full-page field of small red and coloured dots on a cream ground that drifts in named motion modes. Self-described as a 'stipple / pointillism particle field'; it is a dot texture, not an image resolved from dots. Code MIT.",
+        "es": "Demo de biblioteca, no un sitio en producción. Abierta el 2026-12-16: un campo a página completa de pequeños puntos rojos y de colores sobre fondo crema que se desplaza en modos de movimiento con nombre. Se describe como 'stipple / pointillism particle field'; es una textura de puntos, no una imagen formada por puntos. Código MIT."
       },
       "license": "MIT",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "A Sunday on La Grande Jatte — 1884, Georges Seurat (Art Institute of Chicago)",
       "url": "https://www.artic.edu/artworks/27992/a-sunday-on-la-grande-jatte-1884",
       "type": "artwork",
       "note": {
-        "en": "Reference artwork, not web. AIC dates it 1884–86 (border added 1888–89) and files it under the style 'Pointillism'; AIC marks the image CC0 Public Domain Designation.",
-        "es": "Obra de referencia, no web. El AIC la fecha en 1884–86 (borde añadido en 1888–89) y la clasifica en el estilo 'Pointillism'; el AIC marca la imagen como CC0 Public Domain Designation."
+        "en": "Reference artwork, not web. AIC dates it 1884–86 (border added 1888–89) and files it under the style 'Pointillism'; AIC marks the image CC0 Public Domain Designation. Not re-opened on 2026-12-16: artic.edu answered 403 (Cloudflare) to automated access, so the check date stays 2026-11-04. Britannica's pointillism page, opened that day, shows the same painting at the AIC dated 1884/86.",
+        "es": "Obra de referencia, no web. El AIC la fecha en 1884–86 (borde añadido en 1888–89) y la clasifica en el estilo 'Pointillism'; el AIC marca la imagen como CC0 Public Domain Designation. No se reabrió el 2026-12-16: artic.edu respondió 403 (Cloudflare) al acceso automatizado, así que la fecha de comprobación sigue siendo 2026-11-04. La página de puntillismo de Britannica, abierta ese día, muestra la misma pintura en el AIC fechada en 1884/86."
       },
       "license": null,
       "checked_at": "2026-11-04"
@@ -241,8 +238,8 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
-        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+        "en": "Returned HTTP 403 to automated checks on 2026-11-04.",
+        "es": "Devolvió HTTP 403 a las comprobaciones automáticas el 2026-11-04."
       }
     },
     {
@@ -251,8 +248,8 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
-        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+        "en": "Returned HTTP 403 to automated checks on 2026-11-04.",
+        "es": "Devolvió HTTP 403 a las comprobaciones automáticas el 2026-11-04."
       }
     },
     {
@@ -287,12 +284,34 @@
         "en": "Supporting evidence only for the Spanish name.",
         "es": "Solo evidencia de apoyo para el nombre en español."
       }
+    },
+    {
+      "title": "Georges Seurat, Circus Sideshow (Parade de cirque), 1887-88 (The Metropolitan Museum of Art, 437654)",
+      "url": "https://www.metmuseum.org/art/collection/search/437654",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "Public domain under The Met Open Access. It appears in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "puntillismo, Diccionario de la lengua española (RAE)",
+      "url": "https://dle.rae.es/puntillismo",
+      "type": "docs",
+      "accessed_at": "2026-12-16"
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry. No production web example found after a search of Awwwards, CSS Design Awards, Codrops, CodePen tags, GitHub and web search on 2026-11-04; examples are demo-grade plus one museum artwork. Fallback decision (duotone) is for the main chat."
+    "note": "Written for StyleDex from the sources listed on this page. No production website using the style was found; the examples are demos or reference works."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

@@ -1,4 +1,6 @@
-/* Bento box grid: modular tiles with varied spans, 24px radius, soft shadow, hover scale 1.02 (data: tokens). */
+/* Bento box grid: modular tiles with varied spans packed with no gaps left over, one idea per tile, 24px radius, soft shadow, hover scale 1.02 (data: traits, tokens).
+ * The template's card grid is dissolved (display: contents) so its parts and the Decor.tsx tiles share one
+ * grid, placed by named areas. */
 .root,
 .site {
   --bg: #f5f5f7;
@@ -22,12 +24,22 @@
 
 .root {
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(9rem, auto);
+  grid-template-areas:
+    "hero hero hero stat"
+    "hero hero hero icon"
+    "card card spec chart"
+    "card card field field";
+  grid-auto-rows: minmax(7.5rem, auto);
   gap: 16px;
 }
 
+.root [data-part="grid"] {
+  display: contents;
+}
+
 .root [data-part="hero"] {
-  grid-column: span 4;
+  grid-area: hero;
+  align-content: center;
   max-width: none;
   padding: 1.75rem;
   background: var(--surface);
@@ -35,26 +47,29 @@
   box-shadow: var(--shadow);
 }
 
-.root [data-part="grid"] {
-  grid-column: span 4;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-auto-rows: minmax(9rem, auto);
-  gap: 16px;
-}
-
+/* The largest tile carries the main message: the photo. */
 .root [data-part="card"] {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-area: card;
   align-content: end;
-  background: linear-gradient(160deg, #e8f0ff, #ffffff 60%);
+  min-height: 16rem;
+  color: #ffffff;
+  --surface-fg: #ffffff;
+  --surface-muted: #f2f4f8;
+  background: linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.72) 55%), url("/sample-img/desert-canyons.webp") center / cover;
 }
 
 .root [data-part="specimen"] {
-  grid-column: span 2;
+  grid-area: spec;
+  min-width: 0;
+  padding: 1rem;
+}
+
+.root [data-part="glyphs"] {
+  font-size: clamp(2rem, 5cqi, 2.5rem);
 }
 
 .root [data-part="field"] {
-  grid-column: span 2;
+  grid-area: field;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -69,17 +84,24 @@
   }
 }
 
+/* Phones keep a bento: two columns, the photo tall beside the specimen and the chart, the field full width. */
 @container (max-width: 40rem) {
-  .root,
-  .root [data-part="grid"] {
-    grid-template-columns: minmax(0, 1fr);
+  .root {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "hero hero"
+      "stat icon"
+      "card spec"
+      "card chart"
+      "field field";
+    grid-auto-rows: auto;
+    gap: 12px;
   }
-  .root [data-part="hero"],
-  .root [data-part="grid"],
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"] {
-    grid-column: auto;
-    grid-row: auto;
+  .root [data-part="hero"] {
+    padding: 1.25rem;
+  }
+  .root [data-part="card"] {
+    min-height: 12rem;
+    padding: 1rem;
   }
 }

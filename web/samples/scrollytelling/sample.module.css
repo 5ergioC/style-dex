@@ -10,7 +10,7 @@
   --muted: #55524b;
   --surface: #ffffff;
   --surface-fg: #2b2b2b;
-  --accent: #d1495b;
+  --accent: #b8394b;
   --accent-fg: #ffffff;
   --border: #e2ddd3;
   --border-w: 1px;
@@ -21,7 +21,7 @@
   --display-tracking: -0.02em;
   --btn2-fg: #2b2b2b;
   --field-bg: #ffffff;
-  --focus: #d1495b;
+  --focus: #b8394b;
 }
 
 .root [data-part="title"] {

@@ -1,0 +1,80 @@
+/* Cybercore decor (CybercoreDecor). Doubled class beats the template's ".root > *" rule. */
+.group.group {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+}
+
+.group svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Chrome ring sweeping behind the hero title: a thin stroke, so the chrome title stays readable. */
+.group .ring {
+  position: absolute;
+  top: clamp(1.25rem, 5cqi, 3rem);
+  left: -4%;
+  width: 80%;
+  height: clamp(6rem, 22cqi, 11rem);
+  rotate: -5deg;
+  opacity: 0.85;
+  filter: drop-shadow(0 0 4px rgb(0 229 255 / 0.7));
+}
+
+.star {
+  position: absolute;
+  display: block;
+  filter: drop-shadow(0 0 3px #00e5ff);
+}
+
+.butterfly {
+  position: absolute;
+  top: 40%;
+  right: calc(9% + clamp(5rem, 20cqi, 10rem));
+  width: 27px;
+}
+
+.cursor {
+  position: absolute;
+  top: calc(10% + clamp(6rem, 22cqi, 11rem));
+  right: 7%;
+  width: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+
+  .butterfly {
+    animation: drift 5s ease-in-out infinite alternate;
+  }
+
+  .group[data-offscreen] :is(.star, .butterfly) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes twinkle {
+  to {
+    opacity: 0.25;
+    transform: scale(0.7);
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(-6px, -8px) rotate(-6deg);
+  }
+}
+
+@container (max-width: 36rem) {
+  .star,
+  .butterfly,
+  .cursor {
+    display: none;
+  }
+}

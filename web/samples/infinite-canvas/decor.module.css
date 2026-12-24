@@ -1,0 +1,44 @@
+/* Infinite canvas sample decor. Doubled classes beat the template's `.root > *` (position: relative; z-index: 1). */
+.hint {
+  margin: 0;
+  justify-self: start;
+  padding: 0.25rem 0.625rem;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  font: 500 0.8125rem/1.4 var(--font);
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* The board layer sits under the template parts; notes and connectors live in its world. */
+.board.board {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Floating chrome stays put while the board moves. */
+.toolbar.toolbar {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 0.75rem;
+  translate: -50% 0;
+  cursor: auto;
+}
+
+.minimap.minimap {
+  --map-w: 6.5rem;
+  position: absolute;
+  z-index: 3;
+  right: 0.75rem;
+  bottom: 0.75rem;
+}
+
+@container (max-width: 34rem) {
+  .minimap.minimap {
+    display: none;
+  }
+}

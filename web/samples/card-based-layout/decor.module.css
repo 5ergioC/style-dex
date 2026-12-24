@@ -1,0 +1,97 @@
+/* A fanned hand of three cards, top right beside the hero (doubled class beats `.root > *`). Hidden on narrow
+   samples, where the hero needs the full width. */
+.deck.deck {
+  position: absolute;
+  z-index: 0;
+  top: clamp(1rem, 4cqi, 2.5rem);
+  right: clamp(1.5rem, 6cqi, 4rem);
+  display: none;
+  width: clamp(9rem, 24cqi, 13rem);
+  aspect-ratio: 1 / 1;
+}
+
+@container (min-width: 44rem) {
+  .deck.deck {
+    display: block;
+  }
+}
+
+.card {
+  position: absolute;
+  left: 22%;
+  bottom: 0;
+  display: grid;
+  align-content: start;
+  gap: 6%;
+  width: 56%;
+  aspect-ratio: 3 / 4;
+  padding-bottom: 8%;
+  border: 1px solid #dfe3ea;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 6px 16px rgb(29 36 48 / 0.08);
+  overflow: hidden;
+  transform-origin: 50% 130%;
+  transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.card[data-index="0"] {
+  transform: rotate(-14deg);
+}
+
+.card[data-index="1"] {
+  transform: rotate(-2deg);
+}
+
+.card[data-index="2"] {
+  transform: rotate(10deg) translateY(-2%);
+}
+
+.media {
+  aspect-ratio: 16 / 10;
+  background: center / cover no-repeat;
+}
+
+.line {
+  display: block;
+  height: 0.375rem;
+  margin-inline: 10%;
+  border-radius: 999px;
+  background: #d9dee7;
+}
+
+.short {
+  width: 45%;
+}
+
+.dot {
+  position: absolute;
+  right: 9%;
+  bottom: 7%;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: #2f5fe0;
+}
+
+/* Fine pointer: the hand spreads when hovered. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .deck.deck {
+    pointer-events: auto;
+  }
+  .deck:hover .card[data-index="0"] {
+    transform: rotate(-24deg) translateX(-6%);
+  }
+  .deck:hover .card[data-index="1"] {
+    transform: rotate(-3deg) translateY(-6%);
+  }
+  .deck:hover .card[data-index="2"] {
+    transform: rotate(18deg) translateX(6%);
+  }
+}
+
+@media (forced-colors: active) {
+  .deck.deck {
+    display: none;
+  }
+}

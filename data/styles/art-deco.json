@@ -39,7 +39,7 @@
   ],
   "summary": {
     "en": "Art Deco on the web is symmetrical, stepped geometry with sunbursts, chevrons and fan motifs, gold or brass accents on deep dark or cream grounds, thin double frame lines and tall, high-contrast geometric display lettering.",
-    "es": "El art déco en la web es geometría simétrica y escalonada con rayos de sol, cheurones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
+    "es": "El art déco en la web es geometría simétrica y escalonada con soles radiantes, chevrones y abanicos, acentos dorados o de latón sobre fondos muy oscuros o crema, marcos finos de doble línea y rotulación geométrica alta y de alto contraste."
   },
   "traits": {
     "en": [
@@ -52,7 +52,7 @@
     ],
     "es": [
       "Simetría central marcada y siluetas escalonadas (zigurat)",
-      "Motivos de rayos de sol, abanico, cheurón y zigzag",
+      "Motivos de soles radiantes, abanicos, chevrones (en V) y zigzag",
       "Acentos dorados, de latón o champán sobre negro, azul marino, esmeralda o crema",
       "Marcos finos de doble o triple línea y adornos en las esquinas",
       "Tipografía de exhibición geométrica alta, condensada o de alto contraste, a menudo en mayúsculas con espaciado amplio",
@@ -64,8 +64,8 @@
     "place": "Paris, France",
     "year_start": 1925,
     "notes": {
-      "en": "Tate calls it a design style of the 1920s and 1930s, named after the 1925 Paris International Exhibition of Modern Decorative and Industrial Arts; year_start 1925 is that exhibition, not the start of the style. V&A: 'Art Deco' was coined in the 1960s; at the time it was 'Style Moderne', and British and US critics said 'Moderne', 'Jazz Moderne' or 'Zigzag Moderne'. Spanish spelling: FundéuRAE recommends 'art déco' (lower case, accent, italics); the capitalised 'Art déco' is used here as a display name.",
-      "es": "Tate lo define como un estilo de diseño de los años veinte y treinta, con nombre tomado de la Exposición Internacional de Artes Decorativas e Industriales Modernas de París de 1925; year_start 1925 es esa exposición, no el inicio del estilo. V&A: 'Art Deco' se acuñó en los años sesenta; en su época se llamaba 'Style Moderne', y la crítica británica y estadounidense decía 'Moderne', 'Jazz Moderne' o 'Zigzag Moderne'. Grafía en español: FundéuRAE recomienda 'art déco' (minúscula, tilde, cursiva); aquí se usa 'Art déco' con mayúscula inicial como nombre de presentación."
+      "en": "A design style of the 1920s and 1930s, named after the 1925 International Exhibition of Modern Decorative and Industrial Arts in Paris (Tate). The name 'Art Deco' was coined in the 1960s; at the time it was called 'Style Moderne', and British and American critics said 'Moderne', 'Jazz Moderne' or 'Zigzag Moderne' (V&A).",
+      "es": "Un estilo de diseño de los años veinte y treinta, que toma su nombre de la Exposición Internacional de Artes Decorativas e Industriales Modernas de París de 1925 (Tate). El nombre 'Art Deco' se acuñó en los años sesenta; en su época se llamaba 'Style Moderne', y la crítica británica y estadounidense decía 'Moderne', 'Jazz Moderne' o 'Zigzag Moderne' (V&A)."
     }
   },
   "use_when": {
@@ -176,26 +176,26 @@
   },
   "examples": [
     {
+      "title": "Doof! Media (doofmedia.com)",
+      "url": "https://doofmedia.com/",
+      "type": "site",
+      "note": {
+        "en": "Production podcast site, opened 2026-11-15: a cream sunburst behind a tall geometric Deco display face, stepped skyline blocks in teal, and a theatre-marquee navigation with bulb lights. Its hero is listed on Awwwards Inspiration under the tag 'art deco'.",
+        "es": "Sitio en producción de un pódcast, abierto el 2026-11-15: un sol radiante crema tras una tipografía deco alta y geométrica, bloques escalonados de ciudad en verde azulado y una navegación de marquesina de teatro con bombillas. Su cabecera figura en Awwwards Inspiration con la etiqueta 'art deco'."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-15"
+    },
+    {
       "title": "Empire State Building (esbnyc.com)",
       "url": "https://www.esbnyc.com/",
       "type": "site",
       "note": {
-        "en": "Production site; Deco cues are light today: cream ticket cards, black condensed caps, stacked serif wordmark and gold-outlined buttons over a photo hero. The 2020 Blue Fountain Media redesign used Art Deco elements in backgrounds, calls to action, icons and maps (WebdesignerDepot interview); the full treatment was not seen on 2026-11-04, so it has probably been redesigned since.",
-        "es": "Sitio en producción; hoy los rasgos deco son leves: tarjetas tipo boleto en crema, mayúsculas negras condensadas, logotipo serif apilado y botones con contorno dorado sobre un hero fotográfico. El rediseño de Blue Fountain Media de 2020 usaba elementos art déco en fondos, llamadas a la acción, iconos y mapas (entrevista en WebdesignerDepot); ese tratamiento completo no se vio el 2026-11-04, así que probablemente se rediseñó después."
+        "en": "Production site of an Art Deco landmark: black condensed capitals and a stacked serif wordmark over skyline photography. The Deco cues are light.",
+        "es": "Sitio en producción de un edificio art déco: mayúsculas negras condensadas y un logotipo serif apilado sobre fotografías del horizonte. Los rasgos déco son leves."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
-    },
-    {
-      "title": "daisyUI UI trends: Art Deco admin demo ('Crown Theatre')",
-      "url": "https://trends.daisyui.com/art-deco/admin/demo/",
-      "type": "site",
-      "note": {
-        "en": "Demo, not production. Midnight navy dashboard with Deco serif capitals ('A SEASON IN THE SPOTLIGHT'), gold-toned imagery and thin frame lines. No open license shown on the trends site.",
-        "es": "Demo, no producción. Panel en azul marino noche con mayúsculas serif deco ('A SEASON IN THE SPOTLIGHT'), imágenes en tonos dorados y filetes finos de marco. El sitio de tendencias no muestra licencia abierta."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
@@ -255,7 +255,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry written from the Phase A census and notes plus a new example check on 2026-11-04. Spanish text is a draft."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

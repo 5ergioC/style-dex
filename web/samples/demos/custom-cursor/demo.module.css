@@ -1,0 +1,654 @@
+/*
+ * Custom cursor full-screen demo. Same tokens as the boxed sample (samples/custom-cursor/sample.module.css):
+ * near-black ground, light grey type, one orange accent, 4px corners, pill buttons, Helvetica with a
+ * light title whose first line is bold. The cursor itself is drawn by samples/custom-cursor/cursor.module.css.
+ */
+.demo {
+  --bg: #121212;
+  --fg: #f2f2f2;
+  --muted: #b5b5b5;
+  --surface: #1e1e1e;
+  --accent: #ff5a36;
+  --accent-fg: #121212;
+  --border: #333333;
+  --radius: 4px;
+  --spot-r: 104px;
+  --reveal-r: clamp(4.5rem, 11vw, 9rem);
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  position: relative;
+  color: var(--fg);
+  background: var(--bg);
+  font-family: "Helvetica Neue", Arial, system-ui, sans-serif;
+  line-height: 1.5;
+  color-scheme: dark;
+  overflow-x: clip;
+}
+
+/* First screen: intro on top, the zone playground fills the rest of the viewport. */
+.hero {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(4.5rem, 9vh, 5.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 3vh, 2rem);
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  grid-template-areas:
+    "eyebrow eyebrow"
+    "title lead"
+    "title note";
+  gap: 0.5rem clamp(1.5rem, 4vw, 4rem);
+  align-items: end;
+}
+
+.eyebrow {
+  grid-area: eyebrow;
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+}
+
+.title {
+  grid-area: title;
+  margin: 0;
+  font-size: clamp(2rem, 4.2vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+}
+
+.title::first-line {
+  font-weight: 700;
+}
+
+.lead {
+  grid-area: lead;
+  margin: 0;
+  max-width: 34rem;
+  color: var(--muted);
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+}
+
+/* Only where the cursor cannot run: touch screens and reduced motion. */
+.stillNote {
+  grid-area: note;
+  display: none;
+  justify-self: start;
+  margin: 0.25rem 0 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px dashed currentColor;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .stillNote {
+    display: block;
+    border-radius: var(--radius);
+  }
+}
+
+/* The playground: six zones, each captioned with what the cursor does there (the legend). */
+.zones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto repeat(2, minmax(11rem, 1fr));
+  grid-template-areas:
+    "reveal reveal reveal"
+    "view drag spot"
+    "trail magnet spot";
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zone {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.75rem;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.zone:focus-visible,
+.strip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.caption {
+  position: relative;
+  z-index: 2;
+  align-self: end;
+  justify-self: start;
+  max-width: 30rem;
+  margin: 0;
+  padding: 0.375rem 0.625rem;
+  background: rgb(18 18 18 / 0.9);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.caption strong {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.number {
+  margin-right: 0.5rem;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.keys {
+  color: var(--muted);
+}
+
+/* Still pictures step aside while the live cursor is in their zone. */
+.zoneStill,
+.trailStill,
+.labStill,
+.spotRing,
+.magnetHalo,
+.blendStill {
+  transition: opacity 200ms;
+}
+
+.zone[data-cursor-active] :is(.zoneStill, .trailStill, .labStill, .spotRing, .magnetHalo, .blendStill) {
+  opacity: 0;
+}
+
+/* 01 Reveal: an outlined headline, filled in through a soft circle at the cursor (or at rest). */
+.reveal {
+  --cx: 30%;
+  --cy: 55%;
+  grid-area: reveal;
+  padding: 0.75rem clamp(0.75rem, 2vw, 1.5rem);
+  background: var(--bg);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 10rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 1px #7a7a7a;
+}
+
+/* Same box and padding as the zone, so the mask's coordinates are the zone's. */
+.headlineFill {
+  position: absolute;
+  inset: 0;
+  padding: inherit;
+  color: var(--fg);
+  -webkit-text-stroke: 1px var(--fg);
+  -webkit-mask-image: radial-gradient(circle var(--reveal-r) at var(--cx) var(--cy), #000 55%, transparent 100%);
+  mask-image: radial-gradient(circle var(--reveal-r) at var(--cx) var(--cy), #000 55%, transparent 100%);
+  pointer-events: none;
+}
+
+/* 02 View: a small gallery of drawn pictures. */
+.view {
+  grid-area: view;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  min-height: 6rem;
+}
+
+/* --k scales the drawing: 1 in the gallery, 3 when enlarged. */
+.tile {
+  --k: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.tile:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: -4px;
+}
+
+/* The clicked picture covers the zone, growing from its own place in the gallery. The caption stays on top. */
+.enlarged {
+  --k: 3;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  transform-origin: var(--from, 50%) 30%;
+}
+
+.enlarged[data-art="sun"] {
+  --from: 0%;
+}
+
+.enlarged[data-art="rings"] {
+  --from: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enlarged {
+    animation: enlarge 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@keyframes enlarge {
+  from {
+    transform: scale(0.33);
+  }
+}
+
+.tile[data-art="sun"] {
+  background: radial-gradient(circle at 50% 62%, var(--bg) 0 27%, transparent 28%), var(--accent);
+}
+
+.tile[data-art="lines"] {
+  background: repeating-linear-gradient(90deg, var(--fg) 0 calc(var(--k) * 2px), transparent calc(var(--k) * 2px) calc(var(--k) * 11px)), var(--bg);
+}
+
+.tile[data-art="rings"] {
+  background: repeating-radial-gradient(circle at 40% 40%, var(--accent) 0 calc(var(--k) * 2px), transparent calc(var(--k) * 2px) calc(var(--k) * 13px)), var(--bg);
+}
+
+.zoneStill.zoneStill {
+  inset: 0;
+}
+
+/* The still ring sits over the pictures; CursorStill places it at the top right of its box by default. */
+.zoneStill > span:last-child {
+  left: 58%;
+  top: 40%;
+}
+
+/* 03 Drag: a strip that scrolls natively and can also be dragged with a mouse. */
+.drag {
+  grid-area: drag;
+}
+
+.strip {
+  display: flex;
+  gap: 0.5rem;
+  min-height: 6rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #555555 transparent;
+  user-select: none;
+}
+
+.card {
+  display: grid;
+  place-items: end start;
+  flex: 0 0 clamp(6.5rem, 9vw, 9rem);
+  padding: 0.5rem 0.625rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 1.25rem;
+}
+
+/* 04 Spotlight: the hidden layer is the base layer's inverse, shown through a hard-edged circle. */
+.spot {
+  --cx: 62%;
+  --cy: 42%;
+  grid-area: spot;
+}
+
+.spotBase,
+.spotLayer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.spotBase {
+  background: repeating-radial-gradient(circle at 50% 45%, transparent 0 22px, #2c2c2c 22px 23px), var(--surface);
+  color: var(--muted);
+}
+
+.spotLayer {
+  background: radial-gradient(circle at 50% 45%, var(--accent) 0 16%, transparent 16.5%), repeating-radial-gradient(circle at 50% 45%, transparent 0 22px, #cfcfcf 22px 23px), var(--fg);
+  color: var(--bg);
+  -webkit-mask-image: radial-gradient(circle var(--spot-r) at var(--cx) var(--cy), #000 99%, transparent 100%);
+  mask-image: radial-gradient(circle var(--spot-r) at var(--cx) var(--cy), #000 99%, transparent 100%);
+}
+
+.spotWord {
+  padding: 0 1rem;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: center;
+}
+
+/* The ring at rest, where the circle stops when the pointer leaves (or where the arrow keys put it). */
+.spotRing {
+  position: absolute;
+  left: var(--cx);
+  top: var(--cy);
+  width: calc(var(--spot-r) * 2);
+  height: calc(var(--spot-r) * 2);
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* 05 Trail: a faint drawing grid, so the path reads against something. */
+.trail {
+  grid-area: trail;
+  background:
+    linear-gradient(#262626 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #262626 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--surface);
+}
+
+.trailStill.trailStill {
+  inset: 1rem 1.5rem 3.25rem;
+}
+
+/* 06 Magnet: a round pill button the ring locks onto. */
+.magnet {
+  grid-area: magnet;
+}
+
+.magnetField {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+}
+
+.magnetButton {
+  position: relative;
+  z-index: 1;
+  width: 8.5rem;
+  height: 8.5rem;
+  padding: 0.75rem;
+  border: 2px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.magnetButton[aria-pressed="false"] {
+  background: transparent;
+  color: var(--fg);
+}
+
+.magnetButton:focus-visible,
+.switch button:focus-visible,
+.slider input:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 4px;
+}
+
+.magnetHalo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(8.5rem + 18px);
+  height: calc(8.5rem + 18px);
+  border: 1.5px solid #ffffff;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.magnetHalo[data-off] {
+  opacity: 0;
+}
+
+/* Explanation screens. */
+.section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: center;
+  min-height: 80vh;
+  min-height: 80svh;
+  padding: clamp(4rem, 10vh, 7rem) clamp(1.25rem, 6vw, 5rem);
+  border-top: 1px solid var(--border);
+}
+
+.text {
+  display: grid;
+  gap: 1rem;
+  max-width: 36rem;
+}
+
+.section h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 3rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.section h2::first-line {
+  font-weight: 700;
+}
+
+.text p {
+  margin: 0;
+}
+
+.text p + p {
+  color: var(--muted);
+}
+
+.formula code,
+.switch code {
+  font-family: var(--mono);
+}
+
+.formula code {
+  display: inline-block;
+  padding: 0.375rem 0.625rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-size: 0.9375rem;
+}
+
+.slider {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+
+.slider output {
+  margin-left: 0.5rem;
+  color: var(--accent);
+  font-family: var(--mono);
+}
+
+.slider input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.slider small {
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.lab {
+  min-height: clamp(18rem, 50vh, 28rem);
+  background: radial-gradient(circle, #2e2e2e 1px, transparent 1.5px) 0 0 / 20px 20px, var(--surface);
+}
+
+.labStill.labStill {
+  inset: 2rem 3rem 4rem;
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.switch button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid #555555;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--fg);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.switch button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-fg);
+}
+
+/* Stripes in the sample's own colours: the white ring inverts each one. */
+.stripes {
+  min-height: clamp(18rem, 50vh, 28rem);
+  background: linear-gradient(
+    90deg,
+    var(--bg) 0 16.66%,
+    var(--fg) 16.66% 33.33%,
+    var(--accent) 33.33% 50%,
+    var(--muted) 50% 66.66%,
+    var(--surface) 66.66% 83.33%,
+    #ffffff 83.33%
+  );
+}
+
+.blendStill {
+  position: absolute;
+  left: 42%;
+  top: 45%;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.stripes[data-blend="normal"] .blendStill {
+  mix-blend-mode: normal;
+}
+
+.care {
+  grid-template-columns: 1fr;
+  align-content: center;
+}
+
+.rules {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.rules li {
+  counter-increment: rule;
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.rules li::before {
+  content: "0" counter(rule);
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.end {
+  max-width: 42rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  font-weight: 300;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 60rem) {
+  .zones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-auto-rows: minmax(12rem, auto);
+    grid-template-areas:
+      "reveal reveal"
+      "view drag"
+      "spot spot"
+      "trail magnet";
+  }
+
+  .spot {
+    min-height: 17rem;
+  }
+}
+
+@media (max-width: 52rem) {
+  .section {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .rules {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 40rem) {
+  .intro {
+    grid-template-columns: 1fr;
+    grid-template-areas: "eyebrow" "title" "lead" "note";
+  }
+
+  .zones {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "reveal" "view" "drag" "spot" "trail" "magnet";
+  }
+
+  .headline {
+    font-size: clamp(2.75rem, 16vw, 4.5rem);
+  }
+}

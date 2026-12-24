@@ -64,9 +64,6 @@ export function formatDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: "long", timeZone: "UTC" }).format(date);
 }
 
-export const formatList = (items: string[], locale: Locale, type: Intl.ListFormatType = "conjunction") =>
-  new Intl.ListFormat(locale, { style: "long", type }).format(items);
-
 /** Locale-aware, accent-insensitive comparison for sorting names. */
 export const compareText = (locale: Locale) => new Intl.Collator(locale, { sensitivity: "base" }).compare;
 

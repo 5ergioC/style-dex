@@ -6,14 +6,10 @@
   },
   "aliases": {
     "en": [
-      "two-tone image",
-      "Spotify duotone",
-      "screen-print look"
+      "duotone effect"
     ],
     "es": [
-      "bitono",
-      "imagen a dos tintas",
-      "duotono"
+      "duotone"
     ]
   },
   "kinds": [
@@ -34,8 +30,8 @@
     "serious"
   ],
   "summary": {
-    "en": "Photos remapped to two contrasting colours, one for shadows and one for highlights, with CSS blend modes or an SVG feColorMatrix filter. Ties mixed photography to a brand palette, often as a hero or hover treatment.",
-    "es": "Fotos reasignadas a dos colores contrastados, uno para las sombras y otro para las luces, con modos de fusión CSS o un filtro SVG feColorMatrix. Une fotografías dispares bajo una paleta de marca, a menudo como tratamiento del hero o al pasar el cursor."
+    "en": "Photos remapped to two contrasting colours, one for shadows and one for highlights, with CSS blend modes or an SVG feColorMatrix filter. Helps photos from different sources share one palette.",
+    "es": "Fotos reasignadas a dos colores contrastados, uno para las sombras y otro para las luces, con modos de fusión CSS o un filtro SVG feColorMatrix. Ayuda a que fotos de distinto origen compartan una misma paleta."
   },
   "traits": {
     "en": [
@@ -52,10 +48,10 @@
     ]
   },
   "origin": {
-    "era": "Print reproduction technique; web trend in the 2010s",
+    "era": "Print reproduction technique; CSS and SVG web recipes from 2017",
     "notes": {
-      "en": "Wikipedia (summary read 2026-11-05) defines duotone as a halftone reproduction using one contrasting colour halftone superimposed on another, traditionally black plus blue, yellow, brown or red. No dated print-history source was opened, so year_start is empty. On the web, José M. Pérez (2017) shows the technique with blend modes, credits Una Kravets' approach and links an earlier SVG feColorMatrix version; the census's 'c. 2015 to 2017 trend' is inference. Spanish name and aliases are drafts ('bitono' is a census proposal).",
-      "es": "Wikipedia (resumen leído el 2026-11-05) define el duotono como una reproducción en semitono que superpone una trama de un color contrastado sobre otra, tradicionalmente negro más azul, amarillo, marrón o rojo. No se abrió ninguna fuente fechada de historia de la impresión, así que year_start queda vacío. En la web, José M. Pérez (2017) muestra la técnica con modos de fusión, atribuye el enfoque a Una Kravets y enlaza una versión anterior con feColorMatrix en SVG; la 'tendencia hacia 2015 a 2017' del censo es una inferencia. El nombre y los alias en español son borradores ('bitono' es una propuesta del censo)."
+      "en": "Wikipedia defines a duotone as a halftone reproduction made by layering one contrasting halftone colour over another, traditionally black with blue, yellow, brown or red; it gives no date for when the technique began, so no start year is given. On the web, José M. Pérez (2017-10-26) shows the effect with CSS blend modes, says it follows a technique by Una Kravets and links his earlier SVG feColorMatrix version. The tweet by Kravets that he embeds, dated 2017-10-25, calls duotone images trendy at the time. In print a duotone overlays two halftone inks; web duotone, as in the Pérez recipe, instead maps a photo's dark and light tones to two colours with blend modes or an SVG filter. 'Duotono' is the Spanish form of the term; it is not in the DLE.",
+      "es": "Wikipedia define el duotono como una reproducción en semitono hecha superponiendo una trama de un color contrastado sobre otra, tradicionalmente negro con azul, amarillo, marrón o rojo; no da fecha de inicio de la técnica, así que no se indica año de inicio. En la web, José M. Pérez (2017-10-26) muestra el efecto con modos de fusión CSS, dice que sigue una técnica de Una Kravets y enlaza su versión anterior con feColorMatrix en SVG. El tuit de Kravets que incrusta, del 2017-10-25, dice que las imágenes en duotono estaban de moda entonces. En imprenta el duotono superpone dos tramas de semitono; el duotono web, como en la receta de Pérez, asigna en cambio los tonos oscuros y claros de la foto a dos colores con modos de fusión o un filtro SVG. 'Duotono' es la forma española del término; no figura en el DLE."
     }
   },
   "use_when": {
@@ -146,11 +142,11 @@
       "url": "https://jmperezperez.com/blog/duotone-using-css-blend-modes",
       "type": "article",
       "note": {
-        "en": "Opened 2026-11-05: article with an embedded CodePen showing a portrait remapped to navy and red-pink; explains the pseudo-element and blend-mode method. A tutorial, not a production site.",
-        "es": "Abierto el 2026-11-05: artículo con un CodePen incrustado que muestra un retrato reasignado a azul marino y rosa rojizo; explica el método con pseudoelementos y modos de fusión. Es un tutorial, no un sitio en producción."
+        "en": "Opened 2026-12-16: article dated 2017-10-26 that opens on a portrait remapped to red and navy and explains the pseudo-element and blend-mode method, with an embedded CodePen. A tutorial, not a production site.",
+        "es": "Abierto el 2026-12-16: artículo del 2017-10-26 que abre con un retrato reasignado a rojo y azul marino y explica el método con pseudoelementos y modos de fusión, con un CodePen incrustado. Es un tutorial, no un sitio en producción."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-05"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -165,23 +161,39 @@
       "title": "Duotone using CSS blend modes, José M. Pérez (2017-10-26)",
       "url": "https://jmperezperez.com/blog/duotone-using-css-blend-modes",
       "type": "article",
-      "accessed_at": "2026-11-05"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Duotone, Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Duotone",
       "type": "other",
-      "accessed_at": "2026-11-05",
+      "accessed_at": "2026-12-16",
       "note": {
-        "en": "Summary read through the Wikipedia REST API on 2026-11-05.",
-        "es": "Resumen leído con la API REST de Wikipedia el 2026-11-05."
+        "en": "Lead read 2026-12-16 through a page fetch; no dated history is given.",
+        "es": "Inicio leído el 2026-12-16 con una descarga de la página; no da historia fechada."
+      }
+    },
+    {
+      "title": "\"Portrait Girl\", photo by Alexander Krivitskiy (StockSnap)",
+      "url": "https://stocksnap.io/photo/portrait-girl-LGWI9MW3KR",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
       }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-22"
+  }
 }

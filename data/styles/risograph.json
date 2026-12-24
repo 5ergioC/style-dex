@@ -7,7 +7,6 @@
   "aliases": {
     "en": [
       "riso print",
-      "riso grain",
       "riso look",
       "risograph grain"
     ],
@@ -36,12 +35,12 @@
     "raw"
   ],
   "summary": {
-    "en": "Imitates stencil-duplicator prints: two or three flat spot colours (often fluorescent pink, blue and yellow) that overprint, slightly misregistered, with visible grain. On the web it is layered shapes with multiply blending, a small offset between colour layers and a noise texture, or a grain shader in WebGL.",
-    "es": "Imita las impresiones de duplicadora por esténcil: dos o tres tintas planas (a menudo rosa fluorescente, azul y amarillo) que se sobreimprimen, un poco desregistradas y con grano visible. En la web son capas con fusión multiply, un pequeño desfase entre capas de color y una textura de ruido, o un shader de grano en WebGL."
+    "en": "Imitates stencil-duplicator prints: two or three flat spot colours (fluorescent pink and blue are common choices) that overprint, slightly misregistered, with visible grain. On the web it is layered shapes with multiply blending, a small offset between colour layers and a noise texture, or a grain shader in WebGL.",
+    "es": "Imita las impresiones de duplicadora por esténcil: dos o tres tintas planas (el rosa y el azul fluorescentes son elecciones frecuentes) que se sobreimprimen, con un ligero desajuste de registro y con grano visible. En la web son capas con fusión multiply, un pequeño desfase entre capas de color y una textura de ruido, o un shader de grano en WebGL."
   },
   "traits": {
     "en": [
-      "Two or three flat spot colours, often fluorescent",
+      "Two or three flat spot colours (fluorescent pink and blue are common choices)",
       "Overprinting: where inks overlap they mix into a third colour",
       "Slight misregistration between colour layers",
       "Visible, uneven grain and paper texture",
@@ -49,9 +48,9 @@
       "Hand-made, indie print-shop feel"
     ],
     "es": [
-      "Dos o tres tintas planas, a menudo fluorescentes",
+      "Dos o tres tintas planas (el rosa y el azul fluorescentes son elecciones frecuentes)",
       "Sobreimpresión: donde las tintas se cruzan aparece un tercer color",
-      "Ligero desregistro entre capas de color",
+      "Ligero desajuste de registro entre las capas de color",
       "Grano visible e irregular y textura de papel",
       "Sombreado en semitono o punteado en lugar de degradados suaves",
       "Aire artesanal de taller de impresión independiente"
@@ -60,10 +59,9 @@
   "origin": {
     "era": "Stencil-duplicator printing; web grain shaders documented from 2022",
     "notes": {
-      "en": "year_start 1980: Riso Kagaku's own company history says the first RISOGRAPH-brand products were launched in June 1980 (Japan release dates); this is the first release of the product named Risograph. Alternatives: 1958: 'RISO-GRAPH (a mimeograph printing device)' (https://www.riso.co.jp/english/company/history/); 1984: full-auto duplicator RISOGRAPH 007; 1986: digital duplicator RISOGRAPH 007 DIGITAL (both on s50.html). Dates are Japan-only per the page. This dates the machine; the web grain-shader technique is documented from 2022 (Robin Payot's Codrops tutorial, 2022-03-07). No museum or encyclopedia source for the machine was opened [unverified]. Spanish 'risografía' and 'efecto de risografía' are sourced from Envato Tuts+ ES.",
-      "es": "year_start 1980: la historia corporativa de Riso Kagaku dice que los primeros productos de la marca RISOGRAPH salieron en junio de 1980 (fechas de lanzamiento en Japón); es el primer lanzamiento del producto llamado Risograph. Alternativas: 1958: 'RISO-GRAPH (a mimeograph printing device)' (https://www.riso.co.jp/english/company/history/); 1984: duplicadora totalmente automática RISOGRAPH 007; 1986: duplicadora digital RISOGRAPH 007 DIGITAL (ambas en s50.html). Según la página, las fechas son solo de Japón. Esto fecha la máquina; la técnica web de shader de grano está documentada desde 2022 (tutorial de Robin Payot en Codrops, 2022-03-07). Ninguna fuente de museo ni enciclopedia sobre la máquina se abrió [sin verificar]. 'Risografía' y 'efecto de risografía' en español tienen fuente en Envato Tuts+ ES."
-    },
-    "year_start": 1980
+      "en": "Riso Kagaku's own company history says the first RISOGRAPH-brand products, the FX7200 and AP7200, launched in June 1980 (Japan release dates only), and Wikipedia says Risograph was introduced in Japan in 1980 and has gained a cult following in the art community. That dates the machine, not the web look: Robin Payot's Codrops tutorial (2022-03-07) documents a grain shader that imitates it. Envato Tuts+ (in Spanish) calls the machine 'risógrafo' and the effect 'efecto de textura de risografía'.",
+      "es": "La historia corporativa de Riso Kagaku dice que los primeros productos de la marca RISOGRAPH, el FX7200 y el AP7200, salieron en junio de 1980 (fechas de lanzamiento solo en Japón), y Wikipedia dice que Risograph se presentó en Japón en 1980 y ha ganado un público de culto en la comunidad artística. Eso fecha la máquina, no el aspecto en la web: el tutorial de Robin Payot en Codrops (2022-03-07) documenta un shader de grano que la imita. Envato Tuts+ (en español) llama 'risógrafo' a la máquina y 'efecto de textura de risografía' al efecto."
+    }
   },
   "use_when": {
     "en": [
@@ -186,22 +184,22 @@
       "url": "https://risottostudio.com/",
       "type": "site",
       "note": {
-        "en": "Production shop site of a riso print studio: fluorescent pink and black UI chrome around riso-printed work with overprinted spot colours. Much of the riso look comes from photographed prints rather than CSS.",
-        "es": "Tienda en producción de un estudio de impresión riso: interfaz en rosa fluorescente y negro alrededor de trabajos impresos en riso con colores directos sobreimpresos. Gran parte del aspecto riso viene de fotos de impresos y no de CSS."
+        "en": "Opened 2026-12-16: production shop of a riso print studio in Scotland. The interface is plain white and black; the hero is a riso-printed 2027 calendar ('Playtime') in overprinted pink, green, blue and orange, and the menu offers an ink selector, paper library and print simulator. The riso look comes from the printed work, not from CSS.",
+        "es": "Abierto el 2026-12-16: tienda en producción de un estudio de impresión riso en Escocia. La interfaz es sencilla, en blanco y negro; el hero es un calendario de 2027 impreso en riso ('Playtime') con rosa, verde, azul y naranja sobreimpresos, y el menú ofrece un selector de tintas, una biblioteca de papeles y un simulador de impresión. El aspecto riso viene de los impresos, no del CSS."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Risograph Grain Shader in Three.js, Robin Payot (Codrops demo)",
       "url": "https://tympanus.net/Tutorials/RisographGrainShader/",
       "type": "site",
       "note": {
-        "en": "Demo, not production: a lit 3D deer and spheres rendered as blue grain on a pale ground with live controls. Code in Robpayot/risograph-grain-shader (MIT). Was 403 to curl in Phase A; opened in a browser today.",
-        "es": "Demo, no producción: un ciervo y esferas en 3D iluminados, renderizados como grano azul sobre fondo pálido, con controles en vivo. Código en Robpayot/risograph-grain-shader (MIT). Devolvió 403 a curl en la fase A; se abrió en un navegador hoy."
+        "en": "Opened 2026-12-16. Demo, not production: a 3D deer and spheres rendered as blue grain on a pale blue ground, with live controls for light position and grain, and two methods to switch between. Code in Robpayot/risograph-grain-shader (MIT, per the earlier check).",
+        "es": "Abierto el 2026-12-16. Demo, no producción: un ciervo y esferas en 3D dibujados como grano azul sobre un fondo azul pálido, con controles en vivo de posición de la luz y de grano, y dos métodos entre los que alternar. Código en Robpayot/risograph-grain-shader (MIT, según la comprobación anterior)."
       },
       "license": "MIT",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -217,8 +215,8 @@
       "type": "article",
       "accessed_at": "2026-11-04",
       "note": {
-        "en": "Opened in Phase A; returned 403 to curl in Phase B.",
-        "es": "Abierta en la fase A; devolvió 403 a curl en la fase B."
+        "en": "Read 2026-12-16: tutorial dated 2022-03-07 with two ways of applying a grain effect to 3D elements.",
+        "es": "Leído el 2026-12-16: tutorial del 2022-03-07 con dos formas de aplicar un efecto de grano a elementos 3D."
       }
     },
     {
@@ -233,23 +231,53 @@
       "lang": "es",
       "url": "https://design.tutsplus.com/es/tutorials/how-to-make-a-risograph-texture-effect--cms-38557",
       "type": "article",
-      "accessed_at": "2026-11-04",
+      "accessed_at": "2026-12-16",
       "note": {
         "en": "Source for the Spanish terms 'risografía' and 'efecto de risografía'.",
         "es": "Fuente de los términos en español 'risografía' y 'efecto de risografía'."
       }
     },
     {
+      "title": "Risograph, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Risograph",
+      "type": "other",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Lead read 2026-12-16 through the Wikipedia REST API: introduced in Japan in 1980; cult following in the art community.",
+        "es": "Inicio leído el 2026-12-16 con la API REST de Wikipedia: presentada en Japón en 1980; público de culto en la comunidad artística."
+      }
+    },
+    {
       "title": "RISO's History 1975-1988 (RISO KAGAKU CORPORATION)",
       "url": "https://www.riso.co.jp/english/company/history/s50.html",
       "type": "other",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Chronology: June 1980, first RISOGRAPH-brand products (FX7200, AP7200). Release dates apply to Japan only, per the page.",
+        "es": "Cronología: junio de 1980, primeros productos de la marca RISOGRAPH (FX7200, AP7200). Las fechas de lanzamiento son solo de Japón, según la página."
+      }
+    },
+    {
+      "title": "\"Succulent Plant\", photo by Kelly Ishmael (StockSnap)",
+      "url": "https://stocksnap.io/photo/succulent-plant-T57PJUYFWM",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Phase B entry written from the Phase A notes (art-movements-pop-print, emerging-and-spanish) plus examples opened on 2026-11-04."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

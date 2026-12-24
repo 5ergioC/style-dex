@@ -1,6 +1,6 @@
 /*
- * WebGL 3D scene: a live render loop (lazy WebGL island, "scene": a raymarched torus and orbiting sphere over a
- * grid floor) beside real DOM text and UI. The canvas clear colour matches the page so its edge disappears;
+ * WebGL 3D scene: a live render loop filling the sample (lazy WebGL island, "scene": a raymarched torus and orbiting
+ * sphere over a grid floor, the camera leaning toward the pointer) behind real DOM text and UI on frosted panels;
  * .gl carries a static CSS poster used without WebGL and before load (data: traits, tokens, css_hints).
  */
 .root,
@@ -28,17 +28,14 @@
 }
 
 .gl {
-  top: 0;
-  right: 0;
-  width: min(100%, max(18rem, 52cqi));
-  aspect-ratio: 4 / 3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   background:
-    radial-gradient(ellipse 30% 22% at 50% 44%, #8a7dff 0, #4a3cd6 45%, transparent 70%),
-    radial-gradient(ellipse 40% 6% at 50% 80%, rgb(0 0 0 / 0.8), transparent 70%),
-    radial-gradient(circle at 70% 38%, #4fe0ff 0 2.5%, transparent 3%),
+    radial-gradient(ellipse 16% 26% at 72% 40%, #8a7dff 0, #4a3cd6 45%, transparent 70%),
+    radial-gradient(ellipse 22% 5% at 72% 74%, rgb(0 0 0 / 0.8), transparent 70%),
+    radial-gradient(circle at 82% 34%, #4fe0ff 0 1.4%, transparent 1.8%),
     #0b0b0f;
-  -webkit-mask-image: linear-gradient(to left, #000 60%, transparent);
-  mask-image: linear-gradient(to left, #000 60%, transparent);
 }
 
 .gl[data-ready] {
@@ -46,8 +43,8 @@
 }
 
 .root [data-part="hero"] {
-  max-width: min(30rem, 54cqi);
-  min-height: clamp(10rem, 34cqi, 20rem);
+  max-width: min(30rem, 48cqi);
+  min-height: clamp(12rem, 36cqi, 22rem);
   align-content: center;
 }
 
@@ -58,15 +55,21 @@
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
+  background: rgb(22 22 32 / 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
 }
 
+/* Tall (phone) samples: the objects take the top of the sample and the text follows below them. */
 @container (max-width: 36rem) {
   .gl {
-    opacity: 0.55;
+    background:
+      radial-gradient(circle 26cqi at 50% 60cqi, #8a7dff 0, #4a3cd6 45%, transparent 70%),
+      #0b0b0f;
   }
   .root [data-part="hero"] {
     max-width: none;
+    min-height: 0;
+    padding-top: 100cqi;
   }
 }

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>parallax-scrolling emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #1d2621; font-family: "Segoe UI", system-ui, sans-serif; color: #fff; }
+  /* Caught mid-scroll: the next section is rising over the hero and the title sits between photo planes. */
+  .layer { position: absolute; left: 0; width: 960px; height: 640px; }
+  .far { top: -40px; }
+  .far img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.85); }
+  .near { top: -40px; z-index: 2; }
+  .near svg { width: 100%; height: 100%; display: block; }
+  nav {
+    position: absolute; z-index: 5; left: 0; right: 0; top: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 22px 40px; font-size: 15px;
+  }
+  nav strong { font-size: 18px; letter-spacing: 0.12em; }
+  nav div { display: flex; gap: 26px; opacity: 0.9; }
+  h1 {
+    position: absolute; z-index: 1; left: 0; right: 0; top: 120px;
+    text-align: center;
+    font: 900 118px/0.9 "Arial Black", "Segoe UI", sans-serif;
+    letter-spacing: -0.02em;
+    color: #f4f1ea;
+    text-shadow: 0 6px 30px rgb(0 0 0 / 0.25);
+  }
+  .next {
+    position: absolute; z-index: 3; left: 0; right: 0; top: 470px; height: 200px;
+    background: #f4f1ea; color: #1d2621;
+    padding: 46px 120px 0;
+  }
+  .next h2 { font: 700 30px/1.1 Georgia, serif; }
+  .next p { margin-top: 8px; font-size: 16px; color: #48524c; }
+  .bar { position: absolute; z-index: 6; right: 6px; top: 6px; bottom: 6px; width: 6px; border-radius: 3px; background: rgb(255 255 255 / 0.15); }
+  .bar i { position: absolute; left: 0; right: 0; top: 180px; height: 110px; border-radius: 3px; background: rgb(255 255 255 / 0.7); }
+</style>
+</head>
+<body>
+  <div class="layer far"><img src="img/fog-mountain-stocksnap-ZKN6UKFKEO.jpg" alt=""></div>
+  <h1>CLOUD<br>FOREST</h1>
+  <!-- Near layer: the photo's forested slopes, cut along the ridge line, in front of the title -->
+  <div class="layer near">
+    <svg viewBox="0 0 960 640" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <filter id="feather"><feGaussianBlur stdDeviation="5" /></filter>
+        <mask id="ridge">
+          <polygon points="0,170 120,200 250,248 360,318 430,362 480,368 540,352 620,318 700,290 820,232 900,190 960,160 960,640 0,640" fill="#fff" filter="url(#feather)" />
+        </mask>
+      </defs>
+      <image href="img/fog-mountain-stocksnap-ZKN6UKFKEO.jpg" width="960" height="640" mask="url(#ridge)" />
+    </svg>
+  </div>
+  <nav><strong>NORTHWARD</strong><div><span>Trails</span><span>Huts</span><span>Journal</span></div></nav>
+  <section class="next">
+    <h2>Day one: into the valley</h2>
+    <p>Fourteen kilometres under the cloud line, from the lower hut to the pass.</p>
+  </section>
+  <div class="bar"><i></i></div>
+</body>
+</html>

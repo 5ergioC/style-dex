@@ -1,0 +1,69 @@
+/* Classic Mac decor (ClassicMacDecor). Doubled classes beat the template's ".root > *" rule. */
+
+/* Menu bar: white, 1px black rule below, bold system type, apple glyph first. */
+.menubar.menubar {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto 0;
+  height: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  padding: 0 0.75rem;
+  overflow: hidden;
+  background: #ffffff;
+  border-bottom: 1px solid #000000;
+  color: #000000;
+  font: 700 0.75rem/1 Chicago, Charcoal, "ChicagoFLF", Geneva, Arial, sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.apple {
+  flex: none;
+  width: 12px;
+  height: 14px;
+  fill: #000000;
+}
+
+/* Desktop icons, top right on the dithered desktop. */
+.icons.icons {
+  position: absolute;
+  z-index: 0;
+  top: calc(1.25rem + clamp(1rem, 4cqi, 2rem));
+  right: clamp(0.5rem, 2cqi, 1.5rem);
+  display: grid;
+  gap: 1.25rem;
+  width: 6rem;
+  pointer-events: none;
+}
+
+.icon {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.art {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* Finder labels: black on a white chip, which stays readable on the dither. */
+.label {
+  padding: 0 3px;
+  background: #ffffff;
+  color: #000000;
+  font: 400 0.75rem/1.25 Geneva, "Lucida Grande", Verdana, sans-serif;
+}
+
+@container (max-width: 36rem) {
+  .icons.icons {
+    display: none;
+  }
+
+  .menubar.menubar {
+    gap: 0.75rem;
+  }
+}

@@ -6,13 +6,10 @@
   },
   "aliases": {
     "en": [
-      "cyber core",
-      "cyber Y2K",
-      "NeoY2K"
+      "cyber core"
     ],
     "es": [
-      "estética cybercore",
-      "cyber Y2K"
+      "estética cybercore"
     ]
   },
   "kinds": [
@@ -47,7 +44,7 @@
     ],
     "es": [
       "Azul cobalto y eléctrico con cromo plateado y blanco",
-      "Contornos que brillan y luz de líneas de escaneo",
+      "Contornos que brillan y luz de líneas de barrido",
       "Recortes de anime retro, ángeles, mariposas, planetas",
       "Ventanas de software antiguo superpuestas y marcos de interfaz pixelados",
       "Tipografía de exhibición ancha, futurista o tecno"
@@ -56,10 +53,9 @@
   "origin": {
     "era": "Early-2020s revival of late-1990s and early-2000s sources",
     "place": "Pinterest, TikTok and online nostalgia communities",
-    "year_start": 2020,
     "notes": {
-      "en": "year_start 2020 is approximate and rests on a secondary source: daisyUI (Cybercore, read 2026-11-06) says the aesthetic emerged around 2020 as a revival, was not a term used in the original Y2K period, and has unstable boundaries because the name is also used for original Y2K futurism; it cites Aesthetics Wiki and CARI, which were not opened. Sergio's rule for this batch (approved 2026-11-06): the entry exists only with a live site, and rei-music.neocities.org was found and opened; it calls itself 'NeoY2K', which shows how close this style is to y2k. Spanish keeps the internet-aesthetic name, like Vaporwave; aliases are drafts.",
-      "es": "year_start 2020 es aproximado y se apoya en una fuente secundaria: daisyUI (Cybercore, leído el 2026-11-06) dice que la estética surgió hacia 2020 como recuperación, que no era un término usado en el periodo Y2K original y que sus límites son inestables porque el nombre también se usa para el futurismo Y2K original; cita Aesthetics Wiki y CARI, que no se abrieron. Regla de Sergio para esta tanda (aprobada el 2026-11-06): la entrada solo existe con un sitio vivo, y se encontró y abrió rei-music.neocities.org; el sitio se llama a sí mismo 'NeoY2K', lo que muestra lo cerca que está este estilo de y2k. En español se mantiene el nombre de estética de internet, como Vaporwave; los alias son borradores."
+      "en": "daisyUI's UI Trends page (Cybercore) calls it a revivalist internet aesthetic rather than a term broadly used in the original Y2K period, emerging around 2020 from Pinterest, TikTok and online nostalgia communities. It adds that the name is sometimes used for original Y2K futurism, so its boundaries are unstable. CARI lists Neo-Y2K, a revival from the late 2010s, as a separate entry; the example site below calls itself NeoY2K, but a single small site does not show that the two names mean the same thing. No exact start year is given because the only date source says 'around 2020'.",
+      "es": "La página UI Trends de daisyUI (Cybercore) lo llama una estética de internet de recuperación, no un término muy usado en el periodo Y2K original, que surgió hacia 2020 en Pinterest, TikTok y comunidades de nostalgia en línea. Añade que el nombre a veces se usa para el futurismo Y2K original, por lo que sus límites son inestables. CARI recoge Neo-Y2K, un resurgimiento desde finales de los 2010, como entrada aparte; el sitio de ejemplo se llama a sí mismo NeoY2K, pero un solo sitio pequeño no demuestra que los dos nombres signifiquen lo mismo. No se da año de inicio exacto porque la única fuente con fecha dice 'hacia 2020'."
     }
   },
   "use_when": {
@@ -161,22 +157,22 @@
       "url": "https://rei-music.neocities.org/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a personal music site with glowing cyan window frames on deep blue, a glowing 'NEOY2K' title over a chrome-and-blue anime-style illustration, and pixel-style navigation buttons. The site calls itself NeoY2K.",
-        "es": "Abierto el 2026-11-06: un sitio musical personal con marcos de ventana cian brillantes sobre azul profundo, un título 'NEOY2K' con resplandor sobre una ilustración de estilo anime en cromo y azul, y botones de navegación de aire pixelado. El sitio se llama a sí mismo NeoY2K."
+        "en": "Neocities site titled 'NeoY2K'. It opens on a dark navy page with glowing cyan frames, a glowing 'NEOY2K' title and an ENTER button over a silvery, halftone-textured illustration, with theme buttons (Cyber, Bubblegum, Matrix) and a 2025 copyright line. The site calls itself NeoY2K. It is a single small site, so treat it as one example, not a reference.",
+        "es": "Sitio de Neocities titulado 'NeoY2K'. Abre sobre una página azul marino oscuro con marcos cian brillantes, un título 'NEOY2K' con resplandor y un botón ENTER sobre una ilustración plateada con textura de trama de puntos, con botones de tema (Cyber, Bubblegum, Matrix) y una línea de copyright de 2025. El sitio se llama a sí mismo NeoY2K. Es un sitio pequeño, así que cuenta como un ejemplo, no como una referencia."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Cybercore UI Design Style, daisyUI trends",
       "url": "https://trends.daisyui.com/trend/cybercore/",
       "type": "site",
       "note": {
-        "en": "Read 2026-11-06: catalog page with the style's signature elements and history. A catalog page, not a production site.",
-        "es": "Leído el 2026-11-06: página de catálogo con los elementos característicos y la historia del estilo. Es una página de catálogo, no un sitio en producción."
+        "en": "Catalog page, not a production site: the style's signature elements and history as daisyUI describes them. No second production site was found.",
+        "es": "Página de catálogo, no un sitio en producción: los elementos característicos y la historia del estilo según daisyUI. No se encontró un segundo sitio en producción."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -195,12 +191,38 @@
       "url": "https://trends.daisyui.com/trend/cybercore/",
       "type": "other",
       "accessed_at": "2026-11-06"
+    },
+    {
+      "title": "NASA Blue Marble 2007 West (NASA Goddard Space Flight Center)",
+      "url": "https://images.nasa.gov/details/GSFC_20171208_Archive_e002131",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "NASA imagery is not subject to copyright in the United States. It appears in the gallery preview.",
+        "es": "Las imágenes de la NASA no tienen derechos de autor en Estados Unidos. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Neo-Y2K (CARI)",
+      "url": "https://cari.institute/aesthetics/neo-y2k",
+      "type": "dataset",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Period of relevance 'Late 2010s - present'; reopened 2026-12-16.",
+        "es": "Periodo de relevancia 'Late 2010s - present'; vuelto a abrir el 2026-12-16."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

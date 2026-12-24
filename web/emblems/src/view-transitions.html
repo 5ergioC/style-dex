@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>view-transitions emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f2f0ec; font-family: "Segoe UI", system-ui, sans-serif; color: #22201c; }
+  nav { position: absolute; z-index: 5; left: 0; right: 0; top: 0; height: 64px; display: flex; justify-content: space-between; align-items: center; padding: 0 40px; font-size: 14px; border-bottom: 1px solid #dedad3; background: #f2f0ec; }
+  nav strong { font-size: 17px; letter-spacing: 0.08em; }
+  /* Frame from mid-transition: the old grid fades out, the new detail fades in, the chosen vase morphs between them */
+  .old { position: absolute; left: 40px; top: 96px; display: grid; grid-template-columns: repeat(3, 200px); gap: 24px; opacity: 0.28; }
+  .old figure { margin: 0; }
+  .old .img { height: 250px; background: #e6e2db; display: grid; place-items: center; overflow: hidden; }
+  .old img { height: 92%; }
+  .old figcaption { margin-top: 10px; font-size: 14px; display: flex; justify-content: space-between; }
+  .ghost { visibility: hidden; }
+  .morph { position: absolute; z-index: 3; left: 270px; top: 84px; width: 330px; height: 430px; background: #e6e2db; overflow: hidden; box-shadow: 0 30px 60px rgb(40 30 20 / 0.18); }
+  .morph img { width: 100%; height: 100%; object-fit: cover; }
+  .new { position: absolute; z-index: 4; left: 640px; top: 120px; width: 280px; opacity: 0.7; translate: 18px 0; }
+  .new small { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: #6d675d; }
+  .new h1 { margin-top: 10px; font: 400 34px/1.1 Georgia, serif; }
+  .new p { margin-top: 14px; font-size: 15px; line-height: 1.55; color: #4a453d; }
+  .new .buy { margin-top: 22px; display: flex; gap: 14px; align-items: center; font-size: 17px; }
+  .new .buy a { padding: 11px 20px; background: #22201c; color: #f2f0ec; font-size: 14px; }
+  .back { position: absolute; z-index: 4; left: 40px; top: 96px; font-size: 14px; color: #6d675d; opacity: 0.7; }
+</style>
+</head>
+<body>
+  <nav><strong>KILN</strong><span>Vases · Bowls · Journal · Bag (1)</span></nav>
+  <div class="old">
+    <figure><div class="img"><img src="img/vase-hoentschel-met-238560.jpg" alt=""></div><figcaption><span>Stoneware vase</span><span>€180</span></figcaption></figure>
+    <figure class="ghost"><div class="img"></div><figcaption><span>Flambé vase</span><span>€240</span></figcaption></figure>
+    <figure><div class="img"><img src="img/vase-rooster-met-239358.jpg" alt=""></div><figcaption><span>Rooster vase</span><span>€210</span></figcaption></figure>
+  </div>
+  <div class="morph"><img src="img/vase-met-208035.jpg" alt=""></div>
+  <span class="back">← All vases</span>
+  <div class="new">
+    <small>Glazed stoneware</small>
+    <h1>Flambé vase</h1>
+    <p>Blue running glaze over a gold ground, thrown and fired once.</p>
+    <div class="buy"><span>€240</span><a>Add to bag</a></div>
+  </div>
+</body>
+</html>

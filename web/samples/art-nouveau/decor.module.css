@@ -1,0 +1,119 @@
+/* Art Nouveau decor. Doubled classes beat the template's ".root > *" rule (position: relative; z-index: 1). */
+
+/* The vines run down both gutters, from under the frame's arch to its foot. */
+.border.border {
+  position: absolute;
+  z-index: 0;
+  inset: var(--nv-frame-top) var(--nv-frame-inset) var(--nv-frame-inset);
+  pointer-events: none;
+}
+
+.vine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: var(--nv-vine-w);
+  height: 100%;
+  overflow: hidden;
+}
+
+.vine[data-side="start"] {
+  left: 0.35rem;
+}
+
+/* Mirrored, for the symmetry inside the frame. */
+.vine[data-side="end"] {
+  right: 0.35rem;
+  transform: scaleX(-1);
+}
+
+.stem,
+.tendril {
+  fill: none;
+  stroke: #7a8b5a;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.stem {
+  stroke-width: 2.25;
+}
+
+.tendril {
+  stroke: #b8862b;
+  stroke-width: 1.4;
+}
+
+.leaves {
+  fill: rgb(122 139 90 / 0.55);
+  stroke: #3b4a2f;
+  stroke-width: 0.8;
+}
+
+.flowers ellipse {
+  fill: #c9a0a0;
+  stroke: #4a3426;
+  stroke-width: 0.7;
+}
+
+.flowers circle {
+  fill: #b8862b;
+}
+
+/* Draw-in (set by ArtNouveauDecor, never under reduced motion): lines first, then leaves and flowers. */
+.border[data-draw="wait"] :is(.stem, .tendril) {
+  stroke-dashoffset: 1;
+}
+
+.border[data-draw="wait"] :is(.leaves, .flowers) {
+  opacity: 0;
+}
+
+.border[data-draw="go"] .stem {
+  transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0, 0.2, 1);
+}
+
+.border[data-draw="go"] .tendril {
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.45, 0, 0.2, 1) 1.2s;
+}
+
+.border[data-draw="go"] :is(.leaves, .flowers) {
+  transition: opacity 1.2s ease 1.6s;
+}
+
+/* Mucha's Lorenzaccio poster (Cleveland Museum of Art, CC0) in an arched, gold-ruled frame. */
+.poster.poster {
+  position: absolute;
+  z-index: 0;
+  top: calc(var(--nv-frame-top) + 0.75rem);
+  right: calc(var(--nv-frame-inset) + var(--nv-vine-w) + 1rem);
+  width: clamp(6.5rem, 19cqi, 10.5rem);
+  aspect-ratio: 11 / 16;
+  overflow: hidden;
+  border: 4px double #b8862b;
+  border-radius: 999px 999px 6px 6px;
+  box-shadow: 0 0 0 5px #7a8b5a, 0 0 0 6px #b8862b;
+  pointer-events: none;
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@container (max-width: 40rem) {
+  .poster.poster {
+    width: 4.75rem;
+    border-width: 3px;
+    box-shadow: 0 0 0 3px #7a8b5a, 0 0 0 4px #b8862b;
+  }
+}
+
+@media (forced-colors: active) {
+  .border.border {
+    display: none;
+  }
+}

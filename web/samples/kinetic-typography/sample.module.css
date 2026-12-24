@@ -1,6 +1,8 @@
 /*
- * Kinetic typography: huge display type, repetition and outline versions of the same word, a looping
- * marquee and a stretch on hover. Under reduced motion the text is static (data: traits, motion, tokens).
+ * Kinetic typography: huge display type split into letters that rise and ripple, swell under the pointer and skew
+ * with it, plus repetition and outline versions of the title in two marquee rows going opposite ways
+ * (KineticTypeDecor, sharing ./kinetic with the full-screen demo). Under reduced motion the text is static
+ * (data: traits, motion, tokens).
  */
 .root,
 .site {
@@ -9,7 +11,7 @@
   --muted: #2b211c;
   --surface: #ffffff;
   --surface-fg: #111111;
-  --accent: #e84a1b;
+  --accent: #c43d12;
   --accent-fg: #ffffff;
   --border: #111111;
   --border-w: 2px;
@@ -21,31 +23,30 @@
   --display-tracking: 0;
   --btn2-fg: #111111;
   --field-bg: #ffffff;
-  --focus: #e84a1b;
+  --focus: #c43d12;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-/* Marquee of the outlined word behind the hero. Decorative pseudo text, not read out. */
-.root::before {
-  content: "TYPE · TYPE · TYPE · TYPE · TYPE · TYPE · TYPE · TYPE · " / "";
-  position: absolute;
-  z-index: 0;
-  top: 0.5rem;
-  left: 0;
-  white-space: nowrap;
-  font: 400 clamp(4rem, 18cqi, 10rem) / 1 Impact, "Arial Black", sans-serif;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(17 17 17 / 0.35);
-  pointer-events: none;
+.root {
+  /* Named so the decor's full-bleed band can cancel it. Same value as the template's default. */
+  --kt-pad: clamp(1rem, 4cqi, 2.5rem);
+  padding: var(--kt-pad);
+}
+
+/* The marquee band (order 1, from the decor) sits between the hero and the cards. */
+.root [data-part="grid"] {
+  order: 2;
 }
 
 .root [data-part="title"] {
   font-size: clamp(2.5rem, 11cqi, 7rem);
   line-height: 0.9;
   text-transform: uppercase;
-  color: #e84a1b;
+  color: #c43d12;
   transform-origin: 0 100%;
-  transition: transform 500ms var(--ease), letter-spacing 500ms var(--ease);
+  /* --kx (-1..1) follows the pointer across the hero; written by the decor, never under reduced motion. */
+  transform: skewX(calc(var(--kx, 0) * -7deg));
+  transition: transform 500ms var(--ease);
 }
 
 .root [data-part="eyebrow"] {
@@ -59,20 +60,4 @@
   font-size: 4rem;
   color: transparent;
   -webkit-text-stroke: 2px #111;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .root::before {
-    animation: marquee 18s linear infinite;
-  }
-  .root [data-part="hero"]:hover [data-part="title"] {
-    transform: scaleY(1.12);
-    letter-spacing: 0.02em;
-  }
-}
-
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
 }

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cyberpunk-ui emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #0d0d0d; font-family: Consolas, "Courier New", monospace; color: #e8e8e8; }
+  .bg { position: absolute; right: 0; top: 0; width: 600px; height: 600px; object-fit: cover; filter: saturate(1.3) contrast(1.1); }
+  .fade { position: absolute; left: 300px; top: 0; width: 360px; height: 600px; background: linear-gradient(90deg, #0d0d0d, transparent); }
+  .scan { position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.25) 2px 3px); }
+  /* 45-degree clipped corners and HUD brackets instead of rounded cards */
+  .cut { clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+  nav { position: absolute; left: 32px; right: 32px; top: 22px; display: flex; justify-content: space-between; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase; }
+  nav b { color: #fcee0a; }
+  h1 { position: absolute; left: 32px; top: 110px; font: 900 76px/0.88 "Bahnschrift", "Arial Black", sans-serif; letter-spacing: 0.02em; text-transform: uppercase; color: #fcee0a; text-shadow: 3px 0 #ff00ff, -3px 0 #00ffff; }
+  .tag { position: absolute; left: 32px; top: 300px; padding: 4px 10px; background: #ff00ff; color: #0d0d0d; font-weight: 700; font-size: 13px; letter-spacing: 0.16em; }
+  p { position: absolute; left: 32px; top: 340px; width: 360px; font-size: 15px; line-height: 1.55; color: #bdbdbd; }
+  .btn { position: absolute; left: 32px; top: 440px; padding: 14px 26px; background: #00ffff; color: #0d0d0d; font-weight: 700; letter-spacing: 0.14em; }
+  .btn2 { position: absolute; left: 230px; top: 440px; padding: 13px 24px; border: 1px solid #00ffff; color: #00ffff; letter-spacing: 0.14em; }
+  .hud { position: absolute; right: 30px; bottom: 34px; width: 280px; padding: 16px 18px; background: rgb(13 13 13 / 0.78); border: 1px solid #00ffff; font-size: 13px; line-height: 1.7; }
+  .hud::before, .hud::after { content: ""; position: absolute; width: 14px; height: 14px; border: 2px solid #fcee0a; }
+  .hud::before { left: -6px; top: -6px; border-right: 0; border-bottom: 0; }
+  .hud::after { right: -6px; bottom: -6px; border-left: 0; border-top: 0; }
+  .hud b { color: #00ff66; font-weight: 400; }
+  .bar { height: 6px; background: #222; margin-top: 6px; }
+  .bar i { display: block; height: 100%; width: 72%; background: #ff00ff; box-shadow: 0 0 8px #ff00ff; }
+</style>
+</head>
+<body>
+  <img class="bg" src="img/neon-tokyo-stocksnap-VWWBOFQBGZ.jpg" alt="">
+  <div class="fade"></div>
+  <div class="scan"></div>
+  <nav><b>NEON//GRID</b><span>Missions · Crew · Store</span></nav>
+  <h1>Night<br>city<br>runner</h1>
+  <span class="tag cut">SEASON 03 LIVE</span>
+  <p>Deliver the package across six districts before the network goes dark.</p>
+  <span class="btn cut">PLAY FREE</span><span class="btn2 cut">TRAILER</span>
+  <div class="hud"><div>DISTRICT <b>SHINJUKU-07</b></div><div>SIGNAL <b>STRONG</b></div><div>UPLINK 72%</div><div class="bar"><i></i></div></div>
+</body>
+</html>

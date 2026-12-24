@@ -1,0 +1,101 @@
+/*
+ * Y2K decor (Y2kDecor). The group box disappears (display: contents): the cluster is an absolute layer
+ * behind the copy, the sticker strip is an item of the sample's grid between the hero and the cards.
+ * The sticker tile is an inline SVG drawn for StyleDex.
+ */
+.group {
+  display: contents;
+}
+
+.cluster {
+  position: absolute;
+  z-index: 0;
+  top: clamp(0.5rem, 2cqi, 1.5rem);
+  right: clamp(0.5rem, 3cqi, 2rem);
+  width: clamp(9rem, 32cqi, 16rem);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.orbit,
+.orbitFront {
+  fill: none;
+  stroke: #8fe3ff;
+  stroke-width: 2;
+}
+
+.orbit {
+  stroke-opacity: 0.7;
+}
+
+.orbitFront {
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+/* Sticker strip: a frosted pill; the tile row slides left by exactly four tiles and repeats. */
+.strip {
+  --tile: 6rem;
+  position: relative;
+  z-index: 1;
+  order: 1;
+  height: 2.5rem;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.35));
+  box-shadow: 0 6px 16px rgb(0 200 255 / 0.2), inset 0 -2px 6px rgb(148 0 211 / 0.12);
+}
+
+.stickers {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(100% + var(--tile) * 4);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cg stroke='%23fff' stroke-width='4' paint-order='stroke' stroke-linejoin='round'%3E%3Cpath d='M15 31C4 23 5 12 10.5 12c2.6 0 4.5 2 4.5 4.5 0-2.5 1.9-4.5 4.5-4.5C25 12 26 23 15 31Z' fill='%23ff69b4'/%3E%3Cpath transform='translate(45 20) scale(1.25)' d='M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z' fill='%2300b8e6'/%3E%3Cpath transform='translate(75 21) scale(.5)' d='M0-24 6.5-8.5 23-7.5 10.5 3.5 14.5 20 0 11-14.5 20-10.5 3.5-23-7.5-6.5-8.5Z' fill='%23b4ff39'/%3E%3Ccircle cx='105' cy='20' r='9' fill='%239400d3'/%3E%3C/g%3E%3Cellipse cx='102' cy='16.5' rx='3.5' ry='2' fill='%23fff' fill-opacity='.85'/%3E%3Cellipse cx='12' cy='16.5' rx='2.5' ry='1.5' fill='%23fff' fill-opacity='.8'/%3E%3C/svg%3E")
+    0 50% / var(--tile) 2rem repeat-x;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sparkle {
+    animation: twinkle 3.2s ease-in-out infinite;
+  }
+
+  .stickers {
+    animation: slide 24s linear infinite;
+  }
+
+  .group[data-offscreen] :is(.sparkle, .stickers) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    transform: scale(0.55) rotate(45deg);
+    opacity: 0.55;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(calc(var(--tile) * -4));
+  }
+}
+
+/* Narrow samples: the cluster shrinks into the corner and fades so the hero text stays on top. */
+@container (max-width: 36rem) {
+  .cluster {
+    width: 6.5rem;
+    top: 0.25rem;
+    right: 0.25rem;
+    opacity: 0.45;
+  }
+}

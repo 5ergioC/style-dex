@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>glitch-effect emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #0a0a0a; font-family: "Segoe UI", Arial, sans-serif; color: #fff; }
+  .img { position: absolute; inset: 0; background: url("img/guy-man-stocksnap-IX7PKCRKDK.jpg") center / cover; filter: grayscale(1) contrast(1.2); }
+  /* RGB split: red and cyan copies offset sideways, screen-blended */
+  .r, .c { position: absolute; inset: 0; background: inherit; background: url("img/guy-man-stocksnap-IX7PKCRKDK.jpg") center / cover; mix-blend-mode: screen; }
+  .r { translate: 10px 0; filter: grayscale(1) brightness(0.9) sepia(1) saturate(8) hue-rotate(-50deg); opacity: 0.8; }
+  .c { translate: -8px 0; filter: grayscale(1) brightness(0.9) sepia(1) saturate(8) hue-rotate(140deg); opacity: 0.7; }
+  /* Horizontal slices that have jumped sideways */
+  .slice { position: absolute; left: 0; right: 0; background: url("img/guy-man-stocksnap-IX7PKCRKDK.jpg") center / 960px auto; filter: grayscale(1) contrast(1.3); }
+  .scan { position: absolute; inset: 0; background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.35) 2px 3px); }
+  h1 { position: absolute; left: 40px; bottom: 110px; font: 900 110px/0.86 "Arial Black", sans-serif; letter-spacing: -0.03em; text-shadow: 6px 0 #ff003c, -6px 0 #00f0ff; }
+  .cut { position: absolute; left: 40px; bottom: 182px; width: 560px; height: 22px; overflow: hidden; }
+  .cut span { position: absolute; left: 26px; top: -60px; font: 900 110px/0.86 "Arial Black", sans-serif; letter-spacing: -0.03em; color: #00f0ff; }
+  .info { position: absolute; left: 44px; bottom: 50px; display: flex; gap: 26px; font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .info b { color: #ff003c; }
+  nav { position: absolute; left: 40px; right: 40px; top: 26px; display: flex; justify-content: space-between; font-size: 14px; letter-spacing: 0.2em; }
+</style>
+</head>
+<body>
+  <div class="img"></div><div class="r"></div><div class="c"></div>
+  <div class="slice" style="top:150px;height:26px;background-position:-34px -150px"></div>
+  <div class="slice" style="top:262px;height:12px;background-position:46px -262px"></div>
+  <div class="slice" style="top:388px;height:34px;background-position:-70px -388px"></div>
+  <div class="scan"></div>
+  <nav><span>SIGNAL LOSS</span><span>TOUR 2026</span></nav>
+  <h1>NO<br>SIGNAL</h1>
+  <div class="cut"><span>SIGNAL</span></div>
+  <div class="info"><b>New album</b><span>Out Friday</span><span>Listen</span></div>
+</body>
+</html>

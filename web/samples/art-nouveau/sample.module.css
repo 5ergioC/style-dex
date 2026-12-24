@@ -1,4 +1,9 @@
-/* Art Nouveau: whiplash plant lines, arched ornamental frames, decorative lettering, sage, ochre, gold and cream (data: traits, palette, tokens). The ornament is the emblem drawing (decor). */
+/*
+ * Art Nouveau: whiplash plant lines, arched ornamental frames, decorative lettering, sage, ochre, gold and cream
+ * (data: traits, palette, tokens, motion). The whole sample sits in an arched, double gold frame; a vine of
+ * whiplash stems, tendrils, leaves and flowers climbs both gutters (mirrored, ArtNouveauDecor in ./Decor.tsx),
+ * and Mucha's poster is an arched side panel. Symmetry inside the frames, organic flow along the edges.
+ */
 .root,
 .site {
   --bg: #f3ead7;
@@ -21,20 +26,49 @@
   --focus: #b8862b;
 }
 
-.art {
-  top: 0;
-  right: 0;
-  width: clamp(12rem, 40cqi, 22rem);
-  height: clamp(8rem, 24cqi, 13rem);
+.root {
+  /* Frame geometry, shared with the decor (./decor.module.css). */
+  --nv-frame-inset: clamp(0.4rem, 1.4cqi, 0.75rem);
+  --nv-arch: clamp(2.25rem, 9cqi, 4.5rem);
+  --nv-frame-top: calc(var(--nv-frame-inset) + var(--nv-arch) * 0.85);
+  --nv-vine-w: clamp(1.75rem, 5cqi, 2.75rem);
+  --bg-image:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(250 244 230 / 0.95), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 50% 100%, rgb(122 139 90 / 0.14), transparent 75%);
+  padding-block: calc(var(--nv-arch) + 0.5rem) clamp(1.5rem, 4cqi, 2.5rem);
+  padding-inline: calc(var(--nv-frame-inset) + var(--nv-vine-w) + clamp(0.75rem, 2.5cqi, 1.5rem));
+}
+
+/* The arched, double gold frame around the whole sample. */
+.root::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: var(--nv-frame-inset);
+  border: 3px double #b8862b;
+  border-radius: 50% 50% 0.5rem 0.5rem / var(--nv-arch) var(--nv-arch) 0.5rem 0.5rem;
+  box-shadow: inset 0 0 0 5px rgb(122 139 90 / 0.35);
+  pointer-events: none;
 }
 
 .root [data-part="hero"] {
-  max-width: min(34rem, 60cqi);
+  max-width: min(34rem, 58cqi);
 }
 
 .root [data-part="title"] {
   font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
   font-style: italic;
+}
+
+/* A symmetric whiplash flourish with a gold leaf under the title (own drawing). */
+.root [data-part="title"]::after {
+  content: "";
+  display: block;
+  width: min(14rem, 100%);
+  height: 1.25rem;
+  margin-top: 0.5rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M4 10 C 30 20, 52 0, 78 10 C 86 13, 92 12, 96 10 M196 10 C 170 20, 148 0, 122 10 C 114 13, 108 12, 104 10' fill='none' stroke='%23b8862b' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M100 2 Q 107 10 100 18 Q 93 10 100 2Z' fill='%237a8b5a' stroke='%23b8862b' stroke-width='1'/%3E%3C/svg%3E")
+    left center / contain no-repeat;
 }
 
 .root [data-part="card"],
@@ -52,21 +86,23 @@
 
 .root [data-part="glyphs"] {
   font-family: var(--font-display);
-  color: #b8862b;
+  color: #8a6420;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .art path {
-    stroke-dasharray: 300;
-    animation: draw 3s ease-out both;
+/* Narrow samples: a smaller arch and slimmer vines leave room for the text. */
+@container (max-width: 40rem) {
+  /* Only the lines beside the (smaller) poster make room for it; the lead and buttons use the full width. */
+  .root [data-part="hero"] {
+    max-width: none;
+  }
+  .root [data-part="eyebrow"],
+  .root [data-part="title"] {
+    max-width: calc(100% - 5.5rem);
   }
 }
 
-@keyframes draw {
-  from {
-    stroke-dashoffset: 300;
-  }
-  to {
-    stroke-dashoffset: 0;
+@container (max-width: 26rem) {
+  .root {
+    --nv-vine-w: 1.25rem;
   }
 }

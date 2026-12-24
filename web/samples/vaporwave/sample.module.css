@@ -1,95 +1,109 @@
-/* Vaporwave: sunset gradient, perspective neon grid, striped sun, glow text, scanlines (data: palette, css_hints, tokens). */
+/*
+ * Vaporwave: a frozen old operating system on a pastel pink-to-cyan desktop. A cut-out marble bust in front of a
+ * window and its drag trail, a chequered plaza floor and vertical katakana (Decor.tsx), a wide classical serif
+ * title and scanlines. No sunset or neon grid, which belong to synthwave (data: traits, palette, css_hints).
+ */
 .root,
 .site {
-  --bg: #1a0633;
-  --bg-image: linear-gradient(180deg, #1a0633 0%, #3d1060 45%, #8a2a8f 75%, #ff71ce 100%);
-  --fg: #ffffff;
-  --muted: #f5dcff;
-  --surface: rgb(26 6 51 / 0.82);
-  --surface-fg: #ffffff;
-  --accent: #05ffa1;
-  --accent-fg: #1a0633;
-  --border: #01cdfe;
-  --border-w: 2px;
+  --bg: #d7b8ff;
+  --bg-image: linear-gradient(160deg, #ffa8e2 0%, #d7b8ff 55%, #9ae8ff 100%);
+  --fg: #2d1b4e;
+  --muted: #3f2766;
+  --surface: #c0c0c0;
+  --surface-fg: #111111;
+  --surface-muted: #333333;
+  --accent: #ff71ce;
+  --accent-fg: #2d1b4e;
+  --border: transparent;
+  --border-w: 0px;
   --radius: 0px;
-  --font: "Trebuchet MS", "Segoe UI", Arial, system-ui, sans-serif;
-  --font-display: "Arial Black", "Trebuchet MS", system-ui, sans-serif;
-  --display-weight: 900;
-  --display-tracking: 0.08em;
-  --shadow: 0 0 15px rgb(1 205 254 / 0.45);
-  --btn2-fg: #01cdfe;
-  --btn2-border: #01cdfe;
-  --field-bg: rgb(26 6 51 / 0.9);
-  --field-border: #b967ff;
-  --focus: #05ffa1;
-  color-scheme: dark;
+  --radius-btn: 0px;
+  --font: Tahoma, "MS Sans Serif", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Times New Roman", Georgia, serif;
+  --display-weight: 700;
+  --display-tracking: 0.06em;
+  --shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --btn2-fg: #111111;
+  --btn2-border: #808080;
+  --field-bg: #ffffff;
+  --field-border: #808080;
+  --focus: #b967ff;
+  color-scheme: light;
 }
 
 .root {
   overflow: hidden;
 }
 
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: 8%;
-  width: 13rem;
-  height: 13rem;
-  translate: -50% 0;
-  border-radius: 50%;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 58%, #1a0633 58% 62%, transparent 62% 70%, #1a0633 70% 75%, transparent 75% 82%, #1a0633 82% 88%),
-    linear-gradient(180deg, #ffe66d, #ff71ce 70%);
-  opacity: 0.55;
-  pointer-events: none;
-}
-
+/* Scanlines over the whole desktop */
 .root::after {
   content: "";
   position: absolute;
+  inset: 0;
   z-index: 0;
-  left: -50%;
-  right: -50%;
-  bottom: -10%;
-  height: 55%;
-  background:
-    linear-gradient(90deg, rgb(1 205 254 / 0.7) 2px, transparent 2px) 0 0 / 48px 48px,
-    linear-gradient(180deg, rgb(1 205 254 / 0.7) 2px, transparent 2px) 0 0 / 48px 48px;
-  transform: perspective(300px) rotateX(60deg);
-  transform-origin: top;
-  mask-image: linear-gradient(180deg, transparent, #000 40%);
+  background: repeating-linear-gradient(transparent 0 2px, rgb(45 27 78 / 0.07) 2px 3px);
   pointer-events: none;
+}
+
+.root [data-part="hero"] {
+  max-width: min(34rem, 54cqi);
+}
+
+.root [data-part="eyebrow"] {
+  font-family: "Yu Gothic", "MS Gothic", var(--font);
+  letter-spacing: 0.5em;
+  color: #2d1b4e;
 }
 
 .root [data-part="title"] {
   text-transform: uppercase;
-  font-style: italic;
-  text-shadow:
-    0 0 15px #ff71ce,
-    3px 3px 0 #01cdfe;
+  color: #2d1b4e;
+  text-shadow: 3px 0 0 #ff71ce, -3px 0 0 #01cdfe;
 }
 
-.root [data-part="eyebrow"] {
-  color: #05ffa1;
-  letter-spacing: 0.3em;
-}
-
+/* Cards, specimen and field become bevelled windows with a title bar */
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  backdrop-filter: blur(2px);
+  position: relative;
+  padding-top: 2.25rem;
+  background: #c0c0c0;
+  box-shadow: var(--shadow);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .root::after {
-    animation: run 1.6s linear infinite;
-  }
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: 3px;
+  height: 1.25rem;
+  background: linear-gradient(90deg, #8b2fd6, #ff71ce);
 }
 
-@keyframes run {
-  to {
-    background-position: 0 48px, 0 48px;
+.root [data-part="specimen"]::before {
+  background: linear-gradient(90deg, #008080, #01cdfe);
+}
+
+.root [data-part="button"] {
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+.root.root [data-part="button"][data-variant="secondary"] {
+  background: #c0c0c0;
+  border-color: transparent;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+}
+
+.root [data-part="glyphs"] {
+  color: #8b2fd6;
+}
+
+/* Phones: the window sits beside the headline (Decor.tsx). */
+@container (max-width: 40rem) {
+  .root [data-part="hero"] {
+    max-width: 64cqi;
   }
 }

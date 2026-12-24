@@ -7,14 +7,11 @@
   "aliases": {
     "en": [
       "ASCII art",
-      "ASCII effect",
-      "text-mode graphics",
-      "character rendering"
+      "ASCII effect"
     ],
     "es": [
       "arte ASCII",
-      "efecto ASCII",
-      "gráficos de caracteres"
+      "efecto ASCII"
     ]
   },
   "kinds": [
@@ -56,8 +53,8 @@
   "origin": {
     "era": "Text-mode computer art; live web renderers in the 2010s and 2020s",
     "notes": {
-      "en": "ASCII art predates the web by decades, but no dated source for its history was opened, so year_start is empty. play.core ('ASCII play, a project by ertdfgcvb', Apache-2.0) was created 2020-08-26 (census). three.js ships AsciiEffect as an official example (examples/jsm/effects/AsciiEffect.js, 323 lines on 2026-11-06). React Bits has ASCII Text and Gradient ASCII components (reference only, MIT + Commons Clause). Overlaps terminal-crt-ui (census, not yet an entry) and dithering. Spanish name and aliases are drafts.",
-      "es": "El arte ASCII es décadas anterior a la web, pero no se abrió ninguna fuente fechada sobre su historia, así que year_start queda vacío. play.core ('ASCII play, a project by ertdfgcvb', Apache-2.0) se creó el 2020-08-26 (censo). three.js incluye AsciiEffect como ejemplo oficial (examples/jsm/effects/AsciiEffect.js, 323 líneas el 2026-11-06). React Bits tiene los componentes ASCII Text y Gradient ASCII (solo como referencia, MIT + Commons Clause). Se solapa con terminal-crt-ui (censo, aún sin entrada) y con dithering. El nombre y los alias en español son borradores."
+      "en": "Wikipedia defines ASCII art as pictures built from the 95 printable characters of the 1963 ASCII standard, usually shown in a fixed-width font. It traces text pictures back to typewriter art in the 19th century and to line-printer images in the 1960s, and says the form spread with bulletin board systems in the late 1970s and early 1980s. Live web versions sample a canvas or 3D scene: three.js ships AsciiEffect as an official example, and ertdfgcvb's play.core is an open-source toolkit for ASCII animation. The art is decades older than any of these, so no start year is given.",
+      "es": "Wikipedia define el arte ASCII como imágenes construidas con los 95 caracteres imprimibles del estándar ASCII de 1963, normalmente en una fuente de ancho fijo. Remonta las imágenes de texto al arte con máquina de escribir del siglo XIX y a las imágenes de impresora de líneas de los años sesenta, y dice que la forma se extendió con los sistemas de tablones de anuncios a finales de los setenta y principios de los ochenta. Las versiones web en vivo muestrean un canvas o una escena 3D: three.js incluye AsciiEffect como ejemplo oficial, y play.core de ertdfgcvb es un conjunto de herramientas de código abierto para animación ASCII. El arte es décadas anterior a todos ellos, así que no se indica año de inicio."
     }
   },
   "use_when": {
@@ -172,22 +169,33 @@
       "url": "https://play.ertdfgcvb.xyz/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a live-coding environment where animated programs render as fields of ASCII characters beside the source code.",
-        "es": "Abierto el 2026-11-06: un entorno de programación en vivo donde los programas animados se dibujan como campos de caracteres ASCII junto al código fuente."
+        "en": "Opened 2026-12-16: a live-coding environment with the program source on the left and an animated field of ASCII characters behind it, and a menu of examples on the right.",
+        "es": "Abierto el 2026-12-16: un entorno de programación en vivo con el código del programa a la izquierda y un campo animado de caracteres ASCII detrás, y un menú de ejemplos a la derecha."
       },
       "license": "Apache-2.0",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "three.js example: effects / ascii",
       "url": "https://threejs.org/examples/webgl_effects_ascii.html",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a 3D sphere and plane rendered entirely as rows of ASCII characters on black.",
-        "es": "Abierto el 2026-11-06: una esfera y un plano 3D dibujados por completo como filas de caracteres ASCII sobre negro."
+        "en": "Opened 2026-12-16: a 3D sphere and a pyramid-like plane rendered entirely as rows of white ASCII characters on black. Official three.js example, not a production site.",
+        "es": "Abierto el 2026-12-16: una esfera 3D y un plano en forma de pirámide dibujados por completo como filas de caracteres ASCII blancos sobre negro. Ejemplo oficial de three.js, no un sitio en producción."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
+    },
+    {
+      "title": "ascii.rest, animated ASCII art for web pages",
+      "url": "https://ascii.rest/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2026-12-16: a catalogue of animated ASCII pieces (scenes, UI components) with a large animated ASCII scene on the home page and a docs link. Catalog demo, not a production site. Source code is MIT (github.com/bas3line/ascii).",
+        "es": "Abierto el 2026-12-16: un catálogo de piezas ASCII animadas (escenas, componentes de interfaz) con una gran escena ASCII animada en la portada y un enlace a la documentación. Demo de catálogo, no un sitio en producción. El código fuente es MIT (github.com/bas3line/ascii)."
+      },
+      "license": "MIT",
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -199,32 +207,48 @@
   "derived_from": [],
   "sources": [
     {
+      "title": "ASCII art, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/ASCII_art",
+      "type": "other",
+      "accessed_at": "2026-12-16",
+      "note": {
+        "en": "Read 2026-12-16 (page fetch): definition, typewriter and line-printer precedents, spread through bulletin board systems.",
+        "es": "Leído el 2026-12-16 (descarga de la página): definición, precedentes de máquina de escribir e impresora de líneas, difusión con los tablones de anuncios."
+      }
+    },
+    {
       "title": "ertdfgcvb/play.core (GitHub)",
       "url": "https://github.com/ertdfgcvb/play.core",
       "type": "repo",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "three.js AsciiEffect.js source (GitHub)",
       "url": "https://github.com/mrdoob/three.js/blob/dev/examples/jsm/effects/AsciiEffect.js",
       "type": "repo",
-      "accessed_at": "2026-11-06"
+      "accessed_at": "2026-12-16"
     },
     {
-      "title": "ASCII Text, React Bits",
-      "url": "https://reactbits.dev/text-animations/ascii-text",
-      "type": "docs",
-      "accessed_at": "2026-11-06",
+      "title": "Marble portrait bust of a woman, ca. 100-120 CE (The Metropolitan Museum of Art, 248897)",
+      "url": "https://www.metmuseum.org/art/collection/search/248897",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
       "note": {
-        "en": "Description read 2026-11-06: waving ASCII text that reacts to the pointer.",
-        "es": "Descripción leída el 2026-11-06: texto ASCII ondulante que reacciona al puntero."
+        "en": "Public domain under The Met Open Access. It appears in the gallery preview.",
+        "es": "Dominio público según The Met Open Access. Aparece en la vista previa de la galería."
       }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

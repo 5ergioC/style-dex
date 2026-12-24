@@ -2,16 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { brandMetadata } from "@/lib/brand";
 import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
 import { TryButton } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
-import { briefPath, SITE_URL, styleBrief } from "@/lib/brief";
+import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
 import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick, titleLang } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
+import { MORPH_NAME } from "@/lib/morph";
+import { hasDemo } from "@/samples/demos/registry";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => LOCALES.flatMap((locale) => getStyles().map((s) => ({ locale, slug: s.slug })));
@@ -22,9 +25,16 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale, slug } = await params;
   const style = getStyle(slug);
   if (!style) return {};
+  const title = pick(style.name, locale)!.value;
+  const description = pick(style.summary, locale)!.value;
+  const m = getMessages(locale);
+  const brand = brandMetadata(locale, `${title} · ${m.meta.title}`, description, m.meta.ogAlt);
   return {
-    title: pick(style.name, locale)!.value,
-    description: pick(style.summary, locale)!.value,
+    title,
+    description,
+    // A child segment replaces the parent openGraph object, so the shared image and site name are restated.
+    openGraph: brand.openGraph,
+    twitter: brand.twitter,
     alternates: {
       languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/styles/${slug}/`])),
       types: { "text/markdown": `/styles/${slug}.md` },
@@ -68,7 +78,7 @@ export default async function StylePage({ params }: Params) {
   const prompt = pick(style.prompt, locale);
   const checklist = pick(style.checklist, locale);
   const originNotes = pick(style.origin.notes, locale);
-  const aliases = [...style.aliases.en, ...style.aliases.es];
+  const aliases = uniqueAliases(style);
   const tokens = Object.entries(style.tokens);
   const cssHints = cssHintsOf(style);
   const brief = styleBrief(style, SITE_URL, locale);
@@ -76,7 +86,8 @@ export default async function StylePage({ params }: Params) {
   const era = englishOnly(style.origin.era, locale);
   const place = style.origin.place ? englishOnly(style.origin.place, locale) : undefined;
   const provenanceNote = style.provenance.note ? englishOnly(style.provenance.note, locale) : undefined;
-  const copyLabels = { idle: m.common.copyBrief, done: m.common.copied, failed: m.common.copyFailed };
+  // The brief text is not on this page, so a failed copy points to the page that shows it.
+  const copyLabels = { idle: m.common.copyBrief, done: m.common.copied, failed: m.common.copyBriefFailed };
   const none = <p className="small">{m.common.none}</p>;
 
   return (
@@ -114,15 +125,31 @@ export default async function StylePage({ params }: Params) {
           <Link className="btn btn-ghost" href={`/${locale}/compare/?s=${style.slug}`}>
             {m.style.compareWith}
           </Link>
-          <a className="small" href={briefPath(style.slug, locale)}>
+          <Link className="small" href={`/${locale}/styles/${style.slug}/brief/`}>
             {m.style.machine}
-          </a>
+          </Link>
+        </div>
+        {/* The emblem the visitor clicked morphs into this block (see lib/morph.ts). The thumbnail
+            sits underneath as a background so the morph has a picture before the full image loads. */}
+        <div
+          className="style-emblem"
+          style={{ viewTransitionName: MORPH_NAME, backgroundImage: `url(/emblems/thumb/${style.slug}.webp)` }}
+          aria-hidden="true"
+        >
+          <img src={`/emblems/${style.slug}.webp`} alt="" width={960} height={600} fetchPriority="high" decoding="async" />
         </div>
       </div>
 
       <section className="sample-block" aria-labelledby="live-sample">
         <h2 id="live-sample">{m.style.liveSample}</h2>
         <p className="small">{hasSample(style.slug) ? m.style.liveSampleNote : m.style.noSample}</p>
+        {hasDemo(style.slug) ? (
+          <p>
+            <Link className="btn" href={`/${locale}/styles/${style.slug}/demo/`}>
+              {m.demo.open} →
+            </Link>
+          </p>
+        ) : null}
         <SampleTemplate slug={style.slug} name={name.value} copy={m.sample} idPrefix="page" className="sample-frame" />
       </section>
 
@@ -289,7 +316,7 @@ export default async function StylePage({ params }: Params) {
             <dl className="dl">
               {style.related.length ? (
                 <>
-                  <dt>{m.style.related}</dt>
+                  <dt>{m.style.seeAlso}</dt>
                   <dd>
                     {style.related.map((s, i) => (
                       <span key={s}>

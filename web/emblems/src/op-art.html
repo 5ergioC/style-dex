@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>op-art emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #fff; font-family: "Segoe UI", Arial, sans-serif; color: #000; }
+  canvas { position: absolute; inset: 0; width: 960px; height: 600px; }
+  nav { position: absolute; z-index: 5; left: 40px; top: 30px; right: 40px; display: flex; justify-content: space-between; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; }
+  nav span { background: #fff; padding: 6px 10px; }
+  .panel { position: absolute; z-index: 5; left: 40px; bottom: 40px; width: 380px; padding: 30px 32px; background: #fbe7c6; }
+  .panel small { font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; }
+  .panel h1 { margin-top: 10px; font-size: 52px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; }
+  .panel p { margin-top: 12px; font-size: 16px; line-height: 1.45; }
+  .panel b { display: inline-block; margin-top: 18px; padding: 10px 18px; background: #f04e23; color: #fff; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+  <canvas id="c" width="1920" height="1200"></canvas>
+  <nav><span>Kinetic Gallery</span><span>Exhibitions · Visit</span></nav>
+  <div class="panel"><small>Now showing</small><h1>Moving<br>Still</h1><p>Paintings that seem to swell, ripple and turn while you stand still.</p><b>Book a slot</b></div>
+<script>
+  // Black and white stripes whose period and phase bulge around a centre, the classic op-art swell.
+  const canvas = document.getElementById("c");
+  const ctx = canvas.getContext("2d");
+  const image = ctx.createImageData(canvas.width, canvas.height);
+  const cx = 1280, cy = 560;
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      const dx = (x - cx) / 600, dy = (y - cy) / 600;
+      const r2 = dx * dx + dy * dy;
+      const bulge = 1 / (1 + 2.6 * Math.exp(-r2 * 2.2));
+      const v = Math.sin((y * bulge + 90 * Math.exp(-r2 * 1.4) * Math.sin(x / 140)) / 13);
+      const c = v > 0 ? 0 : 255;
+      const i = (y * canvas.width + x) * 4;
+      image.data[i] = image.data[i + 1] = image.data[i + 2] = c;
+      image.data[i + 3] = 255;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+</script>
+</body>
+</html>

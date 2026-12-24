@@ -13,7 +13,7 @@
     "es": [
       "grupo Memphis",
       "Memphis Milano",
-      "diseño Memphis"
+      "movimiento Memphis"
     ]
   },
   "kinds": [
@@ -62,8 +62,8 @@
     "place": "Milan, Italy",
     "year_start": 1981,
     "notes": {
-      "en": "Vitra Design Museum: the group 'emerged in the winter of 1980/81' around Ettore Sottsass, its first collection showed at Milan's Arc'74 gallery in September 1981, and the group disbanded in 1987. daisyUI gives the opening as September 19, 1981. The founding-meeting day in December 1980 differs between search snippets (6 vs 11 December) [unverified], so year_start uses 1981, the first public collection. 'Corporate Memphis' (flat corporate illustration) is a different style and is not covered here. Spanish: Neo2 uses 'grupo Memphis', 'estilo Memphis' and 'Memphis Milano'; 'diseño Memphis' was not seen in an opened Spanish source.",
-      "es": "Vitra Design Museum: el grupo 'surgió en el invierno de 1980/81' en torno a Ettore Sottsass, su primera colección se mostró en la galería Arc'74 de Milán en septiembre de 1981 y el grupo se disolvió en 1987. daisyUI da como inauguración el 19 de septiembre de 1981. El día de la reunión fundacional en diciembre de 1980 varía entre fragmentos de búsqueda (6 frente a 11 de diciembre) [sin verificar], así que year_start usa 1981, la primera colección pública. 'Corporate Memphis' (ilustración corporativa plana) es un estilo distinto y no se cubre aquí. Español: Neo2 usa 'grupo Memphis', 'estilo Memphis' y 'Memphis Milano'; 'diseño Memphis' no se vio en ninguna fuente en español abierta."
+      "en": "The Vitra Design Museum says the group emerged in the winter of 1980/81 around Ettore Sottsass, presented its first collection at Milan's Arc '74 gallery in September 1981, and disbanded in 1987; it also says the name came from the Bob Dylan song 'Stuck Inside of Mobile with the Memphis Blues Again'. The Memphis Milano brand site dates the group's first meeting to the evening of 11 December 1980. year_start uses 1981, the first public collection. 'Corporate Memphis' (flat corporate illustration) is a different style and is not covered here.",
+      "es": "El Vitra Design Museum dice que el grupo surgió en el invierno de 1980/81 en torno a Ettore Sottsass, presentó su primera colección en la galería Arc '74 de Milán en septiembre de 1981 y se disolvió en 1987; también dice que el nombre viene de la canción 'Stuck Inside of Mobile with the Memphis Blues Again', de Bob Dylan. El sitio de la marca Memphis Milano sitúa la primera reunión del grupo en la tarde del 11 de diciembre de 1980. year_start usa 1981, la primera colección pública. 'Corporate Memphis' (ilustración corporativa plana) es un estilo distinto y no se cubre aquí."
     }
   },
   "use_when": {
@@ -187,22 +187,22 @@
       "url": "https://memphis.it/",
       "type": "site",
       "note": {
-        "en": "Production site of the Memphis Milano brand ('More colorful, more joyful'). Uses SVG pattern backgrounds (files named Bacterio, Rete, Craquele, Micidial, Fantastic and others) and flat blocks in cobalt, pink, violet, yellow, green, sky blue, orange and red, with Franklin Gothic type. Default language Italian (/it/); English at /en/. www.memphis-milano.com redirects here.",
-        "es": "Sitio en producción de la marca Memphis Milano ('More colorful, more joyful'). Usa fondos de patrones SVG (archivos llamados Bacterio, Rete, Craquele, Micidial, Fantastic y otros) y bloques planos en cobalto, rosa, violeta, amarillo, verde, celeste, naranja y rojo, con tipografía Franklin Gothic. Idioma por defecto italiano (/it/); inglés en /en/. www.memphis-milano.com redirige aquí."
+        "en": "Production site of the Memphis Milano brand. It opens on a coloured splash screen with the logo (green when checked), then a page with a bold black-and-white squiggle band, the wide caps headline 'MEMPHIS MILANO', and a bright green block reading 'MORE COLORFUL MORE JOYFUL' above furniture photography. Sections: Products, Authors, History, Exhibitions. Default language Italian (/it/); English at /en/.",
+        "es": "Sitio en producción de la marca Memphis Milano. Abre con una pantalla de presentación de color con el logotipo (verde al comprobarlo) y luego una página con una franja de garabatos en blanco y negro, el titular en mayúsculas anchas 'MEMPHIS MILANO' y un bloque verde vivo con el texto 'MORE COLORFUL MORE JOYFUL' sobre fotografías de muebles. Secciones: Products, Authors, History, Exhibitions. Idioma por defecto italiano (/it/); inglés en /en/."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "Memphis Design UI Design Style (daisyUI trends)",
       "url": "https://trends.daisyui.com/trend/memphis-design/",
       "type": "site",
       "note": {
-        "en": "Catalog page with a themed daisyUI demo, principles, suggested display typefaces and history. A demo, not a production site.",
-        "es": "Página de catálogo con una demo temática de daisyUI, principios, tipografías de exhibición sugeridas e historia. Una demo, no un sitio en producción."
+        "en": "Catalog page, not a production site: a themed daisyUI demo, principles, suggested display typefaces and history. No second production site was found.",
+        "es": "Página de catálogo, no un sitio en producción: una demo temática de daisyUI, principios, tipografías de exhibición sugeridas e historia. No se encontró un segundo sitio en producción."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-04"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -259,7 +259,12 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Seeded from ui-ux-pro-max; researched and rewritten in Phase B (2026-11-04). Spanish text is a draft pending review."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

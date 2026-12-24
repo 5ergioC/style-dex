@@ -1,0 +1,51 @@
+/* A wall of pins top right, beside the hero (doubled class beats `.root > *`). Hidden on narrow samples, where
+   the hero needs the full width. */
+.wall.wall {
+  position: absolute;
+  z-index: 0;
+  top: clamp(1rem, 4cqi, 2.5rem);
+  right: clamp(1rem, 4cqi, 2.5rem);
+  display: none;
+  gap: 8px;
+  width: clamp(11rem, 32cqi, 17rem);
+  height: clamp(10rem, 24cqi, 13rem);
+  overflow: hidden;
+  pointer-events: none;
+  /* The feed keeps going below the fold. */
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+@container (min-width: 44rem) {
+  .wall.wall {
+    display: flex;
+  }
+}
+
+.column {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Staggered starts: no shared row line. */
+.column:nth-child(2) {
+  margin-top: -18%;
+}
+
+.column:nth-child(3) {
+  margin-top: 12%;
+}
+
+.pin {
+  display: block;
+  border-radius: 6px;
+  background: center / cover no-repeat;
+}
+
+@media (forced-colors: active) {
+  .wall.wall {
+    display: none;
+  }
+}

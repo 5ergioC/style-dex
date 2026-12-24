@@ -3,10 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Local } from "@/components/Local";
-import { decadeLabel, plural, type PluralForms } from "@/lib/i18n";
+import { decadeLabel, format, plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Emblem } from "@/samples/Emblem";
+import { KIND_EVENT, RESULTS_EVENT, type KindDetail, type ResultsDetail } from "./HeroMosaic";
+import { markMorphSource } from "@/lib/morph";
 import { StatusBadge } from "./StatusBadge";
+import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
   search: string;
@@ -18,6 +21,8 @@ type Labels = {
   count: PluralForms;
   empty: string;
   noTags: string;
+  filters: string;
+  filtersActive: string;
   decade: string;
   any: string;
   draft: string;
@@ -39,6 +44,8 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   const [kinds, setKinds] = useState<string[]>([]);
   const [tag, setTag] = useState("");
   const [era, setEra] = useState("");
+  // Phones only: kind, tag and era sit behind a toggle so the styles start near the top.
+  const [moreOpen, setMoreOpen] = useState(false);
 
   const allKinds = useMemo(() => Object.keys(kindLabels).filter((k) => styles.some((s) => s.kinds.includes(k as never))), [kindLabels, styles]);
   const allTags = useMemo(() => [...new Set(styles.flatMap((s) => s.tags))].sort(), [styles]);
@@ -53,15 +60,12 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
     setEra(params.get("era") ?? "");
   }, []);
 
-  useEffect(() => {
-    const params = new URLSearchParams();
-    if (query) params.set("q", query);
-    if (kinds.length) params.set("kind", kinds.join(","));
-    if (tag) params.set("tag", tag);
-    if (era) params.set("era", era);
-    const search = params.toString();
-    window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
-  }, [query, kinds, tag, era]);
+  const urlParams = new URLSearchParams();
+  if (query) urlParams.set("q", query);
+  if (kinds.length) urlParams.set("kind", kinds.join(","));
+  if (tag) urlParams.set("tag", tag);
+  if (era) urlParams.set("era", era);
+  useQuerySync(urlParams.toString());
 
   const results = useMemo(() => {
     const q = normalize(query.trim());
@@ -75,6 +79,22 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   }, [styles, query, kinds, tag, era]);
 
   const filtered = Boolean(query || kinds.length || tag || era);
+
+  // The home mosaic mirrors the results and can set the kind filter from its chips.
+  useEffect(() => {
+    const detail: ResultsDetail = { slugs: filtered ? results.map((s) => s.slug) : null, kinds };
+    window.dispatchEvent(new CustomEvent(RESULTS_EVENT, { detail }));
+  }, [results, filtered, kinds]);
+
+  useEffect(() => {
+    const onKind = (event: Event) => {
+      const { kind } = (event as CustomEvent<KindDetail>).detail;
+      setKinds(kind ? [kind] : []);
+    };
+    window.addEventListener(KIND_EVENT, onKind);
+    return () => window.removeEventListener(KIND_EVENT, onKind);
+  }, []);
+  const hiddenActive = kinds.length + (tag ? 1 : 0) + (era ? 1 : 0);
   const toggleKind = (kind: string) => setKinds((current) => (current.includes(kind) ? current.filter((k) => k !== kind) : [...current, kind]));
   const clear = () => {
     setQuery("");
@@ -104,54 +124,67 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
           </p>
         </div>
 
-        <fieldset>
-          <legend>{labels.kind}</legend>
-          {allKinds.map((kind) => (
-            <label key={kind} className="check">
-              <input type="checkbox" checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
-              {kindLabels[kind]}
+        <button
+          type="button"
+          className="btn btn-ghost filters-toggle"
+          aria-expanded={moreOpen}
+          aria-controls="gallery-more-filters"
+          onClick={() => setMoreOpen((open) => !open)}
+        >
+          {hiddenActive ? format(labels.filtersActive, { n: hiddenActive }, locale) : labels.filters}
+        </button>
+
+        <div id="gallery-more-filters" className="filters-more" data-open={moreOpen}>
+          <fieldset>
+            <legend>{labels.kind}</legend>
+            {allKinds.map((kind) => (
+              <label key={kind} className="check">
+                <input type="checkbox" checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
+                {kindLabels[kind]}
+              </label>
+            ))}
+          </fieldset>
+
+          <div>
+            <label className="label" htmlFor="gallery-tag">
+              {labels.tag}
             </label>
-          ))}
-        </fieldset>
+            <select
+              id="gallery-tag"
+              className="select"
+              value={tag}
+              onChange={(e) => setTag(e.target.value)}
+              disabled={!allTags.length}
+              aria-describedby={allTags.length ? undefined : "gallery-tag-hint"}
+            >
+              <option value="">{labels.any}</option>
+              {allTags.map((t) => (
+                <option key={t} value={t}>
+                  {t}
+                </option>
+              ))}
+            </select>
+            {!allTags.length ? (
+              <p id="gallery-tag-hint" className="hint">
+                {labels.noTags}
+              </p>
+            ) : null}
+          </div>
 
-        <div>
-          <label className="label" htmlFor="gallery-tag">
-            {labels.tag}
-          </label>
-          <select
-            id="gallery-tag"
-            className="select"
-            value={tag}
-            onChange={(e) => setTag(e.target.value)}
-            disabled={!allTags.length}
-            aria-describedby={allTags.length ? undefined : "gallery-tag-hint"}
-          >
-            <option value="">{labels.any}</option>
-            {allTags.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-          {!allTags.length ? (
-            <p id="gallery-tag-hint" className="hint">
-              {labels.noTags}
-            </p>
-          ) : null}
-        </div>
+          <div>
+            <label className="label" htmlFor="gallery-era">
+              {labels.era}
+            </label>
+            <select id="gallery-era" className="select" value={era} onChange={(e) => setEra(e.target.value)}>
+              <option value="">{labels.any}</option>
+              {allEras.map((e) => (
+                <option key={e} value={e}>
+                  {decadeLabel(e, labels.decade)}
+                </option>
+              ))}
+            </select>
+          </div>
 
-        <div>
-          <label className="label" htmlFor="gallery-era">
-            {labels.era}
-          </label>
-          <select id="gallery-era" className="select" value={era} onChange={(e) => setEra(e.target.value)}>
-            <option value="">{labels.any}</option>
-            {allEras.map((e) => (
-              <option key={e} value={e}>
-                {decadeLabel(e, labels.decade)}
-              </option>
-            ))}
-          </select>
         </div>
 
         {filtered ? (
@@ -173,11 +206,15 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
                   <Emblem slug={style.slug} swatches={style.swatches} traits={style.traits.value} />
                 </div>
                 <div className="card-title">
-                  <h2 style={{ fontSize: "inherit" }}>
-                    <Link href={`/${locale}/styles/${style.slug}/`} lang={style.name.lang !== locale ? style.name.lang : undefined}>
+                  <h3 style={{ fontSize: "inherit" }}>
+                    <Link
+                      href={`/${locale}/styles/${style.slug}/`}
+                      lang={style.name.lang !== locale ? style.name.lang : undefined}
+                      onClick={(event) => markMorphSource(event.currentTarget.closest("li")?.querySelector(".card-preview"))}
+                    >
                       {style.name.value}
                     </Link>
-                  </h2>
+                  </h3>
                   <StatusBadge status={style.status} labels={labels} />
                 </div>
                 <p className="card-kinds">{style.kinds.map((k) => kindLabels[k]).join(", ")}</p>

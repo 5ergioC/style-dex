@@ -37,7 +37,7 @@
   ],
   "summary": {
     "en": "A 1980s retro-futurist look carried over from synthwave music into themes and sites: neon magenta and cyan on deep purple-black, a glowing perspective grid running to a striped sunset, chrome lettering, palm-tree silhouettes and VHS scan lines.",
-    "es": "Un aspecto retrofuturista de los ochenta trasladado de la música synthwave a temas y sitios: magenta y cian de neón sobre negro violáceo, una retícula en perspectiva brillante que corre hacia un sol rayado, letras cromadas, siluetas de palmeras y líneas de escaneo de VHS."
+    "es": "Un aspecto retrofuturista de los ochenta trasladado de la música synthwave a temas y sitios: magenta y cian de neón sobre negro violáceo, una retícula en perspectiva brillante que corre hacia un sol a franjas, letras cromadas, siluetas de palmeras y líneas de barrido de VHS."
   },
   "traits": {
     "en": [
@@ -50,17 +50,16 @@
     "es": [
       "Fondo violeta oscuro o negro con brillo de neón rosa y cian",
       "Suelo de retícula en perspectiva que se aleja hacia el horizonte",
-      "Sol en degradado rayado (de amarillo a rosa)",
+      "Sol en degradado a franjas (de amarillo a rosa)",
       "Tipografía de exhibición cromada o con contorno de neón",
-      "Líneas de escaneo, resplandor y un ligero desenfoque cromático"
+      "Líneas de barrido, resplandor y un ligero desenfoque cromático"
     ]
   },
   "origin": {
     "era": "Music genre from the mid-to-late 2000s; visual 'outrun' look referencing the 1980s",
-    "year_start": 2005,
     "notes": {
-      "en": "Wikipedia describes synthwave as an electronic music microgenre based on the soundtracks of 1970s and 1980s films, with influences from that decade's art and video games, developed in the mid-to-late 2000s; year_start 2005 approximates 'mid'. 'Outrun' is named after the 1986 arcade game Out Run. Aesthetics Wiki (low confidence) says Outrun, Retrowave and Synthwave are often used interchangeably. Evidence for web use is weak: an editor theme (synthwave-vscode) and a daisyUI catalog demo. Overlaps vaporwave and cyberpunk-ui. Spanish: es.wikipedia uses 'Synthwave', so name.es equals the English name on purpose (term used as-is). On 2026-11-06 no production site in the style was found: One Page Love's 'synthwave' tag led to radicalicons.com, which did not respond, and web searches returned only demos and tutorials. The daisyUI demo stays.",
-      "es": "Wikipedia describe el synthwave como un microgénero de música electrónica basado en las bandas sonoras del cine de los setenta y ochenta, con influencias del arte y los videojuegos de esa década, desarrollado entre mediados y finales de los 2000; year_start 2005 aproxima ese 'mediados'. 'Outrun' toma el nombre del videojuego arcade Out Run de 1986. Aesthetics Wiki (confianza baja) dice que Outrun, Retrowave y Synthwave se usan a menudo como sinónimos. La evidencia de uso web es débil: un tema de editor (synthwave-vscode) y una demo de catálogo de daisyUI. Se solapa con vaporwave y cyberpunk-ui. Español: es.wikipedia usa 'Synthwave', así que name.es coincide a propósito con el inglés (término que se usa tal cual). El 2026-11-06 no se encontró ningún sitio en producción con el estilo: la etiqueta 'synthwave' de One Page Love llevaba a radicalicons.com, que no respondió, y las búsquedas web solo dieron demos y tutoriales. Se mantiene la demo de daisyUI."
+      "en": "Synthwave, also called retrowave, is an electronic music microgenre that developed in the mid-to-late 2000s, based mainly on 1970s and 1980s action, science-fiction and horror film soundtracks, with influences from that decade's art and video games (Wikipedia). 'Outrun' began as a synthwave subgenre named after the 1986 arcade game Out Run and later came to mean the retro 1980s look in general: VHS artefacts, magenta neon and grid lines.",
+      "es": "El synthwave, también llamado retrowave, es un microgénero de música electrónica que se desarrolló entre mediados y finales de los 2000, basado sobre todo en las bandas sonoras de películas de acción, ciencia ficción y terror de los setenta y ochenta, con influencias del arte y los videojuegos de esa década (Wikipedia). 'Outrun' empezó como un subgénero del synthwave, con el nombre del videojuego arcade Out Run de 1986, y luego pasó a designar el aspecto retro de los ochenta en general: artefactos de VHS, neón magenta y retículas."
     }
   },
   "use_when": {
@@ -156,17 +155,6 @@
   },
   "examples": [
     {
-      "title": "Synthwave / Outrun admin demo, daisyUI UI trends",
-      "url": "https://trends.daisyui.com/synthwave-outrun/admin/demo/",
-      "type": "site",
-      "note": {
-        "en": "Opened 2026-11-05: daisyUI's shared admin template recoloured with a dark purple ground and hot-pink accents. A catalog demo, and only a light signal of the style (no grid or sun).",
-        "es": "Abierto el 2026-11-05: la plantilla de administración compartida de daisyUI recoloreada con fondo violeta oscuro y acentos rosa intenso. Es una demo de catálogo y solo una señal débil del estilo (sin retícula ni sol)."
-      },
-      "license": "proprietary",
-      "checked_at": "2026-11-05"
-    },
-    {
       "title": "robb0wen/synthwave-vscode (GitHub)",
       "url": "https://github.com/robb0wen/synthwave-vscode",
       "type": "repo",
@@ -175,7 +163,29 @@
         "es": "README leído el 2026-11-06: SynthWave '84, un tema de color para VS Code con resplandor de neón opcional y una ambientación de conducción nocturna de 1984; MIT, unas 5.300 estrellas. Es un tema de editor, no un sitio web."
       },
       "license": "MIT",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-11-15"
+    },
+    {
+      "title": "GUNSHIP, official site (gunshipmusic.com)",
+      "url": "https://gunshipmusic.com/",
+      "type": "site",
+      "note": {
+        "en": "Production site of a synthwave band, opened 2026-11-15: chrome-and-neon logo on black, magenta active links, neon-lit cover art in a carousel. Shows the type and palette of the style rather than the grid-and-sun scene.",
+        "es": "Sitio en producción de una banda de synthwave, abierto el 2026-11-15: logotipo cromado con neón sobre negro, enlaces activos en magenta y portadas iluminadas con neón en un carrusel. Muestra la tipografía y la paleta del estilo más que la escena de retícula y sol."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-15"
+    },
+    {
+      "title": "The Midnight, official site (themidnightofficial.com)",
+      "url": "https://www.themidnightofficial.com/",
+      "type": "site",
+      "note": {
+        "en": "Production site of a synthwave band (Wikipedia lists it as the official site), opened 2026-11-15: a magenta neon script logo and a glowing cyan display title over a dusk cityscape. A light signal of the style.",
+        "es": "Sitio en producción de una banda de synthwave (Wikipedia lo da como sitio oficial), abierto el 2026-11-15: logotipo en letra cursiva de neón magenta y un título cian brillante sobre una ciudad al atardecer. Una señal leve del estilo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-11-15"
     }
   ],
   "related": [
@@ -221,7 +231,12 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 2 entry written from the census notes (research/census.json) plus examples opened on 2026-11-05."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-18"
+  }
 }

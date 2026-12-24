@@ -1,0 +1,381 @@
+/*
+ * Infinite canvas full-screen demo. Same palette, type, sticky notes, white cards, floating toolbar and
+ * minimap as the boxed sample: the shared parts come from samples/infinite-canvas/board.module.css; this
+ * file only lays them out at full size.
+ */
+.demo {
+  color: #1e1e1e;
+  font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+/* First screen: the board owns the viewport. Vertical swipes stay with the page (pan-y). */
+.board {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: clip;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  outline: none;
+}
+
+.board[data-panning] {
+  cursor: grabbing;
+}
+
+.board:focus-visible {
+  box-shadow: inset 0 0 0 3px #4f6bed;
+}
+
+/* Notes on the demo board are objects you can grab and focus. */
+.note {
+  cursor: grab;
+}
+
+.note[data-dragging] {
+  z-index: 2;
+  cursor: grabbing;
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.08),
+    0 14px 30px rgb(0 0 0 / 0.18);
+}
+
+.note:focus-visible {
+  outline: 3px solid #4f6bed;
+  outline-offset: 4px;
+}
+
+.note[data-kind="hub"] {
+  border-top: 4px solid #4f6bed;
+}
+
+.note[data-kind="hub"] > p:first-child {
+  font-size: 1.5rem;
+}
+
+/* Fine print: legible only when zoomed in (detail at high zoom). */
+.note[data-kind="fine"] {
+  gap: 0.2rem;
+  padding: 0.5rem 0.625rem;
+}
+
+.note[data-kind="fine"] > p:first-child {
+  font-size: 0.5625rem;
+}
+
+.note[data-kind="fine"] > p:last-child {
+  font-size: 0.4375rem;
+  line-height: 1.35;
+}
+
+/* Title card: fixed chrome over the board, clear of the back pill at the top-left. */
+.intro {
+  position: absolute;
+  z-index: 3;
+  top: 4.25rem;
+  left: clamp(1rem, 3vw, 2rem);
+  box-sizing: border-box;
+  width: min(27rem, calc(100% - 2rem));
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid #e4e4e0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  cursor: auto;
+  user-select: text;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: #4a4a48;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  margin: 0.875rem 0 0;
+  color: #4a4a48;
+  font-size: clamp(0.9375rem, 1.2vw, 1.0625rem);
+  line-height: 1.55;
+}
+
+.hint {
+  margin: 0.875rem 0 0;
+  padding-top: 0.75rem;
+  border-top: 1px dashed #c9c9c4;
+  color: #4a4a48;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.touchOnly {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .touchOnly {
+    display: block;
+  }
+
+  .hint:not(.touchOnly) {
+    display: none;
+  }
+}
+
+.reduced {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: #eef0fd;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.cue {
+  margin: 0.875rem 0 0;
+  color: #4a4a48;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Floating chrome at the bottom: toolbar centred, minimap at the right. */
+.toolbar {
+  --tool: 2.75rem;
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 1.25rem;
+  translate: -50% 0;
+  cursor: auto;
+}
+
+.minimap {
+  --map-w: 12rem;
+  position: absolute;
+  z-index: 3;
+  right: 1.25rem;
+  bottom: 1.25rem;
+}
+
+@media (max-width: 40rem) {
+  .intro {
+    top: 4rem;
+  }
+
+  .toolbar {
+    --tool: 2.5rem;
+    left: 1rem;
+    bottom: 1rem;
+    translate: none;
+  }
+
+  .minimap {
+    --map-w: 5.5rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+}
+
+/* Second and third screens: the same dot-grid ground, text on white cards like the sample's hero. */
+.explain,
+.ways {
+  padding: clamp(4rem, 10vw, 7rem) clamp(1.25rem, 6vw, 5rem);
+}
+
+.explain {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+.text,
+.readout {
+  box-sizing: border-box;
+  border: 1px solid #e4e4e0;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.text {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.explain h2,
+.ways h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 650;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.text h3 {
+  margin: 1.75rem 0 0;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.text p {
+  margin: 0.625rem 0 0;
+  max-width: 38rem;
+  color: #4a4a48;
+  line-height: 1.6;
+}
+
+.mini {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.miniBoard {
+  position: relative;
+  height: clamp(18rem, 36vw, 26rem);
+  overflow: clip;
+  border: 1px solid #e4e4e0;
+  border-radius: 10px;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  outline: none;
+}
+
+.miniBoard[data-panning] {
+  cursor: grabbing;
+}
+
+.miniBoard:focus-visible {
+  box-shadow: inset 0 0 0 3px #4f6bed;
+}
+
+.readout {
+  display: grid;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.try {
+  margin: 0;
+  color: #4a4a48;
+  font-size: 0.9375rem;
+}
+
+.readout dl {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.readout dt {
+  color: #4a4a48;
+  font-size: 0.8125rem;
+}
+
+.readout dd {
+  margin: 0.25rem 0 0;
+}
+
+.readout code {
+  display: block;
+  min-height: 1.4em;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.875rem;
+  color: #1e1e1e;
+}
+
+.slider {
+  display: grid;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: #4a4a48;
+}
+
+.slider span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.slider output {
+  color: #1e1e1e;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slider input {
+  width: 100%;
+  margin: 0;
+  accent-color: #4f6bed;
+}
+
+.slider input:focus-visible {
+  outline: 2px solid #4f6bed;
+  outline-offset: 3px;
+}
+
+/* Third screen: the inputs as sticky notes, laid out in flow (not on a camera). */
+.ways h2 {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: clamp(2rem, 5vw, 3rem);
+}
+
+.cards .card {
+  position: relative;
+  width: auto;
+  height: auto;
+  padding: 1.25rem 1.375rem;
+}
+
+.cards .card:nth-child(odd) {
+  rotate: -1deg;
+}
+
+.cards .card:nth-child(even) {
+  rotate: 0.75deg;
+}
+
+.cards .card > p:last-child {
+  font-size: 0.9375rem;
+}
+
+.end {
+  display: inline-block;
+  margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+  padding: 0.75rem 1.125rem;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
+  font-size: clamp(1.0625rem, 2vw, 1.375rem);
+  font-weight: 650;
+}
+
+@media (max-width: 56rem) {
+  .explain {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

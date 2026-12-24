@@ -25,6 +25,32 @@ export type SampleCopy = {
   step1: string;
   step2: string;
   step3: string;
+  /** Infinite canvas sample: board hint and toolbar labels. */
+  canvasHint: string;
+  canvasTools: string;
+  canvasZoomIn: string;
+  canvasZoomOut: string;
+  canvasZoomReset: string;
+  canvasFit: string;
+  /** Geocities and Windows 95 samples: decor labels. */
+  geoConstruction: string;
+  geoVisitors: string;
+  geoWebring: string;
+  winStart: string;
+  winComputer: string;
+  winTrash: string;
+  /** Classic Mac sample: menu bar and desktop icon labels. */
+  macFile: string;
+  macEdit: string;
+  macView: string;
+  macSpecial: string;
+  macDisk: string;
+  macTrash: string;
+  /** Material You sample: name of the seed colour picker. */
+  seedColor: string;
+  /** Pop art and hand-drawn samples: decor words. */
+  popArtPow: string;
+  handDrawnNote: string;
 };
 
 type Props = {

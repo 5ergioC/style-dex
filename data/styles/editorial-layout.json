@@ -7,12 +7,10 @@
   "aliases": {
     "en": [
       "magazine layout",
-      "editorial design",
-      "newspaper layout"
+      "editorial design"
     ],
     "es": [
-      "maquetación editorial",
-      "diseño de revista"
+      "maquetación editorial"
     ]
   },
   "kinds": [
@@ -34,20 +32,20 @@
   ],
   "summary": {
     "en": "Pages paced like a printed magazine: dramatic display headlines, multi-column reading, art-directed images, pull quotes and caption rails, with full-bleed spreads alternating with quieter text pages.",
-    "es": "Páginas con el ritmo de una revista impresa: titulares de exhibición rotundos, lectura en varias columnas, imágenes con dirección de arte, citas destacadas y columnas de pies de foto, alternando dobles páginas a sangre con páginas de texto más tranquilas."
+    "es": "Páginas con el ritmo de una revista impresa: titulares de exhibición contundentes, lectura en varias columnas, imágenes con dirección de arte, citas destacadas y columnas de pies de foto, alternando dobles páginas a sangre con páginas de texto más tranquilas."
   },
   "traits": {
     "en": [
       "Large display headlines with strong contrast to body text",
       "Multi-column text and narrow caption rails",
-      "Pull quotes and drop caps as pacing devices",
+      "Pull quotes and other devices that pace the reading",
       "Full-bleed image spreads between reading sections",
       "Layout varies from page to page instead of repeating one template"
     ],
     "es": [
       "Titulares de exhibición grandes con fuerte contraste frente al texto corrido",
       "Texto en varias columnas y columnas estrechas para los pies de foto",
-      "Citas destacadas y capitulares para marcar el ritmo",
+      "Citas destacadas y otros recursos que marcan el ritmo de la lectura",
       "Dobles páginas de imagen a sangre entre secciones de lectura",
       "La maquetación cambia de una página a otra en lugar de repetir una plantilla"
     ]
@@ -55,8 +53,8 @@
   "origin": {
     "era": "Print lineage from early periodicals; digital adaptation since the 1990s",
     "notes": {
-      "en": "daisyUI (Editorial Design, read 2026-11-06) calls editorial design a professional field rather than one visual movement, with systems of columns, headlines, captions and image hierarchy built in books, newspapers and magazines and carried to the web; it cites MoMA and the Swiss National Library, which were not opened. No single start year exists, so year_start is empty. Jen Simmons' Experimental Layout Lab shows magazine-cover and Vignelli-inspired CSS Grid layouts; she does not define 'editorial layout' as a term. Overlaps minimalism-swiss (grids) and quiet-luxury (typography). The Spanish 'Diseño editorial' is the usual name of the profession but no source was opened; draft.",
-      "es": "daisyUI (Editorial Design, leído el 2026-11-06) define el diseño editorial como un campo profesional y no como un movimiento visual, con sistemas de columnas, titulares, pies de foto y jerarquía de imágenes construidos en libros, periódicos y revistas y llevados a la web; cita al MoMA y a la Biblioteca Nacional Suiza, que no se abrieron. No hay un año de inicio único, así que year_start queda vacío. El Experimental Layout Lab de Jen Simmons muestra diseños con CSS Grid inspirados en portadas de revista y en Vignelli; ella no define 'editorial layout' como término. Se solapa con minimalism-swiss (retículas) y quiet-luxury (tipografía). 'Diseño editorial' es el nombre habitual del oficio en español, pero no se abrió ninguna fuente; borrador."
+      "en": "daisyUI says editorial design traces back to print: books, newspapers and magazines developed its conventions for columns, headlines, captions and image hierarchy, which were later carried onto the web. The same source treats it as a professional discipline rather than a single visual movement, so no start year is given. Jen Simmons' Web Design Experiments (the Experimental Layout Lab) include a magazine-cover demo (\"Grace Hopper as a magazine cover\") and a study titled \"A Vignelli Layout\".",
+      "es": "Según daisyUI, el diseño editorial viene de la imprenta: los libros, los periódicos y las revistas desarrollaron sus convenciones de columnas, titulares, pies de foto y jerarquía de imágenes, que luego se llevaron a la web. La misma fuente lo trata como una disciplina profesional y no como un único movimiento visual, por eso no se da un año de inicio. Los Web Design Experiments de Jen Simmons (el Experimental Layout Lab) incluyen una demo de portada de revista (\"Grace Hopper as a magazine cover\") y un estudio titulado \"A Vignelli Layout\"."
     }
   },
   "use_when": {
@@ -156,33 +154,33 @@
       "url": "https://www.readvisions.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: a magazine site with a page-wide display wordmark, an intro set like a deck and illustrated issue covers. Found through One Page Love's 'magazine' tag.",
-        "es": "Abierto el 2026-11-06: el sitio de una revista con un logotipo de exhibición a todo el ancho, una entradilla compuesta como un sumario y portadas ilustradas de cada número. Encontrado con la etiqueta 'magazine' de One Page Love."
+        "en": "Opened 2026-12-16: a one-page site for a printed literary science fiction magazine. A page-wide display wordmark opens a dark page with contents lists for each issue and a slideshow of photographed print spreads; there are no multi-column text pages or pull quotes on the page itself. It shows the magazine's art direction rather than a full editorial web layout. Found through One Page Love's 'magazine' tag.",
+        "es": "Abierto el 2026-12-16: sitio de una sola página de una revista impresa de ciencia ficción literaria. Un gran logotipo de exhibición abre una página oscura con listas de contenidos de cada número y una secuencia de fotos de dobles páginas impresas; la propia página no tiene texto en varias columnas ni citas destacadas. Muestra la dirección de arte de la revista más que una maquetación editorial completa para la web. Encontrado con la etiqueta 'magazine' de One Page Love."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "The Experimental Layout Lab of Jen Simmons",
       "url": "https://labs.jensimmons.com/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06: rotated poster-like type with a red rule; the lab's experiments recreate magazine covers and print layouts with CSS Grid.",
-        "es": "Abierto el 2026-11-06: tipografía girada tipo cartel con un filete rojo; los experimentos del laboratorio recrean portadas de revista y maquetas impresas con CSS Grid."
+        "en": "Opened 2026-12-16 (titled 'Web Design Experiments by Jen Simmons'): an index of layout studies grouped by topic (CSS Grid, whitespace, viewport, flexibility) with demos such as a magazine cover and 'A Vignelli Layout'. It is a collection of editorial-style layout experiments, not a published magazine. Read as page text.",
+        "es": "Abierto el 2026-12-16 (titulado 'Web Design Experiments by Jen Simmons'): un índice de estudios de maquetación agrupados por tema (CSS Grid, espacio en blanco, viewport, flexibilidad) con demos como una portada de revista y 'A Vignelli Layout'. Es una colección de experimentos de maquetación de estilo editorial, no una revista publicada. Leído como texto de la página."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     },
     {
       "title": "CSS Grid Lanes, newspaper demo (WebKit)",
       "url": "https://webkit.org/demos/grid3/newspaper/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-11-06 as text: a newspaper-style page of WebKit blog articles packed with grid lanes; the native layout needs a browser with grid-lanes support.",
-        "es": "Abierto el 2026-11-06 como texto: una página tipo periódico con artículos del blog de WebKit empaquetados con grid lanes; el diseño nativo requiere un navegador compatible con grid-lanes."
+        "en": "Reopened 2026-12-16: still loads, titled 'CSS Grid Lanes — Newspaper demo'. Content as read on 2026-11-06: a newspaper-style page of WebKit blog articles packed with grid lanes; the native layout needs a browser with grid-lanes support, which was not tested.",
+        "es": "Reabierto el 2026-12-16: sigue cargando, con el título 'CSS Grid Lanes — Newspaper demo'. Contenido según la lectura del 2026-11-06: una página tipo periódico con artículos del blog de WebKit empaquetados con grid lanes; el diseño nativo requiere un navegador compatible con grid-lanes, que no se probó."
       },
       "license": "proprietary",
-      "checked_at": "2026-11-06"
+      "checked_at": "2026-12-16"
     }
   ],
   "related": [
@@ -198,13 +196,13 @@
       "title": "Editorial Design UI Design Style, daisyUI trends",
       "url": "https://trends.daisyui.com/trend/editorial-design/",
       "type": "other",
-      "accessed_at": "2026-11-06"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "The Experimental Layout Lab of Jen Simmons",
       "url": "https://labs.jensimmons.com/",
       "type": "other",
-      "accessed_at": "2026-11-04"
+      "accessed_at": "2026-12-16"
     },
     {
       "title": "Introducing CSS Grid Lanes, WebKit blog (2025-12-19)",
@@ -221,12 +219,28 @@
         "en": "Where the first example was found.",
         "es": "Donde se encontró el primer ejemplo."
       }
+    },
+    {
+      "title": "\"Sultry Beautiful\", photo by Daria Shevtsova (StockSnap)",
+      "url": "https://stocksnap.io/photo/sultry-beautiful-YEEUJSIGVP",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-11-13",
+      "note": {
+        "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
+        "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Batch 3 entry written from the census notes and research/batch-3.md, with examples opened on 2026-11-06."
+    "note": "Written for StyleDex from the sources listed on this page."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-19"
+  }
 }

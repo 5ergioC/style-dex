@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>card-based-layout emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  body { position: relative; background: #f5f3ef; font-family: "Segoe UI", system-ui, sans-serif; color: #1f1d1a; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 40px; }
+  header strong { font-size: 20px; letter-spacing: -0.01em; }
+  header .search { width: 280px; height: 38px; border-radius: 19px; background: #fff; border: 1px solid #e2ded6; padding: 0 16px; display: flex; align-items: center; font-size: 14px; color: #7a746b; }
+  .chips { display: flex; gap: 10px; padding: 4px 40px 22px; }
+  .chips span { padding: 7px 14px; border-radius: 999px; background: #fff; border: 1px solid #e2ded6; font-size: 14px; }
+  .chips .on { background: #1f1d1a; color: #fff; border-color: #1f1d1a; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 0 40px; }
+  .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 2px rgb(60 50 30 / 0.06), 0 8px 24px rgb(60 50 30 / 0.08); }
+  .card img { display: block; width: 100%; height: 190px; object-fit: cover; }
+  .card .body { padding: 16px 18px 18px; }
+  .card small { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #3d7a4a; }
+  .card h2 { margin-top: 6px; font-size: 19px; line-height: 1.25; font-weight: 650; }
+  .card .meta { margin-top: 12px; display: flex; justify-content: space-between; font-size: 14px; color: #7a746b; }
+  .card.hover { translate: 0 -6px; box-shadow: 0 2px 4px rgb(60 50 30 / 0.08), 0 18px 40px rgb(60 50 30 / 0.16); }
+</style>
+</head>
+<body>
+  <header><strong>Weeknight Kitchen</strong><div class="search">Search 1,240 recipes</div></header>
+  <div class="chips"><span class="on">All</span><span>Under 30 min</span><span>Vegetarian</span><span>Breakfast</span><span>Baking</span></div>
+  <div class="grid">
+    <article class="card"><img src="img/vegetable-salad-stocksnap-20SEYTHOU6.jpg" alt=""><div class="body"><small>Vegetarian</small><h2>Charred greens with lemon and seeds</h2><div class="meta"><span>20 min</span><span>Serves 2</span></div></div></article>
+    <article class="card hover"><img src="img/strawberries-stocksnap-RTRCZHW8HI.jpg" alt=""><div class="body"><small>Baking</small><h2>Strawberry olive oil cake</h2><div class="meta"><span>1 h 10 min</span><span>Serves 8</span></div></div></article>
+    <article class="card"><img src="img/family-breakfast-stocksnap-ERWVLD9KER.jpg" alt=""><div class="body"><small>Breakfast</small><h2>Sunday pancakes for a crowd</h2><div class="meta"><span>35 min</span><span>Serves 6</span></div></div></article>
+  </div>
+</body>
+</html>

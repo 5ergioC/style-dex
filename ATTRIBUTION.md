@@ -74,6 +74,68 @@ License notes:
 
 The libraries table above is generated: run `npm run attribution` after changing `tech.libraries` in `data/styles/`.
 
+## Images in gallery previews and live samples
+
+Gallery previews are screenshots of small pages written for StyleDex (`web/emblems/src/`), rendered to `web/public/emblems/`. Some live samples reuse the same images, resized in `web/public/sample-img/`. The pages and samples are our own code (MIT); the images are public domain or CC0:
+
+| Image | Source | License | Used in |
+|---|---|---|---|
+| Katsushika Hokusai, *Under the Wave off Kanagawa (The Great Wave)*, ca. 1830-32 | [The Metropolitan Museum of Art, 45434](https://www.metmuseum.org/art/collection/search/45434) | Public domain (Open Access, CC0) | `ukiyo-e` |
+| *Marble portrait bust of a woman*, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `vaporwave` |
+| "Fog Mountain", photo by Burst | [StockSnap](https://stocksnap.io/photo/fog-mountain-ZKN6UKFKEO), found through Openverse | CC0 1.0 | `parallax-scrolling` |
+| "Ocean Waves", photo by JJ Skys the Limit | [StockSnap, found through Openverse](https://stocksnap.io/photo/ocean-waves-KGRO3GY1DL) | CC0 1.0 | `scroll-driven-animation` |
+| "Skylight Building", photo by Liam Andrew | [StockSnap, found through Openverse](https://stocksnap.io/photo/skylight-building-52E91D0C67) | CC0 1.0 | `smooth-scroll` |
+| "Brickwall Building", photo by Tony Diaz | [StockSnap, found through Openverse](https://stocksnap.io/photo/brickwall-building-UVSNXMW1SY) | CC0 1.0 | `smooth-scroll` |
+| Factory of Olivier de Sorra, Vase, ca. 1885 | [The Metropolitan Museum of Art, 208035](https://www.metmuseum.org/art/collection/search/208035) | Public domain (Open Access, CC0) | `view-transitions` |
+| Haviland & Co., Vase with rooster, ca. 1884 | [The Metropolitan Museum of Art, 239358](https://www.metmuseum.org/art/collection/search/239358) | Public domain (Open Access, CC0) | `view-transitions` |
+| Georges Hoentschel, Vase, ca. 1890-1900 | [The Metropolitan Museum of Art, 238560](https://www.metmuseum.org/art/collection/search/238560) | Public domain (Open Access, CC0) | `view-transitions` |
+| "Flower Closeup", photo by The World is a Stage | [StockSnap, found through Openverse](https://stocksnap.io/photo/flower-closeup-G5LOHCTGWQ) | CC0 1.0 | `webgl-image-distortion` |
+| "Portrait Girl", photo by Alexander Krivitskiy | [StockSnap, found through Openverse](https://stocksnap.io/photo/portrait-girl-LGWI9MW3KR) | CC0 1.0 | `duotone` |
+| Roger Fenton, Self-Portrait, 1852 | [The Metropolitan Museum of Art, 286386](https://www.metmuseum.org/art/collection/search/286386) | Public domain (Open Access, CC0) | `collage` |
+| Butterflies on Roses, 1700-1750 | [Cleveland Museum of Art, 2025.112](https://clevelandart.org/art/2025.112) | CC0 | `collage` |
+| "Vegetable Salad", photo by Hermes Rivera | [StockSnap, found through Openverse](https://stocksnap.io/photo/vegetable-salad-20SEYTHOU6) | CC0 1.0 | `card-based-layout` |
+| "Strawberries Fruits", photo by Igor Trepeshchenok | [StockSnap, found through Openverse](https://stocksnap.io/photo/strawberries-fruits-RTRCZHW8HI) | CC0 1.0 | `card-based-layout` |
+| "Family Breakfast", photo by Direct Media | [StockSnap, found through Openverse](https://stocksnap.io/photo/family-breakfast-ERWVLD9KER) | CC0 1.0 | `card-based-layout` |
+| "Lake Mountains", photo by Elliott Chau | [StockSnap, found through Openverse](https://stocksnap.io/photo/lake-mountains-VZBJUVPO25) | CC0 1.0 | `fluent-design` |
+| "Building Construction", photo by Leeroy | [StockSnap, found through Openverse](https://stocksnap.io/photo/building-construction-Q309TP8KY1) | CC0 1.0 | `custom-cursor` |
+| "Urban Fashion", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/urban-fashion-7IOQMO7JTF) | CC0 1.0 | `custom-cursor` |
+| "Model Pose", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/model-pose-Q8FQMQWYKB) | CC0 1.0 | `split-screen-layout`, `glitch-effect`, `pop-art` |
+| NASA Blue Marble 2007 West | [NASA image library, GSFC_20171208_Archive_e002131](https://images.nasa.gov/details/GSFC_20171208_Archive_e002131) | Public domain (NASA) | `cybercore` |
+| Alphonse Mucha, Lorenzaccio, 1896-1900 | [Cleveland Museum of Art, 1973.1018](https://clevelandart.org/art/1973.1018) | CC0 | `art-nouveau` |
+| Marble portrait of the emperor Augustus, ca. 14-37 CE | [The Metropolitan Museum of Art, 247993](https://www.metmuseum.org/art/collection/search/247993) | Public domain (Open Access, CC0) | `classic-mac-ui` |
+| Marble portrait bust of a woman, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `ascii-rendering`, `collage` |
+| Georges Seurat, Circus Sideshow | [The Metropolitan Museum of Art, 437654](https://www.metmuseum.org/art/collection/search/437654) | Public domain (Open Access, CC0) | `pointillism` |
+| "Oldman Portrait", photo by George Desipris | [StockSnap, found through Openverse](https://stocksnap.io/photo/oldman-portrait-TTOM5R7SFF) | CC0 1.0 | `constructivism` |
+| "Neon Tokyo", photo by Burst | [StockSnap, found through Openverse](https://stocksnap.io/photo/neon-tokyo-VWWBOFQBGZ) | CC0 1.0 | `cyberpunk-ui` |
+| "Sultry Beautiful", photo by Daria Shevtsova | [StockSnap, found through Openverse](https://stocksnap.io/photo/sultry-beautiful-YEEUJSIGVP) | CC0 1.0 | `editorial-layout` |
+| "Mountains Valleys", photo by Antonio Grosz | [StockSnap, found through Openverse](https://stocksnap.io/photo/mountains-valleys-0MOCM0IQIE) | CC0 1.0 | `frutiger-aero` |
+| "Guy Man", photo by Francisco Moreno | [StockSnap, found through Openverse](https://stocksnap.io/photo/guy-man-IX7PKCRKDK) | CC0 1.0 | `glitch-effect` |
+| "Male Musician", photo by Matt Moloney | [StockSnap, found through Openverse](https://stocksnap.io/photo/male-musician-NEQHET7SVA) | CC0 1.0 | `halftone` |
+| "Colorful Flower", photo by Bianka Csenki | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flower-A4V8PNTRGI) | CC0 1.0 | `liquid-glass` |
+| "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `quiet-luxury`, `card-based-layout` |
+| "Succulent Plant", photo by Kelly Ishmael | [StockSnap, found through Openverse](https://stocksnap.io/photo/succulent-plant-T57PJUYFWM) | CC0 1.0 | `risograph` |
+| "Gray Cat", photo by Snapwire | [StockSnap, found through Openverse](https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7) | CC0 1.0 | `dithering` |
+| "Woman Smile", photo by Kristin Hardwick | [StockSnap, found through Openverse](https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ) | CC0 1.0 | `pop-art` |
+| "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `masonry-layout` |
+| "Coffee Cafe", photo by Jeff Sheldon | [StockSnap, found through Openverse](https://stocksnap.io/photo/coffee-cafe-8C35014CE3) | CC0 1.0 | `masonry-layout` |
+| "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `masonry-layout` |
+| "Library Books", photo by Josh Felise | [StockSnap, found through Openverse](https://stocksnap.io/photo/library-books-4TDHSPIMJ6) | CC0 1.0 | `masonry-layout` |
+| "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `masonry-layout` |
+| "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `masonry-layout` |
+| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `masonry-layout`, `card-based-layout` |
+| "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `masonry-layout` |
+| "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `bento-box-grid` |
+| "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `bento-box-grid` |
+| "Coffee Cafe", photo by Jeff Sheldon | [StockSnap, found through Openverse](https://stocksnap.io/photo/coffee-cafe-8C35014CE3) | CC0 1.0 | `bento-box-grid` |
+| "Library Books", photo by Josh Felise | [StockSnap, found through Openverse](https://stocksnap.io/photo/library-books-4TDHSPIMJ6) | CC0 1.0 | `broken-grid-layout` |
+| "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `broken-grid-layout` |
+| "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `broken-grid-layout` |
+| "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `infinite-canvas` |
+| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `infinite-canvas` |
+| "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `maximalism-web` |
+| "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `maximalism-web` |
+| "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `maximalism-web` |
+
 ## Sources cited in entries
 
 Each style lists its sources in `sources`, and the full bibliography with access dates is in `research/sources.md`. Cited material is paraphrased in our own words and linked. Some cited works are all rights reserved or proprietary (articles, books, vendor blogs); we link to them and do not reproduce them. Artworks cited from the Art Institute of Chicago (for example Seurat and Hokusai) are CC0.

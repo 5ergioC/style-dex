@@ -1,0 +1,4 @@
+/* Anchor for the Reveal listener: takes no space and is never seen. */
+.probe.probe {
+  display: none;
+}

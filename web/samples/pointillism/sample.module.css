@@ -22,13 +22,24 @@
   --dur: 400ms;
 }
 
-/* The dot field and sun are drawn by PointillismDecor (samples/decor.tsx): seeded random dabs, no regular grid. */
+/* The dab field (sun over water) is PointillismFieldDecor in Decor.tsx: seeded dabs over the whole sample. */
 
+/* The hero sits on a soft haze of the ground colour, feathered at the edges instead of a hard plate. */
 .root [data-part="hero"] {
   justify-self: start;
   max-width: min(32rem, 62cqi);
   padding: 1rem 1.25rem;
-  background: rgb(245 241 232 / 0.94);
+  border-radius: 1.5rem;
+  background: rgb(245 241 232 / 0.9);
+  box-shadow: 0 0 1.5rem 1rem rgb(245 241 232 / 0.9);
+}
+
+/* Translucent panels: the dabs show through, unblurred (the colour still mixes in the eye), behind the text. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  background: rgb(255 253 248 / 0.84);
+  border-color: rgb(217 209 192 / 0.8);
 }
 
 .root [data-part="title"] {
