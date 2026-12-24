@@ -1,0 +1,232 @@
+{
+  "slug": "indie-web-revival",
+  "name": {
+    "en": "Indie web revival",
+    "es": "Renacimiento de la web personal"
+  },
+  "aliases": {
+    "en": [
+      "IndieWeb",
+      "personal web"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "personal-site",
+    "webring",
+    "neocities",
+    "handmade",
+    "collage",
+    "community",
+    "2010s",
+    "2020s"
+  ],
+  "moods": [
+    "playful",
+    "nostalgic",
+    "energetic",
+    "warm"
+  ],
+  "summary": {
+    "en": "A present-day movement of hand-made personal sites, set against social platforms. It is a culture first and a look second: entrance pages, webrings, small link buttons, manifestos and dense personal collage, built today and by choice.",
+    "es": "Un movimiento actual de sitios personales hechos a mano, como respuesta a las plataformas sociales. Es antes una cultura que un aspecto: páginas de entrada, webrings, botoncitos de enlace, manifiestos y collage personal denso, hechos hoy y por elección."
+  },
+  "traits": {
+    "en": [
+      "An entrance page or a clear personal greeting",
+      "Small button badges and webring links to other sites",
+      "A manifesto or personal text about why the site exists",
+      "Dense collage of images the author likes",
+      "Odd navigation made for this site alone"
+    ],
+    "es": [
+      "Una página de entrada o un saludo personal claro",
+      "Insignias con forma de botoncito y enlaces de webring a otros sitios",
+      "Un manifiesto o texto personal sobre por qué existe el sitio",
+      "Collage denso de imágenes que le gustan a quien lo hace",
+      "Navegación peculiar, hecha solo para ese sitio"
+    ]
+  },
+  "origin": {
+    "era": "2010s to present",
+    "year_start": 2011,
+    "notes": {
+      "en": "2011 is the year of the first IndieWebCamp (indieweb.org). Neocities says it has hosted static personal sites since 2013, and the Yesterweb began in February 2021 as a Discord server. IndieWeb is a set of principles, not a look; joining these groups under one visual entry is our decision. It differs from web-1-0-geocities, which describes the amateur page of the 1990s: this one is recent and chooses to be handmade.",
+      "es": "2011 es el año del primer IndieWebCamp (indieweb.org). Neocities dice que aloja sitios personales estáticos desde 2013, y Yesterweb empezó en febrero de 2021 como servidor de Discord. IndieWeb es un conjunto de principios, no un aspecto; reunir a estos grupos en una sola entrada visual es decisión nuestra. Se distingue de web-1-0-geocities, que describe la página amateur de los años noventa: esta es reciente y elige ser artesanal."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Personal homepages, fan shrines and hobby projects",
+      "Communities that want members to link to each other",
+      "Artists who want a place outside social media"
+    ],
+    "es": [
+      "Páginas personales, altares de fans y proyectos de afición",
+      "Comunidades que quieren que sus miembros se enlacen entre sí",
+      "Artistas que buscan un lugar fuera de las redes sociales"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Corporate sites posing as homemade",
+      "Services where people must find things fast",
+      "Teams that need one shared design system"
+    ],
+    "es": [
+      "Sitios corporativos que se hacen pasar por caseros",
+      "Servicios en los que haya que encontrar las cosas rápido",
+      "Equipos que necesiten un sistema de diseño común"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "No shared palette; each site picks its own. The ones seen favor saturated purple, blue and yellow, often over a tiled background.",
+      "es": "No hay paleta común; cada sitio elige la suya. Los vistos prefieren morado, azul y amarillo saturados, a menudo sobre un fondo en mosaico."
+    },
+    "swatches": [
+      "#5a2ca0",
+      "#271d74",
+      "#ffe830",
+      "#000000"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Mix system fonts, one loud display face and pixel lettering in buttons. Keep one calm face for the longer texts.",
+      "es": "Mezcla fuentes del sistema, una letra de exhibición llamativa y rotulación de píxel en los botones. Deja una letra tranquila para los textos largos."
+    }
+  },
+  "motion": {
+    "en": "Small animated images, moving titles and pop-up windows. Do not start sound by itself, and offer a still version under prefers-reduced-motion.",
+    "es": "Imágenes animadas pequeñas, títulos en movimiento y ventanas emergentes. No inicies sonido solo y ofrece una versión quieta con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--indie-bg": "#271d74",
+    "--indie-panel": "#000000",
+    "--indie-ink": "#ffffff",
+    "--indie-pop": "#ffe830",
+    "--indie-badge-w": "88px",
+    "--indie-badge-h": "31px"
+  },
+  "css_hints": [
+    ".badges { display: flex; flex-wrap: wrap; gap: 4px; } .badges img { width: 88px; height: 31px; }",
+    "body { background: url(tile.png) repeat; } with a solid panel for text",
+    "Webring: a nav element with previous, random and next links",
+    "Collage: CSS grid areas with small rotations instead of fixed pixel positions"
+  ],
+  "checklist": {
+    "en": [
+      "The page says who made it, by name or nickname",
+      "It links out to other personal sites",
+      "Sound starts only after a click",
+      "Text sits on a solid panel",
+      "Badge images have alt text"
+    ],
+    "es": [
+      "La página dice quién la hizo, con nombre o apodo",
+      "Enlaza a otros sitios personales",
+      "El sonido empieza solo tras un clic",
+      "El texto va sobre un panel sólido",
+      "Las insignias tienen texto alternativo"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain HTML and CSS, by principle as much as by need.",
+      "es": "HTML y CSS básicos, tanto por principio como por necesidad."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Many sites of this kind use animated images, busy backgrounds and layouts for large screens only.",
+      "es": "Muchos sitios de este tipo usan imágenes animadas, fondos cargados y composiciones pensadas solo para pantallas grandes."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a hand-made personal site of the current indie web: a playful entrance with an ENTER link, a tiled background with a solid panel for text, a collage of original images, a short manifesto on why the site exists, a wall of 88x31 link buttons and a webring bar with previous, random and next. Use modern CSS, keep it usable on phones, and never start sound on its own.",
+    "es": "Rediseña esta página como un sitio personal artesanal de la web independiente actual: una entrada divertida con un enlace ENTER, fondo en mosaico con un panel sólido para el texto, un collage de imágenes originales, un manifiesto corto sobre por qué existe el sitio, un muro de botones de enlace de 88x31 y una barra de webring con anterior, aleatorio y siguiente. Usa CSS moderno, que funcione en el móvil y que nunca inicie sonido por sí solo."
+  },
+  "examples": [
+    {
+      "title": "Melonking",
+      "url": "https://melonking.net/",
+      "type": "site",
+      "note": {
+        "en": "Personal site. The entrance shows 3D shapes, a tiled border, a moving title and an ENTER link. It asks visitors to allow autoplaying audio, so expect sound and constant motion.",
+        "es": "Sitio personal. La entrada muestra formas 3D, un borde en mosaico, un título en movimiento y un enlace ENTER. Pide permitir el audio automático, así que habrá sonido y movimiento constante."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "dreamcult",
+      "url": "https://dreamcult.xyz/",
+      "type": "site",
+      "note": {
+        "en": "Personal site built as a dense collage: columns, a pink tree, cut-out figures, fake pop-ups and a central menu. Some collage images are dark or eerie.",
+        "es": "Sitio personal montado como collage denso: columnas, un árbol rosa, figuras recortadas, ventanas emergentes falsas y un menú central. Algunas imágenes son oscuras o inquietantes."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "The Yesterweb",
+      "url": "https://yesterweb.org/",
+      "type": "site",
+      "note": {
+        "en": "Site of a community that closed most of its spaces in 2023. Purple and black, with a manifesto, a webring and small badges. More text than collage.",
+        "es": "Sitio de una comunidad que cerró la mayoría de sus espacios en 2023. Morado y negro, con manifiesto, webring e insignias pequeñas. Más texto que collage."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "web-1-0-geocities",
+    "collage",
+    "maximalism-web",
+    "anti-design",
+    "pixel-art-ui"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Founders (IndieWeb)",
+      "url": "https://indieweb.org/founders",
+      "type": "docs",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "About Neocities",
+      "url": "https://neocities.org/about",
+      "type": "other",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "The Yesterweb - Reclaiming the Internet",
+      "url": "https://yesterweb.org/",
+      "type": "other",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Why are we all so obsessed with early web nostalgia? (Günseli Yalcinkaya, Dazed, 2022-02-28)",
+      "url": "https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

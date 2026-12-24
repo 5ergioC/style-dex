@@ -1,0 +1,215 @@
+{
+  "slug": "weirdcore",
+  "name": {
+    "en": "Weirdcore",
+    "es": "Weirdcore"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "surreal",
+    "liminal",
+    "lo-fi",
+    "unsettling",
+    "internet-aesthetic",
+    "amateur-photo"
+  ],
+  "moods": [
+    "dreamy",
+    "nostalgic",
+    "raw"
+  ],
+  "summary": {
+    "en": "Low-quality pictures of ordinary, empty places, edited crudely and marked with unsettling text. It aims to feel familiar and wrong at once. Dreamcore is a sister style, closer to dreams, and not another name for it.",
+    "es": "Imágenes de baja calidad de lugares corrientes y vacíos, editadas de forma tosca y con textos inquietantes. Busca que algo resulte familiar y equivocado a la vez. Dreamcore es un estilo hermano, más cercano al sueño, y no otro nombre del mismo."
+  },
+  "traits": {
+    "en": [
+      "Amateur or low-resolution photos of empty places",
+      "Crude cut-outs, often eyes or wings",
+      "Short unsettling lines addressed to the visitor",
+      "Default fonts or clumsy 3D lettering",
+      "Misaligned parts and dated interfaces"
+    ],
+    "es": [
+      "Fotos de aficionado o de baja resolución de lugares vacíos",
+      "Recortes toscos, a menudo ojos o alas",
+      "Frases cortas e inquietantes dirigidas a quien visita",
+      "Fuentes por defecto o letras 3D torpes",
+      "Piezas desalineadas e interfaces anticuadas"
+    ]
+  },
+  "origin": {
+    "era": "Internet art trend, documented by 2021",
+    "place": "Online",
+    "notes": {
+      "en": "Ian Dean (Creative Bloq, 2025) describes an 'intentional wrongness': misaligned elements, dated interfaces and surreal phrases over abandoned places, and says the look has been around 'for years'. Nylon (2021) places dreamcore near weirdcore and calls it a sister in its title. No source opened here gives a start year.",
+      "es": "Ian Dean (Creative Bloq, 2025) habla de un 'error intencionado': piezas desalineadas, interfaces anticuadas y frases surrealistas sobre lugares abandonados, y dice que el estilo lleva 'años' en circulación. Nylon (2021) sitúa el dreamcore cerca del weirdcore y en su título lo llama hermano. Ninguna fuente abierta aquí da un año de inicio."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Horror or mystery games and web stories",
+      "Music and video with an uneasy tone",
+      "Small art experiences to explore"
+    ],
+    "es": [
+      "Juegos y relatos web de terror o misterio",
+      "Música y vídeo de tono inquietante",
+      "Pequeñas experiencias artísticas para explorar"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Sites for children or people in distress",
+      "Anything that must feel safe or trustworthy",
+      "Clear navigation and calls to action"
+    ],
+    "es": [
+      "Sitios para la infancia o para personas en crisis",
+      "Todo lo que deba transmitir seguridad o confianza",
+      "Navegación y llamadas a la acción claras"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Washed photo colors: overcast gray, dull grass green, flash white. One wrong note, such as candy pink, for the text.",
+      "es": "Colores de foto lavados: gris nublado, verde hierba apagado, blanco de flash. Una nota fuera de lugar, como rosa caramelo, para el texto."
+    },
+    "swatches": [
+      "#c9ccd1",
+      "#7b8a5a",
+      "#2b2d33",
+      "#ff5fc4"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Default system fonts, stretched or set in crude 3D. Short lines only.",
+      "es": "Fuentes del sistema por defecto, estiradas o en 3D tosco. Solo frases cortas."
+    }
+  },
+  "motion": {
+    "en": "Almost still. A slow drift or a small loop is more unsettling than sudden scares. No flashing or loud surprises.",
+    "es": "Casi quieto. Una deriva lenta o un bucle pequeño inquieta más que los sustos. Sin destellos ni sorpresas ruidosas."
+  },
+  "tokens": {
+    "--weird-sky": "#c9ccd1",
+    "--weird-grass": "#7b8a5a",
+    "--weird-ink": "#2b2d33",
+    "--weird-pink": "#ff5fc4",
+    "--weird-font": "Arial, Helvetica, sans-serif"
+  },
+  "css_hints": [
+    ".photo { image-rendering: pixelated; filter: saturate(0.7) contrast(1.15) brightness(1.05); } on an image exported at about 320px wide",
+    ".word3d { color: var(--weird-pink); text-shadow: 1px 1px #a3307c, 2px 2px #a3307c, 3px 3px #a3307c; transform: perspective(300px) rotateY(-12deg); }",
+    "Place text slightly off center on purpose",
+    "Give scene images alt text that describes the place"
+  ],
+  "checklist": {
+    "en": [
+      "The place in the picture is ordinary and empty",
+      "Text is short and still readable",
+      "No jump scares, strobing or sudden sound",
+      "A plain link leads out of the experience"
+    ],
+    "es": [
+      "El lugar de la imagen es corriente y está vacío",
+      "El texto es corto y se puede leer",
+      "Sin sustos, estrobo ni sonido repentino",
+      "Un enlace sencillo permite salir de la experiencia"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "A single compressed photo and a few lines of CSS are enough. Use your own photos.",
+      "es": "Bastan una foto comprimida y unas líneas de CSS. Usa tus propias fotos."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Light pages. The content can upset some visitors, and text over photos often fails contrast.",
+      "es": "Páginas ligeras. El contenido puede alterar a algunas personas, y el texto sobre fotos suele fallar en contraste."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as weirdcore: a full-screen, low-resolution amateur photo of an ordinary empty place under an overcast sky, one crude cut-out such as a winged eye, and a short unsettling line in clumsy pink 3D letters, slightly off center. Use default system fonts and almost no movement. No people, gore, jump scares, flashing or sudden sound, and add a plain, readable link to leave.",
+    "es": "Rediseña esta página como weirdcore: una foto de aficionado en baja resolución y a pantalla completa de un lugar corriente y vacío bajo un cielo nublado, un recorte tosco, como un ojo con alas, y una frase corta e inquietante en letras 3D rosas y torpes, un poco descentrada. Usa fuentes del sistema por defecto y casi nada de movimiento. Sin personas, sangre, sustos, destellos ni sonido repentino, y añade un enlace sencillo y legible para salir."
+  },
+  "examples": [
+    {
+      "title": "ikhaos",
+      "url": "https://ikhaos.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Tagged weirdcore by its author on Neocities. A poor-quality photo of a cloudy sky, a pixel eye with wings and crude pink 3D text: 'i think im trapped here'. Has an embedded SoundCloud player. The eye leads to a page of staring eyes over high-contrast glitch stripes, which may flicker.",
+        "es": "Etiquetado como weirdcore por su autor en Neocities. Foto de mala calidad de un cielo nublado, un ojo de píxel con alas y texto 3D rosa tosco: 'i think im trapped here'. Lleva un reproductor de SoundCloud incrustado. El ojo lleva a una página de ojos que miran sobre franjas de glitch muy contrastadas, que pueden parpadear."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Normal Places & Houses",
+      "url": "https://normalplaceshouses.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Tagged weirdcore by its author. A fake estate agent selling empty houses, one of them sunk in the sea, under the line 'this place feels familiar'. The page ends in a public chat, so those messages are not written by the site.",
+        "es": "Etiquetado como weirdcore por su autor. Una inmobiliaria falsa que vende casas vacías, una de ellas hundida en el mar, bajo la frase 'this place feels familiar'. La página termina en un chat público, así que esos mensajes no son del sitio."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "You Are Dreaming",
+      "url": "https://you-are-dreaming-mate.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Closer to dreamcore, though its author uses both tags: an illustrated empty school corridor with flowers on the floor. We only saw the first screen.",
+        "es": "Más cerca del dreamcore, aunque su autor usa las dos etiquetas: un pasillo de colegio vacío, ilustrado, con flores en el suelo. Solo vimos la primera pantalla."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "anti-design",
+    "collage",
+    "glitch-effect",
+    "web-1-0-geocities",
+    "indie-web-revival"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "The Weirdcore art trend is the most unsettling thing to happen to nostalgia (Ian Dean, Creative Bloq, 2025-07-29)",
+      "url": "https://www.creativebloq.com/art/digital-art/the-weirdcore-art-trend-is-the-most-unsettling-thing-to-happen-to-nostalgia",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Dreamcore, Sister To Weirdcore, Is The Internet Aesthetic Packed With Uneasiness (Jack Riewe, Nylon, 2021-11-10)",
+      "url": "https://www.nylon.com/fashion/dreamcore-aesthetic-weirdcore",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "About dreamcore; used here for its relation to weirdcore.",
+        "es": "Sobre dreamcore; se usa aquí por su relación con weirdcore."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

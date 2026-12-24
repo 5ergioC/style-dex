@@ -1,0 +1,204 @@
+{
+  "slug": "seapunk",
+  "name": {
+    "en": "Seapunk",
+    "es": "Seapunk"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "ocean",
+    "dolphins",
+    "turquoise",
+    "tumblr",
+    "2010s",
+    "internet-aesthetic",
+    "3d",
+    "music"
+  ],
+  "moods": [
+    "playful",
+    "dreamy",
+    "energetic",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "A sea-themed internet style that started as a joke on Twitter in 2011: turquoise water, dolphins and mermaids, early 3D objects and hot magenta. It became a small music and fashion scene on Tumblr and in clubs.",
+    "es": "Un estilo de internet con tema marino que empezó como broma en Twitter en 2011: agua turquesa, delfines y sirenas, objetos 3D antiguos y magenta intenso. Se convirtió en una pequeña escena de música y moda en Tumblr y en clubes."
+  },
+  "traits": {
+    "en": [
+      "Turquoise or pool-water texture as the background",
+      "Dolphins, seahorses, mermaids and shells",
+      "Early 3D objects and fractals",
+      "Hot magenta against aqua",
+      "Slogans with hashtags and symbols"
+    ],
+    "es": [
+      "Textura de agua turquesa o de piscina como fondo",
+      "Delfines, caballitos de mar, sirenas y conchas",
+      "Objetos 3D antiguos y fractales",
+      "Magenta intenso contra aguamarina",
+      "Lemas con hashtags y símbolos"
+    ]
+  },
+  "origin": {
+    "era": "2011",
+    "place": "Twitter and Tumblr",
+    "year_start": 2011,
+    "notes": {
+      "en": "In VICE (2012), @LILINTERNET and @LILGOVERNMENT, who took part in the start, say it began in June 2011 with a tweet about a dream of a 'seapunk' leather jacket with barnacles for studs. The New York Times covered it in March 2012. The two were in dispute with others in the scene, so theirs is one side of the story. It differs from vaporwave by its marine theme: vaporwave leans on busts, pink and violet, and consumer culture.",
+      "es": "En VICE (2012), @LILINTERNET y @LILGOVERNMENT, que participaron en el origen, cuentan que empezó en junio de 2011 con un tuit sobre un sueño: una chaqueta de cuero 'seapunk' con percebes en lugar de tachuelas. The New York Times lo trató en marzo de 2012. Estaban en disputa con otras personas de la escena, así que es una versión de la historia. Se distingue del vaporwave por el tema marino: el vaporwave usa bustos, rosa y violeta, y cultura de consumo."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music releases, parties and club nights",
+      "Swimwear, beauty and summer campaigns with humor",
+      "Fan pages about early-2010s internet culture"
+    ],
+    "es": [
+      "Lanzamientos musicales, fiestas y noches de club",
+      "Campañas de baño, belleza o verano con humor",
+      "Páginas de fans sobre la cultura de internet de principios de los 2010"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Serious ocean science or conservation",
+      "Reading over moving water",
+      "Brands that need a timeless look"
+    ],
+    "es": [
+      "Ciencia o conservación marina en tono serio",
+      "Lectura sobre agua en movimiento",
+      "Marcas que necesitan un aspecto atemporal"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Turquoise and aqua everywhere, with hot magenta as the shock. White panels keep text readable.",
+      "es": "Turquesa y aguamarina por todas partes, con magenta intenso como contraste. Los paneles blancos mantienen legible el texto."
+    },
+    "swatches": [
+      "#19b5c9",
+      "#7fe9e4",
+      "#ff00b4",
+      "#0b4f6c",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Italic system sans or wide techno capitals for slogans, with symbols in place of letters now and then. Plain sans for text.",
+      "es": "Sans del sistema en cursiva o mayúsculas tecno anchas para los lemas, con algún símbolo en lugar de letra. Sans sencilla para el texto."
+    }
+  },
+  "motion": {
+    "en": "Slow water ripples and a spinning 3D dolphin or shell. Freeze both under prefers-reduced-motion.",
+    "es": "Ondas de agua lentas y un delfín o una concha en 3D que gira. Congela ambos con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--sea-aqua": "#19b5c9",
+    "--sea-foam": "#7fe9e4",
+    "--sea-magenta": "#ff00b4",
+    "--sea-deep": "#0b4f6c",
+    "--sea-panel": "#ffffff"
+  },
+  "css_hints": [
+    "Water: two layered radial-gradient patterns in white at low opacity over var(--sea-aqua), or an SVG feTurbulence filter",
+    ".slogan { font-style: italic; text-transform: uppercase; color: var(--sea-deep); background: var(--sea-foam); border: 4px solid var(--sea-magenta); }",
+    ".panel { background: var(--sea-panel); color: var(--sea-deep); }",
+    "White on turquoise and magenta on aqua both fail contrast: use the deep blue for text"
+  ],
+  "checklist": {
+    "en": [
+      "Water is the main background",
+      "Text sits on a solid panel",
+      "At least one sea animal or shell appears",
+      "Magenta is an accent, not the ground"
+    ],
+    "es": [
+      "El agua es el fondo principal",
+      "El texto va sobre un panel sólido",
+      "Aparece al menos un animal marino o una concha",
+      "El magenta es acento, no fondo"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS covers the base. For 3D dolphins and shells use original or openly licensed models.",
+      "es": "CSS cubre la base. Para delfines y conchas en 3D usa modelos originales o con licencia abierta."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Water textures and magenta on aqua are hard to read over; solid panels solve most of it.",
+      "es": "Cuesta leer sobre texturas de agua y magenta sobre aguamarina; los paneles sólidos resuelven casi todo."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as seapunk: a turquoise pool-water background, a hashtag slogan in large italic capitals, deep blue on aqua with a magenta frame, an original early-3D dolphin and shells, a small fractal image and white panels with deep blue text. Keep the tone playful and a little ironic. Do not use marble busts, sunsets or grids, which belong to vaporwave. Freeze the water under prefers-reduced-motion.",
+    "es": "Rediseña esta página como seapunk: fondo de agua de piscina turquesa, un lema con hashtag en mayúsculas cursivas grandes, azul profundo sobre aguamarina con marco magenta, un delfín y unas conchas originales de 3D antiguo, una imagen fractal pequeña y paneles blancos con texto azul profundo. Mantén un tono juguetón y algo irónico. No uses bustos de mármol, atardeceres ni cuadrículas, que son del vaporwave. Congela el agua con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "$e▲pünk 4 LYF (s34punk)",
+      "url": "https://s34punk.tumblr.com/",
+      "type": "site",
+      "note": {
+        "en": "Tumblr blog and the clear example: turquoise water, '#SEAPUNK IS A WAY OF LIFE', magenta controls and a fractal avatar. Inactive: the posts seen are 12 to 14 years old. Tumblr adds its own ads.",
+        "es": "Blog de Tumblr y el ejemplo claro: agua turquesa, '#SEAPUNK IS A WAY OF LIFE', controles magenta y un avatar fractal. Inactivo: las entradas vistas tienen entre 12 y 14 años. Tumblr añade sus propios anuncios."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Medicine_Bottle",
+      "url": "https://medicinebottle.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Weak example. Its author tags it seapunk on Neocities, and the front page has pool water, a dolphin globe and gold seahorses, but about half of it is old-web collage: paper, cork and rainbow lettering. The inner pages seen are not aquatic.",
+        "es": "Ejemplo flojo. Su autor lo etiqueta como seapunk en Neocities, y la portada tiene agua de piscina, una bola con delfín y caballitos de mar dorados, pero cerca de la mitad es collage de web antigua: papel, corcho y letras arcoíris. Las páginas interiores vistas no son acuáticas."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "vaporwave",
+    "y2k",
+    "web-1-0-geocities",
+    "collage"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Seapunk Washes Up (@LILINTERNET and @LILGOVERNMENT, VICE, 2012-03-08)",
+      "url": "https://www.vice.com/en/article/seapunk-washes-up/",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "NYTimes Profiles Seapunk (Corban Goble, Stereogum, 2012-03-05)",
+      "url": "https://stereogum.com/967881/nytimes-profiles-seapunk/news",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}
