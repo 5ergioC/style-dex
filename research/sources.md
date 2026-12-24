@@ -1020,3 +1020,100 @@ URLs cited in the batch-3 entries and in the example fixes of 2026-11-06 that ar
 | aurora-ui | source | UI/UX Pro Max Skill, styles dataset | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill |  |
 | aurora-ui | source | Mesh Gradient / Aurora UI (daisyUI design trends) | https://trends.daisyui.com/trend/mesh-gradient-aurora-ui/ | 2026-11-04 |
 | aurora-ui | source | Vanta.js, animated 3D backgrounds | https://www.vantajs.com/ | 2026-11-06 |
+
+## Alternative styles batch (2026-12-24)
+
+Sources and sites added to the census. What was seen on each site, and every search, is in `batch-alt.md`.
+
+| Style | Kind | Title | URL | Accessed |
+|---|---|---|---|---|
+| acid-graphics | source | Acidgrafix (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/acidgrafix | 2026-12-24 |
+| acid-graphics | source | Acid Graphics Are the New Psychedelia (Emily Gosling, Eye on Design, 2019-09-05) | https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/ | 2026-12-24 |
+| acid-graphics | source | CTRL+Print Vol. 2 / Vaporwave, Acidgrafix & Cybersigilism (Farhana, Mixmag Asia, 2026-06-05) | https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism | 2026-12-24 |
+| acid-graphics | example | example URL | https://www.fold.london/ | 2026-12-24 |
+| acid-graphics | example | example URL | https://blnklctrncs.neocities.org/ | 2026-12-24 |
+| breakcore | source | Demystifying the Internet's Breakcore Revival (James Gui, Bandcamp Daily, 2022-04-20) | https://daily.bandcamp.com/lists/breakcore-revival-list | 2026-12-24 |
+| breakcore | source | Are you lainpilled? How Serial Experiments Lain took over the memescape (Günseli Yalcinkaya, Dazed, 2022-11-24) | https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok | 2026-12-24 |
+| breakcore | example | example URL | https://a-heretics-wired.neocities.org/ | 2026-12-24 |
+| breakcore | example | example URL | https://fauux.neocities.org/ | 2026-12-24 |
+| breakcore | example | example URL | https://intothewired.neocities.org/ | 2026-12-24 |
+| breakcore | example | example URL | https://wiredcollective.neocities.org/ | 2026-12-24 |
+| corporate-memphis | source | Corporate Memphis (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/corporate-memphis | 2026-12-24 |
+| cyberdelia | source | Cyberdelia (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/cyberdelia | 2026-12-24 |
+| cyberdelia | example | example URL | https://timwatersart.com/ | 2026-12-24 |
+| cybersigilism | source | CTRL+Print Vol. 2 / Vaporwave, Acidgrafix & Cybersigilism (Farhana, Mixmag Asia, 2026-06-05) | https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism | 2026-12-24 |
+| demoscene | source | The demoscene accepted to the national inventory of living heritage (Aalto University) | https://www.aalto.fi/en/news/the-demoscene-accepted-to-the-national-inventory-of-living-heritage | 2026-12-24 |
+| demoscene | source | Core Facts & F.A.Q. (Demoscene, The Art of Coding) | https://demoscene-the-art-of-coding.net/core-facts-f-a-q/ | 2026-12-24 |
+| demoscene | example | example URL | https://www.pouet.net/ | 2026-12-24 |
+| dreamcore | source | Dreamcore, Sister To Weirdcore, Is The Internet Aesthetic Packed With Uneasiness (Jack Riewe, Nylon, 2021-11-10) | https://www.nylon.com/fashion/dreamcore-aesthetic-weirdcore | 2026-12-24 |
+| early-cyber | source | Early Cyber (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/early-cyber | 2026-12-24 |
+| factory-pomo | source | Factory Pomo (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/factory-pomo | 2026-12-24 |
+| four-colors | source | Four Colors (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/four-colors | 2026-12-24 |
+| gen-x-soft-club | source | Gen X Soft Club (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/gen-x-soft-club | 2026-12-24 |
+| gen-x-soft-club | source | What is the 'Gen X Soft Club' aesthetic, and is Gen Z reviving the look? (Neia Balao, In The Know by Yahoo, 2023-10-19) | https://news.yahoo.com/gen-x-soft-club-aesthetic-191043325.html | 2026-12-24 |
+| global-village-coffeehouse | source | Global Village Coffeehouse (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/global-village-coffeehouse | 2026-12-24 |
+| global-village-coffeehouse | example | example URL | https://pomoarts.com/ | 2026-12-24 |
+| global-village-coffeehouse | example | example URL | https://waybackwhencoffeehouse.neocities.org/ | 2026-12-24 |
+| grunge-web | source | Grunge Style In Web Design (Smashing Magazine, 2008-01-29) | https://www.smashingmagazine.com/2008/01/grunge-style-in-modern-web-design/ | 2026-12-24 |
+| hipness-purgatory | source | Hipness Purgatory (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/hipness-purgatory | 2026-12-24 |
+| indie-sleaze | source | Indie Sleaze (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/indie-sleaze | 2026-12-24 |
+| indie-web-revival | source | Why are we all so obsessed with early web nostalgia? (Günseli Yalcinkaya, Dazed) | https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia | 2026-12-24 |
+| indie-web-revival | example | example URL | https://melonking.net/ | 2026-12-24 |
+| indie-web-revival | example | example URL | https://dreamcult.xyz/ | 2026-12-24 |
+| indie-web-revival | example | example URL | https://yesterweb.org/ | 2026-12-24 |
+| liminal-space | source | How Liminalism Became the Defining Aesthetic of Our Time (Ed Simon, Hyperallergic) | https://hyperallergic.com/how-liminalism-became-the-defining-aesthetic-of-our-time/ | 2026-12-24 |
+| liminal-space | example | example URL | https://the-liminality-gallery.neocities.org/ | 2026-12-24 |
+| liminal-space | example | example URL | https://zooliminology.net/ | 2026-12-24 |
+| metalheart | source | Metalheart (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/metalheart | 2026-12-24 |
+| metalheart | source | Metal Heart, Andreas Lindholm (Hachette UK, 2001-11-05) | https://www.hachette.co.uk/titles/andreas-lindholm/metal-heart/9781856692526/ | 2026-12-24 |
+| metalheart | example | example URL | https://www.depthcore.com/archive/ | 2026-12-24 |
+| metalheart | example | example URL | https://v4prophecy.2advanced.com/ | 2026-12-24 |
+| metalheart | example | example URL | https://v3.2advanced.com/v3expansionsreboot/ | 2026-12-24 |
+| neo-gothic | source | Heralding the ancient and otherworldly charm of Future Medieval graphics (Elizabeth Goodspeed, It's Nice That, 2024-08-15) | https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824 | 2026-12-24 |
+| neo-gothic | example | example URL | https://teenage.engineering/products/ep-1320 | 2026-12-24 |
+| neo-gothic | example | example URL | https://corvusobscurus.com/ | 2026-12-24 |
+| neo-gothic | example | example URL | https://www.chromehearts.com/ | 2026-12-24 |
+| net-art | source | Internet Art (Tate) | https://www.tate.org.uk/art/art-terms/i/internet-art | 2026-12-24 |
+| net-art | source | JODI (Digital Canon) | https://www.digitalcanon.nl/artworks/jodi-joan-heemskerk-dirk-paesmans/ | 2026-12-24 |
+| net-art | example | example URL | https://wwwwwwwww.jodi.org/ | 2026-12-24 |
+| net-art | example | example URL | http://www.teleportacia.org/war/ | 2026-12-24 |
+| net-art | example | example URL | https://www.superbad.com/ | 2026-12-24 |
+| pc-98 | source | The strange world of Japan's PC-98 computer (Biz, Strange Comforts, 2021-11-25) | https://strangecomforts.com/the-strange-world-of-japans-pc-98-computer/ | 2026-12-24 |
+| pc-98 | source | VA-11 HALL-A Designer On How Japanese Cyberpunk Influenced The Game (Siliconera) | https://www.siliconera.com/va-11-hall-designer-japanese-cyberpunk-influenced-game/ | 2026-12-24 |
+| pc-98 | source | The Strange World Of Japan's PC-98 Computer Ecosystem (Maya Posch, Hackaday, 2023-12-26) | https://hackaday.com/2023/12/26/the-strange-world-of-japans-pc-98-computer-ecosystem/ | 2026-12-24 |
+| pc-98 | example | example URL | https://waifubartending.com/ | 2026-12-24 |
+| pc-98 | example | example URL | https://jessceelee.neocities.org/ | 2026-12-24 |
+| pc-98 | example | example URL | https://karasevuy.neocities.org/ | 2026-12-24 |
+| punk-zine | source | Too Fast to Live, Too Young to Die: How Punk is Still Impacting Graphic Design (Eye on Design, 2019-04-09) | https://eyeondesign.aiga.org/too-fast-to-live-too-young-to-die-how-punk-is-still-impacting-graphic-design/ | 2026-12-24 |
+| punk-zine | source | The Art of Punk and the Punk Aesthetic (Rick Poynor, Design Observer, 2016-06-09) | https://designobserver.com/the-art-of-punk-and-the-punk-aesthetic/ | 2026-12-24 |
+| punk-zine | example | example URL | https://pega-um.neocities.org/ | 2026-12-24 |
+| punk-zine | example | example URL | https://distorama.neocities.org/ | 2026-12-24 |
+| scene-myspace | source | MySpace's Scene Culture Isn't Gone, It's Just on TikTok Now (Bettina Makalintal, VICE, 2020-02-20) | https://www.vice.com/en/article/myspace-scene-kid-culture-isnt-gone-its-just-on-tiktok-now/ | 2026-12-24 |
+| scene-myspace | example | example URL | https://scenegirl.online/ | 2026-12-24 |
+| seapunk | source | Seapunk Washes Up (@LILINTERNET and @LILGOVERNMENT, VICE, 2012-03-08) | https://www.vice.com/en/article/seapunk-washes-up/ | 2026-12-24 |
+| seapunk | source | NYTimes Profiles Seapunk (Corban Goble, Stereogum, 2012-03-05) | https://stereogum.com/967881/nytimes-profiles-seapunk/news | 2026-12-24 |
+| seapunk | example | example URL | https://s34punk.tumblr.com/ | 2026-12-24 |
+| seapunk | example | example URL | https://medicinebottle.neocities.org/ | 2026-12-24 |
+| silicon-dreams | source | Silicon Dreams (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/silicon-dreams | 2026-12-24 |
+| silicon-dreams | example | example URL | https://spacelix-opera.neocities.org/ | 2026-12-24 |
+| superflat | source | Superflat Movement Overview (The Art Story) | https://www.theartstory.org/movement/superflat/ | 2026-12-24 |
+| superflat | source | Superflat Pop (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/superflat-pop | 2026-12-24 |
+| terminal-crt-ui | source | Aesthetics in the AI era: Visual + web design trends for 2026 (Ioana Adriana Teleanu, Medium, 2025-11-20) | https://medium.com/design-bootcamp/aesthetics-in-the-ai-era-visual-web-design-trends-for-2026-5a0f75a10e98 | 2026-12-24 |
+| terminal-crt-ui | source | The Monospace Web (Oskar Wickström) | https://owickstrom.github.io/the-monospace-web | 2026-12-24 |
+| terminal-crt-ui | example | example URL | https://www.terminal.shop/ | 2026-12-24 |
+| terminal-crt-ui | example | example URL | https://opencode.ai/ | 2026-12-24 |
+| ultramodern-revival | source | Ultramodern Revival (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/ultramodern-revival | 2026-12-24 |
+| utopian-scholastic | source | Utopian Scholastic (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/utopian-scholastic | 2026-12-24 |
+| vectorheart | source | Vectorheart (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/vectorheart | 2026-12-24 |
+| wacky-pomo | source | Wacky Pomo (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/wacky-pomo | 2026-12-24 |
+| weirdcore | source | The Weirdcore art trend is the most unsettling thing to happen to nostalgia (Ian Dean, Creative Bloq, 2025-07-29) | https://www.creativebloq.com/art/digital-art/the-weirdcore-art-trend-is-the-most-unsettling-thing-to-happen-to-nostalgia | 2026-12-24 |
+| weirdcore | source | Dreamcore, Sister To Weirdcore (Jack Riewe, Nylon, 2021-11-10) | https://www.nylon.com/fashion/dreamcore-aesthetic-weirdcore | 2026-12-24 |
+| weirdcore | example | example URL | https://ikhaos.neocities.org/ | 2026-12-24 |
+| weirdcore | example | example URL | https://normalplaceshouses.neocities.org/ | 2026-12-24 |
+| weirdcore | example | example URL | https://you-are-dreaming-mate.neocities.org/ | 2026-12-24 |
+| whimsigothic | source | Whimsigothic (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/whimsigothic | 2026-12-24 |
+| whimsigothic | source | The Whimsigothic Aesthetic Takes Fashion Inspiration From Witches & Stevie Nicks (Nylon, 2022-06-23) | https://www.nylon.com/fashion/whimsigothic-aesthetic-clothing-fashion | 2026-12-24 |
+| whimsigothic | example | example URL | https://pomoarts.com/ | 2026-12-24 |
+| yume-kawaii | source | Yume Kawaii (Kore Kawaii shop guide) | https://korekawaii.com/pages/yume-kawaii | 2026-12-24 |
+| yume-kawaii | example | example URL | https://yumekawa-central.neocities.org/ | 2026-12-24 |
+| zen-x | source | Zen-X (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/zen-x | 2026-12-24 |

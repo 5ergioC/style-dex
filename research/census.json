@@ -1,5 +1,54 @@
 [
   {
+    "slug": "acid-graphics",
+    "name": {
+      "en": "Acid graphics",
+      "es": "Acid graphics"
+    },
+    "aliases": {
+      "en": [
+        "Acidgrafix",
+        "Neu-Grunge"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "mid-2010s to present (CARI)",
+      "year_start": null
+    },
+    "summary_en": "A dark, ironic return to rave and psychedelic graphics: liquid chrome, warped lettering, acid colors and crowded compositions.",
+    "sources": [
+      {
+        "title": "Acidgrafix (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/acidgrafix",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Acid Graphics Are the New Psychedelia (Emily Gosling, Eye on Design, 2019-09-05)",
+        "url": "https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "CTRL+Print Vol. 2 / Vaporwave, Acidgrafix & Cybersigilism (Farhana, Mixmag Asia, 2026-06-05)",
+        "url": "https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://www.fold.london/",
+      "https://blnklctrncs.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes both bars after the final search round. fold.london (London club) shows sharp chrome lettering, iridescent metal and acid green liquid shapes; blnklctrncs (record label) shows neo-tribal chrome ornaments in black and white. Neither names the style itself; the reading is ours. Partial: undrv.neocities.org, callioperave.neocities.org, dekmantelfestival.com. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "anti-design",
     "name": {
       "en": "Anti-design",
@@ -450,6 +499,48 @@
     "confidence": "medium",
     "in_seed": true,
     "notes": "Merged from interface-eras and layout-patterns notes. Interface-eras: freeCodeCamp: the name refers to Japanese bento boxes, Apple uses the pattern in product promo videos, and CSS Grid helped it spread. WebDesignerDepot (2023): 'the origin is disputed', with some crediting Apple and others pointing out that 'Microsoft's Metro UI was effectively Bento UI'. year_start 2022 is weak: a search snippet credited Apple's iPhone 14 page (2022), but I did not open that source. WDD 2023 says the style gained momentum 'in the last year or two'. Live examples opened today: apple.com/iphone uses 'card tile tile-rounded' gallery markup; stripe.com markup contains 'modular-solutions-bento-card' classes. bentogrids.com returned only a JS shell. The Spanish name is unsourced. Layout-patterns: Seeded as bento-box-grid. It is both a layout pattern and an interface-era trend, so the main chat should decide whether kinds also takes visual-style. freeCodeCamp traces the concept to the Japanese bento box and says Apple uses the pattern in promotional videos and infographics. It does not claim Apple originated the pattern. Search snippets credit Apple keynotes, Microsoft Metro, or the iPhone 14 page in 2022, but I did not open those pages, so the origin and year_start are unverified. bentogrids.com was confirmed by HTTP 200 and title only (WebFetch returned no body). bentogrid.netlify.app is the freeCodeCamp author's demo, checked by curl. es name unsourced. Merge: year_start set to null because both notes say the 2022 date (Apple's iPhone 14 page) comes only from an unopened search snippet; the interface-eras draft had 2022 marked weak. Origin dispute (WebDesignerDepot 2023): Apple vs Microsoft Metro. Round 2: Fireart's 'Bento Grid Paradox' and DesignRush trend 7 (Givingli) treat bento as continuing; no source uses 'Bento 2.0'. es name sourced: Banani ES uses 'Bento Grid' in the title and 'cuadrícula bento' in the text."
+  },
+  {
+    "slug": "breakcore",
+    "name": {
+      "en": "Breakcore (provisional; proposed name: Lainpilled)",
+      "es": "Breakcore (provisional)"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "early 2020s internet revival; Serial Experiments Lain is from 1998",
+      "year_start": null
+    },
+    "summary_en": "Dark, noisy pages built from Serial Experiments Lain and other anime imagery: scanlines, RGB split, overlapping retro windows and tiny or boot-screen text.",
+    "sources": [
+      {
+        "title": "Demystifying the Internet's Breakcore Revival (James Gui, Bandcamp Daily, 2022-04-20)",
+        "url": "https://daily.bandcamp.com/lists/breakcore-revival-list",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Are you lainpilled? How Serial Experiments Lain took over the memescape (Günseli Yalcinkaya, Dazed, 2022-11-24)",
+        "url": "https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://a-heretics-wired.neocities.org/",
+      "https://fauux.neocities.org/",
+      "https://intothewired.neocities.org/",
+      "https://wiredcollective.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Name undecided. Breakcore is a music genre, and no source found names this look as a web style. 'Lainpilled' is sourced from Dazed, but for videos and memes; using it for websites would be our decision. The era is an inference from the two 2022 articles. Not cybercore (blue and chrome Y2K) and not glitch-effect (effect only). See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "broken-grid-layout",
@@ -927,6 +1018,37 @@
     "notes": "No production web example verified. Tate: 'founded by Vladimir Tatlin and Alexander Rodchenko in Russia around 1915', with the 1923 manifesto published in Lef. RAE: 'Movimiento artístico de vanguardia, surgido en Rusia tras la Primera Guerra Mundial'. The only live example I could verify visually is the daisyUI demo (red and black, bold condensed capitals). The Awwwards SOTD sites (wtower.ru, 24 Oct 2019, and borisignatovich.com, 1 Nov 2015) are ABOUT constructivism. wtower.ru loaded unstyled in my check and borisignatovich.com showed a near-blank white page, so neither is listed as an example. 'Russian Constructivism' is the name practitioners usually use, so it is recorded as an alias. Round 2 verdict weak: wtower.ru (Awwwards SOTD 24 Oct 2019, by JetStyle) rendered almost unstyled on 2026-11-04 and is about constructivist architecture. The daisyUI URL in example_urls is a catalog demo, not production. es name sourced: RAE, Cultura Genial."
   },
   {
+    "slug": "corporate-memphis",
+    "name": {
+      "en": "Corporate Memphis",
+      "es": "Corporate Memphis"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "mid-2010s to present (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Generic friendly corporate graphics with pastel colors and geometric sans type.",
+    "sources": [
+      {
+        "title": "Corporate Memphis (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/corporate-memphis",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "custom-cursor",
     "name": {
       "en": "Custom cursor",
@@ -979,6 +1101,39 @@
     "notes": "AnimatedCustomCursor ('interactive custom cursor animations using SVG filters') was created 2020-03-24, MIT; GooeyCursor 2023-06-07, MIT; CrosshairDistortion 2021-05-26; fuzionix/curzr ('custom cursor and interactive effect' library) 2022-05-12, with no license per the API. 2020 is only an evidence floor; replacing the cursor image with CSS `cursor: url()` is far older, but I opened no dated source for it. es name unsourced (draft)."
   },
   {
+    "slug": "cyberdelia",
+    "name": {
+      "en": "Cyberdelia",
+      "es": "Cyberdelia"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s to mid-1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "The psychedelic side of early cyberculture: kaleidoscopic palettes, acid colors, fractals and expressive early 3D type.",
+    "sources": [
+      {
+        "title": "Cyberdelia (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/cyberdelia",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://timwatersart.com/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "GAP: one clear site, a second is needed; the final search round did not find it. timwatersart.com (1990s fractal poster artist) is clear. ektoplazm.com (psytrance portal) is the closest second; hyperreal.org is partial. psychedelic is the 1960s poster; acid-graphics is the ironic revival from the mid-2010s. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "cyberpunk-ui",
     "name": {
       "en": "Cyberpunk UI",
@@ -1022,6 +1177,39 @@
     "confidence": "medium",
     "in_seed": true,
     "notes": "augmented-ui: 'Cyberpunk-inspired web UI made easy'. arwes: 'Futuristic Sci-Fi UI Web Framework'. arwes.dev did not respond to my fetch, so I used the repo instead. I opened no article that defines or dates cyberpunk UI as a web style, so year_start is null. 'FUI' alias is unsourced. ES name unsourced. es name unsourced (draft)."
+  },
+  {
+    "slug": "cybersigilism",
+    "name": {
+      "en": "Cybersigilism",
+      "es": "Cybersigilism"
+    },
+    "aliases": {
+      "en": [
+        "cyber sigilism"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "2020s",
+      "year_start": null
+    },
+    "summary_en": "Thin, sharp, symmetrical line ornament with a digital or occult feel, known mainly from tattoo and fashion.",
+    "sources": [
+      {
+        "title": "CTRL+Print Vol. 2 / Vaporwave, Acidgrafix & Cybersigilism (Farhana, Mixmag Asia, 2026-06-05)",
+        "url": "https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry. Search found only tattoo and fashion coverage; the summary's visual description is unsourced. cicaduh.neocities.org and kyorenhitokui.neocities.org were viewed and do not show it. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "dada",
@@ -1191,6 +1379,45 @@
     "notes": "No production web example verified. Tate: founded in 1917 by Mondrian and Van Doesburg, originally as a magazine, published until 1931; 'De Stijl means style in Dutch'. Mondrian's term 'neo-plasticism' became the name of the style. RAE: neoplasticismo, 'fundada por el neerlandés Piet Mondrian hacia 1917'. The web evidence is weak. All of it is CSS recreations of Mondrian paintings (pen titles 'mondrianxcssgrids' and 'Mondrian animated with CSS Keyframes', plus a learning repo), and the Jotform article only covers 2017 Dribbble concept shots ('Mondrianism'). I found no live production site. The CodePen pens did not render in the browser pane (blank iframe), so only their titles and code excerpts are confirmed. It overlaps with Bauhaus in its primary colours and grid. Round 2 verdict weak: 'A Tribute to Piet Mondrian' (Awwwards Honorable Mention, 22 Jul 2026, https://www.awwwards.com/sites/a-tribute-to-piet-mondrian) at https://www.mondriantribute.com/ is a site about Mondrian in its first screens, not a De Stijl grid; CSS-Tricks rounds up CSS recreations of Mondrian paintings; Jen Simmons' CodePen 'Mondrian Art in CSS Grid' is a demo. All example_urls are CodePen or GitHub demos, not production sites. es name sourced: RAE 'neoplasticismo'; Cultura Genial uses 'De Stijl'."
   },
   {
+    "slug": "demoscene",
+    "name": {
+      "en": "Demoscene",
+      "es": "Demoscene"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "computer art subculture; in Finland's national inventory of living heritage",
+      "year_start": null
+    },
+    "summary_en": "The look of demos and cracktros: chrome or pixel logos, scrolling text and real-time effects.",
+    "sources": [
+      {
+        "title": "The demoscene accepted to the national inventory of living heritage (Aalto University)",
+        "url": "https://www.aalto.fi/en/news/the-demoscene-accepted-to-the-national-inventory-of-living-heritage",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Core Facts & F.A.Q. (Demoscene, The Art of Coding)",
+        "url": "https://demoscene-the-art-of-coding.net/core-facts-f-a-q/",
+        "type": "other",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://www.pouet.net/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. pouet.net is partial: a 3D logo over an ordinary forum. The sources document the culture, not a web look, so the visual summary is unsourced. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "dithering",
     "name": {
       "en": "Dithering",
@@ -1237,6 +1464,37 @@
     "notes": "dithering-shader: created 2025-05-10, MIT, 'Real-time ordered (Bayer) dithering post-processing effect for 3D scenes'. 2025 is a weak evidence floor for the web revival only; dithering itself is decades older, but I opened no source for that history. Halftone may deserve its own entry. 'Tramado' is a proposed Spanish term, unsourced. es name unsourced (draft)."
   },
   {
+    "slug": "dreamcore",
+    "name": {
+      "en": "Dreamcore",
+      "es": "Dreamcore"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "documented in 2021",
+      "year_start": null
+    },
+    "summary_en": "Surreal, dreamlike images related to weirdcore.",
+    "sources": [
+      {
+        "title": "Dreamcore, Sister To Weirdcore, Is The Internet Aesthetic Packed With Uneasiness (Jack Riewe, Nylon, 2021-11-10)",
+        "url": "https://www.nylon.com/fashion/dreamcore-aesthetic-weirdcore",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. Related to weirdcore, not an alias. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "duotone",
     "name": {
       "en": "Duotone",
@@ -1275,6 +1533,39 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "The post embeds a CodePen titled 'Duotone effect (Spotify Duotone) - Using CSS Blend Modes' and links an earlier SVG feColorMatrix post. I opened no print-history source for duotone, so origin is null. The 'c. 2015–2017' web-trend date is inference from the post date and is unverified. Screen-print has no separate entry (see Excluded); its web look is covered here and in risograph. Spanish names are drafts. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. es name unsourced (draft)."
+  },
+  {
+    "slug": "early-cyber",
+    "name": {
+      "en": "Early Cyber",
+      "es": "Early Cyber"
+    },
+    "aliases": {
+      "en": [
+        "Pacific Wave Early Cyber"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s to early 1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "First-wave desktop publishing graphics: harsh pixelated or thermographic images, warped fonts and rave flyer layouts.",
+    "sources": [
+      {
+        "title": "Early Cyber (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/early-cyber",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "editorial-layout",
@@ -1318,6 +1609,37 @@
     "confidence": "low",
     "in_seed": false,
     "notes": "The lab's experiments include 'Grace Hopper as a magazine cover', 'A Vignelli Layout' and 'Die Neue Typographie'. The lab never defines 'editorial layout' as a term; that reading is mine, based on the experiment titles. No source for the term itself was opened, so a practitioner article defining it is still needed. Overlaps with minimalism-swiss for the Swiss and Vignelli material. es 'diseño editorial' is common usage, but no Spanish source for it was opened (es name unsourced). es name unsourced (draft)."
+  },
+  {
+    "slug": "factory-pomo",
+    "name": {
+      "en": "Factory Pomo",
+      "es": "Factory Pomo"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s to early 1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Simple Memphis-like forms mixed with CAD drawing, Bauhaus, Constructivist and WPA references and industrial motifs.",
+    "sources": [
+      {
+        "title": "Factory Pomo (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/factory-pomo",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "flat-2-0",
@@ -1466,6 +1788,37 @@
     "notes": "Microsoft Learn: 'Acrylic is a type of Brush that creates a translucent texture' and 'The Fluent Design System helps you create modern, bold UI that incorporates light, depth, motion, material, and scale.' Mica is 'an opaque, dynamic material that incorporates theme and desktop wallpaper'. Mica Alt requires Windows 11 build 22000+. Wikipedia: developed in 2017, codename 'Project Neon', a revamp of Microsoft Design Language 2 ('Metro'); Acrylic has 'a slight noise effect', which overlaps with grain-noise-texture. Fluent 2 ships components for Web (React), iOS, Android and Windows. Overlap: Acrylic is Microsoft's form of the frosted-glass effect (NN/g glassmorphism article). Spanish name unsourced. es name unsourced (draft)."
   },
   {
+    "slug": "four-colors",
+    "name": {
+      "en": "Four Colors",
+      "es": "Four Colors"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "mid-2000s to present (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Technology and product design in electric lime, sky blue, hot pink and tangerine orange.",
+    "sources": [
+      {
+        "title": "Four Colors (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/four-colors",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "frutiger-aero",
     "name": {
       "en": "Frutiger Aero",
@@ -1551,6 +1904,43 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "Comeau calls it 'a term borrowed from the publishing world'. The only example is the tutorial page itself, which demonstrates the technique. A second live site is still needed. The brief's 'full-bleed hero / big type hero' is folded in here; no source for 'big type hero' as a named pattern was opened. es: 'a sangre' is the standard Spanish printing term for bleed, but I opened no Spanish source for it, so the es name is unsourced. es name unsourced (draft)."
+  },
+  {
+    "slug": "gen-x-soft-club",
+    "name": {
+      "en": "Gen X Soft Club",
+      "es": "Gen X Soft Club"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "early 1990s to mid-2000s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Muted, natural colors, urban photography and restrained type that sell a calm, polished image of 1990s club culture.",
+    "sources": [
+      {
+        "title": "Gen X Soft Club (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/gen-x-soft-club",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "What is the 'Gen X Soft Club' aesthetic, and is Gen Z reviving the look? (Neia Balao, In The Know by Yahoo, 2023-10-19)",
+        "url": "https://news.yahoo.com/gen-x-soft-club-aesthetic-191043325.html",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. No site searched yet. Close to y2k and minimalism-swiss. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "glass-refraction-shader",
@@ -1725,6 +2115,40 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "CSSGlitchEffect: created 2017-12-21, no license per the API, 'powered by CSS animations and the clip-path property'. Its description says 'Inspired by the...' and is cut off in the API output; the article (403) was not read. GlitchSlideshow: 2018-03-10, no license. The three.js glitch example shows a photosensitive-epilepsy warning, a real accessibility concern worth recording. Overlaps the seed cyberpunk-ui. es name unsourced (draft)."
+  },
+  {
+    "slug": "global-village-coffeehouse",
+    "name": {
+      "en": "Global Village Coffeehouse",
+      "es": "Global Village Coffeehouse"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s, peak in the mid-1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Hand-drawn suns, spirals and hands in earthy colors, with woodcut and craft references, used in 1990s cafes, packaging and software.",
+    "sources": [
+      {
+        "title": "Global Village Coffeehouse (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/global-village-coffeehouse",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://pomoarts.com/",
+      "https://waybackwhencoffeehouse.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Shortlist. Two sites seen; the second is very simple (tapestry background, coffee clip art). See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "gooey-effect",
@@ -1905,6 +2329,37 @@
     "notes": "Merged grain-noise-texture (interface-eras, low) and noise-grain-overlay (effects-techniques, medium). Effects: The CSS-Tricks article notes designers on Dribbble and Behance use noise, but says 'noise is rarely used in web design'. It builds the noise with SVG feTurbulence, which MDN describes as 'Perlin turbulence', available across browsers since July 2015. The cjimmy/grainy-gradients generator repo was created 2021-08-20 with no license per the API. Paper Shaders lists 'grain gradient'. Overlaps with the interface-eras researcher; kept here as an effect. Interface-eras: CSS-Tricks (2021): designers on Dribbble and Behance use noise for texture, but 'noise is rarely used in web design'. The method is SVG <feTurbulence> plus a contrast/brightness filter, optionally with mix-blend-mode. year_start 2021 is the date of this source, not an origin. Fluent's Acrylic includes a slight noise layer (Wikipedia, Fluent page), a related precedent. Low confidence: an effect with no coiner and no canonical name; 'Grainy gradients' is the title of the most-cited article. Might fit better as an effect that modifies other styles (aurora-ui, glassmorphism). Spanish name unsourced. No live example verified. Merge: name 'Noise / grain overlay' kept from the effects notes, with 'Grainy gradients' (title of the most-cited article) as an alias; kinds set to visual-style + effect by editorial decision (both notes had effect + technique); confidence medium because the effects notes add MDN and a repo. es name unsourced (draft)."
   },
   {
+    "slug": "grunge-web",
+    "name": {
+      "en": "Grunge (web)",
+      "es": "Grunge (web)"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "2000s web design, documented in 2008",
+      "year_start": null
+    },
+    "summary_en": "Dirty textures, stains, worn paper and broken type used in web design of the 2000s.",
+    "sources": [
+      {
+        "title": "Grunge Style In Web Design (Smashing Magazine, 2008-01-29)",
+        "url": "https://www.smashingmagazine.com/2008/01/grunge-style-in-modern-web-design/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. No site verified. Close to punk-zine and collage. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "halftone",
     "name": {
       "en": "Halftone (Ben-Day dots)",
@@ -1967,6 +2422,37 @@
     "notes": "Web use is well documented: css-irl walks through a vanilla-CSS recreation of Ana Tudor's halftone patterns and links CodePens michellebarker/pen/eYrKrKJ, YzLvvbm, yLjExeW and thebabydino/pen/gOpMeWv, LYGGwrm. CodePen blocked automated fetches, so those pens are cited from the article but were not opened. year_start 1879 is Benjamin Day's method as stated by daisyUI, a secondary source; I found no museum page for it, so treat the date as medium confidence. The Spanish term 'puntos benday' is from Thyssen; 'semitono' is my draft. Relation: dithering lists 'halftone' as an alias and Paper Shaders ships halftone dots; the two overlap. daisyUI URL in example_urls is a catalog page. es: 'puntos benday' sourced (Thyssen); 'semitono' and 'trama de semitonos' unsourced (the Adobe ES halftone page returned 403). es name unsourced (draft)."
   },
   {
+    "slug": "hipness-purgatory",
+    "name": {
+      "en": "Hipness Purgatory",
+      "es": "Hipness Purgatory"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "early 2000s to early 2010s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Hipster-era graphics with loose drawings, handcrafted objects, irony and a twee retro mood.",
+    "sources": [
+      {
+        "title": "Hipness Purgatory (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/hipness-purgatory",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "human-scribble",
     "name": {
       "en": "Human Scribble",
@@ -2011,6 +2497,37 @@
     "confidence": "low",
     "in_seed": false,
     "notes": "DesignRush says Human Scribble 'works at the illustrative level', unlike neobrutalism's borders, and names Oatly and Mary Agency (mary.co.uk) as examples. Webflow's trend 2 supports the idea but does not use the name: 'vintage illustration styles, classical art references, and hand-drawn elements paired with modern interactions'. Oatly (opened): the page data contains image alt text such as 'Pink sticky note with handwritten text' and 'Illustration of a smiling pink figure holding a milk carton'. The screenshot showed bordered cards on a dotted background. Notion AI page (opened, screenshot): the hero 'Meet your 24/7 AI team' is built around black-line hand-drawn character doodles. mary.co.uk loaded, but its screenshot failed, so it is not used. Only one source names the style, and it is an agency directory, so confidence is low. year_start 2026 is approximate: the DesignRush page was first published 2025-05-26 and modified 2026-10-20, and I cannot tell when the section was added. Hand-drawn web illustration as such is much older. OVERLAP: this is the visual side of 'Anti-AI Crafting' (excluded in emerging-and-spanish.md for lack of web examples), and it sits near `scrapbook` and `collage`. es name unsourced: I propose 'garabato humano' or 'estilo dibujado a mano'. es name unsourced (draft)."
+  },
+  {
+    "slug": "indie-sleaze",
+    "name": {
+      "en": "Indie Sleaze",
+      "es": "Indie Sleaze"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "early 2000s to early 2010s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Indie dance and party culture: flash photography, blocky hand-drawn lettering and a loose 1970s-1980s revival.",
+    "sources": [
+      {
+        "title": "Indie Sleaze (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/indie-sleaze",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "indie-web-revival",
@@ -2067,16 +2584,25 @@
         "url": "https://en.wikipedia.org/wiki/IndieWeb",
         "type": "other",
         "accessed_at": "2026-11-04"
+      },
+      {
+        "title": "Why are we all so obsessed with early web nostalgia? (Günseli Yalcinkaya, Dazed)",
+        "url": "https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia",
+        "type": "article",
+        "accessed_at": "2026-12-24"
       }
     ],
     "example_urls": [
       "https://neocities.org/",
       "https://personalsit.es/",
-      "https://32bit.cafe/"
+      "https://32bit.cafe/",
+      "https://melonking.net/",
+      "https://dreamcult.xyz/",
+      "https://yesterweb.org/"
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "IndieWeb.org: 'a people-focused alternative to the corporate web', with principles such as owning your domain. It is a movement of principles, not a visual style. Wikipedia: IndieWeb concept developed in 2011 at IndieWebCamp (Tantek Çelik, Amber Case, Aaron Parecki, Crystal Beasley, Kevin Marks). Neocities launched June 28, 2013 (Kyle Drake). Neocities' self-description: 'bringing back the lost individual creativity of the web' (~1.8M sites). Yesterweb began in February 2021 as a Discord server. 32-Bit Cafe: 'helping to make the personal web fruitful and bountiful again'. personalsit.es lists ~1165 personal sites. Treat it as a cultural movement whose visual expression overlaps web-1-0-geocities; it may be better marked as a community or movement than as a single visual style. ES name unsourced. es name unsourced (draft)."
+    "notes": "Update 2026-12-24 (research/batch-alt.md): three real sites seen. melonking.net announces autoplay sound. Line against web-1-0-geocities: that entry is the 1990s amateur look; this one is a contemporary movement (2011 onward) that chooses hand-made pages, webrings, 88x31 buttons and manifestos. Earlier notes: IndieWeb.org: 'a people-focused alternative to the corporate web', with principles such as owning your domain. It is a movement of principles, not a visual style. Wikipedia: IndieWeb concept developed in 2011 at IndieWebCamp (Tantek Çelik, Amber Case, Aaron Parecki, Crystal Beasley, Kevin Marks). Neocities launched June 28, 2013 (Kyle Drake). Neocities' self-description: 'bringing back the lost individual creativity of the web' (~1.8M sites). Yesterweb began in February 2021 as a Discord server. 32-Bit Cafe: 'helping to make the personal web fruitful and bountiful again'. personalsit.es lists ~1165 personal sites. Treat it as a cultural movement whose visual expression overlaps web-1-0-geocities; it may be better marked as a community or movement than as a single visual style. ES name unsourced. es name unsourced (draft)."
   },
   {
     "slug": "infinite-canvas",
@@ -2229,6 +2755,40 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "year_start is null because the term clearly predates the web and I opened no source for its origin. Codrops repos: LetterEffects 2016-10-17 (no license); KineticTypePageTransition 2021-09-29, MIT ('kinetic typography based page transition'); RepetitiveTypography 2021-10-20, MIT, described as 'based on a kinetic type design by Domagoj Štrok'. GSAP's 3.13 release post (April 29, 2025) says GSAP, including SplitText, is now free 'even for commercial use' thanks to Webflow. The GSAP repo itself is under GreenSock's 'no charge' standard license, not an OSI license. es name unsourced (draft)."
+  },
+  {
+    "slug": "liminal-space",
+    "name": {
+      "en": "Liminal space",
+      "es": "Espacio liminal"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "popular online since about 2019",
+      "year_start": null
+    },
+    "summary_en": "Images of empty, familiar places such as corridors, pools and malls that feel uneasy or suspended in time.",
+    "sources": [
+      {
+        "title": "How Liminalism Became the Defining Aesthetic of Our Time (Ed Simon, Hyperallergic)",
+        "url": "https://hyperallergic.com/how-liminalism-became-the-defining-aesthetic-of-our-time/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://the-liminality-gallery.neocities.org/",
+      "https://zooliminology.net/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. The article opened but its full text needs registration. The date comes from search results only. The theme is in the images; the interfaces are ordinary. Close to weirdcore. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "linocut",
@@ -2918,6 +3478,50 @@
     "notes": "No production web example verified. Vitra: the group 'emerged in the winter of 1980/81' around Ettore Sottsass; the first collection showed at Milan's Arc'74 gallery in September 1981; the group disbanded in 1987. daisyUI gives the opening as September 19, 1981. The founding meeting is dated December 1980 but sources disagree on the day (search snippets: 6 Dec vs 11 Dec), so 1981, the first public collection, is used. daisyUI lists 'Corporate Memphis' separately (/trend/corporate-memphis); keep them as separate styles. Spanish name is a draft. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. The daisyUI URL in example_urls is a catalog demo, not production. es: Neo2 uses 'grupo Memphis', 'estilo Memphis' and 'Memphis Milano'; 'diseño Memphis' itself is not verified. es name unsourced (draft)."
   },
   {
+    "slug": "metalheart",
+    "name": {
+      "en": "Metalheart",
+      "es": "Metalheart"
+    },
+    "aliases": {
+      "en": [
+        "Depthcore",
+        "Trendwhore"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "around 1998-2004 (CARI)",
+      "year_start": 1998
+    },
+    "summary_en": "Digital art and studio sites built from metallic 3D forms, technical panels, fine lines and microtext over a single dark dominant color.",
+    "sources": [
+      {
+        "title": "Metalheart (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/metalheart",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Metal Heart, Andreas Lindholm (Hachette UK, 2001-11-05)",
+        "url": "https://www.hachette.co.uk/titles/andreas-lindholm/metal-heart/9781856692526/",
+        "type": "book",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://www.depthcore.com/archive/",
+      "https://v4prophecy.2advanced.com/",
+      "https://v3.2advanced.com/v3expansionsreboot/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes with archives, which the brief allows here. depthcore.com is the collective's 2013 archive; v4prophecy is the studio's archive of its 2004 Flash site; v3 is a 2024 rebuild of the 2001 site, not the original. No source opened calls 2Advanced metalheart: that is an inference from its look. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "metro",
     "name": {
       "en": "Metro",
@@ -3144,6 +3748,86 @@
     "confidence": "medium",
     "in_seed": true,
     "notes": "Seed slug and English name kept as in data/styles/minimalism-swiss.json; merged evidence from art-movements-modernist (Swiss Style) and interface-eras (web minimalism). Modernist: This enriches the existing seed and is NOT a new entry (see Naming disputes). Swiss National Library: 'The newly emerging International Style was also referred to as the International Typographic Style or the Swiss Style'. It dates the style 1950-1970, describes it as 'rational composition with zero ornamentation', a typographic grid and sans-serif type, and names Armin Hofmann (Basel School). Britannica: 'designers in Switzerland and Germany codified Modernist graphic design into a cohesive movement called Swiss Design, or the International Typographic Style', and lists 'Swiss Design' as an alias. year_start 1950 follows the Swiss National Library's period label; Britannica gives only 'after World War II'. Swiss in CSS by Jon Yablonski (2016) recreates posters by Müller-Brockmann, Neuburg and others in CSS and JS, and calls itself 'a homage to the International Typographic Style'. I opened it and it renders the style. Its pens are on CodePen. The CodePen page title was confirmed, but the pen render was not visible in the browser pane. Spanish: LibreTexts Español says 'El Estilo Tipográfico Internacional (ITS), también conocido como el Estilo Suizo, surgió en Suiza y Alemania en la década de 1950'. That is a translated open textbook, not a museum, so a stronger Spanish source is still wanted. Interface-eras: NN/g (2015) analysed 112 minimalist websites and lists the defining features as flat design, limited colour schemes and few UI elements, among others; the page summary was cut off in my extraction, so I list only the features I could read. The seed slug is 'minimalism-swiss', which suggests the seed merges web minimalism with the International Typographic (Swiss) Style. I did not research the Swiss Style in this pass, so the match is tentative; Sergio or the main chat should confirm whether web minimalism needs its own slug. Metro is explicitly Swiss-derived (Wikipedia, Metro). year_start null: no verified start date. Spanish 'minimalismo' is the general term; I did not open a Spanish source that uses it for web or UI design, so the Spanish name is unsourced in the UI sense. Folded twelve-column-grid (layout-patterns) here: MDN: 'CSS frameworks and grid systems commonly use 12- or 16-column flexible grids.' MDN es heading: 'Diseño flexible de 12-columnas', so the es alias is sourced. This stands in for the brief's 'modular grid'. It is hardly visible as a style and mostly an underlying technique, so the main chat may prefer to exclude it or merge it into minimalism-swiss. No live third-party example was verified. Merge: confidence medium, because the Swiss half is high (Swiss National Library, Britannica) but the minimalism half rests on NN/g only. 'International Style' is kept as an alias but clashes with the architectural International Style (modernist notes). Round 2: the only 2025-26 Swiss-revival source opened is an abduzeedo project post (https://abduzeedo.com/design-trends-2025-systematic-grids-and-typographic-tension, 2026-07-20), one studio's work, not a named trend. daisyUI and CodePen URLs in example_urls are a catalog demo and a demo pen, not production sites. es name composed from sourced terms (draft): 'minimalismo' (Cultura Genial), 'Estilo suizo' and 'Estilo Tipográfico Internacional' (LibreTexts Español)."
+  },
+  {
+    "slug": "neo-gothic",
+    "name": {
+      "en": "Neo-gothic",
+      "es": "Neogótico"
+    },
+    "aliases": {
+      "en": [
+        "Future Medieval"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "2020s graphic revival of medieval and gothic forms",
+      "year_start": null
+    },
+    "summary_en": "Blackletter, illuminated initials, pointed arches, crosses and old engravings or paintings on dark or parchment grounds.",
+    "sources": [
+      {
+        "title": "Heralding the ancient and otherworldly charm of Future Medieval graphics (Elizabeth Goodspeed, It's Nice That, 2024-08-15)",
+        "url": "https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://teenage.engineering/products/ep-1320",
+      "https://corvusobscurus.com/",
+      "https://www.chromehearts.com/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes both bars. The source calls the trend 'Future Medieval'; 'neo-gothic' is backed only by the daisyUI catalog, so the name needs Sergio's decision. The era is an inference from the article's date. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
+    "slug": "net-art",
+    "name": {
+      "en": "Net art",
+      "es": "Net art"
+    },
+    "aliases": {
+      "en": [
+        "internet art"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "art-movement"
+    ],
+    "origin": {
+      "era": "1990s",
+      "year_start": null
+    },
+    "summary_en": "An art movement, not an interface style: artists who used the web page itself as the work, with exposed code, unexplained links and deliberate disorientation.",
+    "sources": [
+      {
+        "title": "Internet Art (Tate)",
+        "url": "https://www.tate.org.uk/art/art-terms/i/internet-art",
+        "type": "museum",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "JODI (Digital Canon)",
+        "url": "https://www.digitalcanon.nl/artworks/jodi-joan-heemskerk-dirk-paesmans/",
+        "type": "museum",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://wwwwwwwww.jodi.org/",
+      "http://www.teleportacia.org/war/",
+      "https://www.superbad.com/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes both bars. teleportacia.org only loads over http. Digital Canon dates the JODI work to 1995. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "neubrutalism",
@@ -3481,6 +4165,53 @@
     "notes": "The particles.js repo was created 2014-09-06 (MIT), and the site describes 'particles.js v2.0.0, a lightweight JavaScript library for creating particles'. tsparticles was created 2020-02-05 (MIT). The Codrops ParticleEffectsButtons repo (2018-04-25) has no license per the API. 2014 is an evidence floor; zz85/sparks.js, a 3D particle engine for three.js, dates from 2011-07-24. es name unsourced (draft)."
   },
   {
+    "slug": "pc-98",
+    "name": {
+      "en": "PC-98",
+      "es": "PC-98"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "NEC PC-9800 computer games in Japan; later web and game homages",
+      "year_start": null
+    },
+    "summary_en": "Pixel art in the manner of Japanese PC-98 games: patterned dithering, a short palette, anime portraits, framed dialogue boxes and night cityscapes.",
+    "sources": [
+      {
+        "title": "The strange world of Japan's PC-98 computer (Biz, Strange Comforts, 2021-11-25)",
+        "url": "https://strangecomforts.com/the-strange-world-of-japans-pc-98-computer/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "VA-11 HALL-A Designer On How Japanese Cyberpunk Influenced The Game (Siliconera)",
+        "url": "https://www.siliconera.com/va-11-hall-designer-japanese-cyberpunk-influenced-game/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "The Strange World Of Japan's PC-98 Computer Ecosystem (Maya Posch, Hackaday, 2023-12-26)",
+        "url": "https://hackaday.com/2023/12/26/the-strange-world-of-japans-pc-98-computer-ecosystem/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://waifubartending.com/",
+      "https://jessceelee.neocities.org/",
+      "https://karasevuy.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes both bars. The sites are homages, close to the game VA-11 HALL-A, not pages of the period. Overlaps pixel-art-ui and dithering. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "pixel-art-ui",
     "name": {
       "en": "Pixel art UI (8-bit style)",
@@ -3737,14 +4468,28 @@
         "url": "https://elements.envato.com/learn/fanzine-web-design-inspiration",
         "type": "article",
         "accessed_at": "2026-11-04"
+      },
+      {
+        "title": "Too Fast to Live, Too Young to Die: How Punk is Still Impacting Graphic Design (Eye on Design, 2019-04-09)",
+        "url": "https://eyeondesign.aiga.org/too-fast-to-live-too-young-to-die-how-punk-is-still-impacting-graphic-design/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "The Art of Punk and the Punk Aesthetic (Rick Poynor, Design Observer, 2016-06-09)",
+        "url": "https://designobserver.com/the-art-of-punk-and-the-punk-aesthetic/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
       }
     ],
     "example_urls": [
-      "https://trends.daisyui.com/trend/punk-zine/"
+      "https://trends.daisyui.com/trend/punk-zine/",
+      "https://pega-um.neocities.org/",
+      "https://distorama.neocities.org/"
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "in_seed": false,
-    "notes": "No production web example verified. daisyUI: 'Punk zines arose as cheap, fast, participant-made media alongside punk music in the mid-1970s'. It cites V&A 'The art of punk and the punk aesthetic' (https://www.vam.ac.uk/articles/the-art-of-punk-and-the-punk-aesthetic) and British Library 'Punk 1976-78'; I did NOT open these. Open the V&A article to firm up the origin. pandemicpunk.com loaded (Squarespace) but its visual style could not be confirmed from HTML, so it is not listed. Overlaps the anti-design area of another researcher. Spanish name is a draft. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. Round 2 verdict weak: Andy Clarke's Envato Elements article sets out the fanzine aesthetic for web design but names no live sites; https://sniffinglue.co.uk/ (official site of the original punk fanzine) uses typewriter and hand-lettered type and a photocopy-like hero, but as a store the zine look is light. The daisyUI URL in example_urls is a catalog demo. Relation: anti-design is the broader approach; kept separate. Confidence lowered from medium to low under the art-movement evidence rule. es name unsourced (draft)."
+    "notes": "Update 2026-12-24 (research/batch-alt.md): real sites now found. pega-um (Brazilian fanzine) shows it clearly: distressed stencil title, photocopy texture, typewriter text. distorama (Toulouse zine) is softer: hand-drawn black-and-white cover. The V&A URL below returns 404. Earlier notes: No production web example verified. daisyUI: 'Punk zines arose as cheap, fast, participant-made media alongside punk music in the mid-1970s'. It cites V&A 'The art of punk and the punk aesthetic' (https://www.vam.ac.uk/articles/the-art-of-punk-and-the-punk-aesthetic) and British Library 'Punk 1976-78'; I did NOT open these. Open the V&A article to firm up the origin. pandemicpunk.com loaded (Squarespace) but its visual style could not be confirmed from HTML, so it is not listed. Overlaps the anti-design area of another researcher. Spanish name is a draft. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. Round 2 verdict weak: Andy Clarke's Envato Elements article sets out the fanzine aesthetic for web design but names no live sites; https://sniffinglue.co.uk/ (official site of the original punk fanzine) uses typewriter and hand-lettered type and a photocopy-like hero, but as a store the zine look is light. The daisyUI URL in example_urls is a catalog demo. Relation: anti-design is the broader approach; kept separate. Confidence lowered from medium to low under the art-movement evidence rule. es name unsourced (draft)."
   },
   {
     "slug": "retro-windows-ui",
@@ -3844,6 +4589,39 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "The Codrops demo is at http://tympanus.net/Tutorials/RisographGrainShader/; curl got 403 (bot block), so it is not in example_urls. The GitHub repo is MIT ('Light grain shader codrops tutorial'). I opened no museum or encyclopedia source for the Risograph machine, its maker or its date, so origin is left null. Spanish 'risografía' is a draft. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. es name sourced: Envato Tuts+ ES uses 'risografía' and 'efecto de risografía' (emerging-and-spanish notes); the pop-print notes had it as a draft."
+  },
+  {
+    "slug": "scene-myspace",
+    "name": {
+      "en": "Scene / MySpace",
+      "es": "Scene / MySpace"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "2000s",
+      "year_start": null
+    },
+    "summary_en": "Crowded MySpace-style profiles in black and hot pink with stars, characters and glitter graphics.",
+    "sources": [
+      {
+        "title": "MySpace's Scene Culture Isn't Gone, It's Just on TikTok Now (Bettina Makalintal, VICE, 2020-02-20)",
+        "url": "https://www.vice.com/en/article/myspace-scene-kid-culture-isnt-gone-its-just-on-tiktok-now/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://scenegirl.online/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. One site seen; a second is needed. Close to mcbling and web-1-0-geocities. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "scrapbook",
@@ -4008,6 +4786,46 @@
     "notes": "year_start 2012 is Snow Fall's date. Nightingale credits it with popularising the technique, not with coining the word, and says only that by 2015 'the term had been coined and was being used widely'. The coiner is unknown. Snow Fall (John Branch, NYT) metadata reads DISPLAYDATE 'December 26th, 2012' and pdate 20121121, while Nightingale says December 2012. The Snow Fall page was checked by curl (title and meta only). The Pudding URL was checked by curl title only, so its scroll mechanics are unverified. es: no Spanish source opened; the English loanword is proposed (es name unsourced). es name sourced: Cyberclick keeps 'scrollytelling' untranslated (25 occurrences), found by the emerging-and-spanish notes after the layout notes marked it unsourced."
   },
   {
+    "slug": "seapunk",
+    "name": {
+      "en": "Seapunk",
+      "es": "Seapunk"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "2011",
+      "year_start": 2011
+    },
+    "summary_en": "Aquatic internet style: turquoise water, dolphins, early 3D objects and magenta accents.",
+    "sources": [
+      {
+        "title": "Seapunk Washes Up (@LILINTERNET and @LILGOVERNMENT, VICE, 2012-03-08)",
+        "url": "https://www.vice.com/en/article/seapunk-washes-up/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "NYTimes Profiles Seapunk (Corban Goble, Stereogum, 2012-03-05)",
+        "url": "https://stereogum.com/967881/nytimes-profiles-seapunk/news",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://s34punk.tumblr.com/",
+      "https://medicinebottle.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes narrowly after the final search round. s34punk is clear but inactive. medicinebottle is tagged seapunk by its author (pool-water background, dolphin, seahorses) but is half old-web collage, and the inner pages seen are not aquatic. Partial: seapunk.tumblr.com, delfin.neocities.org. Differs from vaporwave by its marine theme. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "shader-mesh-gradient",
     "name": {
       "en": "Shader mesh gradient",
@@ -4078,6 +4896,41 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "Hufnagl's article (published 2020-07-22, modified 2021-10-29 per its metadata) reverse-engineers 'the tilted gradient effect on Stripe's new website'. It credits the Stripe team and says Stripe uses a minimal WebGL implementation 'they called minigl'. So 2020 is an evidence floor, and Hufnagl is a reverse-engineer, not the originator. Today's stripe.com HTML has no gradient-canvas or minigl marker, only one 'squeezy-carousel__canvas', so Stripe may no longer ship it on the homepage. Paper Shaders (repo created 2024-10-09, Apache-2.0) lists 'mesh gradient' and 'static mesh gradient'. ShaderGradient: repo created 2022-04-16, and the GitHub API reports no license; the earlier catalog says MIT on npm, which I did not re-check. whatamesh.vercel.app returned only its title ('whatamesh'), with no author or credit visible. It overlaps the seed aurora-ui, which may be the visual style this effect produces; the census writer should decide whether to merge them. Kept separate from aurora-ui: this entry is the live shader technique, aurora-ui the visual style it can produce. Naming: 'mesh gradient' comes from Illustrator's gradient-mesh tool (Adobe blog 2017); web shader libraries reuse it for blob-blended backgrounds with no control-point mesh. es: Morphic ES keeps 'mesh gradient' untranslated (49+ occurrences); 'degradado de malla' not found. es name unsourced (draft)."
+  },
+  {
+    "slug": "silicon-dreams",
+    "name": {
+      "en": "Silicon Dreams",
+      "es": "Silicon Dreams"
+    },
+    "aliases": {
+      "en": [
+        "Mind Warp"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s to late 1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "The surreal look of early 3D animation: checkerboard floors, spheres, chrome and impossible skies.",
+    "sources": [
+      {
+        "title": "Silicon Dreams (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/silicon-dreams",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://spacelix-opera.neocities.org/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. One site seen; a second is needed. The list of motifs is partly an inference from that site; CARI only says 'surrealist aesthetics of the early days of 3D animation'. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "skeuomorphism",
@@ -4340,6 +5193,46 @@
     "notes": "No production web example verified. The two museum sources call it 'streamlining' or 'streamlined design' and never 'Streamline Moderne'. NASM: 'The dynamic look of streamlined aircraft captured the imagination of industrial designers in the 1920s and the 1930s'. V&A: 'By the 1920s and '30s'. year_start 1930 is a decade marker, not a founding date. The exact label 'Streamline Moderne' is used here by the daisyUI catalog. I could not open a museum or encyclopedia page that uses it (Britannica returned 404 and SAH Archipedia returned 403), so the canonical name is medium certainty. The only web example is the daisyUI demo (rounded cards, locomotive photo). The style overlaps with Art Deco; V&A and several sources treat it as a later, simplified offshoot. Spanish name [unverified]: no Spanish institutional source was found, so the English term is kept. Round 2 verdict none (one or two queries under a rate limit; not proof of absence). The daisyUI URL in example_urls is a catalog demo, not production. es name unsourced (draft)."
   },
   {
+    "slug": "superflat",
+    "name": {
+      "en": "Superflat",
+      "es": "Superflat"
+    },
+    "aliases": {
+      "en": [
+        "Superflat Pop"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "art-movement",
+      "visual-style"
+    ],
+    "origin": {
+      "era": "term coined by Takashi Murakami in 2000",
+      "year_start": 2000
+    },
+    "summary_en": "Japanese art movement that joins the flatness of traditional Japanese art with anime and manga; its commercial side spread bright graphics to fashion and motion design.",
+    "sources": [
+      {
+        "title": "Superflat Movement Overview (The Art Story)",
+        "url": "https://www.theartstory.org/movement/superflat/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Superflat Pop (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/superflat-pop",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. CARI lists the commercial side separately as Superflat Pop (late 2000s to early 2010s); merged here. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "surrealism",
     "name": {
       "en": "Surrealism",
@@ -4526,15 +5419,29 @@
         "url": "https://github.com/Swordfish90/cool-retro-term",
         "type": "repo",
         "accessed_at": "2026-11-04"
+      },
+      {
+        "title": "Aesthetics in the AI era: Visual + web design trends for 2026 (Ioana Adriana Teleanu, Medium, 2025-11-20)",
+        "url": "https://medium.com/design-bootcamp/aesthetics-in-the-ai-era-visual-web-design-trends-for-2026-5a0f75a10e98",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "The Monospace Web (Oskar Wickström)",
+        "url": "https://owickstrom.github.io/the-monospace-web",
+        "type": "other",
+        "accessed_at": "2026-12-24"
       }
     ],
     "example_urls": [
       "https://terminalcss.xyz/",
-      "https://github.com/Swordfish90/cool-retro-term"
+      "https://github.com/Swordfish90/cool-retro-term",
+      "https://www.terminal.shop/",
+      "https://opencode.ai/"
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "in_seed": false,
-    "notes": "terminal.css: 'Modern and minimalistic CSS framework for terminal enthusiasts'. cool-retro-term: 'A good looking terminal emulator which mimics the old cathode display' (desktop app, not web, but it is the reference for the CRT effect). I found no article that names or dates this as a web style, so confidence is low. Could split into 'terminal-ui' (visual-style) and 'crt-effect' (effect). ES name unsourced. es name unsourced (draft)."
+    "notes": "Update 2026-12-24 (research/batch-alt.md): Teleanu names the look 'Technical Mono' or 'code brutalism' and ties it to terminal windows; it is a trend article and does not date the origin. terminal.shop shows the style clearly; opencode.ai shows the monospaced text-first look on a light theme. Recommendation pending Sergio: split into 'terminal-ui' (visual style) with CRT as an optional trait. Earlier notes: terminal.css: 'Modern and minimalistic CSS framework for terminal enthusiasts'. cool-retro-term: 'A good looking terminal emulator which mimics the old cathode display' (desktop app, not web, but it is the reference for the CRT effect). I found no article that names or dates this as a web style, so confidence is low. Could split into 'terminal-ui' (visual-style) and 'crt-effect' (effect). ES name unsourced. es name unsourced (draft)."
   },
   {
     "slug": "text-scramble",
@@ -4627,6 +5534,68 @@
     "notes": "No production web example verified. Britannica: 'one of the most important genres of art of the Tokugawa period (1603–1867)'. It does not give a start year for ukiyo-e itself, so year_start is null; 1603 is the period start, not the genre start. The only web example is the MIT demo; Awwwards search gave nothing verifiable. Tate has no ukiyo-e art-term page (404). Spanish name is a draft (the term is normally kept untranslated). A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. Round 2 verdict none: an Awwwards query returned 'UKIYO', an unrelated parallax library; a quoted 'inspired by ukiyo-e' query returned nothing. es name: 'ukiyo-e' is an es.wikipedia title only (Wikipedia, supporting). es name unsourced (draft)."
   },
   {
+    "slug": "ultramodern-revival",
+    "name": {
+      "en": "Ultramodern Revival",
+      "es": "Ultramodern Revival"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1990s to mid-2000s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Supergraphics, bright palettes and sleek forms reviving 1970s ultramodern design.",
+    "sources": [
+      {
+        "title": "Ultramodern Revival (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/ultramodern-revival",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
+    "slug": "utopian-scholastic",
+    "name": {
+      "en": "Utopian Scholastic",
+      "es": "Utopian Scholastic"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s to late 1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Educational layouts that collage clean stock photographs of objects with classical type, as in encyclopedias and edutainment.",
+    "sources": [
+      {
+        "title": "Utopian Scholastic (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/utopian-scholastic",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "vaporwave",
     "name": {
       "en": "Vaporwave",
@@ -4716,6 +5685,39 @@
     "notes": "MDN: 'Variable fonts are an evolution of the OpenType font specification', set with font-variation-settings or the registered-axis properties. W3C history: CSS Fonts 4 First Public Working Draft 2017-07-11, which defines font-variation-settings (section 8.2). 2017 is when CSS gained the hook, not the date animating it became a trend. Gap: I opened no live third-party site that animates variable-font axes. es name unsourced (draft)."
   },
   {
+    "slug": "vectorheart",
+    "name": {
+      "en": "Vectorheart",
+      "es": "Vectorheart"
+    },
+    "aliases": {
+      "en": [
+        "Flatheart"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1990s to mid-2000s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Flat vector counterpart of Metalheart: fast futuristic forms, high-contrast type and industrial design references.",
+    "sources": [
+      {
+        "title": "Vectorheart (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/vectorheart",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "view-transitions",
     "name": {
       "en": "View transitions",
@@ -4773,6 +5775,39 @@
     "confidence": "high",
     "in_seed": false,
     "notes": "W3C history: First Public Working Draft 2022-10-25; latest dated Working Draft in the history 2023-08-03. The TR page also shows a 28 March 2024 date, which I did not label. Level 2 TR shows a 13 November 2024 Working Draft. Chrome docs: same-document view transitions supported 'from Chrome 111', cross-document 'in Chrome 126 and greater'. Example repos: codrops/astro-shop-view-transitions (2023-10-03, MIT) uses the API with Astro. codrops/MorphingPageTransition (2017-08-08, no license) is the pre-API, JS/SVG version of the same idea. Older JS 'page transitions' (codrops/PageTransitions, 2013-05-07) predate the API; decide whether 'page transition' becomes its own entry. es name unsourced (draft)."
+  },
+  {
+    "slug": "wacky-pomo",
+    "name": {
+      "en": "Wacky Pomo",
+      "es": "Wacky Pomo"
+    },
+    "aliases": {
+      "en": [
+        "Wacky Postmodern"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "early 1990s to early 2000s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Exaggerated children's marketing graphics with cartoon, Memphis and Googie motifs and hypnosis spirals.",
+    "sources": [
+      {
+        "title": "Wacky Pomo (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/wacky-pomo",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "watercolor",
@@ -4990,6 +6025,88 @@
     "notes": "LiquidDistortion: created 2017-10-10, no license, 'liquid distortion effects in WebGL powered by PixiJS and GSAP'. Only Codrops evidence opened; independent live sites not verified. es name unsourced (draft)."
   },
   {
+    "slug": "weirdcore",
+    "name": {
+      "en": "Weirdcore",
+      "es": "Weirdcore"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "internet art trend, documented by 2021",
+      "year_start": null
+    },
+    "summary_en": "Low-quality photographs of ordinary or empty places with crude edits and unsettling text, meant to feel familiar and wrong.",
+    "sources": [
+      {
+        "title": "The Weirdcore art trend is the most unsettling thing to happen to nostalgia (Ian Dean, Creative Bloq, 2025-07-29)",
+        "url": "https://www.creativebloq.com/art/digital-art/the-weirdcore-art-trend-is-the-most-unsettling-thing-to-happen-to-nostalgia",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Dreamcore, Sister To Weirdcore (Jack Riewe, Nylon, 2021-11-10)",
+        "url": "https://www.nylon.com/fashion/dreamcore-aesthetic-weirdcore",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://ikhaos.neocities.org/",
+      "https://normalplaceshouses.neocities.org/",
+      "https://you-are-dreaming-mate.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Passes both bars after the final search round. ikhaos (cloudy-sky photo, winged eye, crude 3D text; embedded SoundCloud player, high-contrast glitch on an inner page) and normalplaceshouses (fake estate agent with empty houses; ends in a public chat) show it clearly. you-are-dreaming-mate is closer to dreamcore. All three are tagged weirdcore on Neocities. Dreamcore is a related style, not an alias. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
+    "slug": "whimsigothic",
+    "name": {
+      "en": "Whimsigothic",
+      "es": "Whimsigothic"
+    },
+    "aliases": {
+      "en": [
+        "Whimsical Mystical Gothic Celestial"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "late 1980s to late 1990s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Whimsical shapes with gothic and celestial motifs such as suns, moons and stars.",
+    "sources": [
+      {
+        "title": "Whimsigothic (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/whimsigothic",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "The Whimsigothic Aesthetic Takes Fashion Inspiration From Witches & Stevie Nicks (Nylon, 2022-06-23)",
+        "url": "https://www.nylon.com/fashion/whimsigothic-aesthetic-clothing-fashion",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://pomoarts.com/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Shortlist. pomoarts.com carries the tag but fits Global Village Coffeehouse better. Close to neo-gothic. See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
     "slug": "y2k",
     "name": {
       "en": "Y2K aesthetic",
@@ -5039,5 +6156,71 @@
     "confidence": "medium",
     "in_seed": true,
     "notes": "CARI: named after the Y2K bug; the acronym is attributed to programmer David Eddy. Period of relevance 'Early 1990s - Late 1990s'. Foundational research by Evan Collins, Froyo Tam, Terrell Davis. CARI gives the name coiner as N/A (historical event name). Wikipedia: Evan Collins (CARI founder) created the 'Y2K Aesthetic Institute'. The style was preceded by Memphis and succeeded by Frutiger Aero. Wikipedia notes McBling 'was commonly mislabeled as Y2K'. Date conflict: CARI dates it to the 1990s, while popular usage extends it into the 2000s. I did not fix year_start for that reason. No live web example verified. ES 'Estética Y2K' unsourced (es.wikipedia page does not exist, 404). Absorbed neo-y2k: CARI's Neo-Y2K page describes a revival 'Late 2010s - present' with stronger East Asian graphic-design influence, saturated colours and chrome 'Metalheart' forms; name coined N/A (revival name). McBling stays a separate entry because CARI distinguishes it. Retrofuturism (Figma 2026 trend) is recorded as an umbrella over y2k, cassette-futurism and synthwave-outrun, not as an entry. es name unsourced (draft): es.wikipedia 'Estética Y2K' returns 404."
+  },
+  {
+    "slug": "yume-kawaii",
+    "name": {
+      "en": "Yume kawaii",
+      "es": "Yume kawaii"
+    },
+    "aliases": {
+      "en": [
+        "yumekawa"
+      ],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "Harajuku, late 2000s to early 2010s (shop guide)",
+      "year_start": null
+    },
+    "summary_en": "Dreamy pastel kawaii: lilac, pink and mint with clouds, stars and soft melancholy.",
+    "sources": [
+      {
+        "title": "Yume Kawaii (Kore Kawaii shop guide)",
+        "url": "https://korekawaii.com/pages/yume-kawaii",
+        "type": "other",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://yumekawa-central.neocities.org/"
+    ],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry with a weak source: a shop guide. A stronger source is needed. One site seen (pastel lilac, stars, cloud frames). See research/batch-alt.md. es name unsourced (draft)."
+  },
+  {
+    "slug": "zen-x",
+    "name": {
+      "en": "Zen-X",
+      "es": "Zen-X"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "early 1990s to early 2000s (CARI)",
+      "year_start": null
+    },
+    "summary_en": "Natural, minimal design with environmental themes and Japanese architecture references.",
+    "sources": [
+      {
+        "title": "Zen-X (Consumer Aesthetics Research Institute)",
+        "url": "https://cari.institute/aesthetics/zen-x",
+        "type": "dataset",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [],
+    "confidence": "low",
+    "in_seed": false,
+    "notes": "Light entry: definition from the listed source, no web example searched. See research/batch-alt.md. es name unsourced (draft)."
   }
 ]

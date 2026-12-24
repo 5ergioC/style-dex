@@ -4,12 +4,12 @@ Synthesis of the nine Phase A research notes (`research/research_notes/StyleDex 
 
 ## Counts
 
-- Total entries: 92 (15 seeds, 77 new).
+- Total entries: 124 (15 seeds, 109 added). The alternative styles batch of 2026-12-24 added 32.
 
 | Kind | Entries |
 |---|---|
-| visual-style | 52 |
-| art-movement | 17 |
+| visual-style | 83 |
+| art-movement | 19 |
 | effect | 29 |
 | technique | 20 |
 | layout-pattern | 11 |
@@ -20,11 +20,11 @@ An entry counts once for each kind it carries, so the kind counts add up to more
 | Confidence | Entries |
 |---|---|
 | high | 18 |
-| medium | 45 |
-| low | 29 |
+| medium | 56 |
+| low | 50 |
 
-- Entries with no example URL: 17 (`anti-design`, `cassette-futurism`, `claymorphism`, `dada`, `flat-2-0`, `flat-design`, `glassmorphism`, `maximalism-web`, `mcbling`, `metro`, `neumorphism`, `pointillism`, `skeuomorphism`, `surrealism`, `ukiyo-e`, `vaporwave`, `y2k`).
-- Entries with `year_start` null: 28.
+- Entries with no example URL: 33. Before the 2026-12-24 batch there were 17 (`anti-design`, `cassette-futurism`, `claymorphism`, `dada`, `flat-2-0`, `flat-design`, `glassmorphism`, `maximalism-web`, `mcbling`, `metro`, `neumorphism`, `pointillism`, `skeuomorphism`, `surrealism`, `ukiyo-e`, `vaporwave`, `y2k`).
+- Entries with `year_start` null: 57.
 
 ## Merge decisions
 
@@ -162,7 +162,7 @@ These art movements (and the punk-zine subculture style) have no production web 
 | `constructivism` | weak | daisyUI catalog demo; wtower.ru rendered unstyled |
 | `art-nouveau` | weak | daisyUI catalog demo; klimtwine.com shows it only in label art |
 | `pop-art` | weak | daisyUI catalog page; Warhol Arts shows Warhol as subject |
-| `punk-zine` | weak | daisyUI catalog page; sniffinglue.co.uk shows the zine look lightly |
+| `punk-zine` | found 2026-12-24 | pega-um.neocities.org shows it clearly, distorama.neocities.org more softly; confidence now medium |
 | `op-art` | weak | CodePen generative pens; Montoro's CSS optical illusions |
 | `pointillism` | none | none (chrislemke demo only, not counted) |
 | `ukiyo-e` | none | none (chrislemke demo only, not counted) |
@@ -263,3 +263,12 @@ Sergio accepted every recommended answer above. Applied:
 9. `infinite-canvas` and `chat-first-layout` stay.
 10. `webgl-3d-scene`, `lottie-animation` and `view-transitions` stay as technique entries.
 11. `memphis-design` keeps its confidence; Phase B looks for a production example.
+
+## Alternative styles batch (2026-12-24)
+
+Evidence, search log and open questions are in `batch-alt.md`. No catalog entry has been written; Sergio chooses first.
+
+- **Meet both bars:** `pc-98`, `net-art`, `neo-gothic`, `metalheart` (archives), `indie-web-revival`, `punk-zine`, `terminal-crt-ui`, `weirdcore`, `acid-graphics`, `seapunk` (narrowly), and `breakcore` under another name. `weirdcore`, `acid-graphics` and `seapunk` passed in the final search round.
+- **Short of real sites after the final round:** `cyberdelia` (one clear site).
+- **Overlaps settled in the notes:** `indie-web-revival` against `web-1-0-geocities`; `seapunk` against `vaporwave`; `cyberdelia` against `psychedelic` and `acid-graphics`; `dreamcore` is related to `weirdcore`, not an alias.
+- **Naming disputes for Sergio:** `breakcore` or `lainpilled`; `neo-gothic` or `future-medieval`; `terminal-ui` split from the CRT effect.
