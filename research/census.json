@@ -46,7 +46,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes both bars after the final search round. fold.london (London club) shows sharp chrome lettering, iridescent metal and acid green liquid shapes; blnklctrncs (record label) shows neo-tribal chrome ornaments in black and white. Neither names the style itself; the reading is ours. Partial: undrv.neocities.org, callioperave.neocities.org, dekmantelfestival.com. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes both bars after the final search round. fold.london (London club) shows sharp chrome lettering, iridescent metal and acid green liquid shapes; blnklctrncs (record label) shows neo-tribal chrome ornaments in black and white. Neither names the style itself; the reading is ours. Partial: undrv.neocities.org, callioperave.neocities.org, dekmantelfestival.com. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "anti-design",
@@ -499,48 +499,6 @@
     "confidence": "medium",
     "in_seed": true,
     "notes": "Merged from interface-eras and layout-patterns notes. Interface-eras: freeCodeCamp: the name refers to Japanese bento boxes, Apple uses the pattern in product promo videos, and CSS Grid helped it spread. WebDesignerDepot (2023): 'the origin is disputed', with some crediting Apple and others pointing out that 'Microsoft's Metro UI was effectively Bento UI'. year_start 2022 is weak: a search snippet credited Apple's iPhone 14 page (2022), but I did not open that source. WDD 2023 says the style gained momentum 'in the last year or two'. Live examples opened today: apple.com/iphone uses 'card tile tile-rounded' gallery markup; stripe.com markup contains 'modular-solutions-bento-card' classes. bentogrids.com returned only a JS shell. The Spanish name is unsourced. Layout-patterns: Seeded as bento-box-grid. It is both a layout pattern and an interface-era trend, so the main chat should decide whether kinds also takes visual-style. freeCodeCamp traces the concept to the Japanese bento box and says Apple uses the pattern in promotional videos and infographics. It does not claim Apple originated the pattern. Search snippets credit Apple keynotes, Microsoft Metro, or the iPhone 14 page in 2022, but I did not open those pages, so the origin and year_start are unverified. bentogrids.com was confirmed by HTTP 200 and title only (WebFetch returned no body). bentogrid.netlify.app is the freeCodeCamp author's demo, checked by curl. es name unsourced. Merge: year_start set to null because both notes say the 2022 date (Apple's iPhone 14 page) comes only from an unopened search snippet; the interface-eras draft had 2022 marked weak. Origin dispute (WebDesignerDepot 2023): Apple vs Microsoft Metro. Round 2: Fireart's 'Bento Grid Paradox' and DesignRush trend 7 (Givingli) treat bento as continuing; no source uses 'Bento 2.0'. es name sourced: Banani ES uses 'Bento Grid' in the title and 'cuadrícula bento' in the text."
-  },
-  {
-    "slug": "breakcore",
-    "name": {
-      "en": "Breakcore (provisional; proposed name: Lainpilled)",
-      "es": "Breakcore (provisional)"
-    },
-    "aliases": {
-      "en": [],
-      "es": []
-    },
-    "kinds": [
-      "visual-style"
-    ],
-    "origin": {
-      "era": "early 2020s internet revival; Serial Experiments Lain is from 1998",
-      "year_start": null
-    },
-    "summary_en": "Dark, noisy pages built from Serial Experiments Lain and other anime imagery: scanlines, RGB split, overlapping retro windows and tiny or boot-screen text.",
-    "sources": [
-      {
-        "title": "Demystifying the Internet's Breakcore Revival (James Gui, Bandcamp Daily, 2022-04-20)",
-        "url": "https://daily.bandcamp.com/lists/breakcore-revival-list",
-        "type": "article",
-        "accessed_at": "2026-12-24"
-      },
-      {
-        "title": "Are you lainpilled? How Serial Experiments Lain took over the memescape (Günseli Yalcinkaya, Dazed, 2022-11-24)",
-        "url": "https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok",
-        "type": "article",
-        "accessed_at": "2026-12-24"
-      }
-    ],
-    "example_urls": [
-      "https://a-heretics-wired.neocities.org/",
-      "https://fauux.neocities.org/",
-      "https://intothewired.neocities.org/",
-      "https://wiredcollective.neocities.org/"
-    ],
-    "confidence": "medium",
-    "in_seed": false,
-    "notes": "Name undecided. Breakcore is a music genre, and no source found names this look as a web style. 'Lainpilled' is sourced from Dazed, but for videos and memes; using it for websites would be our decision. The era is an inference from the two 2022 articles. Not cybercore (blue and chrome Y2K) and not glitch-effect (effect only). See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "broken-grid-layout",
@@ -2144,11 +2102,12 @@
     ],
     "example_urls": [
       "https://pomoarts.com/",
-      "https://waybackwhencoffeehouse.neocities.org/"
+      "https://waybackwhencoffeehouse.neocities.org/",
+      "https://www.putumayo.com/"
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Shortlist. Two sites seen; the second is very simple (tapestry background, coffee clip art). See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Shortlist, narrow. pomoarts.com is the clearest; putumayo.com shares the folk illustration and hand lettering inside an ordinary shop layout. waybackwhencoffeehouse is very simple. That these sites show the style is our reading, except waybackwhencoffeehouse, which its author tags with the name. Awaiting Sergio's choice. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "gooey-effect",
@@ -2590,6 +2549,18 @@
         "url": "https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia",
         "type": "article",
         "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Founders (IndieWeb)",
+        "url": "https://indieweb.org/founders",
+        "type": "docs",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "About Neocities",
+        "url": "https://neocities.org/about",
+        "type": "other",
+        "accessed_at": "2026-12-24"
       }
     ],
     "example_urls": [
@@ -2602,7 +2573,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Update 2026-12-24 (research/batch-alt.md): three real sites seen. melonking.net announces autoplay sound. Line against web-1-0-geocities: that entry is the 1990s amateur look; this one is a contemporary movement (2011 onward) that chooses hand-made pages, webrings, 88x31 buttons and manifestos. Earlier notes: IndieWeb.org: 'a people-focused alternative to the corporate web', with principles such as owning your domain. It is a movement of principles, not a visual style. Wikipedia: IndieWeb concept developed in 2011 at IndieWebCamp (Tantek Çelik, Amber Case, Aaron Parecki, Crystal Beasley, Kevin Marks). Neocities launched June 28, 2013 (Kyle Drake). Neocities' self-description: 'bringing back the lost individual creativity of the web' (~1.8M sites). Yesterweb began in February 2021 as a Discord server. 32-Bit Cafe: 'helping to make the personal web fruitful and bountiful again'. personalsit.es lists ~1165 personal sites. Treat it as a cultural movement whose visual expression overlaps web-1-0-geocities; it may be better marked as a community or movement than as a single visual style. ES name unsourced. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Update 2026-12-24 (research/batch-alt.md): three real sites seen. melonking.net announces autoplay sound. Line against web-1-0-geocities: that entry is the 1990s amateur look; this one is a contemporary movement (2011 onward) that chooses hand-made pages, webrings, 88x31 buttons and manifestos. Earlier notes: IndieWeb.org: 'a people-focused alternative to the corporate web', with principles such as owning your domain. It is a movement of principles, not a visual style. Wikipedia: IndieWeb concept developed in 2011 at IndieWebCamp (Tantek Çelik, Amber Case, Aaron Parecki, Crystal Beasley, Kevin Marks). Neocities launched June 28, 2013 (Kyle Drake). Neocities' self-description: 'bringing back the lost individual creativity of the web' (~1.8M sites). Yesterweb began in February 2021 as a Discord server. 32-Bit Cafe: 'helping to make the personal web fruitful and bountiful again'. personalsit.es lists ~1165 personal sites. Treat it as a cultural movement whose visual expression overlaps web-1-0-geocities; it may be better marked as a community or movement than as a single visual style. ES name unsourced. es name unsourced (draft)."
   },
   {
     "slug": "infinite-canvas",
@@ -2755,6 +2726,48 @@
     "confidence": "medium",
     "in_seed": false,
     "notes": "year_start is null because the term clearly predates the web and I opened no source for its origin. Codrops repos: LetterEffects 2016-10-17 (no license); KineticTypePageTransition 2021-09-29, MIT ('kinetic typography based page transition'); RepetitiveTypography 2021-10-20, MIT, described as 'based on a kinetic type design by Domagoj Štrok'. GSAP's 3.13 release post (April 29, 2025) says GSAP, including SplitText, is now free 'even for commercial use' thanks to Webflow. The GSAP repo itself is under GreenSock's 'no charge' standard license, not an OSI license. es name unsourced (draft)."
+  },
+  {
+    "slug": "lain-web",
+    "name": {
+      "en": "Lain web",
+      "es": "Web Lain"
+    },
+    "aliases": {
+      "en": [],
+      "es": []
+    },
+    "kinds": [
+      "visual-style"
+    ],
+    "origin": {
+      "era": "contemporary fan sites; Serial Experiments Lain is from 1998",
+      "year_start": null
+    },
+    "summary_en": "Dark, noisy pages built around Serial Experiments Lain and similar anime imagery: scanlines, RGB split, overlapping retro windows and tiny or boot-screen text.",
+    "sources": [
+      {
+        "title": "Demystifying the Internet's Breakcore Revival (James Gui, Bandcamp Daily, 2022-04-20)",
+        "url": "https://daily.bandcamp.com/lists/breakcore-revival-list",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Are you lainpilled? How Serial Experiments Lain took over the memescape (Günseli Yalcinkaya, Dazed, 2022-11-24)",
+        "url": "https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      }
+    ],
+    "example_urls": [
+      "https://a-heretics-wired.neocities.org/",
+      "https://fauux.neocities.org/",
+      "https://intothewired.neocities.org/",
+      "https://wiredcollective.neocities.org/"
+    ],
+    "confidence": "medium",
+    "in_seed": false,
+    "notes": "Entry written 2026-12-24 (draft). Old census slug: breakcore. The name is StyleDex's own, chosen by Sergio, because no source found names this look as a web style. 'Lainpilled' (Dazed) is about videos and memes: related term, not a synonym. Breakcore is the associated music scene. Not cybercore (blue and chrome Y2K) and not glitch-effect (effect only). See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "liminal-space",
@@ -3519,7 +3532,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes with archives, which the brief allows here. depthcore.com is the collective's 2013 archive; v4prophecy is the studio's archive of its 2004 Flash site; v3 is a 2024 rebuild of the 2001 site, not the original. No source opened calls 2Advanced metalheart: that is an inference from its look. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes with archives, which the brief allows here. depthcore.com is the collective's 2013 archive; v4prophecy is the studio's archive of its 2004 Flash site; v3 is a 2024 rebuild of the 2001 site, not the original. No source opened calls 2Advanced metalheart: that is an inference from its look. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "metro",
@@ -3784,7 +3797,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes both bars. The source calls the trend 'Future Medieval'; 'neo-gothic' is backed only by the daisyUI catalog, so the name needs Sergio's decision. The era is an inference from the article's date. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes both bars. The source calls the trend 'Future Medieval'; 'neo-gothic' is backed only by the daisyUI catalog, so Sergio kept 'neo-gothic' with 'Future Medieval' as a sourced alias. The era is an inference from the article's date. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "net-art",
@@ -3827,7 +3840,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes both bars. teleportacia.org only loads over http. Digital Canon dates the JODI work to 1995. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes both bars. teleportacia.org only loads over http. Digital Canon dates the JODI work to 1995. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "neubrutalism",
@@ -4200,6 +4213,12 @@
         "url": "https://hackaday.com/2023/12/26/the-strange-world-of-japans-pc-98-computer-ecosystem/",
         "type": "article",
         "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "PC-9801 (IPSJ Computer Museum)",
+        "url": "https://museum.ipsj.or.jp/en/computer/personal/0011.html",
+        "type": "museum",
+        "accessed_at": "2026-12-24"
       }
     ],
     "example_urls": [
@@ -4209,7 +4228,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes both bars. The sites are homages, close to the game VA-11 HALL-A, not pages of the period. Overlaps pixel-art-ui and dithering. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes both bars. The sites are homages, close to the game VA-11 HALL-A, not pages of the period. Overlaps pixel-art-ui and dithering. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "pixel-art-ui",
@@ -4489,7 +4508,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Update 2026-12-24 (research/batch-alt.md): real sites now found. pega-um (Brazilian fanzine) shows it clearly: distressed stencil title, photocopy texture, typewriter text. distorama (Toulouse zine) is softer: hand-drawn black-and-white cover. The V&A URL below returns 404. Earlier notes: No production web example verified. daisyUI: 'Punk zines arose as cheap, fast, participant-made media alongside punk music in the mid-1970s'. It cites V&A 'The art of punk and the punk aesthetic' (https://www.vam.ac.uk/articles/the-art-of-punk-and-the-punk-aesthetic) and British Library 'Punk 1976-78'; I did NOT open these. Open the V&A article to firm up the origin. pandemicpunk.com loaded (Squarespace) but its visual style could not be confirmed from HTML, so it is not listed. Overlaps the anti-design area of another researcher. Spanish name is a draft. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. Round 2 verdict weak: Andy Clarke's Envato Elements article sets out the fanzine aesthetic for web design but names no live sites; https://sniffinglue.co.uk/ (official site of the original punk fanzine) uses typewriter and hand-lettered type and a photocopy-like hero, but as a store the zine look is light. The daisyUI URL in example_urls is a catalog demo. Relation: anti-design is the broader approach; kept separate. Confidence lowered from medium to low under the art-movement evidence rule. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Update 2026-12-24 (research/batch-alt.md): real sites now found. pega-um (Brazilian fanzine) shows it clearly: distressed stencil title, photocopy texture, typewriter text. distorama (Toulouse zine) is softer: hand-drawn black-and-white cover. The V&A URL below returns 404. Earlier notes: No production web example verified. daisyUI: 'Punk zines arose as cheap, fast, participant-made media alongside punk music in the mid-1970s'. It cites V&A 'The art of punk and the punk aesthetic' (https://www.vam.ac.uk/articles/the-art-of-punk-and-the-punk-aesthetic) and British Library 'Punk 1976-78'; I did NOT open these. Open the V&A article to firm up the origin. pandemicpunk.com loaded (Squarespace) but its visual style could not be confirmed from HTML, so it is not listed. Overlaps the anti-design area of another researcher. Spanish name is a draft. A chrislemke/website_designs demo page exists for this style; it is not counted as evidence. Round 2 verdict weak: Andy Clarke's Envato Elements article sets out the fanzine aesthetic for web design but names no live sites; https://sniffinglue.co.uk/ (official site of the original punk fanzine) uses typewriter and hand-lettered type and a photocopy-like hero, but as a store the zine look is light. The daisyUI URL in example_urls is a catalog demo. Relation: anti-design is the broader approach; kept separate. Confidence lowered from medium to low under the art-movement evidence rule. es name unsourced (draft)."
   },
   {
     "slug": "retro-windows-ui",
@@ -4617,11 +4636,14 @@
       }
     ],
     "example_urls": [
-      "https://scenegirl.online/"
+      "https://scenegirl.online/",
+      "https://xx-dart-darling-xx.neocities.org/",
+      "https://sk3lla-bxnny.neocities.org/",
+      "https://m00nch4ser.neocities.org/"
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "in_seed": false,
-    "notes": "Shortlist. One site seen; a second is needed. Close to mcbling and web-1-0-geocities. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Shortlist, meets both bars. Four sites seen; xx-dart-darling-xx says its style takes cues from 2000s Myspace. sk3lla-bxnny autoplays audio and embeds a public chat. Close to mcbling and web-1-0-geocities. Awaiting Sergio's choice. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "scrapbook",
@@ -4823,7 +4845,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes narrowly after the final search round. s34punk is clear but inactive. medicinebottle is tagged seapunk by its author (pool-water background, dolphin, seahorses) but is half old-web collage, and the inner pages seen are not aquatic. Partial: seapunk.tumblr.com, delfin.neocities.org. Differs from vaporwave by its marine theme. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes narrowly after the final search round. s34punk is clear but inactive. medicinebottle is tagged seapunk by its author (pool-water background, dolphin, seahorses) but is half old-web collage, and the inner pages seen are not aquatic. Partial: seapunk.tumblr.com, delfin.neocities.org. Differs from vaporwave by its marine theme. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "shader-mesh-gradient",
@@ -4926,11 +4948,13 @@
       }
     ],
     "example_urls": [
-      "https://spacelix-opera.neocities.org/"
+      "https://spacelix-opera.neocities.org/",
+      "https://infi-power.neocities.org/",
+      "https://lucidquestions.neocities.org/"
     ],
-    "confidence": "low",
+    "confidence": "medium",
     "in_seed": false,
-    "notes": "Shortlist. One site seen; a second is needed. The list of motifs is partly an inference from that site; CARI only says 'surrealist aesthetics of the early days of 3D animation'. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Shortlist, meets both bars. Three sites seen; that they show the style is our reading. The list of motifs is partly an inference from those sites; CARI only says 'surrealist aesthetics of the early days of 3D animation'. Awaiting Sergio's choice. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "skeuomorphism",
@@ -5384,10 +5408,10 @@
     "notes": "Wikipedia: synthwave (also retrowave, futuresynth) developed in the mid-to-late 2000s. year_start 2005 approximates 'mid'. 'Outrun' is a subgenre later used for retro 1980s aesthetics (VHS artefacts, magenta neon, gridlines), named after the 1986 arcade game Out Run. Aesthetics Wiki (low confidence) says Outrun and Retrowave are often used interchangeably with Synthwave. The synthwave-vscode repo is an editor theme ('Synthwave inspired colour theme for VS Code'), not a website. I found no live website clearly labeled synthwave. Overlaps vaporwave. ES: Spanish Wikipedia uses 'Synthwave' (sourced). Falls under the retrofuturism umbrella (see coverage.md). es name sourced: es.wikipedia uses 'Synthwave' (Wikipedia only)."
   },
   {
-    "slug": "terminal-crt-ui",
+    "slug": "terminal-ui",
     "name": {
-      "en": "Terminal / CRT UI",
-      "es": "Interfaz de terminal / CRT"
+      "en": "Terminal UI",
+      "es": "Interfaz de terminal"
     },
     "aliases": {
       "en": [
@@ -5399,14 +5423,13 @@
       "es": []
     },
     "kinds": [
-      "visual-style",
-      "effect"
+      "visual-style"
     ],
     "origin": {
       "era": "text terminals and CRT monitors; web/desktop revivals 2010s-2020s",
       "year_start": null
     },
-    "summary_en": "Interfaces styled like text terminals: monospaced type, prompt and cursor motifs, and often green or amber phosphor glow, scanlines and CRT curvature as effects.",
+    "summary_en": "Interfaces styled like text terminals: monospaced type, prompt and cursor motifs, numbered lines and flat high-contrast color. Phosphor glow, scanlines and CRT curvature are optional.",
     "sources": [
       {
         "title": "Gioni06/terminal.css (GitHub)",
@@ -5441,7 +5464,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Update 2026-12-24 (research/batch-alt.md): Teleanu names the look 'Technical Mono' or 'code brutalism' and ties it to terminal windows; it is a trend article and does not date the origin. terminal.shop shows the style clearly; opencode.ai shows the monospaced text-first look on a light theme. Recommendation pending Sergio: split into 'terminal-ui' (visual style) with CRT as an optional trait. Earlier notes: terminal.css: 'Modern and minimalistic CSS framework for terminal enthusiasts'. cool-retro-term: 'A good looking terminal emulator which mimics the old cathode display' (desktop app, not web, but it is the reference for the CRT effect). I found no article that names or dates this as a web style, so confidence is low. Could split into 'terminal-ui' (visual-style) and 'crt-effect' (effect). ES name unsourced. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Old census slug: terminal-crt-ui; the CRT effect is now an optional trait, decided by Sergio. Update 2026-12-24 (research/batch-alt.md): Teleanu names the look 'Technical Mono' or 'code brutalism' and ties it to terminal windows; it is a trend article and does not date the origin. terminal.shop shows the style clearly; opencode.ai shows the monospaced text-first look on a light theme. Earlier notes: terminal.css: 'Modern and minimalistic CSS framework for terminal enthusiasts'. cool-retro-term: 'A good looking terminal emulator which mimics the old cathode display' (desktop app, not web, but it is the reference for the CRT effect). I found no article that names or dates this as a web style, so confidence was low at the time. es name unsourced (draft)."
   },
   {
     "slug": "text-scramble",
@@ -6063,7 +6086,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Passes both bars after the final search round. ikhaos (cloudy-sky photo, winged eye, crude 3D text; embedded SoundCloud player, high-contrast glitch on an inner page) and normalplaceshouses (fake estate agent with empty houses; ends in a public chat) show it clearly. you-are-dreaming-mate is closer to dreamcore. All three are tagged weirdcore on Neocities. Dreamcore is a related style, not an alias. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Passes both bars after the final search round. ikhaos (cloudy-sky photo, winged eye, crude 3D text; embedded SoundCloud player, high-contrast glitch on an inner page) and normalplaceshouses (fake estate agent with empty houses; ends in a public chat) show it clearly. you-are-dreaming-mate is closer to dreamcore. All three are tagged weirdcore on Neocities. Dreamcore is a related style, not an alias. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "whimsigothic",

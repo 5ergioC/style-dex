@@ -10,7 +10,7 @@ Synthesis of the nine Phase A research notes (`research/research_notes/StyleDex 
 |---|---|
 | visual-style | 83 |
 | art-movement | 19 |
-| effect | 29 |
+| effect | 28 |
 | technique | 20 |
 | layout-pattern | 11 |
 | interaction | 10 |
@@ -20,8 +20,8 @@ An entry counts once for each kind it carries, so the kind counts add up to more
 | Confidence | Entries |
 |---|---|
 | high | 18 |
-| medium | 56 |
-| low | 50 |
+| medium | 58 |
+| low | 48 |
 
 - Entries with no example URL: 33. Before the 2026-12-24 batch there were 17 (`anti-design`, `cassette-futurism`, `claymorphism`, `dada`, `flat-2-0`, `flat-design`, `glassmorphism`, `maximalism-web`, `mcbling`, `metro`, `neumorphism`, `pointillism`, `skeuomorphism`, `surrealism`, `ukiyo-e`, `vaporwave`, `y2k`).
 - Entries with `year_start` null: 57.
@@ -129,7 +129,7 @@ Kept both sides; the census choice is stated.
 - Scroll: `scrollytelling`, `scroll-driven-animation`, `parallax-scrolling`, `smooth-scroll`.
 - Motion and micro-interaction: `micro-interactions` (umbrella) over `magnetic-button`, `spotlight-hover`, `lottie-animation`, `custom-cursor`; typography motion in `kinetic-typography`, `variable-font-animation`, `text-scramble`, `marquee`.
 - Liquid shapes: `svg-morph`, `gooey-effect`, `liquid-metal`, `webgl-image-distortion`.
-- Glitch: `glitch-effect`, `cyberpunk-ui`, `terminal-crt-ui`, `vaporwave`.
+- Glitch: `glitch-effect`, `cyberpunk-ui`, `lain-web`, `terminal-ui` (optional CRT effect; formerly `terminal-crt-ui`), `vaporwave`.
 - Technologies behind looks: `webgl-3d-scene`, `view-transitions`, `lottie-animation`.
 
 ## Gaps
@@ -266,9 +266,10 @@ Sergio accepted every recommended answer above. Applied:
 
 ## Alternative styles batch (2026-12-24)
 
-Evidence, search log and open questions are in `batch-alt.md`. No catalog entry has been written; Sergio chooses first.
+Evidence and search log are in `batch-alt.md`. Sergio chose the eleven styles that meet both bars; their entries are in `data/styles/` as drafts.
 
-- **Meet both bars:** `pc-98`, `net-art`, `neo-gothic`, `metalheart` (archives), `indie-web-revival`, `punk-zine`, `terminal-crt-ui`, `weirdcore`, `acid-graphics`, `seapunk` (narrowly), and `breakcore` under another name. `weirdcore`, `acid-graphics` and `seapunk` passed in the final search round.
+- **Meet both bars:** `pc-98`, `net-art`, `neo-gothic`, `metalheart` (archives), `indie-web-revival`, `punk-zine`, `terminal-ui`, `weirdcore`, `acid-graphics`, `seapunk` (narrowly) and `lain-web`. `weirdcore`, `acid-graphics` and `seapunk` passed in the final search round.
 - **Short of real sites after the final round:** `cyberdelia` (one clear site).
 - **Overlaps settled in the notes:** `indie-web-revival` against `web-1-0-geocities`; `seapunk` against `vaporwave`; `cyberdelia` against `psychedelic` and `acid-graphics`; `dreamcore` is related to `weirdcore`, not an alias.
-- **Naming disputes for Sergio:** `breakcore` or `lainpilled`; `neo-gothic` or `future-medieval`; `terminal-ui` split from the CRT effect.
+- **Names settled by Sergio:** `lain-web` (census slug was `breakcore`; StyleDex's own name), `terminal-ui` (was `terminal-crt-ui`; CRT is an optional trait), and `neo-gothic` with "Future Medieval" as an alias.
+- **Shortlist, awaiting Sergio's choice:** `scene-myspace` and `silicon-dreams` now meet both bars; `global-village-coffeehouse` meets them narrowly. No entries written.

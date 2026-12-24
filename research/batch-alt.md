@@ -1,6 +1,8 @@
 # Tanda alternativa: evidencia y lista corta
 
-**Estado: pasos 1 y 2 del encargo terminados el 2026-12-24, con una ronda final de búsqueda para los cuatro estilos que no pasaban. Falta la elección de Sergio (paso 3).** No hay ninguna entrada escrita en `data/styles/`.
+**Estado (2026-12-24): Sergio eligió los once estilos que pasan y sus entradas están en `data/styles/` como borrador. También se buscaron más sitios para tres estilos de la lista corta, que no tienen entrada.**
+
+Nombres decididos: `lain-web` (antes `breakcore`) y `terminal-ui` (antes `terminal-crt-ui`). El registro de búsquedas conserva los nombres de trabajo.
 
 Cómo se comprobó (todo el 2026-12-24):
 
@@ -15,12 +17,12 @@ Cómo se comprobó (todo el 2026-12-24):
 |---|---|---|
 | `pc-98` | **Pasa** | Tres sitios y artículos con autor |
 | `net-art` | **Pasa** | Tres sitios; Tate y Digital Canon |
-| `neo-gothic` | **Pasa** | Tres sitios; It's Nice That. Hay que decidir el nombre |
+| `neo-gothic` | **Pasa** | Tres sitios; It's Nice That |
 | `metalheart` | **Pasa como archivo** | CARI; tres sitios, dos de ellos archivos y uno una recreación |
 | `indie-web-revival` | **Pasa** | Tres sitios; línea clara frente a `web-1-0-geocities` |
 | `punk-zine` | **Pasa, justo** | Un sitio claro y otro más suave; artículos de diseño |
-| `terminal-crt-ui` | **Pasa, justo** | Dos sitios; un solo artículo con autor nombra el estilo, con otro nombre |
-| `breakcore` | **Pasa con otro nombre** | Cuatro sitios con el mismo aspecto; ninguna fuente le da nombre como estilo web |
+| `terminal-ui` | **Pasa, justo** | Dos sitios; un solo artículo con autor nombra el estilo, con otro nombre |
+| `lain-web` | **Pasa con nombre propio** | Cuatro sitios con el mismo aspecto; ninguna fuente le da nombre como estilo web |
 | `seapunk` | **Pasa, justo** (ronda final) | Un sitio claro y parado, y otro que el autor etiqueta como seapunk y mezcla con web antigua |
 | `weirdcore` | **Pasa** (ronda final) | Dos sitios claros, etiquetados así por sus autores |
 | `acid-graphics` | **Pasa** (ronda final) | Dos sitios claros: un club y un sello |
@@ -81,7 +83,7 @@ Es un movimiento artístico (`art-movement`), no un estilo de interfaz.
 
 - Elizabeth Goodspeed, "Heralding the ancient and otherworldly charm of Future Medieval graphics", It's Nice That, 2024-08-15: https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824 (leída). Cita la web del EP-1320 como ejemplo.
 
-**Nombre:** la fuente llama a la tendencia "Future Medieval", no "neo-gothic". Propongo mantener `neo-gothic`, más amplio (incluye lo oscuro y ornamental), con "Future Medieval" como alias con fuente. "Neo-gothic" solo lo respalda el catálogo de daisyUI.
+**Nombre:** la fuente llama a la tendencia "Future Medieval", no "neo-gothic". Se mantiene `neo-gothic`, más amplio (incluye lo oscuro y ornamental), con "Future Medieval" como alias con fuente. "Neo-gothic" solo lo respalda el catálogo de daisyUI.
 
 **Rasgos:** letra gótica, inicial iluminada, arcos y cruces, grabado o pintura antigua, negro con pergamino o metal.
 
@@ -126,7 +128,7 @@ Es un movimiento artístico (`art-movement`), no un estilo de interfaz.
 
 | Sitio | Qué se vio |
 |---|---|
-| https://pega-um.neocities.org/ | **Claro.** Fanzine brasileño: título de plantilla desgastada, textura de fotocopia verde, texto de máquina de escribir |
+| https://pega-um.neocities.org/ | **Claro.** Fanzine brasileño: título de plantilla desgastada, rojo oscuro sobre papel beige gastado, texto de máquina de escribir. Tiene un chat público en el centro |
 | https://distorama.neocities.org/ | **Más suave.** Fanzine y agenda de Toulouse: portada dibujada a mano en blanco y negro |
 | https://diylistingsldn.neocities.org/ | Apoyo: bordes con mota de fotocopia, tipografía simple |
 
@@ -142,7 +144,7 @@ La URL del V&A que citaba el censo da 404.
 
 **Rasgos:** mota de fotocopia, letras recortadas, máquina de escribir, papel rasgado, tinta negra y un solo color.
 
-### terminal-crt-ui
+### terminal-ui
 
 **Sitios**
 
@@ -161,11 +163,11 @@ No sirven: sacred.computer (es la web de una librería de componentes), charm.la
 
 **Aviso:** es la fuente más floja de los que pasan: un artículo de tendencias, no una historia del estilo. Nadie fecha su origen.
 
-**Recomendación:** separar. Entrada `terminal-ui` (estilo visual) ahora; el efecto CRT (barrido, brillo, curvatura) como rasgo opcional. Un `crt-effect` propio esperaría a tener sitios.
+**Decisión:** `terminal-ui` es el estilo visual y el efecto CRT (barrido, brillo, curvatura), un rasgo opcional. Un `crt-effect` propio esperaría a tener sitios.
 
 **Rasgos:** monoespaciada en todo, prompt y cursor, líneas numeradas, bordes de texto, fondo plano de alto contraste.
 
-### breakcore (nombre por decidir)
+### lain-web
 
 **Sitios** (todos con el aspecto que describe el encargo)
 
@@ -183,7 +185,7 @@ Los sitios de músicos etiquetados `breakcore` (kernbrecher.moe, magentahardcore
 - James Gui, "Demystifying the Internet's Breakcore Revival", Bandcamp Daily, 2022-04-20: https://daily.bandcamp.com/lists/breakcore-revival-list (leída en parte). Trata el breakcore como género musical y describe la mezcla de breaks con dibujos de *Serial Experiments Lain* en las portadas como una dilución del término.
 - Günseli Yalcinkaya, "Are you lainpilled? How Serial Experiments Lain took over the memescape", Dazed, 2022-11-24: https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok (leída en parte). La serie es de 1998.
 
-**Nombre:** ninguna fuente nombra este aspecto como estilo web. "Lainpilled" es el único término con fuente cercano, pero Dazed lo aplica a vídeos y memes. **Propongo `lainpilled`**, con la nota de que aplicarlo a sitios web es decisión nuestra y con `breakcore` mencionado como la escena musical que lo popularizó. No propongo `breakcore` como nombre: la comunidad lo discute y los sitios de esa escena no se ven así.
+**Nombre:** ninguna fuente nombra este aspecto como estilo web. "Lainpilled" es el único término con fuente cercano, pero Dazed lo aplica a vídeos y memes. **Sergio eligió `lain-web`, un nombre propio de StyleDex.** "Lainpilled" queda como término relacionado y `breakcore`, como la escena musical asociada. `breakcore` no sirve como nombre: la comunidad lo discute y los sitios de esa escena no se ven así.
 
 **Solapamiento:** ninguna fuente lo llama `cybercore`, que en el catálogo es Y2K azul y cromado. `glitch-effect` es solo el efecto. Es un estilo aparte.
 
@@ -259,16 +261,57 @@ Ordenados por solidez. "Sitios" cuenta los vistos en captura.
 
 | # | Slug propuesto | Descripción | Fuente | Sitios | Solapamiento |
 |---|---|---|---|---|---|
-| 1 | `global-village-coffeehouse` | Soles, espirales y manos dibujados a mano en tonos tierra, propios de las cafeterías y el software de los noventa | CARI (finales de los ochenta, cima a mediados de los noventa) | **2:** https://pomoarts.com/, https://waybackwhencoffeehouse.neocities.org/ (tapiz y café; muy simple) | `hand-drawn-ui` (técnica, sin época) |
+| 1 | `global-village-coffeehouse` | Soles, espirales y manos dibujados a mano en tonos tierra, propios de las cafeterías y el software de los noventa | CARI (finales de los ochenta, cima a mediados de los noventa) | **3, justo:** ver "Lista corta: más sitios" | `hand-drawn-ui` (técnica, sin época) |
 | 2 | `liminal-space` | Lugares vacíos y familiares que inquietan: pasillos, piscinas, centros comerciales | Ed Simon, Hyperallergic (abierta; el texto completo pide registro) | **2:** https://the-liminality-gallery.neocities.org/, https://zooliminology.net/ (el tema está en las imágenes; la interfaz es corriente) | `weirdcore`; decidir si es estilo web o tema fotográfico |
-| 3 | `scene-myspace` | Perfil de MySpace recargado: negro y rosa fuerte, estrellas, personajes, brillos | Bettina Makalintal, VICE, 2020-02-20 | **1:** https://scenegirl.online/. toribytez queda fuera: avisa de contenido sugerente | `mcbling`, `web-1-0-geocities` |
-| 4 | `silicon-dreams` | Surrealismo de la primera animación 3D: tableros, esferas, cromo, cielos | CARI (finales de los ochenta a finales de los noventa) | **1:** https://spacelix-opera.neocities.org/ | `cyberdelia`, `webgl-3d-scene` (técnica) |
+| 3 | `scene-myspace` | Perfil de MySpace recargado: negro y rosa fuerte, estrellas, personajes, brillos | Bettina Makalintal, VICE, 2020-02-20 | **4:** ver "Lista corta: más sitios". toribytez queda fuera: avisa de contenido sugerente | `mcbling`, `web-1-0-geocities` |
+| 4 | `silicon-dreams` | Surrealismo de la primera animación 3D: tableros, esferas, cromo, cielos | CARI (finales de los ochenta a finales de los noventa) | **3:** ver "Lista corta: más sitios" | `cyberdelia`, `webgl-3d-scene` (técnica) |
 | 5 | `demoscene` | Estética de demos y cracktros: logotipos cromados, texto que se desplaza, efectos en tiempo real | Universidad Aalto (inventario finlandés de patrimonio vivo) | **1, parcial:** https://www.pouet.net/ (logotipo 3D; el resto es un foro) | `pixel-art-ui`, `ascii-rendering` |
 | 6 | `whimsigothic` | Soles, lunas y estrellas con curvas góticas y terciopelo oscuro, de los noventa | CARI; Nylon, 2022-06-23 | **1, parcial:** https://pomoarts.com/ (etiquetado así en Neocities) | `neo-gothic` |
 | 7 | `grunge-web` | Texturas sucias, manchas, papel gastado y letra rota en webs de los 2000 | Smashing Magazine, 2008-01-29 | **0:** willascool y procon-inc no lo muestran | `punk-zine`, `collage` |
 | 8 | `gen-x-soft-club` | Fotografía urbana desaturada, Helvetica y tonos fríos; club elegante de los noventa | CARI; Neia Balao, In The Know by Yahoo, 2023-10-19 | **0:** no busqué sitios | `y2k`, `minimalism-swiss` |
 
-**Recomendación:** seguir con 1, 3 y 4. El 1 ya tiene dos sitios, y a 3 y 4 les falta uno. El 2 depende de si un tema fotográfico cuenta como estilo web. Del 5 al 8 siguen lejos del listón.
+**Recomendación:** escribir 3 y 4, que ya pasan. El 1 pasa justo. El 2 depende de si un tema fotográfico cuenta como estilo web. Del 5 al 8 siguen lejos del listón.
+
+## Lista corta: más sitios (2026-12-24)
+
+Que un sitio muestra el estilo es lectura mía, salvo donde se cita al autor o su etiqueta. Solo primera pantalla, salvo aviso.
+
+### scene-myspace: pasa
+
+| Sitio | Qué se vio |
+|---|---|
+| https://xx-dart-darling-xx.neocities.org/ | **Claro.** Leopardo rosa y turquesa, tiaras, letra cromada rosa, menú con "Top 8". La autoría dice que su estilo toma ideas del MySpace de los 2000 y avisa de tono sin filtro |
+| https://sk3lla-bxnny.neocities.org/ | **Claro.** Negro, rosa y verde neón, estrellas, calaveras, texto en l33t. **Audio automático** y chat público incrustado |
+| https://m00nch4ser.neocities.org/ | **Claro.** Estrellas rosas sobre negro, letra gótica con brillo, mascota virtual, barra lateral de perfil. Chat y vídeos incrustados |
+| https://scenegirl.online/ | **Claro** (ya estaba). Estrellas rosas, collage de personajes, tabla de intereses como en MySpace |
+
+- **Parciales:** kiuu (damero y personajes; chat público), cosmictrip (perfil de MySpace, sin rosa ni brillos), y2kspace, bratzpunk (copia del MySpace básico), spacehey.com (red social actual: la portada es sobria).
+- **Fuente:** Bettina Makalintal, VICE, 2020-02-20.
+- **Rasgos:** negro con rosa neón, estrellas y calaveras, leopardo o damero, imágenes con brillos, perfil con tabla de intereses.
+
+### silicon-dreams: pasa
+
+| Sitio | Qué se vio |
+|---|---|
+| https://infi-power.neocities.org/ | **Claro.** Esfera 3D arcoíris con malla, suelo en cuadrícula hasta el horizonte morado, cubos y esferas flotando. Movimiento constante |
+| https://spacelix-opera.neocities.org/ | **Claro** (ya estaba). Letras gigantes llenas de tablero en perspectiva y espacio. El autor habla de explorar la estética de los primeros ordenadores |
+| https://lucidquestions.neocities.org/ | **Más suave.** Suelo de damero y cielo azul borrosos detrás de un panel metálico |
+
+- **Parciales:** computer-updated (escenas hechas en Bryce3D para recuperar el espíritu de los noventa, según su autor, en una página corriente), 19100 (galería de trazado de rayos), meteoricshipyards (fondo hecho en POV-Ray), comet-cartoons.com (galería 3D de 1990 a 1995, página corriente), ageofrender.com (proyecto documental, diseño sobrio).
+- **Fuente:** CARI, "Silicon Dreams". Es una sola y muy breve; la lista de motivos sale en parte de los sitios.
+- **Rasgos:** damero en perspectiva, esferas y cubos flotantes, cromo o arcoíris, cielo u horizonte irreal, objetos 3D como menú.
+
+### global-village-coffeehouse: pasa, justo
+
+| Sitio | Qué se vio |
+|---|---|
+| https://pomoarts.com/ | **El más claro.** Cara y paisaje de aspecto pintado a mano, sol dentro del título, tonos tierra, capitular ornamental. Etiquetado `whimsigothic` por su autoría |
+| https://www.putumayo.com/ | **Parcial tirando a claro.** Sello de música del mundo: logotipo de mosaico, letra dibujada a mano, portadas de ilustración popular, fondo ocre. La estructura es la de una tienda corriente |
+| https://waybackwhencoffeehouse.neocities.org/ | **Flojo.** Tapiz y dibujos de café; muy simple. Es el único con la etiqueta del estilo |
+
+- **Vistos sin el estilo:** unas 20 marcas de café, té, hierbas y ferias que se esperaban cercanas (entre ellas Green Mountain, Celestial Seasonings, Thanksgiving Coffee, Peace Coffee, Dean's Beans, Oregon Country Fair, Northern Sun e Ithaca Coffee). Hoy son tiendas corrientes, como mucho con un logotipo cercano.
+- **Fuente:** CARI, "Global Village Coffeehouse".
+- **Rasgos:** sol, espiral y mano, trazo de xilografía, tonos tierra, letra dibujada, motivos populares.
 
 ## Otros estilos añadidos al censo
 
@@ -335,6 +378,9 @@ Todas del 2026-12-24. "Vacía" significa que no dio nada útil para lo que se bu
 | 44 | weirdcore | `weirdcore browser experience website explore rooms eyes low quality images "weirdcore" web game play in browser official site` (extendida) | Vacía: Roblox e itch.io |
 | 45 | acid-graphics | `graphic designer portfolio website "acid graphics" chrome tribal type 3D blob rave poster designer personal site 2020 2021 2022` (extendida) | Vacía: catálogos, plantillas y bancos de imágenes |
 | 46 | cyberdelia | `cyberdelic visual artist OR festival OR record label official website 1990s rave flyer style fractals 3D chrome lettering "cyberdelic"` (extendida) | Vacía: wikis, y otra vez timwatersart.com |
+| 47 | GVC | `coffee house OR bookstore OR new age shop official website hand-drawn sun spiral moon woodcut 1990s "Global Village Coffeehouse" style website still online` (extendida) | Vacía: CARI, Are.na y un café con ese nombre |
+| 48 | scene | `scene kid MySpace style personal website 2020s "scene" "MySpace" layout glitter graphics hot pink black stars band official website SpaceHey` (extendida) | SpaceHey y artículos sobre él |
+| 49 | silicon-dreams | `early CGI 1990s 3D render aesthetic artist website checkerboard chrome spheres "Mind's Eye" Bryce raytraced official site artist homepage` (extendida) | comet-cartoons.com, ageofrender.com |
 
 ### Etiquetas de Neocities
 
@@ -362,11 +408,12 @@ Por URL adivinada, sin página: seapunk, grunge, superflat, vectordelia, frutige
 - **Bloqueos respetados:** los canales de CARI en Are.na (su API rechaza el acceso automático), ozorafestival.eu, erowid.org y warp.net (piden comprobar que no eres un bot). No se consultaron.
 - **Copias de archivo:** no se buscaron ni se usaron como prueba.
 
+### Ronda de la lista corta
+
+- **Listados de Neocities, dos órdenes y dos páginas cada uno:** globalvillagecoffeehouse, coffeehouse, coffee, cafe, celestial, boho, hippie, sunandmoon, folkart, whimsigothic, 90sgraphics, myspace, scene, scenecore, scenekid, scenequeen, emo, emocore, 2000s, rawr, sparkles, glitter, silicondreams, 3dart, 3drender, render, cgi, earlycgi, oldcgi, bryce3d, raytracing, blender, lowpoly, vrml, surreal3d, webcore, retro3d, povray, chrome, 90sweb. En total, 2.272 sitios distintos.
+- **Capturas:** 114 portadas miradas en miniatura; las mejores se abrieron después en el navegador. El resto no se vio.
+- **Fuera de Neocities:** las marcas de café, música y ferias se eligieron por conocimiento propio. Algunas direcciones no cargaron.
+
 ## Preguntas para Sergio
 
-1. **¿Qué estilos pasan a entrada?** Recomiendo los once que pasan, con `punk-zine`, `terminal-crt-ui` y `seapunk` marcados como los más flojos.
-2. **¿Nombre para `breakcore`?** Recomiendo `lainpilled`.
-3. **¿`terminal-ui` separado del efecto CRT?** Recomiendo que sí.
-4. **¿`neo-gothic` o `future-medieval`?** Recomiendo `neo-gothic`, con el otro como alias.
-5. **¿Qué estilos de la lista corta sigo investigando?** Recomiendo `global-village-coffeehouse`, `scene-myspace` y `silicon-dreams`.
-6. **¿Dejo `cyberdelia` en el censo?** Recomiendo que sí: tras la ronda final tiene un solo sitio claro.
+1. **¿Qué estilos de la lista corta pasan a entrada?** Recomiendo `scene-myspace` y `silicon-dreams`. `global-village-coffeehouse` pasa justo: esperaría a otro sitio claro.
