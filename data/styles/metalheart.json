@@ -1,0 +1,215 @@
+{
+  "slug": "metalheart",
+  "name": {
+    "en": "Metalheart",
+    "es": "Metalheart"
+  },
+  "aliases": {
+    "en": [
+      "Depthcore",
+      "Trendwhore"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "2000s",
+    "flash",
+    "3d",
+    "chrome",
+    "technical",
+    "digital-art",
+    "design-studio"
+  ],
+  "moods": [
+    "futuristic",
+    "technical",
+    "bold",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "The hard, technical digital art of design studios around 1998 to 2004: metallic 3D forms, engineered panels, hairlines, registration marks and tiny type, usually in one dark color. It takes its name from a 2001 book.",
+    "es": "El arte digital duro y técnico de los estudios de diseño entre 1998 y 2004, aproximadamente: formas 3D metálicas, paneles de aspecto industrial, líneas finísimas, marcas de registro y letra diminuta, casi siempre en un solo color oscuro. Toma el nombre de un libro de 2001."
+  },
+  "traits": {
+    "en": [
+      "Metallic or architectural 3D forms",
+      "Panels that look machined, with cut corners and seams",
+      "Hairlines, crosshairs and registration marks",
+      "Microtext in wide, spaced capitals",
+      "One dark dominant color, such as steel blue or oxblood"
+    ],
+    "es": [
+      "Formas 3D metálicas o arquitectónicas",
+      "Paneles que parecen mecanizados, con esquinas cortadas y juntas",
+      "Líneas finísimas, cruces y marcas de registro",
+      "Letra diminuta en mayúsculas anchas y espaciadas",
+      "Un solo color oscuro dominante, como azul acero o rojo sangre de buey"
+    ]
+  },
+  "origin": {
+    "era": "Around 1998-2004",
+    "year_start": 1998,
+    "notes": {
+      "en": "The dates are CARI's and approximate. CARI says the look was pioneered in the late 1990s by firms such as the Attik, Brainreactor and Gmunk, and named after the book by Andreas Lindholm and Anders F. Rönnblom. The publisher dates the book to 5 November 2001 and writes it 'Metal Heart'. CARI gives Depthcore and Trendwhore as other names.",
+      "es": "Las fechas son de CARI y aproximadas. CARI dice que el estilo lo iniciaron a finales de los noventa firmas como the Attik, Brainreactor y Gmunk, y que toma el nombre del libro de Andreas Lindholm y Anders F. Rönnblom. La editorial fecha el libro el 5 de noviembre de 2001 y lo escribe 'Metal Heart'. CARI da Depthcore y Trendwhore como otros nombres."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Game, music and motion-design portfolios",
+      "Retro pages about early-2000s design",
+      "Hardware or vehicle launches with a technical tone"
+    ],
+    "es": [
+      "Portafolios de videojuegos, música y animación",
+      "Páginas retro sobre el diseño de principios de los 2000",
+      "Lanzamientos de hardware o vehículos con tono técnico"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Reading-heavy sites",
+      "Interfaces where decoration could be taken for controls",
+      "Friendly or soft brands"
+    ],
+    "es": [
+      "Sitios con mucha lectura",
+      "Interfaces en las que la decoración pueda confundirse con controles",
+      "Marcas amables o suaves"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Pick one dark hue and build everything from its tints: steel blue or oxblood in the sites seen. Add pale tints for text.",
+      "es": "Elige un tono oscuro y construye todo con sus matices: azul acero o rojo sangre de buey en los sitios vistos. Añade matices claros para el texto."
+    },
+    "swatches": [
+      "#2b3850",
+      "#4a100f",
+      "#d8a0a0",
+      "#c9d3e0"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Wide, squared techno capitals with generous tracking. The period look uses very small text; keep it decorative and set real content at a normal size.",
+      "es": "Mayúsculas tecno anchas y cuadradas con mucho espaciado. El aspecto de la época usa letra muy pequeña; déjala como decoración y pon el contenido real a tamaño normal."
+    }
+  },
+  "motion": {
+    "en": "Panels that slide and lock into place, short loading sequences and slow camera moves. Offer a skip control and a static state under prefers-reduced-motion.",
+    "es": "Paneles que se deslizan y encajan, secuencias de carga breves y movimientos de cámara lentos. Ofrece un control para saltarlas y un estado estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--metal-bg": "#2b3850",
+    "--metal-deep": "#1a2436",
+    "--metal-line": "#6f7f99",
+    "--metal-ink": "#e3e9f2",
+    "--metal-font": "\"Michroma\", \"Eurostile\", sans-serif"
+  },
+  "css_hints": [
+    ".panel { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }",
+    "Steel edge: linear-gradient(180deg, #c9d3e0, #6f7f99 48%, #3b4860 52%, #93a1b8)",
+    "Registration marks: small crosses made with two 1px gradients in the panel corners",
+    "Mark decorative microtext aria-hidden=\"true\""
+  ],
+  "checklist": {
+    "en": [
+      "Real content is at least 16px; only decoration is tiny",
+      "Controls look different from decorative panels",
+      "Any intro can be skipped",
+      "One hue dominates the page"
+    ],
+    "es": [
+      "El contenido real mide al menos 16px; solo la decoración es diminuta",
+      "Los controles se distinguen de los paneles decorativos",
+      "Toda introducción se puede saltar",
+      "Un solo tono domina la página"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "The originals used Flash. Today CSS clip-path, SVG and, for real 3D, WebGL cover it.",
+      "es": "Los originales usaban Flash. Hoy basta con clip-path de CSS, SVG y, para 3D real, WebGL."
+    }
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Tiny low-contrast text and long intros were normal in the period and fail current expectations.",
+      "es": "La letra diminuta con poco contraste y las introducciones largas eran normales en la época y no cumplen lo que hoy se espera."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in a metalheart direction, like an early-2000s design studio: one steel-blue hue, machined panels with cut corners, hairlines, crosshair registration marks, a brushed-metal 3D shape in the hero and wide squared capitals. Use tiny technical text only as decoration hidden from screen readers. Set real content at 16px or more, keep buttons clearly different from panels, and make any intro skippable.",
+    "es": "Rediseña esta página con dirección metalheart, como un estudio de diseño de principios de los 2000: un solo tono azul acero, paneles mecanizados con esquinas cortadas, líneas finísimas, marcas de registro en cruz, una forma 3D de metal cepillado en el hero y mayúsculas anchas y cuadradas. Usa letra técnica diminuta solo como decoración oculta a los lectores de pantalla. Pon el contenido real a 16px o más, distingue bien los botones de los paneles y permite saltar cualquier introducción."
+  },
+  "examples": [
+    {
+      "title": "2Advanced Studios, Prophecy V4 (archive)",
+      "url": "https://v4prophecy.2advanced.com/",
+      "type": "site",
+      "note": {
+        "en": "Archive, not a current site: the studio's own copy of its 2004 Flash site, run in the Ruffle emulator. Oxblood panels, registration marks and technical microtext. No source opened here calls 2Advanced metalheart; that is our reading.",
+        "es": "Archivo, no un sitio actual: la copia que el propio estudio conserva de su web Flash de 2004, ejecutada con el emulador Ruffle. Paneles rojo sangre de buey, marcas de registro y letra técnica diminuta. Ninguna fuente abierta aquí llama metalheart a 2Advanced; es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "2Advanced Studios, V3 Expansions (2024 edition)",
+      "url": "https://v3.2advanced.com/v3expansionsreboot/",
+      "type": "site",
+      "note": {
+        "en": "Recreation, not the original: a 2024 rebuild by the studio of its 2001 site. Slate blue, an architectural 3D structure, hairlines and spaced microtext. The metalheart label is our reading.",
+        "es": "Recreación, no el original: una versión de 2024 que el estudio hizo de su web de 2001. Azul pizarra, una estructura arquitectónica en 3D, líneas finísimas y letra pequeña espaciada. La etiqueta metalheart es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Depthcore archive",
+      "url": "https://www.depthcore.com/archive/",
+      "type": "site",
+      "note": {
+        "en": "Archive of the Depthcore digital art collective. The artworks are the point; the page around them is a plain gray grid, and many pieces are later than the style. CARI uses Depthcore as another name for it.",
+        "es": "Archivo del colectivo de arte digital Depthcore. Lo importante son las obras; la página que las rodea es una rejilla gris corriente y muchas piezas son posteriores al estilo. CARI usa Depthcore como otro nombre del estilo."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "cyberpunk-ui",
+    "y2k",
+    "liquid-metal",
+    "webgl-3d-scene"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Metalheart (Consumer Aesthetics Research Institute)",
+      "url": "https://cari.institute/aesthetics/metalheart",
+      "type": "dataset",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Metal Heart, Andreas Lindholm (Hachette UK, 2001-11-05)",
+      "url": "https://www.hachette.co.uk/titles/andreas-lindholm/metal-heart/9781856692526/",
+      "type": "book",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

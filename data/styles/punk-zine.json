@@ -1,0 +1,208 @@
+{
+  "slug": "punk-zine",
+  "name": {
+    "en": "Punk zine",
+    "es": "Fanzine punk"
+  },
+  "aliases": {
+    "en": [
+      "fanzine aesthetic"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "punk",
+    "zine",
+    "photocopy",
+    "diy",
+    "collage",
+    "typewriter",
+    "print"
+  ],
+  "moods": [
+    "raw",
+    "bold",
+    "energetic",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "The look of self-published punk fanzines brought to the web: photocopy grain, cut-out and stencil letters, typewriter text, torn paper and hand drawing, in black plus one ink color. It should look made by hand with cheap tools.",
+    "es": "El aspecto de los fanzines punk autoeditados llevado a la web: grano de fotocopia, letras recortadas o de plantilla, texto de máquina de escribir, papel rasgado y dibujo a mano, en negro más un color de tinta. Debe parecer hecho a mano con medios baratos."
+  },
+  "traits": {
+    "en": [
+      "Photocopy speckle and worn edges",
+      "Headlines in mixed cut-out, stencil or hand-drawn letters",
+      "Typewriter text on strips or scraps of paper",
+      "Black plus one ink color on off-white paper",
+      "Uneven cut-outs, tape and layouts that ignore the grid"
+    ],
+    "es": [
+      "Mota de fotocopia y bordes gastados",
+      "Titulares con letras recortadas, de plantilla o dibujadas, mezcladas",
+      "Texto de máquina de escribir sobre tiras o trozos de papel",
+      "Negro más un color de tinta sobre papel blanquecino",
+      "Recortes irregulares, cinta adhesiva y composición que ignora la retícula"
+    ]
+  },
+  "origin": {
+    "era": "Mid-1970s punk scenes",
+    "place": "United Kingdom and United States",
+    "notes": {
+      "en": "Andy Clarke says fanzines began in the 1930s among science fiction fans and that punk zines such as Sniffin' Glue (1976-1977) used cut-and-paste methods. He describes photocopied images cut with scissors, hand lettering, Letraset and typewriter text. The exhibition covered by Eye on Design shows punk graphics from 1976 to 1986. These sources date the printed style, not its use on websites.",
+      "es": "Andy Clarke cuenta que los fanzines nacieron en los años treinta entre aficionados a la ciencia ficción y que los fanzines punk como Sniffin' Glue (1976-1977) usaban métodos de cortar y pegar. Describe imágenes fotocopiadas y recortadas con tijeras, rotulación a mano, Letraset y máquina de escribir. La exposición que comenta Eye on Design muestra gráfica punk de 1976 a 1986. Estas fuentes fechan el estilo impreso, no su uso en sitios web."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music, venues, zines and independent press",
+      "Activism and community projects",
+      "Campaigns that need a loud, handmade voice"
+    ],
+    "es": [
+      "Música, salas, fanzines y prensa independiente",
+      "Activismo y proyectos comunitarios",
+      "Campañas que necesitan una voz fuerte y artesanal"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Finance, health and official services",
+      "Dense data or long forms",
+      "Polished brands that only want the surface of punk"
+    ],
+    "es": [
+      "Finanzas, salud y servicios oficiales",
+      "Datos densos o formularios largos",
+      "Marcas pulidas que solo quieren la superficie del punk"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Black on off-white paper with one strong ink, such as red. Dirty tones come from the grain, not from more colors.",
+      "es": "Negro sobre papel blanquecino con una sola tinta fuerte, por ejemplo rojo. Los tonos sucios salen del grano, no de más colores."
+    },
+    "swatches": [
+      "#111111",
+      "#f1ede2",
+      "#a3231d"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Mixed cut-out, stencil or hand-lettered capitals for headlines, and a typewriter face for text. Keep long text in one plain, readable face.",
+      "es": "Mayúsculas recortadas, de plantilla o rotuladas a mano para los titulares y letra de máquina de escribir para el texto. Deja los textos largos en una sola letra sencilla y legible."
+    }
+  },
+  "motion": {
+    "en": "Little or none. Small jumps, like a badly fed photocopy, fit better than smooth easing. Static under prefers-reduced-motion.",
+    "es": "Poco o nada. Encajan mejor los saltos pequeños, como de fotocopia mal alimentada, que las transiciones suaves. Estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--zine-ink": "#111111",
+    "--zine-paper": "#f1ede2",
+    "--zine-spot": "#a3231d",
+    "--zine-type": "\"Courier Prime\", \"Courier New\", monospace"
+  },
+  "css_hints": [
+    ".scrap { background: var(--zine-paper); clip-path: polygon(0 3%, 98% 0, 100% 96%, 2% 100%); transform: rotate(-1.2deg); }",
+    "img { filter: grayscale(1) contrast(1.8); mix-blend-mode: multiply; }",
+    "Speckle: an SVG feTurbulence layer at low opacity, with pointer-events: none",
+    "Set each cut-out letter in an aria-hidden span and keep the full word as text for screen readers"
+  ],
+  "checklist": {
+    "en": [
+      "Body text sits on a clean area, not on speckle",
+      "Cut-out headlines are still real text",
+      "Only one ink color besides black",
+      "Rotation is small enough to read forms and links"
+    ],
+    "es": [
+      "El texto corrido va sobre una zona limpia, no sobre la mota",
+      "Los titulares recortados siguen siendo texto real",
+      "Un solo color de tinta además del negro",
+      "La rotación es pequeña y deja leer formularios y enlaces"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS clip-path, small rotations and an SVG noise filter cover the look. Make your own scans and textures.",
+      "es": "Bastan clip-path de CSS, rotaciones pequeñas y un filtro de ruido en SVG. Haz tus propios escaneos y texturas."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Distressed type and textured backgrounds lower legibility.",
+      "es": "La letra desgastada y los fondos con textura reducen la legibilidad."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a punk fanzine: off-white photocopied paper with visible speckle, black ink plus one red, a headline built from mismatched cut-out letters, typewriter body text on slightly rotated torn strips, and high-contrast black-and-white images. Keep body text on clean paper, keep headlines as real text, and leave forms unrotated. Use only original or licensed images.",
+    "es": "Rediseña esta página como un fanzine punk: papel blanquecino fotocopiado con mota visible, tinta negra más un rojo, un titular hecho con letras recortadas que no casan entre sí, texto de máquina de escribir sobre tiras rasgadas un poco giradas e imágenes en blanco y negro muy contrastadas. Deja el texto corrido sobre papel limpio, los titulares como texto real y los formularios sin girar. Usa solo imágenes originales o con licencia."
+  },
+  "examples": [
+    {
+      "title": "Pega Um!",
+      "url": "https://pega-um.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Site of a Brazilian fanzine from Poços de Caldas. It shows distressed cut-out capitals in dark red, typewriter text on strips, worn paper and high-contrast illustration. Its middle column is a public chat, so the messages are not written by the site.",
+        "es": "Sitio de un fanzine brasileño de Poços de Caldas. Muestra mayúsculas recortadas y gastadas en rojo oscuro, texto de máquina de escribir sobre tiras, papel desgastado e ilustración muy contrastada. La columna central es un chat público, así que los mensajes no son del sitio."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Distorama",
+      "url": "https://distorama.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "A softer example: a zine and gig guide from Toulouse with a hand-drawn black-and-white cover. The interface is clean, with rounded buttons and no photocopy texture. Reading it as punk zine is our judgement.",
+        "es": "Un ejemplo más suave: fanzine y agenda de conciertos de Toulouse con una portada en blanco y negro dibujada a mano. La interfaz es limpia, con botones redondeados y sin textura de fotocopia. Leerlo como fanzine punk es criterio nuestro."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "collage",
+    "anti-design",
+    "risograph",
+    "hand-drawn-ui",
+    "halftone"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Fanzinetastic web design! Raw inspiration from back in the day (Andy Clarke, Envato, 2025-02-03)",
+      "url": "https://elements.envato.com/learn/fanzine-web-design-inspiration",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Too Fast to Live, Too Young to Die: How Punk is Still Impacting Graphic Design (Eye on Design, 2019-04-09)",
+      "url": "https://eyeondesign.aiga.org/too-fast-to-live-too-young-to-die-how-punk-is-still-impacting-graphic-design/",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "The Art of Punk and the Punk Aesthetic (Rick Poynor, Design Observer, 2016-06-09)",
+      "url": "https://designobserver.com/the-art-of-punk-and-the-punk-aesthetic/",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

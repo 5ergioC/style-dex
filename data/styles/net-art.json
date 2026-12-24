@@ -1,0 +1,210 @@
+{
+  "slug": "net-art",
+  "name": {
+    "en": "Net art",
+    "es": "Net art"
+  },
+  "aliases": {
+    "en": [
+      "internet art",
+      "net.art"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "art-movement"
+  ],
+  "tags": [
+    "1990s",
+    "browser",
+    "code",
+    "conceptual",
+    "html",
+    "art"
+  ],
+  "moods": [
+    "raw",
+    "technical",
+    "serious"
+  ],
+  "summary": {
+    "en": "An art movement, not an interface style. Since the 1990s, net artists have made works on and for the internet, often using the web page, its code and its links as the material. Pages can look broken or refuse to explain themselves, and that confusion is part of the work.",
+    "es": "Un movimiento artístico, no un estilo de interfaz. Desde los años noventa, los artistas del net art hacen obras en internet y para internet, a menudo usando la página web, su código y sus enlaces como material. Las páginas pueden parecer rotas o negarse a dar explicaciones, y esa confusión forma parte de la obra."
+  },
+  "traits": {
+    "en": [
+      "The page itself is the work, with no title card or explanation",
+      "Code, markup or ASCII shown as image",
+      "Links that do not say where they lead, mazes and dead ends",
+      "Plain HTML: default type, flat color, underlined links, frames",
+      "Disorientation used on purpose"
+    ],
+    "es": [
+      "La propia página es la obra, sin cartela ni explicación",
+      "Código, marcado o ASCII mostrados como imagen",
+      "Enlaces que no dicen adónde llevan, laberintos y callejones sin salida",
+      "HTML básico: tipografía por defecto, color plano, enlaces subrayados, marcos",
+      "Desorientación usada a propósito"
+    ]
+  },
+  "origin": {
+    "era": "1990s",
+    "place": "International",
+    "notes": {
+      "en": "Tate says net art 'emerged in the 1990s' and uses the term for the same thing as internet art. Digital Canon dates JODI's first website to 1995 and says JODI's server was shown at documenta X in 1997. It is often seen as part of a group with Vuk Cosic, Alexei Shulgin and Olia Lialina.",
+      "es": "La Tate dice que el net art 'surgió en los años noventa' y usa el término como sinónimo de internet art. Digital Canon fecha el primer sitio de JODI en 1995 y cuenta que su servidor se mostró en documenta X en 1997. Suele verse como parte de un grupo con Vuk Cosic, Alexei Shulgin y Olia Lialina."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Artist sites, exhibitions and online art pieces",
+      "Teaching how the web works by exposing it",
+      "Experimental pages where getting lost is the point"
+    ],
+    "es": [
+      "Sitios de artistas, exposiciones y obras en línea",
+      "Enseñar cómo funciona la web dejándola a la vista",
+      "Páginas experimentales en las que perderse es la idea"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Any task a visitor must complete",
+      "Navigation, checkout, health or public services",
+      "Copying a specific artwork instead of its approach"
+    ],
+    "es": [
+      "Cualquier tarea que la persona deba completar",
+      "Navegación, compras, salud o servicios públicos",
+      "Copiar una obra concreta en lugar de su planteamiento"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "There is no fixed palette. The works seen use browser defaults: green or white on pure black, and plain link colors.",
+      "es": "No hay una paleta fija. Las obras vistas usan los colores por defecto del navegador: verde o blanco sobre negro puro y colores de enlace sin tratar."
+    },
+    "swatches": [
+      "#000000",
+      "#00ff00",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Browser default serif or monospace, at default sizes. Type is treated as raw output, not as branding.",
+      "es": "Serif o monoespaciada por defecto del navegador, en tamaños por defecto. La letra es salida en bruto, no marca."
+    }
+  },
+  "motion": {
+    "en": "Usually none beyond page loads and blinking text of the period. If something blinks, keep it below three flashes per second and stop it under prefers-reduced-motion.",
+    "es": "Normalmente ninguno, salvo cargas de página y texto parpadeante de la época. Si algo parpadea, que sea a menos de tres destellos por segundo y que se detenga con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--net-bg": "#000000",
+    "--net-ink": "#00ff00",
+    "--net-link": "#00ff00",
+    "--net-font": "ui-monospace, \"Courier New\", monospace"
+  },
+  "css_hints": [
+    "pre { white-space: pre; overflow-x: auto; font: 14px/1.2 var(--net-font); }",
+    "a { color: var(--net-link); text-decoration: underline; }",
+    "Give ASCII drawings role=\"img\" and an aria-label that describes them"
+  ],
+  "checklist": {
+    "en": [
+      "The page is presented as an artwork, not as a usable product",
+      "ASCII or code images have a text alternative",
+      "There is a real way out: the back button works",
+      "Text contrast is still readable"
+    ],
+    "es": [
+      "La página se presenta como obra, no como producto utilizable",
+      "Las imágenes de código o ASCII tienen alternativa en texto",
+      "Hay una salida real: el botón de retroceso funciona",
+      "El contraste del texto sigue siendo legible"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain HTML is enough. Avoid tricks that trap the visitor, open windows or imitate malware.",
+      "es": "Basta con HTML básico. Evita trucos que atrapen al visitante, abran ventanas o imiten software malicioso."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "excellent",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Very light, but confusing by design: unexplained links and code as image shut out many visitors, including screen-reader users.",
+      "es": "Muy ligero, pero confuso a propósito: los enlaces sin explicar y el código como imagen dejan fuera a muchas personas, también a quienes usan lector de pantalla."
+    }
+  },
+  "prompt": {
+    "en": "Make a single web page in the spirit of 1990s net art. The page is the work: no title, no explanation. Use plain HTML, one monospace font, green on black, an original ASCII drawing in a pre element and underlined links that lead to small pages without saying where they go. Do not copy an existing artwork. Give the drawing a text description, keep the back button working, and use no flashing.",
+    "es": "Haz una sola página web con el espíritu del net art de los años noventa. La página es la obra: sin título ni explicación. Usa HTML básico, una sola fuente monoespaciada, verde sobre negro, un dibujo ASCII original en un elemento pre y enlaces subrayados que lleven a páginas pequeñas sin decir adónde van. No copies una obra existente. Pon una descripción en texto al dibujo, deja que funcione el botón de retroceso y no uses destellos."
+  },
+  "examples": [
+    {
+      "title": "wwwwwwwww.jodi.org (JODI)",
+      "url": "https://wwwwwwwww.jodi.org/",
+      "type": "site",
+      "note": {
+        "en": "A work of net art. The first page is green, underlined ASCII code on black. Digital Canon says the page source shows the text as a diagram of a nuclear bomb.",
+        "es": "Una obra de net art. La primera página es código ASCII verde y subrayado sobre negro. Digital Canon cuenta que en el código fuente ese texto forma el diagrama de una bomba nuclear."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "My boyfriend came back from the war (Olia Lialina)",
+      "url": "http://www.teleportacia.org/war/",
+      "type": "site",
+      "note": {
+        "en": "A work of net art told through links: white text on black, starting from two short sentences. It only loads over http, so browsers may warn that the connection is not secure.",
+        "es": "Una obra de net art contada con enlaces: texto blanco sobre negro a partir de dos frases cortas. Solo carga por http, así que el navegador puede avisar de que la conexión no es segura."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Superbad",
+      "url": "https://www.superbad.com/",
+      "type": "site",
+      "note": {
+        "en": "Opens on a logo that leads to pages with no explanation. The inner page seen tiled technical drawings behind a cartoon head and red coded links. We only saw two pages, and no source opened here calls it net art: that is our reading.",
+        "es": "Abre con un logotipo que lleva a páginas sin explicación. La página interior vista repetía planos técnicos detrás de una cabeza de caricatura y enlaces rojos en clave. Solo vimos dos páginas, y ninguna fuente abierta aquí lo llama net art: es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "ascii-rendering",
+    "anti-design",
+    "brutalism",
+    "web-1-0-geocities"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Internet Art (Tate)",
+      "url": "https://www.tate.org.uk/art/art-terms/i/internet-art",
+      "type": "museum",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "wwwwwwwww.jodi.org, JODI (Digital Canon)",
+      "url": "https://www.digitalcanon.nl/artworks/jodi-joan-heemskerk-dirk-paesmans/",
+      "type": "museum",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

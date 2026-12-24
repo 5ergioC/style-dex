@@ -1,0 +1,211 @@
+{
+  "slug": "acid-graphics",
+  "name": {
+    "en": "Acid graphics",
+    "es": "Acid graphics"
+  },
+  "aliases": {
+    "en": [
+      "Acidgrafix",
+      "acid design",
+      "Neu-Grunge"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "rave",
+    "techno",
+    "chrome",
+    "distorted-type",
+    "neon",
+    "2010s",
+    "music"
+  ],
+  "moods": [
+    "energetic",
+    "bold",
+    "raw",
+    "futuristic"
+  ],
+  "summary": {
+    "en": "A dark, ironic return to rave and psychedelic graphics that spread from the mid-2010s: liquid chrome, warped or sharpened lettering, neon green, Op Art patterns and packed compositions. It is common in posters and record sleeves for electronic music.",
+    "es": "Un regreso oscuro e irónico a la gráfica rave y psicodélica que se extendió desde mediados de los 2010: cromo líquido, letras deformadas o afiladas, verde neón, patrones de Op Art y composiciones abarrotadas. Es habitual en carteles y portadas de música electrónica."
+  },
+  "traits": {
+    "en": [
+      "Liquid or sharpened chrome lettering",
+      "Warped, stretched or mirrored type that crosses the page",
+      "Neon or acid green with magenta and black",
+      "Neo-tribal ornaments, star spikes, Op Art stripes and checkers",
+      "Crowded layers with little empty space"
+    ],
+    "es": [
+      "Letras de cromo líquido o afilado",
+      "Tipografía deformada, estirada o en espejo que cruza la página",
+      "Verde neón o ácido con magenta y negro",
+      "Adornos neotribales, estrellas de puntas, rayas y damero de Op Art",
+      "Capas apretadas con poco espacio vacío"
+    ]
+  },
+  "origin": {
+    "era": "Mid-2010s to present",
+    "notes": {
+      "en": "CARI lists it as Acidgrafix, 'mid 2010s - present', with Neu-Grunge as another name, and describes horror vacui, chrome type and odd textures. Emily Gosling (Eye on Design, 2019) separates its dark irony from 1960s psychedelia, and Mixmag Asia traces it to acid house and 1990s raves. The Acidgraphix account on Instagram began in 2018. Sources give a period, not a start year.",
+      "es": "CARI lo recoge como Acidgrafix, de mediados de los 2010 hasta hoy, con Neu-Grunge como otro nombre, y habla de horror vacui, letra cromada y texturas raras. Emily Gosling (Eye on Design, 2019) distingue su ironía oscura de la psicodelia de los sesenta, y Mixmag Asia lo remonta al acid house y las raves de los noventa. La cuenta Acidgraphix de Instagram empezó en 2018. Las fuentes dan un periodo, no un año de inicio."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Clubs, festivals, record labels and artists",
+      "Streetwear and youth campaigns",
+      "Event pages that live for a few weeks"
+    ],
+    "es": [
+      "Clubes, festivales, sellos y artistas",
+      "Ropa urbana y campañas juveniles",
+      "Páginas de eventos que duran unas semanas"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Long reading or complex tasks",
+      "Audiences sensitive to strong patterns",
+      "Brands that need calm or trust"
+    ],
+    "es": [
+      "Lectura larga o tareas complejas",
+      "Público sensible a los patrones intensos",
+      "Marcas que necesitan calma o confianza"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Black or a dark gradient, silver chrome, and one or two acid colors such as neon green and magenta. A strict black-and-white version also works.",
+      "es": "Negro o un degradado oscuro, cromo plateado y uno o dos colores ácidos, como verde neón y magenta. También funciona una versión solo en blanco y negro."
+    },
+    "swatches": [
+      "#050505",
+      "#b6ff00",
+      "#ff2bd6",
+      "#c8ccd4"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "One distorted display word at a huge size. Pair it with a small neutral grotesque for all information.",
+      "es": "Una sola palabra deformada a tamaño enorme. Acompáñala de una grotesca neutra y pequeña para toda la información."
+    }
+  },
+  "motion": {
+    "en": "Slow liquid warping or a chrome shine that drifts. Never strobe or vibrate stripes, and freeze it under prefers-reduced-motion.",
+    "es": "Deformación líquida lenta o un brillo de cromo que se desplaza. Nunca uses estrobo ni rayas que vibren, y congélalo con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--acid-bg": "#050505",
+    "--acid-green": "#b6ff00",
+    "--acid-magenta": "#ff2bd6",
+    "--acid-chrome": "linear-gradient(180deg, #ffffff, #8b919c 45%, #1d2026 52%, #dfe3ea)"
+  },
+  "css_hints": [
+    "h1 { background: var(--acid-chrome); -webkit-background-clip: text; color: transparent; transform: scaleX(1.4) skewX(-8deg); }",
+    "Warp with an SVG filter: feTurbulence plus feDisplacementMap on the display word only",
+    "Iridescent metal: a conic-gradient under a blurred highlight, with mix-blend-mode: hard-light",
+    "Give clipped text a solid color in forced-colors mode"
+  ],
+  "checklist": {
+    "en": [
+      "Date, place and links are in plain readable type",
+      "Only the display word is distorted",
+      "No flashing, and no vibrating stripes behind text",
+      "Acid green is used on black, never on white, for text"
+    ],
+    "es": [
+      "La fecha, el lugar y los enlaces van en letra sencilla y legible",
+      "Solo se deforma la palabra principal",
+      "Sin destellos y sin rayas que vibren detrás del texto",
+      "El verde ácido se usa sobre negro, nunca sobre blanco, para el texto"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "SVG filters and CSS gradients cover a flat version. Real liquid metal needs a shader or a rendered image.",
+      "es": "Los filtros SVG y los degradados CSS bastan para una versión plana. El metal líquido real necesita un shader o una imagen renderizada."
+    }
+  },
+  "ratings": {
+    "complexity": "high",
+    "performance": "moderate",
+    "accessibility": "risky",
+    "notes": {
+      "en": "Distorted type is hard to read, and dense stripes can cause discomfort. SVG filters on large areas are slow.",
+      "es": "La letra deformada cuesta de leer y las rayas densas pueden molestar. Los filtros SVG en zonas grandes son lentos."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as acid graphics for an electronic music event: black background, one huge chrome word with sharpened, stretched letters crossing the screen, neon green and magenta liquid shapes, neo-tribal ornaments and star spikes, tightly layered. Put date, place, line-up and links in a small neutral sans on solid black. No strobe, no vibrating stripes, and no motion under prefers-reduced-motion.",
+    "es": "Rediseña esta página como acid graphics para un evento de música electrónica: fondo negro, una palabra enorme de cromo con letras afiladas y estiradas que cruce la pantalla, formas líquidas verde neón y magenta, adornos neotribales y estrellas de puntas, todo en capas apretadas. Pon la fecha, el lugar, el cartel y los enlaces en una sans neutra y pequeña sobre negro sólido. Sin estrobo, sin rayas que vibren y sin movimiento con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "FOLD",
+      "url": "https://www.fold.london/",
+      "type": "site",
+      "note": {
+        "en": "Site of a London club. The front page shows sharp chrome letters across the screen, iridescent metal, a capsule of acid green liquid shapes, magenta and neon lines. The site does not use the name of the style; the reading is ours.",
+        "es": "Sitio de un club de Londres. La portada muestra letras de cromo afiladas a lo ancho de la pantalla, metal iridiscente, una cápsula con formas líquidas verde ácido, magenta y líneas neón. El sitio no usa el nombre del estilo; la lectura es nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "_electronics_ (blnklctrncs)",
+      "url": "https://blnklctrncs.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Record label and art collective from Ohio. Tiled neo-tribal ornaments with a chrome sheen, star spikes and one huge word crossing the page, all in black and white, so it lacks the acid colors. The reading is ours.",
+        "es": "Sello y colectivo de arte de Ohio. Mosaico de adornos neotribales con brillo de cromo, estrellas de puntas y una palabra enorme que cruza la página, todo en blanco y negro, así que faltan los colores ácidos. La lectura es nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "psychedelic",
+    "liquid-metal",
+    "op-art",
+    "anti-design",
+    "kinetic-typography",
+    "neo-gothic"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Acidgrafix (Consumer Aesthetics Research Institute)",
+      "url": "https://cari.institute/aesthetics/acidgrafix",
+      "type": "dataset",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Acid Graphics Are the New Psychedelia (Emily Gosling, Eye on Design, 2019-09-05)",
+      "url": "https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "CTRL+Print Vol. 2 / Vaporwave, Acidgrafix & Cybersigilism (Farhana, Mixmag Asia, 2026-06-05)",
+      "url": "https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}

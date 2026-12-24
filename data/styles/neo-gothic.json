@@ -1,0 +1,206 @@
+{
+  "slug": "neo-gothic",
+  "name": {
+    "en": "Neo-gothic",
+    "es": "Neogótico"
+  },
+  "aliases": {
+    "en": [
+      "Future Medieval"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "blackletter",
+    "medieval",
+    "gothic",
+    "ornament",
+    "dark",
+    "2020s"
+  ],
+  "moods": [
+    "serious",
+    "elegant",
+    "bold",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "A current graphic revival of medieval and gothic forms: blackletter titles, illuminated initials, pointed arches, crosses, and old paintings or engravings on black or parchment. Dense ornament and dark symbolism replace clean minimalism.",
+    "es": "Un resurgimiento gráfico actual de formas medievales y góticas: títulos en letra gótica, iniciales iluminadas, arcos apuntados, cruces y pinturas o grabados antiguos sobre negro o pergamino. El ornamento denso y el simbolismo oscuro sustituyen al minimalismo limpio."
+  },
+  "traits": {
+    "en": [
+      "Blackletter headlines, sometimes hard to read",
+      "An illuminated or red initial",
+      "Pointed arches, crosses and framing borders",
+      "Medieval paintings, engravings and strange creatures",
+      "Black or parchment with red, gold or metal"
+    ],
+    "es": [
+      "Titulares en letra gótica, a veces difíciles de leer",
+      "Una inicial iluminada o en rojo",
+      "Arcos apuntados, cruces y marcos",
+      "Pinturas medievales, grabados y criaturas extrañas",
+      "Negro o pergamino con rojo, oro o metal"
+    ]
+  },
+  "origin": {
+    "era": "2020s revival",
+    "notes": {
+      "en": "Elizabeth Goodspeed describes the trend in It's Nice That (2024) and calls it 'Future Medieval'. She says blackletter had been coming back 'for a few years' and names the EP-1320 microsite as an example. We use 'neo-gothic' as a wider name that includes darker, ornamental sites; that choice is ours. It is not the Gothic Revival in architecture. No source gives a start year.",
+      "es": "Elizabeth Goodspeed describe la tendencia en It's Nice That (2024) y la llama 'Future Medieval'. Dice que la letra gótica llevaba 'unos años' volviendo y pone como ejemplo el micrositio del EP-1320. Usamos 'neogótico' como nombre más amplio, que incluye sitios oscuros y ornamentales; esa elección es nuestra. No es la arquitectura neogótica. Ninguna fuente da un año de inicio."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music, fashion, games and fantasy worlds",
+      "Product launches with a story to tell",
+      "Occult, literary or historical projects"
+    ],
+    "es": [
+      "Música, moda, videojuegos y mundos de fantasía",
+      "Lanzamientos de producto con una historia que contar",
+      "Proyectos esotéricos, literarios o históricos"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Long text or small labels in blackletter",
+      "Everyday tools and dashboards",
+      "Contexts where blackletter could be read as extremist"
+    ],
+    "es": [
+      "Textos largos o etiquetas pequeñas en letra gótica",
+      "Herramientas cotidianas y paneles de datos",
+      "Contextos en los que la letra gótica pueda leerse como extremista"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Near-black or parchment as the ground, bone white text, and one accent in blood red, old gold or silver.",
+      "es": "Casi negro o pergamino de fondo, texto blanco hueso y un acento en rojo sangre, oro viejo o plata."
+    },
+    "swatches": [
+      "#0f0e0d",
+      "#e8dfc8",
+      "#d8433b",
+      "#b8924a"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Blackletter only for the title and initials. Set everything else in an old-style serif at a comfortable size.",
+      "es": "Letra gótica solo para el título y las iniciales. El resto, en una serif de estilo antiguo a un tamaño cómodo."
+    }
+  },
+  "motion": {
+    "en": "Slow and sparse: candle-like glow or a title that fades in. No flicker, and static under prefers-reduced-motion.",
+    "es": "Lento y escaso: un brillo como de vela o un título que aparece poco a poco. Sin parpadeo y estático con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--gothic-bg": "#0f0e0d",
+    "--gothic-ink": "#e8dfc8",
+    "--gothic-red": "#d8433b",
+    "--gothic-gold": "#b8924a",
+    "--gothic-display": "\"UnifrakturCook\", \"Pirata One\", serif"
+  },
+  "css_hints": [
+    "Pointed arch: an SVG clipPath with two arcs that meet at the top, applied to the hero image",
+    "p:first-of-type::first-letter { font: 4em/0.8 var(--gothic-display); float: left; color: var(--gothic-red); }",
+    ".frame { border: 1px solid var(--gothic-gold); outline: 1px solid var(--gothic-gold); outline-offset: 6px; }",
+    "Dark blood reds fail contrast on near-black: lighten the red, as here, or keep it for ornament"
+  ],
+  "checklist": {
+    "en": [
+      "Blackletter is limited to large titles",
+      "Body text is a readable serif with strong contrast",
+      "Old images are in the public domain or licensed",
+      "The page has no symbols tied to hate groups"
+    ],
+    "es": [
+      "La letra gótica se limita a títulos grandes",
+      "El texto corrido es una serif legible con buen contraste",
+      "Las imágenes antiguas son de dominio público o tienen licencia",
+      "La página no usa símbolos ligados a grupos de odio"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS and SVG are enough. Open-license blackletter fonts exist; check each license.",
+      "es": "Bastan CSS y SVG. Hay fuentes góticas con licencia abierta; comprueba cada licencia."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Blackletter is slow to read, and dark reds and golds easily fail contrast on black.",
+      "es": "La letra gótica se lee despacio, y los rojos y dorados oscuros suelen fallar en contraste sobre negro."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page in a neo-gothic direction: near-black background, bone-white text, a large blackletter title with a red illuminated initial, a pointed-arch frame around the hero image, thin gold double borders and public-domain engravings. Use an old-style serif for all body text and interface labels. Keep blackletter for titles only and check contrast on every red or gold text.",
+    "es": "Rediseña esta página con dirección neogótica: fondo casi negro, texto blanco hueso, un título grande en letra gótica con inicial roja iluminada, un marco de arco apuntado alrededor de la imagen principal, bordes dobles finos dorados y grabados de dominio público. Usa una serif de estilo antiguo para todo el texto corrido y las etiquetas de la interfaz. Deja la letra gótica solo para títulos y comprueba el contraste de cada texto rojo o dorado."
+  },
+  "examples": [
+    {
+      "title": "EP-1320 medieval (Teenage Engineering)",
+      "url": "https://teenage.engineering/products/ep-1320",
+      "type": "site",
+      "note": {
+        "en": "Product page for a sampler. It opens on black with a blackletter 'Medieval', a red illuminated M, a pointed arch and a painted musician in medieval style. Goodspeed names this product's microsite as an example of the trend.",
+        "es": "Página de producto de un sampler. Abre en negro con 'Medieval' en letra gótica, una M roja iluminada, un arco apuntado y un músico pintado al estilo medieval. Goodspeed cita el micrositio de este producto como ejemplo de la tendencia."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Corvus Obscurus",
+      "url": "https://corvusobscurus.com/",
+      "type": "site",
+      "note": {
+        "en": "Personal site about the occult: blackletter headings and dates, ravens and candles in the header, dark gray ground and a readable serif for text. Calling it neo-gothic is our reading.",
+        "es": "Sitio personal sobre ocultismo: titulares y fechas en letra gótica, cuervos y velas en la cabecera, fondo gris oscuro y una serif legible para el texto. Llamarlo neogótico es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Chrome Hearts",
+      "url": "https://www.chromehearts.com/",
+      "type": "site",
+      "note": {
+        "en": "Weaker example: the brand uses a blackletter logo with a cross, but the rest of the shop is plain.",
+        "es": "Ejemplo más flojo: la marca usa un logotipo en letra gótica con una cruz, pero el resto de la tienda es sobrio."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "art-nouveau",
+    "maximalism-web",
+    "collage",
+    "acid-graphics"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Heralding the ancient and otherworldly charm of Future Medieval graphics (Elizabeth Goodspeed, It's Nice That, 2024-08-15)",
+      "url": "https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824",
+      "type": "article",
+      "accessed_at": "2026-12-24"
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}
