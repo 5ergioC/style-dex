@@ -272,4 +272,4 @@ Evidence and search log are in `batch-alt.md`. Sergio chose the eleven styles th
 - **Short of real sites after the final round:** `cyberdelia` (one clear site).
 - **Overlaps settled in the notes:** `indie-web-revival` against `web-1-0-geocities`; `seapunk` against `vaporwave`; `cyberdelia` against `psychedelic` and `acid-graphics`; `dreamcore` is related to `weirdcore`, not an alias.
 - **Names settled by Sergio:** `lain-web` (census slug was `breakcore`; StyleDex's own name), `terminal-ui` (was `terminal-crt-ui`; CRT is an optional trait), and `neo-gothic` with "Future Medieval" as an alias.
-- **Shortlist, awaiting Sergio's choice:** `scene-myspace` and `silicon-dreams` now meet both bars; `global-village-coffeehouse` meets them narrowly. No entries written.
+- **Shortlist:** Sergio chose `scene-myspace` and `silicon-dreams`; their entries are drafts in `data/styles/`. `global-village-coffeehouse` meets both bars narrowly and has no entry.

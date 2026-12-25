@@ -1,0 +1,238 @@
+{
+  "slug": "silicon-dreams",
+  "name": {
+    "en": "Silicon Dreams",
+    "es": "Silicon Dreams"
+  },
+  "aliases": {
+    "en": [
+      "Mind Warp"
+    ],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "early-cgi",
+    "ray-tracing",
+    "checkerboard",
+    "3d",
+    "surreal",
+    "1980s",
+    "1990s",
+    "retro-computing"
+  ],
+  "moods": [
+    "dreamy",
+    "futuristic",
+    "nostalgic",
+    "playful"
+  ],
+  "summary": {
+    "en": "The surreal look of early 3D animation: checkerboard floors that run to the horizon, floating spheres and cubes, mirror chrome and impossible skies. Simple shapes and hard light make an empty, dreamlike world.",
+    "es": "El aspecto surrealista de la primera animación 3D: suelos de damero que llegan al horizonte, esferas y cubos flotantes, cromo de espejo y cielos imposibles. Las formas simples y la luz dura crean un mundo vacío, como de sueño."
+  },
+  "traits": {
+    "en": [
+      "Checkerboard or grid floor in deep perspective",
+      "Floating spheres, cubes and other basic solids",
+      "Mirror chrome or rainbow surfaces",
+      "An unreal sky: too blue, violet or full of stars",
+      "3D objects or beveled plates used as the menu"
+    ],
+    "es": [
+      "Suelo de damero o cuadrícula en perspectiva profunda",
+      "Esferas, cubos y otros sólidos básicos que flotan",
+      "Superficies de cromo de espejo o arcoíris",
+      "Un cielo irreal: demasiado azul, violeta o lleno de estrellas",
+      "Objetos 3D o placas biseladas usados como menú"
+    ]
+  },
+  "origin": {
+    "era": "Late 1980s to late 1990s",
+    "notes": {
+      "en": "The name and period come from CARI, which credits Karl Kraft with coining it and defines it only as 'the surrealist aesthetics of the early days of 3D animation'. The list of traits is ours, drawn from ray-tracing history and the sites below. Ernie Wright describes the balls over a checkerboard floor in Turner Whitted's 1980 ray-tracing paper and the 1986 Amiga demo of a robot juggling mirror balls. Benj Edwards (2011) writes of bizarre amateur 3D art shared on bulletin boards in the early 1990s. It differs from webgl-3d-scene, which is a technique, and from synthwave-outrun, which adds neon, sunsets and 1980s nostalgia.",
+      "es": "El nombre y el periodo vienen de CARI, que atribuye el término a Karl Kraft y lo define solo como 'the surrealist aesthetics of the early days of 3D animation'. La lista de rasgos es nuestra, a partir de la historia del trazado de rayos y de los sitios de abajo. Ernie Wright describe las bolas sobre un suelo de damero del artículo de Turner Whitted de 1980 y la demo de Amiga de 1986 con un robot que hace malabares con bolas de espejo. Benj Edwards (2011) habla del extraño arte 3D aficionado que se compartía en BBS a principios de los noventa. Se distingue de webgl-3d-scene, que es una técnica, y de synthwave-outrun, que añade neón, atardeceres y nostalgia de los ochenta."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Music, games and digital art with a surreal tone",
+      "Landing pages built around one memorable scene",
+      "Projects about computing or animation history"
+    ],
+    "es": [
+      "Música, juegos y arte digital de tono surrealista",
+      "Páginas de aterrizaje construidas sobre una escena memorable",
+      "Proyectos sobre historia de la informática o la animación"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Pages with a lot of text or data",
+      "Slow devices, if the scene is drawn live",
+      "Brands that need a current, realistic 3D look"
+    ],
+    "es": [
+      "Páginas con mucho texto o datos",
+      "Dispositivos lentos, si la escena se dibuja en vivo",
+      "Marcas que necesiten un 3D actual y realista"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "A saturated sky, blue or violet, over a black and white floor. Primary colors or a rainbow on the objects, silver on the frames.",
+      "es": "Un cielo saturado, azul o violeta, sobre un suelo blanco y negro. Colores primarios o arcoíris en los objetos, plata en los marcos."
+    },
+    "swatches": [
+      "#1f4fd8",
+      "#3c0a78",
+      "#ffffff",
+      "#0b0b12",
+      "#c4ccd6",
+      "#e8452c"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Heavy italic or extruded sans for the title, as if it were an object in the scene. Plain sans or monospace on solid panels for text.",
+      "es": "Sans gruesa en cursiva o extruida para el título, como si fuera un objeto de la escena. Sans sencilla o monoespaciada sobre paneles sólidos para el texto."
+    }
+  },
+  "motion": {
+    "en": "Slow, even rotation and floating, with no easing tricks. A pre-rendered still works too, and is the right choice under prefers-reduced-motion.",
+    "es": "Rotación y flotación lentas y uniformes, sin efectos de aceleración. Una imagen fija ya renderizada también sirve, y es lo adecuado con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--dream-sky": "#1f4fd8",
+    "--dream-dusk": "#3c0a78",
+    "--dream-tile-light": "#ffffff",
+    "--dream-tile-dark": "#0b0b12",
+    "--dream-chrome": "#c4ccd6",
+    "--dream-accent": "#e8452c"
+  },
+  "css_hints": [
+    ".floor { background: repeating-conic-gradient(var(--dream-tile-dark) 0 25%, var(--dream-tile-light) 0 50%) 0 0 / 120px 120px; transform: perspective(500px) rotateX(70deg); transform-origin: top; }",
+    ".sphere { border-radius: 50%; background: radial-gradient(circle at 32% 28%, #ffffff, var(--dream-chrome) 22%, #3a4454 60%, var(--dream-tile-dark)); }",
+    ".panel { background: var(--dream-tile-dark); color: var(--dream-tile-light); border: 6px outset var(--dream-chrome); }",
+    "For real reflections, render a still image or use three.js with a mirror material and a simple sky map"
+  ],
+  "checklist": {
+    "en": [
+      "The floor recedes to a visible horizon",
+      "Shapes are simple solids with hard light",
+      "Text sits on a solid panel, never on the checkerboard",
+      "A 3D menu also works by keyboard and has text labels",
+      "A still image replaces the scene under prefers-reduced-motion"
+    ],
+    "es": [
+      "El suelo se aleja hasta un horizonte visible",
+      "Las formas son sólidos simples con luz dura",
+      "El texto va sobre un panel sólido, nunca sobre el damero",
+      "Un menú 3D funciona también con teclado y tiene etiquetas de texto",
+      "Una imagen fija sustituye a la escena con prefers-reduced-motion"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "CSS handles a floor and a few spheres. A pre-rendered image from any 3D program is lighter than a live scene; use three.js only if visitors interact with it.",
+      "es": "CSS basta para un suelo y unas esferas. Una imagen renderizada en cualquier programa 3D pesa menos que una escena en vivo; usa three.js solo si se va a interactuar con ella."
+    }
+  },
+  "ratings": {
+    "complexity": "medium",
+    "performance": "moderate",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Cost depends on the method: stills are cheap, live 3D is not. High-contrast checkerboards in motion can cause discomfort.",
+      "es": "El coste depende del método: las imágenes fijas son ligeras, el 3D en vivo no. Los dameros muy contrastados en movimiento pueden causar molestias."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as an early 1990s computer animation still: a black and white checkerboard floor running to the horizon under an unreal saturated blue sky, one large chrome sphere in the center, small cubes and spheres floating around it, hard shadows and simple geometry. Set the title as heavy extruded letters inside the scene, and put navigation on beveled silver plates with text labels. Keep body text on solid dark panels. No neon sunset, no realistic materials. Show a still image under prefers-reduced-motion.",
+    "es": "Rediseña esta página como un fotograma de animación por ordenador de principios de los noventa: un suelo de damero blanco y negro hasta el horizonte bajo un cielo azul saturado e irreal, una gran esfera de cromo en el centro, cubos y esferas pequeños flotando alrededor, sombras duras y geometría simple. Pon el título como letras gruesas extruidas dentro de la escena y la navegación en placas plateadas biseladas con etiquetas de texto. Mantén el texto sobre paneles oscuros sólidos. Sin atardecer de neón ni materiales realistas. Muestra una imagen fija con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "infi-power",
+      "url": "https://infi-power.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Personal site and the clearest example: a large rainbow sphere with a wire grid, a violet grid floor to the horizon, floating cubes and spheres, and beveled plates as the menu. Constant motion. That it shows the style is our reading.",
+        "es": "Sitio personal y el ejemplo más claro: una gran esfera arcoíris con malla, un suelo de cuadrícula violeta hasta el horizonte, cubos y esferas flotantes, y placas biseladas como menú. Movimiento constante. Que muestra el estilo es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Spacelix Opera",
+      "url": "https://spacelix-opera.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Page for a game by Felix Lipski, who calls it 'an exploration of early computer aesthetics' and an homage to the demoscene. Giant letters filled with a perspective checkerboard, over stars. It has background music set to autoplay, with a pause button.",
+        "es": "Página de un juego de Felix Lipski, que lo llama 'an exploration of early computer aesthetics' y homenaje a la demoscene. Letras gigantes rellenas de damero en perspectiva, sobre estrellas. Tiene música de fondo con inicio automático y un botón de pausa."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "Lucid Questions",
+      "url": "https://lucidquestions.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Softer example: a blurred checkerboard floor and blue sky behind riveted metal panels. The site, about dreams and art, was still under construction when checked. That it shows the style is our reading.",
+        "es": "Ejemplo más suave: un suelo de damero y un cielo azul desenfocados detrás de paneles metálicos con remaches. El sitio, sobre sueños y arte, seguía en construcción al revisarlo. Que muestra el estilo es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "webgl-3d-scene",
+    "synthwave-outrun",
+    "vaporwave",
+    "y2k",
+    "skeuomorphism"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "Silicon Dreams (Consumer Aesthetics Research Institute)",
+      "url": "https://cari.institute/aesthetics/silicon-dreams",
+      "type": "dataset",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "Source of the name, alternate name and period. The description is one sentence.",
+        "es": "Fuente del nombre, del nombre alternativo y del periodo. La descripción es una sola frase."
+      }
+    },
+    {
+      "title": "Amiga Juggler Animation (Ernie Wright, archived copy)",
+      "url": "https://www.randelshofer.ch/animations/anims/ernie_wright/mywebpages.comcast.net/erniew/juggler.html",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "On early ray tracing; it does not use the style name.",
+        "es": "Sobre los inicios del trazado de rayos; no usa el nombre del estilo."
+      }
+    },
+    {
+      "title": "Head-Tripping 3D Art of the Early 1990s (Benj Edwards, Vintage Computing and Gaming, 2011-05-29)",
+      "url": "https://www.vintagecomputing.com/index.php/archives/773/head-tripping-3d-art-of-the-early-1990s",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "On amateur 3D images of the early 1990s; it does not use the style name.",
+        "es": "Sobre imágenes 3D de aficionados de principios de los noventa; no usa el nombre del estilo."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}
