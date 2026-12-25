@@ -1,0 +1,84 @@
+/* Neo-gothic decor. The arch is four nested shapes: gold, dark, gold, picture. */
+.word {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  align-self: end;
+}
+
+.initial {
+  flex: none;
+  width: clamp(5rem, 14cqi, 9.5rem);
+}
+
+.rest {
+  /* The letters stand on the same line as the frame; the g hangs below it. */
+  flex: 0 1 auto;
+  width: clamp(11rem, 36cqi, 24rem);
+  margin-bottom: clamp(-3rem, -4cqi, -1.4rem);
+}
+
+.arch {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+
+.clip {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.stone,
+.gap,
+.gold,
+.engraving {
+  display: block;
+  clip-path: url("#sd-neo-gothic-arch");
+}
+
+.stone {
+  padding: 2px;
+  background: #b8924a;
+}
+
+.gap {
+  padding: 8px;
+  background: #0f0e0d;
+}
+
+.gold {
+  padding: 4px;
+  background: #b8924a;
+}
+
+.engraving {
+  position: relative;
+  aspect-ratio: 0.72;
+  background: #d8cbb4;
+}
+
+/* The print is nearly square: it fades into blank paper so the arch can rise above it. */
+.engraving::before {
+  content: "";
+  position: absolute;
+  inset: 18% 0 0;
+  background: url("/sample-img/griffin.webp") 46% 100% / cover;
+  -webkit-mask-image: linear-gradient(transparent, #000 22%);
+  mask-image: linear-gradient(transparent, #000 22%);
+}
+
+@container (max-width: 46rem) {
+  .word {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .arch {
+    grid-row: 2;
+    justify-self: center;
+    width: min(17rem, 100%);
+    margin-top: 1rem;
+  }
+}

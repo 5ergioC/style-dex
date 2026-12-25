@@ -1,0 +1,80 @@
+/* Weirdcore decor. Doubled class beats the template's ".root > *" rule. */
+.place.place {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+}
+
+/* Wider than the page, so the swings hang to the right of the text box. */
+.place::before {
+  content: "";
+  position: absolute;
+  inset: 0 -28% 0 0;
+  background: #7b8a5a url("/sample-img/playground.webp") 0 100% / cover;
+  image-rendering: pixelated;
+}
+
+.eye {
+  position: absolute;
+  top: 1.25rem;
+  right: 9cqi;
+  width: min(25rem, 58cqi);
+  aspect-ratio: 2;
+  background: url("/sample-img/winged-eye.webp") center / contain no-repeat;
+  image-rendering: pixelated;
+  transform: rotate(-3deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eye {
+    animation: hang 12s ease-in-out infinite;
+  }
+}
+
+@keyframes hang {
+  50% {
+    transform: translate(-6px, 9px) rotate(-2deg);
+  }
+}
+
+.line {
+  position: absolute;
+  top: 9.5rem;
+  left: 7cqi;
+  margin: 0;
+  color: #ff5fc4;
+  font: 700 clamp(1.75rem, 5cqi, 3.5rem) / 1.1 Arial, Helvetica, sans-serif;
+  /* The dark outline, not the pink, is what separates the letters from the ground (over 3:1 both ways). */
+  -webkit-text-stroke: 0.09em #3a0f2b;
+  paint-order: stroke fill;
+  transform: perspective(420px) rotateY(16deg) rotate(-2deg);
+  transform-origin: left;
+  text-shadow:
+    1px 1px #a3307c,
+    2px 2px #a3307c,
+    3px 3px #a3307c,
+    4px 4px #a3307c,
+    5px 5px #7a1f5b,
+    6px 6px #7a1f5b,
+    7px 7px #56143f;
+}
+
+@container (max-width: 54rem) {
+  /* The picture keeps to the top, where it can be seen, and thins out into plain grass. */
+  .place.place {
+    background: #929c70;
+  }
+  .place::before {
+    inset: 0 0 auto;
+    height: 27rem;
+    background-position: 40% 0;
+    -webkit-mask-image: linear-gradient(#000 70%, transparent);
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+  .eye {
+    top: 0.75rem;
+  }
+  .line {
+    top: 7.25rem;
+  }
+}

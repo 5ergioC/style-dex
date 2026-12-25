@@ -62,6 +62,21 @@ export type SampleCopy = {
   /** Lain web sample: the lines in its decorative windows. */
   lainUsers: string;
   lainSlogan: string;
+  /** Indie web sample: greeting, manifesto, badge words and webring neighbours ("|" separates items). */
+  indieHello: string;
+  indieManifesto: string;
+  indieBadges: string;
+  indieRing: string;
+  /** Scene MySpace sample: mood line, interests ("name: value" items separated by "|"), friends heading. */
+  sceneMood: string;
+  sceneInterests: string;
+  sceneInterestRows: string;
+  sceneFriends: string;
+  /** Weirdcore, seapunk and punk zine samples: their one loud line, and the zine's strip. */
+  weirdLine: string;
+  seaSlogan: string;
+  zineWord: string;
+  zineStrip: string;
 };
 
 type Props = {

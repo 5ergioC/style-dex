@@ -100,6 +100,24 @@ import terminalUi from "./terminal-ui/sample.module.css";
 import netArt from "./net-art/sample.module.css";
 import pc98 from "./pc-98/sample.module.css";
 import lainWeb from "./lain-web/sample.module.css";
+import indieWebRevival from "./indie-web-revival/sample.module.css";
+import sceneMyspace from "./scene-myspace/sample.module.css";
+import weirdcore from "./weirdcore/sample.module.css";
+import seapunk from "./seapunk/sample.module.css";
+import punkZine from "./punk-zine/sample.module.css";
+import neoGothic from "./neo-gothic/sample.module.css";
+import metalheart from "./metalheart/sample.module.css";
+import acidGraphics from "./acid-graphics/sample.module.css";
+import siliconDreams from "./silicon-dreams/sample.module.css";
+import { IndieWebRevivalDecor } from "./indie-web-revival/Decor";
+import { SceneMyspaceDecor } from "./scene-myspace/Decor";
+import { WeirdcoreDecor } from "./weirdcore/Decor";
+import { SeapunkDecor } from "./seapunk/Decor";
+import { PunkZineDecor } from "./punk-zine/Decor";
+import { NeoGothicDecor } from "./neo-gothic/Decor";
+import { MetalheartDecor } from "./metalheart/Decor";
+import { AcidGraphicsDecor } from "./acid-graphics/Decor";
+import { SiliconDreamsDecor } from "./silicon-dreams/Decor";
 import { TerminalDecor } from "./terminal-ui/Decor";
 import { NetArtDecor } from "./net-art/Decor";
 import { Pc98Decor } from "./pc-98/Decor";
@@ -210,6 +228,15 @@ const SAMPLES: Record<string, Sample> = {
   "net-art": css(netArt, NetArtDecor),
   "pc-98": css(pc98, Pc98Decor),
   "lain-web": css(lainWeb, LainWebDecor),
+  "indie-web-revival": css(indieWebRevival, IndieWebRevivalDecor),
+  "scene-myspace": css(sceneMyspace, SceneMyspaceDecor),
+  weirdcore: css(weirdcore, WeirdcoreDecor),
+  seapunk: css(seapunk, SeapunkDecor),
+  "punk-zine": css(punkZine, PunkZineDecor),
+  "neo-gothic": css(neoGothic, NeoGothicDecor),
+  metalheart: css(metalheart, MetalheartDecor),
+  "acid-graphics": css(acidGraphics, AcidGraphicsDecor),
+  "silicon-dreams": css(siliconDreams, SiliconDreamsDecor),
 };
 
 export const getSample = (slug: string): Sample | undefined => SAMPLES[slug];

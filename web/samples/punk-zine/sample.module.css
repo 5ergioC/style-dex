@@ -1,0 +1,114 @@
+/*
+ * Punk zine: photocopied paper with toner dirt, a headline of mismatched cut-out letters, typewriter strips, a
+ * photocopied picture, tape and crooked cuts (PunkZineDecor, ./Decor.tsx). Black plus one ink, red; the dirt is
+ * grain, not another colour. Body text sits on clean paper, and the form is never rotated.
+ */
+.root,
+.site {
+  --bg: #f1ede2;
+  --fg: #111111;
+  --muted: #33312c;
+  --surface: #fbf9f2;
+  --surface-fg: #111111;
+  --accent: #a3231d;
+  --accent-fg: #ffffff;
+  --border: #111111;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: "Courier New", Courier, monospace;
+  --font-display: "Courier New", Courier, monospace;
+  --font-mono: "Courier New", Courier, monospace;
+  --display-weight: 700;
+  --display-tracking: -0.04em;
+  --btn2-bg: #fbf9f2;
+  --btn2-fg: #111111;
+  --btn2-border: #111111;
+  --field-bg: #ffffff;
+  --field-border: #111111;
+  --field-placeholder: #55524a;
+  --focus: #a3231d;
+}
+
+.root {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  background: #f1ede2 url("/sample-img/toner-dirt.png");
+  font-weight: 700;
+}
+
+.root [data-part="hero"] {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  max-width: none;
+  margin-top: 0.5rem;
+  padding: 1.5rem 1.75rem 1.75rem;
+  background: #fbf9f2;
+  clip-path: polygon(0 2%, 23% 0, 51% 1.5%, 78% 0, 99% 1%, 100% 37%, 99.2% 68%, 100% 98%, 70% 100%, 38% 98.8%, 1% 100%, 0.6% 60%);
+}
+
+.root [data-part="eyebrow"] {
+  justify-self: start;
+  padding: 0 0.5rem;
+  background: #111111;
+  color: #ffffff;
+  transform: rotate(-1.5deg);
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.5rem, 4.2cqi, 2.5rem);
+}
+
+.root [data-part="button"] {
+  clip-path: polygon(1% 6%, 40% 0, 99% 4%, 100% 92%, 58% 100%, 0 95%);
+  border-width: 3px;
+  font-weight: 700;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  clip-path: none;
+  rotate: 0.8deg;
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.root [data-part="card"] {
+  border: 0;
+  padding: 1.5rem;
+  background: #111111;
+  color: #ffffff;
+  transform: rotate(-1deg);
+  clip-path: polygon(0 3%, 34% 0, 68% 2.5%, 99% 0, 100% 96%, 61% 100%, 30% 97.5%, 1% 100%);
+}
+
+.root [data-part="specimen"] {
+  border: 0;
+  padding: 1.5rem;
+  transform: rotate(0.8deg);
+  clip-path: polygon(1% 0, 45% 2%, 100% 0, 98.6% 50%, 100% 99%, 52% 97.5%, 0 100%, 1.4% 45%);
+}
+
+.root [data-part="glyphs"] {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+  color: #a3231d;
+}
+
+.root [data-part="field"] {
+  border: 3px solid #111111;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"] {
+    grid-row: 3;
+    padding: 1.25rem;
+  }
+  .root [data-part="grid"] {
+    grid-row: 4;
+  }
+}

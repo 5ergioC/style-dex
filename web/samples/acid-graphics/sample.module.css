@@ -1,0 +1,85 @@
+/*
+ * Acid graphics: a poster for a night of electronic music. One word in liquid chrome crosses the page over
+ * acid green and magenta metal, with neo-tribal ornament and star spikes (AcidGraphicsDecor, ./Decor.tsx).
+ * Only that word is warped. Everything to be read is a small neutral grotesque on solid black.
+ */
+.root,
+.site {
+  --bg: #050505;
+  --fg: #ffffff;
+  --muted: #d3d6dc;
+  --surface: #050505;
+  --surface-fg: #ffffff;
+  --accent: #b6ff00;
+  --accent-fg: #050505;
+  --border: #c8ccd4;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --display-weight: 700;
+  --display-tracking: -0.02em;
+  --btn2-bg: #050505;
+  --btn2-fg: #ff6be3;
+  --btn2-border: #ff2bd6;
+  --field-bg: #050505;
+  --field-border: #b6ff00;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+.root {
+  --poster: min(41cqi, 31rem);
+  grid-template-rows: calc(var(--poster) - 3rem) auto auto;
+}
+
+.root [data-part="hero"] {
+  grid-row: 2;
+  justify-self: end;
+  width: min(34rem, 100%);
+  max-width: none;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #050505;
+  border: 1px solid #c8ccd4;
+}
+
+.root [data-part="eyebrow"] {
+  color: #b6ff00;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.375rem, 3.4cqi, 2rem);
+}
+
+.root [data-part="button"] {
+  border-radius: 999px;
+}
+
+.root [data-part="grid"] {
+  grid-row: 3;
+  gap: 0;
+  border: 1px solid #c8ccd4;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border: 0;
+  box-shadow: 0 0 0 1px #c8ccd4;
+}
+
+.root [data-part="card-title"] {
+  color: #b6ff00;
+}
+
+.root [data-part="glyphs"] {
+  color: #ff6be3;
+}
+
+@container (max-width: 40rem) {
+  .root {
+    --poster: 68cqi;
+    grid-template-rows: calc(var(--poster) - 1.5rem) auto auto;
+  }
+}

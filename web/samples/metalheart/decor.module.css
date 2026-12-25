@@ -1,0 +1,84 @@
+/* Metalheart decor. Doubled class beats the template's ".root > *" rule. */
+.plate.plate {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 62%;
+  height: 31rem;
+  overflow: hidden;
+}
+
+.form {
+  position: absolute;
+  inset: 0;
+  background: url("/sample-img/metal-form.webp") 60% 50% / contain no-repeat;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.micro {
+  position: absolute;
+  color: #c9d3e0;
+  font: 0.625rem/1 Verdana, sans-serif;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.micro[data-at="top"] {
+  top: 1.5rem;
+  right: 4rem;
+}
+
+.micro[data-at="bottom"] {
+  right: 1.75rem;
+  bottom: 1.5rem;
+}
+
+.mark {
+  position: absolute;
+  width: 28px;
+}
+
+.mark[data-corner="nw"] {
+  left: 38%;
+  top: 0.75rem;
+}
+
+.mark[data-corner="ne"] {
+  right: 1rem;
+  top: 0.75rem;
+}
+
+.mark[data-corner="se"] {
+  right: 1rem;
+  bottom: 3rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lines {
+    animation: lock 1.1s cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes lock {
+  from {
+    transform: rotate(-40deg) scale(1.12);
+    opacity: 0;
+  }
+}
+
+@container (max-width: 54rem) {
+  .plate.plate {
+    width: 100%;
+    height: 19rem;
+  }
+  .mark[data-corner="nw"] {
+    left: 1rem;
+  }
+}

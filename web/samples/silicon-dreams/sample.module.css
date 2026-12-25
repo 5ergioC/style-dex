@@ -1,0 +1,127 @@
+/*
+ * Silicon dreams: a still from an early computer film. A chessboard to the horizon, a mirror sphere, a rainbow
+ * sphere, floating cubes and a sky too blue to be one (SiliconDreamsDecor, ./Decor.tsx). The title is heavy
+ * extruded type in the sky; the menu is bevelled silver plates. Text never sits on the checkerboard.
+ */
+.root,
+.site {
+  --bg: #1f4fd8;
+  --fg: #ffffff;
+  --muted: #dfe6ff;
+  --surface: #0b0b12;
+  --surface-fg: #ffffff;
+  --accent: #c4ccd6;
+  --accent-fg: #0b0b12;
+  --border: #c4ccd6;
+  --border-w: 5px;
+  --radius: 0px;
+  --font: Arial, Helvetica, sans-serif;
+  --font-display: "Arial Black", Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", monospace;
+  --display-weight: 900;
+  --display-tracking: -0.02em;
+  --btn2-bg: #0b0b12;
+  --btn2-fg: #ffffff;
+  --btn2-border: #c4ccd6;
+  --field-bg: #ffffff;
+  --field-fg: #0b0b12;
+  --field-border: #c4ccd6;
+  --field-placeholder: #54596a;
+  --focus: #ffd21f;
+  color-scheme: dark;
+}
+
+.root {
+  --surface-muted: #dfe6ff;
+  grid-template-rows: auto auto;
+  row-gap: clamp(9rem, 17cqi, 13rem);
+  background: #0b0b12;
+}
+
+.root [data-part="hero"] {
+  grid-row: 1;
+  max-width: none;
+}
+
+.root [data-part="eyebrow"] {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.root [data-part="title"] {
+  max-width: 16ch;
+  padding: 0 0 0.35rem 0;
+  font-size: clamp(1.875rem, 6.6cqi, 4.5rem);
+  font-style: italic;
+  line-height: 1;
+  text-shadow:
+    1px 1px 0 #ff8a75,
+    2px 2px 0 #e8452c,
+    3px 3px 0 #e8452c,
+    4px 4px 0 #c9341e,
+    5px 5px 0 #a82713,
+    6px 6px 0 #7d1a0b,
+    7px 7px 0 #7d1a0b;
+}
+
+.root [data-part="lead"] {
+  max-width: 30rem;
+  padding: 0.75rem 1rem;
+  background: #0b0b12;
+  border: 5px outset #c4ccd6;
+  color: #ffffff;
+}
+
+/* Bevelled plates. */
+.root [data-part="button"] {
+  border: 5px outset #e6ebf2;
+  background: linear-gradient(#e9edf3, #aab4c2);
+  color: #0b0b12;
+  font-weight: 700;
+}
+
+.root [data-part="button"]:active {
+  border-style: inset;
+}
+
+.root [data-part="grid"] {
+  grid-row: 2;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-style: outset;
+}
+
+.root [data-part="card-title"] {
+  font-style: italic;
+}
+
+.root [data-part="glyphs"] {
+  font-style: italic;
+  padding-bottom: 0.12em;
+  background: linear-gradient(90deg, #ff6a55, #ffd21f 30%, #4be08a 55%, #5fb4ff 80%, #c08bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  justify-self: start;
+}
+
+@media (forced-colors: active) {
+  .root [data-part="glyphs"] {
+    color: CanvasText;
+  }
+}
+
+@container (max-width: 44rem) {
+  /* The scene becomes a band of its own between the title and the cards. */
+  .root {
+    grid-template-rows: auto 17rem auto;
+    row-gap: 1rem;
+    background: linear-gradient(#3c0a78, #1f4fd8 28rem, #0b0b12 44rem);
+  }
+  .root [data-part="grid"] {
+    grid-row: 3;
+  }
+}

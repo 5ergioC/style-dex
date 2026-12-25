@@ -1,0 +1,100 @@
+/* Seapunk decor. Doubled class beats the template's ".root > *" rule. */
+.water.water {
+  position: absolute;
+  z-index: 0;
+  inset: -420px 0 0 -420px;
+  background: #19b5c9 url("/sample-img/pool-water.webp") 0 0 / 420px;
+}
+
+.slogan {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.25rem 1.25rem;
+  border: 5px solid #ff00b4;
+  background: #7fe9e4;
+  color: #083c53;
+  font: italic 900 clamp(1.5rem, 6.4cqi, 4rem) / 1.2 "Arial Black", Verdana, sans-serif;
+  letter-spacing: -0.03em;
+}
+
+.slogan b {
+  font-size: 0.6em;
+  white-space: nowrap;
+}
+
+.scene {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 21rem;
+}
+
+.fractal {
+  position: absolute;
+  right: 0;
+  top: 0.5rem;
+  width: 74%;
+  aspect-ratio: 420 / 320;
+  border: 4px solid #ffffff;
+  outline: 3px solid #ff00b4;
+  background: url("/sample-img/julia.webp") center / cover;
+}
+
+.dolphin {
+  position: absolute;
+  left: -2%;
+  top: -4%;
+  width: 96%;
+  aspect-ratio: 720 / 560;
+  background: url("/sample-img/sea-dolphin.webp") center / contain no-repeat;
+}
+
+.shell,
+.small {
+  position: absolute;
+  bottom: 0;
+  right: 2%;
+  width: min(6rem, 22%);
+  transform: rotate(14deg);
+}
+
+.small {
+  right: 25%;
+  width: min(3.5rem, 13%);
+  transform: rotate(-16deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .water {
+    animation: drift 40s linear infinite;
+  }
+  .dolphin {
+    animation: leap 7s ease-in-out infinite;
+  }
+}
+
+@keyframes drift {
+  to {
+    transform: translate(420px, 420px);
+  }
+}
+
+@keyframes leap {
+  50% {
+    transform: translateY(-12px) rotate(-4deg);
+  }
+}
+
+@container (max-width: 44rem) {
+  .scene {
+    grid-column: 1;
+    min-height: 16.5rem;
+  }
+  .slogan b {
+    display: none;
+  }
+}

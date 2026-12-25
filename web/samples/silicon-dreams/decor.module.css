@@ -1,0 +1,29 @@
+/* Silicon dreams decor. Doubled class beats the template's ".root > *" rule. */
+.world.world {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: #3c0a78;
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  background: url("/sample-img/silicon-scene.webp") 50% 100% / cover no-repeat;
+}
+
+@container (max-width: 44rem) {
+  .world.world {
+    position: relative;
+    grid-row: 2;
+    margin-inline: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
+    background: none;
+    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+    mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+  }
+  .scene {
+    background-position: 60% 62%;
+    background-size: auto 23rem;
+  }
+}

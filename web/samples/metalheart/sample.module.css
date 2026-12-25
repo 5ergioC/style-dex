@@ -1,0 +1,127 @@
+/*
+ * Metalheart: studio work of about 1998 to 2004. One steel blue, a machined 3D form, panels with cut corners
+ * and seams, hairlines, registration marks and microtext (MetalheartDecor, ./Decor.tsx). The tiny type is
+ * decoration, hidden from assistive technology; real content is 16px. Buttons are bright steel, unlike panels.
+ */
+.root,
+.site {
+  --bg: #1a2436;
+  --fg: #e3e9f2;
+  --muted: #c3cddc;
+  --surface: #25314a;
+  --surface-fg: #e3e9f2;
+  --accent: #c9d3e0;
+  --accent-fg: #101827;
+  --border: #6f7f99;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-display: "Bank Gothic", "Eurostile Extended", "Copperplate Gothic Bold", Verdana, sans-serif;
+  --font-mono: Verdana, Geneva, sans-serif;
+  --display-weight: 700;
+  --display-tracking: 0.08em;
+  --btn2-fg: #e3e9f2;
+  --btn2-border: #93a1b8;
+  --field-bg: #111a2a;
+  --field-border: #93a1b8;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+.root {
+  --steel: linear-gradient(180deg, #f1f5fa, #a9b6c9 46%, #7d8ca5 52%, #c3cddc);
+  grid-template-rows: minmax(27rem, auto) auto;
+  background:
+    linear-gradient(rgb(147 161 184 / 0.13) 1px, transparent 1px) 0 0 / 100% 48px,
+    linear-gradient(90deg, rgb(147 161 184 / 0.13) 1px, transparent 1px) 0 0 / 48px 100%,
+    radial-gradient(90% 80% at 72% 30%, #46587a, #2b3850 45%, #1a2436);
+}
+
+.root [data-part="hero"] {
+  grid-row: 1;
+  align-self: center;
+  max-width: 31rem;
+  padding: 1.75rem 2rem 1.75rem 1.5rem;
+  background: #1a2436;
+  border-left: 6px solid #c9d3e0;
+  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+}
+
+.root [data-part="title"] {
+  text-transform: uppercase;
+  font-size: clamp(1.375rem, 3.4cqi, 2.125rem);
+  line-height: 1.2;
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.root [data-part="button"] {
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  border: 0;
+  background: var(--steel);
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  clip-path: none;
+  background: #25314a;
+  border: 2px solid #93a1b8;
+}
+
+.root [data-part="grid"] {
+  grid-row: 2;
+}
+
+/* Machined panel: a steel edge one pixel wide that follows the cut corners, and a seam under the title. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  --cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  position: relative;
+  isolation: isolate;
+  padding: 1.375rem 1.5rem 1.625rem;
+  border: 0;
+  background: var(--steel);
+  clip-path: var(--cut);
+}
+
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  background: linear-gradient(transparent 3.25rem, #111a2a 0 calc(3.25rem + 1px), #6f7f99 0 calc(3.25rem + 2px), transparent 0), #25314a;
+  clip-path: var(--cut);
+}
+
+.root [data-part="specimen"]::before {
+  background: #25314a;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  margin-bottom: 0.625rem;
+  font: 700 1rem/1.5 var(--font-display);
+}
+
+.root :is([data-part="card-body"], [data-part="scale"], [data-part="helper"]) {
+  font-size: 1rem;
+}
+
+@container (max-width: 54rem) {
+  .root {
+    grid-template-rows: 17rem auto auto;
+  }
+  .root [data-part="hero"] {
+    grid-row: 2;
+  }
+  .root [data-part="grid"] {
+    grid-row: 3;
+  }
+}

@@ -1,0 +1,107 @@
+/*
+ * Weirdcore: a bad picture of an ordinary empty place (a playground), a winged eye cut out with scissors and
+ * one line in clumsy pink 3D (WeirdcoreDecor, ./Decor.tsx). Default fonts, dated grey boxes that do not quite
+ * line up, almost no movement. Uneasy, never gory. Reading text sits on solid boxes.
+ */
+.root,
+.site {
+  --bg: #c9ccd1;
+  --fg: #2b2d33;
+  --muted: #43464e;
+  --surface: #dcdcd6;
+  --surface-fg: #2b2d33;
+  --accent: #2b2d33;
+  --accent-fg: #ffffff;
+  --border: #7d7f84;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: Arial, Helvetica, sans-serif;
+  --font-display: Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", monospace;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn2-bg: #f2f2ee;
+  --btn2-fg: #2b2d33;
+  --btn2-border: #7d7f84;
+  --field-bg: #ffffff;
+  --field-border: #7d7f84;
+  --field-placeholder: #5d6068;
+  --focus: #a3307c;
+}
+
+.root {
+  grid-template-rows: 17rem auto auto;
+  overflow: hidden;
+}
+
+.root [data-part="hero"] {
+  grid-row: 2;
+  justify-self: start;
+  max-width: 33rem;
+  margin-left: 5cqi;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #f2f2ee;
+  border: 2px outset #ffffff;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.5rem, 3.6cqi, 2.125rem);
+  /* Stretched by hand, like a picture dragged by one side. */
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+}
+
+.root [data-part="button"] {
+  border-style: outset;
+  border-color: #8b8d92;
+  font-weight: 400;
+}
+
+.root [data-part="grid"] {
+  grid-row: 3;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border: 2px outset #ffffff;
+}
+
+/* Nothing is quite level with anything else. */
+.root [data-part="card"] {
+  margin-top: 1.125rem;
+}
+
+.root [data-part="specimen"] {
+  margin: 0 0.5rem 0 -0.5rem;
+  background: #aeb48f;
+}
+
+.root [data-part="field"] {
+  margin-top: 0.5rem;
+}
+
+.root [data-part="glyphs"] {
+  color: #ff5fc4;
+  -webkit-text-stroke: 0.09em #3a0f2b;
+  paint-order: stroke fill;
+  text-shadow:
+    1px 1px #a3307c,
+    2px 2px #a3307c,
+    3px 3px #a3307c,
+    4px 4px #7a1f5b;
+}
+
+@container (max-width: 54rem) {
+  .root {
+    grid-template-rows: 18.5rem auto auto;
+  }
+  .root [data-part="hero"] {
+    margin-left: 0;
+  }
+  .root [data-part="specimen"] {
+    margin: 0 0.75rem 0 0;
+  }
+}

@@ -1,0 +1,96 @@
+/*
+ * Scene MySpace: an overloaded profile page. Black and hot pink, a tile of stars and small skulls, a leopard
+ * banner, a photo with a mood, a real table of interests and a Top 8 of invented people
+ * (SceneMyspaceDecor, ./Decor.tsx). One neon accent, aqua. The decorative spelling of the name is hidden from
+ * assistive technology and carries no information.
+ */
+.root,
+.site {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --muted: #ffd6ea;
+  --surface: #0a0a0a;
+  --surface-fg: #ffffff;
+  --accent: #ff1493;
+  --accent-fg: #0a0a0a;
+  --border: #ff1493;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: Verdana, Geneva, Tahoma, sans-serif;
+  --font-display: Verdana, Geneva, Tahoma, sans-serif;
+  --font-mono: "Courier New", monospace;
+  --display-weight: 700;
+  --display-tracking: -0.03em;
+  --btn2-bg: #0a0a0a;
+  --btn2-fg: #1fe0b3;
+  --btn2-border: #1fe0b3;
+  --field-bg: #ffd6ea;
+  --field-fg: #0a0a0a;
+  --field-border: #ff1493;
+  --field-placeholder: #7a1048;
+  --focus: #1fe0b3;
+  color-scheme: dark;
+}
+
+.root {
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1rem;
+  background: #0a0a0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23ff1493'%3E%3Cpath id='s' d='M28 6l6 14 15 1-12 10 4 15-13-8-13 8 4-15L7 21l15-1z'/%3E%3Cpath d='M92 70l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z'/%3E%3C/g%3E%3Cg fill='%23ffd6ea'%3E%3Cpath d='M92 14c-13 0-18 9-16 18 1 4 4 5 5 8v6h22v-6c1-3 4-4 5-8 2-9-3-18-16-18z'/%3E%3C/g%3E%3Cg fill='%230a0a0a'%3E%3Ccircle cx='86' cy='30' r='4.5'/%3E%3Ccircle cx='98' cy='30' r='4.5'/%3E%3Cpath d='M92 36l2 4h-4zM88 42h1.5v4H88zM94.500 42H96v4h-1.500z'/%3E%3C/g%3E%3Cpath d='M28 78l2 7 7 2-7 2-2 7-2-7-7-2 7-2z' fill='%231fe0b3'/%3E%3C/svg%3E");
+}
+
+.root [data-part="hero"] {
+  grid-column: 2;
+  grid-row: 2;
+  max-width: none;
+  padding: 1.25rem;
+  background: #0a0a0a;
+  border: 2px solid #ff1493;
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  margin: -1.25rem -1.25rem 0.25rem;
+  padding: 0.25rem 0.75rem;
+  background: #ff1493;
+  color: #0a0a0a;
+  font: 700 0.9375rem/1.5 var(--font);
+  letter-spacing: 0;
+}
+
+.root [data-part="title"] {
+  color: #ff5cb5;
+  font-size: clamp(1.5rem, 4.4cqi, 2.5rem);
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 4;
+}
+
+.root [data-part="card"] {
+  background: #ffd6ea;
+  color: #0a0a0a;
+}
+
+.root [data-part="glyphs"] {
+  color: #ff1493;
+  text-shadow: 2px 2px 0 #ffffff;
+}
+
+.root [data-part="mono"] {
+  color: #1fe0b3;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .root [data-part="grid"] {
+    grid-row: 5;
+  }
+}

@@ -254,7 +254,19 @@
     "netMaze": "Un laberinto con paredes escritas en código HTML. El camino está hecho con la palabra «aquí» y termina en un callejón sin salida.",
     "pc98Title": "LÍNEA NOCTURNA",
     "lainUsers": "usuarios conectados: 1 (tú)",
-    "lainSlogan": "no hay nadie en línea. quédate igual."
+    "lainSlogan": "no hay nadie en línea. quédate igual.",
+    "indieHello": "hola, soy Polilla. pasa, esta es mi casa.",
+    "indieManifesto": "Hice esta página a mano porque quería un sitio para las cosas que me gustan. Nadie la ordena por popularidad y aquí no se vende nada. Quédate el tiempo que quieras.",
+    "indieBadges": "hecho a mano|sin algoritmo|web lenta|sé amable|hay un gato|enlaces, no likes|abierto tarde|trae galletas",
+    "indieRing": "jardín nocturno|al azar|barcos de papel",
+    "sceneMood": "ánimo: dramático",
+    "sceneInterests": "Intereses de Nova",
+    "sceneInterestRows": "Música: grupos de nombre larguísimo|Cine: todo lo que tenga murciélagos|Héroes: mi gato",
+    "sceneFriends": "Top 8 de Nova",
+    "weirdLine": "dejaste algo aquí",
+    "seaSlogan": "#VIDA ACUÁTICA",
+    "zineWord": "RUIDO",
+    "zineStrip": "córtalo. cópialo. pásalo."
   },
   "brief": {
     "kinds": "Tipos",

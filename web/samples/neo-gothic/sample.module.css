@@ -1,0 +1,109 @@
+/*
+ * Neo-gothic: near-black, bone and old gold, one blood red. A blackletter word with an illuminated initial,
+ * and an old engraving inside a pointed arch (NeoGothicDecor, ./Decor.tsx). Blackletter stops there: titles,
+ * text and labels use an old-style serif. Thin double gold frames. No crosses or heraldry that could be read
+ * as an emblem of any group.
+ */
+.root,
+.site {
+  --bg: #0f0e0d;
+  --fg: #e8dfc8;
+  --muted: #cfc5ab;
+  --surface: #161412;
+  --surface-fg: #e8dfc8;
+  --accent: #e8dfc8;
+  --accent-fg: #0f0e0d;
+  --border: #b8924a;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-mono: "Palatino Linotype", Palatino, Georgia, serif;
+  --display-weight: 400;
+  --display-tracking: 0;
+  --btn2-fg: #d9b36a;
+  --btn2-border: #b8924a;
+  --field-bg: #0f0e0d;
+  --field-border: #b8924a;
+  --focus: #e8dfc8;
+  color-scheme: dark;
+}
+
+.root {
+  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
+  column-gap: clamp(1.5rem, 5cqi, 4rem);
+}
+
+.root [data-part="hero"] {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+}
+
+.root [data-part="eyebrow"] {
+  color: #d9b36a;
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.75rem, 4.4cqi, 2.75rem);
+  line-height: 1.12;
+}
+
+.root [data-part="lead"] {
+  font-size: 1.125rem;
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  gap: 1.75rem;
+  margin: 0.75rem 7px 7px;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  outline: 1px solid #b8924a;
+  outline-offset: 6px;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  color: #d9b36a;
+  font-size: 1.25rem;
+  font-weight: 400;
+}
+
+.root [data-part="card-body"] {
+  font-size: 1.0625rem;
+}
+
+/* A red versal opens the text. */
+.root [data-part="card-body"]::first-letter {
+  float: left;
+  padding: 0.04em 0.12em 0 0;
+  color: #ec5a50;
+  font-size: 3.1em;
+  line-height: 0.82;
+}
+
+.root [data-part="scale"],
+.root [data-part="helper"],
+.root [data-part="mono"] {
+  font-size: 1rem;
+}
+
+@container (max-width: 46rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"] {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .root [data-part="grid"] {
+    grid-row: 4;
+  }
+}

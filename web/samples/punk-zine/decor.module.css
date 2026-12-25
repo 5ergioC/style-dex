@@ -1,0 +1,85 @@
+/* Punk zine decor: masthead, strip, photo. */
+.masthead {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.word {
+  display: flex;
+  gap: 0.05em;
+  font-size: clamp(4rem, 15cqi, 10rem);
+}
+
+.word span {
+  display: grid;
+  place-items: center;
+  min-width: 0.8em;
+  padding: 0.06em 0.12em;
+}
+
+.word span:nth-child(even) {
+  margin-top: 0.1em;
+}
+
+.strip {
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: #111111;
+  color: #fbf9f2;
+  font-size: clamp(0.8125rem, 4cqi, 1.125rem);
+  transform: rotate(-2deg);
+}
+
+.picture {
+  grid-column: 2;
+  grid-row: 2;
+  min-height: 25rem;
+}
+
+.photo {
+  position: absolute;
+  inset: 0 1rem 0 0.5rem;
+  background: #111111 url("/sample-img/zine-musician.png") 40% 30% / cover;
+  transform: rotate(2deg);
+  clip-path: polygon(0 1%, 30% 0, 63% 1.6%, 100% 0, 98.6% 34%, 100% 66%, 99% 100%, 58% 98.6%, 27% 100%, 1% 98.8%, 1.8% 52%);
+}
+
+.tape {
+  position: absolute;
+  top: -0.5rem;
+  left: 1rem;
+  width: 6rem;
+  height: 1.75rem;
+  background: rgb(214 208 190 / 0.88);
+  transform: rotate(-24deg);
+  clip-path: polygon(0 0, 3% 20%, 0 40%, 3% 60%, 0 80%, 3% 100%, 97% 100%, 100% 80%, 97% 60%, 100% 40%, 97% 20%, 100% 0);
+}
+
+.tape[data-end] {
+  top: auto;
+  right: 0;
+  bottom: 0.25rem;
+  left: auto;
+}
+
+.scrawl {
+  position: absolute;
+  right: 0;
+  top: 0.5rem;
+  width: 7.5rem;
+}
+
+@container (max-width: 44rem) {
+  .picture {
+    grid-column: 1;
+    min-height: 19rem;
+  }
+  .photo {
+    background-position: 40% 20%;
+  }
+}

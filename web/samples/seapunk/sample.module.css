@@ -1,0 +1,86 @@
+/*
+ * Seapunk: pool water as the ground, a glossy early-3D dolphin, shells, a small fractal and a hashtag slogan
+ * in a magenta frame (SeapunkDecor, ./Decor.tsx). Magenta is only the shock; deep blue on white or foam
+ * carries the text. No sunset, bust or grid: those belong to vaporwave.
+ */
+.root,
+.site {
+  --bg: #7fe9e4;
+  --fg: #083c53;
+  --muted: #0b4f6c;
+  --surface: #ffffff;
+  --surface-fg: #083c53;
+  --accent: #0b4f6c;
+  --accent-fg: #ffffff;
+  --border: #ff00b4;
+  --border-w: 3px;
+  --radius: 0px;
+  --font: "Trebuchet MS", Verdana, sans-serif;
+  --font-display: "Arial Black", Verdana, sans-serif;
+  --font-mono: "Courier New", monospace;
+  --display-weight: 900;
+  --display-tracking: -0.02em;
+  --btn2-bg: #7fe9e4;
+  --btn2-fg: #083c53;
+  --btn2-border: #ff00b4;
+  --field-bg: #e8fffd;
+  --field-border: #0b4f6c;
+  --focus: #c4008a;
+}
+
+.root {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+
+.root [data-part="hero"] {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: start;
+  max-width: none;
+  padding: 1.5rem;
+  background: #ffffff;
+  border: 3px solid #0b4f6c;
+  box-shadow: 8px 8px 0 #ff00b4;
+}
+
+.root [data-part="title"] {
+  font-style: italic;
+  font-size: clamp(1.625rem, 4.6cqi, 2.75rem);
+}
+
+.root [data-part="button"] {
+  border-radius: 999px;
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-color: #0b4f6c;
+}
+
+.root [data-part="specimen"] {
+  background: #7fe9e4;
+  border-color: #ff00b4;
+}
+
+.root [data-part="glyphs"],
+.root [data-part="card-title"] {
+  font-style: italic;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"] {
+    grid-row: 3;
+  }
+  .root [data-part="grid"] {
+    grid-row: 4;
+  }
+}

@@ -1,0 +1,101 @@
+/*
+ * Indie web revival: a hand-made personal site of today, by choice. A tiled violet ground, a greeting with a
+ * name, a pinboard of things the owner likes, a short manifesto, a wall of 88x31 badges and a webring
+ * (IndieWebRevivalDecor, ./Decor.tsx). Modern layout underneath; no counters or "under construction" signs.
+ * Text always sits on a solid panel.
+ */
+.root,
+.site {
+  --bg: #271d74;
+  --fg: #ffffff;
+  --muted: #e2dcff;
+  --surface: #000000;
+  --surface-fg: #ffffff;
+  --accent: #ffe830;
+  --accent-fg: #160f45;
+  --border: #8d63e0;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-display: "Cooper Black", "Arial Rounded MT Bold", "Trebuchet MS", sans-serif;
+  --font-mono: "Courier New", monospace;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+  --btn2-bg: #5a2ca0;
+  --btn2-fg: #ffffff;
+  --btn2-border: #ffe830;
+  --field-bg: #160f45;
+  --field-border: #ffe830;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+.root {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  background: #271d74 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%235a2ca0'%3E%3Cpath d='M22 10a14 14 0 1 0 12 22 11 11 0 0 1-12-22z'/%3E%3Cpath d='M70 52c-7-10-20-5-16 4 3 6 10 7 16 5 6 2 13 1 16-5 4-9-9-14-16-4zm0 9c-5 2-9 6-7 11 3 4 7 0 7-4 0 4 4 8 7 4 2-5-2-9-7-11z'/%3E%3C/g%3E%3Cg fill='%238d63e0'%3E%3Cpath d='M70 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='24' cy='70' r='2.5'/%3E%3Ccircle cx='38' cy='84' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.root [data-part="hero"] {
+  grid-column: 1;
+  grid-row: 1;
+  align-content: center;
+  max-width: none;
+  padding: 1.75rem;
+  background: #000000;
+  border: 3px solid #ffe830;
+  box-shadow: 8px 8px 0 #5a2ca0;
+}
+
+.root [data-part="eyebrow"] {
+  justify-self: start;
+  padding: 0.125rem 0.5rem;
+  background: #ffe830;
+  color: #160f45;
+  font-weight: 700;
+}
+
+.root [data-part="title"] {
+  color: #ffe830;
+}
+
+.root [data-part="button"] {
+  border: 2px outset #fff6a8;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  border: 2px outset #b794ff;
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.root [data-part="card"] {
+  border-style: dashed;
+  border-color: #ffe830;
+}
+
+.root [data-part="specimen"] {
+  background: #5a2ca0;
+  border-style: double;
+  border-width: 6px;
+  border-color: #ffe830;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  color: #ffe830;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .root [data-part="hero"] {
+    padding: 1.25rem;
+  }
+  .root [data-part="grid"] {
+    grid-row: 4;
+  }
+}
