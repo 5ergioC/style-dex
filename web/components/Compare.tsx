@@ -91,7 +91,7 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                   </h2>
                   <StatusBadge status={style.status} labels={labels} />
                 </div>
-                <SampleTemplate slug={style.slug} name={style.name.value} copy={sampleCopy} idPrefix="compare" className="sample-frame" />
+                <SampleTemplate slug={style.slug} name={style.name.value} copy={sampleCopy} locale={locale} sharedWords idPrefix="compare" className="sample-frame" />
                 <div className="compare-table">
                   <div>
                     <h3>{labels.traits}</h3>

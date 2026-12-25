@@ -150,7 +150,7 @@ export default async function StylePage({ params }: Params) {
             </Link>
           </p>
         ) : null}
-        <SampleTemplate slug={style.slug} name={name.value} copy={m.sample} idPrefix="page" className="sample-frame" />
+        <SampleTemplate slug={style.slug} name={name.value} copy={m.sample} locale={locale} idPrefix="page" className="sample-frame" />
       </section>
 
       <div className="sections">

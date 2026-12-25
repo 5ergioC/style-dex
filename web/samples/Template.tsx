@@ -1,5 +1,6 @@
 import base from "./template.module.css";
 import { getSample } from "./registry";
+import { wordsFor } from "./words";
 
 export type SampleCopy = {
   heroTitle: string;
@@ -83,15 +84,19 @@ type Props = {
   slug: string;
   name: string;
   copy: SampleCopy;
+  locale: string;
+  /** Keep the shared texts even if the style has its own, so samples can be compared side by side. */
+  sharedWords?: boolean;
   /** Unique per page instance, for label/input ids. */
   idPrefix?: string;
   className?: string;
 };
 
 /** The one shared sample template (hero, card, button, type specimen, form field), restyled per style. */
-export function SampleTemplate({ slug, name, copy, idPrefix = "sample", className }: Props) {
+export function SampleTemplate({ slug, name, copy: sharedCopy, locale, sharedWords = false, idPrefix = "sample", className }: Props) {
   const sample = getSample(slug);
   const Decor = sample?.Decor;
+  const copy = sample?.words && !sharedWords ? { ...sharedCopy, ...wordsFor(sample.words, locale) } : sharedCopy;
   const rootClass = [base.root, sample?.root].filter(Boolean).join(" ");
 
   const inputId = `${idPrefix}-${slug}-email`;
@@ -99,7 +104,7 @@ export function SampleTemplate({ slug, name, copy, idPrefix = "sample", classNam
   return (
     <div className={[base.frame, className].filter(Boolean).join(" ")} data-sample={slug}>
       <div className={rootClass}>
-        {Decor ? <Decor copy={copy} /> : null}
+        {Decor ? <Decor copy={copy} locale={locale} /> : null}
         <section data-part="hero" aria-label={name}>
           <p data-part="eyebrow">{name}</p>
           <p data-part="title">{copy.heroTitle}</p>

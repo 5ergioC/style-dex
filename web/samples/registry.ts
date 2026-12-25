@@ -1,3 +1,4 @@
+import type { TemplateWords, Words } from "./words";
 import type { ComponentType } from "react";
 import type { SampleCopy } from "./Template";
 import artDeco from "./art-deco/sample.module.css";
@@ -118,6 +119,19 @@ import { NeoGothicDecor } from "./neo-gothic/Decor";
 import { MetalheartDecor } from "./metalheart/Decor";
 import { AcidGraphicsDecor } from "./acid-graphics/Decor";
 import { SiliconDreamsDecor } from "./silicon-dreams/Decor";
+import { template as terminalUiWords } from "./terminal-ui/words";
+import { template as netArtWords } from "./net-art/words";
+import { template as pc98Words } from "./pc-98/words";
+import { template as lainWebWords } from "./lain-web/words";
+import { template as indieWebRevivalWords } from "./indie-web-revival/words";
+import { template as sceneMyspaceWords } from "./scene-myspace/words";
+import { template as weirdcoreWords } from "./weirdcore/words";
+import { template as seapunkWords } from "./seapunk/words";
+import { template as punkZineWords } from "./punk-zine/words";
+import { template as neoGothicWords } from "./neo-gothic/words";
+import { template as metalheartWords } from "./metalheart/words";
+import { template as acidGraphicsWords } from "./acid-graphics/words";
+import { template as siliconDreamsWords } from "./silicon-dreams/words";
 import { TerminalDecor } from "./terminal-ui/Decor";
 import { NetArtDecor } from "./net-art/Decor";
 import { Pc98Decor } from "./pc-98/Decor";
@@ -146,14 +160,14 @@ import y2k from "./y2k/sample.module.css";
  * `Decor` is an optional small component for what CSS alone cannot draw. It must be static under
  * prefers-reduced-motion, and heavy (3D/WebGL) decor must be lazy-loaded with a static fallback.
  */
-export type Sample = { root: string; site: string; Decor?: DecorComponent };
+export type Sample = { root: string; site: string; Decor?: DecorComponent; words?: Words<Partial<TemplateWords>> };
 /** Decor gets the sample copy so interactive hints and labels are localized. */
-export type DecorComponent = ComponentType<{ copy: SampleCopy }>;
+export type DecorComponent = ComponentType<{ copy: SampleCopy; locale?: string }>;
 
 /** Builds an entry from a CSS module, failing the build if it lacks the .root or .site class. */
-function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent): Sample {
+function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent, words?: Words<Partial<TemplateWords>>): Sample {
   if (!module.root || !module.site) throw new Error("sample.module.css must define .root and .site");
-  return { root: module.root, site: module.site, Decor };
+  return { root: module.root, site: module.site, Decor, words };
 }
 
 const SAMPLES: Record<string, Sample> = {
@@ -224,19 +238,19 @@ const SAMPLES: Record<string, Sample> = {
   skeuomorphism: css(skeuomorphism, SkeuomorphismDecor),
   vaporwave: css(vaporwave, VaporwaveDecor),
   y2k: css(y2k, Y2kDecor),
-  "terminal-ui": css(terminalUi, TerminalDecor),
-  "net-art": css(netArt, NetArtDecor),
-  "pc-98": css(pc98, Pc98Decor),
-  "lain-web": css(lainWeb, LainWebDecor),
-  "indie-web-revival": css(indieWebRevival, IndieWebRevivalDecor),
-  "scene-myspace": css(sceneMyspace, SceneMyspaceDecor),
-  weirdcore: css(weirdcore, WeirdcoreDecor),
-  seapunk: css(seapunk, SeapunkDecor),
-  "punk-zine": css(punkZine, PunkZineDecor),
-  "neo-gothic": css(neoGothic, NeoGothicDecor),
-  metalheart: css(metalheart, MetalheartDecor),
-  "acid-graphics": css(acidGraphics, AcidGraphicsDecor),
-  "silicon-dreams": css(siliconDreams, SiliconDreamsDecor),
+  "terminal-ui": css(terminalUi, TerminalDecor, terminalUiWords),
+  "net-art": css(netArt, NetArtDecor, netArtWords),
+  "pc-98": css(pc98, Pc98Decor, pc98Words),
+  "lain-web": css(lainWeb, LainWebDecor, lainWebWords),
+  "indie-web-revival": css(indieWebRevival, IndieWebRevivalDecor, indieWebRevivalWords),
+  "scene-myspace": css(sceneMyspace, SceneMyspaceDecor, sceneMyspaceWords),
+  weirdcore: css(weirdcore, WeirdcoreDecor, weirdcoreWords),
+  seapunk: css(seapunk, SeapunkDecor, seapunkWords),
+  "punk-zine": css(punkZine, PunkZineDecor, punkZineWords),
+  "neo-gothic": css(neoGothic, NeoGothicDecor, neoGothicWords),
+  metalheart: css(metalheart, MetalheartDecor, metalheartWords),
+  "acid-graphics": css(acidGraphics, AcidGraphicsDecor, acidGraphicsWords),
+  "silicon-dreams": css(siliconDreams, SiliconDreamsDecor, siliconDreamsWords),
 };
 
 export const getSample = (slug: string): Sample | undefined => SAMPLES[slug];
