@@ -1,0 +1,83 @@
+/* Terminal UI decor. Doubled classes beat the template's ".root > *" rule. */
+.gutter.gutter {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 0;
+  width: calc(var(--gutter) - 1ch);
+  margin: 0;
+  overflow: hidden;
+  color: #757575;
+  font: inherit;
+  text-align: right;
+  user-select: none;
+}
+
+.tabs {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  overflow: hidden;
+  white-space: pre;
+  color: var(--muted);
+}
+
+.tabs b {
+  padding: 0 1ch;
+  background: #ffffff;
+  color: #000000;
+}
+
+.pane {
+  grid-column: 2;
+  grid-row: 2;
+  margin: 0;
+  padding-left: 2ch;
+  overflow: hidden;
+  box-shadow: inset 1px 0 0 #6e6e6e;
+  font: inherit;
+}
+
+.pane i {
+  color: #33ff66;
+  font-style: normal;
+}
+
+.pane s {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.status {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  align-self: end;
+  display: flex;
+  gap: 2ch;
+  margin-left: calc(var(--gutter) * -1);
+  padding-right: 2ch;
+  background: #ffffff;
+  color: #000000;
+}
+
+.status b {
+  padding: 0 1ch;
+  background: #000000;
+  color: #33ff66;
+  box-shadow: inset 0 0 0 1px #ffffff;
+}
+
+.status span:nth-of-type(2) {
+  margin-left: auto;
+}
+
+@container (max-width: 52rem) {
+  .pane {
+    grid-column: 1;
+    grid-row: 3;
+    padding-left: 0;
+    box-shadow: none;
+  }
+  .status {
+    grid-row: 5;
+    margin-right: -1ch;
+  }
+}

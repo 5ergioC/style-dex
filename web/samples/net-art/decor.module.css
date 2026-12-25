@@ -1,0 +1,68 @@
+/* Net art decor: two more frames of the frameset. The maze scales with its frame. */
+.links,
+.frame {
+  background: #000000;
+  box-shadow: -1px -1px 0 1px #808080, 1px 1px 0 1px #ffffff;
+}
+
+.links {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  padding: 8px;
+}
+
+.link {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #00ff00;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+.rest {
+  margin-top: 1rem;
+  white-space: pre;
+}
+
+.frame {
+  grid-column: 3;
+  grid-row: 1;
+  container-type: inline-size;
+  overflow: hidden;
+}
+
+.maze {
+  margin: 0;
+  /* Courier New characters are 0.6em wide, so the lines fill the frame. */
+  font: 700 calc(100cqi / var(--maze-width) / 0.6002) / 1.2 "Courier New", Courier, monospace;
+  color: #00ff00;
+  white-space: pre;
+}
+
+.maze u {
+  color: #ffffff;
+}
+
+@container (max-width: 48rem) {
+  .links {
+    grid-row: 1;
+  }
+  .frame {
+    grid-column: 2;
+  }
+  .rest {
+    display: none;
+  }
+}

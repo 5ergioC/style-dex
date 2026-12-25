@@ -96,6 +96,15 @@ import { SynthwaveDecor } from "./synthwave-outrun/Decor";
 import { DuotoneDecor } from "./duotone/Decor";
 import { VaporwaveDecor } from "./vaporwave/Decor";
 
+import terminalUi from "./terminal-ui/sample.module.css";
+import netArt from "./net-art/sample.module.css";
+import pc98 from "./pc-98/sample.module.css";
+import lainWeb from "./lain-web/sample.module.css";
+import { TerminalDecor } from "./terminal-ui/Decor";
+import { NetArtDecor } from "./net-art/Decor";
+import { Pc98Decor } from "./pc-98/Decor";
+import { LainWebDecor } from "./lain-web/Decor";
+
 import auroraUi from "./aurora-ui/sample.module.css";
 import bentoBoxGrid from "./bento-box-grid/sample.module.css";
 import brutalism from "./brutalism/sample.module.css";
@@ -197,6 +206,10 @@ const SAMPLES: Record<string, Sample> = {
   skeuomorphism: css(skeuomorphism, SkeuomorphismDecor),
   vaporwave: css(vaporwave, VaporwaveDecor),
   y2k: css(y2k, Y2kDecor),
+  "terminal-ui": css(terminalUi, TerminalDecor),
+  "net-art": css(netArt, NetArtDecor),
+  "pc-98": css(pc98, Pc98Decor),
+  "lain-web": css(lainWeb, LainWebDecor),
 };
 
 export const getSample = (slug: string): Sample | undefined => SAMPLES[slug];

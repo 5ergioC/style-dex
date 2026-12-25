@@ -1,0 +1,117 @@
+/*
+ * PC-98 decor. Art pixels are whole CSS pixels: the city is 480x150 at 3x (2x on phones), the portrait
+ * 144x176 at 2x, cropped rather than scaled on phones. Doubled classes beat the template's ".root > *".
+ */
+.city.city {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: calc(150px * var(--city));
+  overflow: hidden;
+  background: url("/sample-img/pc98-city.png") 50% 0 / calc(480px * var(--city)) calc(150px * var(--city)) repeat-x;
+  image-rendering: pixelated;
+}
+
+/* Light rain: short pixel strokes that fall in whole-pixel steps. */
+.rain {
+  position: absolute;
+  inset: -96px 0 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96' shape-rendering='crispEdges' fill='%23b4f5ee'%3E%3Cpath d='M12 6h2v8h-2zM10 14h2v8h-2zM70 40h2v8h-2zM68 48h2v8h-2zM128 18h2v8h-2zM126 26h2v8h-2zM100 74h2v8h-2zM98 82h2v8h-2zM36 66h2v8h-2zM34 74h2v8h-2z'/%3E%3C/svg%3E");
+  opacity: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rain {
+    animation: fall 0.9s steps(12) infinite;
+  }
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(96px);
+  }
+}
+
+.title {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.letters,
+.clock,
+.tag {
+  display: block;
+  width: calc(var(--columns) * var(--cell));
+  height: calc(var(--rows) * var(--cell));
+}
+
+.letters {
+  --cell: 8px;
+}
+
+.clock {
+  --cell: 4px;
+}
+
+.tag {
+  --cell: 2px;
+}
+
+.portrait {
+  grid-column: 1;
+  grid-row: 2;
+  align-self: end;
+  width: 288px;
+  height: 352px;
+  box-sizing: content-box;
+  border: 2px solid #3fe0d0;
+  outline: 2px solid #0a0a1f;
+  box-shadow: 0 0 0 4px #ff2e63;
+  background: url("/sample-img/pc98-portrait.png") 50% 0 / 288px 352px no-repeat;
+  image-rendering: pixelated;
+}
+
+.name {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 6px 8px 4px 10px;
+  background: #0a0a1f;
+  border-top: 2px solid #3fe0d0;
+  border-right: 2px solid #3fe0d0;
+}
+
+@container (max-width: 64rem) {
+  .letters {
+    --cell: 6px;
+  }
+}
+
+@container (max-width: 46rem) {
+  .city.city {
+    background-position-x: 45%;
+  }
+  .letters {
+    --cell: 4px;
+  }
+  .clock {
+    display: none;
+  }
+  .portrait {
+    justify-self: start;
+    width: 176px;
+    height: 208px;
+    background-position: 50% -40px;
+  }
+}

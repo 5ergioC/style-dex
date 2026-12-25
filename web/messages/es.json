@@ -246,7 +246,15 @@
     "macTrash": "Papelera",
     "seedColor": "Color semilla",
     "popArtPow": "¡PAM!",
-    "handDrawnNote": "¡me encanta!"
+    "handDrawnNote": "¡me encanta!",
+    "netHere": "aquí",
+    "netNotHere": "aquí no",
+    "netAgain": "otra vez",
+    "netRedraw": "dibuja otro laberinto",
+    "netMaze": "Un laberinto con paredes escritas en código HTML. El camino está hecho con la palabra «aquí» y termina en un callejón sin salida.",
+    "pc98Title": "LÍNEA NOCTURNA",
+    "lainUsers": "usuarios conectados: 1 (tú)",
+    "lainSlogan": "no hay nadie en línea. quédate igual."
   },
   "brief": {
     "kinds": "Tipos",

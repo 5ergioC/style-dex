@@ -51,6 +51,17 @@ export type SampleCopy = {
   /** Pop art and hand-drawn samples: decor words. */
   popArtPow: string;
   handDrawnNote: string;
+  /** Net art sample: the words of its links, what they do, and the description of the drawing. */
+  netHere: string;
+  netNotHere: string;
+  netAgain: string;
+  netRedraw: string;
+  netMaze: string;
+  /** PC-98 sample: the game title in pixel lettering. */
+  pc98Title: string;
+  /** Lain web sample: the lines in its decorative windows. */
+  lainUsers: string;
+  lainSlogan: string;
 };
 
 type Props = {

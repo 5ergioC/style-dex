@@ -1,0 +1,154 @@
+/*
+ * PC-98: a scene from a visual novel. Near-black navy, magenta and cyan, tone made from visible checker
+ * patterns instead of gradients, a pixel city, an anime portrait and a double-framed dialogue box that holds
+ * the hero (data: traits, palette, css hints). Art and pixel lettering come from Pc98Decor (./Decor.tsx).
+ * Reading text stays in a clean monospace, on solid navy.
+ */
+.root,
+.site {
+  --bg: #0a0a1f;
+  --fg: #f4f4ff;
+  --muted: #c3c8ee;
+  --surface: #0a0a1f;
+  --surface-fg: #f4f4ff;
+  --accent: #ff2e63;
+  --accent-fg: #0a0a1f;
+  --border: #3fe0d0;
+  --border-w: 2px;
+  --radius: 0px;
+  --font: "Cascadia Mono", Consolas, Menlo, "MS Gothic", monospace;
+  --font-display: "Cascadia Mono", Consolas, Menlo, "MS Gothic", monospace;
+  --font-mono: "Cascadia Mono", Consolas, Menlo, monospace;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn2-bg: #0a0a1f;
+  --btn2-fg: #3fe0d0;
+  --btn2-border: #3fe0d0;
+  --field-bg: #171c4a;
+  --field-border: #3f6ad0;
+  --focus: #ffe08a;
+  color-scheme: dark;
+}
+
+.root {
+  --city: 3;
+  /* 50% checker of two palette colours, two pixels to a square. */
+  --checker: repeating-conic-gradient(#1f3a8a 0 25%, #0a0a1f 0 50%) 0 0 / 4px 4px;
+  grid-template-columns: 292px minmax(0, 1fr);
+  grid-template-rows: 9.5rem auto auto;
+  gap: 1.5rem 1.25rem;
+  background: var(--checker);
+}
+
+/* The dialogue box: cyan frame, navy gap, magenta frame, as the name tag and portrait repeat. */
+.root [data-part="hero"] {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: end;
+  max-width: none;
+  gap: 0.625rem;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #0a0a1f;
+  border: 2px solid #3fe0d0;
+  outline: 2px solid #0a0a1f;
+  box-shadow: 0 0 0 4px #ff2e63;
+}
+
+.root [data-part="eyebrow"] {
+  color: #3fe0d0;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.375rem, 3cqi, 1.875rem);
+  line-height: 1.25;
+}
+
+/* "More text" marker in the corner of the box. */
+.root [data-part="hero"]::after {
+  content: "";
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  width: 14px;
+  height: 8px;
+  background: #ffe08a;
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 12px 2px, 12px 4px, 10px 4px, 10px 6px, 8px 6px, 8px 100%, 6px 100%, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px);
+}
+
+.root [data-part="button"] {
+  font-weight: 700;
+}
+
+.root [data-part="button"]::before {
+  content: "" / "";
+  width: 8px;
+  height: 12px;
+  margin-right: 0.625rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 5px, 100% 5px, 100% 7px, 6px 7px, 6px 8px, 4px 8px, 4px 10px, 2px 10px, 2px 100%, 0 100%);
+}
+
+.root [data-part="button"][data-variant="secondary"]::before {
+  opacity: 0;
+}
+
+.root [data-part="button"][data-variant="secondary"]:is(:hover, :focus-visible)::before {
+  opacity: 1;
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+/* Windows with a dithered bar, magenta over navy. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding-top: calc(1.25rem + 14px);
+  border-color: #3f6ad0;
+  outline: 2px solid #0a0a1f;
+  background: linear-gradient(#0a0a1f, #0a0a1f) 0 14px no-repeat, repeating-conic-gradient(var(--bar, #ff2e63) 0 25%, #54184f 0 50%) 0 0 / 4px 4px;
+}
+
+.root [data-part="specimen"] {
+  --bar: #3fe0d0;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  color: #ffe08a;
+}
+
+.root [data-part="glyphs"] {
+  color: #3fe0d0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="hero"]::after {
+    animation: blink 1.2s steps(1) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 46rem) {
+  .root {
+    --city: 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(4.5rem, auto) auto auto auto;
+    gap: 1rem;
+  }
+  .root [data-part="hero"] {
+    grid-column: 1;
+    grid-row: 3;
+    padding: 1rem 1rem 2rem;
+  }
+  .root [data-part="grid"] {
+    grid-row: 4;
+  }
+}

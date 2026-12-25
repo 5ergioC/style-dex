@@ -19,7 +19,7 @@ const RENDERED = new Set([
   "quiet-luxury", "retro-windows-ui", "risograph", "scroll-driven-animation", "scrollytelling",
   "shader-mesh-gradient", "skeuomorphism", "smooth-scroll", "split-screen-layout", "synthwave-outrun",
   "ukiyo-e", "vaporwave", "view-transitions", "web-1-0-geocities", "webgl-3d-scene", "webgl-image-distortion",
-  "y2k",
+  "y2k", "terminal-ui", "net-art", "pc-98", "lain-web",
 ]);
 
 type Props = { slug: string; swatches?: string[]; traits?: string[]; className?: string };

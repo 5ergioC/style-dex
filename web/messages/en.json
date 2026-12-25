@@ -246,7 +246,15 @@
     "macTrash": "Trash",
     "seedColor": "Seed colour",
     "popArtPow": "POW!",
-    "handDrawnNote": "love this!"
+    "handDrawnNote": "love this!",
+    "netHere": "here",
+    "netNotHere": "not here",
+    "netAgain": "again",
+    "netRedraw": "draws another maze",
+    "netMaze": "A maze whose walls are written in HTML code. The way through is made of the word “here” and stops at a dead end.",
+    "pc98Title": "NIGHT LINE",
+    "lainUsers": "users connected: 1 (you)",
+    "lainSlogan": "nobody is online. stay anyway."
   },
   "brief": {
     "kinds": "Kinds",

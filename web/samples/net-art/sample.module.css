@@ -1,0 +1,167 @@
+/*
+ * Net art: the page is the work. A frameset with its grey dividers left showing, a maze whose walls are the
+ * page's own code (NetArtDecor), links that do not say what they do, default serif type at default sizes and
+ * the tags left visible around the text. Flat white and green on black. The template's controls stay
+ * ordinary browser controls: nothing traps the visitor, opens windows or imitates malware.
+ */
+.root,
+.site {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: #ffffff;
+  --surface: #000000;
+  --surface-fg: #ffffff;
+  --accent: #00ff00;
+  --accent-fg: #000000;
+  --border: #c0c0c0;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: "Times New Roman", Times, serif;
+  --font-display: "Times New Roman", Times, serif;
+  --font-mono: "Courier New", Courier, monospace;
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn2-fg: #00ff00;
+  --btn2-border: transparent;
+  --field-bg: #ffffff;
+  --field-fg: #000000;
+  --field-border: #c0c0c0;
+  --field-placeholder: #595959;
+  --focus: #ffffff;
+  color-scheme: dark;
+}
+
+.root {
+  grid-template-columns: 7.5rem minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-rows: 1fr auto;
+  gap: 6px;
+  padding: 0;
+  /* The dividers of a frameset: the root shows through the gaps. */
+  background: #c0c0c0;
+  line-height: 1.2;
+}
+
+.root [data-part="hero"],
+.root [data-part="grid"] {
+  padding: 8px;
+  background: #000000;
+  box-shadow: -1px -1px 0 1px #808080, 1px 1px 0 1px #ffffff;
+}
+
+.root [data-part="hero"] {
+  grid-column: 2;
+  align-content: start;
+  gap: 1rem;
+  max-width: none;
+}
+
+.root [data-part="title"] {
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+/* The tags stay visible, as if the browser had given up on them. */
+.root :is([data-part="title"], [data-part="lead"], [data-part="card-title"], [data-part="card-body"], [data-part="label"])::before,
+.root :is([data-part="title"], [data-part="lead"], [data-part="card-title"], [data-part="card-body"], [data-part="label"])::after {
+  font: 400 0.875rem/1.2 var(--font-mono);
+  color: #00ff00;
+}
+
+.root [data-part="title"]::before,
+.root [data-part="card-title"]::before {
+  content: "<h1>" / "";
+}
+
+.root [data-part="title"]::after,
+.root [data-part="card-title"]::after {
+  content: "</h1" / "";
+}
+
+.root :is([data-part="lead"], [data-part="card-body"])::before {
+  content: "<p>" / "";
+}
+
+.root :is([data-part="lead"], [data-part="card-body"])::after {
+  content: "<p><p><p>" / "";
+}
+
+.root [data-part="label"]::before {
+  content: "<label>" / "";
+}
+
+.root [data-part="eyebrow"] {
+  font-size: 0.875rem;
+}
+
+.root [data-part="actions"] {
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+}
+
+/* The primary action is the browser's plain grey button; the secondary one is a plain link. */
+.root [data-part="button"] {
+  padding: 1px 0.75rem;
+  border: 2px outset #f0f0f0;
+  background: #c0c0c0;
+  color: #000000;
+  font-weight: 400;
+}
+
+.root [data-part="button"]:active {
+  border-style: inset;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #00ff00;
+  text-decoration: underline;
+}
+
+.root [data-part="grid"] {
+  grid-column: 2 / -1;
+  gap: 1.5rem;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding: 0;
+  border: 0;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.root :is([data-part="card-body"], [data-part="scale"], [data-part="helper"]) {
+  font-size: 1rem;
+}
+
+.root [data-part="glyphs"] {
+  font-size: 2rem;
+  font-weight: 400;
+}
+
+.root [data-part="mono"] {
+  font-size: 0.875rem;
+  color: #00ff00;
+}
+
+.root [data-part="input"] {
+  border: 2px inset #c0c0c0;
+}
+
+@container (max-width: 48rem) {
+  .root {
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .root [data-part="hero"],
+  .root [data-part="grid"] {
+    grid-column: 1 / -1;
+  }
+}

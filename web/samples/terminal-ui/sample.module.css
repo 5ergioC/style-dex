@@ -1,0 +1,201 @@
+/*
+ * Terminal UI: one monospaced face at one size, a flat black ground, numbered lines, a prompt with a block
+ * cursor and square panes. Everything sits on a character grid: lines are 24px (--row) and widths are in ch,
+ * so the gutter numbers of TerminalDecor (./Decor.tsx) line up with the text. Hierarchy comes from weight,
+ * brightness and symbols, not size. Green marks only the prompt, the cursor and focus. No CRT layer: the
+ * entry calls it optional.
+ */
+.root,
+.site {
+  --bg: #000000;
+  --fg: #ffffff;
+  --muted: #a6a6a6;
+  --surface: #000000;
+  --surface-fg: #ffffff;
+  --accent: #ffffff;
+  --accent-fg: #000000;
+  --border: #6e6e6e;
+  --border-w: 1px;
+  --radius: 0px;
+  --font: ui-monospace, "JetBrains Mono", Menlo, "Cascadia Mono", Consolas, monospace;
+  --font-display: var(--font);
+  --font-mono: var(--font);
+  --display-weight: 700;
+  --display-tracking: 0;
+  --btn2-fg: #ffffff;
+  --btn2-border: #6e6e6e;
+  --field-bg: #000000;
+  --field-border: #6e6e6e;
+  --focus: #33ff66;
+  color-scheme: dark;
+}
+
+.root {
+  --row: 1.5rem;
+  --gutter: 5ch;
+  grid-template-columns: minmax(0, 1fr) 42ch;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  gap: var(--row) 0;
+  padding: 0 0 0 var(--gutter);
+  font-size: 1rem;
+  line-height: var(--row);
+  font-variant-ligatures: none;
+}
+
+.root [data-part="hero"] {
+  grid-column: 1;
+  grid-row: 2;
+  align-content: start;
+  gap: var(--row);
+  max-width: 60ch;
+  padding-right: 3ch;
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="title"],
+.root [data-part="card-title"],
+.root [data-part="card-body"],
+.root [data-part="helper"],
+.root [data-part="label"],
+.root [data-part="mono"],
+.root [data-part="scale"],
+.root [data-part="glyphs"] {
+  font-size: 1rem;
+  line-height: var(--row);
+}
+
+.root [data-part="eyebrow"]::before {
+  content: "~ $ " / "";
+  color: #33ff66;
+}
+
+.root [data-part="title"]::before {
+  content: "# " / "";
+  color: var(--muted);
+}
+
+.root [data-part="title"]::after {
+  content: "" / "";
+  display: inline-block;
+  width: 1ch;
+  height: var(--row);
+  margin-left: 1ch;
+  vertical-align: top;
+  background: #33ff66;
+}
+
+.root [data-part="actions"] {
+  gap: 0 2ch;
+  margin: 0;
+  counter-reset: option;
+}
+
+/* Two rows tall, so the grid holds; the outline is a shadow and takes no space. */
+.root [data-part="button"] {
+  min-height: calc(var(--row) * 2);
+  padding: 0 2ch 0 1ch;
+  border: 0;
+  box-shadow: inset 0 0 0 1px #ffffff;
+  font-weight: 700;
+  counter-increment: option;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  --btn2-shadow: inset 0 0 0 1px #6e6e6e;
+}
+
+.root [data-part="button"]::before {
+  content: "[" counter(option) "]" / "";
+  margin-right: 1ch;
+  font-weight: 400;
+}
+
+.root [data-part="button"]:hover {
+  background: #33ff66;
+  color: #000000;
+}
+
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  gap: var(--row) 2ch;
+  padding-right: 2ch;
+}
+
+/* Panes: a rule with the title set into it, as text interfaces draw their boxes. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  position: relative;
+  gap: 0;
+  padding: var(--row) 2ch;
+  border: 0;
+}
+
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--row) / 2) 0;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"],
+.root [data-part="glyphs"] {
+  position: relative;
+  justify-self: start;
+  margin: calc(var(--row) * -1) 0 0 -1ch;
+  padding: 0 1ch;
+  background: #000000;
+  font-weight: 700;
+}
+
+.root [data-part="scale"] {
+  gap: 0;
+}
+
+.root [data-part="mono"],
+.root [data-part="helper"] {
+  color: var(--muted);
+}
+
+.root [data-part="input"] {
+  position: relative;
+  min-height: calc(var(--row) * 2);
+  padding: 0 1ch;
+  border: 0;
+  box-shadow: inset 0 -1px 0 0 #ffffff;
+  caret-color: #33ff66;
+  caret-shape: block;
+}
+
+@container (max-width: 52rem) {
+  .root {
+    --gutter: 4ch;
+    grid-template-columns: minmax(0, 1fr);
+    padding-right: 1ch;
+  }
+  .root [data-part="hero"] {
+    padding-right: 0;
+  }
+  .root [data-part="grid"] {
+    grid-row: 4;
+    padding-right: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="title"]::after {
+    animation: blink 1.1s steps(1) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

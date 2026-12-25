@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>terminal-ui emblem</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 960px; height: 600px; overflow: hidden; }
+  /* One monospaced face at one size on a 36px line grid; hierarchy from weight, grey and symbols */
+  body { position: relative; background: #000; color: #fff; font: 24px/36px "Cascadia Mono", Consolas, monospace; font-variant-ligatures: none; }
+  pre { font: inherit; position: absolute; top: 12px; }
+  .n { left: 0; width: 56px; text-align: right; color: #6e6e6e; }
+  .t { left: 84px; }
+  i { font-style: normal; color: #33ff66; } s { text-decoration: none; color: #8a8a8a; }
+  .inv { background: #fff; color: #000; }
+  .cur { background: #33ff66; }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: #fff; color: #000; white-space: pre; }
+  .bar b { background: #000; color: #33ff66; box-shadow: inset 0 0 0 2px #fff; }
+</style>
+</head>
+<body>
+  <pre class="n">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16</pre>
+  <pre class="t"><i>~ $</i> tides --port north --today
+
+<b># Low water at 14:20</b>
+<s>Tide tables for people who live in a shell.</s>
+
+┌─ <b>today</b> ───────────────────┐ ┌─ <b>menu</b> ──────┐
+│ 02:05 high [||||||||||||] │ │ <span class="inv">[1] tables </span> │
+│ 08:11 low  [|||<s>.........</s>] │ │ [2] ports   │
+│ 14:20 low  [||<s>..........</s>] │ │ [3] moon    │
+│ 20:47 high [|||||||||||<s>.</s>] │ │ [4] install │
+└───────────────────────────┘ └─────────────┘
+
+<i>~ $</i> tides install<span class="cur"> </span></pre>
+  <div class="bar"><b> NORMAL </b>  tides.txt                                 utf-8   3:1</div>
+</body>
+</html>
