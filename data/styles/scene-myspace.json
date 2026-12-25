@@ -1,0 +1,226 @@
+{
+  "slug": "scene-myspace",
+  "name": {
+    "en": "Scene / MySpace",
+    "es": "Scene / MySpace"
+  },
+  "aliases": {
+    "en": [],
+    "es": []
+  },
+  "kinds": [
+    "visual-style"
+  ],
+  "tags": [
+    "myspace",
+    "scene-queen",
+    "profile-page",
+    "glitter",
+    "hot-pink",
+    "2000s",
+    "internet-aesthetic",
+    "nostalgia"
+  ],
+  "moods": [
+    "playful",
+    "energetic",
+    "nostalgic"
+  ],
+  "summary": {
+    "en": "The overloaded profile page of MySpace's scene kids: black and hot pink, stars and cute skulls, animal print, sparkling graphics and a table of interests. Today it survives on personal sites made by fans of the scene revival.",
+    "es": "La página de perfil recargada de los chicos y chicas scene de MySpace: negro y rosa intenso, estrellas y calaveras tiernas, estampado animal, imágenes con brillos y una tabla de intereses. Hoy sigue viva en sitios personales de quienes recuperan lo scene."
+  },
+  "traits": {
+    "en": [
+      "Black ground with hot pink type and borders",
+      "Stars and cute skulls repeated as pattern",
+      "Leopard or checkerboard print",
+      "Sparkling animated graphics and small badges",
+      "A profile layout: photo, mood, table of interests, Top 8"
+    ],
+    "es": [
+      "Fondo negro con texto y bordes rosa intenso",
+      "Estrellas y calaveras tiernas repetidas como patrón",
+      "Estampado de leopardo o de damero",
+      "Imágenes animadas con brillos e insignias pequeñas",
+      "Estructura de perfil: foto, estado de ánimo, tabla de intereses, Top 8"
+    ]
+  },
+  "origin": {
+    "era": "Mid-2000s to early 2010s, with a later revival",
+    "place": "MySpace",
+    "notes": {
+      "en": "Bettina Makalintal (VICE, 2020) places MySpace's scene queens in the mid-2000s to early 2010s and describes a revival on TikTok. Her article is about hair, clothes and online fame, not page design. Codecademy tells how MySpace let users restyle their profiles with HTML and CSS because its developers had failed to block it. Joining the two into one web look is our reading, backed by present-day sites. It differs from web-1-0-geocities by its dark pink palette and its profile layout, and from y2k by having no chrome futurism at its center.",
+      "es": "Bettina Makalintal (VICE, 2020) sitúa a las scene queens de MySpace entre mediados de los 2000 y principios de los 2010, y describe un regreso en TikTok. Su artículo trata de pelo, ropa y fama en internet, no de diseño de páginas. Codecademy cuenta que MySpace permitía cambiar el aspecto del perfil con HTML y CSS porque sus desarrolladores no lo bloquearon. Unir ambas cosas en un solo aspecto web es lectura nuestra, apoyada en sitios actuales. Se distingue de web-1-0-geocities por la paleta oscura y rosa y por la estructura de perfil, y de y2k porque el futurismo cromado no es su centro."
+    }
+  },
+  "use_when": {
+    "en": [
+      "Band, DJ and fan pages with a loud personality",
+      "Personal profiles and link pages",
+      "Campaigns that play with 2000s nostalgia"
+    ],
+    "es": [
+      "Páginas de grupos, DJ y fans con mucha personalidad",
+      "Perfiles personales y páginas de enlaces",
+      "Campañas que jueguen con la nostalgia de los 2000"
+    ]
+  },
+  "avoid_when": {
+    "en": [
+      "Long reading",
+      "Formal services such as banks, health or government",
+      "Audiences sensitive to motion or visual noise"
+    ],
+    "es": [
+      "Lectura larga",
+      "Servicios formales como banca, salud o administración",
+      "Públicos sensibles al movimiento o al ruido visual"
+    ]
+  },
+  "palette": {
+    "guidance": {
+      "en": "Black and hot pink carry the page. Add one neon accent, such as aqua or lime, and pale pink for table cells.",
+      "es": "El negro y el rosa intenso llevan la página. Añade un solo acento neón, como aguamarina o lima, y rosa pálido para las celdas de la tabla."
+    },
+    "swatches": [
+      "#0a0a0a",
+      "#ff1493",
+      "#ffd6ea",
+      "#1fe0b3",
+      "#ffffff"
+    ]
+  },
+  "typography": {
+    "guidance": {
+      "en": "Blackletter, script or chrome-pink display type for the name; a small system sans or monospace for the rest. Keep alternating capitals and number-for-letter spelling to short decorative lines.",
+      "es": "Letra gótica, caligráfica o cromada en rosa para el nombre; una sans o monoespaciada pequeña del sistema para lo demás. Deja las mayúsculas alternas y los números en lugar de letras para frases decorativas cortas."
+    }
+  },
+  "motion": {
+    "en": "Twinkling stars and one marquee line at most. Never start music by itself. Stop everything under prefers-reduced-motion.",
+    "es": "Estrellas que parpadean suave y, como mucho, una línea en marquesina. Nunca inicies música sola. Detén todo con prefers-reduced-motion."
+  },
+  "tokens": {
+    "--scene-bg": "#0a0a0a",
+    "--scene-pink": "#ff1493",
+    "--scene-pale": "#ffd6ea",
+    "--scene-accent": "#1fe0b3",
+    "--scene-ink": "#ffffff",
+    "--scene-border": "2px solid #ff1493"
+  },
+  "css_hints": [
+    "body { background: var(--scene-bg) url(stars.svg) repeat; } with an original star tile",
+    ".profile { display: grid; grid-template-columns: 12rem 1fr; border: var(--scene-border); background: var(--scene-bg); } and a single column on phones",
+    ".interests th { background: var(--scene-pink); color: var(--scene-bg); } .interests td { background: var(--scene-pale); color: var(--scene-bg); }",
+    "Leopard: an original SVG tile of irregular dark rings over pink",
+    "Use a real table with row headers for the interests"
+  ],
+  "checklist": {
+    "en": [
+      "Body text sits on a solid black or pale panel",
+      "Pink and black dominate, with one neon accent",
+      "Music starts only after a click",
+      "Sparkles stop under prefers-reduced-motion",
+      "Decorative spelling never carries essential information"
+    ],
+    "es": [
+      "El texto va sobre un panel sólido negro o pálido",
+      "Dominan el rosa y el negro, con un solo acento neón",
+      "La música empieza solo tras un clic",
+      "Los brillos se detienen con prefers-reduced-motion",
+      "La ortografía decorativa nunca lleva información esencial"
+    ]
+  },
+  "tech": {
+    "libraries": [],
+    "notes": {
+      "en": "Plain HTML and CSS. Draw your own stars, skulls and prints: the cartoon characters seen on these pages belong to their owners.",
+      "es": "HTML y CSS básicos. Dibuja tus propias estrellas, calaveras y estampados: los personajes que aparecen en estas páginas tienen dueño."
+    }
+  },
+  "ratings": {
+    "complexity": "low",
+    "performance": "good",
+    "accessibility": "needs-care",
+    "notes": {
+      "en": "Cheap to build, but many animated images add weight. Busy tiles, motion and letter-for-number spelling hurt reading and screen readers.",
+      "es": "Es fácil de construir, pero muchas imágenes animadas añaden peso. Los mosaicos cargados, el movimiento y los números en lugar de letras dificultan la lectura y el uso de lectores de pantalla."
+    }
+  },
+  "prompt": {
+    "en": "Restyle this page as a mid-2000s scene MySpace profile: a black background with a tile of original hot pink stars, a wide banner with leopard print and cute original skulls, the name in sparkling pink display type, a left column with photo, mood and links, and a table of interests with pink headers and pale pink cells. Add one aqua accent. Keep body text on solid panels, use no existing cartoon characters or logos, start no music on its own and stop the sparkles under prefers-reduced-motion.",
+    "es": "Rediseña esta página como un perfil scene de MySpace de mediados de los 2000: fondo negro con un mosaico de estrellas originales rosa intenso, un banner ancho con estampado de leopardo y calaveras tiernas originales, el nombre en letra decorativa rosa con brillos, una columna izquierda con foto, estado de ánimo y enlaces, y una tabla de intereses con encabezados rosas y celdas rosa pálido. Añade un acento aguamarina. Mantén el texto sobre paneles sólidos, no uses personajes ni logotipos existentes, no inicies música sola y detén los brillos con prefers-reduced-motion."
+  },
+  "examples": [
+    {
+      "title": "Xx-Dart-Darling-xX",
+      "url": "https://xx-dart-darling-xx.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Site of a present-day scene revival musician, who says the style 'takes cues from 2000s Myspace aesthetics' and from gyaru. Pink and aqua leopard print, tiara, chrome-pink lettering and a Top 8 link. The author warns of unfiltered content.",
+        "es": "Sitio de una persona que hace música y recupera lo scene hoy; dice que su estilo 'takes cues from 2000s Myspace aesthetics' y del gyaru. Leopardo rosa y aguamarina, tiara, letra cromada rosa y un enlace Top 8. Avisa de contenido sin filtro."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "hai im kora",
+      "url": "https://scenegirl.online/",
+      "type": "site",
+      "note": {
+        "en": "Personal page close to a MySpace profile: pink stars on black, a sparkling character collage with some crude words, an About Me column and a table of interests. That it shows the style is our reading.",
+        "es": "Página personal cercana a un perfil de MySpace: estrellas rosas sobre negro, un collage de personajes con brillos y alguna palabra malsonante, una columna About Me y una tabla de intereses. Que muestra el estilo es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    },
+    {
+      "title": "m00nch4ser",
+      "url": "https://m00nch4ser.neocities.org/",
+      "type": "site",
+      "note": {
+        "en": "Personal page with pink sparkles on black, a blackletter Welcome, a current mood and a virtual pet. It embeds videos and a public chat, so those messages are not written by the site. That it shows the style is our reading.",
+        "es": "Página personal con brillos rosas sobre negro, un Welcome en letra gótica, estado de ánimo y mascota virtual. Incrusta vídeos y un chat público, así que esos mensajes no son del sitio. Que muestra el estilo es lectura nuestra."
+      },
+      "license": "proprietary",
+      "checked_at": "2026-12-24"
+    }
+  ],
+  "related": [
+    "web-1-0-geocities",
+    "y2k",
+    "indie-web-revival",
+    "maximalism-web",
+    "neo-gothic"
+  ],
+  "derived_from": [],
+  "sources": [
+    {
+      "title": "MySpace's Scene Culture Isn't Gone, It's Just on TikTok Now (Bettina Makalintal, VICE, 2020-02-20)",
+      "url": "https://www.vice.com/en/article/myspace-scene-kid-culture-isnt-gone-its-just-on-tiktok-now/",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "About the subculture, its dates and its revival; it does not describe page design.",
+        "es": "Sobre la subcultura, sus fechas y su regreso; no describe el diseño de las páginas."
+      }
+    },
+    {
+      "title": "MySpace and the Coding Legacy it Left Behind (Codecademy Team, 2020-02-14)",
+      "url": "https://www.codecademy.com/resources/blog/myspace-and-the-coding-legacy/",
+      "type": "article",
+      "accessed_at": "2026-12-24",
+      "note": {
+        "en": "About custom MySpace profiles in general, not the scene look.",
+        "es": "Sobre los perfiles personalizados de MySpace en general, no sobre el aspecto scene."
+      }
+    }
+  ],
+  "provenance": {
+    "origin": "research",
+    "license": "CC-BY-4.0",
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+  },
+  "status": "draft"
+}
