@@ -83,7 +83,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
   - Weirdcore: the entry asks for a low-quality photo; this is a rendered playground made to look like one, so no real place is shown. The pink letters alone do not reach 3:1, so a dark outline carries the contrast (4.4:1 or more against the grass, 5.9:1 against the pink).
   - Seapunk: water, dolphin and fractal are rendered; "#LIVE AQUATIC" is invented.
   - Punk zine: one ink besides black, the red. The photo is "Male Musician" (CC0, already used by halftone) pushed through a photocopy filter.
-  - Neo-gothic: "Vigilia" is built from pen strokes in `scripts/art/blackletter.mjs`; only the letters i, g, l and a exist, plus the drawn V. The engraving is Martin Schongauer's "The Griffin" (Cleveland Museum of Art 1926.466, CC0). No crosses or heraldry.
+  - Neo-gothic: "Vigilia" is built from pen strokes in `scripts/art/blackletter.mjs`; only the letters i, g, l and a exist, plus the drawn V. The engraving is Martin Schongauer's "The Griffin" (Cleveland Museum of Art 1926.466, CC0). No crosses or heraldry were added; the small mark under the griffin is the engraver's own monogram.
   - Metalheart: part numbers and coordinates are ornament and measure nothing. The microtext is hidden from assistive technology.
   - Acid graphics: only the word FLUX is warped, and it is a picture, so nothing has to run an SVG filter live.
   - Silicon Dreams: a still, not live 3D. Text sits in the sky or on solid plates, never on the checkerboard.
