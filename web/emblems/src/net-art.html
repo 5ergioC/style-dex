@@ -6,67 +6,63 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* A frameset with its dividers showing; the maze is written in HTML and its way through is a dead end */
-  body { display: grid; grid-template-columns: 150px 1fr; grid-template-rows: 1fr 92px; gap: 8px; background: #c0c0c0; color: #fff; font: 26px/1.2 "Times New Roman", Times, serif; }
-  body > * { background: #000; box-shadow: -1px -1px 0 1px #808080, 1px 1px 0 1px #fff; overflow: hidden; }
-  .links { grid-row: 1 / 3; padding: 14px; white-space: pre; }
-  a { color: #0f0; text-decoration: underline; }
-  pre { font: 700 17.7px/14.6px "Courier New", Courier, monospace; color: #0f0; padding: 2px 0 0 2px; }
-  pre u { color: #fff; }
-  .foot { padding: 14px; }
-  .foot code { font: 20px "Courier New", monospace; color: #0f0; }
+  /* The house across the street: every lit window is a form control, and one of them is you */
+  body { position: relative; background: #000080; color: #000; font: 34px/1.05 "Times New Roman", Times, serif; }
+  .wall { position: absolute; border-top: 7px ridge #c0c0c0; background: #000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='28'%3E%3Cpath d='M0 1h44M0 15h44M8 0v14M30 14v14' stroke='%23383838' stroke-width='2' fill='none'/%3E%3C/svg%3E"); }
+  .w { position: absolute; border: 4px inset #c0c0c0; box-shadow: 0 10px 0 -2px #808080; background: #fff; }
+  .off { background: #000; }
+  .c, .r { position: absolute; border: 4px inset #c0c0c0; background: #fff; }
+  .c { top: 9px; left: 9px; width: 30px; height: 30px; }
+  .off > .c { background: #000; border-color: #808080; }
+  .c.on::after { content: ""; position: absolute; left: 6px; top: 0; width: 8px; height: 14px; border: solid #000; border-width: 0 5px 5px 0; transform: rotate(40deg); }
+  .r { width: 30px; height: 30px; border-radius: 50%; }
+  .r.on { background: radial-gradient(circle, #000 0 6px, #fff 7px); }
+  .t { position: absolute; white-space: nowrap; }
+  .b { position: absolute; display: grid; place-items: center; border: 4px outset #f0f0f0; background: #c0c0c0; }
+  .eye { position: absolute; top: 74px; width: 34px; height: 34px; border-radius: 50%; }
+  .eye.on { background: linear-gradient(#000, #000) center / 7px 26px no-repeat #ff0; }
+  .eye.shut { background: linear-gradient(#ff0, #ff0) center / 100% 7px no-repeat; }
+  .ear { position: absolute; top: 46px; width: 22px; height: 22px; border: solid #808080; border-width: 5px 0 0 5px; transform: rotate(45deg); }
+  .key { position: absolute; bottom: 0; top: 46px; width: 46px; border: 4px outset #f0f0f0; background: #fff; }
+  .key.s::after { content: ""; position: absolute; z-index: 1; top: -4px; right: -17px; width: 26px; height: 52px; background: #000; }
+  .g::after { content: ""; position: absolute; top: 30px; left: -11px; width: 44px; height: 17px; background: var(--c, #808080); }
+  .line { position: absolute; left: 640px; top: 28px; width: 330px; border-top: 3px solid #fff; color: #fff; font: 700 25px/1.2 "Courier New", Courier, monospace; }
+  .line span { position: absolute; top: 2px; writing-mode: vertical-rl; }
+  .moon { position: absolute; left: 500px; top: 14px; width: 62px; height: 62px; border: 7px inset #c0c0c0; border-radius: 50%; background: #fff; }
+  .star { position: absolute; width: 14px; height: 14px; border: 2px solid #fff; border-radius: 50%; }
 </style>
 </head>
 <body>
-  <div class="links"><a>here</a>
+  <i class="star" style="left:60px;top:40px"></i><i class="star" style="left:214px;top:22px"></i><i class="star" style="left:392px;top:52px"></i>
+  <div class="moon"></div>
+  <div class="line"><span style="left:14px">&lt;shirt&gt;</span><span style="left:86px">&lt;/shirt&gt;</span><span style="left:172px">&lt;sock&gt;</span></div>
+  <div class="wall" style="left:28px;top:96px;width:602px;bottom:0"></div>
+  <div class="wall" style="left:630px;top:178px;right:0;bottom:0"></div>
 
-<a>not here</a>
+  <div class="w" style="left:48px;top:122px;width:330px;height:134px;background:#ffc"><i class="c on"></i>
+    <i class="r" style="left:62px;top:9px"></i><span class="t" style="left:104px;top:6px">sleep</span>
+    <i class="r" style="left:62px;top:47px"></i><span class="t" style="left:104px;top:44px">sleep</span>
+    <i class="r on" style="left:62px;top:85px"></i><span class="t" style="left:104px;top:82px">later</span></div>
+  <div class="w off" style="left:402px;top:122px;width:158px;height:134px"><i class="c"></i>
+    <i class="ear" style="left:39px"></i><i class="ear" style="left:89px"></i><i class="eye on" style="left:32px"></i><i class="eye shut" style="left:82px"></i></div>
 
-<a>again</a>
+  <div class="w" style="left:48px;top:288px;width:236px;height:142px"><i class="c on"></i>
+    <b class="t" style="left:64px;top:30px;font-size:86px;line-height:1;color:#00e;text-decoration:underline;text-decoration-thickness:6px">you</b></div>
+  <div class="w" style="left:308px;top:288px;width:252px;height:142px"><i class="c on"></i>
+    <i class="key s" style="left:7px"></i><i class="key s" style="left:53px"></i><i class="key" style="left:99px"></i><i class="key s" style="left:145px"></i><i class="key" style="left:191px"></i></div>
 
-(
-(
-)
-)
+  <div class="w" style="left:48px;top:464px;width:372px;height:150px;background:#ff6"><i class="c on"></i>
+    <i class="r g" style="left:66px;top:22px;--c:#f00"></i><i class="r g" style="left:134px;top:46px"></i><i class="r g on" style="left:200px;top:18px;--c:#000"></i><i class="r g" style="left:262px;top:50px;--c:#f00"></i><i class="r g" style="left:318px;top:16px"></i></div>
+  <div class="w off" style="left:444px;top:464px;width:116px;height:150px"><i class="c"></i></div>
 
-.
+  <div class="b" style="left:578px;top:112px;width:44px;height:44px"><svg width="20" height="12"><path d="M10 0 20 12H0z"/></svg></div>
+  <div style="position:absolute;left:578px;top:156px;width:44px;bottom:0;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/4px 4px"></div>
+  <div class="b" style="left:578px;top:286px;width:44px;height:146px;font:26px Arial,sans-serif">2</div>
 
-
-.</div>
-  <pre>&lt;html>&lt;framesetcols="*,*,*">&lt;framesrc=here.html>&lt;framesrc=here.html>&lt;nofra
-me <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u> s>                      &lt;b
-od                                         <u>here</u> y>                      &lt;a
-href=here.html>here&lt;/a>&lt;table>&lt;tr>&lt;td>&lt;ahr <u>here</u> ef=nothere      .h      tm
-l>                                      no <u>here</u> th              er      e&lt;
-/a                                      >&lt; <u>here</u> td              >&lt;      td
->&lt;      /t      r>&lt;/table>&lt;/body>&lt;/noframe <u>here</u> s>      &lt;/frameset>&lt;/html>
-&lt;h      tm      l> <u>here</u>    <u>here</u> &lt;f <u>here</u>    <u>here</u> ra                      me
-se      tc      ol <u>here</u>    <u>here</u> s= <u>here</u>         "*                      ,*
-,*      ">&lt;framesr <u>here</u> c= <u>here</u> he <u>here</u> re.html>&lt;f      ramesrc=he      re
-.h      tm <u>here</u>    <u>here</u> l> <u>here</u> &lt;n <u>here</u> of                      ra      me
-s>      &lt;b <u>here</u>         od <u>here</u> y> <u>here</u> &lt;a                      hr      ef
-=h      er <u>here</u> e.html>her <u>here</u> e&lt; <u>here</u> /a>&lt;table>&lt;tr>&lt;td>&lt;ahref=n      ot
-he <u>here</u>    <u>here</u> re <u>here</u>    <u>here</u> .h <u>here</u>    <u>here</u> tm <u>here</u>    <u>here</u>    <u>here</u> l>
-no <u>here</u>         th <u>here</u>         er         <u>here</u> e&lt; <u>here</u>            <u>here</u> /a
->&lt; <u>here</u> td>&lt;td>&lt;/t <u>here</u> r>&lt;/table>&lt;/body>&lt; <u>here</u> /n <u>here</u> oframes>&lt;/ <u>here</u> fr
-am <u>here</u> es      et <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u> >&lt; <u>here</u>    <u>here</u> /h <u>here</u> tm
-l> <u>here</u> &lt;h      tm                              l>         <u>here</u> &lt;f <u>here</u> ra
-me <u>here</u> se      tcols="*,*,*">&lt;framesrc=here.html>&lt;framesr <u>here</u> c= <u>here</u> he
-re <u>here</u> .h         <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u> tm <u>here</u> l>
-&lt;n <u>here</u> of         <u>here</u>                                         ra <u>here</u> me
-s> <u>here</u> &lt;body>&lt;ahr <u>here</u> ef=here.html>here&lt;/a>&lt;table>&lt;tr>&lt;td>&lt;ahref <u>here</u> =n
-ot <u>here</u> he <u>here</u>    <u>here</u> re <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u> .h <u>here</u>    <u>here</u> tm
-l> <u>here</u> no <u>here</u>         th <u>here</u>                    <u>here</u> er <u>here</u>         e&lt;
-/a <u>here</u> >&lt; <u>here</u> td>&lt;td>&lt;/t <u>here</u> r>&lt;/table>&lt;/body>&lt; <u>here</u> /n <u>here</u> oframes>&lt;/
-fr <u>here</u> am <u>here</u>    <u>here</u> es <u>here</u>    <u>here</u>    <u>here</u> et <u>here</u> >&lt; <u>here</u> /h      tm
-l> <u>here</u> &lt;h         <u>here</u> tm                 <u>here</u> l>      &lt;f <u>here</u> ra      me
-se <u>here</u> tc      ol <u>here</u> s="*,*,*">&lt;framesr <u>here</u> c=here.htm <u>here</u> l>      &lt;f
-ra <u>here</u> me      sr <u>here</u>    <u>here</u>    <u>here</u> c= <u>here</u>    <u>here</u> he <u>here</u> re      .h
-tm <u>here</u> l>      &lt;n                 <u>here</u> of         <u>here</u> ra <u>here</u> me      s>
-&lt;b <u>here</u> ody>&lt;ahref=here.html>here&lt; <u>here</u> /a      >&lt; <u>here</u> ta <u>here</u> bl      e>
-&lt;t <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u>    <u>here</u> r>      &lt;t <u>here</u>    <u>here</u>         d>
-&lt;a                                      hr      ef                      =n
-othere.html>nothere&lt;/a>&lt;td>&lt;td>&lt;/tr>&lt;/table>&lt;/body>&lt;/noframes>&lt;/frameset>&lt;</pre>
-  <div class="foot"><code>&lt;p&gt;</code>You were here <a>before</a>.<code>&lt;p&gt;&lt;p&gt;&lt;p&gt;&lt;/noframes</code></div>
+  <div class="w" style="left:650px;top:206px;width:274px;height:134px"><i class="c on"></i>
+    <div style="position:absolute;left:12px;right:12px;bottom:14px;height:52px;border:4px inset #c0c0c0;padding:4px 8px;font:30px Arial,sans-serif">bread<i class="b" style="right:0;top:0;bottom:0;width:40px"><svg width="16" height="9"><path d="M0 0h16L8 9z"/></svg></i></div></div>
+  <div class="w" style="left:650px;top:374px;width:274px;height:128px;background:#c0c0c0"><i class="c on"></i>
+    <div style="position:absolute;inset:44px 0 0;border-top:8px ridge #c0c0c0;display:grid;grid-template-columns:1fr 1fr;gap:8px"><b style="background:#fff;padding:14px 12px">she</b><b style="background:#fff;padding:14px 12px">he</b></div></div>
+  <div class="w" style="left:650px;top:536px;width:274px;height:90px;background:#9cf"><i class="c on"></i><div style="position:absolute;left:56px;right:22px;top:12px;height:90px;border:7px ridge #808080;background:#000"></div></div>
 </body>
 </html>

@@ -6,15 +6,22 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* Rendered low-resolution playground and winged eye, both made for StyleDex */
-  body { position: relative; background: url("img/playground.webp") 50% 100% / cover; image-rendering: pixelated; }
+  /* A real school corridor (CC0) with a lawn, a sky and somebody's front door in it: see scripts/art/weirdcore.py */
+  body { position: relative; background: #5f6a4c url("img/weirdcore-corridor-lawn.webp") -205px -132px / 1250px; font-family: Arial, sans-serif; }
   body > * { position: absolute; }
-  .eye { left: 356px; top: 14px; width: 560px; height: 280px; background: url("img/winged-eye.webp") center / contain; image-rendering: pixelated; transform: rotate(-3deg); }
-  p { left: 48px; top: 404px; white-space: nowrap; color: #ff5fc4; font: 700 92px/1 Arial, sans-serif; -webkit-text-stroke: 8px #3a0f2b; paint-order: stroke fill; transform: perspective(900px) rotateY(18deg) rotate(-3deg); transform-origin: left; text-shadow: 2px 2px #a3307c, 4px 4px #a3307c, 6px 6px #a3307c, 8px 8px #a3307c, 10px 10px #7a1f5b, 12px 12px #56143f; }
+  .word { left: -312px; top: -62px; width: 1290px; }
+  .eye { left: 10px; top: -10px; width: 318px; transform: rotate(-5deg); }
+  .box { left: 392px; top: 378px; width: 520px; padding: 4px 4px 22px; background: #d6d3ca; color: #1c1d21; border: 4px solid; border-color: #f7f6f1 #5e5c56 #5e5c56 #f7f6f1; box-shadow: 0 0 0 2px #2b2d33; }
+  .box b { display: block; padding: 7px 14px; background: #35506f; color: #fff; font-size: 24px; line-height: 1.2; }
+  .box p { padding: 16px 20px 14px; font: 42px/1.05 "Times New Roman", Times, serif; white-space: nowrap; }
+  .box i { display: inline-block; margin-left: 20px; padding: 8px 24px; background: #e4e1d9; border: 3px solid; border-color: #fff #5e5c56 #5e5c56 #fff; box-shadow: 0 0 0 2px #2b2d33; font: 25px/1.2 Arial, sans-serif; }
+  .stamp { left: 34px; bottom: 26px; color: #ffab3d; font: 700 38px/1 "Courier New", monospace; letter-spacing: 3px; text-shadow: 0 0 10px #d8400d; }
 </style>
 </head>
 <body>
-  <i class="eye"></i>
-  <p>you left something here</p>
+  <img class="word" src="img/weirdcore-word-en.webp" alt="">
+  <img class="eye" src="img/weirdcore-eye.webp" alt="">
+  <div class="box"><b>Lost property</b><p>We found your front door.</p><i>It is mine</i><i>Not mine</i></div>
+  <span class="stamp">98 2 30</span>
 </body>
 </html>

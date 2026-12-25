@@ -1,80 +1,594 @@
-/* Weirdcore decor. Doubled class beats the template's ".root > *" rule. */
+/* Weirdcore decor. Doubled classes beat the template's ".root > *" rule where it matters. */
 .place.place {
   position: absolute;
   z-index: 0;
   inset: 0;
+  overflow: hidden;
 }
 
-/* Wider than the page, so the swings hang to the right of the text box. */
-.place::before {
-  content: "";
+/* The photograph is as wide as the page and stops where its lawn does; plain grass goes on below. */
+.corridor {
   position: absolute;
-  inset: 0 -28% 0 0;
-  background: #7b8a5a url("/sample-img/playground.webp") 0 100% / cover;
-  image-rendering: pixelated;
+  inset: 0 0 auto;
+  aspect-ratio: 840 / 980;
+  background: url("/sample-img/weirdcore-corridor-lawn.webp") 0 0 / 100%;
+  -webkit-mask-image: linear-gradient(#000 88%, transparent);
+  mask-image: linear-gradient(#000 88%, transparent);
+}
+
+/* Same camera and frame as the photograph, so the two always line up. */
+.shout {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
 }
 
 .eye {
   position: absolute;
-  top: 1.25rem;
-  right: 9cqi;
-  width: min(25rem, 58cqi);
-  aspect-ratio: 2;
-  background: url("/sample-img/winged-eye.webp") center / contain no-repeat;
-  image-rendering: pixelated;
-  transform: rotate(-3deg);
+  top: 5.25cqi;
+  left: 1.5cqi;
+  width: 19.5cqi;
+  height: auto;
+  transform: rotate(-4deg);
 }
 
+/* The office's label, tied to the door handle. */
+.tag {
+  position: absolute;
+  top: 36.4cqi;
+  left: 30.6cqi;
+  padding: 0.3125rem 0.375rem 0.25rem 0.875rem;
+  background: radial-gradient(circle at 0.4375rem 50%, #4a3c26 0 2px, transparent 2.5px) #d9bd86;
+  clip-path: polygon(0 28%, 12% 0, 100% 0, 100% 100%, 12% 100%, 0 72%);
+  color: #33260f;
+  font: 700 0.875rem/1 "Courier New", Courier, monospace;
+  transform: rotate(68deg);
+  transform-origin: 0 50%;
+}
+
+.stamp,
+.sceneStamp {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.625rem;
+  color: #ffab3d;
+  font: 700 1rem/1 "Courier New", Courier, monospace;
+  letter-spacing: 0.06em;
+  text-shadow: 0 0 5px #d8400d;
+}
+
+.sceneStamp {
+  top: 40.75rem;
+  right: 1.875rem;
+  bottom: auto;
+  font-size: 1.25rem;
+}
+
+.head.head {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  margin: 0 -1.75rem;
+  padding: 0.375rem 1.75rem 0.4375rem;
+  background: #f4f3ee;
+  color: #1c1d21;
+  font: 400 1rem/1.4 "Times New Roman", Times, serif;
+}
+
+.head b {
+  font-size: 1.1875rem;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+  margin-left: auto;
+  color: #1a2fb8;
+}
+
+/* The second message. It has slipped a little out of the page. */
+.still.still {
+  grid-column: 5;
+  grid-row: 3;
+  align-self: start;
+  margin: 4.75rem -0.5rem 0 -3.25rem;
+  z-index: 2;
+  padding: 3px 3px 0.875rem;
+  background: #d6d3ca;
+  color: #1c1d21;
+  border: 2px solid;
+  border-color: #f7f6f1 #5e5c56 #5e5c56 #f7f6f1;
+  box-shadow: 0 0 0 1px #2b2d33;
+}
+
+.bar {
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  background: #5f6166;
+}
+
+.ask {
+  min-height: 3.75rem;
+  margin: 0;
+  padding: 0.75rem 1rem 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.choices {
+  display: flex;
+  justify-content: center;
+  gap: 0.625rem;
+}
+
+.choices button {
+  min-width: 5.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.75rem;
+  background: #e4e1d9;
+  color: #1c1d21;
+  border: 2px solid;
+  border-color: #ffffff #5e5c56 #5e5c56 #ffffff;
+  box-shadow: 0 0 0 1px #2b2d33;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.choices button:focus-visible,
+.room:focus-visible,
+.leave a:focus-visible {
+  outline: 3px solid #a3307c;
+  outline-offset: 2px;
+}
+
+/* The plan ---------------------------------------------------------------------------------------------------- */
+
+.plan.plan {
+  grid-column: 1 / 4;
+  grid-row: 4;
+  padding: 0.75rem 1rem 0.75rem;
+  background: #fbfaf5;
+  color: #1c1d21;
+  box-shadow: 2px 3px 5px rgb(20 24 16 / 45%);
+  transform: rotate(-0.5deg);
+}
+
+.planTitle,
+.planNote {
+  margin: 0;
+  font: 400 1.0625rem/1.3 "Times New Roman", Times, serif;
+}
+
+.planTitle {
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.walls {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 0.55fr;
+  grid-template-rows: 7.5rem 3.5rem 7.5rem;
+  gap: 5px;
+  width: 86%;
+  margin: 0.5rem 0;
+  border: 5px solid #1c1d21;
+  background: #1c1d21;
+}
+
+.room {
+  position: relative;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: #cfcdc4;
+  color: #1c1d21;
+  font: 700 0.875rem/1.2 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  background-position: 50%;
+  background-size: cover;
+}
+
+.number {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 100%;
+  padding: 0.125rem 0.375rem 0.1875rem;
+  background: #fbfaf5;
+}
+
+.roomName {
+  font-weight: 400;
+}
+
+.room[aria-pressed="true"] .view {
+  box-shadow: inset 0 0 0 4px #ff5fc4;
+}
+
+/* Gaps in the walls: doors. */
+.room::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  background: #fbfaf5;
+}
+
+.room[data-room="waiting"] {
+  grid-area: 1 / 1 / 2 / 2;
+}
+.room[data-room="pool"] {
+  grid-area: 1 / 2 / 2 / 5;
+}
+.room[data-room="corridor"] {
+  grid-area: 2 / 1 / 3 / 5;
+}
+.room[data-room="corridor"] .view {
+  background-position: 50% 38%;
+}
+.room[data-room="classroom"] {
+  grid-area: 3 / 1 / 4 / 2;
+}
+.room[data-room="bedroom"] {
+  grid-area: 3 / 2 / 4 / 4;
+}
+.room[data-room="stairs"] {
+  grid-area: 3 / 4 / 4 / 5;
+}
+
+/* The one too many: outside the walls, half over the title of the sheet. */
+.room[data-room="carpark"] {
+  position: absolute;
+  top: 4.25rem;
+  left: calc(100% + 5px);
+  width: 21%;
+  height: 7.75rem;
+  outline: 5px solid #1c1d21;
+}
+.room[data-room="carpark"]:focus-visible {
+  outline-color: #a3307c;
+}
+
+.room[data-room="waiting"]::after,
+.room[data-room="pool"]::after {
+  right: 28%;
+  bottom: -5px;
+  width: 1.75rem;
+  height: 5px;
+}
+.room[data-room="classroom"]::after,
+.room[data-room="bedroom"]::after {
+  top: -5px;
+  right: 1.25rem;
+  width: 1.75rem;
+  height: 5px;
+}
+.room[data-room="stairs"]::after {
+  top: 45%;
+  right: -5px;
+  width: 5px;
+  height: 1.75rem;
+}
+
+.here {
+  position: absolute;
+  right: 0.375rem;
+  bottom: 0.375rem;
+  padding: 0.0625rem 0.375rem 0.125rem;
+  background: #b3202a;
+  color: #ffffff;
+  font-size: 0.8125rem;
+}
+
+/* The chosen room, as a print. ------------------------------------------------------------------------------- */
+
+.look.look {
+  grid-column: 4;
+  grid-row: 4;
+  z-index: 2;
+  margin: 1.75rem 0 0 -0.75rem;
+  background: #fbfaf5;
+  color: #1c1d21;
+  padding: 0.625rem 0.625rem 0.75rem;
+  box-shadow: 2px 3px 5px rgb(20 24 16 / 45%);
+  transform: rotate(0.8deg);
+}
+
+.photo {
+  position: relative;
+  display: block;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.look figcaption {
+  min-height: 4.25rem;
+  margin-top: 0.5rem;
+  font: 400 1rem/1.35 "Times New Roman", Times, serif;
+}
+
+.look b {
+  display: block;
+}
+
+/* The visitors' list, typed. */
+.log.log {
+  grid-column: 5;
+  grid-row: 4;
+  width: 100%;
+  margin-top: 1rem;
+  background: #e8eae6;
+  color: #24252a;
+  border-collapse: collapse;
+  font: 400 0.9375rem/1.3 "Courier New", Courier, monospace;
+  box-shadow: 2px 3px 5px rgb(20 24 16 / 45%);
+}
+
+.log caption {
+  padding: 0.5rem 0.75rem 0.375rem;
+  background: #e8eae6;
+  font-weight: 700;
+  text-align: left;
+}
+
+.log th,
+.log td {
+  padding: 0.25rem 0.375rem;
+  border-top: 1px solid #a9aca4;
+  font-weight: 400;
+  text-align: left;
+  height: 1.75rem;
+}
+
+.log th:first-child,
+.log td:first-child {
+  padding-left: 0.75rem;
+}
+
+.log tfoot td {
+  padding-bottom: 0.625rem;
+}
+
+.way.way {
+  grid-column: 1;
+  grid-row: 5;
+  margin-top: 0.25rem;
+  padding: 0.875rem 1rem 0.875rem;
+  background: #fbfaf5;
+  color: #1c1d21;
+  box-shadow: 2px 3px 5px rgb(20 24 16 / 45%);
+  transform: rotate(0.6deg);
+  font: 400 1rem/1.3 "Times New Roman", Times, serif;
+}
+
+.way p {
+  margin: 0 0 0.375rem;
+  font-weight: 700;
+  font-size: 1.1875rem;
+}
+
+.way ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: decimal;
+}
+
+.way li + li {
+  margin-top: 0.375rem;
+}
+
+.house.house {
+  grid-column: 4 / 6;
+  grid-row: 5;
+  align-self: start;
+  z-index: 2;
+  width: 12.25rem;
+  margin: -1.75rem 0 0 3.5rem;
+  color: #2b2d33;
+  transform: rotate(-1.4deg);
+}
+
+.house img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.house figcaption {
+  margin-top: 0.375rem;
+  background: #e9e4d2;
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.leave.leave {
+  grid-column: 4 / 6;
+  grid-row: 5;
+  align-self: end;
+  justify-self: end;
+  margin: 0;
+  padding: 0.25rem 0.625rem 0.3125rem;
+  background: #f4f3ee;
+  color: #1c1d21;
+  font: 400 1rem/1.35 "Times New Roman", Times, serif;
+}
+
+.leave a {
+  color: #1a2fb8;
+  text-decoration: underline;
+}
+
+/* The eye rises and sinks as if it were breathing. */
 @media (prefers-reduced-motion: no-preference) {
   .eye {
-    animation: hang 12s ease-in-out infinite;
+    animation: hang 14s ease-in-out infinite;
   }
 }
 
 @keyframes hang {
   50% {
-    transform: translate(-6px, 9px) rotate(-2deg);
+    transform: translate(3px, 9px) rotate(-2.5deg);
   }
 }
 
-.line {
-  position: absolute;
-  top: 9.5rem;
-  left: 7cqi;
-  margin: 0;
-  color: #ff5fc4;
-  font: 700 clamp(1.75rem, 5cqi, 3.5rem) / 1.1 Arial, Helvetica, sans-serif;
-  /* The dark outline, not the pink, is what separates the letters from the ground (over 3:1 both ways). */
-  -webkit-text-stroke: 0.09em #3a0f2b;
-  paint-order: stroke fill;
-  transform: perspective(420px) rotateY(16deg) rotate(-2deg);
-  transform-origin: left;
-  text-shadow:
-    1px 1px #a3307c,
-    2px 2px #a3307c,
-    3px 3px #a3307c,
-    4px 4px #a3307c,
-    5px 5px #7a1f5b,
-    6px 6px #7a1f5b,
-    7px 7px #56143f;
+@container (max-width: 60rem) {
+  .sceneStamp {
+    display: none;
+  }
+  .head.head {
+    margin: 0 -1.25rem;
+    padding-inline: 1.25rem;
+  }
+  .still.still {
+    grid-column: 1;
+    grid-row: 3;
+    margin: 11.5rem 3rem 0 2.5rem;
+  }
+  .plan.plan {
+    grid-column: 1 / 3;
+    grid-row: 4;
+  }
+  .look.look {
+    grid-column: 1;
+    grid-row: 5;
+    margin: 0;
+  }
+  .log.log {
+    grid-column: 2;
+    grid-row: 5;
+  }
+  .way.way {
+    grid-column: 2;
+    grid-row: 6;
+  }
+  .house.house,
+  .leave.leave {
+    grid-column: 1 / 3;
+    grid-row: 7;
+  }
+  .house.house {
+    margin: 1rem 0 0 1rem;
+  }
+  .leave.leave {
+    grid-row: 8;
+  }
 }
 
-@container (max-width: 54rem) {
-  /* The picture keeps to the top, where it can be seen, and thins out into plain grass. */
-  .place.place {
-    background: #929c70;
+@container (max-width: 40rem) {
+  .head.head {
+    margin: 0 -0.75rem;
+    padding-inline: 0.75rem;
   }
-  .place::before {
-    inset: 0 0 auto;
-    height: 27rem;
-    background-position: 40% 0;
-    -webkit-mask-image: linear-gradient(#000 70%, transparent);
-    mask-image: linear-gradient(#000 70%, transparent);
+  .menu {
+    display: none;
+  }
+  .corridor {
+    width: 200%;
+    left: -22%;
+  }
+  .shout {
+    top: 48cqi;
+    left: -44%;
+    width: 144%;
   }
   .eye {
-    top: 0.75rem;
+    top: 3.25rem;
+    left: auto;
+    right: 0.25rem;
+    width: 40cqi;
   }
-  .line {
-    top: 7.25rem;
+  .sceneStamp {
+    display: block;
+    top: 93cqi;
+    right: 0.875rem;
+    font-size: 1.125rem;
+  }
+  .tag,
+  .still.still,
+  .log tbody tr:nth-child(3),
+  .log tbody tr:nth-child(4) {
+    display: none;
+  }
+  .plan.plan,
+  .look.look,
+  .log.log,
+  .way.way,
+  .house.house,
+  .leave.leave {
+    grid-column: 1 / 3;
+  }
+  .plan.plan {
+    grid-row: 5;
+    margin: 0 -0.25rem;
+    padding-inline: 0.625rem;
+  }
+  .walls {
+    grid-template-rows: 6.5rem 3rem 6.5rem;
+  }
+  /* Only the numbers fit; the print below says the names. */
+  .roomName {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .room[data-room="carpark"] {
+    height: 6.25rem;
+  }
+  .look.look {
+    grid-row: 6;
+    justify-self: end;
+    max-width: 21rem;
+    margin: -1.75rem 0 0 3.5rem;
+  }
+  .log.log {
+    grid-row: 7;
+    margin: 0;
+  }
+  .log td,
+  .log th {
+    height: 1.5rem;
+    padding-block: 0.0625rem;
+  }
+  .way.way {
+    grid-row: 8;
+  }
+  .house.house {
+    grid-row: 9;
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    align-items: end;
+    gap: 0.75rem;
+    width: auto;
+    margin: 0 1.5rem -1.5rem 0.5rem;
+    padding: 0.5rem;
+    background: #e9e4d2;
+    box-shadow: 2px 3px 5px rgb(20 24 16 / 45%);
+  }
+  .leave.leave {
+    grid-row: 11;
+    justify-self: start;
   }
 }

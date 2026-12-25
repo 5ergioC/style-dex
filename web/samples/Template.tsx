@@ -52,32 +52,6 @@ export type SampleCopy = {
   /** Pop art and hand-drawn samples: decor words. */
   popArtPow: string;
   handDrawnNote: string;
-  /** Net art sample: the words of its links, what they do, and the description of the drawing. */
-  netHere: string;
-  netNotHere: string;
-  netAgain: string;
-  netRedraw: string;
-  netMaze: string;
-  /** PC-98 sample: the game title in pixel lettering. */
-  pc98Title: string;
-  /** Lain web sample: the lines in its decorative windows. */
-  lainUsers: string;
-  lainSlogan: string;
-  /** Indie web sample: greeting, manifesto, badge words and webring neighbours ("|" separates items). */
-  indieHello: string;
-  indieManifesto: string;
-  indieBadges: string;
-  indieRing: string;
-  /** Scene MySpace sample: mood line, interests ("name: value" items separated by "|"), friends heading. */
-  sceneMood: string;
-  sceneInterests: string;
-  sceneInterestRows: string;
-  sceneFriends: string;
-  /** Weirdcore, seapunk and punk zine samples: their one loud line, and the zine's strip. */
-  weirdLine: string;
-  seaSlogan: string;
-  zineWord: string;
-  zineStrip: string;
 };
 
 type Props = {

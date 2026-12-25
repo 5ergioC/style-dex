@@ -1,68 +1,1308 @@
-/* Net art decor: two more frames of the frameset. The maze scales with its frame. */
-.links,
-.frame {
-  background: #000000;
-  box-shadow: -1px -1px 0 1px #808080, 1px 1px 0 1px #ffffff;
+/* Which window is you: the house, its rooms, the street and the cellar. */
+
+/* Form controls as browsers drew them before they had rounded corners. */
+.input,
+.select,
+.bellList {
+  appearance: none;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 1px 3px;
+  border: var(--inset);
+  border-radius: 0;
+  background: #ffffff;
+  color: #000000;
+  font: var(--form);
 }
 
-.links {
-  grid-column: 1;
-  grid-row: 1 / span 2;
-  display: grid;
-  align-content: start;
-  justify-items: start;
-  padding: 8px;
+textarea.input {
+  resize: none;
+  font: 0.875rem/1.15 "Courier New", Courier, monospace;
+}
+
+.select {
+  height: 1.75rem;
+  padding-right: 1.375rem;
+  background:
+    linear-gradient(#000000, #000000) right 7px top 9px / 7px 1px no-repeat,
+    linear-gradient(#000000, #000000) right 8px top 10px / 5px 1px no-repeat,
+    linear-gradient(#000000, #000000) right 9px top 11px / 3px 1px no-repeat,
+    linear-gradient(#000000, #000000) right 10px top 12px / 1px 1px no-repeat,
+    linear-gradient(#c0c0c0, #c0c0c0) right / 20px 100% no-repeat,
+    #ffffff;
+}
+
+.button {
+  padding: 2px 8px;
+  border: var(--outset);
+  border-radius: 0;
+  background: #c0c0c0;
+  color: #000000;
+  font: var(--form);
+  cursor: pointer;
+}
+
+.button:active {
+  border-style: inset;
+}
+
+.button:disabled {
+  color: #404040;
+  cursor: default;
+}
+
+.check,
+.radio,
+.star {
+  appearance: none;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 2px inset #c0c0c0;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.radio,
+.star {
+  border-radius: 50%;
+}
+
+.check:checked {
+  background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath d='M1 4v3l2 2h1l5-5V1L4 6H3L1 4z'/%3E%3C/svg%3E") center / 8px no-repeat;
+}
+
+.radio:checked {
+  background: radial-gradient(circle, #000000 0 2.5px, #ffffff 3px);
 }
 
 .link {
-  min-height: 2.75rem;
   padding: 0;
   border: 0;
   background: none;
-  color: #00ff00;
+  color: #0000ee;
   font: inherit;
   text-align: left;
   text-decoration: underline;
   cursor: pointer;
 }
 
-.link:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
+.link[data-visited] {
+  color: #551a8b;
 }
 
-.rest {
-  margin-top: 1rem;
-  white-space: pre;
+/* The focus ring changes with what is behind it: yellow on walls and night, blue on lit rooms, black on grey. */
+.house,
+.ground {
+  --focus: #ffff00;
 }
 
-.frame {
-  grid-column: 3;
-  grid-row: 1;
-  container-type: inline-size;
-  overflow: hidden;
+.window[data-lit] {
+  --focus: #0000ee;
 }
 
-.maze {
+.street,
+.cellar {
+  --focus: #000000;
+}
+
+.night button:focus-visible,
+.house :is(input, select, textarea, button):focus-visible,
+.ground :is(select, button):focus-visible,
+.street select:focus-visible,
+.cellar button:focus-visible,
+.star:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  /* Clear of the status bar. */
+  scroll-margin-bottom: 3rem;
+}
+
+/* Sky ------------------------------------------------------------------ */
+
+.sky.sky {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto 57.5%;
+  height: 34rem;
+}
+
+.star {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid var(--fg);
+  background: var(--bg);
+}
+
+/* A larger area to press than the star that is drawn. */
+.star::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.star:checked {
+  background: var(--fg);
+}
+
+.star[data-moon] {
+  width: 42px;
+  height: 42px;
+  border: 4px double #808080;
+  background: #ffffff;
+}
+
+.star[data-moon]:checked {
+  background: radial-gradient(circle, #000000 0 9px, #ffffff 10px);
+}
+
+.night {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 1.25rem 2.5rem 1.25rem 0;
+}
+
+.hour,
+.answer {
   margin: 0;
-  /* Courier New characters are 0.6em wide, so the lines fill the frame. */
-  font: 700 calc(100cqi / var(--maze-width) / 0.6002) / 1.2 "Courier New", Courier, monospace;
-  color: #00ff00;
-  white-space: pre;
 }
 
-.maze u {
+.count {
+  white-space: nowrap;
+}
+
+.answer {
+  margin-top: 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.15;
+}
+
+.inbox {
+  margin-top: 1rem;
+}
+
+.inbox p {
+  margin: 0;
+  padding-bottom: 2px;
+  border-bottom: 2px groove #c0c0c0;
+  font-weight: 700;
+}
+
+.inbox ul {
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+.inbox li {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  align-items: center;
+}
+
+.inbox .link {
+  justify-self: start;
+  min-height: 24px;
+  color: var(--sky-link);
+}
+
+.inbox q {
+  grid-column: 2;
+  padding-bottom: 4px;
+  font-style: italic;
+}
+
+/* House ---------------------------------------------------------------- */
+
+.house {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr)) 34px repeat(6, minmax(0, 1fr));
+  grid-template-rows: 6.75rem 6.125rem 7.5rem 6.75rem 7.25rem 6.5rem;
+  padding: 4rem 0 0 1.5rem;
+}
+
+.wingLeft,
+.wingRight {
+  /* Bricks: empty table cells with their borders on. */
+  background: var(--wall) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='16'%3E%3Cpath d='M0 .5h24M0 8.5h24M4.500 0v8M16.500 8v8' stroke='%23333333' fill='none'/%3E%3C/svg%3E");
+}
+
+.wingLeft {
+  grid-area: 1 / 1 / -1 / 10;
+  border-top: 4px ridge #c0c0c0;
+}
+
+.wingRight {
+  grid-area: 2 / 10 / -1 / -1;
+  border-top: 4px ridge #c0c0c0;
+}
+
+.skip {
+  position: absolute;
+  z-index: 3;
+  top: 0.5rem;
+  left: 1.5rem;
+  padding: 0.25rem 0.5rem;
+  border: var(--outset);
+  background: #c0c0c0;
+  color: #000000;
+  font: var(--form);
+}
+
+.skip:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+
+.antenna {
+  position: absolute;
+  bottom: calc(100% - 4rem);
+  left: 12%;
+  display: grid;
+  gap: 5px;
+  justify-items: center;
+  width: 44px;
+  padding-bottom: 16px;
+  background: linear-gradient(var(--fg), var(--fg)) center / 1px 100% no-repeat;
+}
+
+.antenna i {
+  width: 100%;
+  height: 2px;
+  background: var(--fg);
+}
+
+.antenna i:nth-child(2) {
+  width: 66%;
+}
+
+.antenna i:nth-child(3) {
+  width: 36%;
+}
+
+.terrace {
+  grid-area: 1 / 10 / 2 / -1;
+  position: relative;
+  align-self: end;
+  height: 6.5rem;
+  color: var(--fg);
+}
+
+.pigeon {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 3px 5px;
+  border: 1px inset #c0c0c0;
+  font-size: 0.875rem;
+}
+
+.laundry {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--fg);
+  font: 700 0.8125rem/1.3 "Courier New", Courier, monospace;
+}
+
+.laundry span {
+  writing-mode: vertical-rl;
+}
+
+.window {
+  grid-row: var(--row);
+  grid-column: var(--column) / span var(--span);
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-width: 0;
+  margin: 9px 6px 12px;
+  border: 2px inset #c0c0c0;
+  /* The sill. */
+  box-shadow: 0 5px 0 -1px #808080;
+  background: #000000;
+  color: #ffffff;
+  font-size: 0.875rem;
+  line-height: 1.15;
+}
+
+.window[data-lit] {
+  background: var(--lamp, #ffffff);
+  color: #000000;
+}
+
+.window:is([data-flat="6B"], [data-flat="5A"], [data-flat="2C"], [data-flat="3D"]) {
+  --lamp: #ffffcc;
+}
+
+.window:is([data-flat="6C"], [data-flat="1B"]) {
+  --lamp: #ffcc99;
+}
+
+.window[data-flat="3A"] {
+  --lamp: #99ffff;
+}
+
+.window[data-flat="1C"] {
+  --lamp: #99ccff;
+}
+
+.window[data-flat="3C"] {
+  --lamp: #c0c0c0;
+}
+
+.window[data-flat="2B"] {
+  --lamp: #ffff66;
+}
+
+.switch {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 24px;
+  padding: 2px 4px;
+  font: var(--form);
+  cursor: pointer;
+}
+
+.switch em {
+  overflow: hidden;
+  font-style: normal;
+  white-space: nowrap;
+}
+
+/* The light switch glows a little, so a dark window can still be found. */
+.window:not([data-lit]) > .switch .check {
+  border-color: #808080;
+  background-color: #000000;
+}
+
+.room {
+  display: grid;
+  min-width: 0;
+  padding: 0 4px 4px;
+}
+
+.room[hidden] {
+  display: none;
+}
+
+.room label {
+  cursor: pointer;
+}
+
+.you {
+  align-self: center;
+  justify-self: center;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.bathroom {
+  grid-row: var(--row);
+  grid-column: 14 / span 2;
+  align-self: start;
+  justify-self: center;
+  width: 34px;
+  height: 34px;
+  margin-top: 16px;
+  border: 2px inset #c0c0c0;
+  background: linear-gradient(#808080, #808080) center / 2px 100% no-repeat #000000;
+}
+
+/* Rooms ---------------------------------------------------------------- */
+
+.one {
+  display: grid;
+  gap: 2px;
+  align-content: end;
+  justify-items: start;
+}
+
+.one .input {
+  width: 1.5rem;
+  text-align: center;
+}
+
+.list {
+  display: grid;
+  align-content: end;
+  gap: 1px;
+}
+
+.list label {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.window[data-flat="6C"] .input {
+  width: 100%;
+  height: 100%;
+}
+
+.days {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  padding: 0 4px 4px;
+}
+
+.days label {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+}
+
+.hidden {
+  align-self: center;
+  justify-self: center;
+  font: 0.875rem/1.2 "Courier New", Courier, monospace;
+  text-align: center;
+}
+
+.window[data-flat="5C"] .select {
+  align-self: end;
+  width: 100%;
+}
+
+.missing {
+  display: grid;
+  align-content: center;
+}
+
+.missing b {
+  font-size: 1.125rem;
+}
+
+.frames {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  margin: 0 -4px -4px;
+  border-top: 5px ridge #c0c0c0;
+  background: #c0c0c0;
+}
+
+.frames span {
+  padding: 4px 6px;
+  background: #ffffff;
+}
+
+.cat {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.cat .radio {
+  position: relative;
+  border: 0;
+  background: linear-gradient(#ffff00, #ffff00) center / 100% 3px no-repeat;
+}
+
+.cat .radio:checked {
+  background: linear-gradient(#000000, #000000) center / 3px 10px no-repeat #ffff00;
+}
+
+/* Ears: the corners of a table that nobody closed. */
+.cat .radio::before {
+  content: "";
+  position: absolute;
+  bottom: 18px;
+  left: 1px;
+  width: 9px;
+  height: 9px;
+  border: solid #808080;
+  border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+}
+
+.secret {
+  display: grid;
+  align-content: end;
+  gap: 3px;
+}
+
+.secret .input {
+  width: 100%;
+}
+
+.tank {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -4px -4px;
+}
+
+.fish {
+  position: absolute;
+  top: 18%;
+  left: 0;
+  width: 100%;
+  font: 700 1rem/1 "Courier New", Courier, monospace;
+}
+
+.fish span {
+  position: absolute;
+  left: 38%;
+}
+
+/* One fish, drawn twice: once for each way it can look. */
+.fish span:last-child {
+  visibility: hidden;
+}
+
+.gravel {
+  position: absolute;
+  inset: auto 0 0;
+  height: 7px;
+  background: radial-gradient(circle, #808080 0 2px, transparent 2.5px) 0 0 / 7px 7px;
+}
+
+.piano {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  height: 100%;
+}
+
+.key {
+  position: relative;
+  display: grid;
+  align-items: end;
+  justify-items: center;
+  padding: 0 0 2px;
+  border: 2px outset #f0f0f0;
+  border-radius: 0;
+  background: #ffffff;
+  color: #000000;
+  font: 0.875rem/1 Arial, Helvetica, sans-serif;
+  cursor: pointer;
+}
+
+.key:active {
+  border-style: inset;
+  background: #c0c0c0;
+}
+
+.key[data-sharp]::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -2px;
+  right: -32%;
+  width: 56%;
+  height: 58%;
+  background: #000000;
+  pointer-events: none;
+}
+
+.complaint {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 3px;
+}
+
+.complaint .input {
+  width: 100%;
+  height: 100%;
+}
+
+.complaint .button {
+  justify-self: end;
+  padding: 0 6px;
+}
+
+.phone {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+}
+
+.phone .link {
+  font-size: 1.125rem;
+}
+
+.noughts {
+  display: grid;
+  grid-template-columns: repeat(3, 16px);
+  gap: 2px;
+  align-content: end;
+  justify-content: center;
+  padding-bottom: 2px;
+}
+
+.party {
+  position: relative;
+  margin: 2px 12px 0 2px;
+}
+
+.party label {
+  position: absolute;
+}
+
+.party .radio {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+/* Shoulders. */
+.party label::after {
+  content: "";
+  position: absolute;
+  top: 17px;
+  left: -3px;
+  width: 23px;
+  height: 9px;
+  background: #808080;
+}
+
+.party label:nth-child(3n)::after {
+  background: #000000;
+}
+
+.party label:nth-child(3n + 1)::after {
+  background: #ff0000;
+}
+
+.cups {
+  display: grid;
+  align-content: end;
+  gap: 5px;
+}
+
+.cups .input {
+  width: 100%;
+}
+
+.owner {
+  display: grid;
+  gap: 3px;
+  align-content: end;
+  justify-items: start;
+}
+
+.broken {
+  display: flex;
+  gap: 5px;
+  align-items: start;
+  align-self: center;
+  justify-self: center;
+  width: 78%;
+  height: 76%;
+  padding: 4px;
+  border: 2px inset #c0c0c0;
+  transform: rotate(-3deg);
+}
+
+/* The browser's "picture missing" sign, redrawn: a torn sheet. */
+.brokenIcon {
+  flex: none;
+  width: 15px;
+  height: 17px;
+  border: 1px solid #000000;
+  background:
+    linear-gradient(135deg, transparent 48%, #000000 48% 54%, #c0c0c0 54%) center / 100% 100% no-repeat,
+    linear-gradient(#ff0000, #ff0000) 2px 3px / 5px 5px no-repeat,
+    #ffffff;
+}
+
+.television {
+  align-self: center;
+  justify-self: center;
+  max-width: 76%;
+  padding: 6px 10px;
+  border: 5px ridge #808080;
+  background: #000000;
+  color: #ffffff;
+  text-align: center;
+}
+
+/* Lift: a scroll bar that has always been one. ------------------------------ */
+
+.lift {
+  grid-area: 1 / 9 / -1 / 10;
+  display: grid;
+  grid-template-rows: 28px 1fr 28px;
+  margin: 13px 3px 0;
+  border: 1px solid #808080;
+}
+
+.liftButton {
+  padding: 0;
+  border: var(--outset);
+  border-radius: 0;
+  background: linear-gradient(#000000, #000000) center / 0 no-repeat #c0c0c0;
+  cursor: pointer;
+}
+
+.liftButton::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 6px;
+  margin: auto;
+  background: #000000;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.liftButton[data-down]::before {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.liftButton:active {
+  border-style: inset;
+}
+
+.shaft {
+  position: relative;
+  background: repeating-conic-gradient(#ffffff 0 25%, #c0c0c0 0 50%) 0 0 / 2px 2px;
+}
+
+.shaft span {
+  position: absolute;
+  top: calc((6 - var(--floor)) * 100% / 6);
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: calc(100% / 6);
+  border: var(--outset);
+  background: #c0c0c0;
+  color: #000000;
+  font: var(--form);
+}
+
+/* Ground floor ------------------------------------------------------------ */
+
+.ground {
+  grid-column: 1;
+  grid-row: 4;
+  display: flex;
+  gap: 1.25rem;
+  align-items: end;
+  min-height: 11.5rem;
+  margin-left: 1.5rem;
+  padding: 1rem 0 0 1.5rem;
+  border-top: 4px ridge #c0c0c0;
+  background: var(--wall);
   color: #ffffff;
 }
 
-@container (max-width: 48rem) {
-  .links {
-    grid-row: 1;
+.door {
+  display: grid;
+  align-content: space-between;
+  justify-items: center;
+  width: 5.5rem;
+  height: 9.5rem;
+  padding: 0.5rem 0.25rem;
+  border: 5px outset #c0c0c0;
+  border-bottom: 0;
+  border-radius: 0;
+  background: #808080;
+  color: #000000;
+  font: var(--form);
+  cursor: pointer;
+}
+
+.door > span:not(.number) {
+  padding: 0 4px;
+  background: #ffffff;
+}
+
+.number {
+  padding: 0 6px;
+  background: #0000ee;
+  color: #ffffff;
+  font: 700 1.25rem/1.3 "Times New Roman", Times, serif;
+}
+
+.door[data-open] {
+  border-style: inset;
+  background: #ffffcc;
+}
+
+.bells {
+  display: grid;
+  gap: 0.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.bellList {
+  width: 10rem;
+  height: 6.75rem;
+}
+
+/* Beyond the house ---------------------------------------------------------- */
+
+.far {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: end;
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  min-width: 0;
+}
+
+.far > span {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 14px);
+  gap: 4px;
+  padding: 8px 8px 12px;
+  background: var(--wall);
+}
+
+.far .check {
+  border: 1px solid #808080;
+}
+
+.far .check:not(:checked) {
+  background: #000000;
+}
+
+.shop {
+  grid-column: 2;
+  grid-row: 4;
+  border-top: 4px ridge #c0c0c0;
+  background: var(--wall);
+}
+
+/* Street and cellar --------------------------------------------------------- */
+
+.street {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: 0.625rem 2.5rem 0.25rem 12%;
+  border-top: 4px ridge #c0c0c0;
+  background: repeating-linear-gradient(90deg, #ffffff 0 34px, transparent 34px 68px) 0 calc(100% - 12px) / 100% 3px no-repeat #808080;
+}
+
+.bus {
+  position: relative;
+  display: block;
+  padding-bottom: 11px;
+}
+
+.bus .select {
+  width: 13rem;
+  height: 2.25rem;
+  background-color: #ffffff;
+}
+
+.wheels {
+  position: absolute;
+  inset: auto 1.75rem 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.wheels i {
+  width: 22px;
+  height: 22px;
+  border: 3px inset #c0c0c0;
+  border-radius: 50%;
+  background: radial-gradient(circle, #000000 0 4px, #ffffff 5px);
+}
+
+/* The only light in the street. */
+.people {
+  display: flex;
+  align-self: end;
+  margin-bottom: 0.75rem;
+  padding: 2px 8px 4px;
+  background: #ffffcc;
+  color: #000000;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.people[data-together] u:first-child::after {
+  content: "\00a0";
+}
+
+.cellar {
+  grid-column: 1 / -1;
+  grid-row: 6;
+  padding: 1rem 2.5rem 1.25rem 1.5rem;
+  border-top: 2px solid #000000;
+  background: #c0c0c0;
+  color: #000000;
+}
+
+.path {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.files {
+  width: 100%;
+  border-collapse: collapse;
+  font: 0.875rem/1.45 "Courier New", Courier, monospace;
+}
+
+.files thead tr {
+  border-bottom: 2px groove #ffffff;
+}
+
+.files tbody tr:last-child {
+  border-bottom: 2px groove #ffffff;
+}
+
+.files :is(th, td) {
+  padding: 1px 1rem 1px 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.files :is(th, td):nth-child(1) {
+  width: 25%;
+}
+
+.files :is(th, td):nth-child(2) {
+  width: 21%;
+}
+
+.files :is(th, td):nth-child(3) {
+  width: 9%;
+}
+
+.signed {
+  margin: 0.75rem 0 0;
+  font-style: italic;
+}
+
+/* Once it has something to say, the status bar stays at the bottom of the window while the piece is on screen. */
+.status.status {
+  grid-column: 1 / -1;
+  grid-row: 7;
+  z-index: 4;
+  margin: 0;
+  padding: 3px 8px;
+  border: 2px inset #ffffff;
+  background: #c0c0c0;
+  color: #000000;
+  font: var(--form);
+  min-height: 1.75rem;
+}
+
+.status.status[data-live] {
+  position: sticky;
+  bottom: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fish {
+    animation: swim 16s linear infinite;
   }
-  .frame {
-    grid-column: 2;
+
+  .fish span {
+    left: 0;
+    animation: turn 16s step-end infinite;
   }
-  .rest {
+
+  .fish span:last-child {
+    animation-name: turn-back;
+  }
+}
+
+@keyframes swim {
+  0%,
+  100% {
+    transform: translateX(calc(100% - 2rem));
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes turn {
+  0% {
+    visibility: visible;
+  }
+  50% {
+    visibility: hidden;
+  }
+}
+
+@keyframes turn-back {
+  0% {
+    visibility: hidden;
+  }
+  50% {
+    visibility: visible;
+  }
+}
+
+/* Tablet: the sky and the shop share a narrower side, and the bells are left out. */
+@container (max-width: 56rem) {
+  .sky.sky {
+    left: 60%;
+  }
+
+  .star:nth-child(n + 7) {
     display: none;
+  }
+
+  .hidden {
+    overflow-wrap: anywhere;
+  }
+
+  .key {
+    font-size: 0;
+  }
+
+  .noughts {
+    grid-template-columns: repeat(3, 14px);
+    gap: 0;
+  }
+
+  .broken,
+  .television {
+    width: 92%;
+    max-width: none;
+    padding: 2px 4px;
+  }
+
+  .missing b {
+    font-size: 0.875rem;
+  }
+
+  .house {
+    /* The storeys grow with the text beside them, so the wall always reaches the ground. */
+    grid-template-rows: minmax(6.75rem, auto) minmax(7.25rem, 1fr) minmax(8rem, 1.2fr) minmax(7.5rem, 1fr) minmax(7.25rem, 1fr) minmax(6.5rem, 1fr);
+    padding-left: 0.75rem;
+  }
+
+  .night {
+    padding-right: 1rem;
+  }
+
+  .ground {
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .bells,
+  .bathroom,
+  .far > span:last-child {
+    display: none;
+  }
+
+  .far {
+    grid-row: 3;
+  }
+
+  .ground {
+    grid-row: 5;
+  }
+
+  .house {
+    grid-row: 1 / span 4;
+  }
+
+  .street {
+    grid-row: 6;
+  }
+
+  .cellar {
+    grid-row: 7;
+  }
+
+  .status.status {
+    grid-row: 8;
+  }
+
+  .shop {
+    grid-row: 4 / span 2;
+  }
+}
+
+/* Phone: the same house with fewer flats, two windows wide. The lift goes to the edge. */
+@container (max-width: 40rem) {
+  .sky.sky {
+    inset: 0 0 auto;
+    height: 24rem;
+  }
+
+  .star:nth-child(2) {
+    display: none;
+  }
+
+  .inbox li:nth-child(n + 3) {
+    display: none;
+  }
+
+  .key {
+    font-size: 0.875rem;
+  }
+
+  .complaint .button {
+    display: none;
+  }
+
+  .list {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 2px 14px;
+  }
+
+  .night {
+    order: 2;
+    grid-area: auto / 1 / auto / -1;
+    padding: 1rem 1rem 0;
+  }
+
+  .house {
+    order: 3;
+    grid-area: auto / 1 / auto / -1;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 5.25rem;
+    grid-auto-rows: 6rem;
+    grid-auto-flow: dense;
+    padding: 2rem 36px 0 0;
+  }
+
+  .wingLeft {
+    grid-area: auto;
+    position: absolute;
+    inset: 7.25rem 0 0;
+  }
+
+  .wingRight {
+    display: none;
+  }
+
+  .antenna {
+    bottom: calc(100% - 7.25rem);
+    left: auto;
+    right: 8px;
+  }
+
+  .terrace {
+    grid-area: 1 / 1 / 2 / -1;
+    height: 4.75rem;
+    margin-left: 1rem;
+  }
+
+  .pigeon {
+    right: 1rem;
+  }
+
+  .laundry {
+    right: 7rem;
+  }
+
+  .window {
+    grid-row: auto;
+    grid-column: span 3;
+    margin: 8px 5px 11px;
+  }
+
+  .window:is([data-flat="5A"], [data-flat="4A"], [data-flat="3B"], [data-flat="2B"]) {
+    grid-column: span 6;
+  }
+
+  .window:is([data-flat="6A"], [data-flat="4B"]) {
+    grid-column: span 2;
+  }
+
+  .window:is([data-flat="6B"], [data-flat="4C"]) {
+    grid-column: span 4;
+  }
+
+  .window:is([data-flat="5C"], [data-flat="5D"], [data-flat="2C"], [data-flat="2A"], [data-flat="1A"], [data-flat="1B"]) {
+    display: none;
+  }
+
+  .lift {
+    position: absolute;
+    grid-area: auto;
+    inset: 7.75rem 5px 0 auto;
+    width: 28px;
+    margin: 0;
+  }
+
+  .ground {
+    order: 4;
+    grid-area: auto / 1 / auto / span 2;
+    min-height: 0;
+    margin: 0;
+    padding: 1rem 0 0 0.75rem;
+  }
+
+  .far,
+  .shop {
+    display: none;
+  }
+
+  .street {
+    order: 8;
+    grid-area: auto / 1 / auto / -1;
+    padding: 0.75rem 1rem 0.25rem;
+  }
+
+  .bus .select {
+    width: 11rem;
+  }
+
+  .cellar {
+    order: 9;
+    grid-area: auto / 1 / auto / -1;
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .path {
+    font-size: 1.25rem;
+  }
+
+  .files thead,
+  .files :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    display: none;
+  }
+
+  .files td {
+    display: block;
+    padding: 2px 0;
+  }
+
+  .files td:first-child {
+    width: auto;
+  }
+
+  .files td:empty {
+    display: none;
+  }
+
+  .files .link {
+    min-height: 24px;
+  }
+
+  .files td:nth-child(4):not(:empty) {
+    padding: 0 0 4px 1.5rem;
+  }
+
+  .status.status {
+    order: 10;
+    grid-area: auto / 1 / auto / -1;
   }
 }

@@ -6,17 +6,24 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* Pool water, dolphin, fractal (scripts/art/seapunk.mjs) and shells, all made for StyleDex */
-  body { position: relative; background: #19b5c9 url("img/pool-water.webp") -60px -80px / 620px; }
+  /* The sample's own pieces (scripts/art/seapunk.py): pool water, the jump through the hashtag, shells and coral. */
+  body { position: relative; background: #14aac0 url("img/seapunk-water.webp") -120px -40px / 760px; }
   body > * { position: absolute; }
-  .j { right: 64px; top: 40px; width: 460px; height: 330px; border: 8px solid #fff; outline: 6px solid #ff00b4; background: url("img/julia.webp") center / cover; }
-  .d { left: 60px; top: -54px; width: 740px; height: 576px; background: url("img/sea-dolphin.webp") center / contain no-repeat; }
-  .sh { width: 150px; right: 70px; top: 330px; transform: rotate(14deg); } .sh.b { width: 92px; right: 232px; top: 372px; transform: rotate(-16deg); } .sh svg { width: 100%; display: block; }
-  p { left: 40px; right: 40px; bottom: 34px; padding: 0 30px 4px; border: 11px solid #ff00b4; background: #7fe9e4; color: #083c53; font: italic 900 82px/1.3 "Arial Black", sans-serif; letter-spacing: -0.03em; white-space: nowrap; }
+  .band { left: 0; right: 0; top: 400px; height: 104px; background: url("img/seapunk-fractal.webp") -40px 0 / auto 100%; }
+  .fish { left: 0; right: 0; top: 504px; background: #1b1464; color: #7fe9e4; font: 700 27px/34px "Courier New", monospace; white-space: pre; }
+  .hero { right: -52px; top: -30px; width: 760px; }
+  .conch { left: -34px; top: -26px; width: 292px; transform: rotate(-14deg); }
+  .coral { right: -30px; bottom: -34px; width: 236px; }
+  p { left: 28px; bottom: 26px; font: italic 900 86px/1.17 "Arial Black", sans-serif; letter-spacing: -0.065em; color: #083c53; white-space: nowrap; }
+  p span { padding: 0 0.16em 0.02em 0.08em; background: linear-gradient(100deg, #7fe9e4 30%, #cbbcff 75%, #7fe9e4); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 </style>
 </head>
 <body>
-  <i class="j"></i><i class="d"></i><div class="sh"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 120 110"><path d="M60 104C44 104 36 96 34 88C8 74 -2 40 14 18C24 4 42 0 60 2C78 0 96 4 106 18C122 40 112 74 86 88C84 96 76 104 60 104Z" fill="#ff9ade" stroke="#0b4f6c" stroke-width="4" /><path d="M60 92L22 22M60 92L38 8M60 92V4M60 92L82 8M60 92L98 22" stroke="#ff00b4" stroke-width="5" fill="none" /><path d="M22 40C24 24 34 12 48 10" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" /></svg></div><div class="sh b"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 120 110"><path d="M60 104C44 104 36 96 34 88C8 74 -2 40 14 18C24 4 42 0 60 2C78 0 96 4 106 18C122 40 112 74 86 88C84 96 76 104 60 104Z" fill="#ff9ade" stroke="#0b4f6c" stroke-width="4" /><path d="M60 92L22 22M60 92L38 8M60 92V4M60 92L82 8M60 92L98 22" stroke="#ff00b4" stroke-width="5" fill="none" /><path d="M22 40C24 24 34 12 48 10" stroke="#ffffff" stroke-width="6" stroke-linecap="round" fill="none" /></svg></div>
-  <p>#LIVE AQUATIC</p>
+  <div class="band"></div>
+  <div class="fish">¸.·´¯`·.¸><(((º>  ¸.·´¯`·.¸><(((º>  ¸.·´¯`·.¸><(((º>  ¸.·´¯`·.¸><(((º></div>
+  <img class="conch" src="img/seapunk-conch.webp" alt="">
+  <img class="hero" src="img/seapunk-hero.webp" alt="">
+  <img class="coral" src="img/seapunk-coral.webp" alt="">
+  <p><span>#NO SEA<br>NO PROBLEM</span></p>
 </body>
 </html>

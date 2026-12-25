@@ -1,63 +1,135 @@
+import type { ReactNode } from "react";
 import type { SampleCopy } from "../Template";
+import { random } from "../random";
+import { wordsFor } from "../words";
 import css from "./decor.module.css";
+import { page } from "./words";
 
-// Utility poles and sagging cables: [x of pole, y of its crossbar].
-const POLES: [number, number][] = [
-  [26, 30],
-  [98, 40],
-  [150, 48],
-  [186, 53],
-];
+const STILLS = ["01:58", "03:58", "04:12", "04:13"];
 
-const cables = [0, 9, 18].flatMap((drop) =>
-  POLES.slice(1).map(([x, y], i) => {
-    const [px, py] = POLES[i];
-    return `M${px} ${py + drop}Q${(px + x) / 2} ${Math.max(py, y) + drop + 14} ${x} ${y + drop * 0.6}`;
-  }),
-);
+function Win({ name, title, children }: { name: string; title: string; children: ReactNode }) {
+  return (
+    <div className={css.win} data-win={name}>
+      <p className={css.bar}>{title}</p>
+      {children}
+    </div>
+  );
+}
+
+/** Trace of the fan's hum, mirrored round the middle: even noise, and one slow swell that a fan does not make. */
+function humPath() {
+  const next = random(207);
+  const bars: string[] = [];
+  for (let x = 2; x < 320; x += 3) {
+    const swell = Math.exp(-(((x - 214) / 26) ** 2)) * 25;
+    const height = 2.5 + next() * 5 + swell * (0.55 + next() * 0.45);
+    bars.push(`M${x} ${(32 - height).toFixed(1)}V${(32 + height).toFixed(1)}`);
+  }
+  return bars.join("");
+}
+
+const HUM = humPath();
 
 /**
- * Lain web decor: a portrait window with its colour channels slightly apart under fine scan lines, and small
- * windows around it (utility cables, a start-up log, a signal that has gone flat) with one lonely line of text. They are
- * decorative and never cover the reading windows. The channels part for one short step every nine seconds.
+ * Lain web decor: Ilse's room seen as taped video (original render, scripts/art/lain-web.py), and the windows of the
+ * node under the desk. The conversation is real text; the other windows only repeat the mood and are hidden from
+ * assistive technology. `display: contents` lets every window take its own place in the sample's grid.
  */
-export function LainWebDecor({ copy }: { copy: SampleCopy }) {
+export function LainWebDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const t = wordsFor(page, locale);
   return (
-    <div className={css.desk} aria-hidden="true">
-      <div className={css.window} data-window="portrait">
-        <b>cam_0</b>
-        <div className={css.picture}>
-          <i data-channel="red" />
-          <i data-channel="cyan" />
+    <div className={css.desk}>
+      <div className={css.room} aria-hidden="true" />
+      <div className={css.masthead} aria-hidden="true">
+        <b>pantry</b>
+        <span>{t.keeper}</span>
+        <i>{t.menu.map((item) => <span key={item}>{item}</span>)}</i>
+      </div>
+      <p className={css.away} lang="ja" aria-hidden="true">
+        留守番中
+      </p>
+
+      <div className={css.left} aria-hidden="true">
+        <Win name="tree" title={t.treeTitle}>
+          <ul>
+            {t.tree.map(([depth, name, remark]) => (
+              <li key={name} data-depth={depth}>
+                <span>{name}</span>
+                {remark ? <em>{remark}</em> : null}
+              </li>
+            ))}
+          </ul>
+        </Win>
+        <Win name="node" title={t.nodeTitle}>
+          <div className={css.picture} />
+        </Win>
+        <Win name="log" title={t.logTitle}>
+          <pre>{t.log.join("\n")}</pre>
+        </Win>
+        <Win name="dump" title={t.dumpTitle}>
+          <div className={css.picture} />
+        </Win>
+      </div>
+
+      <div className={css.middle}>
+        <Win name="chat" title={t.chatTitle}>
+          <ol>
+            {t.chat.map((line) => (
+              <li key={line.at} data-who={line.who}>
+                <time>{line.at}</time>
+                <b>{line.who}</b>
+                <span>{line.text}</span>
+              </li>
+            ))}
+          </ol>
+          <p className={css.note}>{t.chatNote}</p>
+        </Win>
+        <div className={css.pair} aria-hidden="true">
+          <Win name="handshake" title={t.handshakeTitle}>
+            <svg viewBox="0 0 220 190">
+              <g className={css.wires}>
+                <path d="M34 30V184M112 30V184" />
+                <path d="M190 30V184" strokeDasharray="2 5" />
+                <path d="M34 52L108 68M104 62l5 6-8 3M112 92L38 108M43 101l-6 7 8 3" />
+                <path d="M190 92L38 146M45 138l-8 8 11 2" data-odd="" />
+              </g>
+              <text x="34" y="20">{t.you}</text>
+              <text x="112" y="20">pantry</text>
+              <text x="190" y="20">{t.nobody}</text>
+              <text x="72" y="52">{t.hello}</text>
+              <text x="72" y="92">{t.hello}</text>
+              <text x="146" y="128" data-odd="">{t.hello}</text>
+            </svg>
+          </Win>
+          <Win name="hum" title={t.humTitle}>
+            <svg viewBox="0 0 320 64" preserveAspectRatio="none">
+              <path d={HUM} />
+              <path d="M214 0V64" data-odd="" />
+            </svg>
+            <p>{t.hum}</p>
+          </Win>
         </div>
       </div>
-      <div className={css.window} data-window="cables">
-        <b>~</b>
-        <svg viewBox="0 0 200 110" preserveAspectRatio="xMidYMid slice">
-          <rect width="200" height="110" fill="#2c2f6b" />
-          <rect y="62" width="200" height="48" fill="#7a2f4a" />
-          <path d={`${cables.join("")}M-20 34Q4 52 26 30M-20 44Q4 62 26 39`} fill="none" stroke="#000" strokeWidth="1.2" />
-          {POLES.map(([x, y], i) => (
-            <path key={x} d={`M${x} ${y - 10}V110M${x - 12 + i * 2} ${y}h${24 - i * 4}M${x - 10 + i * 2} ${y + 8}h${20 - i * 4}`} stroke="#000" strokeWidth={4 - i * 0.8} fill="none" />
-          ))}
-          <path d="M0 96h40v-14h26v10h30v-20h22v26h36v-12h46v24H0z" fill="#000" />
-        </svg>
+
+      <div className={css.window} aria-hidden="true">
+        <Win name="north" title={t.windowTitle}>
+          <div className={css.picture} />
+        </Win>
       </div>
-      <div className={css.window} data-window="log">
-        <b>log</b>
-        <pre>
-          {"mem  640k  ok\nline 0     --\nline 1     --\nline 2     ok\n"}
-          {copy.lainUsers}
-        </pre>
+
+      <div className={css.stills} aria-hidden="true">
+        <Win name="stills" title={t.stillsTitle}>
+          <ol>
+            {STILLS.map((at) => (
+              <li key={at}>
+                <i />
+                <span>{at}</span>
+              </li>
+            ))}
+          </ol>
+          <p>{t.stillsNote}</p>
+        </Win>
       </div>
-      <div className={css.window} data-window="line">
-        <b>~ ~</b>
-        <svg viewBox="0 0 200 84" preserveAspectRatio="none" fill="none">
-          <path d="M0 21h200M0 42h200M0 63h200M40 0v84M80 0v84M120 0v84M160 0v84" stroke="#2c2f6b" />
-          <path d="M0 42h22l5-16 7 30 6-24 5 14 4-4h30l4-8 5 14 4-6h108" stroke="#59cfff" strokeWidth="1.5" />
-        </svg>
-      </div>
-      <p className={css.slogan}>{copy.lainSlogan}</p>
     </div>
   );
 }

@@ -2,99 +2,658 @@
 .water.water {
   position: absolute;
   z-index: 0;
-  inset: -420px 0 0 -420px;
-  background: #19b5c9 url("/sample-img/pool-water.webp") 0 0 / 420px;
+  inset: -560px 0 0 -560px;
+  background: #14aac0 url("/sample-img/seapunk-water.webp") 0 0 / 560px;
 }
 
-.slogan {
-  grid-column: 1 / -1;
-  grid-row: 1;
+/* The strip behind the slogan: a fractal tile with fish swimming along it. */
+.band.band {
+  position: absolute;
+  z-index: 0;
+  inset: 7.25rem 0 auto;
+  height: 5rem;
+  overflow: hidden;
+  background: url("/sample-img/seapunk-fractal.webp") center / auto 100%;
+}
+
+.band span {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 0.125rem 0;
+  background: #1b1464;
+  color: #7fe9e4;
+  font: 700 0.9375rem/1.3 "Courier New", monospace;
+  white-space: pre;
+}
+
+.hero.hero {
+  position: absolute;
+  z-index: 4;
+  top: -0.875rem;
+  right: -1.25rem;
+  width: 40rem;
+  aspect-ratio: 900 / 730;
+  background: url("/sample-img/seapunk-hero.webp") center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* ---- Boxes ---- */
+
+.post,
+.profile,
+.tags,
+.friends {
+  position: relative;
+  margin: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #083c53;
+  box-shadow: 0 3px 8px rgb(4 50 70 / 45%);
+}
+
+.post p {
+  margin: 0;
+}
+
+.post > p {
+  padding: 0.5rem 0.625rem;
+}
+
+.post > .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+  margin: 0 0.4375rem 0.4375rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 3px;
+  background: #e3f1f3;
+  font-size: 0.8125rem;
+}
+
+.meta b {
+  margin-left: auto;
+}
+
+.meta i {
+  flex-basis: 100%;
+  color: #a80076;
+  font-style: normal;
+}
+
+.picture {
+  display: block;
+  margin: 0.4375rem 0.4375rem 0;
+  background-position: center;
+  background-size: cover;
+}
+
+/* ---- Left column ---- */
+
+.side.side {
+  grid-column: 1;
+  grid-row: 2 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+  z-index: 4;
+}
+
+.profile {
+  margin-top: 1.5rem;
+  padding: 0.5rem 0.875rem 0.75rem;
+}
+
+.profile p {
+  margin: 0;
+}
+
+.avatar {
+  position: absolute;
+  top: -1.75rem;
+  left: 0.625rem;
+  width: 5rem;
+  aspect-ratio: 1;
+  border: 4px solid #ffffff;
+  background: url("/sample-img/seapunk-avatar.webp") center / cover;
+  box-shadow: 0 2px 5px rgb(4 50 70 / 45%);
+}
+
+.profile .blog {
+  margin: 0 0 1.375rem 4.875rem;
+  font: italic 900 1.1875rem/1.2 "Arial Black", Arial, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.stats {
+  margin: 0.625rem 0 0;
+  font-size: 0.8125rem;
+}
+
+.stats div {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  margin: 0;
-  padding: 0.25rem 1.25rem;
-  border: 5px solid #ff00b4;
-  background: #7fe9e4;
-  color: #083c53;
-  font: italic 900 clamp(1.5rem, 6.4cqi, 4rem) / 1.2 "Arial Black", Verdana, sans-serif;
-  letter-spacing: -0.03em;
+  gap: 0.5rem;
+  border-top: 1px dotted #4aa9b8;
+  padding: 0.125rem 0;
 }
 
-.slogan b {
-  font-size: 0.6em;
+.stats dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.tags {
+  min-width: 0;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.75rem 0.875rem 0.875rem;
+}
+
+.tags legend {
+  float: left;
+  padding: 0;
+  font-weight: 700;
+}
+
+.tags label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 1.75rem;
+  padding: 0 0.5rem;
+  border-radius: 3px;
+  background: #c4008a;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tags label:hover {
+  background: #a80076;
+}
+
+.tags input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.tags label:has(:checked) {
+  background: #1b1464;
+}
+
+.tags label:has(:focus-visible) {
+  outline: 3px solid #3a1fb8;
+  outline-offset: 2px;
+}
+
+/* The tag you pick stays afloat; the rest goes under. */
+.post {
+  transition: opacity 240ms ease-out;
+}
+
+[data-sample="seapunk"]:has(.tags [value="dolphins"]:checked) :is(.post:not([data-tag="dolphins"]), [data-part="card"]),
+[data-sample="seapunk"]:has(.tags [value="shells"]:checked) :is(.post:not([data-tag="shells"]), [data-part="card"]),
+[data-sample="seapunk"]:has(.tags [value="mixtape"]:checked) :is(.post:not([data-tag="mixtape"]), [data-part="card"]),
+[data-sample="seapunk"]:has(.tags [value="lane4"]:checked) .post:not([data-tag="lane4"]) {
+  opacity: 0.16;
+}
+
+.plate .picture {
+  aspect-ratio: 436 / 520;
+  background-image: url("/sample-img/seapunk-plate.webp");
+}
+
+.friends {
+  padding: 0.75rem 0.875rem;
+}
+
+.friends p {
+  margin: 0;
+  font-weight: 700;
+}
+
+.friends ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.friends li::before {
+  content: "≋ ";
+  color: #c4008a;
+}
+
+/* ---- Middle ---- */
+
+.sea.sea {
+  grid-column: 2 / 4;
+  grid-row: 2;
+  z-index: 3;
+}
+
+.sea .picture {
+  aspect-ratio: 880 / 510;
+  background-image: url("/sample-img/seapunk-scene.webp");
+}
+
+.sea > p:not(.meta) {
+  padding-right: 8.5rem;
+}
+
+.spin.spin {
+  grid-column: 3;
+  grid-row: 4;
+  z-index: 2;
+}
+
+.turntable {
+  display: block;
+  --frame: 208px;
+  width: var(--frame);
+  height: calc(var(--frame) * 0.72);
+  margin: 0 auto;
+  background: url("/sample-img/seapunk-spin.webp") 0 0 / calc(var(--frame) * 14) auto no-repeat;
+}
+
+/* ---- Right column ---- */
+
+.right.right {
+  grid-column: 4;
+  grid-row: 2 / -1;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.125rem;
+  margin-top: 3.5rem;
+}
+
+.player {
+  position: relative;
+  min-height: 7.5rem;
+  padding: 0.75rem 0.75rem 0.625rem 7.5rem;
+  border-radius: 4px 4px 0 0;
+  background: #1b1464;
+  color: #ffffff;
+}
+
+.cover {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: 6rem;
+  aspect-ratio: 1;
+  background: url("/sample-img/seapunk-scene.webp") 78% 38% / 330%;
+}
+
+.player .tapeTitle {
+  font: italic 900 1.25rem/1.15 "Arial Black", Arial, sans-serif;
+  letter-spacing: -0.045em;
+}
+
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font: 700 0.8125rem/1 "Courier New", monospace;
+}
+
+.play {
+  flex: none;
+  border: solid transparent;
+  border-width: 0.5rem 0 0.5rem 0.8125rem;
+  border-left-color: #ff4fd0;
+}
+
+.wave {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #ff7ddb 28%, #7fe9e4 28%);
+  background-clip: text;
+  color: transparent;
+}
+
+.tracks {
+  margin: 0;
+  padding: 0.375rem 0.625rem 0;
+  list-style: none;
+  counter-reset: track;
+  font-size: 0.8125rem;
+}
+
+.tracks li {
+  display: flex;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.25rem;
+  border-bottom: 1px dotted #4aa9b8;
+  counter-increment: track;
   white-space: nowrap;
 }
 
-.scene {
-  grid-column: 2;
-  grid-row: 2;
-  min-height: 21rem;
+.tracks li::before {
+  content: "A" counter(track);
+  color: #a80076;
+  font-weight: 700;
 }
 
-.fractal {
-  position: absolute;
-  right: 0;
-  top: 0.5rem;
-  width: 74%;
-  aspect-ratio: 420 / 320;
-  border: 4px solid #ffffff;
-  outline: 3px solid #ff00b4;
-  background: url("/sample-img/julia.webp") center / cover;
+.tracks li:first-child {
+  background: #c9f8f4;
 }
 
-.dolphin {
-  position: absolute;
-  left: -2%;
-  top: -4%;
-  width: 96%;
-  aspect-ratio: 720 / 560;
-  background: url("/sample-img/sea-dolphin.webp") center / contain no-repeat;
+.tracks span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.shell,
-.small {
+.tracks time {
+  margin-left: auto;
+}
+
+.post > .question {
+  margin: 0.4375rem 0.4375rem 0.625rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: #c9f8f4;
+}
+
+.post > .reply {
+  margin: 0 0.625rem 0.375rem 0;
+  padding: 0 0 0 0.625rem;
+  border-left: 3px solid #8fd6dc;
+}
+
+.lanes .picture {
+  aspect-ratio: 720 / 380;
+  background-image: url("/sample-img/seapunk-lanes.webp");
+}
+
+/* ---- Cut-outs, stuck down by hand ---- */
+
+.cut.cut {
   position: absolute;
+  z-index: 5;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.palm {
+  top: 15.25rem;
+  left: 33.5rem;
+  width: 150px;
+  aspect-ratio: 1;
+  background-image: url("/sample-img/seapunk-palm.webp");
+}
+
+.pyramid {
+  top: 19.75rem;
+  left: 40.25rem;
+  width: 128px;
+  aspect-ratio: 128 / 117;
+  background-image: url("/sample-img/seapunk-pyramid.webp");
+}
+
+.conch {
+  right: -1.625rem;
+  bottom: 3.25rem;
+  width: 150px;
+  aspect-ratio: 200 / 147;
+  background-image: url("/sample-img/seapunk-conch.webp");
+}
+
+.buoy {
+  top: 53.5rem;
+  left: 39.5rem;
+  width: 160px;
+  aspect-ratio: 190 / 173;
+  background-image: url("/sample-img/seapunk-buoy.webp");
+}
+
+.wire {
+  top: -2rem;
+  right: -1.875rem;
+  width: 88px;
+  aspect-ratio: 1;
+  background-image: url("/sample-img/seapunk-wire.webp");
+}
+
+.yinyang {
+  top: -2.125rem;
+  right: -1.125rem;
+  width: 80px;
+  aspect-ratio: 112 / 102;
+  background-image: url("/sample-img/seapunk-yinyang.webp");
+}
+
+.nautilus {
+  bottom: 7.5rem;
+  left: 42rem;
+  width: 114px;
+  aspect-ratio: 190 / 160;
+  background-image: url("/sample-img/seapunk-nautilus.webp");
+}
+
+.coral {
   bottom: 0;
-  right: 2%;
-  width: min(6rem, 22%);
-  transform: rotate(14deg);
+  left: 8.5rem;
+  width: 150px;
+  aspect-ratio: 230 / 163;
+  background-image: url("/sample-img/seapunk-coral.webp");
 }
 
-.small {
-  right: 25%;
-  width: min(3.5rem, 13%);
-  transform: rotate(-16deg);
+.flip {
+  right: 0.375rem;
+  bottom: 0;
+  width: 146px;
+  aspect-ratio: 250 / 248;
+  background-image: url("/sample-img/seapunk-flip.webp");
 }
+
+.bubbles {
+  right: 19.5rem;
+  bottom: 0.25rem;
+  width: 92px;
+  aspect-ratio: 170 / 177;
+  background-image: url("/sample-img/seapunk-bubbles.webp");
+}
+
+/* ---- Smaller frames ---- */
+
+@container (max-width: 68rem) {
+  .hero.hero {
+    right: -1rem;
+    width: 27rem;
+  }
+  .right.right {
+    grid-column: 1 / -1;
+    grid-row: 6;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.875rem;
+    margin-top: 0;
+  }
+  .side.side {
+    grid-row: 2 / 6;
+    gap: 0.875rem;
+  }
+  .tape {
+    grid-row: span 2;
+  }
+  .palm,
+  .wire,
+  .yinyang {
+    display: none;
+  }
+  .pyramid {
+    top: 20.5rem;
+    left: 28rem;
+    width: 104px;
+  }
+  .conch {
+    right: -0.75rem;
+  }
+  .profile .blog {
+    font-size: 1.0625rem;
+  }
+  .buoy {
+    top: 56rem;
+    left: auto;
+    right: 0.25rem;
+    width: 136px;
+  }
+  .nautilus {
+    bottom: 1rem;
+    left: 14rem;
+  }
+  .coral {
+    left: 1rem;
+    width: 200px;
+  }
+  .bubbles {
+    right: 12rem;
+    bottom: 0.75rem;
+  }
+}
+
+@container (max-width: 40rem) {
+  .band.band {
+    top: 9.5rem;
+  }
+  .hero.hero {
+    z-index: 1;
+    top: -0.75rem;
+    left: 50%;
+    right: auto;
+    width: 21rem;
+    margin-left: -10.75rem;
+  }
+  .side.side,
+  .right.right {
+    display: contents;
+  }
+  .side > *,
+  .right > * {
+    z-index: 2;
+    grid-column: 1 / -1;
+  }
+  .profile,
+  .friends,
+  .ask,
+  .lanes {
+    display: none;
+  }
+  .tape {
+    order: 2;
+  }
+  .tags {
+    order: 3;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.625rem 0.75rem 0.75rem;
+  }
+  .tags legend {
+    width: 100%;
+  }
+  .tags label {
+    gap: 0.375rem;
+    min-height: 2rem;
+  }
+  .sea.sea {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    order: 4;
+  }
+  .sea > p:not(.meta) {
+    padding-right: 0.625rem;
+  }
+  .plate .picture {
+    aspect-ratio: 1;
+  }
+  .side .plate {
+    grid-column: 1;
+    order: 6;
+  }
+  .spin.spin {
+    grid-column: 2;
+    grid-row: auto;
+    order: 6;
+    align-self: start;
+  }
+  .turntable {
+    --frame: 148px;
+  }
+  .pyramid,
+  .nautilus,
+  .buoy {
+    display: none;
+  }
+  .conch {
+    top: 35%;
+    right: -0.5rem;
+    bottom: auto;
+    width: 92px;
+  }
+  .coral {
+    left: 0.25rem;
+    width: 132px;
+  }
+  .flip {
+    right: 35%;
+    width: 84px;
+  }
+  .bubbles {
+    display: none;
+  }
+}
+
+/* ---- Motion ---- */
 
 @media (prefers-reduced-motion: no-preference) {
   .water {
-    animation: drift 40s linear infinite;
+    animation: seapunk-drift 48s linear infinite;
   }
-  .dolphin {
-    animation: leap 7s ease-in-out infinite;
+  .band span {
+    animation: seapunk-swim 60s linear infinite;
+  }
+  .turntable {
+    animation: seapunk-turn 2.1s steps(14) infinite;
+  }
+  .hero {
+    animation: seapunk-bob 6s ease-in-out infinite;
+  }
+  .bubbles {
+    animation: seapunk-bob 4.5s ease-in-out -2s infinite;
   }
 }
 
-@keyframes drift {
+@keyframes seapunk-drift {
   to {
-    transform: translate(420px, 420px);
+    transform: translate(560px, 560px);
   }
 }
 
-@keyframes leap {
+@keyframes seapunk-swim {
+  from {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes seapunk-turn {
+  to {
+    background-position-x: calc(var(--frame) * -14);
+  }
+}
+
+@keyframes seapunk-bob {
   50% {
-    transform: translateY(-12px) rotate(-4deg);
-  }
-}
-
-@container (max-width: 44rem) {
-  .scene {
-    grid-column: 1;
-    min-height: 16.5rem;
-  }
-  .slogan b {
-    display: none;
+    transform: translateY(7px);
   }
 }

@@ -18,7 +18,8 @@ function Icon({ name }: { name: string }) {
 }
 
 function Badge({ index }: { index: number }) {
-  return <i role="img" aria-label={BUTTONS[index]} className={css.badge} style={{ "--row": index } as CSSProperties} />;
+  const name = BUTTONS[index];
+  return <i role="img" lang={/Búho|Sopa|Siesta/.test(name) ? "es" : "en"} aria-label={name} className={css.badge} style={{ "--row": index } as CSSProperties} />;
 }
 
 function Moth({ name, words }: { name: string; words: string[] }) {
@@ -37,7 +38,7 @@ function Moth({ name, words }: { name: string; words: string[] }) {
 
 /**
  * "Not Your Sweater", Wren's moth log: the porch at night with the knitted site name, a side column, the drawer
- * of specimens (Holland, The Moth Book, 1903), the log, the guestbook, house rules, a webring and a wall of
+ * of specimens (Holland, The Moth Book), the log, the guestbook, house rules, a webring and a wall of
  * 88x31 buttons. The neighbours and the ring are invented, so nothing here is a link.
  */
 export function IndieWebRevivalDecor({ locale: requested = "en" }: { copy: SampleCopy; locale?: string }) {

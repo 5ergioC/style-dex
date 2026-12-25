@@ -52,7 +52,7 @@ export const page = {
     moons: "Dark moon, busy sheet.",
     caterpillar: "Gerald. Future regal moth. Looks like trouble, is a sweetheart.",
     caterpillarAlt: "Large green caterpillar with orange horns hanging from a twig",
-    drawerNote: "Nobody was pinned for this page. The portraits are from W. J. Holland's Moth Book, 1903.",
+    drawerNote: "Nobody was pinned for this page. The portraits are from W. J. Holland's Moth Book.",
     moths: {
       io: ["Io moth", "Automeris io", "stares first"],
       regal: ["Regal moth", "Citheronia regalis", "Gerald's mom?"],
@@ -108,7 +108,7 @@ export const page = {
     moons: "Sin luna, sábana llena.",
     caterpillar: "Gerald. Futura polilla regia. Cara de problema, puro amor.",
     caterpillarAlt: "Oruga verde grande con cuernos naranjas, colgada de una ramita",
-    drawerNote: "Nadie fue pinchado para esta página. Los retratos son del Moth Book de W. J. Holland, 1903.",
+    drawerNote: "Nadie fue pinchado para esta página. Los retratos son del Moth Book de W. J. Holland.",
     moths: {
       io: ["Polilla ío", "Automeris io", "primero te mira"],
       regal: ["Polilla regia", "Citheronia regalis", "¿mamá de Gerald?"],

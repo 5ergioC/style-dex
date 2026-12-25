@@ -3,7 +3,7 @@
     python scripts/art/indie-web-revival.py <source-folder>
 
 Run from web/. Needs Pillow, numpy and scipy. <source-folder> holds
-  plates/p<N>.jpg  plates of W. J. Holland, "The Moth Book" (1903, public domain), full size from
+  plates/p<N>.jpg  plates of W. J. Holland, "The Moth Book" (public domain; the scans are dated 1916), full size from
                    https://commons.wikimedia.org/wiki/Category:The_Moth_Book_-_W.J._Holland
   fonts/*.ttf      Caprasimo, Jersey 10, Jersey 15, Jacquard 12, Jacquarda Bastarda 9, Micro 5, Silkscreen
                    and Press Start 2P (SIL OFL,
