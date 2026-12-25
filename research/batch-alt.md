@@ -1,6 +1,6 @@
 # Tanda alternativa: evidencia y lista corta
 
-**Estado (2026-12-24): Sergio eligió los once estilos que pasan y sus entradas están en `data/styles/` como borrador. También se buscaron más sitios para tres estilos de la lista corta, que no tienen entrada.**
+**Estado (2026-12-24): Sergio eligió los once estilos que pasan y sus entradas están en `data/styles/` como borrador. De la lista corta eligió después `scene-myspace` y `silicon-dreams`, también en borrador. `global-village-coffeehouse` no tiene entrada.**
 
 Nombres decididos: `lain-web` (antes `breakcore`) y `terminal-ui` (antes `terminal-crt-ui`). El registro de búsquedas conserva los nombres de trabajo.
 
@@ -270,7 +270,7 @@ Ordenados por solidez. "Sitios" cuenta los vistos en captura.
 | 7 | `grunge-web` | Texturas sucias, manchas, papel gastado y letra rota en webs de los 2000 | Smashing Magazine, 2008-01-29 | **0:** willascool y procon-inc no lo muestran | `punk-zine`, `collage` |
 | 8 | `gen-x-soft-club` | Fotografía urbana desaturada, Helvetica y tonos fríos; club elegante de los noventa | CARI; Neia Balao, In The Know by Yahoo, 2023-10-19 | **0:** no busqué sitios | `y2k`, `minimalism-swiss` |
 
-**Recomendación:** escribir 3 y 4, que ya pasan. El 1 pasa justo. El 2 depende de si un tema fotográfico cuenta como estilo web. Del 5 al 8 siguen lejos del listón.
+**Decidido:** Sergio eligió 3 y 4, que ya tienen entrada. El 1 pasa justo y espera otro sitio claro. El 2 depende de si un tema fotográfico cuenta como estilo web. Del 5 al 8 siguen lejos del listón.
 
 ## Lista corta: más sitios (2026-12-24)
 
@@ -286,7 +286,8 @@ Que un sitio muestra el estilo es lectura mía, salvo donde se cita al autor o s
 | https://scenegirl.online/ | **Claro** (ya estaba). Estrellas rosas, collage de personajes, tabla de intereses como en MySpace |
 
 - **Parciales:** kiuu (damero y personajes; chat público), cosmictrip (perfil de MySpace, sin rosa ni brillos), y2kspace, bratzpunk (copia del MySpace básico), spacehey.com (red social actual: la portada es sobria).
-- **Fuente:** Bettina Makalintal, VICE, 2020-02-20.
+- **Fuentes:** Bettina Makalintal, VICE, 2020-02-20 (leída): trata de la subcultura, no del diseño de páginas. Codecademy Team, 2020-02-14 (leída en parte): perfiles personalizados de MySpace en general: https://www.codecademy.com/resources/blog/myspace-and-the-coding-legacy/
+- **En la entrada:** los sitios 1, 3 y 4. sk3lla-bxnny queda fuera por el audio automático.
 - **Rasgos:** negro con rosa neón, estrellas y calaveras, leopardo o damero, imágenes con brillos, perfil con tabla de intereses.
 
 ### silicon-dreams: pasa
@@ -298,7 +299,8 @@ Que un sitio muestra el estilo es lectura mía, salvo donde se cita al autor o s
 | https://lucidquestions.neocities.org/ | **Más suave.** Suelo de damero y cielo azul borrosos detrás de un panel metálico |
 
 - **Parciales:** computer-updated (escenas hechas en Bryce3D para recuperar el espíritu de los noventa, según su autor, en una página corriente), 19100 (galería de trazado de rayos), meteoricshipyards (fondo hecho en POV-Ray), comet-cartoons.com (galería 3D de 1990 a 1995, página corriente), ageofrender.com (proyecto documental, diseño sobrio).
-- **Fuente:** CARI, "Silicon Dreams". Es una sola y muy breve; la lista de motivos sale en parte de los sitios.
+- **Fuentes:** CARI, "Silicon Dreams" (nombre y periodo; una sola frase). Sobre la época, sin usar el nombre: Ernie Wright, "Amiga Juggler Animation" (leída en parte): https://www.randelshofer.ch/animations/anims/ernie_wright/mywebpages.comcast.net/erniew/juggler.html y Benj Edwards, 2011-05-29 (leída): https://www.vintagecomputing.com/index.php/archives/773/head-tripping-3d-art-of-the-early-1990s
+- La lista de motivos sale en parte de los sitios.
 - **Rasgos:** damero en perspectiva, esferas y cubos flotantes, cromo o arcoíris, cielo u horizonte irreal, objetos 3D como menú.
 
 ### global-village-coffeehouse: pasa, justo
@@ -381,6 +383,8 @@ Todas del 2026-12-24. "Vacía" significa que no dio nada útil para lo que se bu
 | 47 | GVC | `coffee house OR bookstore OR new age shop official website hand-drawn sun spiral moon woodcut 1990s "Global Village Coffeehouse" style website still online` (extendida) | Vacía: CARI, Are.na y un café con ese nombre |
 | 48 | scene | `scene kid MySpace style personal website 2020s "scene" "MySpace" layout glitter graphics hot pink black stars band official website SpaceHey` (extendida) | SpaceHey y artículos sobre él |
 | 49 | silicon-dreams | `early CGI 1990s 3D render aesthetic artist website checkerboard chrome spheres "Mind's Eye" Bryce raytraced official site artist homepage` (extendida) | comet-cartoons.com, ageofrender.com |
+| 50 | scene-myspace | `scene subculture MySpace profile aesthetic neon glitter graphics 2000s history customized HTML CSS profiles` | Codecademy. PopMatters bloqueó la lectura y no se usa |
+| 51 | silicon-dreams | `1990s early CGI surreal aesthetic checkerboard floor chrome spheres "Mind's Eye" ray tracing Amiga Juggler history article` | Ernie Wright, Benj Edwards |
 
 ### Etiquetas de Neocities
 
@@ -413,7 +417,3 @@ Por URL adivinada, sin página: seapunk, grunge, superflat, vectordelia, frutige
 - **Listados de Neocities, dos órdenes y dos páginas cada uno:** globalvillagecoffeehouse, coffeehouse, coffee, cafe, celestial, boho, hippie, sunandmoon, folkart, whimsigothic, 90sgraphics, myspace, scene, scenecore, scenekid, scenequeen, emo, emocore, 2000s, rawr, sparkles, glitter, silicondreams, 3dart, 3drender, render, cgi, earlycgi, oldcgi, bryce3d, raytracing, blender, lowpoly, vrml, surreal3d, webcore, retro3d, povray, chrome, 90sweb. En total, 2.272 sitios distintos.
 - **Capturas:** 114 portadas miradas en miniatura; las mejores se abrieron después en el navegador. El resto no se vio.
 - **Fuera de Neocities:** las marcas de café, música y ferias se eligieron por conocimiento propio. Algunas direcciones no cargaron.
-
-## Preguntas para Sergio
-
-1. **¿Qué estilos de la lista corta pasan a entrada?** Recomiendo `scene-myspace` y `silicon-dreams`. `global-village-coffeehouse` pasa justo: esperaría a otro sitio claro.

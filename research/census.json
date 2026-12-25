@@ -4623,7 +4623,7 @@
       "visual-style"
     ],
     "origin": {
-      "era": "2000s",
+      "era": "Mid-2000s to early 2010s, with a later revival",
       "year_start": null
     },
     "summary_en": "Crowded MySpace-style profiles in black and hot pink with stars, characters and glitter graphics.",
@@ -4631,6 +4631,12 @@
       {
         "title": "MySpace's Scene Culture Isn't Gone, It's Just on TikTok Now (Bettina Makalintal, VICE, 2020-02-20)",
         "url": "https://www.vice.com/en/article/myspace-scene-kid-culture-isnt-gone-its-just-on-tiktok-now/",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "MySpace and the Coding Legacy it Left Behind (Codecademy Team, 2020-02-14)",
+        "url": "https://www.codecademy.com/resources/blog/myspace-and-the-coding-legacy/",
         "type": "article",
         "accessed_at": "2026-12-24"
       }
@@ -4643,7 +4649,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Shortlist, meets both bars. Four sites seen; xx-dart-darling-xx says its style takes cues from 2000s Myspace. sk3lla-bxnny autoplays audio and embeds a public chat. Close to mcbling and web-1-0-geocities. Awaiting Sergio's choice. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Chosen by Sergio from the shortlist. Four sites seen; xx-dart-darling-xx says its style takes cues from 2000s Myspace. sk3lla-bxnny autoplays audio and embeds a public chat. Close to mcbling and web-1-0-geocities. The VICE article covers the subculture, not page design. sk3lla-bxnny is left out of the entry. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "scrapbook",
@@ -4945,6 +4951,18 @@
         "url": "https://cari.institute/aesthetics/silicon-dreams",
         "type": "dataset",
         "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Amiga Juggler Animation (Ernie Wright, archived copy)",
+        "url": "https://www.randelshofer.ch/animations/anims/ernie_wright/mywebpages.comcast.net/erniew/juggler.html",
+        "type": "article",
+        "accessed_at": "2026-12-24"
+      },
+      {
+        "title": "Head-Tripping 3D Art of the Early 1990s (Benj Edwards, Vintage Computing and Gaming, 2011-05-29)",
+        "url": "https://www.vintagecomputing.com/index.php/archives/773/head-tripping-3d-art-of-the-early-1990s",
+        "type": "article",
+        "accessed_at": "2026-12-24"
       }
     ],
     "example_urls": [
@@ -4954,7 +4972,7 @@
     ],
     "confidence": "medium",
     "in_seed": false,
-    "notes": "Shortlist, meets both bars. Three sites seen; that they show the style is our reading. The list of motifs is partly an inference from those sites; CARI only says 'surrealist aesthetics of the early days of 3D animation'. Awaiting Sergio's choice. See research/batch-alt.md. es name unsourced (draft)."
+    "notes": "Entry written 2026-12-24 (draft). Chosen by Sergio from the shortlist. Three sites seen; that they show the style is our reading. The list of motifs is partly an inference from those sites and from ray-tracing history (Ernie Wright, Benj Edwards); CARI only says 'surrealist aesthetics of the early days of 3D animation'. See research/batch-alt.md. es name unsourced (draft)."
   },
   {
     "slug": "skeuomorphism",

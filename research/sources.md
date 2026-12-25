@@ -1093,6 +1093,7 @@ Sources and sites added to the census. What was seen on each site, and every sea
 | punk-zine | example | example URL | https://pega-um.neocities.org/ | 2026-12-24 |
 | punk-zine | example | example URL | https://distorama.neocities.org/ | 2026-12-24 |
 | scene-myspace | source | MySpace's Scene Culture Isn't Gone, It's Just on TikTok Now (Bettina Makalintal, VICE, 2020-02-20) | https://www.vice.com/en/article/myspace-scene-kid-culture-isnt-gone-its-just-on-tiktok-now/ | 2026-12-24 |
+| scene-myspace | source | MySpace and the Coding Legacy it Left Behind (Codecademy Team, 2020-02-14) | https://www.codecademy.com/resources/blog/myspace-and-the-coding-legacy/ | 2026-12-24 |
 | scene-myspace | example | example URL | https://scenegirl.online/ | 2026-12-24 |
 | scene-myspace | example | example URL | https://xx-dart-darling-xx.neocities.org/ | 2026-12-24 |
 | scene-myspace | example | example URL | https://sk3lla-bxnny.neocities.org/ | 2026-12-24 |
@@ -1102,6 +1103,8 @@ Sources and sites added to the census. What was seen on each site, and every sea
 | seapunk | example | example URL | https://s34punk.tumblr.com/ | 2026-12-24 |
 | seapunk | example | example URL | https://medicinebottle.neocities.org/ | 2026-12-24 |
 | silicon-dreams | source | Silicon Dreams (Consumer Aesthetics Research Institute) | https://cari.institute/aesthetics/silicon-dreams | 2026-12-24 |
+| silicon-dreams | source | Amiga Juggler Animation (Ernie Wright, archived copy) | https://www.randelshofer.ch/animations/anims/ernie_wright/mywebpages.comcast.net/erniew/juggler.html | 2026-12-24 |
+| silicon-dreams | source | Head-Tripping 3D Art of the Early 1990s (Benj Edwards, Vintage Computing and Gaming, 2011-05-29) | https://www.vintagecomputing.com/index.php/archives/773/head-tripping-3d-art-of-the-early-1990s | 2026-12-24 |
 | silicon-dreams | example | example URL | https://spacelix-opera.neocities.org/ | 2026-12-24 |
 | silicon-dreams | example | example URL | https://infi-power.neocities.org/ | 2026-12-24 |
 | silicon-dreams | example | example URL | https://lucidquestions.neocities.org/ | 2026-12-24 |
