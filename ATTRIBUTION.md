@@ -140,6 +140,38 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 
 Each style lists its sources in `sources`, and the full bibliography with access dates is in `research/sources.md`. Cited material is paraphrased in our own words and linked. Some cited works are all rights reserved or proprietary (articles, books, vendor blogs); we link to them and do not reproduce them. Artworks cited from the Art Institute of Chicago (for example Seurat and Hokusai) are CC0.
 
+### Alternative styles batch (2026-12-24)
+
+Third parties cited by the 11 entries added in this batch. All are linked and paraphrased; no text, image, font or code is copied from them.
+
+| Source | License | Cited in |
+|---|---|---|
+| Bandcamp Daily | not recorded; treated as all rights reserved | [`lain-web`](https://daily.bandcamp.com/lists/breakcore-revival-list) |
+| Consumer Aesthetics Research Institute (CARI) | not recorded; treated as all rights reserved | [`acid-graphics`](https://cari.institute/aesthetics/acidgrafix), [`metalheart`](https://cari.institute/aesthetics/metalheart) |
+| cool-retro-term by Swordfish90 | GPL (the repository holds the GPL 2.0 and GPL 3.0 texts) | [`terminal-ui`](https://github.com/Swordfish90/cool-retro-term) |
+| Creative Bloq | not recorded; treated as all rights reserved | [`weirdcore`](https://www.creativebloq.com/art/digital-art/the-weirdcore-art-trend-is-the-most-unsettling-thing-to-happen-to-nostalgia) |
+| Dazed | not recorded; treated as all rights reserved | [`indie-web-revival`](https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia), [`lain-web`](https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok) |
+| Design Observer | not recorded; treated as all rights reserved | [`punk-zine`](https://designobserver.com/the-art-of-punk-and-the-punk-aesthetic/) |
+| Digital Canon | not recorded; treated as all rights reserved | [`net-art`](https://www.digitalcanon.nl/artworks/jodi-joan-heemskerk-dirk-paesmans/) |
+| Envato Elements | not recorded; treated as all rights reserved | [`punk-zine`](https://elements.envato.com/learn/fanzine-web-design-inspiration) |
+| Eye on Design (AIGA) | not recorded; treated as all rights reserved | [`acid-graphics`](https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/), [`punk-zine`](https://eyeondesign.aiga.org/too-fast-to-live-too-young-to-die-how-punk-is-still-impacting-graphic-design/) |
+| Hachette UK | not recorded; treated as all rights reserved | [`metalheart`](https://www.hachette.co.uk/titles/andreas-lindholm/metal-heart/9781856692526/) |
+| Hackaday | not recorded; treated as all rights reserved | [`pc-98`](https://hackaday.com/2023/12/26/the-strange-world-of-japans-pc-98-computer-ecosystem/) |
+| IndieWeb | not recorded; treated as all rights reserved | [`indie-web-revival`](https://indieweb.org/founders) |
+| IPSJ Computer Museum | not recorded; treated as all rights reserved | [`pc-98`](https://museum.ipsj.or.jp/en/computer/personal/0011.html) |
+| It's Nice That | not recorded; treated as all rights reserved | [`neo-gothic`](https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824) |
+| Medium (Ioana Adriana Teleanu) | not recorded; treated as all rights reserved | [`terminal-ui`](https://medium.com/design-bootcamp/aesthetics-in-the-ai-era-visual-web-design-trends-for-2026-5a0f75a10e98) |
+| Mixmag Asia | not recorded; treated as all rights reserved | [`acid-graphics`](https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism) |
+| Neocities | not recorded; treated as all rights reserved | [`indie-web-revival`](https://neocities.org/about) |
+| Nylon | not recorded; treated as all rights reserved | [`weirdcore`](https://www.nylon.com/fashion/dreamcore-aesthetic-weirdcore) |
+| Siliconera | not recorded; treated as all rights reserved | [`pc-98`](https://www.siliconera.com/va-11-hall-designer-japanese-cyberpunk-influenced-game/) |
+| Stereogum | not recorded; treated as all rights reserved | [`seapunk`](https://stereogum.com/967881/nytimes-profiles-seapunk/news) |
+| Strange Comforts | not recorded; treated as all rights reserved | [`pc-98`](https://strangecomforts.com/the-strange-world-of-japans-pc-98-computer/) |
+| Tate | not recorded; treated as all rights reserved | [`net-art`](https://www.tate.org.uk/art/art-terms/i/internet-art) |
+| The Monospace Web by Oskar Wickström | MIT | [`terminal-ui`](https://owickstrom.github.io/the-monospace-web) |
+| The Yesterweb | not recorded; treated as all rights reserved | [`indie-web-revival`](https://yesterweb.org/) |
+| VICE | not recorded; treated as all rights reserved | [`seapunk`](https://www.vice.com/en/article/seapunk-washes-up/) |
+
 ## Examples
 
 Real-world examples are links to third-party sites, each with the license of what it shows recorded in `license` (`proprietary` for most sites, `null` for art movements). No images, screenshots or code are copied from them.
