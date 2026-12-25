@@ -4,28 +4,26 @@
 <meta charset="utf-8">
 <title>indie-web-revival emblem</title>
 <style>
+  /* Same art as the sample (scripts/art/indie-web-revival.py): porch, knitted title and 88x31 buttons drawn for
+     StyleDex; the luna moth is from W. J. Holland, The Moth Book, 1903 (public domain). */
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* CC0 photos already credited (Gray Cat, flowers, fog, ceramics); moth and badges drawn for StyleDex */
-  body { position: relative; background: #271d74 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='%235a2ca0'%3E%3Cpath d='M22 10a14 14 0 1 0 12 22 11 11 0 0 1-12-22z'/%3E%3Cpath d='M70 52c-7-10-20-5-16 4 3 6 10 7 16 5 6 2 13 1 16-5 4-9-9-14-16-4zm0 9c-5 2-9 6-7 11 3 4 7 0 7-4 0 4 4 8 7 4 2-5-2-9-7-11z'/%3E%3C/g%3E%3Cg fill='%238d63e0'%3E%3Cpath d='M70 14l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Ccircle cx='24' cy='70' r='2.5'/%3E%3Ccircle cx='38' cy='84' r='1.5'/%3E%3C/g%3E%3C/svg%3E"); font-family: "Cooper Black", "Trebuchet MS", sans-serif; }
+  body { position: relative; background: #0d0829; image-rendering: pixelated; }
   body > * { position: absolute; }
-  .p { border: 9px solid #fff; background: center / cover; }
-  .cat { left: 420px; top: 26px; width: 290px; height: 236px; background-image: url("img/gray-cat-stocksnap-OU5O7ZUVH7.jpg"); background-position: 30% 50%; transform: rotate(-4deg); }
-  .fl { left: 672px; top: 44px; width: 250px; height: 250px; border: 0; border-radius: 50%; outline: 7px dotted #ffe830; outline-offset: 7px; background-image: url("../../public/sample-img/flowers-sill.webp"); }
-  .fog { left: 430px; top: 252px; width: 240px; height: 196px; border-color: #ffe830; background-image: url("../../public/sample-img/fog-mountain.webp"); transform: rotate(3deg); }
-  .cup { left: 694px; top: 292px; width: 232px; height: 168px; border-color: #ff7ac8; background-image: url("../../public/sample-img/ceramics.webp"); transform: rotate(-3deg); }
-  .m { left: 546px; top: 164px; width: 270px; transform: rotate(8deg); }
-  .m svg { width: 100%; display: block; }
-  .hi { left: 36px; top: 54px; width: 372px; padding: 28px 28px 32px; background: #000; border: 6px solid #ffe830; box-shadow: 14px 14px 0 #5a2ca0; color: #ffe830; font-size: 58px; line-height: 1; }
-  .hi small { display: block; margin-top: 18px; color: #fff; font: 24px/1.35 Verdana, sans-serif; }
-  .b { left: 0; right: 0; bottom: 0; display: flex; justify-content: center; gap: 12px; padding: 20px 0; background: #ffe830; }
-  .b i { display: grid; place-items: center; width: 172px; height: 60px; border: 4px outset #d8d8d8; font: 700 25px/1 "Arial Narrow", Arial, sans-serif; }
+  .porch { left: -960px; top: 98px; width: 1920px; }
+  .title { left: 26px; top: 6px; width: 688px; }
+  .luna { left: -14px; top: 214px; width: 372px; image-rendering: auto; rotate: -9deg;
+    filter: drop-shadow(4px 0 0 #0d0829) drop-shadow(-4px 0 0 #0d0829) drop-shadow(0 4px 0 #0d0829) drop-shadow(0 -4px 0 #0d0829); }
+  .cat { left: 700px; top: 444px; width: 144px; height: 72px; background: url("../../public/sample-img/indie-web-revival-cat.png") 0 0 / 288px 72px; }
+  .wall { left: 0; right: 0; bottom: 0; height: 88px; display: flex; justify-content: center; align-items: center; gap: 10px; background: #0d0829; border-top: 8px solid #ffe830; }
+  .wall i { flex: none; width: 176px; height: 62px; background: url("../../public/sample-img/indie-web-revival-buttons.png") 0 calc(var(--row) * -62px) / 528px auto; }
 </style>
 </head>
 <body>
-  <div class="p cat"></div><div class="p fl"></div><div class="p fog"></div><div class="p cup"></div>
-  <div class="m"><svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 200 150"><path d="M100 62C80 18 30 6 8 26c-8 26 14 56 52 60-22 4-32 26-20 46 24 10 50-14 60-46 10 32 36 56 60 46 12-20 2-42-20-46 38-4 60-34 52-60-22-20-72-8-92 36z" fill="#ffe830" stroke="#160f45" stroke-width="4" stroke-linejoin="round" /><path d="M88 64C70 36 40 26 24 34c0 18 22 36 52 40zM112 64c18-28 48-38 64-30 0 18-22 36-52 40z" fill="#ff7ac8" /><circle cx="46" cy="50" r="9" fill="#160f45" /><circle cx="154" cy="50" r="9" fill="#160f45" /><circle cx="56" cy="112" r="6" fill="#5a2ca0" /><circle cx="144" cy="112" r="6" fill="#5a2ca0" /><path d="M100 44c-12 0-14 14-12 34 2 24 6 48 12 56 6-8 10-32 12-56 2-20 0-34-12-34z" fill="#ffffff" stroke="#160f45" stroke-width="4" /><path d="M94 46C86 28 78 20 66 18M106 46c8-18 16-26 28-28" fill="none" stroke="#160f45" stroke-width="4" stroke-linecap="round" /><circle cx="95" cy="58" r="3" /><circle cx="105" cy="58" r="3" /><path d="M90 84h20M91 98h18M93 112h14" stroke="#160f45" stroke-width="3" /></svg></div>
-  <div class="hi">hi, I'm Moth<small>welcome to my house.<br>I made it by hand.</small></div>
-  <div class="b"><i style="background:#000;color:#7dffb2">no algorithm</i><i style="background:#fff;color:#5a2ca0">slow web</i><i style="background:#ff7ac8;color:#2a0a2e">be kind</i><i style="background:#160f45;color:#ffe830">cat inside</i><i style="background:#7dffb2;color:#0b2a1a">open late</i></div>
+  <img class="porch" src="../../public/sample-img/indie-web-revival-porch.png" alt="">
+  <img class="title" src="../../public/sample-img/indie-web-revival-title-en.png" alt="">
+  <img class="luna" src="../../public/sample-img/indie-web-revival-luna.webp" alt="">
+  <i class="cat"></i>
+  <div class="wall"><i style="--row:1"></i><i style="--row:11"></i><i style="--row:5"></i><i style="--row:18"></i><i style="--row:24"></i></div>
 </body>
 </html>

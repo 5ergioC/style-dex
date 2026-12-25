@@ -4,50 +4,21 @@
 <meta charset="utf-8">
 <title>terminal-ui emblem</title>
 <style>
+  /* Everything sits on cells of 16 by 32 pixels; the chart and tide come from scripts/art/terminal-ui.mjs */
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* One monospaced face at one size on a 36px line grid; hierarchy from weight, grey and symbols */
-  body { position: relative; background: #000; color: #fff; font: 24px/36px "Cascadia Mono", Consolas, monospace; font-variant-ligatures: none; }
-  pre { font: inherit; position: absolute; top: 12px; }
-  .n { left: 0; width: 56px; text-align: right; color: #6e6e6e; }
-  .t { left: 84px; }
-  i { font-style: normal; color: #33ff66; } s { text-decoration: none; color: #8a8a8a; }
-  .inv { background: #fff; color: #000; }
-  .cur { background: #33ff66; }
-  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 36px; background: #fff; color: #000; white-space: pre; }
-  .bar b { background: #000; color: #33ff66; box-shadow: inset 0 0 0 2px #fff; }
+  body { position: relative; background: #111213; color: #eceae3; font: 700 27px/32px "Cascadia Mono", Consolas, monospace; font-size-adjust: ch-width .5926; font-variant-ligatures: none; white-space: pre; }
+  body > * { position: absolute; }
+  .screen { left: 0; top: 0; }
+  .mark { left: 562px; top: 138px; width: 12px; height: 12px; background: #eceae3; box-shadow: 0 0 0 4px #111213; }
+  .here { background: #eceae3; color: #111213; }
+  .box { left: 416px; top: 224px; width: 528px; height: 256px; background: #ecd08f; color: #111213; box-shadow: 24px 24px 0 #000; }
+  .box::before { content: ""; position: absolute; inset: 16px 8px; border: 3px solid #111213; }
+  .box span { position: absolute; left: 32px; top: 0; padding: 0 16px; background: #ecd08f; }
+  .box svg { position: absolute; left: 24px; top: 48px; }
+  .foot { left: 0; right: 0; bottom: 0; height: 32px; padding: 0 16px; background: #2b2d2f; line-height: 30px; }
+  .foot b { color: #ecd08f; }
 </style>
 </head>
-<body>
-  <pre class="n">1
-2
-3
-4
-5
-6
-7
-8
-9
-10
-11
-12
-13
-14
-15
-16</pre>
-  <pre class="t"><i>~ $</i> tides --port north --today
-
-<b># Low water at 14:20</b>
-<s>Tide tables for people who live in a shell.</s>
-
-┌─ <b>today</b> ───────────────────┐ ┌─ <b>menu</b> ──────┐
-│ 02:05 high [||||||||||||] │ │ <span class="inv">[1] tables </span> │
-│ 08:11 low  [|||<s>.........</s>] │ │ [2] ports   │
-│ 14:20 low  [||<s>..........</s>] │ │ [3] moon    │
-│ 20:47 high [|||||||||||<s>.</s>] │ │ [4] install │
-└───────────────────────────┘ └─────────────┘
-
-<i>~ $</i> tides install<span class="cur"> </span></pre>
-  <div class="bar"><b> NORMAL </b>  tides.txt                                 utf-8   3:1</div>
-</body>
+<body><img class="screen" src="img/terminal-ui-screen.svg" alt=""><i class="mark"></i><span class="here" style="left:592px;top:128px"> Tarrow </span><div class="box"><span>next high water</span><svg width="480" height="160" shape-rendering="crispEdges"><path d="M0 0h32v32h-32zM32 0h32v32h-32zM64 0h32v32h-32zM64 32h32v32h-32zM0 64h32v32h-32zM32 64h32v32h-32zM64 64h32v32h-32zM0 96h32v32h-32zM0 128h32v32h-32zM32 128h32v32h-32zM64 128h32v32h-32zM112 0h32v32h-32zM144 0h32v32h-32zM176 0h32v32h-32zM112 32h32v32h-32zM176 32h32v32h-32zM112 64h32v32h-32zM176 64h32v32h-32zM112 96h32v32h-32zM176 96h32v32h-32zM112 128h32v32h-32zM144 128h32v32h-32zM176 128h32v32h-32zM224 32h32v32h-32zM224 96h32v32h-32zM272 0h32v32h-32zM304 0h32v32h-32zM336 0h32v32h-32zM272 32h32v32h-32zM272 64h32v32h-32zM304 64h32v32h-32zM336 64h32v32h-32zM336 96h32v32h-32zM272 128h32v32h-32zM304 128h32v32h-32zM336 128h32v32h-32zM384 0h32v32h-32zM416 0h32v32h-32zM448 0h32v32h-32zM384 32h32v32h-32zM448 32h32v32h-32zM384 64h32v32h-32zM416 64h32v32h-32zM448 64h32v32h-32zM384 96h32v32h-32zM448 96h32v32h-32zM384 128h32v32h-32zM416 128h32v32h-32zM448 128h32v32h-32z" fill="#111213"/></svg></div><div class="foot"><b>↑↓</b> port  <b>Tab</b> next pane</div></body>
 </html>

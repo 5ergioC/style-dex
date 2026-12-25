@@ -1,68 +1,144 @@
+import type { SampleCopy } from "../Template";
+import { random } from "../random";
+import { wordsFor } from "../words";
 import LETTERING from "./lettering.json";
 import css from "./decor.module.css";
+import { Bay, Niche } from "./tracery";
+import { decor } from "./words";
 
-/** Pointed arch in a 0 to 1 box: two arcs that meet at the top. Shared by the clip and the drawn mouldings. */
-const ARCH = "M0 1V0.42C0 0.24 0.2 0.08 0.5 0C0.8 0.08 1 0.24 1 0.42V1Z";
+const NUMERALS = ["i", "ij", "iij", "iiij", "v", "vj", "vij", "viij"];
+/** One woodcut per hour, in the order of the words. */
+const BEASTS = ["owls", "cock", "geese", "hive", "lions", "bears", "bats", "salamander"];
 
-/** The illuminated V: a red versal over vine scrolls, in a gold frame. */
-function Initial() {
-  const vine = "M12 188C40 170 26 140 48 126C70 114 80 140 62 146M12 110C34 104 30 76 52 70C74 66 74 92 58 92M20 40C44 44 48 20 72 26";
+type Lettering = { d: string; w: number; h: number };
+
+/** Black letter outlined from an open font by scripts/art/neo-gothic.py. Decoration: the real words are always near. */
+function Letters({ of: word, className }: { of: Lettering; className: string }) {
   return (
-    <svg className={css.initial} viewBox="0 0 200 200">
-      <rect x="3" y="3" width="194" height="194" fill="#1d1512" stroke="#b8924a" strokeWidth="5" />
-      <rect x="12" y="12" width="176" height="176" fill="none" stroke="#b8924a" strokeWidth="1.5" />
-      <g fill="none" stroke="#8a6c35" strokeWidth="4" strokeLinecap="round">
-        <path d={vine} />
-        <path d={vine} transform="matrix(-1 0 0 1 200 0)" />
-        <path d="M100 182C84 164 116 150 100 132M100 60C88 48 112 36 100 24" />
-      </g>
-      <g fill="#b8924a">
-        {[
-          [62, 146],
-          [138, 146],
-          [58, 92],
-          [142, 92],
-          [72, 26],
-          [128, 26],
-          [100, 24],
-        ].map(([x, y]) => (
-          <circle key={`${x}-${y}`} cx={x} cy={y} r="5" />
-        ))}
-      </g>
-      <path d="M22 34C50 24 78 34 86 62L108 136L134 66C140 48 132 38 120 38C138 22 176 24 180 34C164 40 158 54 152 70L112 176H98L50 66C44 52 36 42 22 34Z" fill="#d8433b" stroke="#0f0e0d" strokeWidth="3" />
-      <path d="M58 48C68 52 74 62 78 74L100 142" fill="none" stroke="#f3a79f" strokeWidth="3" strokeLinecap="round" />
+    <svg className={className} viewBox={`0 0 ${word.w} ${word.h}`} aria-hidden="true">
+      <path d={word.d} fill="currentColor" />
     </svg>
   );
 }
 
+/** Thirty sticks on the drying rack, one for each night; the dry ones have a red tip. */
+function Rack({ caption }: { caption: string }) {
+  const next = random(41);
+  return (
+    <figure className={css.rack}>
+      <svg viewBox="0 0 310 62" aria-hidden="true">
+        {Array.from({ length: 30 }, (_, i) => {
+          const x = 7 + i * 10.2;
+          const lean = (next() - 0.5) * 3;
+          const top = 6 + next() * 5;
+          return (
+            <g key={i} strokeLinecap="round">
+              <path d={`M${x.toFixed(1)} 58L${(x + lean).toFixed(1)} ${top.toFixed(1)}`} stroke={i < 21 ? "#e8dfc8" : "#7d735f"} strokeWidth="2.2" />
+              {i < 21 ? <path d={`M${(x + lean * 0.8).toFixed(1)} ${(top + 9).toFixed(1)}L${(x + lean).toFixed(1)} ${top.toFixed(1)}`} stroke="#d8433b" strokeWidth="3.2" /> : null}
+            </g>
+          );
+        })}
+        <path d="M0 40H310M0 44H310M0 58.500H310" stroke="#b8924a" fill="none" />
+      </svg>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  );
+}
+
 /**
- * Neo-gothic decor: the word "Vigilia" (Latin, the same in every language) and Martin Schongauer's engraving
- * "The Griffin", c. 1480-90 (Cleveland Museum of Art 1926.466, CC0), under a pointed arch. The blackletter is
- * built from pen strokes in scripts/art/blackletter.mjs, not from a font.
+ * Neo-gothic decor: the shop page of an invented incense maker, "Vesperal", built like an opening of a book of hours.
+ * The pictures are cut from prints of c. 1470-1491 and a psalter leaf of c. 1300-1320; sources in scripts/art/neo-gothic.py.
  */
-export function NeoGothicDecor() {
+export function NeoGothicDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const words = wordsFor(decor, locale);
   return (
     <>
-      <div className={css.word} aria-hidden="true">
-        <Initial />
-        <svg className={css.rest} viewBox={`0 0 ${LETTERING.width} ${LETTERING.height}`}>
-          <path d={LETTERING.path} fill="#e8dfc8" />
-        </svg>
+      <div className={css.nav}>
+        <span className={css.trade}>{words.trade}</span>
+        {words.nav.map((item) => (
+          <span key={item}>{item}</span>
+        ))}
+        <span className={css.basket}>{words.basket}</span>
       </div>
-      <div className={css.arch} aria-hidden="true">
-        <svg className={css.clip}>
-          <clipPath id="sd-neo-gothic-arch" clipPathUnits="objectBoundingBox">
-            <path d={ARCH} />
-          </clipPath>
+
+      <div className={css.masthead}>
+        <Letters of={LETTERING.title} className={css.title} />
+      </div>
+
+      <div className={css.shrine} aria-hidden="true">
+        <Niche />
+        <svg className={css.smoke} viewBox={`0 0 ${LETTERING.smoke.w} ${LETTERING.smoke.h}`}>
+          <path d={LETTERING.smoke.d} fill="none" stroke="currentColor" strokeWidth="1" />
         </svg>
-        <div className={css.stone}>
-          <div className={css.gap}>
-            <div className={css.gold}>
-              <i className={css.engraving} />
-            </div>
+        <i className={css.censer} />
+      </div>
+
+      <div className={css.incipit}>
+        <i className={css.bar} aria-hidden="true" />
+        <p className={css.rubric}>{words.rubric}</p>
+        <p className={css.opening}>
+          <span className={css.unseen}>D</span>
+          {words.opening}
+        </p>
+      </div>
+
+      <dl className={css.facts}>
+        {words.facts.map(([term, value]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
           </div>
-        </div>
-      </div>
+        ))}
+      </dl>
+
+      <section className={css.hours}>
+        <header className={css.hoursHead}>
+          <Letters of={LETTERING.hours} className={css.horae} />
+          <div>
+            <p className={css.hoursTitle}>{words.hoursTitle}</p>
+            <p>{words.hoursNote}</p>
+          </div>
+        </header>
+        <i className={`${css.droll} ${css.sitter}`} aria-hidden="true" />
+        <i className={`${css.droll} ${css.fiddler}`} aria-hidden="true" />
+        <i className={`${css.droll} ${css.hood}`} aria-hidden="true" />
+        <ol className={css.arcade}>
+          {words.hours.map((hour, i) => (
+            <li key={hour.name}>
+              <div className={css.window} aria-hidden="true">
+                <Bay red={i % 2 === 0} />
+                <img src={`/sample-img/neo-gothic-${BEASTS[i]}.webp`} alt="" loading="lazy" className={css[BEASTS[i]]} />
+              </div>
+              <p className={css.when}>
+                <span aria-hidden="true">{NUMERALS[i]}.</span> {hour.name}, {hour.time}
+              </p>
+              <p className={css.beast}>{hour.beast}</p>
+              <p className={css.notes}>{hour.notes}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <Rack caption={words.rack} />
+
+      <section className={css.calendar}>
+        <header>
+          <Letters of={LETTERING.kl} className={css.kl} />
+          <p>{words.month}</p>
+        </header>
+        <ol>
+          {words.days.map((entry) => (
+            <li key={entry.day} className={entry.feast ? css.feast : undefined}>
+              <span className={css.day}>{entry.day}</span>
+              <span className={css.letter} aria-hidden="true">
+                {entry.letter}
+              </span>
+              <span>{entry.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <i className={css.oak} aria-hidden="true" />
     </>
   );
 }

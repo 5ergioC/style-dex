@@ -1,76 +1,179 @@
+import type { CSSProperties } from "react";
 import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
 import css from "./decor.module.css";
+import { BUTTONS, HEADINGS, ICONS } from "./lettering";
+import { page } from "./words";
 
-/** Colours of each 88x31 badge: ground, ink. They repeat if a language needs more badges. */
-const BADGE_COLORS: [string, string][] = [
-  ["#ffe830", "#160f45"],
-  ["#000000", "#7dffb2"],
-  ["#ffffff", "#5a2ca0"],
-  ["#ff7ac8", "#2a0a2e"],
-  ["#160f45", "#ffe830"],
-  ["#7dffb2", "#0b2a1a"],
-  ["#5a2ca0", "#ffffff"],
-  ["#ffb35c", "#321400"],
-];
+type Locale = keyof typeof HEADINGS;
 
-/** Moth: drawn for StyleDex, the owner's portrait. */
-function Moth() {
+/** A heading in pixel type: real text for readers, drawn from the word sheet for the eye. */
+function Heading({ name, locale }: { name: keyof (typeof HEADINGS)["en"]; locale: Locale }) {
+  const [top, width, height, text] = HEADINGS[locale][name];
+  return <i role="img" aria-label={text} className={css.heading} data-locale={locale} style={{ width, height, "--top": `${-top}px` } as CSSProperties} />;
+}
+
+function Icon({ name }: { name: string }) {
+  return <i aria-hidden="true" className={css.icon} style={{ "--at": (ICONS as readonly string[]).indexOf(name) } as CSSProperties} />;
+}
+
+function Badge({ index }: { index: number }) {
+  return <i role="img" aria-label={BUTTONS[index]} className={css.badge} style={{ "--row": index } as CSSProperties} />;
+}
+
+function Moth({ name, words }: { name: string; words: string[] }) {
+  const [common, latin, note] = words;
   return (
-    <svg className={css.moth} viewBox="0 0 200 150">
-      <path d="M100 62C80 18 30 6 8 26c-8 26 14 56 52 60-22 4-32 26-20 46 24 10 50-14 60-46 10 32 36 56 60 46 12-20 2-42-20-46 38-4 60-34 52-60-22-20-72-8-92 36z" fill="#ffe830" stroke="#160f45" strokeWidth="4" strokeLinejoin="round" />
-      <path d="M88 64C70 36 40 26 24 34c0 18 22 36 52 40zM112 64c18-28 48-38 64-30 0 18-22 36-52 40z" fill="#ff7ac8" />
-      <circle cx="46" cy="50" r="9" fill="#160f45" />
-      <circle cx="154" cy="50" r="9" fill="#160f45" />
-      <circle cx="56" cy="112" r="6" fill="#5a2ca0" />
-      <circle cx="144" cy="112" r="6" fill="#5a2ca0" />
-      <path d="M100 44c-12 0-14 14-12 34 2 24 6 48 12 56 6-8 10-32 12-56 2-20 0-34-12-34z" fill="#ffffff" stroke="#160f45" strokeWidth="4" />
-      <path d="M94 46C86 28 78 20 66 18M106 46c8-18 16-26 28-28" fill="none" stroke="#160f45" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="95" cy="58" r="3" />
-      <circle cx="105" cy="58" r="3" />
-      <path d="M90 84h20M91 98h18M93 112h14" stroke="#160f45" strokeWidth="3" />
-    </svg>
+    <li className={css.moth} data-moth={name}>
+      <img src={`/sample-img/indie-web-revival-${name}.webp`} alt="" loading="lazy" decoding="async" />
+      <p>
+        <b>{common}</b>
+        <em>{latin}</em>
+        <span>{note}</span>
+      </p>
+    </li>
   );
 }
 
 /**
- * Indie web decor: a pinboard of things Moth likes (CC0 photos already used on this site, cut into shapes), a
- * manifesto, invented 88x31 badges and an invented webring. The badges and ring names are plain text, not
- * links: they stand for sites that do not exist.
+ * "Not Your Sweater", Wren's moth log: the porch at night with the knitted site name, a side column, the drawer
+ * of specimens (Holland, The Moth Book, 1903), the log, the guestbook, house rules, a webring and a wall of
+ * 88x31 buttons. The neighbours and the ring are invented, so nothing here is a link.
  */
-export function IndieWebRevivalDecor({ copy }: { copy: SampleCopy }) {
-  const [previous, random, next] = copy.indieRing.split("|");
+export function IndieWebRevivalDecor({ locale: requested = "en" }: { copy: SampleCopy; locale?: string }) {
+  const locale: Locale = requested in HEADINGS ? (requested as Locale) : "en";
+  const words = wordsFor(page, locale);
+  const { luna, ...others } = words.moths;
+  const [previous, random, next] = words.ring;
   return (
     <>
-      <div className={css.board} aria-hidden="true">
-        <i className={css.pin} data-pin="cat" />
-        <i className={css.pin} data-pin="flowers" />
-        <i className={css.pin} data-pin="fog" />
-        <i className={css.pin} data-pin="cup" />
-        <Moth />
+      <div className={css.porch} aria-hidden="true">
+        <i className={css.lamp} />
+        <i className={css.title} data-locale={locale} />
       </div>
-      <div className={css.about}>
-        <div className={css.manifesto}>
-          <p className={css.hello}>{copy.indieHello}</p>
-          <p>{copy.indieManifesto}</p>
-        </div>
-        <div className={css.links}>
-          <ul className={css.badges}>
-            {copy.indieBadges.split("|").map((words, i) => {
-              const [background, color] = BADGE_COLORS[i % BADGE_COLORS.length];
-              return (
-                <li key={words} style={{ background, color }}>
-                  {words}
-                </li>
-              );
-            })}
+
+      <div className={css.side}>
+        <div className={css.nav}>
+          <Heading name="nav" locale={locale} />
+          <ul>
+            {words.nav.map(([icon, label, note]) => (
+              <li key={icon}>
+                <Icon name={icon} />
+                <b>{label}</b>
+                <span>{note}</span>
+              </li>
+            ))}
           </ul>
-          <p className={css.ring}>
+        </div>
+        <div className={css.now}>
+          <Heading name="now" locale={locale} />
+          <dl>
+            {words.now.map(([icon, label, value]) => (
+              <div key={icon}>
+                <Icon name={icon} />
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <i className={css.moons} aria-hidden="true" />
+          <p>{words.moons}</p>
+        </div>
+        <figure className={css.devil}>
+          <img src="/sample-img/indie-web-revival-devil.webp" alt={words.caterpillarAlt} loading="lazy" decoding="async" />
+          <figcaption>{words.caterpillar}</figcaption>
+        </figure>
+      </div>
+
+      <i className={css.cat} aria-hidden="true" />
+
+      <div className={css.drawer}>
+        <div className={css.plaque}>
+          <Heading name="drawer" locale={locale} />
+        </div>
+        <ul>
+          <Moth name="luna" words={luna} />
+          {Object.entries(others).map(([name, label]) => (
+            <Moth key={name} name={name} words={label} />
+          ))}
+          <li className={css.moth} data-moth="empty">
+            <i aria-hidden="true" />
+            <p>
+              <b>{words.empty[0]}</b>
+              <em>{words.empty[1]}</em>
+              <span>{words.empty[2]}</span>
+            </p>
+          </li>
+        </ul>
+        <p className={css.source}>{words.drawerNote}</p>
+      </div>
+
+      <div className={css.log}>
+        <Heading name="log" locale={locale} />
+        <ol>
+          {words.log.map(([date, sky, count, note]) => (
+            <li key={date}>
+              <b>{date}</b>
+              <span>{sky}</span>
+              <strong>
+                {count} <small>{words.logUnit}</small>
+              </strong>
+              <p>{note}</p>
+            </li>
+          ))}
+        </ol>
+        <i className={css.inchworm} aria-hidden="true" />
+      </div>
+
+      <div className={css.guests}>
+        <Heading name="guests" locale={locale} />
+        <ul>
+          {words.guests.map(([icon, name, note]) => (
+            <li key={name}>
+              <Icon name={icon} />
+              <p>
+                <b>{name}</b> {note}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className={css.rules}>
+        <Heading name="rules" locale={locale} />
+        <ol>
+          {words.rules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ol>
+      </div>
+
+      <div className={css.wall}>
+        <div className={css.wallHead}>
+          <Heading name="wall" locale={locale} />
+          <p>{words.wallNote}</p>
+        </div>
+        <ul className={css.badges}>
+          {BUTTONS.slice(1).map((name, i) => (
+            <li key={name}>
+              <Badge index={i + 1} />
+            </li>
+          ))}
+        </ul>
+        <div className={css.ring}>
+          <Heading name="ring" locale={locale} />
+          <p className={css.ringNote}>{words.ringNote}</p>
+          <p className={css.ringLinks}>
             <span>← {previous}</span>
-            <b>{copy.geoWebring}</b>
-            <span>⁂ {random}</span>
+            <span>{random}</span>
             <span>{next} →</span>
           </p>
         </div>
+        <div className={css.mine}>
+          <p>{words.mine}</p>
+          <Badge index={0} />
+        </div>
+        <p className={css.foot}>{words.foot}</p>
       </div>
     </>
   );

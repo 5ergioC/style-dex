@@ -6,20 +6,20 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* Chrome word, ornament, stars and liquids cast by scripts/art/chrome.mjs from original silhouettes */
-  body { position: relative; background: #050505; font-family: "Helvetica Neue", Arial, sans-serif; color: #fff; }
-  body > i { position: absolute; background: center / contain no-repeat; }
-  .g { left: -70px; top: 210px; width: 520px; height: 404px; background-image: url("img/acid-liquid.webp"); }
-  .m { right: -60px; top: -60px; width: 540px; height: 420px; background-image: url("img/magenta-liquid.webp"); }
-  .o { left: 330px; top: -10px; width: 380px; height: 380px; background-image: url("img/flux-ornament.webp"); }
-  .w { left: 10px; top: 66px; width: 940px; height: 376px; background-image: url("img/flux-word.webp"); }
-  .s { width: 170px; height: 170px; background-image: url("img/flux-star.webp"); }
-  .c { position: absolute; right: 34px; bottom: 30px; width: 400px; padding: 16px 20px; background: #050505; border: 2px solid #c8ccd4; font-size: 25px; line-height: 1.35; }
-  .c b { color: #b6ff00; }
+  /* The VITRIOL poster in small: chrome word, bite lines and sleeve from scripts/art/acid-graphics.mjs and .py */
+  body { position: relative; background: #050505; font: 700 22px/1.15 "Helvetica Neue", Helvetica, Arial, sans-serif; color: #fff; }
+  body > * { position: absolute; }
+  i { background: center / 100% 100% no-repeat; }
+  .bite, .word { left: -60px; top: -38px; width: 1080px; height: 540px; }
+  .bite { background-image: url("img/acid-graphics-bite.webp"); -webkit-mask: linear-gradient(#000 72%, #0000 88%); }
+  .word { background-image: url("img/acid-graphics-word.webp"); filter: drop-shadow(0 7px 7px #000c); }
+  .day { left: 20px; bottom: 26px; font-size: 208px; line-height: .73; letter-spacing: -.075em; color: #b6ff00; }
+  .sleeve { left: 548px; top: 366px; width: 420px; height: 322px; background-image: url("img/acid-graphics-release.webp"); }
+  .strip { inset: 0 0 auto; height: 34px; padding: 0 22px; display: flex; justify-content: space-between; align-items: center; background: #b6ff00; color: #050505; font-size: 20px; }
 </style>
 </head>
 <body>
-  <i class="m"></i><i class="o"></i><i class="g"></i><i class="w"></i><i class="s" style="left:372px;top:366px"></i><i class="s" style="left:4px;top:4px;width:120px;height:120px"></i>
-  <div class="c"><b>Room 2, 23:00</b><br>four hours, no pictures</div>
+  <i class="bite"></i><div class="day">13.02</div><i class="sleeve"></i><i class="word"></i>
+  <div class="strip"><span>VTR—014</span><span>Night fourteen</span><span>23:00 to 09:00</span></div>
 </body>
 </html>

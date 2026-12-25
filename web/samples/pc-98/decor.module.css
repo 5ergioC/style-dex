@@ -1,117 +1,412 @@
 /*
- * PC-98 decor. Art pixels are whole CSS pixels: the city is 480x150 at 3x (2x on phones), the portrait
- * 144x176 at 2x, cropped rather than scaled on phones. Doubled classes beat the template's ".root > *".
+ * PC-98 decor: the windows of the game around the template's parts. --px is the size of one art pixel in CSS
+ * pixels, always a whole number: 2, or 1 for the picture on phones. Doubled classes beat ".root > *".
  */
-.city.city {
-  position: absolute;
-  z-index: 0;
-  inset: 0 0 auto;
-  height: calc(150px * var(--city));
-  overflow: hidden;
-  background: url("/sample-img/pc98-city.png") 50% 0 / calc(480px * var(--city)) calc(150px * var(--city)) repeat-x;
+.status.status {
+  grid-area: status;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  padding: 0.25rem 0.625rem;
+  background: #223388;
+  border-bottom: 2px solid #4466cc;
+  box-shadow: 0 2px #111122;
+  color: #ffffff;
+  white-space: pre-wrap;
+}
+
+.date {
+  margin-left: auto;
+  color: #ffdd88;
+}
+
+.sceneNumber {
+  color: #44ddcc;
+}
+
+.disks i {
+  display: inline-block;
+  width: 12px;
+  height: 6px;
+  margin: 0 0.375rem 0 0.25rem;
+  vertical-align: 0.125em;
+  background: #882255;
+  box-shadow: 0 0 0 2px #111122;
+}
+
+.disks .reading {
+  background: #ff3366;
+}
+
+/* The event picture: 432 x 288 art pixels. Narrow frames crop it; they never scale it by a fraction. */
+.picture.picture {
+  grid-area: picture;
+  box-sizing: content-box;
+  width: min(100% - 20px, 432px * var(--px));
+  height: calc(288px * var(--px));
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-steel.png") 10 / 10px;
+  background: url("/sample-img/pc-98-scene.webp") 100% 0 / calc(432px * var(--px)) calc(288px * var(--px)) no-repeat #111122;
+  background-clip: padding-box;
+  background-origin: padding-box;
   image-rendering: pixelated;
 }
 
-/* Light rain: short pixel strokes that fall in whole-pixel steps. */
-.rain {
+/* The breakwater light, placed from the right so that cropping does not move it off its tower. */
+.beacon {
   position: absolute;
-  inset: -96px 0 0;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='96' shape-rendering='crispEdges' fill='%23b4f5ee'%3E%3Cpath d='M12 6h2v8h-2zM10 14h2v8h-2zM70 40h2v8h-2zM68 48h2v8h-2zM128 18h2v8h-2zM126 26h2v8h-2zM100 74h2v8h-2zM98 82h2v8h-2zM36 66h2v8h-2zM34 74h2v8h-2z'/%3E%3C/svg%3E");
-  opacity: 0.55;
+  top: calc(121px * var(--px));
+  right: calc(411px * var(--px));
+  width: calc(7px * var(--px));
+  height: calc(5px * var(--px));
+  background: #ffffff;
+  opacity: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .rain {
-    animation: fall 0.9s steps(12) infinite;
-  }
-}
-
-@keyframes fall {
-  to {
-    transform: translateY(96px);
-  }
-}
-
-.title {
-  grid-column: 1 / -1;
-  grid-row: 1;
+.side.side {
+  grid-area: side;
   display: flex;
-  flex-wrap: wrap;
-  align-items: start;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.logo {
+  align-self: center;
+  flex: none;
+  width: 256px;
+  height: 132px;
+  background: url("/sample-img/pc-98-logo.webp") 0 0 / 256px 132px no-repeat;
+  image-rendering: pixelated;
+}
+
+.menu,
+.bag ul,
+.keys {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  padding: 4px;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-steel.png") 10 / 10px;
+  background: #116677;
+  background-clip: padding-box;
+}
+
+.menu li {
+  position: relative;
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
+  padding: 0 0.625rem;
+  background: #222255;
+  border: 2px solid;
+  border-color: #111122 #44ddcc #44ddcc #111122;
+  color: #ffffff;
+  font-weight: 700;
 }
 
-.words {
+.menu li > :last-child {
+  color: #88aaee;
+}
+
+.menu .chosen {
+  color: #111122;
+  background: #ffffff;
+  border-color: #44ddcc #111122 #111122 #44ddcc;
+}
+
+.menu .chosen > :last-child {
+  color: #223388;
+}
+
+.chosen::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 56%;
+  top: 45%;
+  width: 28px;
+  height: 38px;
+  background: url("/sample-img/pc-98-pointer.webp") 0 0 / 28px 38px no-repeat;
+  image-rendering: pixelated;
+}
+
+.chart {
+  flex: none;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-brass.png") 10 / 10px;
+  background: #111122;
+  background-clip: padding-box;
+}
+
+.chart span {
+  display: block;
+  padding: 0.125rem 0.5rem;
+  color: #ffdd88;
+}
+
+.chart i {
+  display: block;
+  height: 172px;
+  background: url("/sample-img/pc-98-chart.webp") 50% 0 / 312px 172px no-repeat;
+  image-rendering: pixelated;
+}
+
+/* Name plate, sitting on the top edge of the message window. */
+.speaker.speaker {
+  grid-area: message;
+  z-index: 2;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 10px;
+  padding: 0.375rem 0.875rem;
+  background: repeating-conic-gradient(#223388 0 25%, #222255 0 50%) 0 0 / 4px 4px;
+  border-bottom: 2px solid #44ddcc;
+  color: #ffffff;
 }
 
-.letters,
-.clock,
-.tag {
+.name {
+  --cell: 2px;
   display: block;
   width: calc(var(--columns) * var(--cell));
   height: calc(var(--rows) * var(--cell));
 }
 
-.letters {
-  --cell: 8px;
+.role,
+.channel {
+  padding: 0 0.375rem;
+  background: #222255;
 }
 
-.clock {
-  --cell: 4px;
+.channel {
+  margin-left: auto;
+  color: #44ddcc;
+  white-space: pre;
 }
 
-.tag {
-  --cell: 2px;
+/* Trace of the call, let into the message window. */
+.trace.trace {
+  grid-area: message;
+  z-index: 2;
+  align-self: center;
+  justify-self: end;
+  margin: 1.5rem 1.75rem 0 0;
+  border: 2px solid;
+  border-color: #111122 #4466cc #4466cc #111122;
+  color: #44ddcc;
 }
 
-.portrait {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: end;
-  width: 288px;
-  height: 352px;
-  box-sizing: content-box;
-  border: 2px solid #3fe0d0;
-  outline: 2px solid #0a0a1f;
-  box-shadow: 0 0 0 4px #ff2e63;
-  background: url("/sample-img/pc98-portrait.png") 50% 0 / 288px 352px no-repeat;
+.trace i {
+  display: block;
+  width: 224px;
+  height: 100px;
+  background: url("/sample-img/pc-98-trace.webp") 0 0 / 224px 100px no-repeat;
   image-rendering: pixelated;
 }
 
-.name {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  padding: 6px 8px 4px 10px;
-  background: #0a0a1f;
-  border-top: 2px solid #3fe0d0;
-  border-right: 2px solid #3fe0d0;
+.trace span {
+  display: block;
+  padding: 0 0.5rem;
+  background: #111122;
+  white-space: pre;
 }
 
-@container (max-width: 64rem) {
-  .letters {
-    --cell: 6px;
+.bag.bag {
+  --px: 2;
+  grid-area: bag;
+  padding: 0.5rem 0.625rem 0.625rem;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-brass.png") 10 / 10px;
+  background: #111122;
+  background-clip: padding-box;
+  color: #ffdd88;
+}
+
+.bag p {
+  margin: 0 0 0.375rem;
+}
+
+.bag ul {
+  display: grid;
+  grid-template-columns: repeat(6, 56px);
+  justify-content: space-between;
+  gap: 6px 4px;
+}
+
+.bag li {
+  display: grid;
+  place-items: center;
+  height: 56px;
+  background: repeating-conic-gradient(#222255 0 25%, #111122 0 50%) 0 0 / 4px 4px;
+  border: 2px solid #223388;
+}
+
+.bag .open {
+  background: #223388;
+  border-color: #ffdd88;
+}
+
+.bag i {
+  width: 48px;
+  height: 48px;
+  background: url("/sample-img/pc-98-items.webp") 0 0 / 384px 48px no-repeat;
+  image-rendering: pixelated;
+}
+
+.keys.keys {
+  grid-area: keys;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) 8px repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.keys li {
+  padding: 0.125rem 0.375rem;
+  overflow: hidden;
+  background: #44ddcc;
+  color: #111122;
+  white-space: nowrap;
+}
+
+.keys li:nth-child(6) {
+  grid-column: 7;
+}
+
+.keys b {
+  margin-right: 0.375rem;
+  font-weight: 400;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reading {
+    animation: read 2.4s steps(1) infinite;
+  }
+  .beacon {
+    animation: sweep 6s steps(1) infinite;
+  }
+}
+
+@keyframes read {
+  0% {
+    background: #ff3366;
+  }
+  55% {
+    background: #882255;
+  }
+}
+
+@keyframes sweep {
+  0% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0;
+  }
+}
+
+@container (max-width: 60rem) {
+  .side.side {
+    display: grid;
+    grid-template-columns: 256px minmax(0, 1fr) 264px;
+  }
+  .trace.trace {
+    display: none;
+  }
+  .keys.keys {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .keys li:nth-child(6) {
+    grid-column: auto;
   }
 }
 
 @container (max-width: 46rem) {
-  .city.city {
-    background-position-x: 45%;
+  .status.status {
+    justify-content: space-between;
+    gap: 0;
+    padding: 0.125rem 0.5rem;
+    font-size: 0.875rem;
   }
-  .letters {
-    --cell: 4px;
+  .status .date {
+    margin-left: 0;
   }
-  .clock {
+  .sceneNumber {
     display: none;
   }
-  .portrait {
-    justify-self: start;
-    width: 176px;
-    height: 208px;
-    background-position: 50% -40px;
+  /* The title goes above the picture, the commands under the message, the chart after the bag. */
+  .side.side {
+    display: contents;
+  }
+  .logo {
+    position: relative;
+    z-index: 1;
+    grid-area: logo;
+    justify-self: center;
+  }
+  .menu {
+    position: relative;
+    z-index: 1;
+    grid-area: menu;
+    grid-template-columns: 1fr 1fr;
+  }
+  .menu li {
+    min-height: 2rem;
+    padding: 0 0.375rem;
+  }
+  .chart {
+    position: relative;
+    z-index: 1;
+    grid-area: chart;
+  }
+  .chart i {
+    height: 148px;
+  }
+  .speaker.speaker {
+    gap: 0.25rem 0.5rem;
+    padding: 0.375rem 0.5rem;
+  }
+  .role {
+    display: none;
+  }
+  .channel {
+    margin-left: 0;
+    padding-left: 0;
+    background: none;
+  }
+  .keys.keys {
+    gap: 4px;
+  }
+  .keys li {
+    padding: 0.125rem 0;
+    font-size: 0.75rem;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .keys b {
+    display: block;
+    margin: 0;
+  }
+}
+
+@container (max-width: 28rem) {
+  .picture.picture {
+    --px: 1;
+  }
+  .bag ul {
+    grid-template-columns: repeat(4, 56px);
+  }
+  .bag li:nth-child(n + 9) {
+    display: none;
   }
 }

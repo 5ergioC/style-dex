@@ -1,7 +1,7 @@
 /*
- * Acid graphics: a poster for a night of electronic music. One word in liquid chrome crosses the page over
- * acid green and magenta metal, with neo-tribal ornament and star spikes (AcidGraphicsDecor, ./Decor.tsx).
- * Only that word is warped. Everything to be read is a small neutral grotesque on solid black.
+ * Acid graphics: the poster of VITRIOL, an invented club night in a former etching works. One chrome word
+ * crosses the page and is cropped by it; everything to be read is a small neutral grotesque on solid ground.
+ * The template's parts and the pieces of AcidGraphicsDecor (./Decor.tsx) share one twelve-column poster grid.
  */
 .root,
 .site {
@@ -19,10 +19,10 @@
   --font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --display-weight: 700;
-  --display-tracking: -0.02em;
+  --display-tracking: -0.035em;
   --btn2-bg: #050505;
-  --btn2-fg: #ff6be3;
-  --btn2-border: #ff2bd6;
+  --btn2-fg: #ffffff;
+  --btn2-border: #c8ccd4;
   --field-bg: #050505;
   --field-border: #b6ff00;
   --focus: #ffffff;
@@ -30,56 +30,214 @@
 }
 
 .root {
-  --poster: min(41cqi, 31rem);
-  grid-template-rows: calc(var(--poster) - 3rem) auto auto;
+  --rule: 1px solid #c8ccd4;
+  --half-hour: 0.95rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 36.5cqi auto auto auto auto minmax(0, 1fr) repeat(5, auto);
+  gap: 0 1.25rem;
+  padding: 0 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
-.root [data-part="hero"] {
-  grid-row: 2;
-  justify-self: end;
-  width: min(34rem, 100%);
-  max-width: none;
-  padding: 1.25rem 1.5rem 1.5rem;
-  background: #050505;
-  border: 1px solid #c8ccd4;
+.root [data-part="hero"],
+.root [data-part="grid"] {
+  display: contents;
 }
 
+/* Left column, under the date */
 .root [data-part="eyebrow"] {
+  position: relative;
+  z-index: 2;
+  grid-area: 5 / 1 / span 1 / span 5;
+  font-size: 0.875rem;
   color: #b6ff00;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(1.375rem, 3.4cqi, 2rem);
+  position: relative;
+  z-index: 2;
+  grid-area: 6 / 1 / span 1 / span 5;
+  font-size: 5.2cqi;
+  line-height: 0.92;
+}
+
+.root [data-part="lead"] {
+  position: relative;
+  z-index: 2;
+  grid-area: 7 / 1 / span 1 / span 5;
+  margin-top: 0.9rem;
+  color: #ffffff;
+}
+
+/* On the ticket */
+.root [data-part="actions"] {
+  position: relative;
+  z-index: 3;
+  grid-area: 3 / 6 / span 6 / span 3;
+  align-self: end;
+  margin: 0;
+  padding: 0 1rem 1rem 3.6rem;
+  gap: 0.5rem;
+  --focus: #050505;
+  --btn2-bg: #c8ccd4;
+  --btn2-fg: #050505;
+  --btn2-border: #050505;
 }
 
 .root [data-part="button"] {
+  flex: 1 1 100%;
+  border: 2px solid #050505;
   border-radius: 999px;
 }
 
-.root [data-part="grid"] {
-  grid-row: 3;
-  gap: 0;
-  border: 1px solid #c8ccd4;
-}
-
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
+/* Heads the timetable */
+.root [data-part="card"] {
+  position: relative;
+  z-index: 2;
+  grid-area: 3 / 9 / span 1 / span 4;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 2.1rem 0 0.75rem;
+  background: none;
   border: 0;
-  box-shadow: 0 0 0 1px #c8ccd4;
 }
 
 .root [data-part="card-title"] {
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.035em;
   color: #b6ff00;
 }
 
+.root [data-part="card-body"] {
+  font-size: 0.875rem;
+}
+
+/* Lettering specimen, beside its working drawing */
+.root [data-part="specimen"] {
+  position: relative;
+  z-index: 2;
+  grid-area: 9 / 10 / span 1 / span 3;
+  align-content: start;
+  padding: 0.75rem 0 0;
+  border: 0;
+  border-top: var(--rule);
+}
+
 .root [data-part="glyphs"] {
-  color: #ff6be3;
+  font-size: 5.5rem;
+  line-height: 0.85;
+  letter-spacing: -0.07em;
+}
+
+.root [data-part="mono"] {
+  color: #b6ff00;
+  font-size: 0.875rem;
+}
+
+.root [data-part="field"] {
+  position: relative;
+  z-index: 3;
+  grid-area: 10 / 6 / span 1 / span 4;
+  align-content: start;
+  padding: 0.75rem 0 1.5rem;
+  border: 0;
+  border-top: var(--rule);
+}
+
+.root [data-part="label"] {
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: #b6ff00;
+}
+
+.root [data-part="input"] {
+  margin-top: 0.35rem;
+  border-width: 0 0 2px;
+  padding-inline: 0;
+  font-size: 1.125rem;
+}
+
+.root [data-part="helper"] {
+  font-size: 0.875rem;
+}
+
+@container (max-width: 60rem) {
+  .root {
+    grid-template-rows: auto 37cqi repeat(4, auto) minmax(0, 1fr) repeat(9, auto);
+  }
+  .root [data-part="eyebrow"] {
+    grid-area: 5 / 1 / span 1 / span 7;
+  }
+  .root [data-part="title"] {
+    grid-area: 6 / 1 / span 1 / span 7;
+    font-size: 5.6cqi;
+  }
+  .root [data-part="lead"] {
+    grid-area: 7 / 1 / span 1 / span 7;
+  }
+  .root [data-part="actions"] {
+    grid-area: 3 / 8 / span 6 / span 5;
+  }
+  .root [data-part="card"] {
+    grid-area: 9 / 7 / span 1 / span 6;
+    padding-top: 1.5rem;
+  }
+  .root [data-part="specimen"] {
+    grid-area: 12 / 8 / span 1 / span 5;
+    margin-top: 1.5rem;
+  }
+  .root [data-part="field"] {
+    grid-area: 13 / 1 / span 1 / span 7;
+  }
 }
 
 @container (max-width: 40rem) {
   .root {
-    --poster: 68cqi;
-    grid-template-rows: calc(var(--poster) - 1.5rem) auto auto;
+    --half-hour: 1.1rem;
+    grid-template: none / minmax(0, 1fr);
+    grid-auto-rows: auto;
+    padding: 0 1rem;
+  }
+  .root [data-part="hero"] > *,
+  .root [data-part="grid"] > * {
+    grid-area: auto / 1;
+  }
+  .root [data-part="eyebrow"] {
+    order: 4;
+  }
+  .root [data-part="title"] {
+    order: 5;
+    font-size: 11.6cqi;
+  }
+  .root [data-part="lead"] {
+    order: 6;
+  }
+  .root [data-part="actions"] {
+    order: 9;
+    margin-top: -1px;
+    background: repeating-linear-gradient(#050505 0 6px, #0000 6px 10px) calc(2.6rem - 2px) 0 / 2px 100% no-repeat #c8ccd4;
+  }
+  .root [data-part="card"] {
+    order: 10;
+    padding-top: 1.5rem;
+  }
+  .root [data-part="specimen"] {
+    order: 14;
+    grid-template-columns: auto 1fr;
+    gap: 0.9rem;
+    margin: 0 0 1.25rem;
+  }
+  .root [data-part="glyphs"] {
+    font-size: 3.6rem;
+    writing-mode: vertical-rl;
+  }
+  .root [data-part="scale"] {
+    align-content: start;
+  }
+  .root [data-part="field"] {
+    order: 15;
   }
 }

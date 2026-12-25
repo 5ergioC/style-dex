@@ -1,150 +1,723 @@
-/* Indie web decor: pinboard, manifesto, badges and webring. */
-.board {
-  grid-column: 2;
-  grid-row: 1;
-  min-height: 24rem;
+/* Indie web decor: everything on Wren's page that is not one of the template's parts. */
+.heading {
+  display: block;
+  max-width: 100%;
+  background: currentColor;
+  mask: url("/sample-img/indie-web-revival-words-en.png") 0 var(--top) no-repeat;
 }
 
-.pin {
+.heading[data-locale="es"] {
+  mask-image: url("/sample-img/indie-web-revival-words-es.png");
+}
+
+.icon {
+  flex: none;
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background: url("/sample-img/indie-web-revival-icons.png") calc(var(--at) * -24px) 0 / auto 24px;
+}
+
+.badge {
+  display: block;
+  width: 88px;
+  height: 31px;
+  background: url("/sample-img/indie-web-revival-buttons.png") 0 calc(var(--row) * -31px);
+}
+
+/* The porch: one pixel picture at double size, held by its right edge, where the lamp is. */
+.porch.porch {
+  grid-area: porch;
+  height: 260px;
+  margin: 0 -1.5rem -0.25rem;
+  background: url("/sample-img/indie-web-revival-porch.png") right bottom / 1280px 300px no-repeat;
+}
+
+.title {
   position: absolute;
-  border: 5px solid #ffffff;
-  background: center / cover;
-}
-
-.pin[data-pin="cat"] {
-  left: 2%;
+  left: 1.5rem;
   top: 0;
-  width: 52%;
-  height: 54%;
-  background-image: url("/sample-img/gray-cat.webp");
-  background-position: 30% 50%;
-  transform: rotate(-4deg);
+  width: 688px;
+  height: 292px;
+  background: url("/sample-img/indie-web-revival-title-en.png") 0 0 / 688px no-repeat;
 }
 
-.pin[data-pin="flowers"] {
-  right: 0;
-  top: 5%;
-  width: 50%;
-  aspect-ratio: 1;
-  border: 0;
-  border-radius: 50%;
-  outline: 4px dotted #ffe830;
-  outline-offset: 4px;
-  background-image: url("/sample-img/flowers-sill.webp");
+.title[data-locale="es"] {
+  top: 0;
+  width: 698px;
+  height: 308px;
+  background: url("/sample-img/indie-web-revival-title-es.png") 0 0 / 698px no-repeat;
 }
 
-.pin[data-pin="fog"] {
-  left: 0;
-  bottom: 0;
-  width: 46%;
-  height: 44%;
-  border-color: #ffe830;
-  background-image: url("/sample-img/fog-mountain.webp");
-  transform: rotate(3deg);
-}
-
-.pin[data-pin="cup"] {
-  right: 3%;
-  bottom: 2%;
-  width: 42%;
-  height: 40%;
-  border-color: #ff7ac8;
-  background-image: url("/sample-img/ceramics.webp");
-  transform: rotate(-3deg);
-}
-
-.moth {
+.lamp {
   position: absolute;
-  left: 25%;
-  top: 33%;
-  width: 50%;
-  transform: rotate(8deg);
+  right: 138px;
+  bottom: 108px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: radial-gradient(#fff3a0 0 12%, #ffe83055 30%, transparent 68%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .moth {
-    animation: flutter 5s ease-in-out infinite;
-  }
-}
-
-@keyframes flutter {
-  50% {
-    transform: translateY(-8px) rotate(3deg);
-  }
-}
-
-.about {
-  grid-column: 1 / -1;
-  grid-row: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  gap: 1.25rem;
-  padding: 1.25rem;
-  background: #ffe830;
-  color: #160f45;
-}
-
-.manifesto p {
-  margin: 0;
-}
-
-.manifesto .hello {
-  margin-bottom: 0.5rem;
-  font: 700 1.375rem/1.25 var(--font-display);
-}
-
-.links {
-  display: grid;
-  align-content: center;
+/* Side column. */
+.side.side {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
   gap: 0.75rem;
 }
 
+.nav {
+  padding: 0.625rem 0.625rem 0.25rem;
+  background: #160f45;
+  border: 2px solid #8d63e0;
+  box-shadow:
+    inset 0 0 0 2px #160f45,
+    inset 0 0 0 3px #5a2ca0;
+  color: #ffe830;
+}
+
+.nav ul,
+.now dl,
+.drawer ul,
+.log ol,
+.guests ul,
 .badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.badges li {
+.nav ul {
+  margin-top: 0.25rem;
+}
+
+.nav li {
   display: grid;
-  place-items: center;
-  width: 100px;
-  height: 35px;
-  padding: 0 3px;
-  border: 2px outset #d8d8d8;
-  font: 700 12px/1.05 "Arial Narrow", Arial, sans-serif;
+  grid-template-columns: 24px 1fr;
+  column-gap: 0.5rem;
+  align-items: center;
+  padding: 0.1875rem 0;
+  border-top: 1px dotted #6a55cf;
+  line-height: 1.2;
+}
+
+.nav li .icon {
+  grid-row: span 2;
+}
+
+.nav li b {
+  color: #ffffff;
+}
+
+.nav li span {
+  color: #c9bcff;
+}
+
+.now {
+  padding: 0.625rem;
+  background: #0d0829;
+  color: #7dffb2;
+  border: 2px solid #7dffb2;
+}
+
+.now dl {
+  margin: 0.5rem 0;
+}
+
+.now dl > div {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  column-gap: 0.5rem;
+  align-items: center;
+  margin-bottom: 0.375rem;
+  line-height: 1.25;
+}
+
+.now .icon {
+  grid-row: span 2;
+}
+
+.now dd {
+  margin: 0;
+  color: #ffffff;
+}
+
+.now p {
+  margin: 0.375rem 0 0;
+  color: #ffffff;
+  line-height: 1.35;
+}
+
+.moons {
+  display: block;
+  width: 152px;
+  height: 17px;
+  padding-top: 0.5rem;
+  border-top: 1px dotted #7dffb2;
+  background: url("/sample-img/indie-web-revival-moons.png") left bottom no-repeat;
+  box-sizing: content-box;
+}
+
+.devil {
+  position: relative;
+  margin: auto 0;
+  image-rendering: auto;
+}
+
+.devil img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(3px 4px 0 #120b38);
+}
+
+.devil figcaption {
+  margin-top: -3.75rem;
+  margin-left: 38%;
+  padding: 0.375rem 0.5rem;
+  background: #ffe830;
+  color: #160f45;
+  line-height: 1.3;
+  transform: rotate(-1.5deg);
+}
+
+.cat.cat {
+  grid-area: hero;
+  z-index: 3;
+  align-self: start;
+  justify-self: end;
+  width: 96px;
+  height: 48px;
+  margin: -42px 2.5rem 0 0;
+  background: url("/sample-img/indie-web-revival-cat.png") 0 0 / 192px 48px;
+}
+
+/* The good drawer: real plates, real labels. */
+.drawer.drawer {
+  grid-area: drawer;
+  padding: 0.75rem 0.5rem 0.375rem;
+  border: 14px solid #8f5530;
+  border-image: url("/sample-img/indie-web-revival-wood.png") 14 / 14px round;
+  background: #f6ecd0;
+  background-clip: padding-box;
+  color: #1c1233;
+  box-shadow: 0 5px 0 #120b38;
+}
+
+.plaque {
+  position: absolute;
+  left: 50%;
+  top: -1.625rem;
+  z-index: 2;
+  padding: 0.375rem 1.125rem;
+  background: #e3c25a;
+  border: 2px solid #3a2210;
+  box-shadow:
+    inset 2px 2px 0 #fff0b0,
+    inset -2px -2px 0 #a07a28;
+  color: #3a2210;
+  translate: -50% 0;
+}
+
+.drawer ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) 15rem repeat(2, minmax(0, 1fr));
+  gap: 0.375rem 0.25rem;
+  align-items: end;
+}
+
+.moth {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.25rem;
+  image-rendering: auto;
+}
+
+.moth img {
+  display: block;
+  width: 7.5rem;
+  filter: drop-shadow(1px 3px 2px rgb(60 30 10 / 45%));
+}
+
+.moth p {
+  position: relative;
+  margin: 0;
+  padding: 0.1875rem 0.5rem 0.25rem;
+  background: #fffdf0;
+  border: 1px solid #8a7a5a;
+  font: 0.875rem/1.15 Georgia, "Times New Roman", serif;
   text-align: center;
+}
+
+.moth b,
+.moth em,
+.moth span {
+  display: block;
+}
+
+.moth span {
+  color: #6a2350;
+}
+
+.moth[data-moth="luna"] {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  isolation: isolate;
+  padding-top: 0.75rem;
+}
+
+.moth[data-moth="luna"] img {
+  width: 100%;
+}
+
+.moth[data-moth="luna"] p {
+  z-index: -1;
+  margin-top: -2.25rem;
+  max-width: 13.5rem;
+}
+
+.moth[data-moth="luna"] b {
+  font-size: 1.125rem;
+}
+
+.moth[data-moth="io"] img {
+  rotate: 14deg;
+}
+
+.moth[data-moth="regal"] img {
+  width: 7rem;
+  margin-bottom: -0.25rem;
+  rotate: 38deg;
+}
+
+.moth[data-moth="clearwing"] img,
+.moth[data-moth="bella"] img {
+  width: 5.75rem;
+}
+
+.moth[data-moth="sphinx"] img {
+  width: 8.25rem;
+}
+
+.moth[data-moth="empty"] i {
+  width: 5.75rem;
+  height: 3.25rem;
+  border: 2px dashed #b09a6c;
+  border-radius: 50% 50% 40% 40%;
+}
+
+.source {
+  margin: 0.375rem 0 0;
+  color: #5b4630;
+  text-align: center;
+}
+
+/* The log, in a ruled notebook. */
+.log.log {
+  grid-area: log;
+  padding: 0.625rem 1rem 0.625rem 2.75rem;
+  background:
+    radial-gradient(circle at 1.125rem 1rem, #271d74 0 5px, transparent 5.5px) 0 0 / 100% 2rem,
+    linear-gradient(90deg, transparent 2.125rem, #ff9aa8 2.125rem 2.25rem, transparent 2.25rem),
+    #eee9ff;
+  color: #1c1233;
+  box-shadow: 5px 5px 0 #120b38;
+}
+
+.log > .heading {
+  color: #5a2ca0;
+}
+
+.log li {
+  display: grid;
+  grid-template-columns: 3.75rem 5rem 1fr auto;
+  gap: 0.625rem;
+  align-items: baseline;
+  padding: 0.3125rem 0;
+  border-bottom: 1px solid #b5a6e6;
+}
+
+.log li p {
+  order: 1;
+  margin: 0;
+  font: 1rem/1.3 Georgia, "Times New Roman", serif;
+}
+
+.log li strong {
+  order: 2;
+  color: #5a2ca0;
+  font: 700 1.375rem/1 var(--font-display);
+  text-align: right;
+}
+
+.log li small {
+  font: 400 0.875rem var(--font);
+}
+
+.inchworm {
+  position: absolute;
+  right: 1rem;
+  top: 1.5rem;
+  width: 56px;
+  height: 28px;
+  background: url("/sample-img/indie-web-revival-inchworm.png") -56px 0 / 168px 28px;
+}
+
+/* Guestbook. */
+.guests.guests {
+  grid-area: guests;
+  padding: 0.5rem 0.625rem;
+  background: #5a2ca0;
+  border: 4px double #ffe830;
+  color: #ffe830;
+}
+
+.guests ul {
+  display: grid;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.guests li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: start;
+}
+
+.guests li p {
+  position: relative;
+  flex: 1;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  background: #ffffff;
+  color: #1c1233;
+  line-height: 1.3;
+}
+
+.guests li p::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 8px;
+  border: solid transparent;
+  border-width: 5px 6px 5px 0;
+  border-right-color: #ffffff;
+}
+
+.guests li b {
+  color: #5a2ca0;
+}
+
+/* House rules: a felt square cut with pinking shears. */
+.rules.rules {
+  grid-area: rules;
+  --tooth: 12px;
+  align-content: center;
+  padding: 0.75rem 1.5rem;
+  background: #ffe830;
+  color: #160f45;
+  mask:
+    conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 0 / var(--tooth) calc(var(--tooth) / 2) repeat-x,
+    linear-gradient(#000 0 0) 0 50% / 100% calc(100% - var(--tooth) + 1px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 100% / var(--tooth) calc(var(--tooth) / 2) repeat-x;
+}
+
+.rules > .heading {
+  color: #5a2ca0;
+}
+
+.rules ol {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0.375rem 0 0;
+  padding-left: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.rules li::marker {
+  color: #a3165f;
+  font: 700 1.125rem var(--font-display);
+}
+
+/* Neighbours: buttons and the ring. */
+.wall.wall {
+  grid-area: wall;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.625rem 1rem;
+  align-items: center;
+  padding: 0.625rem 1rem;
+  background: #0d0829;
+  border-top: 6px solid #ffe830;
+  color: #ffffff;
+}
+
+.wall p {
+  margin: 0;
+}
+
+.wallHead {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  align-items: end;
+  color: #ffe830;
+}
+
+.wallHead p {
+  color: #ffffff;
+}
+
+.badges {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, 88px);
+  gap: 4px;
+  justify-content: space-between;
 }
 
 .ring {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  padding: 0.375rem 0.625rem;
-  background: #160f45;
+  gap: 0.25rem 0.875rem;
+  align-items: center;
+  color: #ff8fd0;
+}
+
+.ringNote {
   color: #ffffff;
-  font-size: 0.8125rem;
 }
 
-.ring b {
-  flex-basis: 100%;
-  order: -1;
-  color: #ffe830;
+.ringLinks {
+  display: flex;
+  border: 2px solid #ff8fd0;
+  color: #ffffff;
 }
 
-@container (max-width: 44rem) {
-  .board {
-    grid-column: 1;
-    grid-row: 2;
-    min-height: 19rem;
+.ringLinks span {
+  padding: 0.1875rem 0.625rem;
+}
+
+.ringLinks span + span {
+  border-left: 2px dotted #ff8fd0;
+}
+
+.ringLinks span:nth-child(2) {
+  background: #ff8fd0;
+  color: #2a0f3c;
+}
+
+.mine {
+  display: flex;
+  gap: 0.625rem;
+  align-items: center;
+}
+
+.foot {
+  grid-column: 1 / -1;
+  padding-top: 0.375rem;
+  border-top: 1px dotted #6a55cf;
+  color: #c9bcff;
+}
+
+@container (max-width: 62rem) {
+  .porch.porch {
+    height: 326px;
+    margin-inline: -1rem;
+    background:
+      url("/sample-img/indie-web-revival-porch.png") right bottom / 1280px 300px no-repeat,
+      linear-gradient(#0d0829 60%, transparent 0);
   }
-  .about {
-    grid-row: 3;
+  .title,
+  .title[data-locale="es"] {
+    left: 0.75rem;
+    top: 0.75rem;
+    width: 21.75rem;
+    background-size: 100%;
+    image-rendering: auto;
+  }
+  .drawer.drawer {
+    margin-top: 1rem;
+  }
+  .drawer ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 13rem repeat(2, minmax(0, 1fr));
+  }
+  .moth img {
+    max-width: 100%;
+  }
+  .badges {
+    grid-template-columns: repeat(6, 88px);
+  }
+}
+
+/* On a phone the porch comes first and the page keeps only what fits a small hand. */
+@container (max-width: 44rem) {
+  .porch.porch,
+  .cat.cat,
+  .drawer.drawer,
+  .log.log,
+  .guests.guests,
+  .rules.rules,
+  .wall.wall {
+    grid-area: auto;
+  }
+  .porch.porch {
+    height: 360px;
+    margin-inline: -0.625rem;
+    background:
+      url("/sample-img/indie-web-revival-porch.png") right -34px bottom / 1280px 300px no-repeat,
+      linear-gradient(#0d0829 60%, transparent 0);
+  }
+  .title,
+  .title[data-locale="es"] {
+    left: 0.5rem;
+    top: 0.25rem;
+    width: min(100% - 1rem, 21.5rem);
+  }
+  .lamp {
+    right: 104px;
+  }
+  .side.side {
+    display: contents;
+  }
+  .nav {
+    position: relative;
+    z-index: 1;
+    order: 2;
+  }
+  .nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.75rem;
+  }
+  .nav li span,
+  .now,
+  .devil {
+    display: none;
+  }
+  .cat.cat {
+    margin: -2.125rem 1.5rem -1.375rem 0;
+  }
+  .drawer.drawer {
+    order: 3;
+    padding-inline: 0.125rem;
+  }
+  .drawer ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem 0.25rem;
+  }
+  .moth p {
+    padding-inline: 0.25rem;
+  }
+  .inchworm,
+  .moth em,
+  .moth span,
+  .moth[data-moth="empty"],
+  .moth[data-moth="clearwing"] {
+    display: none;
+  }
+  .moth[data-moth="luna"] {
+    grid-area: auto / 1 / auto / -1;
+    grid-template-columns: 9.5rem 1fr;
+    align-items: center;
+  }
+  .moth[data-moth="luna"] p {
+    margin: 0;
+  }
+  .moth[data-moth="luna"] :is(em, span) {
+    display: block;
+  }
+  .log.log {
+    order: 5;
+  }
+  .log > .heading {
+    zoom: 0.75;
+  }
+  .log li {
+    grid-template-columns: 4rem 1fr auto;
+    gap: 0.125rem 0.5rem;
+  }
+  .log li p {
+    order: 3;
+    grid-column: 1 / -1;
+  }
+  .guests.guests {
+    order: 6;
+  }
+  .rules.rules {
+    order: 7;
+    padding-inline: 1rem;
+  }
+  .wall.wall {
+    order: 9;
     grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0.5rem;
+  }
+  .badges {
+    grid-template-columns: repeat(auto-fit, 88px);
+  }
+  .badges li:nth-child(n + 13) {
+    display: none;
+  }
+  .ringLinks {
+    width: 100%;
+    line-height: 1.25;
+  }
+  .ringLinks span {
+    flex: 1 1 auto;
+    padding-inline: 0.5rem;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .badge {
+    animation: badge 1.5s steps(1) infinite;
+    animation-delay: calc(var(--row) * -0.37s);
+  }
+  .cat {
+    animation: doze 3.2s steps(1) infinite;
+  }
+  .inchworm {
+    animation: measure 1.6s steps(1) infinite;
+  }
+  .lamp {
+    animation: hum 4s ease-in-out infinite;
+  }
+}
+
+@keyframes badge {
+  33% {
+    background-position-x: -88px;
+  }
+  66% {
+    background-position-x: -176px;
+  }
+}
+
+@keyframes doze {
+  50% {
+    background-position-x: -96px;
+  }
+}
+
+@keyframes measure {
+  25%,
+  75% {
+    background-position-x: 0;
+  }
+  50% {
+    background-position-x: -112px;
+  }
+}
+
+@keyframes hum {
+  50% {
+    opacity: 0.35;
   }
 }

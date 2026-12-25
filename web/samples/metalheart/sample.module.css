@@ -1,7 +1,7 @@
 /*
- * Metalheart: studio work of about 1998 to 2004. One steel blue, a machined 3D form, panels with cut corners
- * and seams, hairlines, registration marks and microtext (MetalheartDecor, ./Decor.tsx). The tiny type is
- * decoration, hidden from assistive technology; real content is 16px. Buttons are bright steel, unlike panels.
+ * Metalheart: studio work of about 1998 to 2004. The sample is the site of an invented form laboratory, one
+ * milled shell with a machined rib cage behind it (MetalheartDecor, ./Decor.tsx). One steel blue, oxblood for
+ * the heart and the open volume only. Tiny type is decoration; the primary button is bright steel, unlike panels.
  */
 .root,
 .site {
@@ -15,11 +15,11 @@
   --border: #6f7f99;
   --border-w: 1px;
   --radius: 0px;
-  --font: Verdana, Geneva, "DejaVu Sans", sans-serif;
-  --font-display: "Bank Gothic", "Eurostile Extended", "Copperplate Gothic Bold", Verdana, sans-serif;
-  --font-mono: Verdana, Geneva, sans-serif;
-  --display-weight: 700;
-  --display-tracking: 0.08em;
+  --font: Tahoma, Verdana, Geneva, "DejaVu Sans", sans-serif;
+  --font-display: "Bank Gothic", "Eurostile Extended", Bahnschrift, "DIN Alternate", Verdana, sans-serif;
+  --font-mono: Tahoma, Verdana, Geneva, sans-serif;
+  --display-weight: 600;
+  --display-tracking: 0.06em;
   --btn2-fg: #e3e9f2;
   --btn2-border: #93a1b8;
   --field-bg: #111a2a;
@@ -29,99 +29,266 @@
 }
 
 .root {
-  --steel: linear-gradient(180deg, #f1f5fa, #a9b6c9 46%, #7d8ca5 52%, #c3cddc);
-  grid-template-rows: minmax(27rem, auto) auto;
-  background:
-    linear-gradient(rgb(147 161 184 / 0.13) 1px, transparent 1px) 0 0 / 100% 48px,
-    linear-gradient(90deg, rgb(147 161 184 / 0.13) 1px, transparent 1px) 0 0 / 48px 100%,
-    radial-gradient(90% 80% at 72% 30%, #46587a, #2b3850 45%, #1a2436);
+  --u: calc(100cqi / 782);
+  padding: 0 0 1.5rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem 0;
+  background: repeating-linear-gradient(rgb(255 255 255 / 0.012) 0 1px, transparent 1px 3px), linear-gradient(#24324a, #1a2538 70%, #162032);
 }
 
-.root [data-part="hero"] {
-  grid-row: 1;
-  align-self: center;
-  max-width: 31rem;
-  padding: 1.75rem 2rem 1.75rem 1.5rem;
-  background: #1a2436;
-  border-left: 6px solid #c9d3e0;
-  clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+.root [data-part="hero"],
+.root [data-part="grid"] {
+  display: contents;
+}
+
+/* The template's parts become loose pieces of the shell; .decor's modules sit between them through order. */
+.root > * > *,
+.root [data-part="grid"] > * {
+  grid-column: 1 / -1;
+}
+
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  order: 1;
+  margin-inline: 2.5rem;
+}
+
+.root [data-part="eyebrow"] {
+  color: #c9d3e0;
+  font: 600 0.8125rem/1.2 var(--font-display);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
 }
 
 .root [data-part="title"] {
+  max-width: 34rem;
+  font-size: clamp(1.625rem, 4.4cqi, 2.125rem);
+  line-height: 1.12;
   text-transform: uppercase;
-  font-size: clamp(1.375rem, 3.4cqi, 2.125rem);
-  line-height: 1.2;
 }
 
-.root [data-part="eyebrow"],
-.root [data-part="card-title"],
-.root [data-part="label"] {
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+.root [data-part="lead"] {
+  max-width: 36rem;
+}
+
+.root [data-part="actions"] {
+  margin-block: 0.25rem 1rem;
 }
 
 .root [data-part="button"] {
-  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  --cut: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
   border: 0;
-  background: var(--steel);
+  background: linear-gradient(180deg, #f1f5fa, #b9c4d4 46%, #93a1b8 52%, #c9d3e0);
+  clip-path: var(--cut);
+  font: 600 1rem/1.2 var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.root [data-part="button"]:hover {
+  background: linear-gradient(180deg, #ffffff, #d3dce8 46%, #b9c4d4 52%, #e3e9f2);
 }
 
 .root [data-part="button"][data-variant="secondary"] {
-  clip-path: none;
-  background: #25314a;
   border: 2px solid #93a1b8;
-}
-
-.root [data-part="grid"] {
-  grid-row: 2;
-}
-
-/* Machined panel: a steel edge one pixel wide that follows the cut corners, and a seam under the title. */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  --cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
-  position: relative;
-  isolation: isolate;
-  padding: 1.375rem 1.5rem 1.625rem;
-  border: 0;
-  background: var(--steel);
-  clip-path: var(--cut);
-}
-
-.root [data-part="card"]::before,
-.root [data-part="specimen"]::before,
-.root [data-part="field"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 2px;
-  background: linear-gradient(transparent 3.25rem, #111a2a 0 calc(3.25rem + 1px), #6f7f99 0 calc(3.25rem + 2px), transparent 0), #25314a;
-  clip-path: var(--cut);
-}
-
-.root [data-part="specimen"]::before {
   background: #25314a;
+  clip-path: none;
+}
+
+.root [data-part="button"][data-variant="secondary"]:hover {
+  background: #34435f;
+}
+
+/* The cut corners would swallow an outline, so the primary button drops them while focused. */
+.root [data-part="button"]:focus-visible {
+  clip-path: none;
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  position: relative;
+  z-index: 1;
+  order: 4;
+  margin: 0 0.75rem;
+  padding: 3.5rem 2.25rem 2.25rem;
+  border: 0 solid transparent;
+  border-image: url("/sample-img/metalheart-slab.webp") 60 40 40 40 fill / 54px 36px 36px / 0 stretch;
+  background: none;
+}
+
+.root [data-part="card"] {
+  order: 6;
+}
+
+.root [data-part="field"] {
+  order: 7;
 }
 
 .root [data-part="card-title"],
 .root [data-part="label"] {
-  margin-bottom: 0.625rem;
-  font: 700 1rem/1.5 var(--font-display);
+  color: #e3e9f2;
+  font: 600 0.9375rem/1.25rem var(--font-display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.root :is([data-part="card-body"], [data-part="scale"], [data-part="helper"]) {
+.root :is([data-part="card"], [data-part="field"]) > :first-child {
+  position: absolute;
+  top: 0.75rem;
+  left: 2.25rem;
+}
+
+.root [data-part="card-body"] {
   font-size: 1rem;
 }
 
-@container (max-width: 54rem) {
+.root [data-part="glyphs"] {
+  letter-spacing: 0.02em;
+}
+
+.root [data-part="scale"] strong {
+  font: 600 0.9375rem/1.3 var(--font-display);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.root [data-part="helper"] {
+  font-size: 0.875rem;
+}
+
+@container (min-width: 35.01rem) and (max-width: 70.99rem) {
+  .root [data-part="grid"] > * {
+    grid-column: auto;
+  }
+  .root [data-part="card"],
+  .root [data-part="specimen"] {
+    margin-left: 0.375rem;
+  }
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
+  }
+  .root [data-part="glyphs"] {
+    margin-block: 0.75rem 1rem;
+    font-size: min(5.25rem, 10cqi);
+    white-space: nowrap;
+  }
+}
+
+@container (max-width: 35rem) {
   .root {
-    grid-template-rows: 17rem auto auto;
+    --u: calc(100cqi / 343);
   }
-  .root [data-part="hero"] {
-    grid-row: 2;
+  .root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+    margin-inline: 1.25rem;
   }
-  .root [data-part="grid"] {
-    grid-row: 3;
+  .root [data-part="actions"] {
+    gap: 0.5rem;
+  }
+  .root [data-part="button"] {
+    flex: 1 1 auto;
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
+    letter-spacing: 0;
+  }
+  .root [data-part="specimen"] {
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    align-items: center;
+  }
+  .root [data-part="glyphs"] {
+    font-size: 2.5rem;
+  }
+  .root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+    margin: 0 0.5rem;
+    padding: 3.125rem 1.5rem 1.75rem;
+    border-image-width: 48px 28px 28px;
+  }
+  .root :is([data-part="card"], [data-part="field"]) > :first-child {
+    left: 1.875rem;
+  }
+}
+
+@container (min-width: 71rem) {
+  .root {
+    --u: calc(100cqi / 1200);
+    display: block;
+    height: calc(1180 * var(--u));
+    padding: 0;
+  }
+  .root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"], [data-part="card"], [data-part="specimen"], [data-part="field"]) {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    max-width: none;
+    margin: 0;
+  }
+  .root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+    padding: 0;
+    border-image-source: none;
+  }
+  .root :is([data-part="card"], [data-part="field"]) > :first-child {
+    position: static;
+  }
+  .root [data-part="eyebrow"] {
+    --x: 72;
+    --y: 502;
+    --w: 480;
+    --h: 18;
+  }
+  .root [data-part="title"] {
+    --x: 72;
+    --y: 522;
+    --w: 536;
+    --h: 86;
+    font-size: calc(37 * var(--u));
+    line-height: 1.12;
+  }
+  .root [data-part="lead"] {
+    --x: 72;
+    --y: 614;
+    --w: 520;
+    --h: 76;
+    font-size: 1rem;
+  }
+  .root [data-part="actions"] {
+    --x: 646;
+    --y: 640;
+    --w: 440;
+    --h: 46;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .root [data-part="card"] {
+    --x: 948;
+    --y: 754;
+    --w: 212;
+    --h: 160;
+  }
+  .root [data-part="specimen"] {
+    --x: 738;
+    --y: 764;
+    --w: 156;
+    --h: 130;
+    gap: 0.25rem;
+  }
+  .root [data-part="glyphs"] {
+    font-size: 2.75rem;
+  }
+  .root [data-part="scale"] strong {
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+  }
+  .root [data-part="field"] {
+    --x: 942;
+    --y: 970;
+    --w: 220;
+    --h: 124;
+    gap: 0.375rem;
+  }
+  .root [data-part="card-body"] {
+    font-size: 0.9375rem;
+    line-height: 1.45;
   }
 }

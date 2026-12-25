@@ -6,16 +6,25 @@
 <style>
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* Ray-traced still made for StyleDex by scripts/art/silicon.mjs */
-  body { position: relative; background: url("img/silicon-scene.webp") 60% 100% / 1130px auto; }
+  /* Renders made for StyleDex by scripts/art/silicon-dreams.py; the console parts are the sample's own. */
+  body { position: relative; background: url("../../public/sample-img/silicon-dreams-marble.webp") -20px -40px; }
   body > * { position: absolute; }
-  h1 { left: 36px; top: 26px; color: #fff; font: italic 900 92px/0.98 "Arial Black", Arial, sans-serif; letter-spacing: -0.03em; text-shadow: 2px 2px 0 #ff8a75, 4px 4px 0 #e8452c, 6px 6px 0 #e8452c, 8px 8px 0 #c9341e, 10px 10px 0 #a82713, 13px 13px 0 #7d1a0b; }
-  .n { left: 36px; bottom: 30px; display: flex; gap: 16px; }
-  .n b { padding: 12px 28px; border: 8px outset #e6ebf2; background: linear-gradient(#e9edf3, #aab4c2); color: #0b0b12; font: 700 28px/1.2 Arial, sans-serif; }
+  .screen { left: 12px; top: 10px; width: 824px; height: 545px; border: 40px solid; border-image: url("../../public/sample-img/silicon-dreams-frame.webp") 40; }
+  .room { left: 52px; top: 50px; width: 744px; height: 465px; background: url("img/silicon-dreams-room.webp") 0 0 / 100% 100%; }
+  .serpent { left: 616px; top: 257px; width: 349px; height: 332px; background: url("img/silicon-dreams-serpent.webp") 0 0 / 100% 100%; }
+  .shadow { transform: translate(10px, 12px); filter: brightness(0); opacity: 0.5; clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%, 0 80%, 52% 80%); }
+  .keys { left: 12px; top: 556px; width: 824px; height: 60px; border: 12px solid; border-image: url("../../public/sample-img/silicon-dreams-plate.webp") 12 fill; }
+  .wing { left: 848px; top: 10px; width: 130px; height: 590px; border: 12px solid; border-image: url("../../public/sample-img/silicon-dreams-plate.webp") 12; background: url("../../public/sample-img/silicon-dreams-brushed.webp") padding-box; }
+  .disc { left: 862px; top: 26px; width: 200px; height: 200px; background: url("../../public/sample-img/silicon-dreams-disc.webp") 0 0 / 100% 100%; }
 </style>
 </head>
 <body>
-  <h1>silicon<br>dreams</h1>
-  <div class="n"><b>enter</b><b>worlds</b><b>exit</b></div>
+  <div class="wing"></div>
+  <div class="disc"></div>
+  <div class="keys"></div>
+  <div class="screen"></div>
+  <div class="room"></div>
+  <div class="serpent shadow"></div>
+  <div class="serpent"></div>
 </body>
 </html>

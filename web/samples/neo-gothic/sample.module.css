@@ -1,8 +1,7 @@
 /*
- * Neo-gothic: near-black, bone and old gold, one blood red. A blackletter word with an illuminated initial,
- * and an old engraving inside a pointed arch (NeoGothicDecor, ./Decor.tsx). Blackletter stops there: titles,
- * text and labels use an old-style serif. Thin double gold frames. No crosses or heraldry that could be read
- * as an emblem of any group.
+ * Neo-gothic: the shop of an incense maker as an opening of a book of hours. Near-black, bone, one red, a little gold.
+ * Decor.tsx draws the masthead, the niche with the censer, the arcade of the eight hours and the calendar leaf;
+ * this file places the template's parts among them. Black letter is for titles only.
  */
 .root,
 .site {
@@ -16,8 +15,8 @@
   --border: #b8924a;
   --border-w: 1px;
   --radius: 0px;
-  --font: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
+  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", Georgia, serif;
   --font-mono: "Palatino Linotype", Palatino, Georgia, serif;
   --display-weight: 400;
   --display-tracking: 0;
@@ -30,80 +29,230 @@
 }
 
 .root {
-  grid-template-columns: minmax(0, 23rem) minmax(0, 1fr);
-  column-gap: clamp(1.5rem, 5cqi, 4rem);
+  --red: #ec5a50;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 0 1rem;
+  padding: 0 2rem 2.25rem;
+  font-size: 1rem;
+  line-height: 1.42;
 }
 
-.root [data-part="hero"] {
-  grid-column: 2;
-  grid-row: 2;
+/* Hero: the right-hand column beside the niche. */
+.root.root [data-part="hero"] {
+  z-index: 3;
+  grid-column: 18 / -1;
+  grid-row: 3;
   align-self: start;
+  gap: 0;
+  margin-top: 0.75rem;
 }
 
 .root [data-part="eyebrow"] {
-  color: #d9b36a;
+  color: var(--red);
   font-size: 1rem;
   font-style: italic;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(1.75rem, 4.4cqi, 2.75rem);
-  line-height: 1.12;
+  margin: 0.15rem 0 0.75rem;
+  font-size: 2.125rem;
+  line-height: 1.04;
+  text-wrap: balance;
 }
 
 .root [data-part="lead"] {
-  font-size: 1.125rem;
+  color: var(--fg);
 }
 
+.root [data-part="actions"] {
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+
+.root.root [data-part="button"] {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  font-weight: 400;
+}
+
+.root.root [data-part="button"][data-variant="primary"] {
+  background: #b3322b;
+  border-color: #b3322b;
+  color: #fff6e2;
+  box-shadow:
+    inset 0 0 0 3px #b3322b,
+    inset 0 0 0 4px #e8dfc8;
+}
+
+.root.root [data-part="button"][data-variant="secondary"] {
+  padding-inline: 0.25rem;
+  border-color: transparent;
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 0.3em;
+}
+
+.root.root [data-part="button"][data-variant="primary"]:hover {
+  background: #c93c34;
+}
+
+.root.root [data-part="button"][data-variant="secondary"]:hover {
+  color: #fff6e2;
+  text-decoration-thickness: 2px;
+}
+
+/* The three modules leave their row and settle beside the calendar leaf. */
 .root [data-part="grid"] {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  gap: 1.75rem;
-  margin: 0.75rem 7px 7px;
+  display: contents;
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  outline: 1px solid #b8924a;
-  outline-offset: 6px;
+  z-index: 1;
+  padding: 0;
+  background: none;
+  border: 0;
 }
 
-.root [data-part="card-title"],
-.root [data-part="label"] {
-  color: #d9b36a;
-  font-size: 1.25rem;
-  font-weight: 400;
+.root [data-part="card"] {
+  position: relative;
+  grid-column: 11 / 18;
+  grid-row: 5;
+  gap: 0.25rem;
+  margin-top: 1.6rem;
+}
+
+.root [data-part="card-title"] {
+  font-size: 1.5rem;
+  line-height: 1.15;
 }
 
 .root [data-part="card-body"] {
-  font-size: 1.0625rem;
-}
-
-/* A red versal opens the text. */
-.root [data-part="card-body"]::first-letter {
-  float: left;
-  padding: 0.04em 0.12em 0 0;
-  color: #ec5a50;
-  font-size: 3.1em;
-  line-height: 0.82;
-}
-
-.root [data-part="scale"],
-.root [data-part="helper"],
-.root [data-part="mono"] {
   font-size: 1rem;
 }
 
-@container (max-width: 46rem) {
+.root [data-part="card-body"]::before {
+  content: "¶ ";
+  color: var(--red);
+}
+
+.root [data-part="field"] {
+  position: relative;
+  grid-column: 11 / 18;
+  grid-row: 7;
+  gap: 0.25rem;
+  align-content: end;
+  margin-top: 1.25rem;
+}
+
+.root [data-part="label"] {
+  color: var(--fg);
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.root [data-part="input"] {
+  border-width: 0 0 1px;
+  border-color: #e8dfc8;
+  padding-inline: 0;
+  background: transparent;
+  font-size: 1.125rem;
+}
+
+.root [data-part="helper"] {
+  font-size: 0.9375rem;
+}
+
+.root [data-part="specimen"] {
+  position: relative;
+  grid-column: 18 / 23;
+  grid-row: 5 / span 3;
+  align-self: end;
+  gap: 0.5rem;
+}
+
+/* The specimen shows the shop's own black letter: the outlined glyphs replace the system serif. */
+.root [data-part="glyphs"] {
+  width: 11rem;
+  aspect-ratio: 274 / 96;
+  background: url("/sample-img/neo-gothic-glyphs.svg") 0 0 / contain no-repeat;
+  color: transparent;
+  font-size: 0;
+}
+
+.root [data-part="scale"] {
+  gap: 0.125rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.root [data-part="scale"] strong {
+  font-weight: 400;
+  font-size: 1.125rem;
+}
+
+.root [data-part="mono"] {
+  color: var(--red);
+  font-size: 1rem;
+}
+
+@container (max-width: 62rem) {
+  .root {
+    padding-inline: 1.5rem;
+  }
+  .root.root [data-part="hero"] {
+    grid-column: 14 / -1;
+    margin-top: 0.75rem;
+  }
+  .root [data-part="card"],
+  .root [data-part="field"] {
+    grid-column: 14 / -1;
+  }
+  .root [data-part="card"] {
+    grid-row: 6;
+  }
+  .root [data-part="field"] {
+    grid-row: 8;
+  }
+  .root [data-part="specimen"] {
+    grid-column: 14 / 22;
+    grid-row: 4;
+  }
+}
+
+@container (max-width: 40rem) {
   .root {
     grid-template-columns: minmax(0, 1fr);
+    padding: 0 1rem 1.5rem;
   }
-  .root [data-part="hero"] {
-    grid-column: 1;
-    grid-row: 3;
+  .root.root [data-part="hero"],
+  .root [data-part="card"],
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
   }
-  .root [data-part="grid"] {
+  .root.root [data-part="hero"] {
     grid-row: 4;
+    margin-top: 1rem;
+  }
+  .root [data-part="card"] {
+    grid-row: 8;
+  }
+  .root [data-part="field"] {
+    grid-row: 10;
+    margin-top: 1.75rem;
+  }
+  /* The specimen stands in the angle of the oak spray. */
+  .root [data-part="specimen"] {
+    grid-column: 1 / -1;
+    grid-row: 11;
+    justify-self: start;
+    width: 12.5rem;
+    margin: 0;
+  }
+  .root [data-part="glyphs"] {
+    width: 7.5rem;
   }
 }

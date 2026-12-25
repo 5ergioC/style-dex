@@ -1,19 +1,18 @@
 /*
- * PC-98: a scene from a visual novel. Near-black navy, magenta and cyan, tone made from visible checker
- * patterns instead of gradients, a pixel city, an anime portrait and a double-framed dialogue box that holds
- * the hero (data: traits, palette, css hints). Art and pixel lettering come from Pc98Decor (./Decor.tsx).
- * Reading text stays in a clean monospace, on solid navy.
+ * PC-98: one screen of an adventure game for a Japanese home computer. Sixteen colours, tone made of visible
+ * pixel patterns, a large event picture, and bevelled windows that hold the commands, the message, the bag and
+ * the owner's card (data: traits, palette, css hints). The art and the game's windows come from ./Decor.tsx.
  */
 .root,
 .site {
-  --bg: #0a0a1f;
-  --fg: #f4f4ff;
+  --bg: #111122;
+  --fg: #ffffff;
   --muted: #c3c8ee;
-  --surface: #0a0a1f;
-  --surface-fg: #f4f4ff;
-  --accent: #ff2e63;
-  --accent-fg: #0a0a1f;
-  --border: #3fe0d0;
+  --surface: #111122;
+  --surface-fg: #ffffff;
+  --accent: #ff3366;
+  --accent-fg: #111122;
+  --border: #44ddcc;
   --border-w: 2px;
   --radius: 0px;
   --font: "Cascadia Mono", Consolas, Menlo, "MS Gothic", monospace;
@@ -21,71 +20,101 @@
   --font-mono: "Cascadia Mono", Consolas, Menlo, monospace;
   --display-weight: 700;
   --display-tracking: 0;
-  --btn2-bg: #0a0a1f;
-  --btn2-fg: #3fe0d0;
-  --btn2-border: #3fe0d0;
-  --field-bg: #171c4a;
-  --field-border: #3f6ad0;
-  --focus: #ffe08a;
+  --btn2-bg: #111122;
+  --btn2-fg: #44ddcc;
+  --btn2-border: #44ddcc;
+  --field-bg: #222255;
+  --field-border: #4466cc;
+  --focus: #ffdd88;
   color-scheme: dark;
 }
 
 .root {
-  --city: 3;
-  /* 50% checker of two palette colours, two pixels to a square. */
-  --checker: repeating-conic-gradient(#1f3a8a 0 25%, #0a0a1f 0 50%) 0 0 / 4px 4px;
-  grid-template-columns: 292px minmax(0, 1fr);
-  grid-template-rows: 9.5rem auto auto;
-  gap: 1.5rem 1.25rem;
-  background: var(--checker);
+  --px: 2;
+  /* Japanese system faces first: they carry the bitmap letters these machines are remembered for. */
+  --font: "MS Gothic", "Osaka-Mono", "Cascadia Mono", Consolas, Menlo, monospace;
+  --font-display: var(--font);
+  --font-mono: var(--font);
+  padding: 8px;
+  border: 24px solid;
+  border-image: url("/sample-img/pc-98-frame-2x.png") 24 / 24px round;
+  grid-template:
+    "status status status" auto
+    "picture picture side" auto
+    "message message type" auto
+    "bag note card" auto
+    "keys keys keys" auto / 416px minmax(0, 1fr) 248px;
+  gap: 8px;
+  background: repeating-conic-gradient(#222255 0 25%, #111122 0 50%) 0 0 / 4px 4px;
+  background-clip: padding-box;
 }
 
-/* The dialogue box: cyan frame, navy gap, magenta frame, as the name tag and portrait repeat. */
+/* Message window. The name plate from Decor covers its first line. */
 .root [data-part="hero"] {
-  grid-column: 2;
-  grid-row: 2;
-  align-self: end;
+  grid-area: message;
+  align-content: start;
   max-width: none;
   gap: 0.625rem;
-  padding: 1.25rem 1.5rem 1.5rem;
-  background: #0a0a1f;
-  border: 2px solid #3fe0d0;
-  outline: 2px solid #0a0a1f;
-  box-shadow: 0 0 0 4px #ff2e63;
+  padding: 3.25rem 1.25rem 1rem;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-steel.png") 10 / 10px;
+  background: #222255;
+  background-clip: padding-box;
 }
 
+/* Model badge on the lower edge of the window. */
 .root [data-part="eyebrow"] {
-  color: #3fe0d0;
+  position: absolute;
+  right: 1rem;
+  bottom: -10px;
+  padding: 0 0.5rem;
+  background: #111122;
+  color: #44ddcc;
+  font-size: 1rem;
+  line-height: 20px;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(1.375rem, 3cqi, 1.875rem);
-  line-height: 1.25;
+  max-width: 35rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.35;
 }
 
-/* "More text" marker in the corner of the box. */
-.root [data-part="hero"]::after {
-  content: "";
-  position: absolute;
-  right: 1rem;
-  bottom: 1rem;
-  width: 14px;
-  height: 8px;
-  background: #ffe08a;
-  clip-path: polygon(0 0, 100% 0, 100% 2px, 12px 2px, 12px 4px, 10px 4px, 10px 6px, 8px 6px, 8px 100%, 6px 100%, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px);
+.root [data-part="lead"] {
+  max-width: 35rem;
+  color: #ffdd88;
 }
 
+.root [data-part="actions"] {
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* The two answers the game offers. */
 .root [data-part="button"] {
+  padding: 0.5rem 1.25rem 0.5rem 0.875rem;
+  background: #ff3366;
+  border: 2px solid;
+  border-color: #ffccaa #882255 #882255 #ffccaa;
+  outline: 2px solid #111122;
+  color: #111122;
   font-weight: 700;
 }
 
 .root [data-part="button"]::before {
   content: "" / "";
   width: 8px;
-  height: 12px;
+  height: 14px;
   margin-right: 0.625rem;
   background: currentColor;
-  clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 5px, 100% 5px, 100% 7px, 6px 7px, 6px 8px, 4px 8px, 4px 10px, 2px 10px, 2px 100%, 0 100%);
+  clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 6px, 100% 6px, 100% 8px, 6px 8px, 6px 10px, 4px 10px, 4px 12px, 2px 12px, 2px 100%, 0 100%);
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  background: #111122;
+  border-color: #88aaee #223388 #223388 #88aaee;
+  color: #ffffff;
 }
 
 .root [data-part="button"][data-variant="secondary"]::before {
@@ -96,59 +125,186 @@
   opacity: 1;
 }
 
+.root [data-part="button"]:hover {
+  background: #ffdd88;
+}
+
+.root [data-part="button"][data-variant="secondary"]:hover {
+  background: #223388;
+}
+
+/* "Press to go on" mark. */
+.root [data-part="hero"]::after {
+  content: "";
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1.5rem;
+  width: 20px;
+  height: 12px;
+  background: #ffdd88;
+  clip-path: polygon(0 0, 100% 0, 100% 2px, 18px 2px, 18px 4px, 16px 4px, 16px 6px, 14px 6px, 14px 8px, 12px 8px, 12px 100%, 8px 100%, 8px 8px, 6px 8px, 6px 6px, 4px 6px, 4px 4px, 2px 4px, 2px 2px, 0 2px);
+}
+
 .root [data-part="grid"] {
-  grid-column: 1 / -1;
-  grid-row: 3;
+  display: contents;
 }
 
-/* Windows with a dithered bar, magenta over navy. */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  padding-top: calc(1.25rem + 14px);
-  border-color: #3f6ad0;
-  outline: 2px solid #0a0a1f;
-  background: linear-gradient(#0a0a1f, #0a0a1f) 0 14px no-repeat, repeating-conic-gradient(var(--bar, #ff2e63) 0 25%, #54184f 0 50%) 0 0 / 4px 4px;
+/* The open item's note, joined to the bag on its left. */
+.root [data-part="card"] {
+  grid-area: note;
+  z-index: 1;
+  margin-left: -18px;
+  padding: 0.75rem 1rem;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-brass.png") 10 / 10px;
+  background: #222255;
+  background-clip: padding-box;
 }
 
+.root [data-part="card-title"] {
+  padding-bottom: 0.375rem;
+  border-bottom: 2px dotted #4466cc;
+  color: #ffdd88;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.root [data-part="card-body"] {
+  font-size: 1rem;
+}
+
+/* Terminal of the radio room. */
 .root [data-part="specimen"] {
-  --bar: #3fe0d0;
-}
-
-.root [data-part="card-title"],
-.root [data-part="label"] {
-  color: #ffe08a;
+  grid-area: type;
+  z-index: 1;
+  align-content: center;
+  padding: 0.75rem 1rem;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-steel.png") 10 / 10px;
+  background: repeating-linear-gradient(#111122 0 2px, #0d1a2a 2px 4px);
+  background-clip: padding-box;
+  color: #44ddcc;
 }
 
 .root [data-part="glyphs"] {
-  color: #3fe0d0;
+  color: #44ddcc;
+  font-size: 3.5rem;
+  font-weight: 400;
+  text-shadow: 2px 2px #116677;
+}
+
+.root [data-part="scale"] {
+  font-size: 0.875rem;
+}
+
+.root [data-part="scale"] strong {
+  color: #ffffff;
+  font-weight: 400;
+}
+
+.root [data-part="mono"] {
+  font-size: 0.875rem;
+}
+
+/* The owner's registration card that came in the box: the only paper on the screen. */
+.root [data-part="field"] {
+  --focus: #223388;
+  grid-area: card;
+  z-index: 1;
+  align-content: end;
+  padding: 0.75rem;
+  background:
+    linear-gradient(#ff3366, #ff3366) 0 0 / 100% 6px no-repeat,
+    #ffdd88;
+  border: 2px solid #111122;
+  color: #111122;
+}
+
+.root [data-part="label"] {
+  color: #111122;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.root [data-part="input"] {
+  padding: 0.5rem;
+  background: #ffffff;
+  border: 2px solid;
+  border-color: #995533 #ffffff #ffffff #995533;
+  outline: 2px solid #995533;
+  color: #111122;
+}
+
+.root [data-part="input"]::placeholder {
+  color: #223388;
+}
+
+.root [data-part="helper"] {
+  color: #441144;
+  font-size: 0.875rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="hero"]::after {
-    animation: blink 1.2s steps(1) infinite;
+    animation: wait 1.2s steps(1) infinite;
   }
 }
 
-@keyframes blink {
+@keyframes wait {
   50% {
     opacity: 0;
   }
 }
 
+@container (max-width: 60rem) {
+  .root {
+    grid-template:
+      "status status" auto
+      "picture picture" auto
+      "message message" auto
+      "side side" auto
+      "bag note" auto
+      "type card" auto
+      "keys keys" auto / 416px minmax(0, 1fr);
+  }
+  .root :is([data-part="title"], [data-part="lead"]) {
+    max-width: none;
+  }
+}
+
 @container (max-width: 46rem) {
   .root {
-    --city: 2;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(4.5rem, auto) auto auto auto;
-    gap: 1rem;
+    padding: 4px;
+    border-width: 12px;
+    border-image: url("/sample-img/pc-98-frame-1x.png") 12 / 12px round;
+    grid-template:
+      "status" auto
+      "logo" auto
+      "picture" auto
+      "message" auto
+      "menu" auto
+      "bag" auto
+      "note" auto
+      "chart" auto
+      "type" auto
+      "card" auto
+      "keys" auto / minmax(0, 1fr);
+    gap: 6px;
   }
   .root [data-part="hero"] {
-    grid-column: 1;
-    grid-row: 3;
-    padding: 1rem 1rem 2rem;
+    padding: 4.5rem 0.625rem 2rem;
   }
-  .root [data-part="grid"] {
-    grid-row: 4;
+  .root [data-part="hero"]::after {
+    bottom: 0.75rem;
+  }
+  .root [data-part="title"] {
+    font-size: 1.25rem;
+  }
+  .root [data-part="button"] {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .root [data-part="card"] {
+    margin: -16px 0 0;
   }
 }

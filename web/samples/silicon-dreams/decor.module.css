@@ -1,29 +1,676 @@
-/* Silicon dreams decor. Doubled class beats the template's ".root > *" rule. */
-.world.world {
+/*
+ * The console around the viewport. Every metal part is a render used as a border-image, so it keeps its bevel at
+ * any size. .console has no box of its own: its parts are grid items of the sample's root, placed by name in
+ * sample.module.css.
+ */
+.console.console {
+  display: contents;
+}
+
+.console p {
+  margin: 0;
+}
+
+.console .page {
+  margin: 0 1.1rem 0.7rem;
+}
+
+/* Name plate */
+.top {
+  grid-area: top;
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0 1.5rem;
+  min-height: 3.25rem;
+  padding: 0 1rem 0 7rem;
+  border: 12px solid;
+  border-image: url("/sample-img/silicon-dreams-plate.webp") 12;
+  background: url("/sample-img/silicon-dreams-brushed.webp") #b8c0cf padding-box;
+  color: #12122a;
+  line-height: 1.2;
+}
+
+.mark {
   position: absolute;
-  z-index: 0;
+  top: -1.15rem;
+  left: 0;
+  width: 6rem;
+  aspect-ratio: 1;
+  background: url("/sample-img/silicon-dreams-mark.webp") center / contain no-repeat;
+  filter: drop-shadow(5px 6px 0 #0007);
+}
+
+.studio {
+  font: 700 1.125rem/1.2 "Arial Black", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.reel {
+  font-size: 0.875rem;
+}
+
+.lamps {
+  display: flex;
+  gap: 1.1rem;
+  margin: 0 0 0 auto;
+  padding: 0;
+  list-style: none;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+}
+
+.lamps li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.lamps li::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid #12122a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 8%, #38e05a 30%, #0a6a22);
+  box-shadow: 0 1px 0 1px #fffb;
+}
+
+.lamps li:nth-child(2)::before {
+  background: radial-gradient(circle at 35% 30%, #fff 8%, #ffcf1f 30%, #a35a00);
+}
+
+.lamps li:nth-child(3)::before {
+  background: radial-gradient(circle at 35% 30%, #fff8 8%, #6d1a18 30%, #300606);
+}
+
+/* Viewport */
+.view {
+  --edge: 40px;
+  grid-area: view;
+  position: relative;
+  z-index: 2;
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 1.6;
+  box-sizing: content-box;
+  border: var(--edge) solid;
+  border-image: url("/sample-img/silicon-dreams-frame.webp") 40;
+  background: #000;
+}
+
+.room,
+.wires {
+  position: absolute;
   inset: 0;
+  background: url("/sample-img/silicon-dreams-landing.webp") 50% / cover;
+}
+
+.room[data-room="2"] {
+  background-image: url("/sample-img/silicon-dreams-corridor.webp");
+}
+
+.room[data-room="3"] {
+  background-image: url("/sample-img/silicon-dreams-lagoon.webp");
+}
+
+.room[data-room="4"] {
+  background-image: url("/sample-img/silicon-dreams-game.webp");
+}
+
+.wires {
+  --row: 0;
+  display: none;
+  background: #000 url("/sample-img/silicon-dreams-wires.webp") 0 calc(var(--row) * 100% / 3) / 100% 400%;
+  image-rendering: pixelated;
+}
+
+.serpent::before,
+.serpent::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/sample-img/silicon-dreams-serpent.webp") 0 0 / 100% 100%;
+}
+
+/* Its shadow, only where it falls on the console. */
+.serpent::before {
+  transform: translate(9px, 11px);
+  filter: brightness(0);
+  opacity: 0.45;
+  clip-path: polygon(52% 0, 100% 0, 100% 100%, 0 100%, 0 80%, 52% 80%);
+}
+
+/* The serpent's picture lies over its own image in room 1 and goes on over the frame. */
+.serpent {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: calc(var(--edge) + (100% - 2 * var(--edge) - var(--status)) * 223 / 500);
+  left: calc(var(--edge) + (100% - 2 * var(--edge)) * 607 / 800);
+  width: calc((100% - 2 * var(--edge)) * 375 / 800);
+  aspect-ratio: 375 / 357;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  height: var(--status);
+  box-sizing: border-box;
+  padding: 0 clamp(0.25rem, 1cqi, 0.75rem);
+  border: 14px solid;
+  border-image: url("/sample-img/silicon-dreams-panel.webp") 14;
+  background: #07140d padding-box;
+  color: #7dffae;
+  font: 700 0.9375rem/1.3 "Courier New", monospace;
+}
+
+.status b {
+  color: #ffcf1f;
+}
+
+/* Only the chosen room is on show. */
+.console [data-room] {
+  display: none;
+}
+
+.console:has(input[value="1"]:checked) [data-room="1"],
+.console:has(input[value="2"]:checked) [data-room="2"],
+.console:has(input[value="3"]:checked) [data-room="3"],
+.console:has(input[value="4"]:checked) [data-room="4"] {
+  display: block;
+}
+
+.console:has(input[value="2"]:checked) .wires {
+  --row: 1;
+}
+
+.console:has(input[value="3"]:checked) .wires {
+  --row: 2;
+}
+
+.console:has(input[value="4"]:checked) .wires {
+  --row: 3;
+}
+
+.console:has(.wire input:checked) .wires {
+  display: block;
+}
+
+.console:has(.wire input:checked) .room {
+  visibility: hidden;
+}
+
+.console:has(.wire input:checked) .serpent,
+.console:not(:has(input[value="1"]:checked)) .serpent {
+  display: none;
+}
+
+/* Drive */
+.drive {
+  grid-area: drive;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto auto auto auto minmax(4rem, 1fr);
+  gap: 0.6rem;
+  padding: 0.25rem 0.4rem;
+  border: 12px solid;
+  border-image: url("/sample-img/silicon-dreams-plate.webp") 12;
+  background: url("/sample-img/silicon-dreams-brushed.webp") #b8c0cf padding-box;
+  color: #12122a;
+}
+
+.engraved {
+  grid-column: 1 / -1;
+  font: 700 0.75rem/1.2 Arial, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 0 #fff;
+}
+
+.disc {
+  grid-column: 1 / -1;
+  position: relative;
+  width: min(100%, 15rem);
+  margin-inline: auto;
+  aspect-ratio: 1;
+  background: url("/sample-img/silicon-dreams-disc.webp") center / contain no-repeat;
+}
+
+.disc svg {
+  position: absolute;
+  inset: 8.4%;
+  width: 83.2%;
+  height: 83.2%;
+}
+
+/* The light on the disc stays still while the print turns under it. */
+.disc i {
+  position: absolute;
+  inset: 8.4%;
+  border-radius: 50%;
+  background: conic-gradient(from 47deg, #fff0 0 -8%, #fff8 0, #fff0 9% 41%, #fff6 50%, #fff0 59% 91%, #fff8);
+  -webkit-mask: radial-gradient(circle, transparent 17%, #000 17.5%);
+  mask: radial-gradient(circle, transparent 17%, #000 17.5%);
+}
+
+.keys {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: #0b0b12;
+}
+
+.keys label {
+  --key: 0;
+  display: block;
+  height: 3.25rem;
+  background: url("/sample-img/silicon-dreams-keys.webp") calc(var(--key) * 100% / 3) 0 / 400% 100%;
+  cursor: pointer;
+}
+
+.keys label:active {
+  filter: brightness(0.8);
+}
+
+.next label {
+  --key: 3;
+}
+
+.keys .play:has(:checked) {
+  --key: 2;
+}
+
+.keys .play {
+  --key: 1;
+}
+
+.play input,
+.wire input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.play input:focus-visible,
+.wire input:focus-visible,
+.plate input:focus-visible {
+  outline: 3px solid #0b0b12;
+  box-shadow: 0 0 0 6px #ffd21f;
+}
+
+.wire {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* A rocker switch */
+.wire input {
+  width: 3.25rem;
+  height: 1.6rem;
+  border: 3px solid;
+  border-color: #6b7488 #eef2f8 #eef2f8 #6b7488;
+  background: linear-gradient(90deg, #3a4158 0 50%, #14142a 50%);
+}
+
+.wire input:checked {
+  background: linear-gradient(90deg, #14142a 0 50%, #38e05a 50%);
+}
+
+.grille {
+  background: radial-gradient(circle at 50% 42%, #0b0b12 34%, #f3f6fb 38% 48%, transparent 52%) 0 0 / 11px 11px round;
+}
+
+.volume {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+}
+
+.volume i {
+  width: 4rem;
+  aspect-ratio: 1;
+  background: url("/sample-img/silicon-dreams-knob.webp") center / contain;
+}
+
+/* Rooms */
+.plates {
+  grid-area: rooms;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.plates legend {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  background: #3c0a78;
 }
 
-.scene {
+.plate {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0.35rem 0.5rem 0.35rem 0.1rem;
+  border: 14px solid;
+  border-image: url("/sample-img/silicon-dreams-panel.webp") 14;
+  background: #0b0b12 padding-box;
+  color: #fff;
+  cursor: pointer;
+}
+
+.plate:nth-of-type(2),
+.plate:nth-of-type(3) {
+  top: 0.75rem;
+}
+
+.plate input {
+  appearance: none;
   position: absolute;
-  inset: 0;
-  background: url("/sample-img/silicon-scene.webp") 50% 100% / cover no-repeat;
+  inset: -12px;
+  margin: 0;
+  cursor: pointer;
 }
 
-@container (max-width: 44rem) {
-  .world.world {
-    position: relative;
-    grid-row: 2;
-    margin-inline: calc(-1 * clamp(1rem, 4cqi, 2.5rem));
-    background: none;
-    -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
-    mask-image: linear-gradient(transparent, #000 25%, #000 80%, transparent);
+.plate i {
+  flex: none;
+  width: 5.5rem;
+  aspect-ratio: 1;
+  background: url("/sample-img/silicon-dreams-icons.webp") 0 0 / 400% 100%;
+}
+
+.plate:nth-of-type(2) i {
+  background-position-x: calc(100% / 3);
+}
+
+.plate:nth-of-type(3) i {
+  background-position-x: calc(200% / 3);
+}
+
+.plate:nth-of-type(4) i {
+  background-position-x: 100%;
+}
+
+.plate:has(:checked) {
+  background-color: #1f2fb8;
+}
+
+.plate:hover:not(:has(:checked)) {
+  background-color: #2b1a5e;
+}
+
+.plateText {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.plateText strong {
+  font: italic 900 1.0625rem/1.15 "Arial Black", Arial, sans-serif;
+}
+
+.number {
+  color: #ffd21f;
+  font-size: 0.875rem;
+}
+
+.traced {
+  color: #d5dcf0;
+  font-size: 0.875rem;
+}
+
+/* Model monitor */
+.monitor {
+  grid-area: model;
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 0.4rem;
+  border: 12px solid;
+  border-image: url("/sample-img/silicon-dreams-plate.webp") 12;
+  background: url("/sample-img/silicon-dreams-brushed.webp") #b8c0cf padding-box;
+  color: #12122a;
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+.tube {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  border: 14px solid;
+  border-image: url("/sample-img/silicon-dreams-panel.webp") 14;
+  background: #000;
+}
+
+.tube i {
+  width: 140px;
+  height: 128px;
+  background: url("/sample-img/silicon-dreams-turn.webp") 0 -6px / 3360px 140px;
+  image-rendering: pixelated;
+}
+
+.tube b {
+  position: absolute;
+  left: 0.3rem;
+  bottom: 0.2rem;
+  color: #5dff9b;
+  font: 700 0.6875rem/1 "Courier New", monospace;
+}
+
+/* Lines of the registration card, printed over the template's field. */
+.address {
+  grid-area: field;
+  z-index: 2;
+  display: grid;
+  align-self: start;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem 0 1.1rem;
+  background: #dfe9d8;
+  color: #1a1526;
+  font: 0.8125rem/1.55 "Courier New", monospace;
+  pointer-events: none;
+}
+
+.address span {
+  border-bottom: 1px solid #1a152699;
+}
+
+.address span:nth-of-type(2) {
+  grid-row: 2;
+}
+
+.address i {
+  grid-area: 1 / 2 / 4 / 3;
+  width: 4.1rem;
+  height: 4.9rem;
+  border: 6px dotted #fffdf4;
+  outline: 5px solid #fffdf4;
+  outline-offset: -8px;
+  background: url("/sample-img/silicon-dreams-icons.webp") 66.7% 50% / auto 118% #14927a;
+}
+
+.page {
+  grid-area: card;
+  z-index: 2;
+  align-self: end;
+  justify-self: end;
+  background: #f8f3e6;
+  color: #4a4252;
+  font: italic 0.8125rem/1 Georgia, serif;
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  color: #e6defc;
+  font-size: 0.875rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .disc svg {
+    animation: spin 9s linear infinite;
   }
-  .scene {
-    background-position: 60% 62%;
-    background-size: auto 23rem;
+  .tube i {
+    animation: turn 4.8s steps(24) infinite;
+  }
+  .console:has(.play input:not(:checked)) :is(.disc svg, .tube i) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes turn {
+  to {
+    background-position-x: -3360px;
+  }
+}
+
+/* Tablet: the frame gives up some width so that the serpent can still leave it. */
+@container (max-width: 60rem) {
+  .view {
+    margin-right: 3.75rem;
+  }
+  .plates {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .plate.plate {
+    top: 0;
+  }
+}
+
+/* Half a window, as on the compare page. */
+@container (max-width: 44rem) {
+  .lamps,
+  .tracedIn {
+    display: none;
+  }
+}
+
+@container (max-width: 34rem) {
+  .top {
+    min-height: 2.75rem;
+    flex-wrap: wrap;
+    padding: 0 0 0 5rem;
+  }
+  .mark {
+    top: -0.9rem;
+    left: -0.4rem;
+    width: 5rem;
+  }
+  .studio {
+    font-size: 0.9375rem;
+    letter-spacing: 0.02em;
+  }
+  .view {
+    --edge: 20px;
+    margin: 0 -0.35rem;
+  }
+  .screen {
+    aspect-ratio: 640 / 680;
+  }
+  .room[data-room="1"] {
+    background-image: url("/sample-img/silicon-dreams-landing-tall.webp");
+  }
+  .room[data-room="2"] {
+    background-position-x: 36%;
+  }
+  .room[data-room="3"] {
+    background-position-x: 40%;
+  }
+  .room[data-room="4"] {
+    background-position-x: 38%;
+  }
+  .wires {
+    inset: auto 0;
+    top: 50%;
+    aspect-ratio: 1.6;
+    translate: 0 -50%;
+  }
+  .serpent {
+    display: none;
+  }
+  .status {
+    height: auto;
+    min-height: 5.4rem;
+    align-items: flex-start;
+    padding: 0.2rem;
+    font-size: 0.875rem;
+  }
+  .plates {
+    gap: 0.4rem;
+    margin-inline: -0.35rem;
+  }
+  .plate {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    padding: 0 0.1rem 0.3rem;
+    text-align: center;
+  }
+  .plate i {
+    width: 4.25rem;
+  }
+  .plateText {
+    justify-items: center;
+  }
+  .plateText strong {
+    font-size: 0.9375rem;
+  }
+  .drive {
+    grid-template-columns: 9.5rem 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0.5rem 0.75rem;
+  }
+  .disc {
+    grid-area: 2 / 1 / 5 / 2;
+  }
+  .keys,
+  .wire {
+    grid-column: 2;
+  }
+  .keys label {
+    height: 2.75rem;
+    background-size: 400% 100%;
+  }
+  .volume,
+  .monitor {
+    display: none;
   }
 }

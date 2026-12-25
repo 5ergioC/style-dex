@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <title>punk-zine emblem</title>
 <style>
+  /* Pieces printed by scripts/art/punk-zine.mjs (sources and licences are listed there). */
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 960px; height: 600px; overflow: hidden; }
-  /* "Male Musician" by Matt Moloney, StockSnap, CC0, photocopied by scripts/art/photocopy.mjs */
-  body { position: relative; background: #f1ede2 url("img/toner-dirt.png") 0 0 / 420px; }
+  body { position: relative; background: #111111 url("../../public/sample-img/punk-zine-toner.webp") 0 0 / 640px; }
   body > * { position: absolute; }
-  .w { left: 34px; top: 36px; display: flex; gap: 6px; font-size: 180px; }
-  .w span { display: grid; place-items: center; min-width: 0.8em; padding: 0.06em 0.1em; }
-  .w span:nth-child(even) { margin-top: 22px; }
-  .ph { left: 520px; top: 268px; width: 410px; height: 318px; background: url("img/zine-musician.png") 40% 16% / cover; transform: rotate(3deg); clip-path: polygon(0 1%, 30% 0, 63% 1.6%, 100% 0, 98.6% 34%, 100% 66%, 99% 100%, 58% 98.6%, 27% 100%, 1% 98.8%, 1.8% 52%); }
-  .t { left: 478px; top: 290px; width: 150px; height: 42px; background: rgb(214 208 190 / 0.92); transform: rotate(-28deg); }
-  .x { left: 776px; top: 278px; width: 140px; }
-  .s { padding: 6px 18px; font: 700 37px/1.25 "Courier New", monospace; }
+  .page { left: 690px; top: -20px; width: 300px; height: 640px; background: #fbf9f2 url("../../public/sample-img/punk-zine-dust.webp") 0 0 / 640px; }
+  .fold { left: 690px; top: 0; width: 110px; height: 600px; background: url("../../public/sample-img/punk-zine-fold.webp") 0 0 / 110px 100%; }
+  .singer { left: -52px; top: 2px; width: 668px; }
+  .mast { left: 346px; top: 14px; width: 606px; }
+  .bubble { left: 440px; top: 200px; width: 380px; height: 224px; }
+  .bubble::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, #fbf9f2 99%, transparent) 70% 10% / 93% 80% no-repeat; }
+  .bubble::after { content: ""; position: absolute; inset: 0; background: #fbf9f2; clip-path: polygon(2% 97%, 11% 60%, 34% 76%); }
+  .bubble i { position: absolute; z-index: 1; inset: 0; background: url("../../public/sample-img/punk-zine-notes-en.webp") 0 0 / 611px auto no-repeat; }
 </style>
 </head>
 <body>
-  <div class="w"><span style="font:400 1em/1 Impact, 'Arial Black', sans-serif;background:#111111;color:#fbf9f2;rotate:-5deg;clip-path:polygon(4% 0, 100% 5%, 95% 100%, 0 94%)">N</span><span style="font:700 1.05em/1 'Times New Roman', Times, serif;background:#fbf9f2;color:#111111;rotate:4deg;clip-path:polygon(0 6%, 92% 0, 100% 92%, 7% 100%)">O</span><span style="font:900 0.86em/1 'Arial Black', Arial, sans-serif;background:#a3231d;color:#ffffff;rotate:-2deg;clip-path:polygon(6% 3%, 97% 0, 100% 97%, 0 100%)">I</span><span style="font:italic 700 1em/1 Georgia, serif;background:#111111;color:#fbf9f2;rotate:6deg;clip-path:polygon(0 0, 100% 8%, 94% 96%, 5% 100%)">S</span><span style="font:700 1.1em/1 'Courier New', monospace;background:#fbf9f2;color:#a3231d;rotate:-4deg;clip-path:polygon(3% 5%, 100% 0, 97% 100%, 0 95%)">E</span></div>
-  <i class="ph"></i><i class="t"></i>
-  <svg class="x" viewBox="0 0 200 200" fill="none" stroke="#a3231d" stroke-width="15" stroke-linecap="round"><path d="M34 42C82 88 118 124 170 168M166 34C124 80 82 122 30 172"/></svg>
-  <p class="s" style="left:44px;top:352px;background:#111;color:#fbf9f2;transform:rotate(-2deg)">cut it. copy it.</p>
-  <p class="s" style="left:86px;top:428px;background:#a3231d;color:#fff;transform:rotate(1.5deg)">pass it on.</p>
+  <i class="page"></i><i class="fold"></i>
+  <img class="singer" src="../../public/sample-img/punk-zine-singer.webp" alt="">
+  <img class="mast" src="../../public/sample-img/punk-zine-mast.webp" alt="">
+  <div class="bubble"><i></i></div>
 </body>
 </html>

@@ -1,55 +1,60 @@
 /*
- * Terminal UI: one monospaced face at one size, a flat black ground, numbered lines, a prompt with a block
- * cursor and square panes. Everything sits on a character grid: lines are 24px (--row) and widths are in ch,
- * so the gutter numbers of TerminalDecor (./Decor.tsx) line up with the text. Hierarchy comes from weight,
- * brightness and symbols, not size. Green marks only the prompt, the cursor and focus. No CRT layer: the
+ * Terminal UI: a full-screen text program on an exact character grid. One monospaced face at one size; every
+ * box is a whole number of characters wide and of --row tall, so borders, bars and words line up in columns.
+ * Hierarchy comes from weight, brightness and inverse video, not size. Colours keep one meaning each, taken
+ * from sea charts: buff is land and whatever has focus, blue is water, magenta is a warning. No CRT layer: the
  * entry calls it optional.
  */
 .root,
 .site {
-  --bg: #000000;
-  --fg: #ffffff;
-  --muted: #a6a6a6;
-  --surface: #000000;
-  --surface-fg: #ffffff;
-  --accent: #ffffff;
-  --accent-fg: #000000;
-  --border: #6e6e6e;
+  --bg: #111213;
+  --fg: #eceae3;
+  --muted: #a3a29b;
+  --surface: #111213;
+  --surface-fg: #eceae3;
+  --accent: #ecd08f;
+  --accent-fg: #111213;
+  --border: #66686a;
   --border-w: 1px;
   --radius: 0px;
-  --font: ui-monospace, "JetBrains Mono", Menlo, "Cascadia Mono", Consolas, monospace;
+  --font: ui-monospace, "Cascadia Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --font-display: var(--font);
   --font-mono: var(--font);
   --display-weight: 700;
   --display-tracking: 0;
-  --btn2-fg: #ffffff;
-  --btn2-border: #6e6e6e;
-  --field-bg: #000000;
-  --field-border: #6e6e6e;
-  --focus: #33ff66;
+  --btn2-fg: var(--fg);
+  --btn2-border: #8a8c8d;
+  --field-bg: #111213;
+  --field-border: #8a8c8d;
+  --focus: #ecd08f;
   color-scheme: dark;
 }
 
 .root {
-  --row: 1.5rem;
-  --gutter: 5ch;
-  grid-template-columns: minmax(0, 1fr) 42ch;
-  grid-template-rows: auto auto auto auto;
+  --row: 1.25rem;
+  --water: #6faae0;
+  --water-later: #31577c;
+  --alert: #f286b2;
+  grid-template-columns: 38ch 58ch minmax(0, 1fr);
+  grid-template-areas:
+    "bar bar bar"
+    "left chart chart"
+    "left tide detail"
+    "spec radio card"
+    "field field field"
+    "foot foot foot";
   align-content: start;
-  gap: var(--row) 0;
-  padding: 0 0 0 var(--gutter);
-  font-size: 1rem;
+  gap: 0;
+  padding: 0;
+  font-size: 0.9375rem;
+  /* The same advance in every fallback font: a cell is 0.6em, 9px by 20px here. */
+  font-size-adjust: ch-width 0.6;
   line-height: var(--row);
   font-variant-ligatures: none;
 }
 
-.root [data-part="hero"] {
-  grid-column: 1;
-  grid-row: 2;
-  align-content: start;
-  gap: var(--row);
-  max-width: 60ch;
-  padding-right: 3ch;
+.root [data-part="grid"] {
+  display: contents;
 }
 
 .root [data-part="eyebrow"],
@@ -61,97 +66,112 @@
 .root [data-part="mono"],
 .root [data-part="scale"],
 .root [data-part="glyphs"] {
-  font-size: 1rem;
+  font-size: inherit;
   line-height: var(--row);
 }
 
-.root [data-part="eyebrow"]::before {
-  content: "~ $ " / "";
-  color: #33ff66;
+/* The hero is a dialog box over the chart. */
+.root [data-part="hero"] {
+  z-index: 3;
+  grid-area: chart;
+  place-self: end;
+  gap: 0;
+  width: 42ch;
+  margin: 0 2ch var(--row) 0;
+  padding: var(--row) 3ch;
+  background: var(--accent);
+  color: #111213;
+  box-shadow: 2ch var(--row) 0 #000000;
 }
 
-.root [data-part="title"]::before {
-  content: "# " / "";
-  color: var(--muted);
+.root [data-part="hero"]::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--row) / 2) 1ch;
+  border: 1px solid #111213;
+  pointer-events: none;
 }
 
-.root [data-part="title"]::after {
-  content: "" / "";
-  display: inline-block;
-  width: 1ch;
-  height: var(--row);
-  margin-left: 1ch;
-  vertical-align: top;
-  background: #33ff66;
+.root [data-part="eyebrow"] {
+  position: relative;
+  justify-self: start;
+  margin: calc(var(--row) * -1) 0 var(--row) -1ch;
+  padding: 0 1ch;
+  background: var(--accent);
+  color: #111213;
+}
+
+.root [data-part="lead"] {
+  margin-top: var(--row);
+  color: #111213;
 }
 
 .root [data-part="actions"] {
   gap: 0 2ch;
-  margin: 0;
-  counter-reset: option;
+  margin: var(--row) 0 0;
 }
 
-/* Two rows tall, so the grid holds; the outline is a shadow and takes no space. */
 .root [data-part="button"] {
+  position: relative;
   min-height: calc(var(--row) * 2);
-  padding: 0 2ch 0 1ch;
+  padding: 0 2ch;
   border: 0;
-  box-shadow: inset 0 0 0 1px #ffffff;
+  background: #111213;
+  color: var(--accent);
   font-weight: 700;
-  counter-increment: option;
 }
 
 .root [data-part="button"][data-variant="secondary"] {
-  --btn2-shadow: inset 0 0 0 1px #6e6e6e;
-}
-
-.root [data-part="button"]::before {
-  content: "[" counter(option) "]" / "";
-  margin-right: 1ch;
-  font-weight: 400;
+  --btn2-fg: #111213;
+  --btn2-shadow: inset 0 0 0 1px #111213;
 }
 
 .root [data-part="button"]:hover {
-  background: #33ff66;
-  color: #000000;
+  --btn2-bg: #ffffff;
+  background: #ffffff;
+  color: #111213;
 }
 
-.root [data-part="grid"] {
-  grid-column: 1 / -1;
-  grid-row: 3;
-  gap: var(--row) 2ch;
-  padding-right: 2ch;
+.root [data-part="button"]:focus-visible {
+  outline: 2px solid #111213;
+  outline-offset: 2px;
 }
 
-/* Panes: a rule with the title set into it, as text interfaces draw their boxes. */
+/* Panes: a line through the middle of the outer cells with the title set into it. */
 .root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
+.root [data-part="specimen"] {
   position: relative;
+  z-index: 1;
   gap: 0;
-  padding: var(--row) 2ch;
+  /* The rows below the text hold the notice's light diagram and the printer's test strip. */
+  padding: var(--row) 2ch calc(var(--row) * 4);
   border: 0;
 }
 
+.root [data-part="card"] {
+  grid-area: card;
+}
+
+.root [data-part="specimen"] {
+  grid-area: spec;
+}
+
 .root [data-part="card"]::before,
-.root [data-part="specimen"]::before,
-.root [data-part="field"]::before {
+.root [data-part="specimen"]::before {
   content: "";
   position: absolute;
-  inset: calc(var(--row) / 2) 0;
+  inset: calc(var(--row) / 2) 0.5ch;
   border: 1px solid var(--border);
   pointer-events: none;
 }
 
-.root [data-part="card-title"],
-.root [data-part="label"],
+.root [data-part="card-title"] {
+  margin-bottom: var(--row);
+  color: var(--alert);
+}
+
 .root [data-part="glyphs"] {
-  position: relative;
-  justify-self: start;
-  margin: calc(var(--row) * -1) 0 0 -1ch;
-  padding: 0 1ch;
-  background: #000000;
-  font-weight: 700;
+  margin-bottom: var(--row);
 }
 
 .root [data-part="scale"] {
@@ -163,39 +183,103 @@
   color: var(--muted);
 }
 
-.root [data-part="input"] {
+/* The field is the program's prompt line. */
+.root [data-part="field"] {
   position: relative;
+  z-index: 1;
+  grid-area: field;
+  grid-template-columns: auto 36ch minmax(0, 1fr);
+  align-items: center;
+  gap: 0 2ch;
+  padding: calc(var(--row) / 2) 2ch;
+  border: 0;
+}
+
+.root [data-part="label"]::after {
+  content: " >" / "";
+  color: var(--accent);
+}
+
+.root [data-part="input"] {
   min-height: calc(var(--row) * 2);
   padding: 0 1ch;
   border: 0;
-  box-shadow: inset 0 -1px 0 0 #ffffff;
-  caret-color: #33ff66;
+  background: #26282a;
+  box-shadow: inset 0 -1px 0 0 #a3a29b;
+  caret-color: var(--accent);
   caret-shape: block;
 }
 
-@container (max-width: 52rem) {
-  .root {
-    --gutter: 4ch;
-    grid-template-columns: minmax(0, 1fr);
-    padding-right: 1ch;
-  }
-  .root [data-part="hero"] {
-    padding-right: 0;
-  }
-  .root [data-part="grid"] {
-    grid-row: 4;
-    padding-right: 0;
-  }
+/* A block cursor waits in the empty prompt; the real caret takes over on focus. */
+.root [data-part="input"]:placeholder-shown:not(:focus) {
+  padding-left: 2.5ch;
+  background: linear-gradient(var(--accent), var(--accent)) 1ch 50% / 1ch var(--row) no-repeat #26282a;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .root [data-part="title"]::after {
-    animation: blink 1.1s steps(1) infinite;
+  .root [data-part="input"]:placeholder-shown:not(:focus) {
+    animation: cursor 1.2s steps(1) infinite;
   }
 }
 
-@keyframes blink {
+@keyframes cursor {
   50% {
-    opacity: 0;
+    background-size: 0 0;
+  }
+}
+
+@container (max-width: 71rem) {
+  .root {
+    grid-template-columns: 38ch minmax(0, 1fr);
+    grid-template-rows: auto auto repeat(2, calc(var(--row) * 13));
+    grid-template-areas:
+      "bar bar"
+      "chart chart"
+      "left detail"
+      "left tide"
+      "left card"
+      "radio radio"
+      "spec field"
+      "foot foot";
+  }
+  .root [data-part="field"] {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+  }
+}
+
+/* A terminal 40 columns wide. */
+@container (max-width: 46rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "bar"
+      "chart"
+      "hero"
+      "ports"
+      "detail"
+      "tide"
+      "card"
+      "radio"
+      "boats"
+      "spec"
+      "field"
+      "foot";
+    font-size: 0.875rem;
+  }
+  .root [data-part="hero"] {
+    grid-area: hero;
+    width: auto;
+    margin: calc(var(--row) * -3) 1ch var(--row);
+    padding-inline: 2.5ch;
+    box-shadow: 1ch var(--row) 0 #000000;
+  }
+  .root [data-part="button"] {
+    min-height: 2.75rem;
+    padding: 0 1ch;
+  }
+  .root [data-part="input"] {
+    min-height: 2.75rem;
   }
 }

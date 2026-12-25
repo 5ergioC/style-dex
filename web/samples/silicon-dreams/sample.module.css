@@ -1,19 +1,19 @@
 /*
- * Silicon dreams: a still from an early computer film. A chessboard to the horizon, a mirror sphere, a rainbow
- * sphere, floating cubes and a sky too blue to be one (SiliconDreamsDecor, ./Decor.tsx). The title is heavy
- * extruded type in the sky; the menu is bevelled silver plates. Text never sits on the checkerboard.
+ * Silicon dreams: the main menu of an invented CD-ROM of ray-traced rooms. A marble console holds a viewport, a
+ * disc drive, plates that open the rooms, a booklet page and a registration card (SiliconDreamsDecor, ./Decor.tsx).
+ * Text sits on metal, paper or dark panels and never on the checkerboard.
  */
 .root,
 .site {
-  --bg: #1f4fd8;
+  --bg: #1b0c45;
   --fg: #ffffff;
-  --muted: #dfe6ff;
+  --muted: #dcd6f5;
   --surface: #0b0b12;
   --surface-fg: #ffffff;
   --accent: #c4ccd6;
   --accent-fg: #0b0b12;
   --border: #c4ccd6;
-  --border-w: 5px;
+  --border-w: 4px;
   --radius: 0px;
   --font: Arial, Helvetica, sans-serif;
   --font-display: "Arial Black", Arial, Helvetica, sans-serif;
@@ -32,96 +32,250 @@
 }
 
 .root {
-  --surface-muted: #dfe6ff;
-  grid-template-rows: auto auto;
-  row-gap: clamp(9rem, 17cqi, 13rem);
-  background: #0b0b12;
+  --status: 3.5rem;
+  --surface-muted: #dcd6f5;
+  --btn2-fg: #0b0b12;
+  --btn2-bg: #b4bccb;
+  grid-template:
+    "top top top" auto
+    "view view drive" auto
+    "rooms rooms rooms" auto
+    "hero hero model" auto
+    "card field type" auto
+    "foot foot foot" auto / minmax(0, 1.2fr) minmax(0, 1fr) 16.625rem;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #1b0c45 url("/sample-img/silicon-dreams-marble.webp");
 }
 
 .root [data-part="hero"] {
-  grid-row: 1;
+  grid-area: hero;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 0.5rem 2rem;
   max-width: none;
+  margin-top: 0.75rem;
+  padding: 0.5rem 1.1rem;
+  border: 14px solid;
+  border-image: url("/sample-img/silicon-dreams-panel.webp") 14;
+  background: #0b0b12 padding-box;
 }
 
 .root [data-part="eyebrow"] {
-  color: #ffffff;
-  font-weight: 700;
+  color: #ffd21f;
+  font: 700 0.875rem/1.2 var(--font);
 }
 
 .root [data-part="title"] {
-  max-width: 16ch;
-  padding: 0 0 0.35rem 0;
-  font-size: clamp(1.875rem, 6.6cqi, 4.5rem);
+  padding: 0 0 0.3rem;
+  font-size: clamp(1.75rem, 3.75cqi, 2.9rem);
+  text-wrap: balance;
   font-style: italic;
   line-height: 1;
   text-shadow:
     1px 1px 0 #ff8a75,
     2px 2px 0 #e8452c,
-    3px 3px 0 #e8452c,
-    4px 4px 0 #c9341e,
-    5px 5px 0 #a82713,
-    6px 6px 0 #7d1a0b,
-    7px 7px 0 #7d1a0b;
+    3px 3px 0 #c9341e,
+    4px 4px 0 #a82713,
+    5px 5px 0 #7d1a0b;
 }
 
 .root [data-part="lead"] {
-  max-width: 30rem;
-  padding: 0.75rem 1rem;
-  background: #0b0b12;
-  border: 5px outset #c4ccd6;
+  max-width: 32rem;
   color: #ffffff;
+  font-size: 1.0625rem;
 }
 
-/* Bevelled plates. */
+.root [data-part="actions"] {
+  grid-area: 1 / 2 / 4 / 3;
+  align-self: center;
+  flex-direction: column;
+  margin: 0;
+}
+
 .root [data-part="button"] {
-  border: 5px outset #e6ebf2;
-  background: linear-gradient(#e9edf3, #aab4c2);
-  color: #0b0b12;
+  border: 12px solid;
+  border-image: url("/sample-img/silicon-dreams-plate-red.webp") 12 fill;
+  background: #a8242f padding-box;
+  padding: 0.35rem 0.75rem;
+  color: #ffffff;
   font-weight: 700;
 }
 
+.root [data-part="button"][data-variant="secondary"] {
+  border-image: url("/sample-img/silicon-dreams-plate.webp") 12 fill;
+}
+
+.root [data-part="button"]:hover {
+  filter: brightness(1.12);
+}
+
 .root [data-part="button"]:active {
-  border-style: inset;
+  filter: brightness(0.85);
 }
 
 .root [data-part="grid"] {
-  grid-row: 2;
+  display: contents;
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  border-style: outset;
+/* Booklet page */
+.root [data-part="card"] {
+  grid-area: card;
+  position: relative;
+  padding: 1rem 1.25rem 1rem 11.5rem;
+  border: 0;
+  background: linear-gradient(90deg, #cfc6ad, #f4eedd 1.1rem, #f8f3e6);
+  padding-bottom: 2rem;
+  box-shadow: 5px 5px 0 #0008;
+  color: #1a1526;
+}
+
+.root [data-part="card"]::before {
+  content: "";
+  position: absolute;
+  inset: 1rem auto 1rem 1.25rem;
+  width: 9rem;
+  border: 1px solid #1a1526;
+  background: url("/sample-img/silicon-dreams-landing.webp") 63% 62% / 600px auto;
 }
 
 .root [data-part="card-title"] {
+  font-size: 1.125rem;
   font-style: italic;
+  line-height: 1.15;
+}
+
+.root [data-part="card-body"] {
+  line-height: 1.45;
+}
+
+/* Registration card: a postcard, with the address printed by the decor. */
+.root [data-part="field"] {
+  grid-area: field;
+  align-content: end;
+  gap: 0.35rem;
+  padding: 5.5rem 1.1rem 0.9rem;
+  border: 0;
+  background: #dfe9d8;
+  box-shadow: 5px 5px 0 #0008;
+  color: #0b0b12;
+}
+
+.root [data-part="input"] {
+  border: 3px solid;
+  border-color: #59627a #f4f7fb #f4f7fb #59627a;
+}
+
+.root [data-part="input"]:focus-visible {
+  outline-color: #0b0b12;
+  box-shadow: 0 0 0 7px #ffd21f;
+}
+
+.root [data-part="helper"] {
+  color: #1a1a30;
+  font-size: 0.875rem;
+}
+
+.root [data-part="specimen"] {
+  grid-area: type;
+  padding: 0.5rem 0.75rem;
+  border: 14px solid;
+  border-image: url("/sample-img/silicon-dreams-panel.webp") 14;
+  background: #0b0b12 padding-box;
+}
+
+/* The 256 colours of room 1, read from the picture itself. */
+.root [data-part="specimen"]::after {
+  content: "";
+  height: 3rem;
+  background: url("/sample-img/silicon-dreams-palette.webp") 0 0 / 100% 100%;
+  image-rendering: pixelated;
 }
 
 .root [data-part="glyphs"] {
+  justify-self: start;
+  padding: 0 0.1em 0.1em 0;
+  font-size: 2.75rem;
   font-style: italic;
-  padding-bottom: 0.12em;
-  background: linear-gradient(90deg, #ff6a55, #ffd21f 30%, #4be08a 55%, #5fb4ff 80%, #c08bff);
+  background: linear-gradient(#ff8a00, #ffe14a 38%, #fffbe0 52%, #e23a10 54%, #ffb000 80%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  justify-self: start;
+}
+
+@container (max-width: 60rem) {
+  .root {
+    grid-template:
+      "top top" auto
+      "view view" auto
+      "rooms rooms" auto
+      "hero hero" auto
+      "drive card" auto
+      "drive field" auto
+      "model type" auto
+      "foot foot" auto / 16.625rem minmax(0, 1fr);
+  }
+  .root [data-part="hero"] {
+    margin-top: 0;
+  }
+  .root [data-part="title"] {
+    font-size: 2.25rem;
+  }
+}
+
+@container (max-width: 44rem) {
+  .root {
+    --status: 4.5rem;
+  }
+  .root [data-part="card"] {
+    padding: 9.5rem 1.25rem 2.25rem;
+  }
+  .root [data-part="card"]::before {
+    inset: 1rem 1rem auto 1.4rem;
+    width: auto;
+    height: 7.5rem;
+    background-position: 66% 58%;
+  }
+}
+
+@container (max-width: 34rem) {
+  .root {
+    grid-template:
+      "top" auto
+      "view" auto
+      "rooms" auto
+      "hero" auto
+      "drive" auto
+      "card" auto
+      "type" auto
+      "field" auto
+      "foot" auto / minmax(0, 1fr);
+    padding: 0.85rem;
+  }
+  .root [data-part="hero"] {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: -0.35rem;
+    padding: 0.5rem;
+  }
+  .root [data-part="title"] {
+    font-size: 1.75rem;
+    line-height: 1.05;
+  }
+  .root [data-part="actions"] {
+    grid-area: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+  .root [data-part="button"] {
+    padding: 0.35rem 0;
+    font-size: 0.875rem;
+    white-space: normal;
+  }
 }
 
 @media (forced-colors: active) {
   .root [data-part="glyphs"] {
     color: CanvasText;
-  }
-}
-
-@container (max-width: 44rem) {
-  /* The scene becomes a band of its own between the title and the cards. */
-  .root {
-    grid-template-rows: auto 17rem auto;
-    row-gap: 1rem;
-    background: linear-gradient(#3c0a78, #1f4fd8 28rem, #0b0b12 44rem);
-  }
-  .root [data-part="grid"] {
-    grid-row: 3;
   }
 }
