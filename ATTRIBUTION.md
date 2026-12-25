@@ -142,18 +142,20 @@ Each style lists its sources in `sources`, and the full bibliography with access
 
 ### Alternative styles batch (2026-12-24)
 
-Third parties cited by the 11 entries added in this batch. All are linked and paraphrased; no text, image, font or code is copied from them.
+Third parties cited by the 13 entries added in this batch. All are linked and paraphrased; no text, image, font or code is copied from them.
 
 | Source | License | Cited in |
 |---|---|---|
 | Bandcamp Daily | not recorded; treated as all rights reserved | [`lain-web`](https://daily.bandcamp.com/lists/breakcore-revival-list) |
-| Consumer Aesthetics Research Institute (CARI) | not recorded; treated as all rights reserved | [`acid-graphics`](https://cari.institute/aesthetics/acidgrafix), [`metalheart`](https://cari.institute/aesthetics/metalheart) |
+| Codecademy | not recorded; treated as all rights reserved | [`scene-myspace`](https://www.codecademy.com/resources/blog/myspace-and-the-coding-legacy/) |
+| Consumer Aesthetics Research Institute (CARI) | not recorded; treated as all rights reserved | [`acid-graphics`](https://cari.institute/aesthetics/acidgrafix), [`metalheart`](https://cari.institute/aesthetics/metalheart), [`silicon-dreams`](https://cari.institute/aesthetics/silicon-dreams) |
 | cool-retro-term by Swordfish90 | GPL (the repository holds the GPL 2.0 and GPL 3.0 texts) | [`terminal-ui`](https://github.com/Swordfish90/cool-retro-term) |
 | Creative Bloq | not recorded; treated as all rights reserved | [`weirdcore`](https://www.creativebloq.com/art/digital-art/the-weirdcore-art-trend-is-the-most-unsettling-thing-to-happen-to-nostalgia) |
 | Dazed | not recorded; treated as all rights reserved | [`indie-web-revival`](https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia), [`lain-web`](https://www.dazeddigital.com/life-culture/article/57533/1/serial-experiments-lain-lainpilled-cyberpunk-memes-tiktok) |
 | Design Observer | not recorded; treated as all rights reserved | [`punk-zine`](https://designobserver.com/the-art-of-punk-and-the-punk-aesthetic/) |
 | Digital Canon | not recorded; treated as all rights reserved | [`net-art`](https://www.digitalcanon.nl/artworks/jodi-joan-heemskerk-dirk-paesmans/) |
 | Envato Elements | not recorded; treated as all rights reserved | [`punk-zine`](https://elements.envato.com/learn/fanzine-web-design-inspiration) |
+| Ernie Wright, *Amiga Juggler Animation* (copy hosted at randelshofer.ch) | not recorded; treated as all rights reserved | [`silicon-dreams`](https://www.randelshofer.ch/animations/anims/ernie_wright/mywebpages.comcast.net/erniew/juggler.html) |
 | Eye on Design (AIGA) | not recorded; treated as all rights reserved | [`acid-graphics`](https://eyeondesign.aiga.org/acid-graphics-are-the-new-psychedelia-with-a-heady-dose-of-cynicism/), [`punk-zine`](https://eyeondesign.aiga.org/too-fast-to-live-too-young-to-die-how-punk-is-still-impacting-graphic-design/) |
 | Hachette UK | not recorded; treated as all rights reserved | [`metalheart`](https://www.hachette.co.uk/titles/andreas-lindholm/metal-heart/9781856692526/) |
 | Hackaday | not recorded; treated as all rights reserved | [`pc-98`](https://hackaday.com/2023/12/26/the-strange-world-of-japans-pc-98-computer-ecosystem/) |
@@ -170,7 +172,8 @@ Third parties cited by the 11 entries added in this batch. All are linked and pa
 | Tate | not recorded; treated as all rights reserved | [`net-art`](https://www.tate.org.uk/art/art-terms/i/internet-art) |
 | The Monospace Web by Oskar Wickström | MIT | [`terminal-ui`](https://owickstrom.github.io/the-monospace-web) |
 | The Yesterweb | not recorded; treated as all rights reserved | [`indie-web-revival`](https://yesterweb.org/) |
-| VICE | not recorded; treated as all rights reserved | [`seapunk`](https://www.vice.com/en/article/seapunk-washes-up/) |
+| VICE | not recorded; treated as all rights reserved | [`scene-myspace`](https://www.vice.com/en/article/myspace-scene-kid-culture-isnt-gone-its-just-on-tiktok-now/), [`seapunk`](https://www.vice.com/en/article/seapunk-washes-up/) |
+| Vintage Computing and Gaming (Benj Edwards) | not recorded; treated as all rights reserved | [`silicon-dreams`](https://www.vintagecomputing.com/index.php/archives/773/head-tripping-3d-art-of-the-early-1990s) |
 
 ## Examples
 
