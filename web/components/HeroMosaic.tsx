@@ -25,11 +25,12 @@ export type KindDetail = { kind: string | null };
 
 const COLUMNS = 9;
 
-/** Tile i on the wall: columns, with odd columns dropped half a tile like a wall of prints. */
-function mosaicPlace(i: number): string {
+/** Tile i of `count` on the wall: columns, with odd columns dropped half a tile like a wall of prints. */
+function mosaicPlace(i: number, count: number): string {
+  const rows = Math.ceil(count / COLUMNS);
   const col = i % COLUMNS;
   const x = (col - (COLUMNS - 1) / 2) * 11.5;
-  const y = (Math.floor(i / COLUMNS) - 3.5) * 7.6 + (col % 2 ? 3.8 : 0);
+  const y = (Math.floor(i / COLUMNS) - (rows - 1) / 2) * 7.6 + (col % 2 ? 3.8 : 0);
   return `translate3d(${x}rem, ${y}rem, 0)`;
 }
 
@@ -131,7 +132,7 @@ export function HeroMosaic({
         <div className={css.stage} ref={stage}>
           {styles.map((style, i) => {
             const lifted = matches ? !matches.has(style.slug) : false;
-            const place = matches && !lifted ? clusterPlace(order.get(style.slug) ?? 0, order.size) : mosaicPlace(i);
+            const place = matches && !lifted ? clusterPlace(order.get(style.slug) ?? 0, order.size) : mosaicPlace(i, styles.length);
             return (
               <Link
                 key={style.slug}
@@ -139,7 +140,7 @@ export function HeroMosaic({
                 className={css.tile}
                 data-lifted={lifted ? "" : undefined}
                 aria-hidden={lifted || undefined}
-                // Out of the tab order: the same 67 links follow in the gallery, and tabbing through
+                // Out of the tab order: the same links follow in the gallery, and tabbing through
                 // the wall first would put the search 80+ stops away. Pointer users still click tiles.
                 tabIndex={-1}
                 style={{ "--place": place, "--i": i } as CSSProperties}
