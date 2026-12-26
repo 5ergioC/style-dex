@@ -1,0 +1,22 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { expect, type Page } from "@playwright/test";
+
+/** Every style in the catalog, and the ones that also have a full-screen demo in the build. */
+export const SLUGS = readdirSync(join(process.cwd(), "..", "data", "styles")).map((file) => file.replace(/\.json$/, ""));
+export const DEMOS = SLUGS.filter((slug) => existsSync(join(process.cwd(), "out", "en", "styles", slug, "demo", "index.html")));
+
+/** Collects uncaught errors and failed requests; call the returned function to assert there were none. */
+export function watch(page: Page): () => void {
+  const problems: string[] = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  page.on("response", (response) => {
+    if (response.status() >= 400) problems.push(`${response.status()} ${response.url()}`);
+  });
+  return () => expect(problems).toEqual([]);
+}
+
+export async function expectNoSidewaysScroll(page: Page) {
+  const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(extra, "pixels of sideways scroll").toBeLessThanOrEqual(0);
+}

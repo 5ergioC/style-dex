@@ -16,6 +16,15 @@ npx serve out      # or any static server pointed at web/out
 
 `npm run build` reads every file in `../data/styles/`, validates it with `../schema/style.schema.ts` and fails on any mismatch or unknown `related`/`derived_from` slug (`lib/styles.ts`). After `next build` it runs `scripts/flatten-segments.mjs` (see below).
 
+## Browser tests
+
+```bash
+npx playwright install firefox webkit chromium-headless-shell   # once per machine
+npm run build && npm run test:e2e
+```
+
+`e2e/` runs against `web/out` in Chromium, Firefox, WebKit, an emulated iPhone and an emulated Android phone: every style page, trying and removing every style, the demos, and the main pages. `a11y.spec.ts` (Chromium only) runs axe (WCAG 2.2 A and AA) and keyboard and announcement checks. WebKit is Safari's engine, not Safari, and none of this replaces a real phone or a person using a screen reader.
+
 ## Deploy (Vercel)
 
 - Project root directory: `web`. Framework preset: Next.js. Build command: `npm run build`. Output directory: `out`.
