@@ -11,7 +11,7 @@ You are the web chat for StyleDex. Thirteen new styles have entries in `data/sty
 1. Run `pwd` and `git branch --show-current`: folder `style-dex-web`, branch `web`. Run `git status`: it must be clean.
 2. Run `git merge main`. It uses the local `main`, which may be ahead of `origin/main`. On 2026-12-24 `web` had no commits of its own, so this should be a fast-forward. If it conflicts, stop and tell Sergio.
 3. Run `npm install` in the root and in `web/`: the branch was far behind.
-4. Read `CLAUDE.md`, `docs/decisions.md`, `web/AGENTS.md`, `web/NOTES.md`, and the Method and "What failed and was fixed" sections of `docs/review/samples-audit.md`.
+4. Read `CLAUDE.md`, `docs/decisions.md`, `web/AGENTS.md`, `web/NOTES.md`.
 5. Enable the design skills as the global rules say, and use `web-effects-reference` for shaders and effects.
 
 You own `web/`. Do not touch `data/`, `research/`, `schema/`, `briefs/`, `docs/`, `scripts/`, `third_party/` or root files; anything you need there goes under "Requests" in your report.

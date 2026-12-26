@@ -18,7 +18,7 @@ A catalog of web design styles, each with its specific name, what defines it, wh
 | `web/` | The Next.js site |
 | `brand/` | The StyleDex logo: SVGs, themable skins, favicon and PNGs |
 | `docs/decisions.md` | What was decided and why |
-| `briefs/`, `docs/review/`, `CLAUDE.md` | How it was made: the instructions given to the AI agents and the review record |
+| `briefs/`, `CLAUDE.md` | How it was made: the instructions given to the AI agents |
 
 ## Running the site
 

@@ -54,13 +54,13 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - `finish` merged into `main` through PR #1 (commit `43eacba`). This entry replaces the counts and pending items in the 2026-11-04 entry, which stays as history.
 - 67 styles, all `verified`: Sergio approved each one by name between 2026-12-18 and 2026-12-23, in English and Spanish. All 67 have a live sample and an emblem; 11 have a full-screen demo.
 - The finish chat is closed and its temporary permissions in `CLAUDE.md` are removed.
-- Sergio accepted 13 styles knowing that none of their examples is a production site. The list is in `docs/review/final-report.md`, "Verified with weak examples".
+- Sergio accepted 13 styles knowing that none of their examples is a production site. They are `mid-century-modern`, `duotone`, `constructivism`, `de-stijl`, `pop-art`, `op-art`, `pointillism`, `glitch-effect`, `view-transitions`, `shader-mesh-gradient`, `particle-effects`, `liquid-metal` and `vaporwave` (a WordPress theme demo and a catalog demo).
 - Not verified yet: Safari, Firefox, real phones, screen readers, contrast on the reworked samples, and some of the long sentences in the demos.
 - The `research`, `web` and `review` branches are behind `main`. Each chat merges `main` into its own branch before working again.
 
 ### 2026-12-25: alternative styles merged and verified
 - `research` and `web` merged into `main`: 13 underground and alternative styles (`acid-graphics`, `indie-web-revival`, `lain-web`, `metalheart`, `neo-gothic`, `net-art`, `pc-98`, `punk-zine`, `scene-myspace`, `seapunk`, `silicon-dreams`, `terminal-ui`, `weirdcore`), each with a live sample and an emblem.
-- 80 styles, all `verified`. Sergio approved the 13 as a set after looking at them (`docs/review/sergio-answers.md`, section 6).
+- 80 styles, all `verified`. Sergio approved the 13 as a set after looking at them.
 - The licenses of the images and fonts in the new samples were checked at their source records and are in `ATTRIBUTION.md`.
 - `global-village-coffeehouse` and `cyberdelia` stay in the census: they did not reach two clear real sites.
 - Known weak points: `metalheart` rests on two archives and a recreation; the second example of `seapunk`, `punk-zine` and `terminal-ui` and the third of `neo-gothic` are weak; no native speaker has read the Japanese in `pc-98` and `lain-web`.
