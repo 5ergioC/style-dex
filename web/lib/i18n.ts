@@ -18,6 +18,8 @@ export type Locale = string;
 export const LOCALES = Object.keys(CATALOG);
 export const DEFAULT_LOCALE = "en";
 export const localeLabel = (locale: Locale) => CATALOG[locale]?.label ?? locale;
+/** The same page in every language, for `alternates.languages`. `page` is the path after the locale, such as "about/". */
+export const languageLinks = (page = "") => Object.fromEntries(LOCALES.map((l) => [l, `/${l}/${page}`]));
 export const isLocale = (value: string): boolean => value in CATALOG;
 
 function merge<T>(base: T, override: DeepPartial<T> | undefined): T {

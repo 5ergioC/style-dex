@@ -35,6 +35,15 @@ test("the sitemap lists every page and robots.txt allows crawling", async ({ req
   expect(await robots.text()).toMatch(/User-Agent: \*\s+Allow: \//i);
 });
 
+test("every page points to itself in each language", async ({ request }) => {
+  for (const page of PAGES) {
+    const html = await (await request.get(page)).text();
+    const links = [...html.matchAll(/hrefLang="(\w+)" href="([^"]+)"/g)].map(([, lang, url]) => [lang, new URL(url, "http://localhost").pathname]);
+    const rest = page.replace(/^\/\w+\//, "");
+    expect(links, page).toEqual(["en", "es"].map((lang) => [lang, `/${lang}/${rest}`]));
+  }
+});
+
 test("search narrows the gallery and opens a style", async ({ page }) => {
   await page.goto("/en/");
   await expect(page.locator(".card")).toHaveCount(SLUGS.length);

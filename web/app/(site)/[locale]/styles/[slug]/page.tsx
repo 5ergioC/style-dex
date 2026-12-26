@@ -9,7 +9,7 @@ import { TryButton, TryNote } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
 import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
-import { englishOnly, format, formatDate, getMessages, langAttr, localize, LOCALES, pick, titleLang } from "@/lib/i18n";
+import { englishOnly, format, formatDate, getMessages, langAttr, languageLinks, LOCALES, localize, pick, titleLang } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     openGraph: brand.openGraph,
     twitter: brand.twitter,
     alternates: {
-      languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/styles/${slug}/`])),
+      languages: languageLinks(`styles/${slug}/`),
       types: { "text/markdown": `/styles/${slug}.md` },
     },
   };

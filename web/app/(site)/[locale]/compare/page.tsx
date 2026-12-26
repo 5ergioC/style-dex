@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Compare } from "@/components/Compare";
-import { getMessages } from "@/lib/i18n";
+import { getMessages, languageLinks } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { viewsOf } from "@/lib/view";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: getMessages(locale).compare.title };
+  return { title: getMessages(locale).compare.title, alternates: { languages: languageLinks("compare/") } };
 }
 
 export default async function ComparePage({ params }: { params: Promise<{ locale: string }> }) {
