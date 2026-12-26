@@ -30,7 +30,7 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 
 ## Stack and hosting
 - Next.js (App Router, static export), React, TypeScript, Zod for data validation, plain CSS custom properties for style themes (no Tailwind inside style samples, so styles cannot leak into each other).
-- Vercel Hobby (personal, non-commercial, open source), repo on GitHub under `5ergioC`. The repo keeps the name `style-dex` until Sergio renames it on GitHub. Public name: Stylonym; no domain of its own yet.
+- Vercel Hobby (personal, non-commercial, open source), repo on GitHub under `5ergioC`. The repo is `5ergioC/stylonym`; the local folder is still `style-dex`. Public name: Stylonym; no domain of its own yet.
 
 ## Licenses and credit
 - Code: MIT. Original content (text, data): CC BY 4.0. Entries seeded from `ui-ux-pro-max` keep their MIT notice (`provenance`). Every source is listed in `ATTRIBUTION.md` and in each entry's `sources`.
@@ -76,5 +76,5 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - Reason: styledex.games, a catalog of video game art styles, already uses the name StyleDex. Sergio chose Stylonym ("style" plus "-onym", name).
 - On that day `.com`, `.dev` and `.design` were unregistered and no product with the name was found; an old fashion blog and an Instagram account use it. Registered trademarks were not checked.
 - `research/` and `briefs/` keep the old name because they record how the project was made. The logo is the same.
-- The address becomes https://stylonym.vercel.app, set by Sergio in Vercel together with `NEXT_PUBLIC_SITE_URL`.
+- The address is https://stylonym.vercel.app, and style-dex.vercel.app redirects to it. `NEXT_PUBLIC_SITE_URL` in Vercel must hold the new address; its type is Config, because it is public.
 - For search engines: every page names its canonical address, style titles say what the page answers, and the root address carries the site name as structured data.
