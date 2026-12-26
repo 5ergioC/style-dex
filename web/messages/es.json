@@ -154,7 +154,9 @@
   "try": {
     "label": "Probando:",
     "undo": "Quitar estilo",
-    "note": "Al probarlo en el sitio solo cambian los colores, la letra y los bordes. El estilo completo está en la muestra en vivo.",
+    "note": "Al probarlo en el sitio solo cambian los colores, la letra y los bordes.",
+    "noteSample": "El estilo completo está en la muestra en vivo.",
+    "noteDemo": "Para verlo completo, con sus efectos en acción, abre la demo a pantalla completa.",
     "undoHere": "Quitar este estilo del sitio",
     "applied": "Probando {name} en todo el sitio.",
     "removed": "Estilo quitado. El sitio vuelve a su aspecto."

@@ -97,7 +97,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
   - The bar's height is `--try-h` (0 when nothing is tried). Anything sticky, fixed or a full screen tall must count it: `top: var(--try-h, 0px)`, `calc(100svh - var(--try-h, 0px))`.
   - `--page-column` is a plain column the width of the content. Put it first in a skin's `--bg-image` when the pattern would run behind text; the pattern then shows only at the edges.
   - `--surface-muted` is secondary text on `--surface`; it defaults to `--muted`.
-  - A line under the buttons of the style page says what trying changes: colours, type and borders, not layout or effects.
+  - A line under the buttons of the style page says what trying changes: colours, type and borders, not layout or effects. It points to the live sample, or links to the full-screen demo when the style has one.
   - Removing a style from the bar moves the focus to the main content, and a status message announces both changes.
 
 ## Checked in a browser (local static server on web/out)

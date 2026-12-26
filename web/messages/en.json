@@ -154,7 +154,9 @@
   "try": {
     "label": "Trying:",
     "undo": "Remove style",
-    "note": "Trying a style on the site only changes its colors, type and borders. To see the full style, look at the live sample.",
+    "note": "Trying a style on the site only changes its colors, type and borders.",
+    "noteSample": "To see the full style, look at the live sample.",
+    "noteDemo": "To see it complete, with its effects in action, open the full-screen demo.",
     "undoHere": "Remove this style from the site",
     "applied": "Trying {name} on the whole site.",
     "removed": "Style removed. The site is back to its own look."

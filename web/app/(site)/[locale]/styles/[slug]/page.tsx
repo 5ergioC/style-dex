@@ -129,7 +129,10 @@ export default async function StylePage({ params }: Params) {
             {m.style.machine}
           </Link>
         </div>
-        <TryNote slug={style.slug} text={m.try.note} />
+        <TryNote slug={style.slug}>
+          {m.try.note}{" "}
+          {hasDemo(style.slug) ? <Link href={`/${locale}/styles/${style.slug}/demo/`}>{m.try.noteDemo}</Link> : m.try.noteSample}
+        </TryNote>
         {/* The emblem the visitor clicked morphs into this block (see lib/morph.ts). The thumbnail
             sits underneath as a background so the morph has a picture before the full image loads. */}
         <div

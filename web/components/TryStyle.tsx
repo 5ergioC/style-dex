@@ -113,11 +113,11 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
 export const useTriedStyle = (): string | null => useContext(TryContext).active;
 
 /** Says what trying a style changes, because the site takes its tokens and not its layout or effects. */
-export function TryNote({ slug, text }: { slug: string; text: string }) {
+export function TryNote({ slug, children }: { slug: string; children: ReactNode }) {
   if (!siteClassFor(slug)) return null;
   return (
     <p id={NOTE_ID} className="small">
-      {text}
+      {children}
     </p>
   );
 }
