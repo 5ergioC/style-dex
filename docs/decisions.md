@@ -65,3 +65,8 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - `global-village-coffeehouse` and `cyberdelia` stay in the census: they did not reach two clear real sites.
 - Known weak points: `metalheart` rests on two archives and a recreation; the second example of `seapunk`, `punk-zine` and `terminal-ui` and the third of `neo-gothic` are weak; no native speaker has read the Japanese in `pc-98` and `lain-web`.
 - Not verified yet: Safari, Firefox, real phones and screen readers.
+
+### 2026-12-26: first version published
+- The site is live at https://style-dex.vercel.app (Vercel Hobby, root directory `web`, `NEXT_PUBLIC_SITE_URL` set). Every push to `main` publishes.
+- The 67 older samples were rebuilt so that each is the same page as its picture. Sergio approved their design; their new Spanish texts are still a draft.
+- The browser tests in `web/e2e/` run on every push (`.github/workflows/tests.yml`): Chromium, Firefox, WebKit and emulated phones. This replaces "not verified yet: Safari, Firefox" above only in part: Safari itself, real phones and a real screen reader are still untested.

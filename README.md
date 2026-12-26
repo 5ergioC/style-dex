@@ -2,7 +2,11 @@
 
 A catalog of web design styles, each with its specific name, what defines it, where it came from, real examples, and a brief you can hand to an AI agent. Browse, compare and pick a style, instead of describing it from scratch.
 
-> Status: early version. 80 styles, all verified: each one approved by name by Sergio, in English and Spanish. The site is a static Next.js app in `web/`.
+**Live site: [style-dex.vercel.app](https://style-dex.vercel.app)**, in English and Spanish.
+
+![StyleDex](brand/png/social-card.png)
+
+> Status: first version. 80 styles, each with sources, real examples and a live sample. Sergio reviewed every entry in English and Spanish; the newest Spanish texts inside the samples are still a draft. 11 also have a full-screen demo. The site is a static Next.js app in `web/`.
 
 ## What is in the repo
 
@@ -13,8 +17,26 @@ A catalog of web design styles, each with its specific name, what defines it, wh
 | `research/` | Notes, sources and the census behind the data |
 | `web/` | The Next.js site |
 | `brand/` | The StyleDex logo: SVGs, themable skins, favicon and PNGs |
-| `briefs/` | Instructions for the research and build chats |
 | `docs/decisions.md` | What was decided and why |
+| `briefs/`, `docs/review/`, `CLAUDE.md` | How it was made: the instructions given to the AI agents and the review record |
+
+## Running the site
+
+```bash
+cd web
+npm install
+npm run dev             # http://localhost:3000
+npm run build           # static site in web/out
+npm run test:e2e        # browser, phone and accessibility tests, after a build
+```
+
+The tests need their browsers once: `npx playwright install firefox webkit chromium-headless-shell`. More in [web/NOTES.md](web/NOTES.md).
+
+## Data for agents
+
+- [`/llms.txt`](https://style-dex.vercel.app/llms.txt): index of every style, one line each.
+- [`/styles.json`](https://style-dex.vercel.app/styles.json): the whole catalog.
+- `/styles/<slug>.md`: the brief of one style, for example [`/styles/pc-98.md`](https://style-dex.vercel.app/styles/pc-98.md).
 
 ## Working on the data
 
