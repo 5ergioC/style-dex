@@ -169,7 +169,7 @@
 }
 
 .root [data-part="label"] {
-  color: #00a3a3;
+  color: #009292;
   font: 700 max(2.5rem, calc(54 * var(--u))) / 1.1 "Trebuchet MS", sans-serif;
   letter-spacing: 0.3em;
   -webkit-text-stroke: 2px #000;

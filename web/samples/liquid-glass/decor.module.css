@@ -131,6 +131,12 @@
   transition: opacity 250ms;
 }
 
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .lens.lens {
+    backdrop-filter: saturate(170%) brightness(1.06);
+  }
+}
+
 .lens[data-on] {
   opacity: 1;
 }

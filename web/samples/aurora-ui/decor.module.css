@@ -91,7 +91,7 @@
 .nav > span {
   display: flex;
   gap: max(1rem, calc(26 * var(--u)));
-  color: #e4e4f4;
+  color: #f6f6ff;
 }
 
 .logos.logos {

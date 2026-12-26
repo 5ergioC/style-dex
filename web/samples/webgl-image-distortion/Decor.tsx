@@ -114,7 +114,7 @@ export function RippleDecor({ locale = "en" }: { copy: SampleCopy; locale?: stri
           ))}
         </span>
       </div>
-      <button type="button" className={css.count} aria-label={`${words.next}, ${index + 1} / ${COUNT}`} onClick={() => go(1)}>
+      <button type="button" className={css.count} aria-label={`${words.next}, 0${index + 1} / 0${COUNT}`} onClick={() => go(1)}>
         0{index + 1} / 0{COUNT}
       </button>
     </>

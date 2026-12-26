@@ -54,12 +54,11 @@ export function GlassBankDecor({ locale = "en" }: { copy: SampleCopy; locale?: s
       <button
         type="button"
         className={css.debit}
-        aria-label={open ? words.hide : words.show}
-        aria-pressed={open}
         onPointerMove={lean}
         onPointerLeave={(event) => event.currentTarget.style.removeProperty("transform")}
         onClick={() => setOpen((now) => !now)}
       >
+        <span className="visually-hidden">{open ? words.hide : words.show}</span>
         <span className={css.brand}>
           {words.card}
           <i className={css.chip} />

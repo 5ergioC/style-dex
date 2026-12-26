@@ -186,6 +186,15 @@
   }
 }
 
+/* Safari accepts an SVG filter in backdrop-filter but paints nothing, so it gets a plain blur.
+   The tint carries the contrast, so the text reads even without any backdrop effect. Only WebKit knows the prefixed name. */
+@supports (-webkit-backdrop-filter: blur(1px)) {
+  .root {
+    --glass: blur(8px) saturate(150%) brightness(0.8);
+    --glass-tint: linear-gradient(rgb(38 28 36 / 0.62), rgb(28 20 27 / 0.72) 50%, rgb(38 28 36 / 0.66));
+  }
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .root {
     --glass: none;
