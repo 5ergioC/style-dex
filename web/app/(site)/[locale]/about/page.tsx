@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { briefPath } from "@/lib/brief";
-import { format, getMessages } from "@/lib/i18n";
+import { format, getMessages, languageLinks } from "@/lib/i18n";
 import { llmsPath, REPO_LINKS, stylesJsonPath } from "@/lib/links";
 import { getStyles } from "@/lib/styles";
 
@@ -10,7 +10,7 @@ type Params = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const a = getMessages(locale).about;
-  return { title: a.title, description: a.lead };
+  return { title: a.title, description: a.lead, alternates: { languages: languageLinks("about/") } };
 }
 
 /** The style used as the example brief link in the "For agents" section. */
