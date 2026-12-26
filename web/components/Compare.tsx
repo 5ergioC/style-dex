@@ -24,7 +24,6 @@ type Labels = {
   copied: string;
   copyFailed: string;
   draft: string;
-  verified: string;
   notRecorded: string;
   notTranslated: string;
   ratingNames: Record<string, string>;
@@ -89,7 +88,7 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                       {style.name.value}
                     </Link>
                   </h2>
-                  <StatusBadge status={style.status} labels={labels} />
+                  <StatusBadge status={style.status} label={labels.draft} />
                 </div>
                 <SampleTemplate slug={style.slug} name={style.name.value} copy={sampleCopy} locale={locale} sharedWords idPrefix="compare" className="sample-frame" />
                 <div className="compare-table">

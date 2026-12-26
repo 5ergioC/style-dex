@@ -26,7 +26,6 @@ type Labels = {
   decade: string;
   any: string;
   draft: string;
-  verified: string;
   notTranslated: string;
 };
 
@@ -215,7 +214,7 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
                       {style.name.value}
                     </Link>
                   </h3>
-                  <StatusBadge status={style.status} labels={labels} />
+                  <StatusBadge status={style.status} label={labels.draft} />
                 </div>
                 <p className="card-kinds">{style.kinds.map((k) => kindLabels[k]).join(", ")}</p>
                 <Local as="p" className="card-line" field={{ ...style.summary, value: style.line }} locale={locale} note={labels.notTranslated} />

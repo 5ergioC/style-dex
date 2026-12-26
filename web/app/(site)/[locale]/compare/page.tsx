@@ -35,7 +35,6 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
           copied: m.common.copied,
           copyFailed: m.common.copyFailed,
           draft: m.common.draft,
-          verified: m.common.verified,
           notRecorded: m.common.none,
           notTranslated: m.common.notTranslated,
           ratingNames: m.common.ratings,

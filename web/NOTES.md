@@ -68,6 +68,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
   - Brutalism and Neubrutalism use pure `#000`/`#fff` because the data asks for it.
   - Bento brand accent is a generic blue focus ring; the data gives no brand.
   - System font stacks only: no web fonts are loaded, so type is approximate (for example Futura falls back to Century Gothic or Trebuchet).
+- **Entry status**: only a draft shows a badge, on cards, in Compare, on its page and in its brief. Verified is the normal case and is not shown; the About page explains the review.
 - **Footer and about page**: the footer mark is a second inline copy without `<defs>` (`brandMark({ defs: false })`), so the page has one set of pattern and filter ids. "Contribute", "Licenses" and "Markdown per style" point to sections of the about page, which links CONTRIBUTING.md, ATTRIBUTION.md, LICENSE and an example brief. The about page counts entries and verified entries from the data at build time. GitHub links assume the repository is public; README.md still calls it private.
 - **Logo skins**: while a style is tried, the header mark takes its skin: neubrutalism, claymorphism, glassmorphism, halftone, pixel-art-ui (pixel), hand-drawn-ui (sketch) and minimalism-swiss (swiss); every other style uses the default neubrutalism skin. The map lives in `lib/skins.ts`, and the build fails if it names a slug that is not in `data/styles`. The link's accessible name is localized ("StyleDex, página de inicio"); the mark itself is aria-hidden. Skin changes cross-fade over 0.35s, and skins.css drops the transition under reduced motion. The mark's pattern and filter ids are fixed (skins.css refers to them), so only one inline mark per page.
 - **Open Graph image** URLs are absolute only with `NEXT_PUBLIC_SITE_URL` set (or on Vercel, where Next falls back to the production URL); a local build shows localhost.
@@ -96,6 +97,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
   - The bar's height is `--try-h` (0 when nothing is tried). Anything sticky, fixed or a full screen tall must count it: `top: var(--try-h, 0px)`, `calc(100svh - var(--try-h, 0px))`.
   - `--page-column` is a plain column the width of the content. Put it first in a skin's `--bg-image` when the pattern would run behind text; the pattern then shows only at the edges.
   - `--surface-muted` is secondary text on `--surface`; it defaults to `--muted`.
+  - A line under the buttons of the style page says what trying changes: colours, type and borders, not layout or effects.
   - Removing a style from the bar moves the focus to the main content, and a status message announces both changes.
 
 ## Checked in a browser (local static server on web/out)

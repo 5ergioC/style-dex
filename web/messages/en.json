@@ -19,7 +19,6 @@
   },
   "common": {
     "draft": "Draft",
-    "verified": "Verified",
     "draftNote": "Draft entry: not yet reviewed. Details may be incomplete.",
     "notTranslated": "Not yet translated",
     "copy": "Copy",
@@ -155,6 +154,7 @@
   "try": {
     "label": "Trying:",
     "undo": "Remove style",
+    "note": "Trying a style on the site only changes its colors, type and borders. To see the full style, look at the live sample.",
     "undoHere": "Remove this style from the site",
     "applied": "Trying {name} on the whole site.",
     "removed": "Style removed. The site is back to its own look."

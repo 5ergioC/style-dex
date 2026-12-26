@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { brandMetadata } from "@/lib/brand";
 import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
-import { TryButton } from "@/components/TryStyle";
+import { TryButton, TryNote } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
 import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
@@ -105,7 +105,7 @@ export default async function StylePage({ params }: Params) {
           </p>
         ) : null}
         <div className="style-meta">
-          <StatusBadge status={style.status} labels={m.common} />
+          <StatusBadge status={style.status} label={m.common.draft} />
           {style.kinds.map((kind) => (
             <span key={kind} className="chip">
               {m.common.kinds[kind]}
@@ -129,6 +129,7 @@ export default async function StylePage({ params }: Params) {
             {m.style.machine}
           </Link>
         </div>
+        <TryNote slug={style.slug} text={m.try.note} />
         {/* The emblem the visitor clicked morphs into this block (see lib/morph.ts). The thumbnail
             sits underneath as a background so the morph has a picture before the full image loads. */}
         <div

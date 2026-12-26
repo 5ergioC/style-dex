@@ -36,7 +36,7 @@ export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_
     `- ${b.kinds}: ${style.kinds.map((kind) => m.common.kinds[kind]).join(", ")}`,
     aliases.length ? `- ${b.alsoCalled}: ${aliases.join(", ")}` : "",
     `- ${b.era}: ${style.origin.era}`,
-    `- ${b.status}: ${m.common[style.status]}${style.status === "draft" ? ` (${b.draftNote})` : ""}`,
+    style.status === "draft" ? `- ${b.status}: ${m.common.draft} (${b.draftNote})` : "",
     siteUrl ? `- ${b.reference}: ${siteUrl}/${locale}/styles/${style.slug}/` : "",
   ].filter(Boolean);
   const other = locale === DEFAULT_LOCALE ? style.name.es : style.name.en;

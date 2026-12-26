@@ -1,3 +1,4 @@
-export function StatusBadge({ status, labels }: { status: "draft" | "verified"; labels: { draft: string; verified: string } }) {
-  return <span className={`badge badge-${status}`}>{status === "draft" ? labels.draft : labels.verified}</span>;
+/** Marks a draft entry. A verified entry is the normal case, so it carries no badge. */
+export function StatusBadge({ status, label }: { status: "draft" | "verified"; label: string }) {
+  return status === "draft" ? <span className="badge">{label}</span> : null;
 }

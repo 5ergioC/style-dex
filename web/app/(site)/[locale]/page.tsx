@@ -24,7 +24,6 @@ export default async function GalleryPage({ params }: { params: Promise<{ locale
             ...m.gallery,
             any: m.common.any,
             draft: m.common.draft,
-            verified: m.common.verified,
             notTranslated: m.common.notTranslated,
             decade: m.common.decade,
           }}

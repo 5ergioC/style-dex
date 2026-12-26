@@ -10,6 +10,7 @@ type TryState = { active: string | null; undoLabel: string; apply: (slug: string
 const TryContext = createContext<TryState>({ active: null, undoLabel: "", apply: () => {}, undo: () => {} });
 
 const NAME_ID = "try-bar-name";
+const NOTE_ID = "try-note";
 
 const readStored = (): string | null => {
   try {
@@ -111,13 +112,23 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
 /** Slug of the style currently tried on the whole site, or null. */
 export const useTriedStyle = (): string | null => useContext(TryContext).active;
 
+/** Says what trying a style changes, because the site takes its tokens and not its layout or effects. */
+export function TryNote({ slug, text }: { slug: string; text: string }) {
+  if (!siteClassFor(slug)) return null;
+  return (
+    <p id={NOTE_ID} className="small">
+      {text}
+    </p>
+  );
+}
+
 /** Applies the style, or removes it when it is the one being tried; the label says which. */
 export function TryButton({ slug, label }: { slug: string; label: string }) {
   const { active, undoLabel, apply, undo } = useContext(TryContext);
   if (!siteClassFor(slug)) return null;
   const tried = active === slug;
   return (
-    <button type="button" className="btn btn-ghost" onClick={() => (tried ? undo() : apply(slug))}>
+    <button type="button" className="btn btn-ghost" aria-describedby={NOTE_ID} onClick={() => (tried ? undo() : apply(slug))}>
       {tried ? undoLabel : label}
     </button>
   );

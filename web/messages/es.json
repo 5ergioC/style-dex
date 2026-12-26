@@ -19,7 +19,6 @@
   },
   "common": {
     "draft": "Borrador",
-    "verified": "Verificado",
     "draftNote": "Entrada en borrador: aún sin revisar. Puede estar incompleta.",
     "notTranslated": "Aún sin traducir",
     "copy": "Copiar",
@@ -155,6 +154,7 @@
   "try": {
     "label": "Probando:",
     "undo": "Quitar estilo",
+    "note": "Al probarlo en el sitio solo cambian los colores, la letra y los bordes. El estilo completo está en la muestra en vivo.",
     "undoHere": "Quitar este estilo del sitio",
     "applied": "Probando {name} en todo el sitio.",
     "removed": "Estilo quitado. El sitio vuelve a su aspecto."
