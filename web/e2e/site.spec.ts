@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectNoSidewaysScroll, SLUGS, watch } from "./helpers";
+import { expectNoSidewaysScroll, PAGES, SLUGS, watch } from "./helpers";
 
 for (const path of ["/en/", "/es/", "/en/compare/", "/en/pick/", "/en/about/"]) {
   test(`loads cleanly: ${path}`, async ({ page }) => {
@@ -23,6 +23,16 @@ test("an unknown address shows the 404 page", async ({ page }) => {
   const response = await page.goto("/en/styles/not-a-style/");
   expect(response?.status()).toBe(404);
   await expect(page.locator("h1").first()).toBeVisible();
+});
+
+test("the sitemap lists every page and robots.txt allows crawling", async ({ request }) => {
+  const xml = await (await request.get("/sitemap.xml")).text();
+  // The origin depends on NEXT_PUBLIC_SITE_URL at build time, so only the paths are compared.
+  const listed = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(([, url]) => new URL(url, "http://localhost").pathname);
+  expect(listed.sort()).toEqual([...PAGES].sort());
+  const robots = await request.get("/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toMatch(/User-Agent: \*\s+Allow: \//i);
 });
 
 test("search narrows the gallery and opens a style", async ({ page }) => {
