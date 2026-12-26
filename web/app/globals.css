@@ -1047,7 +1047,7 @@ html:has(body[data-trying]) {
 .sections {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 2.5rem 2rem;
+  gap: 2.5rem min(2rem, 5vw);
   padding-bottom: 4rem;
   border-top: var(--border-w) solid var(--rule);
   padding-top: 2rem;
@@ -1159,6 +1159,8 @@ html:has(body[data-trying]) {
 
 .examples li {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 0.125rem;
 }
 
