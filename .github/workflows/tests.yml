@@ -2,7 +2,7 @@ name: Tests
 
 on:
   push:
-    paths-ignore: ["research/**", "briefs/**", "docs/**"]
+    branches: [main, dev]
   pull_request:
 
 permissions:
@@ -15,8 +15,6 @@ concurrency:
 
 jobs:
   build:
-    # Pushes to this repository are already covered by the push event; pull requests run only for forks.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.fork
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -35,8 +33,17 @@ jobs:
         working-directory: web
       - run: npm run typecheck
         working-directory: web
+      - name: No English left on the Spanish pages
+        run: node scripts/i18n-scan.mjs --strict
+        working-directory: web
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run validate
+      - name: Generated files are up to date (npm run attribution, npm run schema:json)
+        run: |
+          npm run attribution
+          npm run schema:json
+          git diff --exit-code
       - uses: actions/upload-artifact@v7
         with:
           name: site
@@ -79,3 +86,12 @@ jobs:
           name: report-${{ matrix.browser }}
           path: web/playwright-report
           retention-days: 7
+
+  # The one check that branch rules require, whatever jobs run above.
+  tests:
+    needs: [build, browsers]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: test "${{ needs.build.result }}" = success && test "${{ needs.browsers.result }}" = success

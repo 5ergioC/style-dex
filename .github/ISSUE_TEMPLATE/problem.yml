@@ -1,0 +1,23 @@
+name: Report a problem
+description: Something on the site is broken, wrong or hard to read
+labels: [bug]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      placeholder: https://style-dex.vercel.app/en/styles/...
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happens, and what did you expect?
+      description: For a wrong date, name or credit, please link a source.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Safari on an iPhone 15

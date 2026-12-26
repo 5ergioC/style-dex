@@ -23,7 +23,7 @@ npx playwright install firefox webkit chromium-headless-shell   # once per machi
 npm run build && npm run test:e2e
 ```
 
-`e2e/` runs against `web/out` in Chromium, Firefox, WebKit, an emulated iPhone and an emulated Android phone: every style page, trying and removing every style, the demos, and the main pages. `a11y.spec.ts` (Chromium only) runs axe (WCAG 2.2 A and AA) and keyboard and announcement checks. WebKit is Safari's engine, not Safari, and none of this replaces a real phone or a person using a screen reader. `.github/workflows/tests.yml` builds the site and runs the same suite on every push, except pushes that only touch `research/`, `briefs/` or `docs/`.
+`e2e/` runs against `web/out` in Chromium, Firefox, WebKit, an emulated iPhone and an emulated Android phone: every style page, trying and removing every style, the demos, and the main pages. `a11y.spec.ts` (Chromium only) runs axe (WCAG 2.2 A and AA) and keyboard and announcement checks. WebKit is Safari's engine, not Safari, and none of this replaces a real phone or a person using a screen reader. `.github/workflows/tests.yml` builds the site and runs the same suite on every pull request and on every push to `dev` and `main`.
 
 ## Deploy (Vercel)
 

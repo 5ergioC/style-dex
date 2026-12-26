@@ -69,4 +69,5 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 ### 2026-12-26: first version published
 - The site is live at https://style-dex.vercel.app (Vercel Hobby, root directory `web`, `NEXT_PUBLIC_SITE_URL` set). Every push to `main` publishes.
 - The 67 older samples were rebuilt so that each is the same page as its picture. Sergio approved their design; their new Spanish texts are still a draft.
-- The browser tests in `web/e2e/` run on every push (`.github/workflows/tests.yml`): Chromium, Firefox, WebKit and emulated phones. This replaces "not verified yet: Safari, Firefox" above only in part: Safari itself, real phones and a real screen reader are still untested.
+- The browser tests in `web/e2e/` run on every push and pull request (`.github/workflows/tests.yml`): Chromium, Firefox, WebKit and emulated phones. This replaces "not verified yet: Safari, Firefox" above only in part: Safari itself, real phones and a real screen reader are still untested.
+- Branches: work happens in short branches from `dev`, merged into `dev` by pull request or by Sergio. `main` is what is published and only receives `dev`, by pull request with the tests passing and with a merge commit, never squashed, so the two branches do not drift apart.

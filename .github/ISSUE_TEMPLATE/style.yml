@@ -1,0 +1,30 @@
+name: Propose a style
+description: A web design style that is missing from the catalog
+labels: [enhancement]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      description: The name people use for it, and any other names.
+    validations:
+      required: true
+  - type: textarea
+    id: traits
+    attributes:
+      label: How do you recognize it?
+      description: Colors, type, layout, texture, motion. What sets it apart from similar styles?
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Real examples
+      description: Links to at least one live site that shows it, two if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Articles or archives that use the name, if you know any.
