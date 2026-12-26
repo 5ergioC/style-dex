@@ -29,8 +29,8 @@
   display: grid;
   grid-template-rows: auto 1fr;
   gap: clamp(1rem, 2.5vh, 1.75rem);
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--try-h, 0px));
+  min-height: calc(100svh - var(--try-h, 0px));
   padding: clamp(4.5rem, 9vh, 5.5rem) clamp(1.25rem, 4vw, 3.5rem) clamp(1.25rem, 3vh, 2rem);
 }
 

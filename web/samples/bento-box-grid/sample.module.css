@@ -22,6 +22,12 @@
   --focus: #2f6fde;
 }
 
+/* Whole site: visible edges for the site's fields and buttons, which have none of the sample's shadows or tiles. */
+.site {
+  --border: #c4c4cb;
+  --border-w: 1px;
+}
+
 .root {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   grid-template-areas:

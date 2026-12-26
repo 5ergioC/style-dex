@@ -24,6 +24,12 @@
   --focus: #2a9d8f;
 }
 
+/* Whole site: visible edges for the site's fields and buttons, which have none of the sample's shadows or tiles. */
+.site {
+  --border: color-mix(in srgb, var(--fg) 35%, transparent);
+  --border-w: 1px;
+}
+
 /* The cut-out pile (photo, newsprint, tape, stamp, halftone bust, ransom glyphs) is CollageDecor in Decor.tsx. */
 
 .root [data-part="hero"] {

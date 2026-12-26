@@ -27,6 +27,11 @@
   --focus: #0000ee;
 }
 
+/* Whole site: the stripes frame the page, so long text stays on the plain lime. */
+.site {
+  --bg-image: var(--page-column), repeating-linear-gradient(135deg, #ff8fab 0 12px, #d70f0f 12px 24px);
+}
+
 /* A giant "?!" behind the hero, cropped by the sample's edges. */
 .root::before {
   content: "?!" / "";

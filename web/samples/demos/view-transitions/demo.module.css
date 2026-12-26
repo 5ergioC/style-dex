@@ -45,8 +45,8 @@
   display: grid;
   align-content: center;
   gap: clamp(1.75rem, 4vw, 3rem);
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--try-h, 0px));
+  min-height: calc(100svh - var(--try-h, 0px));
   padding: clamp(4.5rem, 10vh, 6.5rem) var(--pad) clamp(3.5rem, 8vh, 5rem);
 }
 
@@ -280,11 +280,11 @@
 
 .detailFrame {
   position: sticky;
-  top: 0;
+  top: var(--try-h, 0px);
   display: grid;
   grid-template-rows: minmax(10rem, 46%) auto;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh - var(--try-h, 0px));
+  height: calc(100svh - var(--try-h, 0px));
   max-height: 100%;
   overflow: hidden;
   background: var(--surface);

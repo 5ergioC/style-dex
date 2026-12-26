@@ -31,6 +31,11 @@
   --dur: 400ms;
 }
 
+/* Whole site: a white veil lightens the mesh, because dark text runs over all of it. */
+.site {
+  --bg-image: linear-gradient(rgb(255 255 255 / 0.68) 0 100%), radial-gradient(at 20% 30%, #f75092 0, transparent 55%), radial-gradient(at 80% 20%, #9f50d3 0, transparent 50%), radial-gradient(at 50% 90%, #241d9a 0, transparent 60%);
+}
+
 .gl {
   inset: 0;
   width: 100%;

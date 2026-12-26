@@ -12,8 +12,8 @@
 /* First screen: the board owns the viewport. Vertical swipes stay with the page (pan-y). */
 .board {
   position: relative;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh - var(--try-h, 0px));
+  height: calc(100svh - var(--try-h, 0px));
   min-height: 34rem;
   overflow: clip;
   touch-action: pan-y;

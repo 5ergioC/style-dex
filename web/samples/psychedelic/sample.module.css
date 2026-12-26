@@ -27,6 +27,14 @@
   --focus: #38e54d;
 }
 
+/* Whole site: the sample's lettering sits on cream panels; the site's text sits on the purple itself. */
+.site {
+  --fg: #f6edd9;
+  --muted: #e2cde6;
+  --border: #ff6b1a;
+  color-scheme: dark;
+}
+
 /*
  * No panel: the swirl owns the sample (Decor.tsx). Each hero line is its own small cream tag with a wobbly
  * outline, so reading stays calm while the bands show between and around them.

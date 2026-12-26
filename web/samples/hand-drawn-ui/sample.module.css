@@ -30,6 +30,11 @@
   --focus: #3b5bdb;
 }
 
+/* Whole site: a visible edge for the site's fields and buttons, which have none of the sample's drawn outlines. */
+.site {
+  --border: #1f1f1f;
+}
+
 .root [data-part="title"] {
   max-width: 64cqi;
   font-size: clamp(1.75rem, 5.5cqi, 3.25rem);

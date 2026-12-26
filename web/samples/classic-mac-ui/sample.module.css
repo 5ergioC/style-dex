@@ -33,6 +33,12 @@
   --dur: 0ms;
 }
 
+/* Whole site: the 50% desktop pattern frames the page instead of running behind the text. */
+.site {
+  --bg-image: var(--page-column), repeating-conic-gradient(#000 0 25%, #fff 0 50%);
+  background-size: auto, 4px 4px;
+}
+
 .root {
   /* Title-bar parts, drawn for StyleDex: the close box and the zoom box, each in its white gap. */
   --close-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='11' height='11'/%3E%3Crect x='2' y='2' width='9' height='9' fill='%23fff'/%3E%3C/svg%3E");

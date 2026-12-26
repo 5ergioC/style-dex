@@ -27,6 +27,12 @@
   --frame-inset: clamp(0.5rem, 2cqi, 1rem);
 }
 
+/* Whole site: fainter rays, because text runs over them; a dark page, so the browser's own controls are dark too. */
+.site {
+  --bg-image: repeating-conic-gradient(from -90deg at 50% 100%, rgb(201 161 74 / 0.14) 0 1.5deg, transparent 1.5deg 9deg), radial-gradient(circle at 50% 100%, #14342b, #0e1420 70%);
+  color-scheme: dark;
+}
+
 /* Room inside the frame for the corner ornaments. */
 .root {
   padding: clamp(1.75rem, 6cqi, 3.5rem);

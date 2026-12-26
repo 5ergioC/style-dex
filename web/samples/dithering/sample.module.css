@@ -25,8 +25,15 @@
   --focus: #ffffff;
 }
 
+/* Whole site: the pattern at its real pixel size, framing the page. */
+.site {
+  --bg-image: var(--page-column), repeating-conic-gradient(#00b4ff 0 25%, transparent 0 50%);
+  background-size: auto, 4px 4px;
+  color-scheme: dark;
+}
+
 .root {
-  /* Shown until the decor has drawn (and on "try this style on the site"). */
+  /* Shown until the decor has drawn. */
   background-size: 4px 4px;
   image-rendering: pixelated;
   /* A one-colour halo in the dark tone keeps text readable over the dithered sky. */

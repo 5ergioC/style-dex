@@ -30,6 +30,11 @@
   --focus: #ffd60a;
 }
 
+/* Whole site: a dark page, so the browser's own controls are dark too. */
+.site {
+  color-scheme: dark;
+}
+
 /* Second pair from the style's palette; the photo cross-fades in step (Decor.tsx). */
 @media (hover: hover) {
   .root:hover {

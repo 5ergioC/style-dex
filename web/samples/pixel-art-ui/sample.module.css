@@ -24,6 +24,12 @@
   --px: 4px;
 }
 
+/* Whole site: a dark page, so the browser's own controls are dark too. */
+.site {
+  color-scheme: dark;
+  --border-w: 1px;
+}
+
 .root {
   font-size: 0.875rem;
   line-height: 1.7;

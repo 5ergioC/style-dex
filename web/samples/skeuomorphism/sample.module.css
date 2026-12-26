@@ -40,6 +40,11 @@
   --dur: 350ms;
 }
 
+/* Whole site: a dark page, so the browser's own controls are dark too. */
+.site {
+  color-scheme: dark;
+}
+
 /* Hero beside the decor's control plate; cards span the full width below. */
 .root {
   grid-template-columns: minmax(0, 1fr) auto;

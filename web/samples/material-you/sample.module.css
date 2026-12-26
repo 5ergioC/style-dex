@@ -43,6 +43,12 @@
   --ease: cubic-bezier(0.2, 1.4, 0.4, 1);
 }
 
+/* Whole site: visible edges for the site's fields and buttons, which have none of the sample's shadows or tiles. */
+.site {
+  --border: color-mix(in srgb, var(--fg) 35%, transparent);
+  --border-w: 1px;
+}
+
 /* Green seed. */
 .root:has([data-seed="green"]:checked) {
   --md-primary: #386a20;

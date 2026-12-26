@@ -29,6 +29,14 @@
   --dur: 150ms;
 }
 
+/* Whole site: visible edges and a solid accent, because the site's fields and options have none of the sample's shadows. */
+.site {
+  --border: #8b94a7;
+  --accent: #2b4a6f;
+  --accent-fg: #ffffff;
+  --border-w: 1px;
+}
+
 /* Data tokens: raised 9px/16px, pressed inset 6px/10px, both from one top-left light. */
 .root {
   --raised: -9px -9px 16px rgb(255 255 255 / 0.9), 9px 9px 16px rgb(163 177 198 / 0.7);

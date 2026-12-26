@@ -153,9 +153,11 @@
     "accessed": "Consultado el {date}"
   },
   "try": {
-    "active": "Probando {name} en todo el sitio.",
-    "undo": "Deshacer",
-    "note": "El contraste puede bajar mientras se aplica un estilo."
+    "label": "Probando:",
+    "undo": "Quitar estilo",
+    "undoHere": "Quitar este estilo del sitio",
+    "applied": "Probando {name} en todo el sitio.",
+    "removed": "Estilo quitado. El sitio vuelve a su aspecto."
   },
   "compare": {
     "title": "Comparar estilos",

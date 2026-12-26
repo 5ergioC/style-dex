@@ -5,8 +5,11 @@ import { siteClassFor } from "@/samples/registry";
 
 const STORAGE_KEY = "styledex-try";
 
-type TryState = { active: string | null; apply: (slug: string) => void; undo: () => void };
-const TryContext = createContext<TryState>({ active: null, apply: () => {}, undo: () => {} });
+type Labels = { label: string; undo: string; undoHere: string; applied: string; removed: string };
+type TryState = { active: string | null; undoLabel: string; apply: (slug: string) => void; undo: () => void };
+const TryContext = createContext<TryState>({ active: null, undoLabel: "", apply: () => {}, undo: () => {} });
+
+const NAME_ID = "try-bar-name";
 
 const readStored = (): string | null => {
   try {
@@ -25,11 +28,14 @@ const writeStored = (slug: string | null) => {
   }
 };
 
-type Labels = { active: string; undo: string; note: string };
-
-/** Applies a style's tokens to <body> so the whole site takes that style. Undo restores the shell. */
+/**
+ * Applies a style's tokens to <body> so the whole site takes that style, and shows a bar at the top of every
+ * page to remove it. The bar is always in the HTML; globals.css shows it while <body> has data-trying.
+ */
 export function TryStyleProvider({ names, labels, children }: { names: Record<string, string>; labels: Labels; children: ReactNode }) {
   const [active, setActive] = useState<string | null>(null);
+  /** Spoken after the visitor applies or removes a style, not on every page load. */
+  const [spoken, setSpoken] = useState("");
 
   useEffect(() => {
     const stored = readStored();
@@ -48,38 +54,56 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
   }, [active]);
 
   // A returning visitor's tried style is applied by this inline script before the first paint (as the
-  // theme is), so the page does not flash the default look until React hydrates and the effect runs.
+  // theme is), so the page neither flashes the default look nor moves down when the bar's name arrives.
   const prePaint = useMemo(() => {
-    const classes = Object.fromEntries(Object.keys(names).flatMap((slug) => (siteClassFor(slug) ? [[slug, siteClassFor(slug)]] : [])));
-    return `try{var c=${JSON.stringify(classes).replace(/</g, "\\u003c")},s=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});if(s&&c[s]){document.body.classList.add(c[s]);document.body.dataset.trying=s}}catch(e){}`;
+    const skins = Object.fromEntries(
+      Object.entries(names).flatMap(([slug, name]) => {
+        const className = siteClassFor(slug);
+        return className ? [[slug, [className, name]]] : [];
+      }),
+    );
+    return `try{var c=${JSON.stringify(skins).replace(/</g, "\\u003c")},s=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});if(s&&c[s]){document.body.classList.add(c[s][0]);document.body.dataset.trying=s;document.getElementById(${JSON.stringify(NAME_ID)}).textContent=c[s][1]}}catch(e){}`;
   }, [names]);
 
-  const apply = useCallback((slug: string) => {
-    if (!siteClassFor(slug)) return;
-    setActive(slug);
-    writeStored(slug);
-  }, []);
+  const apply = useCallback(
+    (slug: string) => {
+      if (!siteClassFor(slug)) return;
+      setActive(slug);
+      writeStored(slug);
+      setSpoken(labels.applied.replace("{name}", names[slug] ?? slug));
+    },
+    [labels, names],
+  );
 
   const undo = useCallback(() => {
     setActive(null);
     writeStored(null);
-  }, []);
+    setSpoken(labels.removed);
+  }, [labels]);
 
-  const value = useMemo(() => ({ active, apply, undo }), [active, apply, undo]);
+  // The bar's button disappears with the bar, so keyboard focus moves on to the page content.
+  const undoFromBar = () => {
+    undo();
+    document.getElementById("main")?.focus({ preventScroll: true });
+  };
+
+  const value = useMemo(() => ({ active, undoLabel: labels.undoHere, apply, undo }), [active, labels, apply, undo]);
 
   return (
     <TryContext.Provider value={value}>
+      <div className="try-bar">
+        <p>
+          {labels.label} <strong id={NAME_ID} suppressHydrationWarning>{active ? (names[active] ?? active) : ""}</strong>
+        </p>
+        <button type="button" onClick={undoFromBar}>
+          {labels.undo}
+        </button>
+      </div>
       <script dangerouslySetInnerHTML={{ __html: prePaint }} />
+      <p className="visually-hidden" role="status">
+        {spoken}
+      </p>
       {children}
-      {active ? (
-        <div className="try-banner" role="status">
-          <span>{labels.active.replace("{name}", names[active] ?? active)}</span>
-          <button type="button" className="btn" onClick={undo}>
-            {labels.undo}
-          </button>
-          <span className="small">{labels.note}</span>
-        </div>
-      ) : null}
     </TryContext.Provider>
   );
 }
@@ -87,13 +111,14 @@ export function TryStyleProvider({ names, labels, children }: { names: Record<st
 /** Slug of the style currently tried on the whole site, or null. */
 export const useTriedStyle = (): string | null => useContext(TryContext).active;
 
+/** Applies the style, or removes it when it is the one being tried; the label says which. */
 export function TryButton({ slug, label }: { slug: string; label: string }) {
-  const { active, apply, undo } = useContext(TryContext);
+  const { active, undoLabel, apply, undo } = useContext(TryContext);
   if (!siteClassFor(slug)) return null;
-  const pressed = active === slug;
+  const tried = active === slug;
   return (
-    <button type="button" className="btn btn-ghost" aria-pressed={pressed} onClick={() => (pressed ? undo() : apply(slug))}>
-      {label}
+    <button type="button" className="btn btn-ghost" onClick={() => (tried ? undo() : apply(slug))}>
+      {tried ? undoLabel : label}
     </button>
   );
 }

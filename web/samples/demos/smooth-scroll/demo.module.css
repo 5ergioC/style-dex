@@ -29,12 +29,12 @@
 /* The rail: a sticky strip on the right edge plotting this demo's target (ring) and position (dot). */
 .railWrap {
   position: sticky;
-  top: 0;
+  top: var(--try-h, 0px);
   z-index: 5;
-  height: 100vh;
-  height: 100svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
+  height: calc(100vh - var(--try-h, 0px));
+  height: calc(100svh - var(--try-h, 0px));
+  margin-bottom: calc(var(--try-h, 0px) - 100vh);
+  margin-bottom: calc(var(--try-h, 0px) - 100svh);
   margin-left: auto;
   width: var(--rail);
   pointer-events: none;
@@ -80,8 +80,8 @@
 .hero {
   display: grid;
   align-content: center;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--try-h, 0px));
+  min-height: calc(100svh - var(--try-h, 0px));
   isolation: isolate;
 }
 

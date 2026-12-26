@@ -37,8 +37,8 @@
   isolation: isolate;
   display: grid;
   grid-template-rows: 1fr auto auto;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--try-h, 0px));
+  min-height: calc(100svh - var(--try-h, 0px));
   /* Top padding leaves room for the "back" pill over the first screen. */
   padding-top: clamp(4.5rem, 10vh, 6.5rem);
 }
@@ -294,12 +294,12 @@
 
 .assembleStage {
   position: sticky;
-  top: 0;
+  top: var(--try-h, 0px);
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 1.5rem;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh - var(--try-h, 0px));
+  height: calc(100svh - var(--try-h, 0px));
   padding: clamp(4rem, 10vh, 6rem) var(--gutter) clamp(1.5rem, 5vh, 3rem);
   overflow: clip;
 }

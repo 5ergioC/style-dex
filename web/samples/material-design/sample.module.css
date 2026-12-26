@@ -25,6 +25,12 @@
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Whole site: a visible edge for the site's fields and buttons, which have none of the sample's shadows. */
+.site {
+  --border: #bdbdbd;
+  --border-w: 1px;
+}
+
 /* Elevation scale (dp), from the 2014 spec's shadow pairs. */
 .root {
   --dp1: 0 2px 1px -1px rgb(0 0 0 / 0.2), 0 1px 1px 0 rgb(0 0 0 / 0.14), 0 1px 3px 0 rgb(0 0 0 / 0.12);

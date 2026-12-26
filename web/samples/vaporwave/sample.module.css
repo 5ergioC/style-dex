@@ -31,6 +31,12 @@
   color-scheme: light;
 }
 
+/* Whole site: visible edges for the site's fields and buttons, which have none of the sample's shadows or tiles. */
+.site {
+  --border: color-mix(in srgb, var(--fg) 35%, transparent);
+  --border-w: 1px;
+}
+
 .root {
   overflow: hidden;
 }

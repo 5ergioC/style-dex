@@ -24,6 +24,12 @@
   --focus: #b86b54;
 }
 
+/* Whole site: a visible edge for the site's fields and buttons, which have none of the sample's shadows. */
+.site {
+  --border: #c9c4b8;
+  --border-w: 1px;
+}
+
 /* Leave room for the wall of pins while it shows. */
 @container (min-width: 44rem) {
   .root [data-part="hero"] {

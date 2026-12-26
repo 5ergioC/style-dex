@@ -10,6 +10,7 @@
   --bg-image: none;
   --fg: #141414;
   --muted: #555555;
+  --surface-muted: initial;
   --surface: #f3f3f3;
   --surface-fg: var(--fg);
   --accent: #141414;

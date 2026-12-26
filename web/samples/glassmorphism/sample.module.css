@@ -29,6 +29,11 @@
   color-scheme: dark;
 }
 
+/* Whole site: a dark veil keeps white text readable over the brightest spots. */
+.site {
+  --bg-image: linear-gradient(rgb(24 8 70 / 0.35) 0 100%), radial-gradient(40% 50% at 15% 25%, #0070e0, transparent 70%), radial-gradient(35% 45% at 85% 20%, #c2107a, transparent 70%), radial-gradient(45% 50% at 70% 90%, #138a84, transparent 70%), linear-gradient(135deg, #3a1aa8, #6a00c9);
+}
+
 /*
  * Three soft orbs drift slowly behind the glass. Each one straddles a panel edge, so the same shape
  * shows sharp outside the panel and frosted inside it: the blur is visible even in a still frame.

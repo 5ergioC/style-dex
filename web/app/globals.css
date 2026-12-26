@@ -25,6 +25,8 @@
   --rule: var(--border);
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --max: 82rem;
+  /* Height of the bar shown while a style is tried (components/TryStyle.tsx); sticky and fixed parts start below it. */
+  --try-h: 0px;
   color-scheme: light;
 }
 
@@ -184,7 +186,7 @@ kbd {
 /* Home: the hero owns the first screen; the header floats above the page and slides in after it. */
 .site-header[data-overlay] {
   position: fixed;
-  inset: 0 0 auto 0;
+  inset: var(--try-h) 0 auto 0;
   z-index: 50;
   transform: translateY(-100%);
   transition: transform 260ms cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -286,7 +288,7 @@ kbd {
 }
 
 .input::placeholder {
-  color: var(--muted);
+  color: var(--surface-muted, var(--muted));
   opacity: 1;
 }
 
@@ -311,6 +313,15 @@ kbd {
   cursor: pointer;
 }
 
+/* Long labels wrap on phones instead of widening the page in a style with a wide typeface. */
+@media (max-width: 40rem) {
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .btn:active {
   transform: translateY(1px);
 }
@@ -324,11 +335,6 @@ kbd {
 
 .btn-ghost:hover {
   border-color: var(--fg);
-}
-
-.btn[aria-pressed="true"] {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
 }
 
 .label {
@@ -362,7 +368,7 @@ kbd {
 }
 
 .badge-verified {
-  color: var(--fg);
+  color: var(--surface-fg);
   background: var(--surface);
 }
 
@@ -409,7 +415,7 @@ kbd {
   position: relative;
   isolation: isolate;
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
-  min-height: max(34rem, 100svh);
+  min-height: max(34rem, calc(100svh - var(--try-h)));
   display: grid;
   align-items: center;
   overflow: hidden;
@@ -497,7 +503,7 @@ kbd {
 @media (max-width: 60rem) {
   .hero {
     align-items: end;
-    min-height: max(34rem, 100svh);
+    min-height: max(34rem, calc(100svh - var(--try-h)));
   }
   .hero::before {
     background: linear-gradient(0deg, rgb(8 9 13 / 0.95) 0%, rgb(8 9 13 / 0.8) 45%, rgb(8 9 13 / 0) 75%);
@@ -518,7 +524,7 @@ kbd {
 
 .filters {
   position: sticky;
-  top: 1rem;
+  top: calc(1rem + var(--try-h));
   display: grid;
   gap: 1.5rem;
   padding-top: 0.25rem;
@@ -528,7 +534,7 @@ kbd {
    stay reachable, and on the home page it starts below the fixed header. */
 @media (min-width: 60.0625rem) {
   .filters {
-    max-height: calc(100vh - 2rem);
+    max-height: calc(100vh - 2rem - var(--try-h));
     overflow-y: auto;
     overscroll-behavior: contain;
     /* Room for focus rings, which the scroll box would otherwise clip. */
@@ -536,8 +542,8 @@ kbd {
     margin-inline: -4px;
   }
   body:has(.site-header[data-overlay]) .filters {
-    top: 5rem;
-    max-height: calc(100vh - 6rem);
+    top: calc(5rem + var(--try-h));
+    max-height: calc(100vh - 6rem - var(--try-h));
   }
 }
 
@@ -750,15 +756,15 @@ kbd {
 .demo-first-screen {
   position: absolute;
   inset: 0 0 auto 0;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh - var(--try-h));
+  height: calc(100svh - var(--try-h));
   pointer-events: none;
 }
 
 .demo-back {
   position: fixed;
   z-index: 40;
-  top: 1rem;
+  top: calc(1rem + var(--try-h));
   left: 1rem;
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
@@ -839,7 +845,7 @@ body:has(.site-header[data-revealed]) .demo-back {
 /* Sticks to the top while you read, so the copy button is always at hand. */
 .brief-bar {
   position: sticky;
-  top: 0;
+  top: var(--try-h);
   z-index: 2;
   display: flex;
   flex-wrap: wrap;
@@ -848,6 +854,10 @@ body:has(.site-header[data-revealed]) .demo-back {
   padding: 0.75rem 1rem;
   border-bottom: var(--border-w) solid var(--rule);
   background: var(--surface);
+}
+
+.brief-bar .small {
+  color: var(--surface-muted, var(--muted));
 }
 
 .brief-actions {
@@ -870,16 +880,16 @@ body:has(.site-header[data-revealed]) .demo-back {
 
 .brief-md .md-h {
   font-weight: 700;
-  color: var(--signal);
+  color: var(--surface-signal, var(--signal));
 }
 
 .brief-md .md-li {
-  color: var(--fg);
+  color: var(--surface-fg);
 }
 
 .brief-md .md-p,
 .brief-md .md-quote {
-  color: var(--muted);
+  color: var(--surface-muted, var(--muted));
 }
 
 /* Site-wide 404 (app/global-not-found.tsx). */
@@ -904,22 +914,41 @@ body:has(.site-header[data-revealed]) .demo-back {
   font-size: 1.5rem;
 }
 
-/* Trying a style: tokens derived on :root (html) do not see the skin's overrides on <body>, so they are
-   derived again here. :where() keeps this at zero specificity, so a skin that sets them itself wins. */
+/* Trying a style: tokens derived on :root (html) do not see the skin's overrides on <body>, and values
+   the skin does not set would leak in from the site's dark theme, so they are set again here. :where()
+   keeps this at zero specificity, so a skin that sets them itself wins. */
 :where(body[data-trying]) {
+  --surface-fg: var(--fg);
+  /* Secondary text on --surface; without a skin it is --muted. */
+  --surface-muted: color-mix(in srgb, var(--surface-fg) 85%, transparent);
   --rule: var(--border);
   --radius-btn: var(--radius);
+  --focus: var(--fg);
+  /* For skins with a strong pattern: a plain column under the content, first in their --bg-image, so the
+     pattern shows only in the outer half of the gutters (and in the margins of wide screens). */
+  --page-edge: max(calc(var(--gutter) / 2), calc((100% - var(--max)) / 2));
+  --page-column: linear-gradient(90deg, transparent var(--page-edge), var(--bg) 0 calc(100% - var(--page-edge)), transparent 0);
+  color-scheme: light;
 }
 
-/* The fixed try-style banner (about 7rem with its offset) must not cover the end of the footer. */
-body:has(.try-banner) .footer-bar {
-  padding-block-end: 8rem;
-}
-
-/* Trying a style: its skin sets colours but not --signal, so a dark-OS coral could land on a light
-   skin at 2:1. The skin's own text colour always contrasts with its background. */
+/* A skin sets colours but not --signal, and the site's red may not contrast with them: its own text colours do. */
 body[data-trying] {
   --signal: var(--fg);
+  --surface-signal: var(--surface-fg);
+  --try-h: 2.75rem;
+}
+
+body[data-trying] .notice {
+  border-left-color: var(--surface-fg);
+}
+
+body[data-trying] .option-count {
+  opacity: 1;
+}
+
+/* Jumps to an anchor stop below the bar. */
+html:has(body[data-trying]) {
+  scroll-padding-top: 2.75rem;
 }
 
 /* Page changes: a crossfade. The page group must not morph its box: pages differ in height, and
@@ -1013,6 +1042,7 @@ body[data-trying] {
 
 .sample-block {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   padding-block: 1rem 2.5rem;
 }
@@ -1145,44 +1175,61 @@ body[data-trying] {
   color: var(--muted);
 }
 
-/* Try banner */
-.try-banner {
-  position: fixed;
-  left: 50%;
-  bottom: 1rem;
-  z-index: 50;
-  translate: -50% 0;
-  width: min(36rem, calc(100% - 2rem));
+/* Bar shown on every page while a style is tried. It is part of the page flow and sticks to the top, so it
+   covers nothing. Fixed neutral colours and type keep it readable, and clearly not part of the style. */
+.try-bar {
+  display: none;
+}
+
+body[data-trying] .try-bar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex: none;
+  align-items: stretch;
   justify-content: space-between;
-  gap: 0.5rem 1rem;
-  padding: 0.75rem 1rem;
-  /* Fixed neutral colors so the undo control stays readable whatever style is applied. */
+  gap: 1rem;
+  height: var(--try-h);
+  padding-left: var(--gutter);
   background: #141414;
   color: #fafaf9;
-  border: 1px solid #fafaf9;
-  font-family: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
-  font-size: 0.9375rem;
-  box-shadow: 0 8px 30px rgb(0 0 0 / 0.3);
+  border-bottom: 1px solid #6b6b68;
+  font: 0.875rem/1.2 "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  letter-spacing: 0;
+  color-scheme: dark;
+  view-transition-name: try-bar;
 }
 
-.try-banner .btn {
-  background: #fafaf9;
-  color: #141414;
-  border-color: #fafaf9;
-  box-shadow: none;
-  border-radius: 0;
+.try-bar p {
+  align-self: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.try-banner .small {
-  color: #c9c9c6;
-  flex-basis: 100%;
+.try-bar button {
+  appearance: none;
+  flex: none;
+  padding: 0 var(--gutter) 0 1rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
 }
 
-.try-banner :focus-visible {
-  outline-color: #ff7a6e;
+.try-bar button:hover {
+  background: #333331;
+}
+
+.try-bar button:focus-visible {
+  outline: 3px solid #ff7a6e;
+  outline-offset: -4px;
 }
 
 /* Compare */
@@ -1307,7 +1354,7 @@ body[data-trying] {
 
 .shortlist {
   position: sticky;
-  top: 1rem;
+  top: calc(1rem + var(--try-h));
   display: grid;
   gap: 1rem;
 }
@@ -1437,7 +1484,7 @@ body[data-trying] {
 
 .about-toc {
   position: sticky;
-  top: 1rem;
+  top: calc(1rem + var(--try-h));
 }
 
 .about-toc h2 {

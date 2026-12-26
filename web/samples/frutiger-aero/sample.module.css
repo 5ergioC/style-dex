@@ -32,6 +32,12 @@
   --focus: #0b3d2e;
 }
 
+/* Whole site: buttons are flat blue here, without the sample's light gloss, so their text is white. */
+.site {
+  --muted: #0b3d2e;
+  --accent-fg: #ffffff;
+}
+
 /* Grass hill. */
 .root::before {
   content: "";

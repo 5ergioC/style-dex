@@ -16,11 +16,11 @@
 /* The canvas sticks for the whole scene; the negative margin lets the text screens scroll over it. */
 .stage {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
-  margin-bottom: -100vh;
-  margin-bottom: -100svh;
+  top: var(--try-h, 0px);
+  height: calc(100vh - var(--try-h, 0px));
+  height: calc(100svh - var(--try-h, 0px));
+  margin-bottom: calc(var(--try-h, 0px) - 100vh);
+  margin-bottom: calc(var(--try-h, 0px) - 100svh);
   overflow: hidden;
   /* Static checkerboard until the canvas draws (and without JS). */
   background: repeating-conic-gradient(#000 0 25%, #fff 0 50%) center / 40px 40px;
@@ -35,8 +35,8 @@
 .screen {
   position: relative;
   z-index: 1;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - var(--try-h, 0px));
+  min-height: calc(100svh - var(--try-h, 0px));
   display: flex;
   align-items: center;
   padding: clamp(4.5rem, 10vh, 6rem) clamp(1.25rem, 6vw, 5rem);

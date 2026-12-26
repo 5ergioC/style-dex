@@ -31,6 +31,11 @@
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
 }
 
+/* Whole site: a white veil lightens the wallpaper, because dark text runs over all of it. */
+.site {
+  --bg-image: linear-gradient(rgb(255 255 255 / 0.5) 0 100%), radial-gradient(60% 80% at 10% 10%, #6aa6e8, transparent 70%), radial-gradient(60% 80% at 95% 95%, #7d5cc9, transparent 70%);
+}
+
 .root [data-part="hero"],
 .root [data-part="card"],
 .root [data-part="specimen"],

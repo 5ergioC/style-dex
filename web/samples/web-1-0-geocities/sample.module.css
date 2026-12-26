@@ -33,6 +33,11 @@
   color-scheme: dark;
 }
 
+/* Whole site: the starfield frames the page, because stars behind small text look like broken letters. */
+.site {
+  --bg-image: var(--page-column), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='8' width='1' height='5'/%3E%3Crect x='10' y='10' width='5' height='1'/%3E%3Crect x='52' y='55' width='1' height='3'/%3E%3Crect x='51' y='56' width='3' height='1'/%3E%3Crect x='54' y='12' width='1' height='1'/%3E%3Crect x='6' y='46' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23ff0'%3E%3Crect x='44' y='37' width='1' height='7'/%3E%3Crect x='41' y='40' width='7' height='1'/%3E%3Crect x='36' y='6' width='1' height='1'/%3E%3C/g%3E%3Crect x='30' y='24' width='1' height='1' fill='%230ff'/%3E%3Crect x='24' y='56' width='1' height='1' fill='%23f0f'/%3E%3C/svg%3E");
+}
+
 .root {
   --rainbow: linear-gradient(90deg, #ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
   text-align: center;

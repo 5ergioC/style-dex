@@ -153,9 +153,11 @@
     "accessed": "Accessed {date}"
   },
   "try": {
-    "active": "Trying {name} on the whole site.",
-    "undo": "Undo",
-    "note": "Contrast may drop while a style is applied."
+    "label": "Trying:",
+    "undo": "Remove style",
+    "undoHere": "Remove this style from the site",
+    "applied": "Trying {name} on the whole site.",
+    "removed": "Style removed. The site is back to its own look."
   },
   "compare": {
     "title": "Compare styles",

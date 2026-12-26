@@ -14,9 +14,9 @@
 
 .stage {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100svh;
+  top: var(--try-h, 0px);
+  height: calc(100vh - var(--try-h, 0px));
+  height: calc(100svh - var(--try-h, 0px));
   overflow: hidden;
 }
 
@@ -199,8 +199,8 @@
     height: 160vh;
   }
   .scene {
-    height: 100vh;
-    height: 100svh;
+    height: calc(100vh - var(--try-h, 0px));
+    height: calc(100svh - var(--try-h, 0px));
   }
   .reduced {
     display: block;

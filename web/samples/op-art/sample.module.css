@@ -37,9 +37,9 @@
   background-position: center;
 }
 
-/* Whole site: text sits on the page background, so only a thin stripe band at the top of the viewport. */
+/* Whole site: text sits on the page background, so the stripes only frame it. */
 .site {
-  --bg-image: linear-gradient(transparent 0.5rem, #fff 0.5rem), repeating-linear-gradient(90deg, #000 0 6px, #fff 6px 12px);
+  --bg-image: var(--page-column), repeating-linear-gradient(#000 0 6px, #fff 6px 12px);
 }
 
 .root [data-part="hero"] {

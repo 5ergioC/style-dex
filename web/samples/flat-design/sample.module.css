@@ -22,6 +22,12 @@
   --dur: 150ms;
 }
 
+/* Whole site: visible edges for the site's fields and buttons, which have none of the sample's shadows or tiles. */
+.site {
+  --border: color-mix(in srgb, var(--fg) 35%, transparent);
+  --border-w: 1px;
+}
+
 /* Hero: a flat yellow panel in two columns, copy on the left and a flat illustration (::after) on the right. */
 .root [data-part="hero"] {
   max-width: none;
