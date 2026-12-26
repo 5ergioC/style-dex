@@ -167,8 +167,8 @@
       }
     ],
     "notes": {
-      "en": "Pure CSS: borders, unblurred box-shadow and transforms. neobrutalism-components offers React and Tailwind v4 components built on shadcn/ui (per its site); StyleDex samples must not use Tailwind, so treat it as a reference only.",
-      "es": "CSS puro: bordes, box-shadow sin desenfoque y transforms. neobrutalism-components ofrece componentes React y Tailwind v4 sobre shadcn/ui (según su sitio); las muestras de StyleDex no deben usar Tailwind, así que tómalo solo como referencia."
+      "en": "Pure CSS: borders, unblurred box-shadow and transforms. neobrutalism-components offers React and Tailwind v4 components built on shadcn/ui (per its site); Stylonym samples must not use Tailwind, so treat it as a reference only.",
+      "es": "CSS puro: bordes, box-shadow sin desenfoque y transforms. neobrutalism-components ofrece componentes React y Tailwind v4 sobre shadcn/ui (según su sitio); las muestras de Stylonym no deben usar Tailwind, así que tómalo solo como referencia."
     }
   },
   "ratings": {
@@ -272,7 +272,7 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for Stylonym from the sources listed on this page."
   },
   "status": "verified",
   "review": {
