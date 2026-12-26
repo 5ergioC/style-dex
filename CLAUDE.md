@@ -12,9 +12,9 @@ Run `pwd` and `git branch --show-current`. Know which folder and branch you are 
 |---|---|---|
 | `main` | What is published at style-dex.vercel.app | Only by pull request from `dev`, tests passing, with a merge commit (no squash) |
 | `dev` | Finished work waiting to be published | By pull request, or by the main chat when Sergio asks |
-| short branches (`data/…`, `web/…`, `docs/…`) | One change each | Yours while you work on it; deleted after the merge |
+| short branches (`data/…`, `site/…`, `docs/…`) | One change each | Yours while you work on it; deleted after the merge |
 
-Start from an up-to-date `dev`: `git fetch origin && git switch -c web/my-change origin/dev`. For a separate folder: `git worktree add ../style-dex-<name> -b <branch> origin/dev`.
+Start from an up-to-date `dev`: `git fetch origin && git switch -c site/my-change origin/dev`. Use `site/`, not `web/`: Git cannot create `web/…` while a branch named `web` exists. For a separate folder: `git worktree add ../style-dex-<name> -b <branch> origin/dev`.
 
 ## Who owns what
 
@@ -30,6 +30,7 @@ This applies when several chats are working. Two chats must never edit the same 
 
 - Commits are pre-authorized in this repo, for both research and code. Commit in small, coherent steps with messages like `data: add pointillism` or `web: gallery filters`.
 - Push only your own branch, and only when Sergio asks. Never push to `main`, never force-push, never rewrite history.
+- Merge pull requests from the command line, only when Sergio asks for that one, so the merge commit carries this repo's noreply address and not his account email: `gh pr merge <number> --merge --author-email "$(git config user.email)"`. Check first that `git config user.email` ends in `@users.noreply.github.com`.
 - Run `npm run validate` before committing anything under `data/`. A web change must pass `npm run build` inside `web/` before it is committed, and `npm run test:e2e` before its pull request.
 - End each commit message with the attribution trailer given by your session.
 

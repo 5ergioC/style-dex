@@ -17,6 +17,7 @@ const TYPES = {
   ".txt": "text/plain; charset=utf-8",
   ".webmanifest": "application/manifest+json",
   ".webp": "image/webp",
+  ".xml": "application/xml",
 };
 
 if (!existsSync(join(OUT, "index.html"))) {
