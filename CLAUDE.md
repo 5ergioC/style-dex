@@ -12,9 +12,9 @@ Run `pwd` and `git branch --show-current`. Know which folder and branch you are 
 |---|---|---|
 | `main` | What is published at style-dex.vercel.app | Only by pull request from `dev`, tests passing, with a merge commit (no squash) |
 | `dev` | Finished work waiting to be published | By pull request, or by the main chat when Sergio asks |
-| short branches (`data/…`, `web/…`, `docs/…`) | One change each | Yours while you work on it; deleted after the merge |
+| short branches (`data/…`, `site/…`, `docs/…`) | One change each | Yours while you work on it; deleted after the merge |
 
-Start from an up-to-date `dev`: `git fetch origin && git switch -c web/my-change origin/dev`. For a separate folder: `git worktree add ../style-dex-<name> -b <branch> origin/dev`.
+Start from an up-to-date `dev`: `git fetch origin && git switch -c site/my-change origin/dev`. Use `site/`, not `web/`: Git cannot create `web/…` while a branch named `web` exists. For a separate folder: `git worktree add ../style-dex-<name> -b <branch> origin/dev`.
 
 ## Who owns what
 
