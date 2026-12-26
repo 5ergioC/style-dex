@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { siteClassFor } from "@/samples/registry";
 
-const STORAGE_KEY = "styledex-try";
+const STORAGE_KEY = "stylonym-try";
 
 type Labels = { label: string; undo: string; undoHere: string; applied: string; removed: string };
 type TryState = { active: string | null; undoLabel: string; apply: (slug: string) => void; undo: () => void };

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getMessages, languageLinks, LOCALES, pick } from "@/lib/i18n";
+import { getMessages, pageAlternates, LOCALES, pick } from "@/lib/i18n";
 import { getStyle } from "@/lib/styles";
 import { DEMOS } from "@/samples/demos/registry";
 
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: `${pick(style.name, locale)!.value} · demo`,
     description: getMessages(locale).demo.note,
-    alternates: { languages: languageLinks(`styles/${slug}/demo/`) },
+    alternates: pageAlternates(locale, `styles/${slug}/demo/`),
   };
 }
 

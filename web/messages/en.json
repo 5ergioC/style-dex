@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "StyleDex",
+    "title": "Stylonym",
     "description": "A catalog of web design styles with specific names, live samples and briefs your AI agent can use.",
-    "ogAlt": "The StyleDex logo, a fan of three index cards, next to a wall of web page previews in different styles."
+    "ogAlt": "The Stylonym logo, a fan of three index cards, next to a wall of web page previews in different styles."
   },
   "nav": {
     "gallery": "Styles",
@@ -15,7 +15,7 @@
     "themeLight": "Light",
     "themeDark": "Dark",
     "main": "Main",
-    "home": "StyleDex, home"
+    "home": "Stylonym, home"
   },
   "common": {
     "draft": "Draft",
@@ -100,6 +100,7 @@
   },
   "style": {
     "back": "All styles",
+    "metaTitle": "{name}: what it is and examples in web design",
     "summary": "Summary",
     "traits": "Traits",
     "useWhen": "Use when",
@@ -126,7 +127,7 @@
     "checklist": "Checklist",
     "sources": "Sources",
     "liveSample": "Live sample",
-    "liveSampleNote": "Built by StyleDex from this entry's description. It is an interpretation, not a copy of any site.",
+    "liveSampleNote": "Built by Stylonym from this entry's description. It is an interpretation, not a copy of any site.",
     "try": "Try this style on the whole site",
     "compareWith": "Compare with others",
     "provenance": "Provenance",
@@ -144,7 +145,7 @@
     },
     "origins": {
       "ui-ux-pro-max": "UI/UX Pro Max dataset",
-      "research": "StyleDex research",
+      "research": "Stylonym research",
       "original": "Original",
       "community": "Community"
     },
@@ -163,6 +164,7 @@
   },
   "compare": {
     "title": "Compare styles",
+    "description": "Compare two or three web design styles side by side: live sample, traits, palette, performance and accessibility.",
     "lead": "Pick two or three styles to see them side by side.",
     "slot": "Style {n}",
     "none": "None",
@@ -170,6 +172,7 @@
   },
   "pick": {
     "title": "Pick a style",
+    "description": "Find a web design style for your project by mood, era, complexity, performance and accessibility.",
     "lead": "Answer what matters to you. The list narrows as you go.",
     "mood": "Mood",
     "era": "Era",
@@ -269,19 +272,19 @@
     "note": "Entries marked draft are not reviewed yet. English is canonical; Spanish names and aliases are included when present.",
     "data": "Data",
     "styles": "Styles",
-    "json": "every style as JSON, validated against the StyleDex schema",
+    "json": "every style as JSON, validated against the Stylonym schema",
     "draft": "draft",
     "description": "A catalog of web design styles with specific names, traits, prompts, tokens and real examples.",
     "otherLanguages": "Other languages"
   },
   "about": {
     "title": "About and credits",
-    "lead": "What StyleDex is, how it was made, where its data comes from and how you can help.",
+    "lead": "What Stylonym is, how it was made, where its data comes from and how you can help.",
     "toc": "On this page",
-    "whatTitle": "What StyleDex is",
-    "what": "StyleDex is a catalog of web design styles with specific names, such as neubrutalism, glassmorphism, Bauhaus or scrollytelling: {count} so far. Each entry says what defines the style, where it comes from, when to use it and when not to, shows a live sample built from that description, links to real examples, and gives you a brief to hand to an AI agent. The goal is a shared vocabulary: say the exact name of a look instead of describing it from scratch.",
+    "whatTitle": "What Stylonym is",
+    "what": "Stylonym is a catalog of web design styles with specific names, such as neubrutalism, glassmorphism, Bauhaus or scrollytelling: {count} so far. Each entry says what defines the style, where it comes from, when to use it and when not to, shows a live sample built from that description, links to real examples, and gives you a brief to hand to an AI agent. The goal is a shared vocabulary: say the exact name of a look instead of describing it from scratch.",
     "builtTitle": "How it was built",
-    "built": "StyleDex is open source. It was made by Sergio Alejandro Castaño Arcila with the assistance of Claude, by Anthropic, which helped research the entries and write the site. The site is a static Next.js export with no backend, no analytics and no cookies. The only things kept in your browser are your theme and the style you are trying, and they never leave it.",
+    "built": "Stylonym is open source. It was made by Sergio Alejandro Castaño Arcila with the assistance of Claude, by Anthropic, which helped research the entries and write the site. The site is a static Next.js export with no backend, no analytics and no cookies. The only things kept in your browser are your theme and the style you are trying, and they never leave it.",
     "dataTitle": "Where the data comes from",
     "data": "Fifteen entries were seeded from the MIT-licensed UI/UX Pro Max dataset and then extended. The rest come from research into books, museum collections, design writing, documentation and live sites. Every entry lists its sources and real examples. Nothing is invented: claims, dates and examples must be checkable, and anything uncertain is marked as such.",
     "reviewTitle": "How entries are reviewed",
@@ -304,7 +307,7 @@
     "open": "Open the full-screen demo",
     "back": "Back to the style",
     "scroll": "Scroll",
-    "note": "Full-screen demo made by StyleDex from this entry's description. An interpretation, not a copy of any site.",
+    "note": "Full-screen demo made by Stylonym from this entry's description. An interpretation, not a copy of any site.",
     "reduced": "Your system asks for reduced motion, so the layers stay still.",
     "parallax": {
       "title": "Depth you scroll through",

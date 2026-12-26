@@ -45,7 +45,7 @@ export function getStyles(): Style[] {
   }
 
   if (errors.length) {
-    throw new Error(`StyleDex data does not match schema/style.schema.ts:\n\n${errors.join("\n\n")}`);
+    throw new Error(`Stylonym data does not match schema/style.schema.ts:\n\n${errors.join("\n\n")}`);
   }
 
   cache = styles.sort((a, b) => a.name.en.localeCompare(b.name.en));

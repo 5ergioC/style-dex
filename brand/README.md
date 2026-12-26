@@ -1,4 +1,4 @@
-# StyleDex brand
+# Stylonym brand
 
 The mark is a fan of three index cards: the same card, restyled. Its geometry never changes; skins only change fill, stroke, corners, shadow and texture. That is the idea of the site, and it is what the "try this style" switch drives.
 
@@ -10,7 +10,7 @@ The mark is a fan of three index cards: the same card, restyled. Its geometry ne
 | `favicon.svg` | Same mark with thicker strokes for 16 to 48 px. |
 | `mark-themable.svg` + `skins.css` | The mark driven by CSS variables. Inline it in HTML (an `<img>` cannot be restyled) and add a skin class. |
 | `mark-mono-black.svg`, `mark-mono-white.svg` | One color, transparent cutout. |
-| `lockup.svg` | Mark plus the word "StyleDex", outlined from Archivo Black (no live text). |
+| `lockup.svg` | Mark plus the word "Stylonym", outlined from Archivo Black (no live text). |
 | `png/`, `favicon.ico` | Generated: `python scripts/render-brand.py` (needs Chrome). |
 | `png/mark-3d.png`, `social-card-scene.jpg` | The mark in 3D, and the same mark in front of a wall of real previews. Generated: `blender -b -P scripts/social-card.py`. |
 | `png/social-card.png` | The link preview: `social-card-scene.jpg` plus the name. After a new scene run `python scripts/render-brand.py social-card` and copy the result to `web/public/`. |
@@ -47,7 +47,7 @@ Variables: `--sx-card`, `--sx-tab`, `--sx-a` (left card), `--sx-b` (right card),
 
 ## Fonts
 
-The word "StyleDex" in `lockup.svg` is outlined from Archivo Black (SIL Open Font License 1.1, in `third_party/archivo-black/`), so the file does not depend on any installed font. Rebuild it with `python scripts/build-lockup.py`, then `python scripts/render-brand.py` for the PNGs.
+The word "Stylonym" in `lockup.svg` is outlined from Archivo Black (SIL Open Font License 1.1, in `third_party/archivo-black/`), so the file does not depend on any installed font. Rebuild it with `python scripts/build-lockup.py`, then `python scripts/render-brand.py` for the PNGs.
 
 ## License
 

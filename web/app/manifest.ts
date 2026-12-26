@@ -5,8 +5,8 @@ export const dynamic = "force-static";
 /** Web app manifest with the brand icons (copies of brand/png in web/public). */
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "StyleDex",
-    short_name: "StyleDex",
+    name: "Stylonym",
+    short_name: "Stylonym",
     description: "A catalog of web design styles with specific names, live samples and briefs your AI agent can use.",
     start_url: "/",
     display: "browser",

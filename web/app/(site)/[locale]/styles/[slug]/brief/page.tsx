@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/CopyButton";
 import { briefPath, SITE_URL, styleBrief } from "@/lib/brief";
-import { format, getMessages, languageLinks, LOCALES, pick } from "@/lib/i18n";
+import { format, getMessages, pageAlternates, LOCALES, pick } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
 
 /**
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: format(m.briefPage.title, { name: pick(style.name, locale)!.value }, locale),
     description: m.briefPage.lead,
-    alternates: { languages: languageLinks(`styles/${slug}/brief/`) },
+    alternates: pageAlternates(locale, `styles/${slug}/brief/`),
   };
 }
 
