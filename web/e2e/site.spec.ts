@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { expectNoSidewaysScroll, SLUGS, watch } from "./helpers";
 
 for (const path of ["/en/", "/es/", "/en/compare/", "/en/pick/", "/en/about/"]) {
@@ -28,11 +28,8 @@ test("an unknown address shows the 404 page", async ({ page }) => {
 test("search narrows the gallery and opens a style", async ({ page }) => {
   await page.goto("/en/");
   await expect(page.locator(".card")).toHaveCount(SLUGS.length);
-  // Text typed before the script is ready is lost, so the test types again until the gallery answers.
-  await expect(async () => {
-    await page.locator("#gallery-search").fill("pc-98");
-    await expect(page.locator(".card")).toHaveCount(1, { timeout: 1000 });
-  }).toPass();
+  await page.locator("#gallery-search").fill("pc-98");
+  await expect(page.locator(".card")).toHaveCount(1);
   await page.locator(".card a").first().click();
   await expect(page).toHaveURL(/\/en\/styles\/pc-98\/$/);
 });
@@ -59,20 +56,16 @@ test("language and theme selects work", async ({ page }) => {
 
 test("compare shows the chosen styles", async ({ page }) => {
   await page.goto("/en/compare/");
-  await expect(async () => {
-    await page.locator("#compare-0").selectOption("bauhaus");
-    await page.locator("#compare-1").selectOption("pc-98");
-    await expect(page.locator(".compare-col")).toHaveCount(2, { timeout: 1000 });
-  }).toPass();
+  await page.locator("#compare-0").selectOption("bauhaus");
+  await page.locator("#compare-1").selectOption("pc-98");
+  await expect(page.locator(".compare-col")).toHaveCount(2);
   await expectNoSidewaysScroll(page);
 });
 
 test("the picker answers with a shortlist", async ({ page }) => {
   await page.goto("/en/pick/");
-  await expect(async () => {
-    await page.locator(".option input").nth(1).check({ timeout: 1000 });
-    await expect(page).toHaveURL(/\?/, { timeout: 1000 });
-  }).toPass();
+  await page.locator(".option input").nth(1).check();
+  await expect(page).toHaveURL(/\?/);
   await expect(page.locator(".shortlist a").first()).toBeVisible();
 });
 
@@ -86,4 +79,65 @@ test("copy brief puts the brief in the clipboard", async ({ page }) => {
   await page.goto("/en/styles/bauhaus/");
   await page.getByRole("button", { name: "Copy brief for my agent" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-copied", /Bauhaus/);
+});
+
+test.describe("what the visitor enters before the script loads is kept", () => {
+  /** Opens the page with its scripts held back, lets `act` use it, then releases them. */
+  async function beforeReady(page: Page, path: string, act: () => Promise<unknown>) {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route("**/*.js", async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(path, { waitUntil: "commit" });
+    await act();
+    release();
+  }
+
+  test("search", async ({ page }) => {
+    await beforeReady(page, "/en/", () => page.locator("#gallery-search").fill("pc-98"));
+    await expect(page.locator(".card")).toHaveCount(1);
+    await expect(page.locator("#gallery-search")).toHaveValue("pc-98");
+  });
+
+  test("compare", async ({ page }) => {
+    await beforeReady(page, "/en/compare/?s=y2k,pc-98", () => page.locator("#compare-0").selectOption("bauhaus"));
+    await expect(page).toHaveURL(/s=bauhaus(,|%2C)pc-98/);
+    await expect(page.locator(".compare-col")).toHaveCount(2);
+  });
+
+  test("picker", async ({ page }) => {
+    const option = page.locator(".option input").nth(1);
+    await beforeReady(page, "/en/pick/", () => option.check());
+    await expect(page).toHaveURL(/\?/);
+    await expect(option).toBeChecked();
+  });
+});
+
+test("quick typing is not lost and does not animate the page", async ({ page }) => {
+  await page.addInitScript(() => {
+    if (!document.startViewTransition) return;
+    const original = document.startViewTransition.bind(document);
+    document.startViewTransition = (update) => {
+      document.documentElement.dataset.transitioned = "";
+      return original(update);
+    };
+  });
+  await page.goto("/en/");
+  await page.locator("#gallery-search").pressSequentially("pc-98");
+  await expect(page.locator(".card")).toHaveCount(1);
+  await expect(page).toHaveURL(/\?q=pc-98$/);
+  await expect(page.locator("html")).not.toHaveAttribute("data-transitioned");
+});
+
+test("going back from a style returns to the filtered gallery", async ({ page }) => {
+  await page.goto("/en/");
+  await page.locator("#gallery-search").fill("pc-98");
+  await expect(page).toHaveURL(/\?q=pc-98$/);
+  await page.locator(".card a").first().click();
+  await expect(page).toHaveURL(/\/styles\/pc-98\/$/);
+  await page.goBack();
+  await expect(page).toHaveURL(/\?q=pc-98$/);
+  await expect(page.locator(".card")).toHaveCount(1);
 });

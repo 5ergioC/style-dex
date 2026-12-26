@@ -9,6 +9,7 @@ import { Local, Untranslated } from "./Local";
 import { SampleTemplate, type SampleCopy } from "@/samples/Template";
 import { CopyButton } from "./CopyButton";
 import { StatusBadge } from "./StatusBadge";
+import { earlyValue } from "@/lib/earlyInput";
 import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
@@ -44,7 +45,11 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
     for (const slug of [...valid]) {
       for (const rel of bySlug.get(slug)?.related ?? []) if (valid.length < 2 && bySlug.has(rel) && !valid.includes(rel)) valid.push(rel);
     }
-    if (valid.length) setSlots([...valid, "", "", ""].slice(0, MAX));
+    const slotsFromUrl = [...valid, "", "", ""].slice(0, MAX);
+    // Styles chosen before this ran win over the URL; a style already chosen early is not repeated.
+    const early = slotsFromUrl.map((_, i) => earlyValue(`compare-${i}`));
+    const merged = slotsFromUrl.map((slug, i) => early[i] || (early.includes(slug) ? "" : slug));
+    if (merged.some(Boolean)) setSlots(merged.map((slug, i) => (merged.indexOf(slug) === i ? slug : "")));
   }, [bySlug]);
 
   const chosen = slots.filter(Boolean).map((s) => bySlug.get(s)!).filter(Boolean);

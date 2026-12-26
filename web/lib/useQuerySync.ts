@@ -15,6 +15,8 @@ export function useQuerySync(search: string) {
       return;
     }
     const { pathname, hash } = window.location;
-    window.history.replaceState(null, "", `${search ? `?${search}` : pathname}${hash}`);
+    // Passing Next's own history state keeps its router out of this. With any other state it treats the call as a
+    // navigation and runs a view transition, during which React ignores events: quick typing or choices were lost.
+    window.history.replaceState(window.history.state, "", `${search ? `?${search}` : pathname}${hash}`);
   }, [search]);
 }

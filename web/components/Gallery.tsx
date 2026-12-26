@@ -9,6 +9,7 @@ import { Emblem } from "@/samples/Emblem";
 import { KIND_EVENT, RESULTS_EVENT, type KindDetail, type ResultsDetail } from "./HeroMosaic";
 import { markMorphSource } from "@/lib/morph";
 import { StatusBadge } from "./StatusBadge";
+import { earlyChecked, earlyValue } from "@/lib/earlyInput";
 import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
@@ -50,13 +51,14 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   const allTags = useMemo(() => [...new Set(styles.flatMap((s) => s.tags))].sort(), [styles]);
   const allEras = useMemo(() => [...new Set(styles.map((s) => s.decade).filter(Boolean) as string[])].sort(), [styles]);
 
-  // Filters live in the URL query so a filtered gallery can be shared.
+  // Filters live in the URL query so a filtered gallery can be shared. What was entered before this ran wins over it.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    setQuery(params.get("q") ?? "");
-    setKinds(params.get("kind")?.split(",").filter(Boolean) ?? []);
-    setTag(params.get("tag") ?? "");
-    setEra(params.get("era") ?? "");
+    const early = earlyChecked("kind");
+    setQuery(earlyValue("gallery-search") || (params.get("q") ?? ""));
+    setKinds(early.length ? early : (params.get("kind")?.split(",").filter(Boolean) ?? []));
+    setTag(earlyValue("gallery-tag") || (params.get("tag") ?? ""));
+    setEra(earlyValue("gallery-era") || (params.get("era") ?? ""));
   }, []);
 
   const urlParams = new URLSearchParams();
@@ -138,7 +140,7 @@ export function Gallery({ locale, styles, kindLabels, labels }: Props) {
             <legend>{labels.kind}</legend>
             {allKinds.map((kind) => (
               <label key={kind} className="check">
-                <input type="checkbox" checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
+                <input type="checkbox" name="kind" value={kind} checked={kinds.includes(kind)} onChange={() => toggleKind(kind)} />
                 {kindLabels[kind]}
               </label>
             ))}

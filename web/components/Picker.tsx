@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { plural, type PluralForms } from "@/lib/i18n";
 import type { StyleView } from "@/lib/view";
 import { Emblem } from "@/samples/Emblem";
+import { earlyChecked } from "@/lib/earlyInput";
 import { useQuerySync } from "@/lib/useQuerySync";
 
 type Key = "mood" | "era" | "complexity" | "performance" | "accessibility" | "tech";
@@ -44,7 +45,7 @@ export function Picker({
     const params = new URLSearchParams(window.location.search);
     const restored: Answers = {};
     for (const q of questions) {
-      const value = params.get(q.key);
+      const value = earlyChecked(q.key)[0] ?? params.get(q.key);
       if (value && q.options.some((o) => o.value === value)) restored[q.key] = value;
     }
     setAnswers(restored);
