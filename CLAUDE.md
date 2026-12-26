@@ -30,6 +30,7 @@ This applies when several chats are working. Two chats must never edit the same 
 
 - Commits are pre-authorized in this repo, for both research and code. Commit in small, coherent steps with messages like `data: add pointillism` or `web: gallery filters`.
 - Push only your own branch, and only when Sergio asks. Never push to `main`, never force-push, never rewrite history.
+- Merge pull requests from the command line, only when Sergio asks for that one, so the merge commit carries this repo's noreply address and not his account email: `gh pr merge <number> --merge --author-email "$(git config user.email)"`. Check first that `git config user.email` ends in `@users.noreply.github.com`.
 - Run `npm run validate` before committing anything under `data/`. A web change must pass `npm run build` inside `web/` before it is committed, and `npm run test:e2e` before its pull request.
 - End each commit message with the attribution trailer given by your session.
 
