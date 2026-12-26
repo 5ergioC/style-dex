@@ -1,4 +1,4 @@
-"""Build the 3D scene behind the social card in Blender: the StyleDex mark in front of a wall of real previews.
+"""Build the 3D scene behind the social card in Blender: the Stylonym mark in front of a wall of real previews.
 
 Usage: blender -b -P scripts/social-card.py, then python scripts/render-brand.py, which adds the name.
 Writes brand/social-card-scene.jpg and brand/png/mark-3d.png. Tested with Blender 5.3 (Cycles).
@@ -12,7 +12,7 @@ import bpy
 from mathutils import Matrix, Vector
 
 ROOT = Path(__file__).resolve().parent.parent
-SCENE = "StyleDex_Card"
+SCENE = "Stylonym_Card"
 INK, YELLOW, PINK, BLUE, PAPER = "#111111", "#FFD60A", "#FF4D8D", "#2F6BFF", "#f6f5f2"
 
 # Three columns of the wall, top to bottom. Every name is a file in web/public/emblems/.

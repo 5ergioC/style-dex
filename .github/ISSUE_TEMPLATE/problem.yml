@@ -6,7 +6,7 @@ body:
     id: page
     attributes:
       label: Page
-      placeholder: https://style-dex.vercel.app/en/styles/...
+      placeholder: https://stylonym.vercel.app/en/styles/...
     validations:
       required: true
   - type: textarea

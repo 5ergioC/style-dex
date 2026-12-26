@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off seed: turn 15 rows of the UI/UX Pro Max styles.csv (MIT) into draft StyleDex entries.
+"""One-off seed: turn 15 rows of the UI/UX Pro Max styles.csv (MIT) into draft Stylonym entries.
 
 Usage: python scripts/seed-from-csv.py <path/to/styles.csv>
 Entries are written to data/styles/<slug>.json with status "draft". Spanish fields are left for the research chat.

@@ -3,7 +3,7 @@
 Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wrong, say so in your report.
 
 ## What it is
-- **StyleDex**: a catalog of web design styles with specific names, a way to browse and choose one, and a layer agents can read. Primary audience: people who want to see and pick a style in a simple UI. Secondary: agents (Claude and others) that need exact vocabulary for what a person wants.
+- **Stylonym** (called StyleDex until 2026-12-26): a catalog of web design styles with specific names, a way to browse and choose one, and a layer agents can read. Primary audience: people who want to see and pick a style in a simple UI. Secondary: agents (Claude and others) that need exact vocabulary for what a person wants.
 - Static site, no backend. It is also a portfolio piece, so it is open source with clear credit: built by Sergio with Claude (Anthropic).
 
 ## Content model
@@ -30,7 +30,7 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 
 ## Stack and hosting
 - Next.js (App Router, static export), React, TypeScript, Zod for data validation, plain CSS custom properties for style themes (no Tailwind inside style samples, so styles cannot leak into each other).
-- Vercel Hobby (personal, non-commercial, open source), repo on GitHub under `5ergioC`. Repo and project name `style-dex`. Final public name and domain are decided when the site works.
+- Vercel Hobby (personal, non-commercial, open source), repo on GitHub under `5ergioC`. The repo keeps the name `style-dex` until Sergio renames it on GitHub. Public name: Stylonym; no domain of its own yet.
 
 ## Licenses and credit
 - Code: MIT. Original content (text, data): CC BY 4.0. Entries seeded from `ui-ux-pro-max` keep their MIT notice (`provenance`). Every source is listed in `ATTRIBUTION.md` and in each entry's `sources`.
@@ -71,3 +71,10 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - The 67 older samples were rebuilt so that each is the same page as its picture. Sergio approved their design; their new Spanish texts are still a draft.
 - The browser tests in `web/e2e/` run on every push and pull request (`.github/workflows/tests.yml`): Chromium, Firefox, WebKit and emulated phones. This replaces "not verified yet: Safari, Firefox" above only in part: Safari itself, real phones and a real screen reader are still untested.
 - Branches: work happens in short branches from `dev`, merged into `dev` by pull request or by Sergio. `main` is what is published and only receives `dev`, by pull request with the tests passing and with a merge commit, never squashed, so the two branches do not drift apart.
+
+### 2026-12-26: renamed to Stylonym
+- Reason: styledex.games, a catalog of video game art styles, already uses the name StyleDex. Sergio chose Stylonym ("style" plus "-onym", name).
+- On that day `.com`, `.dev` and `.design` were unregistered and no product with the name was found; an old fashion blog and an Instagram account use it. Registered trademarks were not checked.
+- `research/` and `briefs/` keep the old name because they record how the project was made. The logo is the same.
+- The address becomes https://stylonym.vercel.app, set by Sergio in Vercel together with `NEXT_PUBLIC_SITE_URL`.
+- For search engines: every page names its canonical address, style titles say what the page answers, and the root address carries the site name as structured data.

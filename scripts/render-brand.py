@@ -52,7 +52,7 @@ def social_card_page():
     return f"""<!doctype html><meta charset=utf-8><style>@font-face{{font-family:Archivo Black;src:url(data:font/ttf;base64,{font})}}
 html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}body{{background:url({scene});font-family:Archivo Black;color:#111}}
 h1,p{{position:absolute;left:56px;margin:0;font-weight:400}}h1{{top:404px;font-size:88px;line-height:1;letter-spacing:-.02em}}
-p{{top:508px;font-size:30px;line-height:1.2}}</style><h1>StyleDex</h1><p>Web design styles,<br>named and live</p>"""
+p{{top:508px;font-size:30px;line-height:1.2}}</style><h1>Stylonym</h1><p>Web design styles,<br>named and live</p>"""
 
 
 def render(name, html, w, h):
