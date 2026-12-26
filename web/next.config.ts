@@ -16,8 +16,8 @@ const config: NextConfig = {
   experimental: { externalDir: true, globalNotFound: true },
   turbopack: {
     root: repoRoot,
-    // Turbopack aliases are relative to turbopack.root (the repo).
-    resolveAlias: { zod: "./web/node_modules/zod" },
+    // Relative to web/ (the project), not to turbopack.root: a clean clone has no node_modules in the repo root.
+    resolveAlias: { zod: "./node_modules/zod" },
   },
   webpack: (cfg) => {
     cfg.resolve.alias = { ...cfg.resolve.alias, zod: zodDir };
