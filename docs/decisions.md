@@ -57,3 +57,11 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - Sergio accepted 13 styles knowing that none of their examples is a production site. The list is in `docs/review/final-report.md`, "Verified with weak examples".
 - Not verified yet: Safari, Firefox, real phones, screen readers, contrast on the reworked samples, and some of the long sentences in the demos.
 - The `research`, `web` and `review` branches are behind `main`. Each chat merges `main` into its own branch before working again.
+
+### 2026-12-25: alternative styles merged and verified
+- `research` and `web` merged into `main`: 13 underground and alternative styles (`acid-graphics`, `indie-web-revival`, `lain-web`, `metalheart`, `neo-gothic`, `net-art`, `pc-98`, `punk-zine`, `scene-myspace`, `seapunk`, `silicon-dreams`, `terminal-ui`, `weirdcore`), each with a live sample and an emblem.
+- 80 styles, all `verified`. Sergio approved the 13 as a set after looking at them (`docs/review/sergio-answers.md`, section 6).
+- The licenses of the images and fonts in the new samples were checked at their source records and are in `ATTRIBUTION.md`.
+- `global-village-coffeehouse` and `cyberdelia` stay in the census: they did not reach two clear real sites.
+- Known weak points: `metalheart` rests on two archives and a recreation; the second example of `seapunk`, `punk-zine` and `terminal-ui` and the third of `neo-gothic` are weak; no native speaker has read the Japanese in `pc-98` and `lain-web`.
+- Not verified yet: Safari, Firefox, real phones and screen readers.

@@ -13,6 +13,20 @@ StyleDex was built by Sergio Alejandro Castaño Arcila with Claude (Anthropic). 
 | Font | License | Use |
 |---|---|---|
 | [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) by The Archivo Black Project Authors | SIL OFL 1.1 (`third_party/archivo-black/OFL.txt`) | The word "StyleDex" in the logo lockup, outlined to vector paths. |
+| [Manufacturing Consent](https://github.com/google/fonts/tree/main/ofl/manufacturingconsent) | SIL OFL 1.1 | Lettering in `neo-gothic`, as outlines or inside pictures. |
+| [Krona One](https://github.com/google/fonts/tree/main/ofl/kronaone) | SIL OFL 1.1 | Lettering in `silicon-dreams`, as outlines or inside pictures. |
+| [Caprasimo](https://github.com/google/fonts/tree/main/ofl/caprasimo) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Jersey 10](https://github.com/google/fonts/tree/main/ofl/jersey10) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Jersey 15](https://github.com/google/fonts/tree/main/ofl/jersey15) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Jacquard 12](https://github.com/google/fonts/tree/main/ofl/jacquard12) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Jacquarda Bastarda 9](https://github.com/google/fonts/tree/main/ofl/jacquardabastarda9) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Micro 5](https://github.com/google/fonts/tree/main/ofl/micro5) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Press Start 2P](https://github.com/google/fonts/tree/main/ofl/pressstart2p) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
+| [Silkscreen](https://github.com/google/fonts/tree/main/ofl/silkscreen) | SIL OFL 1.1 | Lettering in `indie-web-revival`, `scene-myspace`, as outlines or inside pictures. |
+| [Rubik Wet Paint](https://github.com/google/fonts/tree/main/ofl/rubikwetpaint) | SIL OFL 1.1 | Lettering in `scene-myspace`, as outlines or inside pictures. |
+| [Liberation Sans Bold](https://github.com/liberationfonts/liberation-fonts) | SIL OFL 1.1 | Lettering in `weirdcore`, inside pictures. |
+
+No font file is distributed with the site.
 
 ## Libraries and tools referenced (linked, no code copied)
 
@@ -114,7 +128,7 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Colorful Flower", photo by Bianka Csenki | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flower-A4V8PNTRGI) | CC0 1.0 | `liquid-glass` |
 | "Ceramics Pottery", photo by Barn Images | [StockSnap, found through Openverse](https://stocksnap.io/photo/ceramics-pottery-SWDR6XR7YS) | CC0 1.0 | `quiet-luxury`, `card-based-layout` |
 | "Succulent Plant", photo by Kelly Ishmael | [StockSnap, found through Openverse](https://stocksnap.io/photo/succulent-plant-T57PJUYFWM) | CC0 1.0 | `risograph` |
-| "Gray Cat", photo by Snapwire | [StockSnap, found through Openverse](https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7) | CC0 1.0 | `dithering` |
+| "Gray Cat", photo by Snapwire | [StockSnap, found through Openverse](https://stocksnap.io/photo/gray-cat-OU5O7ZUVH7) | CC0 1.0 | `dithering`, `scene-myspace` |
 | "Woman Smile", photo by Kristin Hardwick | [StockSnap, found through Openverse](https://stocksnap.io/photo/woman-smile-EO1FPNTZCQ) | CC0 1.0 | `pop-art` |
 | "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `masonry-layout` |
 | "Coffee Cafe", photo by Jeff Sheldon | [StockSnap, found through Openverse](https://stocksnap.io/photo/coffee-cafe-8C35014CE3) | CC0 1.0 | `masonry-layout` |
@@ -135,6 +149,45 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Colorful Flowers", photo by Gemma Evans | [StockSnap, found through Openverse](https://stocksnap.io/photo/colorful-flowers-YJ4B190N3V) | CC0 1.0 | `maximalism-web` |
 | "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `maximalism-web` |
 | "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `maximalism-web` |
+| Guitarist on stage with blue and red lights, William White, 2015 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Guitarist_on_stage_with_blue_and_red_lights_(Unsplash).jpg) | CC0 1.0 | `punk-zine` |
+| Guitar performance near the amplifier, Tim Wright, 2017 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Guitar_performance_near_the_amplifier_(Unsplash).jpg) | CC0 1.0 | `punk-zine` |
+| Monochrome amp, Kai Oberhäuser, 2016 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Monochrome_amp_(Unsplash).jpg) | CC0 1.0 | `punk-zine`, `scene-myspace` |
+| A dog with a heavy collar sitting outside a police station, J. Knight after H. Weir, 1864 | [Wellcome Collection](https://wellcomecollection.org/works/fj4zettz) | Public domain | `punk-zine`, `scene-myspace` |
+| Plate from Essai théorique et expérimental sur le galvanisme, Giovanni Aldini, 1804 | [Wellcome Collection](https://wellcomecollection.org/works/shwpkszx) | Public domain | `punk-zine` |
+| A Censer, Martin Schongauer, ca. 1480-90 | [Cleveland Museum of Art, 1951.429](https://clevelandart.org/art/1951.429) | CC0 1.0 | `neo-gothic` |
+| Leaf from a Psalter: Initial D: A Fool Rebuked by God, ca. 1300-1320 | [Cleveland Museum of Art, 2011.55](https://clevelandart.org/art/2011.55) | CC0 1.0 | `neo-gothic` |
+| An Oak Leaf Ornament, Master W with the Key, ca. 1470 | [Cleveland Museum of Art, 1952.100](https://clevelandart.org/art/1952.100) | CC0 1.0 | `neo-gothic` |
+| Ortus sanitatis, printed by Jacob Meydenbach, Mainz, 1491 | [Wellcome Collection](https://wellcomecollection.org/works/zuph7pum) | Public domain | `neo-gothic` |
+| Fig. 10 from the Radier-Büchlein, Abraham Bosse and Georg Andreas Böckler, 1689 | [Wikimedia Commons, scan by Deutsche Fotothek](https://commons.wikimedia.org/wiki/File:Fotothek_df_tg_0001344_Tiefdruckverfahren_%5E_Tiefdruck_%5E_Radierung_%5E_Radiermanier_%5E_%C3%84tztechnik_%5E_%C3%84tzkuns.jpg) | Public domain | `acid-graphics` |
+| Prosobranchia, plate 53 of Kunstformen der Natur, Ernst Haeckel, 1904 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Haeckel_Prosobranchia.jpg) | Public domain | `seapunk` |
+| Swimming Pool, photo by Ian Prince | [StockSnap](https://stocksnap.io/photo/swimming-pool-EQOZK44067) | CC0 1.0 | `seapunk` |
+| Laced Converse shoes, Tirza van Dijk, 2016 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Laced_Converse_shoes_(Unsplash).jpg) | CC0 1.0 | `scene-myspace` |
+| Rollerskates, David Ring for Europeana Fashion, crop by ChiaraS91 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Rollerskates.png) | CC0 1.0 | `scene-myspace` |
+| Dwarf Hamster in Plastic Pumpkin, Miscellaneous contributor, 2013 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dwarf_Hamster_in_Plastic_Pumpkin.jpg) | CC0 1.0 | `scene-myspace` |
+| The Moth Book, plate I, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_I)_BHL21852914.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate II, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_II)_BHL21852942.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate IV, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_IV)_BHL21852964.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate IX, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_IX)_BHL21853012.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate X, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_X)_BHL21853020.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate XII, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_XII)_BHL21853036.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate XV, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_XV)_BHL21853074.jpg) | Public domain | `indie-web-revival` |
+| The Moth Book, plate XXXII, W. J. Holland, scan dated 1916 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_XXXII)_BHL21853286.jpg) | Public domain | `indie-web-revival` |
+| Ridgewood hallway 01, EXIT SIGN WORLD, 2025 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ridgewood_hallway_01.jpg) | CC0 1.0 | `weirdcore` |
+| Mowed fresh green seamless healthy lawn grass turf texture, Sisters.seamless, 2020 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Mowed_fresh_green_seamless_healthy_lawn_grass_turf_texture.jpg) | CC0 1.0 | `weirdcore` |
+| Clouds 07, Shams948, 2025 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Clouds_07.jpg) | CC0 1.0 | `weirdcore` |
+| House in Anchorage, Alaska, Mike Linksvayer, 2017 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:House_in_Anchorage,_Alaska.jpg) | CC0 1.0 | `weirdcore` |
+| Access ramp on indoor pool, Runcorn Swimming Pool, Runcorn DSCF6203, John Robert McPherson, 2009 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Access_ramp_on_indoor_pool,_Runcorn_Swimming_Pool,_Runcorn_DSCF6203.jpg) | CC0 1.0 | `weirdcore` |
+| Lounge at the Summit Community Center in Summit, New Jersey, Tomwsulcer, 2019 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lounge_at_the_Summit_Community_Center_in_Summit,_New_Jersey.jpg) | CC0 1.0 | `weirdcore` |
+| Classroom with chairs and blackboard at Cornell University, Tomwsulcer, 2011 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Classroom_with_chairs_and_blackboard_at_Cornell_University.jpg) | CC0 1.0 | `weirdcore` |
+| Merida - Consulate Office Building - 1976 - Bedroom, US government, NARA 24242850, 1976 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Merida_-_Consulate_Office_Building_-_1976_-_Bedroom.jpg) | Public domain | `weirdcore` |
+| Slide for children, Teodoro S Gruhl, 2012 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Slide_for_children.jpg) | CC0 1.0 | `weirdcore` |
+| Brown eye, Entertheninja, 2010 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Brown_eye.jpg) | CC0 1.0 | `weirdcore` |
+| The Angel of the Annunciation, Martin Schongauer, ca. 1490-91 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Martin_Schongauer_-_The_Angel_of_the_Annunciation_-_1958.173_-_Cleveland_Museum_of_Art.jpg) | CC0 1.0 | `weirdcore` |
+| Babcock Theatre Building, Upstairs Hallway 1, Billings MT, 2026, Chevsapher, 2026 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Babcock_Theatre_Building,_Upstairs_Hallway_1,_Billings_MT,_2026.jpg) | CC0 1.0 | `weirdcore` |
+| Stairwell - NÄL hospital 1, W.carter, 2018 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stairwell_-_N%C3%84L_hospital_1.jpg) | CC0 1.0 | `weirdcore` |
+| Empty 6th-floor retail parking garage at Legacy West, Plano, TX, Ranch9613, 2026 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Empty_6th-floor_retail_parking_garage_at_Legacy_West,_Plano,_TX.jpg) | CC0 1.0 | `weirdcore` |
+
+The images from *Guitarist on stage* down were cut out, recolored, degraded or combined for the 13 alternative styles. Their licenses were checked at the linked records on 2026-12-25.
 
 ## Sources cited in entries
 

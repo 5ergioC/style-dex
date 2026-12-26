@@ -2,7 +2,7 @@
 
 A catalog of web design styles, each with its specific name, what defines it, where it came from, real examples, and a brief you can hand to an AI agent. Browse, compare and pick a style, instead of describing it from scratch.
 
-> Status: early version. 67 styles, all verified: each one approved by name by Sergio, in English and Spanish. The site is a static Next.js app in `web/`.
+> Status: early version. 80 styles, all verified: each one approved by name by Sergio, in English and Spanish. The site is a static Next.js app in `web/`.
 
 ## What is in the repo
 

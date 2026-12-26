@@ -197,12 +197,72 @@
       "url": "https://designobserver.com/the-art-of-punk-and-the-punk-aesthetic/",
       "type": "article",
       "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Guitarist on stage with blue and red lights, William White, 2015 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guitarist_on_stage_with_blue_and_red_lights_(Unsplash).jpg",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "Guitar performance near the amplifier, Tim Wright, 2017 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Guitar_performance_near_the_amplifier_(Unsplash).jpg",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "Monochrome amp, Kai Oberhäuser, 2016 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:Monochrome_amp_(Unsplash).jpg",
+      "type": "other",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "A dog with a heavy collar sitting outside a police station, J. Knight after H. Weir, 1864 (Wellcome Collection)",
+      "url": "https://wellcomecollection.org/works/fj4zettz",
+      "type": "museum",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "Plate from Essai théorique et expérimental sur le galvanisme, Giovanni Aldini, 1804 (Wellcome Collection)",
+      "url": "https://wellcomecollection.org/works/shwpkszx",
+      "type": "museum",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish name has no source of its own."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-25"
+  }
 }

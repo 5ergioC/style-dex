@@ -200,12 +200,28 @@
       "url": "https://mixmag.asia/feature/ctrl-print-vol-2-vaporwave-acidgrafix-cybersigilism",
       "type": "article",
       "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "Fig. 10 from the Radier-Büchlein, Abraham Bosse and Georg Andreas Böckler, 1689 (Wikimedia Commons, scan by Deutsche Fotothek)",
+      "url": "https://commons.wikimedia.org/wiki/File:Fotothek_df_tg_0001344_Tiefdruckverfahren_%5E_Tiefdruck_%5E_Radierung_%5E_Radiermanier_%5E_%C3%84tztechnik_%5E_%C3%84tzkuns.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish name has no source of its own."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-25"
+  }
 }

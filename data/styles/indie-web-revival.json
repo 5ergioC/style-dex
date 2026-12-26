@@ -221,12 +221,105 @@
       "url": "https://www.dazeddigital.com/science-tech/article/55404/1/why-are-we-all-so-obsessed-with-web-1-nostalgia",
       "type": "article",
       "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "The Moth Book, plate I, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_I)_BHL21852914.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate II, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_II)_BHL21852942.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate IV, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_IV)_BHL21852964.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate IX, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_IX)_BHL21853012.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate X, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_X)_BHL21853020.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate XII, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_XII)_BHL21853036.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate XV, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_XV)_BHL21853074.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "The Moth Book, plate XXXII, W. J. Holland, scan dated 1916 (Wikimedia Commons)",
+      "url": "https://commons.wikimedia.org/wiki/File:The_moth_book_(Plate_XXXII)_BHL21853286.jpg",
+      "type": "other",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish name has no source of its own."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-25"
+  }
 }

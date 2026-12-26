@@ -195,12 +195,61 @@
       "url": "https://www.itsnicethat.com/articles/elizabeth-goodspeed-column-future-medieval-graphics-graphic-design-150824",
       "type": "article",
       "accessed_at": "2026-12-24"
+    },
+    {
+      "title": "A Censer, Martin Schongauer, ca. 1480-90 (Cleveland Museum of Art, 1951.429)",
+      "url": "https://clevelandart.org/art/1951.429",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "Leaf from a Psalter: Initial D: A Fool Rebuked by God, ca. 1300-1320 (Cleveland Museum of Art, 2011.55)",
+      "url": "https://clevelandart.org/art/2011.55",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "An Oak Leaf Ornament, Master W with the Key, ca. 1470 (Cleveland Museum of Art, 1952.100)",
+      "url": "https://clevelandart.org/art/1952.100",
+      "type": "museum",
+      "license": "CC0-1.0",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
+    },
+    {
+      "title": "Ortus sanitatis, printed by Jacob Meydenbach, Mainz, 1491 (Wellcome Collection)",
+      "url": "https://wellcomecollection.org/works/zuph7pum",
+      "type": "museum",
+      "license": "public-domain",
+      "accessed_at": "2026-12-25",
+      "note": {
+        "en": "Image used, altered, in our sample or its preview.",
+        "es": "Imagen usada, con cambios, en nuestra muestra o en su vista previa."
+      }
     }
   ],
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Written for StyleDex from the sources listed on this page. The Spanish text is a draft; the Spanish name has no source of its own."
+    "note": "Written for StyleDex from the sources listed on this page. The Spanish name has no source of its own."
   },
-  "status": "draft"
+  "status": "verified",
+  "review": {
+    "en_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "es_reviewed_by": "Sergio Alejandro Castaño Arcila",
+    "reviewed_at": "2026-12-25"
+  }
 }

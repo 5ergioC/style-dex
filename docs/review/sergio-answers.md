@@ -97,6 +97,10 @@ Sergio respondió eligiendo una opción en una pregunta de dos opciones; la cita
 - `classic-mac-ui` (botones secundarios redondeados) — se queda como está — "lo demas toma tus recomendaiones" — 2026-12-23
 - `sample.seedColor` ("Color semilla"), `sample.popArtPow` ("¡PAM!"), `sample.handDrawnNote` ("¡me encanta!"), `sample.macFile` ("Archivo"), `sample.macEdit` ("Edición"), `sample.macView` ("Visualización"), `sample.macSpecial` ("Especial"), `sample.macDisk` ("Disco duro"), `sample.macTrash` ("Papelera") — se quedan como están — "lo demas toma tus recomendaiones" — 2026-12-23
 
+## 6. Estilos alternativos (chat principal, 2026-12-25)
+
+- `acid-graphics`, `indie-web-revival`, `lain-web`, `metalheart`, `neo-gothic`, `net-art`, `pc-98`, `punk-zine`, `scene-myspace`, `seapunk`, `silicon-dreams`, `terminal-ui`, `weirdcore`: aprobados en conjunto, EN y ES, sin correcciones. Sergio no los nombró uno por uno; respondió a la unión de los 13: "le deja todo verificado, ya todo lo miré, está bien, perfecto" (2026-12-25). Se le avisó antes de que el español era borrador, de los ejemplos flojos y de que nadie que hable japonés ha leído los rótulos.
+
 ## Pendiente
 
 - Punto 3: las frases largas de las demos se revisaron solo en parte.
