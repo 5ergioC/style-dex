@@ -18,8 +18,7 @@
 }
 
 .ring,
-.dot,
-.trail {
+.dot {
   position: absolute;
   z-index: 6;
   left: 0;
@@ -33,7 +32,7 @@
   transition: opacity 160ms;
 }
 
-.layer[data-blend="normal"] :is(.ring, .dot, .trail) {
+.layer[data-blend="normal"] :is(.ring, .dot, .ribbon) {
   mix-blend-mode: normal;
 }
 
@@ -85,8 +84,7 @@
 }
 
 /* Hotspot: no lag, marks where a click lands whenever the native cursor is hidden (inside zones). */
-.dot::before,
-.trail::before {
+.dot::before {
   content: "";
   position: absolute;
   left: -3px;
@@ -97,21 +95,27 @@
   background: var(--cursor-ink);
 }
 
-.layer[data-visible][data-zone]:not([data-mode="text"]) .dot {
+.layer[data-visible][data-zone]:not([data-mode="text"], [data-mode="label"], [data-mode="trail"]) .dot {
   opacity: 1;
 }
 
-/* Trail: fading, shrinking dots at older pointer positions. */
-.trail::before {
-  left: -5px;
-  top: -5px;
-  width: 10px;
-  height: 10px;
-  transform: scale(calc(1 - var(--i) * 0.06));
+/* Ribbon behind every movement: cursor.tsx writes its outline each frame. */
+.ribbon {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  fill: var(--cursor-ribbon, var(--cursor-ink));
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: opacity 160ms;
 }
 
-.layer[data-visible][data-mode="trail"] .trail {
-  opacity: calc((1 - var(--i) / 12) * 0.85);
+.layer[data-visible] .ribbon {
+  opacity: 1;
 }
 
 /* Modes. Outside zones: a small disc that trails the native cursor. */
@@ -129,7 +133,7 @@
 }
 
 .layer[data-mode="label"] .fill {
-  --fs: 0.75;
+  --fs: var(--cursor-label-scale, 0.75);
   background: var(--cursor-accent);
 }
 
@@ -138,7 +142,12 @@
 }
 
 .layer[data-mode="trail"] .fill {
-  --fs: 0.12;
+  --fs: 0;
+}
+
+.layer[data-mode="trail"] .outline {
+  --os: 0.24;
+  opacity: 1;
 }
 
 .layer[data-mode="spotlight"] .fill,
@@ -190,9 +199,9 @@
 }
 
 /*
- * Still picture of the cursor: a fading trail of dots running up into a ring (accent-filled with a
+ * Still picture of the cursor: the ribbon running up into a ring (accent-filled with a
  * label when it has one). Shown on touch screens, under reduced motion and while the pointer is away.
- * The consumer sizes and places .still; the dots run from its bottom-left to the ring at top-right.
+ * The consumer sizes and places .still; the ribbon runs from its bottom-left to the ring at top-right.
  */
 .still.still {
   position: absolute;
@@ -201,24 +210,13 @@
   transition: opacity 200ms;
 }
 
-/* In the sample the still sits after the layer and steps aside while the live cursor is shown. */
-.layer[data-visible] ~ .still {
-  opacity: 0;
-}
-
-.stillDot {
-  /* t: 0 at the start of the trail, near 1 at the ring. */
-  --t: calc(1 - (var(--i) + 1) / (var(--n) + 1));
+.stillRibbon {
   position: absolute;
-  left: calc(var(--t) * 72%);
-  top: calc(82% - var(--t) * 56%);
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--cursor-ink, #ffffff);
-  mix-blend-mode: difference;
-  opacity: calc(0.15 + var(--t) * 0.7);
-  transform: translate(-50%, -50%) scale(calc(0.45 + var(--t) * 0.55));
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--cursor-ink, #ffffff);
+  opacity: 0.8;
 }
 
 .stillRing {

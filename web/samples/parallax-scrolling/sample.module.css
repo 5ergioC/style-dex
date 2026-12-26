@@ -1,50 +1,111 @@
 /*
- * Parallax scrolling: the demo's five ridges (ParallaxDecor, samples/parallax-art.ts) move at their own speeds, so
- * depth is felt while the page scrolls. Transform only; no movement under reduced motion (WCAG 2.3.3)
- * (data: traits, motion, tokens).
+ * Parallax scrolling: NORTHWARD, a trail guide. The template's title hangs between two planes of one photograph
+ * (Decor.tsx) and the paper-coloured section below is stable: only the scene moves, by transform. No movement
+ * under reduced motion (WCAG 2.3.3) (data: traits, motion, tokens).
  */
 .root,
 .site {
-  --bg: #ffd9b0;
-  --bg-image: linear-gradient(#ffb784 0%, #ffd2a6 45%, #ffe9d2 75%); /* same sky as the demo */
-  --fg: #2a1b36;
-  --muted: #3d2a4f;
-  --surface: rgb(255 248 240 / 0.82);
-  --surface-fg: #2a1b36;
-  --accent: #3d2a4f;
-  --accent-fg: #fff4e0;
-  --border: rgb(61 42 79 / 0.2);
+  --bg: #f4f1ea;
+  --fg: #1d2621;
+  --muted: #48524c;
+  --surface: #ffffff;
+  --surface-fg: #1d2621;
+  --accent: #1d2621;
+  --accent-fg: #f4f1ea;
+  --border: #d5d0c3;
   --border-w: 1px;
-  --radius: 14px;
-  --radius-btn: 999px;
-  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --display-weight: 750;
-  --display-tracking: -0.03em;
-  --btn2-bg: rgb(255 248 240 / 0.7);
-  --btn2-fg: #2a1b36;
-  --btn2-border: #3d2a4f;
+  --radius: 4px;
+  --radius-btn: 4px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --display-weight: 700;
+  --display-tracking: -0.01em;
+  --btn2-fg: #1d2621;
+  --btn2-border: #1d2621;
   --field-bg: #ffffff;
-  --focus: #a35d7a;
+  --field-border: #9aa39c;
+  --focus: #4b7a3a;
 }
 
 .root {
-  min-height: clamp(26rem, 70cqi, 38rem);
+  --pad: clamp(1rem, 4.17cqi, 3.25rem);
+  padding: 0 var(--pad) var(--pad);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "scene scene"
+    "day day"
+    "lead actions"
+    "eyebrow hint"
+    "grid grid";
+  gap: 0 2rem;
 }
 
-/* The sun sits on the farthest plane: it does not move. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 10%;
-  right: 14%;
-  width: clamp(4rem, 14cqi, 7rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fff3df;
-  box-shadow: 0 0 60px 12px rgb(255 243 223 / 0.75);
+.root [data-part="hero"] {
+  display: contents;
+}
+
+.root [data-part="title"] {
+  z-index: 1;
+  grid-area: scene;
+  min-height: max(49cqi, 21rem);
+  margin-inline: calc(-1 * var(--pad));
+  padding: 12.8cqi 4cqi 15cqi;
+  color: #f4f1ea;
+  font: 900 clamp(3.25rem, 12.3cqi, 10rem) / 0.9 "Arial Black", "Segoe UI", sans-serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-shadow: 0 6px 30px rgb(0 0 0 / 0.25);
+  transform: translate3d(0, calc(var(--depth, 0) * -8cqi), 0);
+}
+
+.root [data-part="lead"] {
+  grid-area: lead;
+  max-width: 45rem;
+  margin-top: 0.5em;
+  font-size: clamp(1rem, 1.67cqi, 1.25rem);
+}
+
+.root [data-part="actions"] {
+  grid-area: actions;
+  align-self: end;
+  margin: 0;
+}
+
+.root [data-part="eyebrow"] {
+  grid-area: eyebrow;
+  margin-top: 0.75rem;
+  font-family: var(--font);
 }
 
 .root [data-part="grid"] {
-  align-self: end;
+  grid-area: grid;
+  margin-top: clamp(1.75rem, 3.5cqi, 2.75rem);
+}
+
+/* The photo sets its text in from the edge. */
+@container (min-width: 60rem) {
+  .root [data-part="lead"],
+  .root [data-part="eyebrow"] {
+    margin-left: 8.33cqi;
+  }
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "scene" "day" "lead" "actions" "hint" "eyebrow" "grid";
+  }
+  .root [data-part="title"] {
+    padding-top: 6.5rem;
+    font-size: clamp(2.25rem, 14cqi, 5rem);
+  }
+  /* Compare's shared headline is longer: three lines stay above the ridge. */
+  [data-words="shared"] > .root [data-part="title"] {
+    padding-top: 5rem;
+    font-size: 9.5cqi;
+  }
+  .root [data-part="actions"] {
+    margin-block: 1.25rem 1rem;
+  }
 }

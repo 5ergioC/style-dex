@@ -1,6 +1,6 @@
 /**
- * Shared op art drawing, so the boxed live sample (OpArtDecor) and the full-screen demo (OpArtDemo) draw the
- * same optical fields with the same palette and sizes: a checkerboard that bulges under a lens, ripple
+ * Op art drawing for the full-screen demo (OpArtDemo); the boxed sample (OpArtDecor) draws its own swell and only
+ * borrows the easing. Three optical fields with one palette and set of sizes: a checkerboard that bulges under a lens, ripple
  * stripes, and two sets of concentric rings that make moiré. Canvas 2D, hard edges, black and white plus
  * one red-orange accent (data tokens --op-ink, --op-paper, --op-accent, --op-check, --op-ring, --op-stripe).
  * Every field is about half ink and half paper, so swapping fields never flashes the screen bright or dark.

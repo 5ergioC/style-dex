@@ -1,0 +1,162 @@
+/* The photo's sky, bar and customers. Doubled classes beat the template's `.root > *`. */
+.sky.sky {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 0;
+  height: calc(600 * var(--u));
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Grain keeps the wide gradients from banding; the fade ends the sky before the cards. */
+.sky::before,
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.sky::before {
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.sky::after {
+  top: auto;
+  height: 47%;
+  background: linear-gradient(transparent, #0b0b1a);
+}
+
+.lights {
+  position: absolute;
+  inset: calc(-100 * var(--u));
+  opacity: 0.85;
+  transform: translate(var(--x, 0), var(--y, 0));
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Each light is blurred by itself, so its drift only moves a finished layer. */
+.lights i {
+  position: absolute;
+  left: calc(160 * var(--u));
+  top: calc(60 * var(--u));
+  width: calc(520 * var(--u));
+  height: calc(300 * var(--u));
+  border-radius: 50%;
+  background: #3d5afe;
+  filter: blur(calc(80 * var(--u)));
+}
+
+.lights i:nth-child(2) {
+  left: calc(520 * var(--u));
+  top: calc(20 * var(--u));
+  width: calc(460 * var(--u));
+  height: calc(340 * var(--u));
+  background: #8b5cf6;
+}
+
+.lights i:nth-child(3) {
+  left: calc(760 * var(--u));
+  top: calc(180 * var(--u));
+  width: calc(360 * var(--u));
+  height: calc(260 * var(--u));
+  background: #ec4899;
+}
+
+.lights i:nth-child(4) {
+  left: calc(300 * var(--u));
+  top: calc(260 * var(--u));
+  width: calc(420 * var(--u));
+  height: calc(200 * var(--u));
+  background: #22d3ee;
+  opacity: 0.7;
+}
+
+.nav.nav {
+  grid-area: nav;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: max(0.875rem, calc(15 * var(--u)));
+}
+
+.nav b {
+  font-size: max(1.125rem, calc(18 * var(--u)));
+}
+
+.nav > span {
+  display: flex;
+  gap: max(1rem, calc(26 * var(--u)));
+  color: #e4e4f4;
+}
+
+.logos.logos {
+  grid-area: logos;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem max(1.75rem, calc(56 * var(--u)));
+  margin: max(3rem, calc(92 * var(--u))) 0 0;
+  color: #a3a3bd;
+  font-size: max(1rem, calc(17 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lights i {
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+
+  .lights i:nth-child(2) {
+    animation-duration: 19s;
+    animation-direction: alternate-reverse;
+  }
+
+  .lights i:nth-child(3) {
+    animation-duration: 16s;
+    animation-direction: alternate-reverse;
+  }
+
+  .lights i:nth-child(4) {
+    animation-duration: 11s;
+  }
+
+  .sky[data-offscreen] i {
+    animation-play-state: paused;
+  }
+}
+
+/* Passes through the photo's place on the way. */
+@keyframes drift {
+  from {
+    transform: translate(-9%, 6%) scale(0.94);
+  }
+  to {
+    transform: translate(12%, -8%) scale(1.1);
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .sky.sky {
+    height: 36rem;
+  }
+
+  /* The four lights keep their arrangement, scaled up and cropped to the narrow page. */
+  .lights {
+    --u: 1px;
+    inset: -4rem auto auto calc(50% - 38rem);
+    width: 72rem;
+    height: 40rem;
+    opacity: 0.78;
+  }
+
+  .nav > span > span:not(:last-child) {
+    display: none;
+  }
+}

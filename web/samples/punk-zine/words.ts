@@ -13,7 +13,7 @@ export const template: Words<Partial<TemplateWords>> = {
     specimenHeading: "Rub-down letters, one sheet",
     specimenBody: "No E left. Use a 3.",
     label: "Send us your address",
-    placeholder: "you@yourhouse.net",
+    placeholder: "you@yourhouse.example",
     helper: "The e-mail one. No. 8 comes out when the stapler comes back.",
   },
   es: {
@@ -27,7 +27,7 @@ export const template: Words<Partial<TemplateWords>> = {
     specimenHeading: "Letras transferibles, una hoja",
     specimenBody: "Ya no hay E. Usa un 3.",
     label: "Mándanos tu dirección",
-    placeholder: "tu@tucasa.net",
+    placeholder: "tu@tucasa.example",
     helper: "La de correo electrónico. El n.º 8 sale cuando devuelvan la grapadora.",
   },
 };

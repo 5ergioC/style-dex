@@ -1,4 +1,4 @@
-/* Bento box grid: modular tiles with varied spans packed with no gaps left over, one idea per tile, 24px radius, soft shadow, hover scale 1.02 (data: traits, tokens).
+/* Bento box grid: the travel year from the emblem. Tiles of mixed spans packed with no gaps left over, one idea each, one radius, even gutters, no shadows (data: traits, tokens).
  * The template's card grid is dissolved (display: contents) so its parts and the Decor.tsx tiles share one
  * grid, placed by named areas. */
 .root,
@@ -7,19 +7,20 @@
   --fg: #1d1d1f;
   --muted: #55555b;
   --surface: #ffffff;
-  --accent: #1d1d1f;
+  --accent: #0071e3;
   --accent-fg: #ffffff;
   --border: transparent;
   --border-w: 0px;
-  --radius: 24px;
+  --radius: 22px;
   --radius-btn: 999px;
-  --font: -apple-system, "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --display-weight: 650;
-  --display-tracking: -0.03em;
+  --font: "Segoe UI", -apple-system, "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
+  --display-weight: 700;
+  --display-tracking: -0.02em;
   --shadow: 0 4px 6px rgb(0 0 0 / 0.05);
   --field-bg: #f5f5f7;
   --field-border: #d2d2d7;
-  --focus: #2f6fde;
+  --focus: #0071e3;
 }
 
 /* Whole site: visible edges for the site's fields and buttons, which have none of the sample's shadows or tiles. */
@@ -29,85 +30,148 @@
 }
 
 .root {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  --u: calc(100cqi / 960);
+  --pad: calc(20 * var(--u));
+  --radius: calc(22 * var(--u));
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto minmax(calc(230 * var(--u)), auto) minmax(calc(250 * var(--u)), auto) auto;
   grid-template-areas:
-    "hero hero hero stat"
-    "hero hero hero icon"
-    "card card spec chart"
-    "card card field field";
-  grid-auto-rows: minmax(7.5rem, auto);
-  gap: 16px;
+    "title title title title"
+    "card wide wide dark"
+    "card chart cafe blue"
+    "hero spec field field";
+  gap: calc(12 * var(--u));
+  padding: calc(22 * var(--u)) calc(26 * var(--u)) calc(28 * var(--u));
 }
 
 .root [data-part="grid"] {
   display: contents;
 }
 
-.root [data-part="hero"] {
-  grid-area: hero;
-  align-content: center;
-  max-width: none;
-  padding: 1.75rem;
-  background: var(--surface);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+/* The decor sets this headline in black and grey. */
+.root [data-part="title"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-/* The largest tile carries the main message: the photo. */
+.root [data-part="hero"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  align-content: center;
+  min-width: 0;
+  max-width: none;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: none;
+}
+
+.root [data-part="hero"] {
+  grid-area: hero;
+  gap: 0.25rem;
+}
+
+.root [data-part="eyebrow"] {
+  color: #6e6e73;
+  font: 600 max(0.875rem, calc(13 * var(--u))) / 1.4 var(--font);
+}
+
+.root [data-part="lead"] {
+  color: #1d1d1f;
+  font-size: max(1.125rem, calc(21 * var(--u)));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.root [data-part="actions"] {
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.root [data-part="button"] {
+  padding-inline: 1rem;
+  font-size: 0.9375rem;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  padding-inline: 0.5rem;
+}
+
+/* The tallest tile carries the main message: the canyon. */
 .root [data-part="card"] {
   grid-area: card;
+  position: relative;
   align-content: end;
-  min-height: 16rem;
-  color: #ffffff;
-  --surface-fg: #ffffff;
-  --surface-muted: #f2f4f8;
-  background: linear-gradient(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.72) 55%), url("/sample-img/desert-canyons.webp") center / cover;
+  gap: 0;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: linear-gradient(transparent 60%, rgb(0 0 0 / 0.7)), url("/sample-img/bento-box-grid-canyon.webp") center / cover;
+  box-shadow: none;
+  color: #fff;
+}
+
+.root [data-part="card-title"] {
+  font-size: max(1.375rem, calc(28 * var(--u)));
+  line-height: 1.15;
+}
+
+.root [data-part="card-body"] {
+  order: -1;
+  font-size: max(0.875rem, calc(13 * var(--u)));
+  font-weight: 600;
 }
 
 .root [data-part="specimen"] {
   grid-area: spec;
-  min-width: 0;
-  padding: 1rem;
 }
 
 .root [data-part="glyphs"] {
-  font-size: clamp(2rem, 5cqi, 2.5rem);
+  font-size: calc(48 * var(--u));
+  letter-spacing: -0.04em;
 }
 
 .root [data-part="field"] {
   grid-area: field;
 }
 
+.root [data-part="label"] {
+  font-size: max(1.125rem, calc(21 * var(--u)));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"] {
-    transition: transform 200ms ease;
+  .root [data-part="card"] {
+    transition: scale 200ms ease;
   }
-  .root [data-part="card"]:hover,
-  .root [data-part="specimen"]:hover {
-    transform: scale(1.02);
+  .root [data-part="card"]:hover {
+    scale: 1.02;
   }
 }
 
-/* Phones keep a bento: two columns, the photo tall beside the specimen and the chart, the field full width. */
-@container (max-width: 40rem) {
+/* Phones keep a bento: the canyon tall beside two tiles, then pairs. */
+@container (max-width: 47.99rem) {
   .root {
+    --pad: 1rem;
+    --radius: 20px;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
     grid-template-areas:
-      "hero hero"
-      "stat icon"
-      "card spec"
+      "title title"
+      "card dark"
       "card chart"
+      "wide wide"
+      "cafe blue"
+      "hero hero"
+      "spec spec"
       "field field";
-    grid-auto-rows: auto;
-    gap: 12px;
+    gap: 0.625rem;
+    padding: 1.25rem 0.75rem;
   }
-  .root [data-part="hero"] {
-    padding: 1.25rem;
-  }
-  .root [data-part="card"] {
-    min-height: 12rem;
-    padding: 1rem;
-  }
+  .root [data-part="card"] { background-image: linear-gradient(transparent 30%, rgb(0 0 0 / 0.75) 75%), url("/sample-img/bento-box-grid-canyon.webp"); }
+  .root [data-part="glyphs"] { font-size: 3rem; }
 }

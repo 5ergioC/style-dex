@@ -1,7 +1,7 @@
 /*
- * Shader mesh gradient: a full-bleed, slowly drifting colour field (lazy WebGL island, "mesh") behind simple
- * content: the hero type sits straight on the colour, the panels are translucent, and contrast holds on every
- * frame. .gl carries the static radial-gradient fallback (data: traits, tokens, css_hints).
+ * Shader mesh gradient: the first screen of a payments company, a colour field that flows like water (./mesh.ts
+ * through the shared ShaderStage) under a very large white headline, a black button and a pale one. Below it the
+ * page is the gradient's own pale blue. The photo's frame is the static picture without WebGL.
  */
 .root,
 .site {
@@ -20,9 +20,10 @@
   --border-w: 1px;
   --radius: 18px;
   --radius-btn: 999px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.03em;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
+  --display-weight: 700;
+  --display-tracking: -0.05em;
   --btn2-bg: rgb(255 255 255 / 0.7);
   --btn2-fg: #120f3a;
   --btn2-border: rgb(255 255 255 / 0.9);
@@ -36,105 +37,106 @@
   --bg-image: linear-gradient(rgb(255 255 255 / 0.68) 0 100%), radial-gradient(at 20% 30%, #f75092 0, transparent 55%), radial-gradient(at 80% 20%, #9f50d3 0, transparent 50%), radial-gradient(at 50% 90%, #241d9a 0, transparent 60%);
 }
 
-.gl {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(at 20% 30%, #f75092 0, transparent 55%),
-    radial-gradient(at 80% 20%, #9f50d3 0, transparent 50%),
-    radial-gradient(at 50% 90%, #241d9a 0, transparent 60%),
-    #e0eaff;
+.root {
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: 1fr repeat(5, auto) / var(--edge) minmax(0, 1fr) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
+  background: var(--bg);
 }
 
-.gl[data-ready] {
-  background: none;
-}
-
-/* Richer colour than the raw shader (CSS only: the program is shared), and a slow swell so the flow reads. */
-.gl.gl {
-  filter: saturate(1.4) contrast(1.06);
-  transform-origin: 30% 40%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .gl.gl {
-    animation: swell 20s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes swell {
-  from {
-    transform: scale(1.04);
-  }
-  to {
-    transform: scale(1.16) translate(-2%, 1.5%);
-  }
-}
-
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
-}
-
-/*
- * The hero has no box: white type straight on the gradient, held by a soft ink shadow with no edge (a blurred
- * shape behind the text, drawn once) so the lead keeps AA as the colours drift under it.
- */
 .root [data-part="hero"] {
-  justify-self: start;
-  max-width: min(36rem, 80cqi);
-  color: #ffffff;
+  display: contents;
 }
 
-.root [data-part="hero"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -1rem -2rem;
-  border-radius: 50%;
-  background: rgb(18 15 58 / 0.34);
-  filter: blur(40px);
+/* The type lies on the gradient; only the buttons take the pointer from it. */
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
   pointer-events: none;
 }
 
 .root [data-part="eyebrow"] {
-  color: #f3eaff;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  grid-row: 2;
+  justify-self: start;
+  padding: 0.1em 0.7em;
+  border-radius: 99px;
+  font: 600 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
+  /* Small type on a moving gradient: it carries its own ground, like the second button. */
+  background: rgb(255 255 255 / 0.72);
+  color: #111111;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(2.25rem, 7.5cqi, 4.25rem);
+  grid-row: 3;
+  margin: calc(6 * var(--u)) 0 calc(22 * var(--u));
+  font-size: calc(96 * var(--u));
+  line-height: 0.92;
+  white-space: pre-line;
   color: #ffffff;
-  text-shadow:
-    0 2px 6px rgb(18 15 58 / 0.35),
-    0 10px 40px rgb(18 15 58 / 0.45);
 }
 
-.root [data-part="lead"] {
-  color: #ffffff;
-  text-shadow: 0 1px 10px rgb(18 15 58 / 0.6);
+.root [data-part="actions"] {
+  grid-row: 4;
+  gap: calc(14 * var(--u));
+  margin: 0 0 calc(50 * var(--u));
+}
+
+.root [data-part="button"] {
+  pointer-events: auto;
+  min-height: max(2.75rem, 46 * var(--u));
+  padding-inline: max(1.125rem, 22 * var(--u));
+  font-size: max(0.9375rem, 15 * var(--u));
 }
 
 .root [data-part="button"][data-variant="primary"] {
-  --accent: #ffffff;
-  --accent-fg: #241d9a;
-  box-shadow: 0 8px 28px rgb(36 29 154 / 0.35);
+  --accent: #111111;
 }
 
 .root [data-part="button"][data-variant="secondary"] {
-  --btn2-bg: rgb(255 255 255 / 0.16);
-  --btn2-fg: #ffffff;
-  --btn2-border: rgb(255 255 255 / 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  --btn2-fg: #111111;
+  --btn2-border: transparent;
 }
 
-@media (forced-colors: active) {
-  .root [data-part="hero"]::before {
-    display: none;
+.root [data-part="lead"] {
+  grid-area: 5 / 2;
+  max-width: 34em;
+  margin-top: calc(36 * var(--u));
+  font-size: max(1.0625rem, 20 * var(--u));
+  line-height: 1.45;
+}
+
+.root [data-part="grid"] {
+  grid-area: 6 / 2;
+  margin-top: calc(28 * var(--u));
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  background: #f3f7ff;
+}
+
+.root [data-part="glyphs"] {
+  color: #241d9a;
+}
+
+@container (max-width: 46rem) {
+  .root {
+    --edge: 1.25rem;
+    grid-template-rows: 58cqi repeat(5, auto);
+  }
+  .root [data-part="title"] {
+    margin-bottom: 1.5rem;
+    font-size: clamp(2.5rem, 14.2cqi, 5.5rem);
+    letter-spacing: -0.045em;
+  }
+  .root [data-part="actions"] {
+    gap: 0.625rem;
+    margin-bottom: 2rem;
+  }
+  .root [data-part="lead"] {
+    margin-top: 1.5rem;
   }
 }

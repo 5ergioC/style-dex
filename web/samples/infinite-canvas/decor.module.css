@@ -1,44 +1,435 @@
-/* Infinite canvas sample decor. Doubled classes beat the template's `.root > *` (position: relative; z-index: 1). */
-.hint {
-  margin: 0;
-  justify-self: start;
-  padding: 0.25rem 0.625rem;
-  border: 1px dashed currentColor;
-  border-radius: 999px;
-  font: 500 0.8125rem/1.4 var(--font);
-  color: var(--muted);
-  background: var(--bg);
-}
-
-/* The board layer sits under the template parts; notes and connectors live in its world. */
+/* Infinite canvas sample decor: the campaign board. Objects are placed by coordinates; --u is one pixel of the photo.
+   Doubled classes beat the template's `.root > *` (position: relative; z-index: 1). */
 .board.board {
   position: absolute;
   z-index: 0;
   inset: 0;
   overflow: hidden;
+}
+
+.world {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+
+.links,
+.ink {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: #9a9a96;
+  stroke-width: 2;
+}
+
+.ink {
+  stroke: #e8590c;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.object {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u) + var(--head));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  cursor: move;
+}
+
+.object:focus-visible {
+  outline: 3px solid #4f6bed;
+  outline-offset: 3px;
+}
+
+/* A finger may drag what it has selected; anywhere else it scrolls the page. */
+.object[data-on] {
+  touch-action: none;
+}
+
+.frame {
+  padding: calc(8 * var(--u));
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12);
+}
+
+.frame > span {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 0;
+  color: #636363;
+  font-size: clamp(0.75rem, 1.25cqi, 0.9375rem);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.photo,
+.swatches {
+  display: block;
+  height: 100%;
+  background: center / cover no-repeat;
+}
+
+.dunes {
+  --x: 70;
+  --y: 110;
+  --w: 230;
+  --h: 170;
+}
+
+.dunes .photo {
+  background-image: url("/sample-img/infinite-canvas-dunes.webp");
+}
+
+.palette {
+  --x: 470;
+  --y: 70;
+  --w: 170;
+  --h: 120;
+}
+
+.swatches {
+  background: linear-gradient(90deg, #d9a77b 25%, #a35d3c 0 50%, #6b8f9e 0 75%, #2d3a3f 0);
+}
+
+.hero {
+  --x: 440;
+  --y: 230;
+  --w: 200;
+  --h: 250;
+}
+
+.hero .photo {
+  background-image: url("/sample-img/flowers-sill.webp");
+}
+
+.sticky {
+  height: auto;
+  min-height: calc(var(--h) * var(--u));
+  padding: calc(14 * var(--u));
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.12);
+  color: #1e1e1e;
+  font: clamp(0.8125rem, 1.67cqi, 1.25rem) / 1.35 "Segoe Print", "Comic Sans MS", cursive;
+}
+
+.due {
+  --x: 740;
+  --y: 110;
+  --w: 160;
+  --h: 110;
+  background: #ffc7d9;
+  rotate: -1deg;
+}
+
+.empty {
+  --x: 740;
+  --y: 330;
+  --w: 150;
+  --h: 140;
+  background: #b9f0d0;
+  rotate: 2deg;
+}
+
+/* What the toolbar adds, sized in world pixels. */
+.added,
+.rect,
+.ellipse {
+  width: 130px;
+  min-height: 110px;
+  background: #a9d8ff;
+}
+
+.added {
+  rotate: 1.5deg;
+}
+
+.rect,
+.ellipse {
+  height: 100px;
+  min-height: 0;
+  border: 2px solid #4f6bed;
+  background: rgb(79 107 237 / 0.12);
+}
+
+.ellipse {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+}
+
+/* Selection: an outline and four corner handles. */
+.handles {
+  position: absolute;
+  inset: 0;
+  outline: 2px solid #4f6bed;
   pointer-events: none;
 }
 
+.handles::before,
+.handles::after {
+  content: "";
+  position: absolute;
+  right: -7px;
+  left: -7px;
+  height: 12px;
+  background:
+    linear-gradient(#ffffff, #ffffff) 2px 2px / 8px 8px no-repeat,
+    linear-gradient(#4f6bed, #4f6bed) 0 0 / 12px 12px no-repeat,
+    linear-gradient(#ffffff, #ffffff) calc(100% - 2px) 2px / 8px 8px no-repeat,
+    linear-gradient(#4f6bed, #4f6bed) 100% 0 / 12px 12px no-repeat;
+}
+
+.handles::before {
+  top: -7px;
+}
+
+.handles::after {
+  bottom: -7px;
+}
+
+/* Teammates. */
+.cursor {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u) + var(--head));
+  display: flex;
+  gap: 4px;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.cursor[data-who="Ana"] {
+  --ink: #c2410c;
+  --x: 600;
+  --y: 420;
+}
+
+.cursor[data-who="Leo"] {
+  --ink: #2b7d3a;
+  --x: 300;
+  --y: 150;
+}
+
+.cursor svg {
+  width: clamp(1.125rem, 1.9cqi, 1.375rem);
+  height: clamp(1.125rem, 1.9cqi, 1.375rem);
+  fill: var(--ink);
+}
+
+.cursor b {
+  height: max-content;
+  margin-top: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-seen="on"] .cursor {
+    animation: wander 11s ease-in-out infinite;
+  }
+
+  [data-seen="on"] .cursor[data-who="Leo"] {
+    animation: wander-back 14s ease-in-out infinite;
+  }
+}
+
+@keyframes wander {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  40%,
+  62% {
+    transform: translate(calc(70 * var(--u)), calc(-46 * var(--u)));
+  }
+  74%,
+  88% {
+    transform: translate(calc(26 * var(--u)), calc(34 * var(--u)));
+  }
+}
+
+@keyframes wander-back {
+  0%,
+  22%,
+  100% {
+    transform: none;
+  }
+  34%,
+  54% {
+    transform: translate(calc(52 * var(--u)), calc(-64 * var(--u)));
+  }
+  68%,
+  86% {
+    transform: translate(calc(-60 * var(--u)), calc(58 * var(--u)));
+  }
+}
+
 /* Floating chrome stays put while the board moves. */
-.toolbar.toolbar {
+.toolbar.toolbar,
+.zoom.zoom {
   position: absolute;
   z-index: 3;
-  left: 50%;
-  bottom: 0.75rem;
-  translate: -50% 0;
+  bottom: 1.25rem;
+  display: flex;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 20px rgb(0 0 0 / 0.12);
   cursor: auto;
 }
 
-.minimap.minimap {
-  --map-w: 6.5rem;
-  position: absolute;
-  z-index: 3;
-  right: 0.75rem;
-  bottom: 0.75rem;
+.toolbar.toolbar {
+  left: 50%;
+  gap: 6px;
+  padding: 6px;
+  translate: -50% 0;
 }
 
-@container (max-width: 34rem) {
-  .minimap.minimap {
+.zoom.zoom {
+  right: 1.25rem;
+  align-items: center;
+  padding: 0.25rem;
+  font-size: 0.875rem;
+}
+
+.tool,
+.zoom button {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: #1e1e1e;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tool {
+  width: 2.5rem;
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.zoom button {
+  min-width: 1.75rem;
+  height: 2rem;
+  padding-inline: 0.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.tool:hover,
+.zoom button:hover {
+  background: #f1f1ee;
+}
+
+.tool[aria-pressed="true"] {
+  background: #e6eafd;
+  color: #3f59d6;
+}
+
+.tool:focus-visible,
+.zoom button:focus-visible {
+  outline: 2px solid #4f6bed;
+  outline-offset: 1px;
+}
+
+.hint.hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  max-width: 17rem;
+  margin: 0;
+  /* Frames pass under it once the board is zoomed or moved. */
+  border-radius: 6px;
+  background: var(--bg);
+  box-shadow: 0 0 0 4px var(--bg);
+  color: #595957;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+}
+
+@container (max-width: 62rem) {
+  .hint.hint {
+    bottom: 5rem;
+    max-width: none;
+  }
+}
+
+@container (max-width: 44rem) {
+  /* The palette and its note end up on opposite corners here. */
+  .links path:last-child {
     display: none;
+  }
+  .dunes {
+    --x: 14;
+    --y: 146;
+    --w: 170;
+    --h: 126;
+  }
+  .palette {
+    --x: 206;
+    --y: 146;
+    --w: 138;
+    --h: 92;
+  }
+  .hero {
+    --x: 192;
+    --y: 274;
+    --w: 150;
+    --h: 188;
+  }
+  .due {
+    --x: 206;
+    --y: 486;
+    --w: 134;
+    --h: 82;
+  }
+  .empty {
+    --x: 20;
+    --y: 450;
+    --w: 146;
+    --h: 118;
+  }
+  .cursor[data-who="Ana"] {
+    --x: 276;
+    --y: 420;
+  }
+  .cursor[data-who="Leo"] {
+    --x: 92;
+    --y: 212;
+  }
+  .toolbar.toolbar {
+    gap: 1px;
+  }
+  .zoom.zoom {
+    right: 0.75rem;
+    bottom: 5.25rem;
+  }
+  .hint.hint {
+    left: 1rem;
+    bottom: 5.25rem;
+    max-width: calc(100% - 10rem);
+  }
+}
+
+@container (max-width: 21rem) {
+  .tool {
+    width: 2.35rem;
   }
 }

@@ -1,4 +1,4 @@
-/* Bauhaus: type-driven composition (the style name set vertically on a black bar, a huge lowercase title), primaries as flat blocks, circle/square/triangle overlapping on a bar across the hero, visible grid and rules, geometric sans, no shadows (data: traits, tokens, css_hints). */
+/* Bauhaus: the bauhaus woche poster. A ruled modular grid; circle, square and triangle overprinted over a black bar with a huge lowercase title under it; a text column with the dates; three flat colour cells (data: traits, tokens, css_hints). The shapes, menu line and dates are BauhausDecor (Decor.tsx). */
 .root,
 .site {
   --bg: #f4f0e6;
@@ -11,7 +11,8 @@
   --border: #111111;
   --border-w: 2px;
   --radius: 0px;
-  --font: Jost, Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
+  --font: "Century Gothic", Futura, Jost, "Trebuchet MS", system-ui, sans-serif;
+  --font-display: var(--font);
   --display-weight: 800;
   --display-tracking: -0.02em;
   --btn2-bg: #f2b705;
@@ -21,139 +22,162 @@
   --focus: #1f4e9c;
   --dur: 140ms;
   --ease: cubic-bezier(0.3, 0, 0, 1);
-  --shape: clamp(6rem, 30cqi, 16rem);
 }
 
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
 .root {
-  border-top: 14px solid #111;
-}
-
-/* Circle over square, overprinted (multiply), on the right of the hero. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: clamp(1.5rem, 5cqi, 3rem);
-  right: clamp(1rem, 5cqi, 3.5rem);
-  width: var(--shape);
-  aspect-ratio: 1;
-  background:
-    radial-gradient(circle at 64% 38%, #d7261e 0 35%, transparent 35.5%),
-    linear-gradient(#1f4e9c, #1f4e9c) 6% 94% / 46% 46% no-repeat;
-  background-blend-mode: multiply;
-  transition: rotate 700ms var(--ease);
-}
-
-/* A yellow triangle overprinting the circle's lower edge. */
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: calc(clamp(1.5rem, 5cqi, 3rem) + var(--shape) * 0.5);
-  right: calc(clamp(1rem, 5cqi, 3.5rem) - var(--shape) * 0.06);
-  width: calc(var(--shape) * 0.52);
-  aspect-ratio: 1 / 0.9;
-  background: #f2b705;
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  mix-blend-mode: multiply;
-  transition: rotate 700ms var(--ease);
-  transform-origin: 50% 66%;
-}
-
-/* The hero is a two-column grid: the style name runs vertically on a black bar beside the type. */
-.root [data-part="hero"] {
-  grid-template-columns: auto minmax(0, 1fr);
-  column-gap: clamp(0.75rem, 3cqi, 1.5rem);
-  max-width: min(38rem, 64cqi);
-}
-
-.root [data-part="hero"] > * {
-  grid-column: 2;
-}
-
-.root [data-part="eyebrow"] {
-  grid-column: 1;
-  grid-row: 1 / span 4;
-  align-self: stretch;
-  writing-mode: vertical-rl;
-  rotate: 180deg;
-  padding: 0.75rem 0.375rem;
-  background: #111;
-  color: #f4f0e6;
-  font-family: var(--font);
-  font-size: clamp(0.875rem, 2.4cqi, 1.25rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.3em;
-}
-
-.root [data-part="title"] {
-  text-transform: lowercase;
-  line-height: 0.9;
-  font-size: clamp(2.25rem, 8.5cqi, 4.75rem);
-}
-
-/* The bar the shapes stand on, spanning the hero and running on to the right edge. */
-.root [data-part="hero"]::after {
-  content: "";
-  grid-column: 1 / -1;
-  height: 12px;
-  margin-top: 0.75rem;
-  margin-right: calc(-1 * (100cqi - 100%));
-  background: linear-gradient(90deg, #d7261e 0 clamp(2rem, 10cqi, 5rem), #111 0);
-}
-
-.root [data-part="grid"] {
+  --u: calc(100cqi / 960);
+  --rule: 2px solid #111;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: 0;
-  border: 2px solid #111;
+  padding: 0;
+}
+
+/* The hero's parts are cells of the poster's own grid. */
+.root [data-part="hero"] {
+  display: contents;
+}
+
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
+.root [data-part="eyebrow"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The title stands under the bar; the space above it belongs to the shapes. */
+.root [data-part="title"] {
+  z-index: 1;
+  grid-area: 2 / 1 / 6 / 2;
+  align-self: end;
+  padding: calc(336 * var(--u)) calc(24 * var(--u)) calc(10 * var(--u)) calc(40 * var(--u));
+  font-size: calc(70 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  text-transform: lowercase;
+}
+
+.root [data-part="lead"],
+.root [data-part="actions"] {
+  grid-column: 2;
+  margin: 0;
+  padding: calc(16 * var(--u)) calc(28 * var(--u)) 0;
+}
+
+.root [data-part="lead"] {
+  grid-row: 3;
+  color: #111;
+  font-size: max(0.9375rem, calc(15 * var(--u)));
+  text-transform: lowercase;
+}
+
+.root [data-part="actions"] {
+  grid-row: 4;
+  align-content: start;
+  gap: 0;
+}
+
+.root [data-part="button"] {
+  text-transform: lowercase;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  margin-left: -2px;
+}
+
+/* Three flat cells close the poster: yellow, red, black. */
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: var(--rule);
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
+  padding: calc(24 * var(--u)) calc(28 * var(--u));
   border: 0;
-  outline: 2px solid #111;
 }
 
 .root [data-part="card"] {
   background: #f2b705;
+  border-right: var(--rule);
 }
 
 .root [data-part="specimen"] {
-  background: #1f4e9c;
+  background: #d7261e;
   color: #ffffff;
-  --surface-muted: #e6ecf7;
+  border-right: var(--rule);
 }
 
-/* A red square marks the field's corner on the grid, instead of a shape sitting in the form. */
 .root [data-part="field"] {
-  position: relative;
-  border-left: 12px solid #d7261e;
+  background: #111;
+  color: #f4f0e6;
+  --surface-muted: #d9d3c4;
 }
 
-@container (max-width: 36rem) {
+.root :is([data-part="card-title"], [data-part="label"], [data-part="scale"] strong) {
+  font-size: max(1.25rem, calc(22 * var(--u)));
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: lowercase;
+}
+
+.root [data-part="input"] {
+  color: #111;
+  border-color: #f4f0e6;
+}
+
+.root [data-part="mono"] {
+  font-family: inherit;
+}
+
+@container (max-width: 44rem) {
   .root {
-    --shape: clamp(4.5rem, 26cqi, 7rem);
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
   }
 
-  .root [data-part="hero"] {
-    max-width: none;
-    padding-right: calc(var(--shape) * 0.9);
+  .root [data-part="title"] {
+    grid-area: 2 / 1;
+    padding: 58cqi 1rem 0.75rem;
+    font-size: 13cqi;
+  }
+
+  .root [data-part="lead"],
+  .root [data-part="actions"] {
+    grid-column: 1;
+    padding: 0.75rem 1rem 0;
+  }
+
+  .root [data-part="lead"] {
+    grid-row: 4;
+  }
+
+  .root [data-part="actions"] {
+    grid-row: 5;
+  }
+
+  .root [data-part="grid"] {
+    grid-template-columns: 1fr;
+  }
+
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    padding: 1.25rem 1rem;
+    border-right: 0;
+    border-bottom: var(--rule);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="button"]:hover {
     transform: translateX(4px);
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .root:hover::before {
-    rotate: 90deg;
-  }
-
-  .root:hover::after {
-    rotate: -12deg;
   }
 }

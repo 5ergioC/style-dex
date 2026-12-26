@@ -1,109 +1,167 @@
-/* Ukiyo-e decor layers. Doubled classes beat the template's ".root > *" rule (position: relative; z-index: 1). */
-.grain.grain,
+/* Sizes in --u, the photo's pixel (set on the sample's root). Doubled classes beat the template's ".root > *". */
+.header.header,
+.cartouche.cartouche,
+.print.print,
 .seigaiha.seigaiha,
-.kasumi.kasumi,
-.wave.wave,
-.cartouche.cartouche {
+.grain.grain {
   position: absolute;
   z-index: 0;
   pointer-events: none;
 }
 
-/* Washi fibre and faint woodgrain, multiplied onto everything below the content. */
-.grain.grain {
-  inset: 0;
-  width: 100%;
+.header.header {
+  top: calc(26 * var(--u));
+  left: calc(44 * var(--u));
+  right: calc(44 * var(--u));
+  display: flex;
+  align-items: baseline;
+  gap: calc(28 * var(--u));
+  font-size: max(0.8125rem, calc(15 * var(--u)));
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+}
+
+.header b {
+  margin-right: auto;
+  font-size: max(1rem, calc(19 * var(--u)));
+}
+
+/* The print's title in a double-ruled vertical label, with the seal beside it. */
+.cartouche.cartouche {
+  top: calc(80 * var(--u));
+  left: calc(47 * var(--u));
+  display: flex;
+  align-items: flex-start;
+  gap: calc(18 * var(--u));
+}
+
+.cartouche span {
+  /* In vertical text, cqi would measure the height; cqw is the width either way. */
+  --u: calc(100cqw / 960);
+  padding: calc(12 * var(--u)) calc(6 * var(--u));
+  border: 2px solid #1b1b1b;
+  outline: 1px solid #1b1b1b;
+  outline-offset: 3px;
+  background: #f6eedd;
+  font: 400 calc(26 * var(--u)) / 1.1 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+  letter-spacing: 0.12em;
+  writing-mode: vertical-rl;
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: calc(46 * var(--u));
+  aspect-ratio: 1;
+  margin-top: calc(14 * var(--u));
+  background: #c8402e;
+  border-radius: 3px;
+  box-shadow:
+    inset 0 0 0 3px #c8402e,
+    inset 0 0 0 4.5px #f6eedd;
+  color: #f6eedd;
+  font: 400 calc(24 * var(--u)) / 1 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
+}
+
+/* The Great Wave on its paper mount. */
+.print.print {
+  top: calc(82 * var(--u));
+  right: calc(44 * var(--u));
+  box-sizing: border-box;
+  width: calc(582 * var(--u));
+  height: calc(460 * var(--u));
+  padding: calc(14 * var(--u));
+  background: #f6eedd;
+  border: 1px solid #c9b994;
+  box-shadow: 0 18px 40px rgb(60 40 10 / 0.18);
+}
+
+.print span {
+  display: block;
   height: 100%;
-  opacity: 0.16;
-  mix-blend-mode: multiply;
+  overflow: hidden;
 }
 
-/* Seigaiha border band along the top, ruled off by the outline colour. */
-.seigaiha.seigaiha {
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: var(--uk-band);
-  border-bottom: 2.5px solid #1b1b1b;
-}
-
-/* Kasumi: flat banded cloud in the bokashi sky, right of the headline. */
-.kasumi.kasumi {
-  top: calc(var(--uk-band) + clamp(2.5rem, 10cqi, 5rem));
-  right: clamp(4.5rem, 18cqi, 10rem);
-  width: clamp(9rem, 32cqi, 18rem);
-  height: auto;
-  fill: #e9cf98;
-  opacity: 0.9;
-}
-
-/* The Great Wave across the whole lower part; its crest fades up into the paper, the cards sit over it. */
-.wave.wave {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(13rem, 56%, 30rem);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%);
-  mask-image: linear-gradient(to bottom, transparent, #000 22%);
-}
-
-.wave img {
+.print img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 28% 58%;
+  object-position: 30% 40%;
 }
 
-/* Vertical cartouche and red seal, in the top right corner under the band. */
-.cartouche.cartouche {
-  top: calc(var(--uk-band) + clamp(0.75rem, 3cqi, 1.75rem));
-  right: clamp(1rem, 4cqi, 2.5rem);
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
+/* Wave-scale border along the foot, ruled off by the outline colour. */
+.seigaiha.seigaiha {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: var(--band);
+  border-top: 2px solid #1b1b1b;
 }
 
-.cartouche span {
-  writing-mode: vertical-rl;
-  padding: 0.75rem 0.4rem;
-  border: 2.5px solid #1b1b1b;
-  outline: 1px solid #1b1b1b;
-  outline-offset: 3px;
-  background: #f8f1e3;
-  color: #1b1b1b;
-  font: 700 clamp(1.1rem, 3.4cqi, 1.75rem) / 1 "Yu Mincho", "Hiragino Mincho ProN", "MS Mincho", serif;
-  letter-spacing: 0.2em;
+/* Washi: fine fibres and long horizontal grain, printed over everything. */
+.grain.grain {
+  z-index: 2;
+  inset: 0;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.015 0.6' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0 0.15 0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Seal: vermilion block with a paper rule inside and a worn edge. */
-.seal {
-  display: block;
-  width: clamp(2rem, 6cqi, 3.25rem);
-  aspect-ratio: 1;
-  margin-top: clamp(4rem, 12cqi, 7rem);
-  background: #c8402e;
-  border-radius: 3px 1px 4px 2px;
-  box-shadow:
-    inset 0 0 0 4px #c8402e,
-    inset 0 0 0 6px #f2e8d5,
-    inset 0 0 0 10px #c8402e,
-    inset 0 0 0 11px rgb(242 232 213 / 0.7);
-}
-
-@container (max-width: 36rem) {
-  .kasumi.kasumi {
-    right: 3.5rem;
-    opacity: 0.6;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .print img {
+    transform-origin: 62% 72%;
+    transition: transform 2.4s cubic-bezier(0.2, 0, 0.1, 1);
   }
-  .wave.wave {
-    height: clamp(11rem, 48%, 18rem);
+
+  :hover > .print img {
+    transform: scale(1.18);
+  }
+}
+
+@container (max-width: 44rem) {
+  .header.header {
+    top: 1.125rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0 0.875rem;
+  }
+
+  .header b {
+    flex-basis: 100%;
+  }
+
+  .print.print {
+    top: 4.25rem;
+    left: 1.25rem;
+    right: 1.25rem;
+    width: auto;
+    height: 64cqi;
+    padding: 8px;
+  }
+
+  .cartouche.cartouche {
+    top: calc(64cqi + 5.25rem);
+    left: auto;
+    right: 1.5rem;
+    flex-direction: row-reverse;
+    gap: 0.625rem;
+  }
+
+  .cartouche span {
+    padding: 0.5rem 0.25rem;
+    font-size: 1.125rem;
+  }
+
+  .seal {
+    width: 2.125rem;
+    margin-top: 0;
+    font-size: 1.125rem;
   }
 }
 
 @media (forced-colors: active) {
-  .grain.grain,
-  .kasumi.kasumi {
+  .grain.grain {
     display: none;
   }
 }

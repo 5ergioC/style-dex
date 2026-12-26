@@ -1,0 +1,70 @@
+/* --u is one pixel of the 960px emblem (sample.module.css). Doubled classes beat `.root > *`. */
+.bar.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem calc(42 * var(--u));
+  margin: 0;
+  font-size: max(0.875rem, calc(15 * var(--u)));
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Darker than the emblem's orange so small text keeps 4.5:1 on cream. */
+.bar b {
+  color: #a8401b;
+}
+
+.title.title {
+  margin: 0;
+  font-size: calc(56 * var(--u));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.title span {
+  color: #2a7f7f;
+}
+
+.room.room {
+  display: block;
+  width: 100%;
+  height: auto;
+  z-index: 0;
+}
+
+.rays {
+  transition: transform 900ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.lamp {
+  transform-origin: 180px 190px;
+}
+
+@container (min-width: 48rem) {
+  .bar.bar { grid-area: 1 / 1 / 2 / 3; }
+  .title.title { grid-area: 2 / 1; max-width: calc(400 * var(--u)); margin-top: calc(66 * var(--u)); }
+  .room.room { grid-area: 1 / 2 / 6 / 3; width: calc(440 * var(--u)); margin: calc(42 * var(--u)) 0 0 calc(-14 * var(--u)); }
+}
+
+@container (max-width: 47.99rem) {
+  .bar.bar { order: -3; }
+  .title.title { order: -1; font-size: clamp(2.125rem, 11cqi, 4rem); }
+  .room.room { order: 1; max-width: 30rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room:hover .rays {
+    transform: rotate(45deg);
+  }
+  .room:hover .lamp {
+    animation: swing 2.4s ease-in-out;
+  }
+}
+
+@keyframes swing {
+  20% { transform: rotate(7deg); }
+  45% { transform: rotate(-5deg); }
+  70% { transform: rotate(3deg); }
+  88% { transform: rotate(-1deg); }
+}

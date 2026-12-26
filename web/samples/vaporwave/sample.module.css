@@ -1,7 +1,8 @@
 /*
- * Vaporwave: a frozen old operating system on a pastel pink-to-cyan desktop. A cut-out marble bust in front of a
- * window and its drag trail, a chequered plaza floor and vertical katakana (Decor.tsx), a wide classical serif
- * title and scanlines. No sunset or neon grid, which belong to synthwave (data: traits, palette, css_hints).
+ * Vaporwave: the desktop of a frozen computer at 3:14 AM, in a plaza that is closed. Pastel pink to cyan, a full-width
+ * title behind a marble bust, a window and its drag trail, a chequered floor, katakana and a taskbar (./Decor.tsx).
+ * Everything readable sits in grey bevelled windows. No sunset or neon grid, which belong to synthwave
+ * (data: traits, palette, css_hints).
  */
 .root,
 .site {
@@ -19,15 +20,15 @@
   --radius: 0px;
   --radius-btn: 0px;
   --font: Tahoma, "MS Sans Serif", "Segoe UI", system-ui, sans-serif;
-  --font-display: "Times New Roman", Georgia, serif;
+  --font-display: "Arial Black", Arial, sans-serif;
   --display-weight: 700;
-  --display-tracking: 0.06em;
+  --display-tracking: 0.02em;
   --shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
   --btn2-fg: #111111;
   --btn2-border: #808080;
   --field-bg: #ffffff;
   --field-border: #808080;
-  --focus: #b967ff;
+  --focus: #6a1fb0;
   color-scheme: light;
 }
 
@@ -38,78 +39,213 @@
 }
 
 .root {
-  overflow: hidden;
+  --u: calc(100cqi / 960);
+  --bevel: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='16' shape-rendering='crispEdges'%3E%3Crect width='18' height='16' fill='%230a0a0a'/%3E%3Crect width='17' height='15' fill='%23fff'/%3E%3Crect x='1' y='1' width='16' height='14' fill='%23c0c0c0'/%3E%3Cpath d='M6 5l6 6m0-6l-6 6' stroke='%23000' stroke-width='1.8' shape-rendering='geometricPrecision'/%3E%3C/svg%3E");
+  --btn2-shadow: var(--bevel);
+  --violet: linear-gradient(90deg, #7a24c2 45%, #ff71ce);
+  --teal: linear-gradient(90deg, #007474 45%, #01cdfe);
+  padding: 0;
+  gap: 0;
+  background-image: linear-gradient(160deg, #ff9ed8 0%, #c79bff 48%, #7fe3ff 100%);
 }
 
-/* Scanlines over the whole desktop */
+/* Scanlines over the whole desktop. */
 .root::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 3;
   background: repeating-linear-gradient(transparent 0 2px, rgb(45 27 78 / 0.07) 2px 3px);
   pointer-events: none;
 }
 
-.root [data-part="hero"] {
-  max-width: min(34rem, 54cqi);
-}
-
-.root [data-part="eyebrow"] {
-  font-family: "Yu Gothic", "MS Gothic", var(--font);
-  letter-spacing: 0.5em;
-  color: #2d1b4e;
+/* z-index auto: the title goes behind the bust, the dialog in front of it. */
+.root > [data-part="hero"] {
+  z-index: auto;
+  grid-template-columns: calc(520 * var(--u)) minmax(0, calc(330 * var(--u)));
+  grid-template-rows: calc(284 * var(--u)) auto auto 1fr;
+  gap: 0;
+  max-width: none;
+  min-height: calc(580 * var(--u));
+  padding-top: calc(34 * var(--u));
 }
 
 .root [data-part="title"] {
-  text-transform: uppercase;
-  color: #2d1b4e;
-  text-shadow: 3px 0 0 #ff71ce, -3px 0 0 #01cdfe;
+  grid-area: 1 / 1 / auto / span 2;
+  margin-left: calc(40 * var(--u));
+  color: #ffffff;
+  font-size: calc(74 * var(--u));
+  line-height: 1;
+  text-shadow: 0.055em 0 #ff71ce, -0.055em 0 #01cdfe;
 }
 
-/* Cards, specimen and field become bevelled windows with a title bar */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
+/* Compare's longer headline would lose its middle behind the bust: it fits on one line and stands in front. */
+.root:has(> [data-shared]) [data-part="title"] {
   position: relative;
-  padding-top: 2.25rem;
-  background: #c0c0c0;
-  box-shadow: var(--shadow);
+  z-index: 2;
+  font-size: 5.3cqi;
 }
 
-.root [data-part="card"]::before,
+/* The Mall 95 dialog: caption bar, message and buttons, stacked into one window. */
+.root :is([data-part="eyebrow"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 2;
+  grid-column: 2;
+  background: #c0c0c0;
+}
+
+.root [data-part="eyebrow"] {
+  grid-row: 2;
+  padding: 3px 1.75rem 0 0.75rem;
+  background: var(--close) right 6px top 6px no-repeat, var(--teal) 3px 3px / calc(100% - 6px) 100% no-repeat, #c0c0c0;
+  box-shadow: inset 1px 1px #ffffff, inset -1px 0 #0a0a0a, inset 2px 2px #dfdfdf, inset -2px 0 #808080;
+  color: #ffffff;
+  font: 700 0.8125rem/1.375rem var(--font);
+}
+
+.root [data-part="eyebrow"]::before {
+  content: "Ｍａｌｌ ９５ · ";
+}
+
+.root [data-part="lead"] {
+  grid-row: 3;
+  min-height: 4.5rem;
+  padding: 1.125rem 1rem 0.75rem 4rem;
+  box-shadow: inset 1px 0 #ffffff, inset -1px 0 #0a0a0a, inset 2px 0 #dfdfdf, inset -2px 0 #808080;
+  color: #000000;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.root [data-part="lead"]::before {
+  content: "i";
+  content: "i" / "";
+  position: absolute;
+  left: 1rem;
+  top: 1.125rem;
+  width: 2.125rem;
+  border-radius: 50%;
+  background: #ff71ce;
+  box-shadow: inset -2px -2px rgb(0 0 0 / 0.25);
+  color: #ffffff;
+  font: 700 1.375rem/2.125rem Georgia, serif;
+  text-align: center;
+}
+
+.root [data-part="actions"] {
+  grid-row: 4;
+  align-self: start;
+  justify-content: center;
+  margin: 0;
+  padding: 0.25rem 1rem 1rem;
+  box-shadow: inset 1px 0 #ffffff, inset -1px -1px #0a0a0a, inset 2px 0 #dfdfdf, inset -2px -2px #808080;
+}
+
+.root.root [data-part="button"] {
+  min-width: 6.25rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 1rem;
+  background: #c0c0c0;
+  box-shadow: var(--bevel);
+  color: #111111;
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  outline: 1px dotted #000000;
+  outline-offset: -5px;
+}
+
+.root.root [data-part="button"]:active {
+  box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #ffffff, inset 2px 2px #808080;
+}
+
+/* More windows on the plaza floor. */
+.root [data-part="grid"] {
+  z-index: 2;
+  gap: 1.5rem;
+  padding: 0 calc(40 * var(--u)) 2rem;
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  --caption: var(--violet);
+  position: relative;
+  padding: 2.5rem 1.125rem 1.125rem;
+  background: var(--close) right 6px top 6px no-repeat, var(--caption) 3px 3px / calc(100% - 6px) 1.375rem no-repeat, #c0c0c0;
+}
+
+.root [data-part="specimen"] {
+  --caption: var(--teal);
+}
+
+.root [data-part="card-title"],
 .root [data-part="specimen"]::before,
 .root [data-part="field"]::before {
-  content: "";
   position: absolute;
-  left: 3px;
-  right: 3px;
   top: 3px;
-  height: 1.25rem;
-  background: linear-gradient(90deg, #8b2fd6, #ff71ce);
+  left: 0.6875rem;
+  right: 2rem;
+  overflow: hidden;
+  color: #ffffff;
+  font: 700 0.8125rem/1.375rem var(--font);
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .root [data-part="specimen"]::before {
-  background: linear-gradient(90deg, #008080, #01cdfe);
+  content: "２Ｆ．ｆｏｎ";
+  content: "２Ｆ．ｆｏｎ" / "";
 }
 
-.root [data-part="button"] {
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
-}
-
-.root.root [data-part="button"][data-variant="secondary"] {
-  background: #c0c0c0;
-  border-color: transparent;
-  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #ffffff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+.root [data-part="field"]::before {
+  content: "ＣＬＵＢ";
+  content: "ＣＬＵＢ" / "";
 }
 
 .root [data-part="glyphs"] {
-  color: #8b2fd6;
+  color: #ffffff;
+  text-shadow: 3px 0 #ff71ce, -3px 0 #01cdfe, 0 0 1px #2d1b4e;
 }
 
-/* Phones: the window sits beside the headline (Decor.tsx). */
-@container (max-width: 40rem) {
-  .root [data-part="hero"] {
-    max-width: 64cqi;
+.root [data-part="input"] {
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff, inset 2px 2px #0a0a0a;
+}
+
+@container (max-width: 45.99rem) {
+  .root {
+    --u: calc(100cqi / 560);
+  }
+
+  .root > [data-part="hero"] {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: calc(410 * var(--u)) auto auto auto;
+    min-height: 0;
+    padding: calc(24 * var(--u)) 1rem 1.5rem;
+  }
+
+  .root [data-part="title"] {
+    grid-column: 1;
+    margin: 0;
+    font-size: calc(54 * var(--u));
+  }
+
+  .root :is([data-part="eyebrow"], [data-part="lead"], [data-part="actions"]) {
+    grid-column: 1;
+    width: 100%;
+    max-width: 24rem;
+    justify-self: end;
+  }
+
+  .root [data-part="grid"] {
+    padding: 0 1rem 1.5rem;
+  }
+}
+
+@container (min-width: 32rem) and (max-width: 45.99rem) {
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
   }
 }

@@ -1,63 +1,121 @@
 /*
- * Kinetic typography: huge display type split into letters that rise and ripple, swell under the pointer and skew
- * with it, plus repetition and outline versions of the title in two marquee rows going opposite ways
- * (KineticTypeDecor, sharing ./kinetic with the full-screen demo). Under reduced motion the text is static
- * (data: traits, motion, tokens).
+ * Kinetic typography: the poster of a type festival. Huge lines stacked tight: two outlined ones sliding in opposite
+ * directions, a word leaping letter by letter, the title rising in and rippling, and a band along the bottom
+ * (KineticTypeDecor, sharing ./kinetic with the full-screen demo). Letters swell under the pointer. Under reduced
+ * motion the poster is still (data: traits, motion, tokens).
  */
 .root,
 .site {
-  --bg: #f6d6c8;
-  --fg: #111111;
-  --muted: #2b211c;
-  --surface: #ffffff;
-  --surface-fg: #111111;
-  --accent: #c43d12;
-  --accent-fg: #ffffff;
-  --border: #111111;
+  --bg: #111111;
+  --fg: #f6d6c8;
+  --muted: #d9b8aa;
+  --surface: #1c1a19;
+  --surface-fg: #f6d6c8;
+  --accent: #e84a1b;
+  --accent-fg: #111111;
+  --border: #f6d6c8;
   --border-w: 2px;
   --radius: 0px;
-  --radius-btn: 999px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
-  --display-weight: 400;
-  --display-tracking: 0;
-  --btn2-fg: #111111;
-  --field-bg: #ffffff;
-  --focus: #c43d12;
+  --radius-btn: 0px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: "Arial Black", Impact, sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.04em;
+  --btn2-fg: #f6d6c8;
+  --field-bg: #111111;
+  --field-placeholder: #d9b8aa;
+  --focus: #ffffff;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  color-scheme: dark;
 }
 
 .root {
-  /* Named so the decor's full-bleed band can cancel it. Same value as the template's default. */
-  --kt-pad: clamp(1rem, 4cqi, 2.5rem);
-  padding: var(--kt-pad);
+  --kt-pad: clamp(1rem, 3.75cqi, 3rem);
+  --type: 13.33cqi;
+  --leading: 0.84;
+  padding: 0 var(--kt-pad) var(--kt-pad);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-template-areas:
+    "nav nav"
+    "first first"
+    "leap leap"
+    "third third"
+    "title title"
+    "band band"
+    "lead actions"
+    "eyebrow actions"
+    "grid grid";
+  gap: 0;
 }
 
-/* The marquee band (order 1, from the decor) sits between the hero and the cards. */
-.root [data-part="grid"] {
-  order: 2;
+.root [data-part="hero"] {
+  display: contents;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(2.5rem, 11cqi, 7rem);
-  line-height: 0.9;
+  z-index: 1;
+  grid-area: title;
+  margin-bottom: 4.4cqi;
+  padding-left: 0.05em;
+  font-size: var(--type);
+  line-height: var(--leading);
   text-transform: uppercase;
-  color: #c43d12;
   transform-origin: 0 100%;
-  /* --kx (-1..1) follows the pointer across the hero; written by the decor, never under reduced motion. */
+  /* --kx (-1..1) follows the pointer across the sample; written by the decor, never under reduced motion. */
   transform: skewX(calc(var(--kx, 0) * -7deg));
   transition: transform 500ms var(--ease);
 }
 
+.root [data-part="lead"] {
+  grid-area: lead;
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+  color: var(--fg);
+  font-size: clamp(1rem, 1.7cqi, 1.25rem);
+}
+
 .root [data-part="eyebrow"] {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.2em;
-  color: #111;
+  grid-area: eyebrow;
+  margin-top: 0.75rem;
+  font-family: var(--font);
+}
+
+.root [data-part="actions"] {
+  grid-area: actions;
+  align-content: start;
+  justify-content: flex-end;
+  margin-top: clamp(1.5rem, 3cqi, 2.25rem);
+}
+
+.root [data-part="button"] {
+  font-weight: 700;
+}
+
+.root [data-part="grid"] {
+  grid-area: grid;
+  margin-top: clamp(1.75rem, 4cqi, 3rem);
+}
+
+.root [data-part="card-title"] {
+  letter-spacing: -0.02em;
 }
 
 .root [data-part="glyphs"] {
-  font-size: 4rem;
   color: transparent;
-  -webkit-text-stroke: 2px #111;
+  -webkit-text-stroke: 1.5px #f6d6c8;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    --type: 17cqi;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nav" "first" "leap" "third" "title" "band" "lead" "actions" "eyebrow" "grid";
+  }
+  .root [data-part="title"] {
+    margin-bottom: 1.5rem;
+    /* The longest word of the shared texts still fits. */
+    font-size: min(var(--type), 15.5cqi);
+  }
+  .root [data-part="actions"] {
+    justify-content: flex-start;
+  }
 }

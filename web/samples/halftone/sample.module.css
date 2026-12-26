@@ -1,4 +1,8 @@
-/* Halftone: a two-ink dot screen whose dot size follows the tone, crisp edges; text stays off the dots (data: traits, tokens, css_hints). */
+/*
+ * Halftone: a record sleeve in three inks on paper. The singer is a black dot screen over flat yellow, a red dot
+ * field shrinks as it rises behind the button, and the headline is as heavy as the ink allows (./Decor.tsx). Body
+ * text stays on clean paper, never on the dots.
+ */
 .root,
 .site {
   --bg: #f4efe6;
@@ -6,53 +10,141 @@
   --muted: #2e2b27;
   --surface: #f4efe6;
   --surface-fg: #111111;
-  --accent: #111111;
-  --accent-fg: #f4efe6;
+  --accent: #1d6fd8;
+  --accent-fg: #ffffff;
   --border: #111111;
-  --border-w: 2px;
+  --border-w: 3px;
   --radius: 0px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-display: Impact, "Arial Narrow Bold", "Arial Black", sans-serif;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: "Arial Black", Impact, sans-serif;
   --display-weight: 400;
-  --display-tracking: 0.01em;
+  --display-tracking: -0.02em;
+  --btn-border: #111111;
+  --btn2-bg: #f4efe6;
   --btn2-fg: #111111;
-  --btn2-border: #1d6fd8;
+  --btn2-border: #111111;
   --field-bg: #ffffff;
-  --focus: #e63946;
+  --focus: #b3202d;
+  color-scheme: light;
 }
 
-/* The dot screen is HalftoneDecor (decor.tsx). The copy sits on clean paper left of the tone, so the
-   dots never pass under text, and nothing opaque covers the screen. */
+.root {
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: repeat(4, auto) 1fr auto / var(--edge) minmax(0, 1fr) calc(400 * var(--u)) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
+}
+
 .root [data-part="hero"] {
+  display: contents;
+}
+
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
   position: relative;
   z-index: 1;
+  grid-column: 2;
   justify-self: start;
-  max-width: min(30rem, 52cqi);
-  padding: 0.25rem 0 0.25rem 1.25rem;
-  border-left: 6px solid #111;
 }
 
+.root [data-part="eyebrow"] {
+  grid-row: 1;
+  margin-top: calc(56 * var(--u));
+  font: 600 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
+}
+
+/* Black, red, black: one ink per line. */
 .root [data-part="title"] {
-  font-size: clamp(2rem, 7cqi, 4rem);
-  line-height: 0.95;
+  grid-row: 2;
+  margin: calc(5 * var(--u)) 0 0 calc(-4 * var(--u));
+  font-size: calc(90 * var(--u));
+  line-height: 0.86;
   text-transform: uppercase;
+  white-space: pre-line;
+  background: linear-gradient(#111 1lh, #e63946 0 2lh, #111 0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* A screen-tone band on top of the card: two dot sizes interleaved, fading out. */
-.root [data-part="card"]::before {
-  content: "";
-  display: block;
-  height: 3rem;
-  margin: -1.25rem -1.25rem 0.5rem;
-  background:
-    radial-gradient(circle, #1d6fd8 1px, transparent 1.5px) 0 0 / 8px 8px,
-    radial-gradient(circle, #1d6fd8 2.6px, transparent 3px) 4px 4px / 8px 8px;
-  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
-  mask-image: linear-gradient(to bottom, #000, transparent);
-  border-bottom: 2px solid #111;
+.root [data-part="lead"] {
+  grid-row: 3;
+  max-width: calc(420 * var(--u));
+  margin-top: calc(40 * var(--u));
+  font-size: max(1.0625rem, 18 * var(--u));
+  font-weight: 600;
+  line-height: 1.45;
+  color: #111;
+}
+
+.root [data-part="actions"] {
+  grid-row: 4;
+  margin-top: calc(28 * var(--u));
+}
+
+.root [data-part="button"] {
+  min-height: max(2.875rem, 56 * var(--u));
+  padding-inline: max(1.125rem, 24 * var(--u));
+  font: 400 max(0.9375rem, 16 * var(--u)) / 1 var(--font-display);
+}
+
+.root [data-part="grid"] {
+  grid-area: 6 / 2 / auto / 4;
+  margin-top: calc(40 * var(--u));
+}
+
+.root [data-part="card"] {
+  background: #ffd23f;
+}
+
+.root [data-part="card-title"] {
+  line-height: 1.2;
 }
 
 .root [data-part="glyphs"] {
-  font-family: var(--font-display);
   color: #e63946;
+}
+
+@container (max-width: 46rem) {
+  .root {
+    --edge: 1.25rem;
+    grid-template: repeat(4, auto) 3.5rem auto auto / var(--edge) minmax(0, 1fr) var(--edge);
+  }
+  .root [data-part="eyebrow"] {
+    margin-top: 4rem;
+  }
+  .root [data-part="title"] {
+    margin: 0.5rem 0 0 -0.04em;
+    font-size: clamp(2.75rem, 18cqi, 7rem);
+  }
+  .root [data-part="lead"] {
+    max-width: none;
+    margin-top: 1.5rem;
+  }
+  .root [data-part="actions"] {
+    margin-top: 1.25rem;
+  }
+  .root [data-part="grid"] {
+    grid-area: 7 / 2;
+    margin-top: 1.25rem;
+  }
+}
+
+/* Compare's shared headline has longer words than the photo's. */
+.root:has([data-shared-words]) [data-part="title"] {
+  font-size: calc(64 * var(--u));
+}
+
+@container (max-width: 46rem) {
+  .root:has([data-shared-words]) [data-part="title"] {
+    font-size: 13.5cqi;
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="title"] {
+    background: none;
+    color: CanvasText;
+  }
 }

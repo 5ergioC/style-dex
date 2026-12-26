@@ -1,88 +1,183 @@
 /*
- * Synthwave / Outrun: near-black purple, neon magenta and cyan glow, a perspective grid rolling toward the
- * viewer from the horizon, a low sun whose bars slide down behind wireframe mountains (Decor.tsx), and
- * chrome-outlined type set below the horizon on a dark band. No flicker; still under reduced motion (data:
- * traits, palette, tokens, motion).
+ * Synthwave / Outrun: the tour page of Night Drive. Near-black purple sky, a barred sun behind a slanted chrome title,
+ * a neon script line, a low cyan ridge and a magenta grid that rolls toward the viewer under everything else
+ * (./Decor.tsx) (data: traits, palette, tokens, motion).
  */
 .root,
 .site {
-  --bg: #1a0b2e;
+  --bg: #12061f;
   --fg: #fdf1ff;
   --muted: #d9c6f2;
-  --surface: rgb(43 16 85 / 0.82);
+  --surface: #1a0b2e;
   --surface-fg: #fdf1ff;
   --accent: #ff2a6d;
-  --accent-fg: #1a0b2e;
+  --accent-fg: #12061f;
   --border: #05d9e8;
   --border-w: 1px;
-  --radius: 4px;
+  --radius: 0px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-display: "Arial Black", "Helvetica Neue", sans-serif;
+  --font-display: "Arial Black", Impact, "Helvetica Neue", sans-serif;
   --display-weight: 900;
-  --display-tracking: 0.04em;
-  --shadow: 0 0 12px rgb(5 217 232 / 0.35);
+  --display-tracking: 0.02em;
+  --shadow: 0 0 14px rgb(5 217 232 / 0.5);
   --btn-shadow: 0 0 8px #ff2a6d, 0 0 24px rgb(255 42 109 / 0.6);
-  --btn2-fg: #05d9e8;
+  --btn2-fg: #e8fdff;
+  --btn2-bg: #12061f;
   --btn2-border: #05d9e8;
-  --field-bg: #1a0b2e;
-  --focus: #f9c80e;
-  /* Where the sky ends and the floor starts; read by the decor. */
-  --horizon: clamp(8.5rem, 30cqi, 16rem);
-  --pad: clamp(1rem, 4cqi, 2.5rem);
+  --btn2-shadow: 0 0 14px #05d9e8, inset 0 0 14px rgb(5 217 232 / 0.4);
+  --field-bg: #0d0419;
+  --focus: #ffe55c;
   color-scheme: dark;
 }
 
 .root {
-  padding: var(--pad);
+  --u: calc(100cqi / 960);
+  --horizon: calc(310 * var(--u));
+  padding: 0;
+  gap: 0;
 }
 
 .root [data-part="hero"] {
-  max-width: none;
-  /* The type starts a little below the horizon, after the first rows of the grid. */
-  padding-top: calc(var(--horizon) - var(--pad) + 2.25rem);
-  padding-bottom: 0.5rem;
-  text-align: center;
+  align-content: start;
   justify-items: center;
-}
-
-/* A dark band across the whole sample behind the hero type, so no grid line runs behind the letters. */
-.root [data-part="hero"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: calc(var(--horizon) - var(--pad) + 1rem);
-  bottom: -0.75rem;
-  left: calc(-1 * var(--pad));
-  right: calc(-1 * var(--pad));
-  background: linear-gradient(transparent, rgb(13 5 24 / 0.9) 1.25rem, rgb(13 5 24 / 0.9) calc(100% - 1.25rem), transparent);
-  pointer-events: none;
-}
-
-.root [data-part="eyebrow"] {
-  color: #05d9e8;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-shadow: 0 0 8px rgb(5 217 232 / 0.6);
+  gap: 0;
+  max-width: none;
+  min-height: calc(560 * var(--u));
+  padding: calc(82 * var(--u)) 1rem calc(40 * var(--u));
+  text-align: center;
 }
 
 .root [data-part="title"] {
-  text-transform: uppercase;
-  font-style: italic;
-  color: transparent;
-  background: linear-gradient(#ffffff, #d8e6ff 45%, #6a4c93 50%, #f9c80e 52%, #ff6c11);
+  min-height: calc(var(--horizon) - 82 * var(--u));
+  max-width: 100%;
+  /* Room for the slant, which leans out of the last letter's box. */
+  padding-inline: 0.12em;
+  background: linear-gradient(#bfe9ff 0%, #ffffff 38%, #2b2d5e 49%, #ff9ad5 54%, #fff3fb 78%, #ff2a6d 100%) 0 0 / 100% 1em repeat-y;
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-stroke: 1px #ff2a6d;
-  filter: drop-shadow(0 0 8px rgb(255 42 109 / 0.7));
+  -webkit-text-stroke: 1.5px #ffd1ea;
+  color: transparent;
+  font-size: calc(108 * var(--u));
+  font-style: italic;
+  line-height: 1;
+  text-transform: uppercase;
+  filter: drop-shadow(0 0 10px rgb(255 42 109 / 0.8)) drop-shadow(0 4px 0 #2b1055);
+}
+
+/* The band's own title is one word; the shared one needs three lines above the horizon. */
+.root > [data-shared] + [data-part="hero"] [data-part="title"] {
+  max-width: 11em;
+  font-size: calc(64 * var(--u));
+}
+
+/* The road signs: solid ground behind every line of text, so no grid line runs through the letters. */
+.root [data-part="lead"] {
+  background: #12061f;
+  box-shadow: 0 0 1rem 0.75rem #12061f;
+}
+
+/* Above the lead's glow, which would dim it. */
+.root [data-part="eyebrow"] {
+  position: relative;
+  z-index: 1;
+  background: #12061f;
+  order: 1;
+  margin-top: calc(44 * var(--u));
+  color: #05d9e8;
+  font-family: var(--font);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.root [data-part="lead"] {
+  order: 2;
+  max-width: 33rem;
+  color: #fdf1ff;
+  font-size: 1.0625rem;
 }
 
 .root [data-part="actions"] {
+  order: 3;
   justify-content: center;
+  gap: 1.25rem;
+  margin-top: calc(36 * var(--u));
+}
+
+.root [data-part="button"] {
+  padding: 0.75rem 1.75rem;
+  border-width: 2px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.root [data-part="grid"] {
+  gap: 1.5rem;
+  padding: 0 calc(36 * var(--u)) 2.5rem;
+}
+
+.root [data-part="card-title"] {
+  color: #ffe55c;
+  font-size: 1.25rem;
+  font-style: italic;
+  line-height: 1.15;
+}
+
+.root [data-part="glyphs"] {
+  background: linear-gradient(#bfe9ff 0%, #ffffff 38%, #2b2d5e 49%, #ff9ad5 54%, #fff3fb 78%, #ff2a6d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px #ffd1ea;
+  color: transparent;
+  font-style: italic;
+}
+
+.root [data-part="label"] {
+  color: #05d9e8;
 }
 
 @media (forced-colors: active) {
-  .root [data-part="title"] {
+  .root :is([data-part="title"], [data-part="glyphs"]) {
     background: none;
     color: CanvasText;
+  }
+}
+
+/* Narrow: the same picture, cropped to its middle. */
+@container (max-width: 45.99rem) {
+  .root {
+    --u: calc(100cqi / 560);
+  }
+
+  .root [data-part="hero"] {
+    min-height: 0;
+    padding-bottom: 2.5rem;
+  }
+
+  .root [data-part="title"] {
+    font-size: calc(100 * var(--u));
+  }
+
+  .root [data-part="eyebrow"] {
+    margin-top: 2rem;
+    letter-spacing: 0.1em;
+  }
+
+  .root [data-part="actions"] {
+    margin-top: 1.75rem;
+  }
+
+  .root [data-part="button"] {
+    padding-inline: 1.25rem;
+    letter-spacing: 0.1em;
+  }
+
+  .root [data-part="grid"] {
+    padding: 0 1rem 1.75rem;
+  }
+}
+
+@container (min-width: 32rem) and (max-width: 45.99rem) {
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
   }
 }

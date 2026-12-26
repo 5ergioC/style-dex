@@ -1,120 +1,142 @@
-/* Card-based layout: repeated containers with the same structure, media on top, rounded corners, soft shadow, whole card as one link, reflowing grid (data: traits, tokens). Decor.tsx adds a fanned deck of the same cards beside the hero. */
+/* Card-based layout: the Weeknight Kitchen page from the emblem. Repeated white cards with a photo on top, one radius and one soft shadow, chips above, a grid that reflows (data: traits, tokens). RecipeBoardDecor (Decor.tsx) holds the search, chips and recipes; the template's three parts are a second row of the same card. */
 .root,
 .site {
-  --bg: #eef0f3;
-  --fg: #1d2430;
-  --muted: #4b5566;
+  --bg: #f5f3ef;
+  --fg: #1f1d1a;
+  --muted: #5f594f;
   --surface: #ffffff;
-  --surface-fg: #1d2430;
-  --accent: #2f5fe0;
+  --surface-fg: #1f1d1a;
+  --accent: #1f1d1a;
   --accent-fg: #ffffff;
-  --border: #dfe3ea;
+  --border: #e2ded6;
   --border-w: 1px;
-  --radius: 12px;
-  --radius-btn: 8px;
+  --radius: 14px;
+  --radius-btn: 999px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
   --display-weight: 700;
-  --display-tracking: -0.02em;
-  --shadow: 0 1px 3px rgb(0 0 0 / 0.12);
-  --btn2-fg: #1d2430;
-  --field-bg: #f7f8fa;
-  --focus: #2f5fe0;
+  --display-tracking: -0.01em;
+  --shadow: 0 1px 2px rgb(60 50 30 / 0.06), 0 8px 24px rgb(60 50 30 / 0.08);
+  --btn-shadow: none;
+  --btn2-bg: #ffffff;
+  --btn2-fg: #1f1d1a;
+  --field-bg: #f5f3ef;
+  --focus: #3d7a4a;
 }
 
-/* Leave room for the deck on the right while it shows. */
-@container (min-width: 44rem) {
-  .root [data-part="hero"] {
-    max-width: min(38rem, 60cqi);
-  }
+.root {
+  --u: calc(100cqi / 960);
+  gap: 0 1.5rem;
+  padding: calc(22 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
+}
+
+.root [data-part="hero"] {
+  display: contents;
+}
+
+.root [data-part="title"] {
+  align-self: center;
+  font-size: max(1.375rem, calc(20 * var(--u)));
+  line-height: 1.3;
+}
+
+.root [data-part="eyebrow"] {
+  color: #3d7a4a;
+  font: 600 max(0.8125rem, calc(12 * var(--u))) / 1.4 var(--font);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.root [data-part="lead"] {
+  max-width: 30em;
+  color: #1f1d1a;
+  font-size: max(1.125rem, calc(19 * var(--u)));
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.root [data-part="button"] {
+  font-weight: 400;
 }
 
 .root [data-part="grid"] {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: calc(22 * var(--u));
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  position: relative;
-  padding-bottom: 2.75rem;
-  transition: box-shadow 200ms var(--ease), transform 200ms var(--ease);
+  overflow: hidden;
+  padding: 0 calc(18 * var(--u)) calc(18 * var(--u));
+  border: 0;
 }
 
-/* Every card gets the same media slot on top. */
+/* The same photo slot on top of every card. */
 .root [data-part="card"]::before,
 .root [data-part="specimen"]::before,
 .root [data-part="field"]::before {
   content: "";
-  display: block;
-  margin: -1.25rem -1.25rem 0.75rem;
-  aspect-ratio: 16 / 7;
-  border-radius: 12px 12px 0 0;
-  background: url("/sample-img/salad.webp") center / cover;
-}
-
-.root [data-part="specimen"]::before {
+  height: calc(130 * var(--u));
+  margin: 0 calc(-18 * var(--u)) calc(8 * var(--u));
   background: url("/sample-img/ceramics.webp") center / cover;
 }
 
+.root [data-part="specimen"]::before {
+  background-image: url("/sample-img/library-books.webp");
+}
+
 .root [data-part="field"]::before {
-  background: url("/sample-img/flowers-sill.webp") center / cover;
+  background-image: url("/sample-img/flowers-sill.webp");
 }
 
-/* The same action slot at the foot of every card: the whole card reads as one link. */
-.root [data-part="card"]::after,
-.root [data-part="specimen"]::after,
-.root [data-part="field"]::after {
-  content: "\2192";
-  content: "\2192" / "";
-  position: absolute;
-  right: 1rem;
-  bottom: 0.875rem;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  background: #e8eefc;
-  color: #2f5fe0;
-  font-weight: 700;
-  line-height: 1;
-  transition: transform 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  font-size: max(1.125rem, calc(19 * var(--u)));
+  font-weight: 650;
+  line-height: 1.25;
 }
 
-/* The first card is the top of a small stack: two more cards peek out below it. */
-.root [data-part="card"] {
-  box-shadow:
-    0 1px 3px rgb(0 0 0 / 0.12),
-    0 7px 0 -4px #ffffff,
-    0 8px 0 -3px #d3d8e1,
-    0 14px 0 -8px #fbfbfc,
-    0 15px 0 -7px #d3d8e1;
+.root [data-part="card-body"] {
+  font-size: max(0.9375rem, calc(14 * var(--u)));
+}
+
+.root [data-part="glyphs"] {
+  font-weight: 650;
+}
+
+.root [data-part="input"] {
+  padding-inline: 1.125rem;
+}
+
+@container (min-width: 48rem) {
+  .root { grid-template-columns: minmax(0, 1fr) auto; }
+  .root [data-part="title"] { grid-area: 1 / 1; }
+  .root [data-part="eyebrow"] { grid-area: 4 / 1; margin-top: calc(48 * var(--u)); }
+  .root [data-part="lead"] { grid-area: 5 / 1; margin-top: calc(6 * var(--u)); }
+  .root [data-part="actions"] { grid-area: 5 / 2; align-self: end; margin: 0; }
+  .root [data-part="grid"] { grid-area: 6 / 1 / 7 / 3; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: calc(22 * var(--u)); }
+}
+
+@container (max-width: 47.99rem) {
+  .root { --u: 1px; grid-template-columns: minmax(0, 1fr); gap: 1rem; padding: 1.25rem 1rem 1.75rem; }
+  .root [data-part="title"] { order: -2; }
+  .root [data-part="eyebrow"] { margin-top: 1rem; }
+  .root [data-part="lead"] { margin-top: -0.5rem; }
+  .root [data-part="grid"] { gap: 1.25rem; margin-top: 0.5rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .root [data-part="card"]:hover,
-  .root [data-part="specimen"]:hover,
-  .root [data-part="field"]:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgb(0 0 0 / 0.12);
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    transition: translate 200ms var(--ease), box-shadow 200ms var(--ease);
   }
+}
 
-  /* The stack spreads as the top card lifts. */
-  .root [data-part="card"]:hover {
-    box-shadow:
-      0 8px 20px rgb(0 0 0 / 0.12),
-      0 11px 0 -4px #ffffff,
-      0 12px 0 -3px #d3d8e1,
-      0 22px 0 -8px #fbfbfc,
-      0 23px 0 -7px #d3d8e1;
-  }
-
-  .root [data-part="card"]:hover::after,
-  .root [data-part="specimen"]:hover::after,
-  .root [data-part="field"]:hover::after {
-    transform: translateX(3px);
-    background: #2f5fe0;
-    color: #ffffff;
-  }
+.root [data-part="card"]:hover,
+.root [data-part="specimen"]:hover,
+.root [data-part="field"]:hover {
+  translate: 0 -6px;
+  box-shadow: 0 2px 4px rgb(60 50 30 / 0.08), 0 18px 40px rgb(60 50 30 / 0.16);
 }

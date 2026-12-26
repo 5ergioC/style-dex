@@ -1,7 +1,7 @@
 /*
- * Particle effects: a 2D canvas (ParticlesDecor) of glowing particles linked when close, gathered by the pointer
- * and scattered by a click; paused off-screen or in a hidden tab, one still frame under reduced motion. Without
- * script the CSS dot field below shows. Frosted panels let the field run behind the content (data: traits, motion, tokens).
+ * Particle effects: the page of a device network. The field of dots and links (./Decor.tsx, the photo's own seed)
+ * runs behind everything, opens round the pointer and scatters on a click. White and cyan headline on navy. Without
+ * script the CSS dots below show.
  */
 .root,
 .site {
@@ -11,7 +11,7 @@
     radial-gradient(circle at 70% 60%, #5ce1e6 1px, transparent 1.5px),
     radial-gradient(circle at 45% 80%, #ffffff 0.8px, transparent 1.3px);
   --fg: #f2f5ff;
-  --muted: #b9c2e6;
+  --muted: #c8cde8;
   --surface: rgb(18 26 58 / 0.82);
   --surface-fg: #f2f5ff;
   --accent: #5ce1e6;
@@ -19,18 +19,25 @@
   --border: #2a3668;
   --border-w: 1px;
   --radius: 10px;
-  --radius-btn: 8px;
+  --radius-btn: 10px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
   --display-weight: 700;
-  --display-tracking: -0.02em;
+  --display-tracking: -0.035em;
   --btn2-fg: #f2f5ff;
-  --btn2-border: #ff5c8a;
+  --btn2-border: #5b68a3;
   --field-bg: #0b1026;
   --focus: #ffd166;
   color-scheme: dark;
 }
 
 .root {
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: calc(560 * var(--u)) auto / minmax(0, 1fr);
+  gap: 0;
+  padding: 0 var(--edge) var(--edge);
   background-size: 90px 70px, 130px 110px, 70px 90px;
 }
 
@@ -38,10 +45,78 @@
   background-image: none;
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  background: rgb(18 26 58 / 0.5);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+.root [data-part="hero"] {
+  align-content: start;
+  justify-items: start;
+  gap: 0;
+  max-width: calc(480 * var(--u));
+  padding-top: calc(134 * var(--u));
+}
+
+.root [data-part="eyebrow"] {
+  font: 400 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
+}
+
+.root [data-part="title"] {
+  margin-top: calc(18 * var(--u));
+  font-size: calc(64 * var(--u));
+  line-height: 1;
+  white-space: pre-line;
+  color: #5ce1e6;
+}
+
+.root [data-part="title"]::first-line {
+  color: #ffffff;
+}
+
+.root [data-part="lead"] {
+  max-width: calc(420 * var(--u));
+  margin-top: calc(32 * var(--u));
+  font-size: max(1.0625rem, 18 * var(--u));
+  line-height: 1.5;
+}
+
+.root [data-part="actions"] {
+  margin-top: calc(36 * var(--u));
+}
+
+.root [data-part="button"] {
+  min-height: max(2.75rem, 48 * var(--u));
+  padding-inline: max(1.125rem, 24 * var(--u));
+  font-size: max(1rem, 16 * var(--u));
+  font-weight: 700;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  --btn2-bg: #0b1026;
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  background: #111838;
+}
+
+.root [data-part="glyphs"] {
+  color: #5ce1e6;
+}
+
+@container (max-width: 46rem) {
+  .root {
+    --edge: 1.25rem;
+    grid-template-rows: auto auto;
+  }
+  .root [data-part="hero"] {
+    max-width: none;
+    padding: 72cqi 0 2.25rem;
+  }
+  .root [data-part="title"] {
+    margin-top: 0.5rem;
+    font-size: clamp(2.25rem, 12.4cqi, 5rem);
+  }
+  .root [data-part="lead"] {
+    max-width: none;
+    margin-top: 1rem;
+  }
+  .root [data-part="actions"] {
+    margin-top: 1.5rem;
+  }
 }

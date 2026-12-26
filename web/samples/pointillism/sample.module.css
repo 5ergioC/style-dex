@@ -1,58 +1,137 @@
-/* Pointillism: dabs of unmixed complementary colour on a light ground, kept away from text; light serif (data: traits, tokens, css_hints). */
+/* Pointillism: a museum room about Seurat's Circus Sideshow. A light ground, dark violet serif, five dabs of unmixed colour, and the painting itself, which comes apart into dots under the pointer (PointillismDecor; data: traits, tokens, css_hints). */
 .root,
 .site {
   --bg: #f5f1e8;
-  --fg: #2b2b2b;
-  --muted: #4a4640;
+  --fg: #2f2a40;
+  --muted: #4b4560;
   --surface: #fffdf8;
-  --surface-fg: #2b2b2b;
+  --surface-fg: #2f2a40;
   --accent: #2f5da8;
   --accent-fg: #ffffff;
   --border: #d9d1c0;
   --border-w: 1px;
-  --radius: 6px;
-  --font: "Gill Sans", "Gill Sans MT", Calibri, "Segoe UI", sans-serif;
-  --font-display: "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
-  --display-weight: 400;
+  --radius: 0px;
+  --font: "Segoe UI", "Gill Sans", Calibri, system-ui, sans-serif;
+  --font-display: Georgia, "Palatino Linotype", Palatino, serif;
+  --display-weight: 700;
   --display-tracking: 0;
-  --btn2-fg: #2b2b2b;
+  --btn2-fg: #2f2a40;
   --btn2-border: #e8743b;
   --field-bg: #ffffff;
   --focus: #7a4fa0;
   --dur: 400ms;
 }
 
-/* The dab field (sun over water) is PointillismFieldDecor in Decor.tsx: seeded dabs over the whole sample. */
-
-/* The hero sits on a soft haze of the ground colour, feathered at the edges instead of a hard plate. */
-.root [data-part="hero"] {
-  justify-self: start;
-  max-width: min(32rem, 62cqi);
-  padding: 1rem 1.25rem;
-  border-radius: 1.5rem;
-  background: rgb(245 241 232 / 0.9);
-  box-shadow: 0 0 1.5rem 1rem rgb(245 241 232 / 0.9);
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
+.root {
+  --u: calc(100cqi / 960);
+  gap: calc(44 * var(--u));
+  padding: 0 calc(40 * var(--u)) calc(44 * var(--u));
 }
 
-/* Translucent panels: the dabs show through, unblurred (the colour still mixes in the eye), behind the text. */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  background: rgb(255 253 248 / 0.84);
-  border-color: rgb(217 209 192 / 0.8);
+.root [data-part="hero"] {
+  align-content: start;
+  gap: 0;
+  width: calc(364 * var(--u));
+  max-width: none;
+  min-height: calc(548 * var(--u));
+  padding-top: calc(116 * var(--u));
+}
+
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
+.root [data-part="eyebrow"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .root [data-part="title"] {
-  font-style: italic;
-  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+  font-size: calc(50 * var(--u));
+  line-height: 1.06;
 }
 
-.root [data-part="eyebrow"] {
-  font-family: var(--font);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.root [data-part="lead"] {
+  max-width: 22em;
+  margin-top: calc(66 * var(--u));
+  font-size: max(1rem, calc(16 * var(--u)));
+  line-height: 1.55;
 }
 
-.root [data-part="glyphs"] {
-  font-style: italic;
+/* The painter's five unmixed colours, between the text and the button. */
+.root [data-part="lead"]::after {
+  content: "";
+  display: block;
+  width: 142px;
+  height: 22px;
+  margin-top: calc(28 * var(--u));
+  background:
+    radial-gradient(circle, #e8743b 10.5px, transparent 11px) 0 0 / 22px 22px,
+    radial-gradient(circle, #2f5da8 10.5px, transparent 11px) 30px 0 / 22px 22px,
+    radial-gradient(circle, #c8d94a 10.5px, transparent 11px) 60px 0 / 22px 22px,
+    radial-gradient(circle, #7a4fa0 10.5px, transparent 11px) 90px 0 / 22px 22px,
+    radial-gradient(circle, #d9483b 10.5px, transparent 11px) 120px 0 / 22px 22px;
+  background-repeat: no-repeat;
+}
+
+.root [data-part="actions"] {
+  margin-top: calc(28 * var(--u));
+}
+
+/* A line of loose dabs separates the wall from the reading below it. */
+.root [data-part="grid"] {
+  padding-top: 2.25rem;
+  background:
+    radial-gradient(circle, #2f5da8 3.5px, transparent 4px) 0 0 / 65px 11px repeat-x,
+    radial-gradient(circle, #e8743b 4px, transparent 4.5px) 13px 2px / 65px 11px repeat-x,
+    radial-gradient(circle, #7a4fa0 3px, transparent 3.5px) 26px -1px / 65px 11px repeat-x,
+    radial-gradient(circle, #c8d94a 4px, transparent 4.5px) 39px 1px / 65px 11px repeat-x,
+    radial-gradient(circle, #d9483b 3.5px, transparent 4px) 52px 3px / 65px 11px repeat-x;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding: 1.5rem;
+}
+
+/* The specimen takes the painting's frame. */
+.root [data-part="specimen"] {
+  border: 10px solid #e8dfc8;
+  padding: 1rem;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  font: 700 1.1875rem/1.25 var(--font-display);
+}
+
+@container (max-width: 44rem) {
+  .root {
+    gap: 1.75rem;
+    padding: 0 1.25rem 1.75rem;
+  }
+
+  .root [data-part="hero"] {
+    width: auto;
+    min-height: 0;
+    /* Room for the menu, the frame and its caption, which stand above the text here. */
+    padding-top: calc(76cqi + 8.25rem);
+  }
+
+  .root [data-part="title"] {
+    font-size: clamp(1.875rem, 10cqi, 3rem);
+  }
+
+  .root [data-part="lead"] {
+    max-width: none;
+    margin-top: 0.75rem;
+  }
+
+  .root [data-part="lead"]::after,
+  .root [data-part="actions"] {
+    margin-top: 1.25rem;
+  }
 }

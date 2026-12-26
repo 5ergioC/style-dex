@@ -1,0 +1,53 @@
+/* Paloma's gradient and menu (doubled classes beat the template's `.root > *`). --u is one pixel of the photo. */
+.stage.stage {
+  position: relative;
+  z-index: 0;
+  grid-area: 1 / 1 / 5 / -1;
+  aspect-ratio: 1.6;
+  background: url("/sample-img/shader-mesh-gradient-still.webp") center / 100% 100%;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+.nav.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: calc(25 * var(--u)) calc(40 * var(--u));
+  font-size: max(0.875rem, 15 * var(--u));
+  font-weight: 500;
+  line-height: 1.33;
+  color: #111;
+  pointer-events: none;
+}
+
+.nav b {
+  font-size: 1.2em;
+}
+
+@container (max-width: 46rem) {
+  .stage.stage {
+    aspect-ratio: auto;
+  }
+  .nav.nav {
+    padding: 1.125rem 1.25rem;
+  }
+}
+
+@container (max-width: 26rem) {
+  .nav span {
+    display: none;
+  }
+}

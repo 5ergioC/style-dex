@@ -1,21 +1,22 @@
-/* Flat design: 2D, solid bright fills, no shadows or gradients, 2px radius, fast 150-200ms color shifts (data: tokens). */
+/* Flat design: the Ticktock page. Solid bright fills, no shadows or gradients, fast 150-200ms color shifts (data: tokens).
+ * The panel is one step darker than the photo's turquoise: white text on #1abc9c is only 2.4:1. */
 .root,
 .site {
   --bg: #ffffff;
   --fg: #2c3e50;
   --muted: #3f5163;
   --surface: #ecf0f1;
-  --accent: #c0392b;
+  --accent: #117a65;
   --accent-fg: #ffffff;
   --border: transparent;
   --border-w: 0px;
-  --radius: 2px;
+  --radius: 3px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
-  --display-weight: 800;
+  --display-weight: 700;
   --shadow: none;
-  --btn2-bg: #2c7a4b;
+  --btn2-bg: #34495e;
   --btn2-fg: #ffffff;
-  --btn2-border: #2c7a4b;
+  --btn2-border: #34495e;
   --field-bg: #ffffff;
   --field-border: #95a5a6;
   --focus: #2471a3;
@@ -28,122 +29,183 @@
   --border-w: 1px;
 }
 
-/* Hero: a flat yellow panel in two columns, copy on the left and a flat illustration (::after) on the right. */
+/* Page: bar, panel, phone and a row of three features, edge to edge. Decor.tsx draws the bar and the phone. */
+.root {
+  --u: calc(100cqi / 960);
+  --font-display: var(--font);
+  --side: max(1.25rem, calc(40 * var(--u)));
+  padding: 0;
+  gap: 0;
+}
+
 .root [data-part="hero"] {
+  grid-area: 2 / 1;
+  align-content: center;
+  justify-items: start;
+  gap: 0;
   max-width: none;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: clamp(1rem, 4cqi, 2.5rem);
-  padding: 1.5rem;
-  background: #f1c40f;
-  color: #2c3e50;
-}
-
-.root [data-part="hero"] > * {
-  grid-column: 1;
-}
-
-/*
- * Flat illustration: three solid shapes (sun, two hills) and a 45-degree long shadow under the sun, the
- * classic flat-era tell. No gradients, no outlines.
- */
-.root [data-part="hero"]::after {
-  content: "";
-  grid-column: 2;
-  grid-row: 1 / span 4;
-  align-self: center;
-  width: clamp(7rem, 24cqi, 13rem);
-  aspect-ratio: 6 / 5;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'%3E%3Cpolygon points='95.3,18.7 72.7,41.3 132.7,101.3 155.3,78.7' fill='%23d4ac0d'/%3E%3Ccircle cx='84' cy='30' r='16' fill='%23e67e22'/%3E%3Cpolygon points='6,100 46,38 86,100' fill='%231abc9c'/%3E%3Cpolygon points='54,100 82,58 110,100' fill='%2316a085'/%3E%3C/svg%3E")
-    center / contain no-repeat;
-}
-
-/* Long shadow on the headline: stacked hard offsets in a darker yellow, no blur. */
-.root [data-part="title"] {
-  margin-bottom: 0.375rem;
-  text-shadow:
-    1px 1px 0 #d4ac0d,
-    2px 2px 0 #d4ac0d,
-    3px 3px 0 #d4ac0d,
-    4px 4px 0 #d4ac0d,
-    5px 5px 0 #d4ac0d,
-    6px 6px 0 #d4ac0d,
-    7px 7px 0 #d4ac0d,
-    8px 8px 0 #d4ac0d,
-    9px 9px 0 #d4ac0d,
-    10px 10px 0 #d4ac0d;
-}
-
-.root [data-part="lead"] {
-  color: #2c3e50;
-}
-
-.root [data-part="card"] {
-  background: #2471a3;
+  min-height: calc(300 * var(--u));
+  padding: calc(26 * var(--u)) calc(490 * var(--u)) calc(26 * var(--u)) var(--side);
+  background: #16a085;
   color: #ffffff;
 }
 
-/* Pictographic icon chips: a solid square with a white glyph, colour only. */
-.root [data-part="card-title"]::before {
-  content: "";
-  display: block;
-  width: 2.75rem;
-  height: 2.75rem;
-  margin-bottom: 0.75rem;
-  border-radius: 2px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='%231abc9c'/%3E%3Crect x='11' y='13' width='22' height='18' fill='%23ffffff'/%3E%3Crect x='14' y='17' width='16' height='3' fill='%231abc9c'/%3E%3Crect x='14' y='23' width='10' height='3' fill='%231abc9c'/%3E%3C/svg%3E")
-    center / cover;
+.root [data-part="eyebrow"] {
+  margin-bottom: 0.5rem;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #17222d;
 }
 
-.root [data-part="label"] {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.root [data-part="title"] {
+  font-size: clamp(2rem, 4.6cqi, 3.5rem);
+  letter-spacing: 0;
 }
 
-.root [data-part="label"]::before {
-  content: "";
-  width: 1.75rem;
-  height: 1.75rem;
-  flex: none;
-  border-radius: 2px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' fill='%239b59b6'/%3E%3Crect x='6' y='8' width='16' height='12' fill='%23ffffff'/%3E%3Cpolygon points='6,8 14,15 22,8' fill='%23d7bde2'/%3E%3C/svg%3E")
-    center / cover;
+.root [data-part="lead"] {
+  margin-top: 0.75rem;
+  /* Large text on purpose: white on this green passes from 24px, or bold from 19px. */
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #ffffff;
 }
 
-.root [data-part="glyphs"] {
-  color: #c0392b;
+.root [data-part="actions"] {
+  margin-top: 1.5rem;
 }
 
-.root [data-part="specimen"] {
-  background: #ecf0f1;
+.root [data-part="button"] {
+  font-weight: 700;
 }
 
-.root [data-part="field"] {
-  background: #ecf0f1;
+.root [data-part="button"][data-variant="primary"] {
+  background: #2ecc71;
+  color: #17222d;
 }
 
-.root [data-part="field"] [data-part="input"] {
-  border-width: 2px;
-}
-
-.root [data-part="button"]:hover {
-  background: #a93226;
+.root [data-part="button"][data-variant="primary"]:hover {
+  background: #f1c40f;
 }
 
 .root [data-part="button"][data-variant="secondary"]:hover {
-  background: #23633d;
+  background: #2c3e50;
 }
 
-/* Narrow samples: the copy takes the whole panel and the illustration sits small above it. */
-@container (max-width: 36rem) {
-  .root [data-part="hero"] {
-    grid-template-columns: minmax(0, 1fr);
+.root [data-part="button"]:focus-visible {
+  outline-color: #ffffff;
+}
+
+/* Features: a solid disc and two lines each, on white. */
+.root [data-part="grid"] {
+  grid-row: 3;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem calc(30 * var(--u));
+  padding: max(1.75rem, calc(34 * var(--u))) var(--side) max(2rem, calc(44 * var(--u)));
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  --disc: max(3rem, calc(52 * var(--u)));
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.375rem;
+  min-height: var(--disc);
+  padding: 0 0 0 calc(var(--disc) + 1.125rem);
+  background: none;
+  color: #34495e;
+}
+
+.root [data-part="card"]::before,
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--disc);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #3498db var(--icon) center / 46% no-repeat;
+}
+
+/* One icon family: white, solid, single colour. */
+.root [data-part="card"]::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M2 3h20v5H2zM2 10h12v5H2zM18 10l5 6h-3v6h-4v-6h-3z'/%3E%3C/svg%3E");
+}
+
+.root [data-part="specimen"]::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M15 2l7 5.500-7 5.500V9.500H2v-4h13zM9 11v3.500h13v4H9V22l-7-5.500z'/%3E%3C/svg%3E");
+  background-color: #9b59b6;
+}
+
+.root [data-part="field"]::before {
+  --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M2 13h5v9H2zM9.500 8h5v14h-5zM17 2h5v20h-5z'/%3E%3C/svg%3E");
+  background-color: #e74c3c;
+}
+
+.root [data-part="card-title"],
+.root [data-part="scale"] strong,
+.root [data-part="label"] {
+  font-size: max(1.0625rem, calc(18 * var(--u)));
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.root [data-part="card-body"],
+.root [data-part="scale"] {
+  font-size: max(0.9375rem, calc(14 * var(--u)));
+  color: #4d6072;
+}
+
+.root [data-part="scale"] {
+  gap: 0.375rem;
+}
+
+.root [data-part="scale"] strong {
+  color: #34495e;
+}
+
+/* The type specimen follows the feature it belongs to. */
+.root [data-part="glyphs"] {
+  order: 2;
+  font-size: 2.75rem;
+  color: #8e44ad;
+}
+
+.root [data-part="helper"] {
+  order: -1;
+  grid-row: 2;
+  font-size: max(0.9375rem, calc(14 * var(--u)));
+  color: #4d6072;
+}
+
+.root [data-part="input"] {
+  margin-top: 0.375rem;
+  border-width: 2px;
+  border-color: #7f8c8d;
+}
+
+@container (min-width: 72rem) {
+  .root [data-part="lead"] {
+    font-size: 1.5rem;
+    font-weight: 400;
   }
-  .root [data-part="hero"]::after {
-    grid-column: 1;
-    grid-row: 1;
-    justify-self: end;
-    width: 5.5rem;
-    margin-bottom: -0.5rem;
+}
+
+@container (max-width: 47.99rem) {
+  /* Room for the phone at the bottom of the panel. */
+  .root [data-part="hero"] {
+    padding: 1.75rem var(--side) 18rem;
+  }
+}
+
+/* The narrowest phones: the whole placeholder still fits. */
+@container (max-width: 19rem) {
+  .root [data-part="input"] {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
   }
 }

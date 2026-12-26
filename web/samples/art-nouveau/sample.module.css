@@ -1,8 +1,7 @@
 /*
- * Art Nouveau: whiplash plant lines, arched ornamental frames, decorative lettering, sage, ochre, gold and cream
- * (data: traits, palette, tokens, motion). The whole sample sits in an arched, double gold frame; a vine of
- * whiplash stems, tendrils, leaves and flowers climbs both gutters (mirrored, ArtNouveauDecor in ./Decor.tsx),
- * and Mucha's poster is an arched side panel. Symmetry inside the frames, organic flow along the edges.
+ * Art Nouveau: a museum page for Mucha's posters. Brush-like lettering with a gold first line, a poster under a tall
+ * arch, whiplash vines that draw themselves in, all inside a thin gold border (data: traits, palette, tokens, motion).
+ * The border, vines, poster and menu are ArtNouveauDecor (./Decor.tsx).
  */
 .root,
 .site {
@@ -26,83 +25,134 @@
   --focus: #b8862b;
 }
 
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
 .root {
-  /* Frame geometry, shared with the decor (./decor.module.css). */
-  --nv-frame-inset: clamp(0.4rem, 1.4cqi, 0.75rem);
-  --nv-arch: clamp(2.25rem, 9cqi, 4.5rem);
-  --nv-frame-top: calc(var(--nv-frame-inset) + var(--nv-arch) * 0.85);
-  --nv-vine-w: clamp(1.75rem, 5cqi, 2.75rem);
-  --bg-image:
-    radial-gradient(ellipse 70% 45% at 50% 0%, rgb(250 244 230 / 0.95), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 50% 100%, rgb(122 139 90 / 0.14), transparent 75%);
-  padding-block: calc(var(--nv-arch) + 0.5rem) clamp(1.5rem, 4cqi, 2.5rem);
-  padding-inline: calc(var(--nv-frame-inset) + var(--nv-vine-w) + clamp(0.75rem, 2.5cqi, 1.5rem));
+  --u: calc(100cqi / 960);
+  gap: calc(28 * var(--u));
+  padding: 0 calc(58 * var(--u)) calc(56 * var(--u));
 }
 
-/* The arched, double gold frame around the whole sample. */
-.root::before {
-  content: "";
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
+.root [data-part="eyebrow"] {
   position: absolute;
-  z-index: 0;
-  inset: var(--nv-frame-inset);
-  border: 3px double #b8862b;
-  border-radius: 50% 50% 0.5rem 0.5rem / var(--nv-arch) var(--nv-arch) 0.5rem 0.5rem;
-  box-shadow: inset 0 0 0 5px rgb(122 139 90 / 0.35);
-  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .root [data-part="hero"] {
-  max-width: min(34rem, 58cqi);
+  align-content: start;
+  gap: 0;
+  box-sizing: border-box;
+  width: calc(380 * var(--u));
+  max-width: none;
+  min-height: calc(586 * var(--u));
+  padding-top: calc(120 * var(--u));
 }
 
 .root [data-part="title"] {
-  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
-  font-style: italic;
+  color: #4a3426;
+  font: 400 calc(80 * var(--u)) / 0.95 Gabriola, "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: 0.01em;
+  white-space: pre-line;
 }
 
-/* A symmetric whiplash flourish with a gold leaf under the title (own drawing). */
-.root [data-part="title"]::after {
-  content: "";
-  display: block;
-  width: min(14rem, 100%);
-  height: 1.25rem;
-  margin-top: 0.5rem;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20'%3E%3Cpath d='M4 10 C 30 20, 52 0, 78 10 C 86 13, 92 12, 96 10 M196 10 C 170 20, 148 0, 122 10 C 114 13, 108 12, 104 10' fill='none' stroke='%23b8862b' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M100 2 Q 107 10 100 18 Q 93 10 100 2Z' fill='%237a8b5a' stroke='%23b8862b' stroke-width='1'/%3E%3C/svg%3E")
-    left center / contain no-repeat;
+.root [data-part="title"]::first-line {
+  color: #a2701c;
+  font-size: 0.62em;
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  border-radius: 50% 50% 0 0 / 2.5rem 2.5rem 0 0;
-  padding-top: 2rem;
-  outline: 1px solid #7a8b5a;
-  outline-offset: -7px;
+.root [data-part="lead"] {
+  max-width: 21em;
+  margin-top: calc(40 * var(--u));
+  color: #3b4a2f;
+  font-size: max(1rem, calc(17 * var(--u)));
+  line-height: 1.55;
+}
+
+.root [data-part="actions"] {
+  margin-top: calc(24 * var(--u));
 }
 
 .root [data-part="button"] {
-  border-radius: 999px 999px 4px 4px;
+  padding-inline: 1.5em;
+  border: 1.5px solid #4a3426;
+  border-radius: 999px;
+  background: #efe1c2;
+  color: #4a3426;
+  font: italic 400 max(1rem, calc(16 * var(--u))) Georgia, serif;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  background: transparent;
+  border-color: #b8862b;
+}
+
+/* The three panels repeat the poster's arch. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding: 2.25rem 1.5rem 1.5rem;
+  border: 3px double #b8862b;
+  border-radius: 50% 50% 6px 6px / 3rem 3rem 6px 6px;
+  outline: 1px solid #7a8b5a;
+  outline-offset: -9px;
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  color: #4a3426;
+  font: 400 1.625rem/1 Gabriola, "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 .root [data-part="glyphs"] {
-  font-family: var(--font-display);
-  color: #8a6420;
+  color: #a2701c;
+  font: 400 3.5rem/0.9 Gabriola, "Palatino Linotype", Palatino, Georgia, serif;
 }
 
-/* Narrow samples: a smaller arch and slimmer vines leave room for the text. */
-@container (max-width: 40rem) {
-  /* Only the lines beside the (smaller) poster make room for it; the lead and buttons use the full width. */
-  .root [data-part="hero"] {
-    max-width: none;
-  }
-  .root [data-part="eyebrow"],
-  .root [data-part="title"] {
-    max-width: calc(100% - 5.5rem);
+.root [data-part="mono"] {
+  font-family: Georgia, serif;
+}
+
+.root [data-part="input"] {
+  border-width: 1px;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    background: #e4cf9f;
   }
 }
 
-@container (max-width: 26rem) {
+/* Narrow: the arch stays on the right, the title beside it, everything else below. */
+@container (max-width: 44rem) {
   .root {
-    --nv-vine-w: 1.25rem;
+    gap: 1.5rem;
+    padding: 0 1.75rem 2rem;
+  }
+
+  .root [data-part="hero"] {
+    width: auto;
+    min-height: 0;
+    padding-top: 5rem;
+  }
+
+  .root [data-part="title"] {
+    max-width: calc(52cqi - 1.75rem);
+    min-height: calc(60cqi - 1rem);
+    font-size: clamp(2rem, 11.4cqi, 4.5rem);
+  }
+
+  .root [data-part="lead"] {
+    max-width: none;
+    margin-top: 1rem;
+  }
+
+  .root [data-part="actions"] {
+    margin-top: 1rem;
   }
 }

@@ -1,119 +1,153 @@
-/* Art Nouveau decor. Doubled classes beat the template's ".root > *" rule (position: relative; z-index: 1). */
-
-/* The vines run down both gutters, from under the frame's arch to its foot. */
-.border.border {
+/* Sizes in --u, the photo's pixel (set on the sample's root). Doubled classes beat the template's ".root > *". */
+.border.border,
+.vines.vines,
+.arch.arch,
+.nav.nav {
   position: absolute;
   z-index: 0;
-  inset: var(--nv-frame-top) var(--nv-frame-inset) var(--nv-frame-inset);
   pointer-events: none;
 }
 
-.vine {
+/* Double gold rule, with a green line inside that rounds two opposite corners. */
+.border.border {
+  inset: max(0.5rem, calc(16 * var(--u)));
+  border: 3px double #b8862b;
+  border-radius: 6px;
+}
+
+.border::after {
+  content: "";
   position: absolute;
+  inset: 8px;
+  border: 1px solid #7a8b5a;
+  border-radius: 40px 4px 40px 4px;
+}
+
+.vines.vines {
   top: 0;
-  bottom: 0;
-  width: var(--nv-vine-w);
-  height: 100%;
-  overflow: hidden;
+  left: 0;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.vine[data-side="start"] {
-  left: 0.35rem;
-}
-
-/* Mirrored, for the symmetry inside the frame. */
-.vine[data-side="end"] {
-  right: 0.35rem;
-  transform: scaleX(-1);
-}
-
-.stem,
-.tendril {
+.edge,
+.stem {
   fill: none;
   stroke: #7a8b5a;
+  stroke-width: 3;
   stroke-linecap: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 0;
 }
 
 .stem {
-  stroke-width: 2.25;
-}
-
-.tendril {
   stroke: #b8862b;
-  stroke-width: 1.4;
+  stroke-width: 2.5;
 }
 
-.leaves {
-  fill: rgb(122 139 90 / 0.55);
-  stroke: #3b4a2f;
-  stroke-width: 0.8;
+.buds {
+  fill: #7a8b5a;
 }
 
-.flowers ellipse {
+.buds circle {
   fill: #c9a0a0;
   stroke: #4a3426;
-  stroke-width: 0.7;
+  stroke-width: 1.5;
 }
 
-.flowers circle {
-  fill: #b8862b;
-}
-
-/* Draw-in (set by ArtNouveauDecor, never under reduced motion): lines first, then leaves and flowers. */
-.border[data-draw="wait"] :is(.stem, .tendril) {
+/* Draw-in (set by ArtNouveauDecor, never under reduced motion): lines first, then leaves and bud. */
+.vines[data-draw="wait"] :is(.stem, .edge) {
   stroke-dashoffset: 1;
 }
 
-.border[data-draw="wait"] :is(.leaves, .flowers) {
+.vines[data-draw="wait"] .buds {
   opacity: 0;
 }
 
-.border[data-draw="go"] .stem {
-  transition: stroke-dashoffset 2.6s cubic-bezier(0.45, 0, 0.2, 1);
+.vines[data-draw="go"] :is(.stem, .edge) {
+  transition: stroke-dashoffset 1.6s cubic-bezier(0.45, 0, 0.2, 1);
 }
 
-.border[data-draw="go"] .tendril {
-  transition: stroke-dashoffset 1.4s cubic-bezier(0.45, 0, 0.2, 1) 1.2s;
+.vines[data-draw="go"] .buds {
+  transition: opacity 600ms ease 700ms;
 }
 
-.border[data-draw="go"] :is(.leaves, .flowers) {
-  transition: opacity 1.2s ease 1.6s;
+.nav.nav {
+  top: calc(46 * var(--u));
+  left: calc(60 * var(--u));
+  right: calc(470 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #4a3426;
+  font: italic max(0.875rem, calc(16 * var(--u))) / 1.3 Georgia, serif;
 }
 
-/* Mucha's Lorenzaccio poster (Cleveland Museum of Art, CC0) in an arched, gold-ruled frame. */
-.poster.poster {
-  position: absolute;
-  z-index: 0;
-  top: calc(var(--nv-frame-top) + 0.75rem);
-  right: calc(var(--nv-frame-inset) + var(--nv-vine-w) + 1rem);
-  width: clamp(6.5rem, 19cqi, 10.5rem);
-  aspect-ratio: 11 / 16;
-  overflow: hidden;
-  border: 4px double #b8862b;
-  border-radius: 999px 999px 6px 6px;
-  box-shadow: 0 0 0 5px #7a8b5a, 0 0 0 6px #b8862b;
-  pointer-events: none;
+/* Mucha's poster in a green arch, ruled in gold outside and cream inside. */
+.arch.arch {
+  top: calc(38 * var(--u));
+  left: calc(520 * var(--u));
+  box-sizing: border-box;
+  width: calc(360 * var(--u));
+  height: calc(524 * var(--u));
+  padding: calc(14 * var(--u));
+  background: #7a8b5a;
+  border-radius: calc(180 * var(--u)) calc(180 * var(--u)) 8px 8px;
+  box-shadow:
+    inset 0 0 0 3px #b8862b,
+    0 14px 30px rgb(74 52 38 / 0.25);
 }
 
-.poster img {
+.arch img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 30%;
+  border-radius: calc(166 * var(--u)) calc(166 * var(--u)) 4px 4px;
+  box-shadow: 0 0 0 2px #f3ead7;
 }
 
-@container (max-width: 40rem) {
-  .poster.poster {
-    width: 4.75rem;
-    border-width: 3px;
-    box-shadow: 0 0 0 3px #7a8b5a, 0 0 0 4px #b8862b;
+@container (max-width: 44rem) {
+  .nav.nav {
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+  }
+
+  .arch.arch {
+    top: 4.25rem;
+    left: auto;
+    right: 2rem;
+    width: 41cqi;
+    height: 60cqi;
+    padding: 6px;
+    border-radius: 21cqi 21cqi 6px 6px;
+    box-shadow:
+      inset 0 0 0 2px #b8862b,
+      0 8px 18px rgb(74 52 38 / 0.25);
+  }
+
+  .arch img {
+    border-radius: 20cqi 20cqi 3px 3px;
+  }
+
+  /* The long stem climbs between title and arch at this size too; the edge vine would run into the text. */
+  .vines.vines {
+    top: calc(4.25rem - 10cqi);
+    left: -8.5cqi;
+    width: 117cqi;
+  }
+
+  .edge {
+    display: none;
   }
 }
 
 @media (forced-colors: active) {
-  .border.border {
+  .border.border,
+  .vines.vines {
     display: none;
   }
 }

@@ -1,100 +1,145 @@
 /*
- * Ukiyo-e: flat colour fields, bold outlines, banded bokashi sky, wave and cloud patterns, cartouche and red
- * seal on warm washi paper (data: traits, tokens, css_hints). The decor (./Decor.tsx) adds the seigaiha
- * band, kasumi cloud, paper grain, the Great Wave across the lower half and the cartouche; the cards are
- * paper and ink blocks printed over the wave, with the outline colour as their key block.
+ * Ukiyo-e: Floating World Prints. Washi paper, a vertical cartouche and red seal, indigo serif, and Hokusai's Great
+ * Wave mounted on a paper sheet; the cards are paper labels with a key-block outline over a wave-scale border
+ * (data: traits, tokens, css_hints). The print, cartouche, grain and border are UkiyoeDecor (./Decor.tsx).
  */
 .root,
 .site {
-  --bg: #f2e8d5;
-  --bg-image: linear-gradient(to bottom, rgb(62 110 156 / 0.55), rgb(62 110 156 / 0.15) 14%, transparent 30%);
+  --bg: #efe4cc;
   --fg: #1b1b1b;
   --muted: #3a342c;
-  --surface: #f8f1e3;
+  --surface: #f6eedd;
   --surface-fg: #1b1b1b;
-  --accent: #c8402e;
-  --accent-fg: #ffffff;
+  --accent: #1f3a5f;
+  --accent-fg: #f6eedd;
   --border: #1b1b1b;
   --border-w: 2.5px;
   --radius: 0px;
-  --font: Georgia, "Times New Roman", serif;
+  --font: "Yu Mincho", Georgia, "Times New Roman", serif;
   --font-display: "Yu Mincho", "Hiragino Mincho ProN", Georgia, "Times New Roman", serif;
   --display-weight: 700;
   --display-tracking: 0.01em;
-  --btn2-bg: #f8f1e3;
+  --btn2-bg: #f6eedd;
   --btn2-fg: #1f3a5f;
   --btn2-border: #1f3a5f;
   --field-bg: #ffffff;
-  --focus: #1f3a5f;
+  --focus: #c8402e;
 }
 
+/* --u is one pixel of the 960px photo, so the page keeps its proportions at every width. */
 .root {
-  --uk-band: clamp(1.25rem, 4cqi, 2rem);
-  /* Bokashi sky: indigo banded down to mid blue and into the paper, starting under the seigaiha band. */
-  --bg-image: linear-gradient(
-    to bottom,
-    #1f3a5f 0 var(--uk-band),
-    rgb(31 58 95 / 0.7) var(--uk-band),
-    rgb(62 110 156 / 0.45) calc(var(--uk-band) + 9%),
-    rgb(62 110 156 / 0.12) calc(var(--uk-band) + 22%),
-    transparent 36%
-  );
-  padding-top: calc(var(--uk-band) + clamp(1.25rem, 4cqi, 2.5rem));
-  padding-bottom: clamp(5rem, 18cqi, 9rem);
+  --u: calc(100cqi / 960);
+  --band: clamp(1.5rem, 4cqi, 2.75rem);
+  gap: calc(36 * var(--u));
+  padding: 0 calc(44 * var(--u)) calc(var(--band) + 36 * var(--u));
 }
 
+/* The left column, under the cartouche. */
 .root [data-part="hero"] {
-  max-width: min(34rem, 64cqi);
+  align-content: start;
+  gap: 0;
+  width: calc(250 * var(--u));
+  max-width: none;
+  min-height: calc(546 * var(--u));
+  box-sizing: border-box;
+  padding-top: calc(310 * var(--u));
 }
 
 .root [data-part="eyebrow"] {
-  justify-self: start;
-  padding: 0.15rem 0.5rem;
-  border: 2px solid #1b1b1b;
-  background: #f8f1e3;
-  font-family: var(--font-display);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #a5321f;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .root [data-part="title"] {
   color: #1f3a5f;
+  font-size: calc(30 * var(--u));
+  line-height: 1.15;
 }
 
-/* Woodblock prints: flat blocks with a black key-block outline and a thin inner rule. */
+.root [data-part="lead"] {
+  margin-top: calc(12 * var(--u));
+  color: #1b1b1b;
+  font-size: max(1rem, calc(15 * var(--u)));
+}
+
+.root [data-part="actions"] {
+  gap: 0.5rem;
+  margin-top: calc(18 * var(--u));
+}
+
+.root [data-part="button"] {
+  padding-inline: 1.125rem;
+  border-width: 1.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+/* Paper labels with a black key block and a thin inner rule, like the cartouche. */
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  outline: 1px solid currentColor;
-  outline-offset: -7px;
-  box-shadow: 5px 5px 0 #1b1b1b;
+  padding: 1.375rem 1.25rem;
+  border-width: 2px;
+  outline: 1px solid #1b1b1b;
+  outline-offset: 3px;
 }
 
-/* Cards printed over the wave: nearly opaque ink and paper, so the wave shows at the edges only. */
-.root [data-part="card"] {
-  background: rgb(31 58 95 / 0.94);
-  color: #f2e8d5;
+.root [data-part="grid"] {
+  gap: 1.5rem;
 }
 
-.root [data-part="specimen"] {
-  background: rgb(217 164 65 / 0.95);
+.root :is([data-part="card-title"], [data-part="label"]) {
+  color: #1f3a5f;
+  font: 700 1.1875rem/1.25 var(--font-display);
 }
 
-.root [data-part="field"] {
-  background: rgb(248 241 227 / 0.94);
-}
-
-.root [data-part="specimen"] [data-part="glyphs"] {
+.root [data-part="glyphs"] {
   color: #1f3a5f;
 }
 
-.root [data-part="button"][data-variant="primary"] {
-  box-shadow: 3px 3px 0 #1b1b1b;
+.root [data-part="input"] {
+  border-width: 1.5px;
 }
 
-@container (max-width: 36rem) {
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    box-shadow: 3px 3px 0 #1b1b1b;
+    transform: translate(-1px, -1px);
+  }
+}
+
+@container (max-width: 44rem) {
+  .root {
+    gap: 1.75rem;
+    padding: 0 1.25rem calc(var(--band) + 1.75rem);
+  }
+
+  /* Room for the header and the print, which stand above the text here. */
   .root [data-part="hero"] {
-    max-width: calc(100% - 5.5rem);
+    width: auto;
+    min-height: 0;
+    padding-top: calc(64cqi + 5rem);
+  }
+
+  .root [data-part="title"] {
+    font-size: clamp(1.625rem, 8cqi, 2.5rem);
+  }
+
+  .root [data-part="title"],
+  .root [data-part="lead"] {
+    /* The cartouche hangs on the right. */
+    margin-right: 6.5rem;
+  }
+
+  .root [data-part="lead"] {
+    margin-top: 0.5rem;
+  }
+
+  .root [data-part="actions"] {
+    margin-top: 1.25rem;
   }
 }

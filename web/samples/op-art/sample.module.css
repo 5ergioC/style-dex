@@ -1,12 +1,10 @@
 /*
- * Op art: the whole sample is the optical pattern (a bulging checkerboard drawn by OpArtDecor from ./art.ts,
- * shared with the full-screen demo). Text sits on narrow flat strips, so the pattern shows around it.
- * Nothing moves on its own; the bulge only follows the pointer, and stays still under reduced motion
- * (data: traits, tokens, css_hints, ratings "risky").
+ * Op art: the Kinetic Gallery page. The whole sample is one field of black and white stripes that swells around a
+ * point (OpArtDecor); text sits on calm flat panels. Nothing moves on its own: the swell only follows the pointer,
+ * and stays still under reduced motion (data: traits, tokens, css_hints, ratings "risky").
  */
 .root,
 .site {
-  --op-check: 40px;
   --bg: #ffffff;
   --fg: #000000;
   --muted: #2a2a2a;
@@ -17,7 +15,8 @@
   --border: #000000;
   --border-w: 2px;
   --radius: 0px;
-  --font: "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
   --display-weight: 800;
   --display-tracking: -0.03em;
   --btn2-bg: #f04e23;
@@ -27,68 +26,130 @@
   --focus: #f04e23;
 }
 
-/*
- * Static checkerboard under the canvas (no JS, or before it draws). Size goes in background-size: inside
- * background-image a "0 0 / 40px 40px" suffix is invalid and drops the whole image.
- */
-.root {
-  --bg-image: repeating-conic-gradient(#000 0 25%, #fff 0 50%);
-  background-size: var(--op-check) var(--op-check);
-  background-position: center;
-}
-
 /* Whole site: text sits on the page background, so the stripes only frame it. */
 .site {
   --bg-image: var(--page-column), repeating-linear-gradient(#000 0 6px, #fff 6px 12px);
 }
 
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
+.root {
+  --u: calc(100cqi / 960);
+  /* Even stripes at the field's own period, under the canvas (no JS, or before it draws). */
+  --bg-image: repeating-linear-gradient(#000 0 2.1cqi, #fff 2.1cqi 4.2cqi);
+  --btn2-bg: transparent;
+  gap: calc(40 * var(--u));
+  padding: calc(248 * var(--u)) calc(40 * var(--u)) calc(56 * var(--u));
+}
+
+/* A sand-coloured panel, the one warm area on the wall. */
 .root [data-part="hero"] {
   justify-self: start;
-  gap: 0.5rem;
+  gap: 0;
+  box-sizing: border-box;
+  width: max(20rem, calc(380 * var(--u)));
+  max-width: 100%;
+  padding: calc(30 * var(--u)) calc(32 * var(--u)) calc(32 * var(--u));
+  background: #fbe7c6;
 }
 
-/* Text strips: each line of the hero gets its own flat panel, sized to its text. */
-.root [data-part="eyebrow"],
-.root [data-part="title"],
-.root [data-part="lead"] {
-  justify-self: start;
-  border: 2px solid #000;
-}
-
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
 .root [data-part="eyebrow"] {
-  padding: 0.125rem 0.5rem;
-  background: #fff;
-  color: #000;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .root [data-part="title"] {
-  padding: 0.1em 0.3em 0.15em;
-  background: #000;
-  color: #fff;
-  text-transform: uppercase;
+  margin-top: 0.42em;
+  font-size: calc(52 * var(--u));
+  line-height: 0.95;
+  white-space: pre-line;
 }
 
 .root [data-part="lead"] {
-  max-width: 34rem;
-  padding: 0.5rem 0.75rem;
-  background: #fff;
+  margin-top: 0.75rem;
   color: #000;
+  font-size: max(1rem, calc(16 * var(--u)));
+  line-height: 1.45;
+}
+
+.root [data-part="actions"] {
+  margin-top: 1.25rem;
+}
+
+/* Large bold capitals: white on this orange needs the size to stay legible. */
+.root [data-part="button"] {
+  padding-inline: 1.125rem;
+  border-color: #f04e23;
+  background: #f04e23;
+  color: #ffffff;
+  font-size: 1.1875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.root [data-part="button"]:focus-visible {
+  outline-color: #000;
+}
+
+.root [data-part="grid"] {
+  gap: calc(24 * var(--u));
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding: 1.5rem;
+  border: 0;
 }
 
 .root [data-part="specimen"] {
   background: #000;
   color: #fff;
-  border-color: #fff;
   --surface-muted: #d6d6d6;
+}
+
+.root [data-part="field"] {
+  background: #fbe7c6;
+}
+
+.root [data-part="card-title"] {
+  font-size: 1.375rem;
+  line-height: 1.15;
 }
 
 /* Stripe-filled display letters: the one place the pattern touches type, a short glyph sample only. */
 .root [data-part="glyphs"] {
-  background: repeating-linear-gradient(90deg, #fff 0 4px, #000 4px 8px);
+  background: repeating-linear-gradient(#fff 0 5px, #000 5px 9px);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-stroke: 1px #fff;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    --bg-image: repeating-linear-gradient(#000 0 14px, #fff 14px 28px);
+    gap: 1.25rem;
+    padding: 52cqi 1rem 1.75rem;
+  }
+
+  .root [data-part="hero"] {
+    width: auto;
+    padding: 1.25rem;
+  }
+
+  .root [data-part="title"] {
+    font-size: clamp(2.5rem, 14cqi, 4.5rem);
+  }
+
+  .root [data-part="grid"] {
+    gap: 1rem;
+  }
 }
 
 @media (forced-colors: active) {

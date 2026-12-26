@@ -1,0 +1,123 @@
+/* Dot Records' sleeve (doubled classes beat the template's `.root > *`). --u is one pixel of the 960px wide photo. */
+.photo.photo {
+  --screen: url("/sample-img/halftone-singer.webp");
+  z-index: 0;
+  grid-area: 1 / 3 / 6 / 4;
+  min-height: calc(600 * var(--u));
+  overflow: hidden;
+  background: var(--screen) 50% 30% / cover, #ffd23f;
+  background-blend-mode: multiply;
+}
+
+/* The loupe: the same print, three times larger, around the pointer. */
+.loupe {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: calc(150 * var(--u));
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: 0.6;
+  border: 4px solid #111;
+  border-radius: 50%;
+  background: var(--screen) var(--x, 50%) var(--y, 50%) / calc(1200 * var(--u)) auto, #ffd23f;
+  background-blend-mode: multiply;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .photo:hover .loupe {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loupe {
+    transition:
+      opacity 160ms,
+      scale 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+/* A real tint: each row of dots is smaller than the one below it. Soft dots are screened over a ramp and cut hard
+   by the contrast; the black that is left prints red, and the white between stays paper. */
+.fade.fade {
+  --cell: calc(14 * var(--u));
+  z-index: 0;
+  grid-area: 4 / 1 / 6 / 3;
+  align-self: end;
+  height: calc(182 * var(--u));
+  isolation: isolate;
+  mix-blend-mode: multiply;
+}
+
+.fade::before,
+.fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.fade::before {
+  background:
+    linear-gradient(#777, #000),
+    radial-gradient(circle closest-side, #000 25%, #fff) 0 100% / var(--cell) var(--cell);
+  background-blend-mode: screen;
+  filter: contrast(20);
+}
+
+.fade::after {
+  background: #e63946;
+  mix-blend-mode: screen;
+}
+
+.nav.nav {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: flex;
+  gap: calc(22 * var(--u));
+  padding: calc(28 * var(--u)) calc(40 * var(--u));
+  font-size: max(0.8125rem, 14 * var(--u));
+  font-weight: 700;
+  line-height: 1.33;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@container (max-width: 46rem) {
+  .photo.photo {
+    grid-area: 6 / 1 / auto / -1;
+    min-height: 118cqi;
+    margin-top: 2rem;
+  }
+  .loupe {
+    width: 9rem;
+    background-size: 300cqi auto;
+  }
+  .fade.fade {
+    --cell: 14px;
+    grid-area: 4 / 1 / 6 / -1;
+    height: 7rem;
+    margin-bottom: -2rem;
+  }
+  .nav.nav {
+    gap: 1.25rem;
+    padding: 1.125rem 1.25rem;
+  }
+}
+
+@container (max-width: 21rem) {
+  .nav.nav {
+    gap: 0.75rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .fade.fade {
+    display: none;
+  }
+}

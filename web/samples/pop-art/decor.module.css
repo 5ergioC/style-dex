@@ -1,105 +1,134 @@
-/* Second comic panel and starburst, behind the template (doubled class beats `.root > *`). */
-.layer.layer {
-  --pad: clamp(1rem, 4cqi, 2.5rem);
-  --panel-w: clamp(7rem, 26cqi, 15rem);
-  --burst-w: clamp(5.5rem, 19cqi, 10.5rem);
-
+/* Sizes in --u, the photo's pixel (set on the sample's root). Doubled classes beat the template's ".root > *". */
+.nav.nav,
+.burst.burst,
+.tiles.tiles {
   position: absolute;
-  z-index: 0;
-  inset: 0;
+  margin: 0;
   pointer-events: none;
 }
 
-/* The panel: thick black frame and hard shadow, a 2x2 grid of the same portrait. */
-.panel {
-  position: absolute;
-  top: var(--pad);
-  right: var(--pad);
+.nav.nav {
+  top: calc(20 * var(--u));
+  left: calc(40 * var(--u));
+  font: 900 max(0.8125rem, calc(16 * var(--u))) / 1.4 "Arial Black", Impact, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.burst.burst {
+  top: calc(300 * var(--u));
+  left: calc(110 * var(--u));
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  width: var(--panel-w);
-  aspect-ratio: 4 / 5;
-  padding: 4px;
-  background: #111;
-  box-shadow: 8px 8px 0 #111;
-  rotate: 2deg;
+  place-items: center;
+  width: calc(250 * var(--u));
+  aspect-ratio: 1;
+  background: #e4002b;
+  clip-path: polygon(50% 0, 60% 30%, 92% 12%, 74% 42%, 100% 55%, 70% 62%, 84% 96%, 55% 74%, 40% 100%, 36% 70%, 4% 82%, 26% 54%, 0 34%, 32% 32%, 22% 4%);
 }
 
-/* One tile: greyscale photo, screened through white with round holes (lighten keeps the dark dots), then
-   multiplied by the tile's colourway. */
-.tile {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.photo {
-  position: absolute;
-  inset: 0;
-  background: url("/sample-img/model-pose.webp") 50% 18% / cover;
-  filter: grayscale(1) contrast(1.6) brightness(1.1);
-}
-
-.tile::before,
-.tile::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-}
-
-.tile::before {
-  background: radial-gradient(circle, transparent 1.2px, #ffffff 2px) 0 0 / 4px 4px;
-  mix-blend-mode: lighten;
-}
-
-.tile::after {
-  background: var(--tint);
-  mix-blend-mode: multiply;
-}
-
-/* The starburst over the panel's lower left corner. */
-.burst {
-  position: absolute;
-  top: calc(var(--pad) + var(--panel-w) * 1.25 - var(--burst-w) * 0.6);
-  right: calc(var(--pad) + var(--panel-w) - var(--burst-w) * 0.4);
-  width: var(--burst-w);
-  height: auto;
-  overflow: visible;
-  rotate: -8deg;
-}
-
-.word {
-  fill: #e4002b;
-  stroke: #111;
-  stroke-width: 2px;
+.burst span {
+  color: #ffe600;
+  font: 900 calc(46 * var(--u)) Impact, "Arial Black", sans-serif;
+  -webkit-text-stroke: calc(4.5 * var(--u)) #111;
+  letter-spacing: 0.04em;
   paint-order: stroke fill;
-  font-family: Bangers, Anton, Impact, "Arial Black", sans-serif;
-  font-size: 24px;
-  letter-spacing: 0.02em;
+  rotate: -10deg;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+.tiles.tiles {
+  top: calc(30 * var(--u));
+  right: calc(30 * var(--u));
+  display: grid;
+  grid-template: repeat(2, calc(260 * var(--u))) / repeat(2, calc(220 * var(--u)));
+  gap: calc(12 * var(--u));
+}
+
+/* One tile: flat colour, the two-tone face and a screen of Ben-Day dots, both multiplied onto it. */
+.tiles i {
+  border: 5px solid #111;
+  background:
+    radial-gradient(circle, rgb(17 17 17 / 0.35) 28%, transparent 30%) 0 0 / 8px 8px,
+    url("/sample-img/pop-art-smile.webp") 66% 6% / cover,
+    var(--tint);
+  background-color: var(--tint);
+  background-blend-mode: multiply;
+}
+
+.tiles i:nth-child(1) {
+  --tint: #ff7fb6;
+}
+
+.tiles i:nth-child(2) {
+  --tint: #34c3ff;
+}
+
+.tiles i:nth-child(3) {
+  --tint: #ff8a00;
+}
+
+.tiles i:nth-child(4) {
+  --tint: #7cff4f;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tiles i {
+    transition: background-color 160ms steps(2);
+  }
+
   .burst {
-    animation: pop 600ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms both;
+    transition: transform 260ms cubic-bezier(0.34, 1.9, 0.64, 1);
+  }
+
+  :hover > .burst {
+    transform: scale(1.14) rotate(8deg);
+  }
+
+  :hover > .tiles i:nth-child(1) {
+    --tint: #7cff4f;
+  }
+
+  :hover > .tiles i:nth-child(2) {
+    --tint: #ff7fb6;
+  }
+
+  :hover > .tiles i:nth-child(3) {
+    --tint: #34c3ff;
+  }
+
+  :hover > .tiles i:nth-child(4) {
+    --tint: #ff8a00;
   }
 }
 
-@keyframes pop {
-  from {
-    scale: 0.4;
-    opacity: 0;
+@container (max-width: 44rem) {
+  .nav.nav {
+    top: 1rem;
+    left: 1rem;
   }
-}
 
-/* Narrow samples: the hero takes most of the width, so only a small burst stays in the corner. */
-@container (max-width: 36rem) {
-  .panel {
-    display: none;
+  /* Cells of the root's grid here, so a longer headline pushes them down with it. */
+  .burst.burst,
+  .tiles.tiles {
+    position: relative;
+    inset: auto;
+    align-self: center;
   }
-  .burst {
-    top: 0.5rem;
-    right: 0.25rem;
-    width: 5rem;
+
+  .burst.burst {
+    width: 100%;
+  }
+
+  .burst span {
+    font-size: 6cqi;
+    -webkit-text-stroke-width: 4px;
+  }
+
+  .tiles.tiles {
+    grid-template: repeat(2, 32cqi) / 1fr 1fr;
+    gap: 6px;
+  }
+
+  .tiles i {
+    border-width: 4px;
   }
 }

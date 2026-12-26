@@ -14,7 +14,7 @@ export const template: Words<Partial<TemplateWords>> = {
     specimenHeading: "the letters it prefers",
     specimenBody: "It deleted every other typeface. I did not ask why.",
     label: "leave an address",
-    placeholder: "you@yourhouse.net",
+    placeholder: "you@yourhouse.example",
     helper: "I write once a month, if anything has moved.",
   },
   es: {
@@ -29,7 +29,7 @@ export const template: Words<Partial<TemplateWords>> = {
     specimenHeading: "las letras que prefiere",
     specimenBody: "Borró todas las demás. No pregunté por qué.",
     label: "deja una dirección",
-    placeholder: "tu@tucasa.net",
+    placeholder: "tu@tucasa.example",
     helper: "Escribo una vez al mes, si algo se movió.",
   },
 };

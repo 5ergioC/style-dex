@@ -2,136 +2,129 @@
 
 import { useEffect, useRef } from "react";
 import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
 import { useReducedMotion } from "@/lib/useReducedMotion";
+import { page } from "./words";
 import css from "./decor.module.css";
 
 /**
- * Magnetic button sample. Besides the template's two buttons, a row of round icon buttons (decorative), each
- * inside a dashed ring that marks its activation field, larger than the button itself. With a fine pointer
- * every button leans toward the pointer by 0.4 of its offset (data token --magnet-strength), the icon inside
- * by 0.6 (--magnet-label-strength, a parallax against the shell), and the pull fades out smoothly over the
- * 80px field (--magnet-radius) instead of cutting off at its edge; on leaving, CSS springs it back. At rest,
- * on touch screens and under reduced motion, a still pose shows one button pulled toward a drawn pointer.
+ * Magnetic button sample: a designer's page whose big round button leans toward the pointer. With a fine pointer
+ * every magnet moves 0.4 of its offset (data token --magnet-strength) and its label 0.6 (--magnet-label-strength),
+ * a parallax against the shell; the pull fades over the field around it instead of cutting off, and CSS springs
+ * it back on leaving. The black dot is the pointer: it follows the real one while that is over the sample. At rest,
+ * on touch and under reduced motion the page holds the pose of the photo.
  */
 
-const STRENGTH = 0.4;
-const LABEL_STRENGTH = 0.6;
+/** Reach of a small magnet's field beyond its edge, in px; the big button's grows with it (--magnet-radius: 80px). */
 const REACH = 80;
 
-/** 1 inside the button, easing to 0 at REACH px beyond its edge (smoothstep), so the pull never jumps. */
-const falloff = (dx: number, dy: number, halfW: number, halfH: number) => {
+/** 1 inside the button, easing to 0 at `reach` px beyond its edge (smoothstep), so the pull never jumps. */
+const falloff = (dx: number, dy: number, halfW: number, halfH: number, reach: number) => {
   const outside = Math.hypot(Math.max(Math.abs(dx) - halfW, 0), Math.max(Math.abs(dy) - halfH, 0));
-  const t = Math.min(outside / REACH, 1);
+  const t = Math.min(outside / reach, 1);
   return 1 - t * t * (3 - 2 * t);
 };
 
-const ICONS = [
-  <path key="arrow" d="M5 12h13M13 6l6 6-6 6" />,
-  <path key="plus" d="M12 5v14M5 12h14" />,
-  <path key="play" d="M8 5.5v13l11-6.5z" />,
-  <path key="star" d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z" />,
-  <path key="out" d="M7 17L17 7M9 7h8v8" />,
-];
+type Magnet = { element: HTMLElement; x: number; y: number; halfW: number; halfH: number; reach: number };
 
-/** The translation an element is painted with at this moment, transitions included. */
-const currentShift = (element: HTMLElement): [number, number] => {
-  const transform = getComputedStyle(element).transform;
-  if (!transform || transform === "none") return [0, 0];
-  const matrix = new DOMMatrixReadOnly(transform);
-  return [matrix.m41, matrix.m42];
-};
-
-type Magnet = { shell: HTMLElement; anchor: HTMLElement; label?: HTMLElement };
-
-export function MagneticDecor({ copy }: { copy: SampleCopy }) {
-  const row = useRef<HTMLDivElement>(null);
+export function MagneticDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const layer = useRef<HTMLDivElement>(null);
+  const dot = useRef<HTMLSpanElement>(null);
   const off = useReducedMotion();
+  const t = wordsFor(page, locale);
 
   useEffect(() => {
-    const orbs = row.current;
-    const root = orbs?.parentElement;
-    if (!orbs || !root || off || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-
-    const magnets: Magnet[] = [
-      // Template buttons have no fixed wrapper, so they are their own anchor (their shift is subtracted).
-      ...[...root.querySelectorAll<HTMLElement>('[data-part="button"]')].map((button) => ({ shell: button, anchor: button })),
-      ...[...orbs.querySelectorAll<HTMLElement>("[data-orb]")].map((orb) => ({
-        shell: orb.querySelector<HTMLElement>("[data-shell]")!,
-        anchor: orb,
-        label: orb.querySelector<HTMLElement>("[data-label]") ?? undefined,
-      })),
-    ];
+    const root = layer.current?.parentElement;
+    if (!root || off || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let magnets: Magnet[] = [];
     let frame = 0;
     let pointer: { x: number; y: number } | null = null;
 
+    // Home positions relative to the sample. Offsets ignore transforms, so a moving button measures the same.
+    const measure = () => {
+      magnets = [...root.querySelectorAll<HTMLElement>('[data-part="button"], [data-magnet]')].map((element) => {
+        let x = element.offsetWidth / 2;
+        let y = element.offsetHeight / 2;
+        for (let node: HTMLElement | null = element; node && node !== root; node = node.offsetParent as HTMLElement | null) {
+          x += node.offsetLeft;
+          y += node.offsetTop;
+        }
+        const halfW = element.offsetWidth / 2;
+        return { element, x, y, halfW, halfH: element.offsetHeight / 2, reach: Math.max(REACH * (halfW > 60 ? 1 : 0.4), halfW * 0.5) };
+      });
+    };
     const apply = () => {
       frame = 0;
       if (!pointer) return;
-      for (const { shell, anchor, label } of magnets) {
-        const box = anchor.getBoundingClientRect();
-        // A template button is measured where it is drawn right now (mid-transition too): take that away.
-        const [ox, oy] = anchor === shell ? currentShift(shell) : [0, 0];
-        const dx = pointer.x - (box.left - ox + box.width / 2);
-        const dy = pointer.y - (box.top - oy + box.height / 2);
-        const pull = falloff(dx, dy, box.width / 2, box.height / 2);
-        const tx = dx * STRENGTH * pull;
-        const ty = dy * STRENGTH * pull;
-        shell.style.transform = pull > 0.001 ? `translate(${tx.toFixed(1)}px, ${ty.toFixed(1)}px)` : "";
-        shell.dataset.magnet = pull > 0.001 ? "on" : "";
-        if (label) {
-          const extra = LABEL_STRENGTH - STRENGTH;
-          label.style.transform = pull > 0.001 ? `translate(${(dx * extra * pull).toFixed(1)}px, ${(dy * extra * pull).toFixed(1)}px)` : "";
-        }
-        if (anchor !== shell) anchor.dataset.magnet = shell.dataset.magnet;
+      const box = root.getBoundingClientRect();
+      const px = pointer.x - box.left - root.clientLeft;
+      const py = pointer.y - box.top - root.clientTop;
+      dot.current?.style.setProperty("transform", `translate(${px.toFixed(1)}px, ${py.toFixed(1)}px)`);
+      for (const { element, x, y, halfW, halfH, reach } of magnets) {
+        const pull = falloff(px - x, py - y, halfW, halfH, reach);
+        const on = pull > 0.001;
+        element.style.setProperty("--mx", `${on ? ((px - x) * pull).toFixed(1) : 0}px`);
+        element.style.setProperty("--my", `${on ? ((py - y) * pull).toFixed(1) : 0}px`);
+        element.dataset.pulled = on ? "on" : "";
       }
     };
+    const enter = () => {
+      measure();
+    };
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      if (event.pointerType === "touch") return;
+      if (!magnets.length) measure();
       pointer = { x: event.clientX, y: event.clientY };
-      orbs.dataset.live = "on";
+      root.dataset.live = "on";
       if (!frame) frame = requestAnimationFrame(apply);
     };
     const reset = () => {
       cancelAnimationFrame(frame);
       frame = 0;
       pointer = null;
-      delete orbs.dataset.live;
-      for (const { shell, anchor, label } of magnets) {
-        shell.style.transform = "";
-        shell.dataset.magnet = "";
-        anchor.dataset.magnet = "";
-        if (label) label.style.transform = "";
+      delete root.dataset.live;
+      dot.current?.style.removeProperty("transform");
+      for (const { element } of magnets) {
+        element.style.removeProperty("--mx");
+        element.style.removeProperty("--my");
+        delete element.dataset.pulled;
       }
     };
+    root.addEventListener("pointerenter", enter);
     root.addEventListener("pointermove", move);
     root.addEventListener("pointerleave", reset);
+    window.addEventListener("resize", measure);
     return () => {
       reset();
+      root.removeEventListener("pointerenter", enter);
       root.removeEventListener("pointermove", move);
       root.removeEventListener("pointerleave", reset);
+      window.removeEventListener("resize", measure);
     };
   }, [off]);
 
   return (
-    <>
-      <p className={css.hint}>{off ? copy.reduced : copy.magnetHint}</p>
-      <div ref={row} className={css.orbs} aria-hidden="true">
-        {ICONS.map((icon, i) => (
-          <span key={i} className={css.orb} data-orb={i}>
-            <span className={css.ring} />
-            <span className={css.shell} data-shell="">
-              <svg className={css.icon} data-label="" viewBox="0 0 24 24" focusable="false">
-                {icon}
-              </svg>
-            </span>
-            {i === 1 ? (
-              <svg className={css.ghost} viewBox="0 0 16 20" focusable="false">
-                <path d="M1 1v15l4-3.5 2.6 6 2.6-1.1-2.6-5.9H13z" />
-              </svg>
-            ) : null}
-          </span>
+    <div ref={layer} className={css.page}>
+      <div className={css.nav} aria-hidden="true">
+        <span className={css.brand}>{t.brand}</span>
+        <span className={css.links}>
+          {t.nav.map((word) => (
+            <i key={word} className={css.pill} data-magnet="">
+              <b>{word}</b>
+            </i>
+          ))}
+        </span>
+      </div>
+      <i className={css.zone} aria-hidden="true" />
+      <div className={css.socials} aria-hidden="true">
+        {["Dr", "In", "Gh"].map((word) => (
+          <i key={word} className={css.round} data-magnet="">
+            <b>{word}</b>
+          </i>
         ))}
       </div>
-    </>
+      <p className={css.hint}>{off ? copy.reduced : copy.magnetHint}</p>
+      <span ref={dot} className={css.dot} aria-hidden="true" />
+    </div>
   );
 }

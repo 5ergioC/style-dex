@@ -1,43 +1,46 @@
+import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
+import { page } from "./words";
 import css from "./decor.module.css";
 
-/** Sparkline points across a 120 x 48 box. A drawn shape, not data. */
-const SPARK = "4,38 18,34 30,36 42,26 54,29 66,20 78,23 90,13 102,16 116,6";
-const BARS = [38, 58, 46, 74, 62, 92];
+/** Bar heights in percent, one per label in `months`: the drawing of the emblem, not real data. */
+const BARS = [30, 55, 40, 90, 65, 35];
 
 /**
- * Bento sample: three extra tiles that sit in the same grid as the template parts (sample.module.css names
- * the areas), each with one idea: a big number (the 24px corner radius from the style's tokens, with the
- * corner drawn), an icon tile in the brand tint, and a dark chart tile. Numbers and drawings only.
+ * Bento decor: the headline with its second sentence in grey (the template's plain title stays for assistive tech)
+ * and five of the emblem's tiles, real grid items beside the template's own parts.
  */
-export function BentoTilesDecor() {
+export function BentoTilesDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const t = wordsFor(page, locale);
+  const [first, ...rest] = copy.heroTitle.split(/(?<=\.) /);
   return (
     <>
-      <div className={`${css.tile} ${css.stat}`} aria-hidden="true">
-        <svg className={css.corner} viewBox="0 0 40 40" focusable="false">
-          <path d="M4 36V22A18 18 0 0 1 22 4h14" />
-        </svg>
-        <span className={css.number}>
-          24<small>px</small>
-        </span>
+      <p className={css.title} aria-hidden="true">
+        {first} <span>{rest.join(" ")}</span>
+      </p>
+      <div className={`${css.tile} ${css.wide}`}>
+        <i />
+        <p>
+          <small>{t.walk[0]}</small>
+          <b>{t.walk[1]}</b>
+        </p>
       </div>
-      <div className={`${css.tile} ${css.icon}`} aria-hidden="true">
-        <svg viewBox="0 0 48 48" focusable="false">
-          <rect x="4" y="4" width="24" height="16" rx="5" />
-          <rect x="32" y="4" width="12" height="28" rx="5" />
-          <rect x="4" y="24" width="12" height="20" rx="5" />
-          <rect x="20" y="24" width="8" height="8" rx="3" />
-          <rect x="20" y="36" width="24" height="8" rx="4" />
-        </svg>
+      <div className={`${css.tile} ${css.dark}`}>
+        <small>{t.countries}</small>
+        <b>7</b>
       </div>
-      <div className={`${css.tile} ${css.chart}`} aria-hidden="true">
-        <svg viewBox="0 0 120 48" preserveAspectRatio="none" focusable="false">
-          <polyline className={css.spark} points={SPARK} />
-        </svg>
-        <span className={css.bars}>
-          {BARS.map((height, index) => (
-            <span key={index} style={{ height: `${height}%` }} />
+      <div className={`${css.tile} ${css.chart}`}>
+        <small>{t.trips}</small>
+        <span aria-hidden="true">
+          {BARS.map((height, i) => (
+            <i key={height} style={{ height: `${height}%` }} data-month={t.months[i]} />
           ))}
         </span>
+      </div>
+      <div className={`${css.tile} ${css.cafe}`} aria-hidden="true" />
+      <div className={`${css.tile} ${css.blue}`}>
+        <small>{t.saved[0]}</small>
+        <b>{t.saved[1]}</b>
       </div>
     </>
   );

@@ -1,0 +1,77 @@
+/* Film 35's sun, menu and headline (doubled classes beat the template's `.root > *`). --u is one pixel of the photo. */
+.sun.sun {
+  position: absolute;
+  z-index: 0;
+  left: calc(560 * var(--u));
+  top: calc(90 * var(--u));
+  width: calc(260 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffe2c4, #f49a6a 60%, #d9634a);
+  filter: blur(1px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* It sets while the reader scrolls past, where the browser can tie motion to scrolling. */
+  @supports (animation-timeline: view()) {
+    .sun.sun {
+      animation: set linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes set {
+  to {
+    translate: 0 45%;
+  }
+}
+
+.nav.nav {
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: calc(26 * var(--u)) calc(40 * var(--u));
+  font-size: max(0.875rem, 15 * var(--u));
+  line-height: 1.33;
+  color: #fff3e8;
+}
+
+.nav b {
+  letter-spacing: 0.2em;
+}
+
+.title.title {
+  z-index: 2;
+  grid-area: 3 / 2 / auto / 4;
+  margin: var(--title-gap) 0 0;
+  font: 400 var(--title) / 0.9 var(--font-display);
+  letter-spacing: -0.04em;
+  white-space: pre-line;
+  color: #fbe6d8;
+}
+
+.title ~ [data-part="hero"] [data-part="title"] {
+  opacity: 0;
+}
+
+@container (max-width: 46rem) {
+  .sun.sun {
+    left: 42cqi;
+    top: 4.5rem;
+    width: 46cqi;
+  }
+  .nav.nav {
+    padding: 1.125rem 1.25rem;
+  }
+}
+
+@container (max-width: 26rem) {
+  .nav span {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-/* Collage: cut-out pieces with ripped paper edges and drop shadows, slight rotations, tape, a stamp, a halftone cut-out, mixed type like cut letters, one focal cut-out (data: traits, palette, tokens). */
+/* Collage: the Scraps! zine page from the emblem. Torn pictures with tape and drop shadows at slight rotations, a perforated stamp, a headline cut from different papers, a lined note, all on grained paper; reading text sits on solid scraps (data: traits, palette, tokens). CollageDecor (Decor.tsx) holds the letters and the pile. */
 .root,
 .site {
   --bg: #efe9dc;
@@ -30,68 +30,91 @@
   --border-w: 1px;
 }
 
-/* The cut-out pile (photo, newsprint, tape, stamp, halftone bust, ransom glyphs) is CollageDecor in Decor.tsx. */
+.root {
+  --u: calc(100cqi / 960);
+  gap: 0;
+  padding: 0;
+  overflow: clip;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3' seed='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #efe9dc;
+}
 
 .root [data-part="hero"] {
-  max-width: min(44rem, 56cqi);
-  isolation: isolate;
+  display: contents;
 }
 
-/* Second paper layer: a kraft strip with a ripped top edge, pasted behind the lead and buttons. */
-.root [data-part="hero"]::before {
+/* The decor cuts this headline out letter by letter. */
+.root [data-part="title"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root [data-part="eyebrow"] {
+  z-index: 2;
+  color: #1a1a1a;
+  font: 400 max(0.875rem, calc(15 * var(--u))) / 1.5 var(--font);
+}
+
+/* A note on lined paper, held by a strip of tape. */
+.root [data-part="lead"] {
+  --line: max(1.75rem, calc(29 * var(--u)));
+  position: relative;
+  padding: calc(var(--line) * 0.62) calc(18 * var(--u)) calc(var(--line) * 0.76);
+  background: repeating-linear-gradient(transparent 0 calc(var(--line) - 1px), #bcd3e6 calc(var(--line) - 1px) var(--line)), #fffdf6;
+  box-shadow: 2px 4px 8px rgb(40 30 15 / 0.25);
+  color: #2b2b2b;
+  font: 400 max(1.1875rem, calc(22 * var(--u))) / var(--line) "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
+  rotate: -2deg;
+}
+
+.root [data-part="lead"]::before,
+.root [data-part="specimen"]::after,
+.root [data-part="field"]::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  left: calc(-1 * clamp(0.75rem, 3cqi, 1.75rem));
-  right: 6%;
-  bottom: -0.75rem;
-  height: 58%;
-  background:
-    linear-gradient(90deg, rgb(0 0 0 / 0.04) 1px, transparent 1px) 0 0 / 5px 100%,
-    #c8a97e;
-  clip-path: polygon(0 9%, 6% 3%, 11% 8%, 17% 1%, 24% 7%, 31% 2%, 37% 9%, 44% 4%, 52% 10%, 58% 2%, 66% 8%, 73% 0, 80% 7%, 87% 3%, 93% 9%, 100% 4%, 100% 100%, 0 100%);
-  rotate: -1.5deg;
+  top: -0.9rem;
+  left: 0.125rem;
+  width: 6.5rem;
+  height: 1.75rem;
+  background: rgb(240 226 170 / 0.75);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.1);
+  rotate: -12deg;
 }
 
-/* Block, not flex: ::first-letter only applies to block containers. */
-.root [data-part="title"] {
-  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
-  line-height: 1.15;
+.root [data-part="actions"] {
+  gap: 0.75rem;
+  margin: 0;
 }
 
-/* Ransom-note capital: the first letter cut from a black strip in another face and size. */
-.root [data-part="title"]::first-letter {
-  margin-right: 0.08em;
-  padding: 0 0.14em;
-  background: #1a1a1a;
-  color: #efe9dc;
-  font-family: Impact, "Arial Black", sans-serif;
-  font-weight: 400;
-  font-size: 1.12em;
-  border-right: 3px solid #d02c3a;
-  border-bottom: 3px solid #d02c3a;
-}
-
-/* The lead: a strip torn out of white paper (ragged left and right edges stay inside the padding). */
-.root [data-part="lead"] {
-  justify-self: start;
-  background: #fff;
-  padding: 0.5rem 1rem;
-  clip-path: polygon(1.5% 0, 99% 2%, 100% 22%, 98.5% 45%, 100% 70%, 98.8% 100%, 0.8% 98%, 0 76%, 1.4% 50%, 0 24%);
-  filter: drop-shadow(2px 3px 3px rgb(0 0 0 / 0.25));
+.root [data-part="button"] {
+  font-size: max(0.9375rem, calc(14 * var(--u)));
+  font-weight: 700;
   rotate: -1deg;
 }
 
-/* The card: paper with a ripped bottom edge. The paper is a clipped layer and the shadow a filter on the card,
-   so the shadow follows the tear. */
+.root [data-part="button"][data-variant="secondary"] {
+  box-shadow: var(--shadow);
+  rotate: 1.5deg;
+}
+
+.root [data-part="button"]:hover {
+  rotate: 0deg;
+}
+
+/* Paper with a ripped bottom edge. The paper is a clipped layer and the shadow a filter on the card, so the shadow
+   follows the tear. */
 .root [data-part="card"] {
   position: relative;
   isolation: isolate;
   rotate: -2deg;
   background: transparent;
   box-shadow: none;
-  padding-bottom: 1.75rem;
-  filter: drop-shadow(2px 4px 4px rgb(0 0 0 / 0.25));
+  padding-bottom: 2rem;
+  filter: drop-shadow(2px 4px 4px rgb(40 30 15 / 0.35));
 }
 
 .root [data-part="card"]::before {
@@ -103,61 +126,53 @@
   clip-path: polygon(0 0, 100% 0, 100% 92%, 94% 97%, 88% 91%, 81% 98%, 73% 93%, 66% 100%, 58% 92%, 50% 97%, 43% 91%, 35% 99%, 27% 93%, 19% 98%, 12% 92%, 5% 97%, 0 93%);
 }
 
-/* Tape holding the specimen and the field down. */
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  position: relative;
+.root [data-part="card-title"] {
+  font: italic 700 1.375rem/1.2 Georgia, serif;
 }
 
-.root [data-part="specimen"]::after,
-.root [data-part="field"]::after {
-  content: "";
-  position: absolute;
-  top: -0.6rem;
-  left: 50%;
-  width: 4.5rem;
-  height: 1.1rem;
-  translate: -50% 0;
-  background: rgb(255 240 190 / 0.8);
+.root [data-part="specimen"] {
+  position: relative;
+  background: #f3d36b;
+  rotate: 1.5deg;
+}
+
+.root [data-part="specimen"]::after {
+  left: 38%;
   rotate: 4deg;
+}
+
+.root [data-part="field"] {
+  position: relative;
+  background: #d8e9e5;
+  rotate: -1deg;
 }
 
 .root [data-part="field"]::after {
   left: auto;
-  right: -0.75rem;
-  translate: 0;
+  right: -1.5rem;
+  top: 0.25rem;
   rotate: 38deg;
 }
 
-.root [data-part="specimen"] {
-  rotate: 1.5deg;
-  background: #d8e9e5;
+.root [data-part="input"] {
+  border: 1px solid #1a1a1a;
 }
 
-.root [data-part="field"] {
-  rotate: -1deg;
-  background: linear-gradient(#e9dfc8 1px, transparent 1px) 0 0 / 100% 1.5rem, #fffaf0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"] {
-    animation: settle 700ms var(--ease) both;
+@container (min-width: 48rem) {
+  .root {
+    grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr auto auto;
   }
+  .root [data-part="eyebrow"] { grid-area: 1 / 1; margin: calc(22 * var(--u)) 0 0 calc(34 * var(--u)); }
+  .root [data-part="lead"] { grid-area: 3 / 1; align-self: end; margin: calc(60 * var(--u)) calc(20 * var(--u)) 0 calc(50 * var(--u)); }
+  .root [data-part="actions"] { grid-area: 4 / 1 / 5 / 3; z-index: 2; margin: calc(26 * var(--u)) 0 0 calc(50 * var(--u)); }
+  .root [data-part="grid"] { grid-area: 5 / 1 / 6 / 3; gap: calc(28 * var(--u)); padding: calc(44 * var(--u)) calc(40 * var(--u)); }
 }
 
-@keyframes settle {
-  from {
-    rotate: 6deg;
-    translate: 0 -8px;
-    opacity: 0;
-  }
-}
-
-/* Phones: the small photo stays top right (see decor.module.css), so the hero keeps clear of it. */
-@container (max-width: 40rem) {
-  .root [data-part="hero"] {
-    max-width: 66cqi;
-  }
+@container (max-width: 47.99rem) {
+  .root { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .root [data-part="eyebrow"] { order: -3; margin: 0 1rem; }
+  .root [data-part="lead"] { justify-self: start; max-width: 19rem; margin: 0.5rem 1.25rem 0; padding-inline: 1.125rem; }
+  .root [data-part="actions"] { margin: 0.25rem 1.25rem 0; }
+  .root [data-part="grid"] { gap: 1.75rem; padding: 1.25rem 1.25rem 2rem; }
 }

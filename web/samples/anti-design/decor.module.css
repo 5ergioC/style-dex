@@ -1,0 +1,105 @@
+/* Placement is in sample.module.css's board: --u is one pixel of the 960px emblem (doubled class beats `.root > *`). */
+.stripes.stripes {
+  z-index: 0;
+  background: repeating-linear-gradient(90deg, #ff8fab 0 calc(40 * var(--u)), #00a3a3 calc(40 * var(--u)) calc(80 * var(--u)));
+}
+
+.title.title {
+  z-index: 3;
+  margin: 0;
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.title b {
+  font: 900 calc(150 * var(--u)) / 0.8 Impact, "Arial Black", sans-serif;
+  color: #ff1f1f;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  transform: skewX(-12deg);
+}
+
+.title i {
+  margin: calc(10 * var(--u)) 0 0 calc(12 * var(--u));
+  padding: 0 calc(10 * var(--u));
+  background: #fff;
+  color: #000;
+  font: italic 400 calc(72 * var(--u)) / 1.35 "Comic Sans MS", "Chalkboard SE", cursive;
+  rotate: -4deg;
+}
+
+.choice.choice {
+  z-index: 4;
+  margin: 0;
+  padding: 0.25em 0.4em;
+  background: #000;
+  color: #c6ff00;
+  font: 700 calc(26 * var(--u)) / 1.2 "Courier New", monospace;
+  white-space: nowrap;
+  rotate: 7deg;
+}
+
+.sticker.sticker {
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: calc(110 * var(--u));
+  height: calc(110 * var(--u));
+  border: 3px dashed #000;
+  border-radius: 50%;
+  background: #ff8fab;
+  color: #000;
+  font: 400 calc(20 * var(--u)) / 1 Impact, "Arial Black", sans-serif;
+  white-space: nowrap;
+  rotate: -18deg;
+}
+
+.marquee.marquee {
+  z-index: 6;
+  display: flex;
+  overflow: hidden;
+  padding: 0.375rem 0;
+  background: #ff1f1f;
+  color: #fff;
+  font: 700 max(1.1875rem, calc(22 * var(--u))) / 1.2 Arial, sans-serif;
+}
+
+.marquee span {
+  flex: none;
+  padding-left: 0.375rem;
+  white-space: pre;
+}
+
+@container (min-width: 48rem) {
+  .stripes.stripes { grid-area: 1 / 2 / 5 / 3; }
+  .title.title { grid-area: 1 / 1; padding: calc(12 * var(--u)) 0 0 calc(20 * var(--u)); }
+  .choice.choice { position: absolute; left: calc(380 * var(--u)); top: calc(244 * var(--u)); }
+  .sticker.sticker { grid-area: 3 / 1 / 4 / 3; align-self: end; margin-left: calc(476 * var(--u)); }
+  .marquee.marquee { grid-area: 5 / 1 / 6 / 3; }
+}
+
+@container (max-width: 47.99rem) {
+  .stripes.stripes { grid-area: 6 / 1 / 8 / 2; }
+  .title.title { grid-row: 2; padding: 0.5rem 1rem 0; }
+  .title i { rotate: -3deg; }
+  .choice.choice { grid-row: 3; justify-self: end; margin: 0.25rem 1rem 0; font-size: clamp(1rem, 5cqi, 1.625rem); }
+  .sticker.sticker { grid-row: 5; justify-self: end; align-self: start; margin: 0 0.5rem 0; width: 5.5rem; height: 5.5rem; font-size: 1rem; }
+  .marquee.marquee { grid-row: 9; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee span {
+    animation: run 40s linear infinite;
+    animation-play-state: paused;
+  }
+  .marquee[data-live]:not(:hover) span {
+    animation-play-state: running;
+  }
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-100%);
+  }
+}

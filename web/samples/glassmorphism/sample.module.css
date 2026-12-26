@@ -1,20 +1,16 @@
-/* Glassmorphism: frosted translucent panels (15% white, blur 15px, 1px light border) over a vibrant background (data: tokens, css_hints). */
+/* Glassmorphism: lumen's cards, frosted translucent panels with a 1px light border over bright orbs (data: tokens, css_hints). */
 .root,
 .site {
-  --bg: #4b1fb8;
-  --bg-image:
-    radial-gradient(40% 50% at 15% 25%, #0070e0, transparent 70%),
-    radial-gradient(35% 45% at 85% 20%, #c2107a, transparent 70%),
-    radial-gradient(45% 50% at 70% 90%, #138a84, transparent 70%),
-    linear-gradient(135deg, #3a1aa8, #6a00c9);
+  --bg: #24104f;
+  --bg-image: linear-gradient(135deg, #0b1a4a 0%, #3b0f6b 50%, #0f3b5a 100%);
   --fg: #ffffff;
-  --muted: rgb(255 255 255 / 0.88);
+  --muted: rgb(255 255 255 / 0.9);
   --surface: rgb(255 255 255 / 0.15);
   --surface-fg: #ffffff;
   --accent: #ffffff;
-  --accent-fg: #3a1aa8;
+  --accent-fg: #2f1266;
   --border: rgb(255 255 255 / 0.3);
-  --radius: 20px;
+  --radius: 22px;
   --radius-btn: 14px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --display-weight: 650;
@@ -29,161 +25,156 @@
   color-scheme: dark;
 }
 
-/* Whole site: a dark veil keeps white text readable over the brightest spots. */
-.site {
-  --bg-image: linear-gradient(rgb(24 8 70 / 0.35) 0 100%), radial-gradient(40% 50% at 15% 25%, #0070e0, transparent 70%), radial-gradient(35% 45% at 85% 20%, #c2107a, transparent 70%), radial-gradient(45% 50% at 70% 90%, #138a84, transparent 70%), linear-gradient(135deg, #3a1aa8, #6a00c9);
+/* The wallet of the photo: debit card, balance (the hero) and last payment (the card). Decor.tsx draws the orbs. */
+.root {
+  --font-display: var(--font);
+  --u: calc(100cqi / 960);
+  /* White glass over a violet base, so white text keeps its contrast where an orb passes behind. */
+  --glass: linear-gradient(rgb(255 255 255 / 0.06) 0 100%), rgb(52 18 110 / 0.5);
+  grid-template-columns:
+    [nav-start more-start paid-start] calc(170 * var(--u)) [debit-start] calc(190 * var(--u)) [paid-end] calc(230 * var(--u)) [debit-end] calc(40 * var(--u))
+    [side-start] minmax(0, 1fr) [side-end nav-end more-end];
+  grid-template-rows:
+    calc(24 * var(--u)) [nav-start] calc(96 * var(--u)) [nav-end side-start] calc(30 * var(--u)) [debit-start] auto [debit-end] calc(20 * var(--u))
+    [paid-start] auto [paid-end] calc(40 * var(--u)) [side-end more-start] auto [more-end];
+  gap: 0;
+  padding: 0 calc(50 * var(--u)) calc(50 * var(--u)) calc(60 * var(--u));
+  text-shadow: 0 1px 2px rgb(20 0 60 / 0.4);
 }
 
-/*
- * Three soft orbs drift slowly behind the glass. Each one straddles a panel edge, so the same shape
- * shows sharp outside the panel and frosted inside it: the blur is visible even in a still frame.
- * Two hang off the panel row itself (the grid is a stacking context, so a z-index -1 pseudo paints
- * behind its panels and under their glass); they cross the panels' top-right and bottom-left edges,
- * away from the text that starts top left in each panel. The third hangs from the hero.
- */
-.root [data-part="grid"]::before,
-.root [data-part="grid"]::after,
-.root [data-part="hero"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  pointer-events: none;
-  will-change: transform;
-}
-
-/* Pink-orange orb: above the right-hand panel, its lower tip behind that panel's top edge. */
-.root [data-part="grid"]::before {
-  width: clamp(8rem, 26cqi, 13rem);
-  aspect-ratio: 1;
-  right: -1rem;
-  bottom: calc(100% - 3rem);
-  background: linear-gradient(135deg, #ff1493, #ff8a00);
-  opacity: 0.85;
-  animation: glass-drift-a 26s ease-in-out infinite alternate;
-}
-
-/* Teal orb: below the first panel, its upper part behind that panel's bottom-left corner. */
-.root [data-part="grid"]::after {
-  width: clamp(7rem, 20cqi, 10rem);
-  aspect-ratio: 1;
-  left: -1rem;
-  top: calc(100% - 3rem);
-  background: radial-gradient(circle at 35% 30%, #5ee6dc, #20b2aa 55%, #0b6f6a);
-  opacity: 0.9;
-  animation: glass-drift-b 32s ease-in-out infinite alternate;
-}
-
-/* Blue orb: hangs from the hero, right of its buttons, down behind the middle panel's top edge. */
-.root [data-part="hero"]::before {
-  width: clamp(6rem, 18cqi, 9rem);
-  aspect-ratio: 1;
-  left: 50%;
-  bottom: -5.5rem;
-  background: radial-gradient(circle at 30% 30%, #6fb6ff, #0080ff 50%, #2a3fd0);
-  opacity: 0.9;
-  animation: glass-drift-c 22s ease-in-out infinite alternate;
-}
-
-@keyframes glass-drift-a {
-  to {
-    transform: translate(-2.5rem, 1.5rem) scale(1.06);
-  }
-}
-
-@keyframes glass-drift-b {
-  to {
-    transform: translate(3rem, -1.25rem) scale(0.94);
-  }
-}
-
-@keyframes glass-drift-c {
-  to {
-    transform: translate(-3.5rem, 0.75rem);
-  }
-}
-
-/*
- * Glass panels: the data's 15% white tint, over a faint violet base so white text keeps its contrast
- * where an orb passes behind. Top-edge highlight comes from --shadow; a short text shadow is the
- * usual glassmorphism safeguard for white type on a moving backdrop.
- */
+.root [data-part="hero"],
 .root [data-part="card"],
 .root [data-part="specimen"],
-.root [data-part="field"],
-.root [data-part="button"][data-variant="secondary"] {
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
+.root [data-part="field"] {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-top-color: rgb(255 255 255 / 0.55);
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+}
+
+.root [data-part="hero"] {
+  grid-area: side;
+  z-index: 2;
+  align-self: start;
+  gap: 0;
+  padding: max(1.125rem, calc(20 * var(--u)));
+}
+
+.root [data-part="eyebrow"] {
+  font: 600 0.9375rem / 1.4 var(--font);
+}
+
+.root [data-part="title"] {
+  margin-top: 0.25rem;
+  font-size: clamp(2rem, 3.5cqi, 2.625rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.root [data-part="lead"] {
+  font-size: max(0.875rem, calc(14 * var(--u)));
+  color: #c4fff0;
+}
+
+.root [data-part="actions"] {
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.root [data-part="button"] {
+  padding-inline: 1rem;
+  text-shadow: none;
+}
+
+.root [data-part="grid"] {
+  display: contents;
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  background:
-    linear-gradient(160deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.08)),
-    rgb(30 10 90 / 0.24);
-  border-top-color: rgb(255 255 255 / 0.55);
-  border-left-color: rgb(255 255 255 / 0.4);
+  position: relative;
+  z-index: 1;
+  padding: max(1.125rem, calc(18 * var(--u))) max(1.125rem, calc(20 * var(--u)));
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"],
-.root [data-part="hero"] {
-  text-shadow: 0 1px 2px rgb(20 0 60 / 0.35);
+/* The last payment: name and time here, the amount on the right from the decor. */
+.root [data-part="card"] {
+  grid-area: paid;
+  gap: 0.125rem;
+  padding-right: 6.5rem;
 }
 
-.root [data-part="button"][data-variant="primary"] {
-  text-shadow: none;
+.root [data-part="card-title"] {
+  font-size: max(1rem, calc(15 * var(--u)));
+  font-weight: 400;
 }
 
-@container (max-width: 36rem) {
-  /*
-   * Panels stack, and the space above the first one is the hero's buttons: the pink orb moves to
-   * the last panel's bottom-right corner, the teal one is dropped, the blue one tucks off the right edge.
-   */
-  .root [data-part="grid"]::before {
-    bottom: auto;
-    top: calc(100% - 3rem);
-    right: -4rem;
+.root [data-part="card-body"] {
+  font-size: max(0.875rem, calc(13 * var(--u)));
+}
+
+.root [data-part="specimen"] {
+  grid-row: more;
+  grid-column: paid;
+}
+
+.root [data-part="field"] {
+  grid-row: more;
+  grid-column: paid-end / side-end;
+  margin-left: calc(24 * var(--u));
+}
+
+.root [data-part="helper"] {
+  color: #ffffff;
+}
+
+.root [data-part="input"] {
+  --field-bg: rgb(30 8 70 / 0.45);
+  --field-placeholder: #ffffff;
+}
+
+@container (max-width: 63.99rem) and (min-width: 48rem) {
+  .root [data-part="title"] {
+    font-size: 1.625rem;
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .root {
+    grid-template:
+      "nav" auto
+      "debit" auto
+      "side" auto
+      "paid" auto
+      "type" auto
+      "mail" auto
+      / minmax(0, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 1rem 1.75rem;
   }
 
-  .root [data-part="grid"]::after {
-    display: none;
+  .root [data-part="hero"] {
+    justify-self: stretch;
+    max-width: none;
   }
 
-  .root [data-part="hero"]::before {
-    left: auto;
-    right: -3.5rem;
+  .root [data-part="specimen"] {
+    grid-area: type;
+    margin: 0;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .root [data-part="grid"]::before,
-  .root [data-part="grid"]::after,
-  .root [data-part="hero"]::before {
-    animation: none;
-    will-change: auto;
+  .root [data-part="field"] {
+    grid-area: mail;
+    margin: 0;
   }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .root {
-    --surface: rgb(40 18 110 / 0.92);
-    --field-bg: rgb(40 18 110 / 0.92);
-  }
-
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"] {
-    background: rgb(40 18 110 / 0.92);
-  }
-}
-
-@media (forced-colors: active) {
-  .root [data-part="grid"]::before,
-  .root [data-part="grid"]::after,
-  .root [data-part="hero"]::before {
-    display: none;
+    --glass: #3a1c78;
   }
 }

@@ -1,4 +1,4 @@
-/* Constructivism: diagonal axes, a red wedge driving at a black circle, crossing black bars, a rotated stripe of type, huge condensed caps on kraft paper, panels knocked off square (data: traits, tokens, css_hints). */
+/* Constructivism: the "Books for all" poster. Diagonal axes, a red circle, a two-tone photo, a black bar with type running up the page, a red arrow, huge condensed caps, panels knocked off square (data: traits, tokens, css_hints). Everything but the text is ConstructivismDecor (Decor.tsx). */
 .root,
 .site {
   --bg: #f1e9da;
@@ -24,114 +24,79 @@
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
-/* Rotated elements stay inside: the template frame already clips overflow.
-   The red wedge enters from the right and points at the copy, its tip stopping short of the lead. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: -6%;
-  top: 1%;
-  width: 50%;
-  height: clamp(7rem, 30cqi, 15rem);
-  background: #d52b1e;
-  clip-path: polygon(0 52%, 100% 0, 100% 100%);
-  transform: rotate(-12deg);
-}
-
-/* The black circle the wedge drives into. */
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  right: 6%;
-  top: clamp(9rem, 34cqi, 18rem);
-  width: clamp(3.5rem, 14cqi, 7rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #111;
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
+.root {
+  --u: calc(100cqi / 960);
+  gap: 0;
+  padding: 0 calc(40 * var(--u)) calc(44 * var(--u));
 }
 
 .root [data-part="hero"] {
-  max-width: min(40rem, 56cqi);
+  /* Title, a gap for the bar, then the line and the buttons side by side under it. */
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 0 1.5rem;
+  max-width: none;
 }
 
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
+.root [data-part="eyebrow"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Black, red, black: one ink per line. */
 .root [data-part="title"] {
-  font-size: clamp(2.25rem, 9cqi, 5rem);
-  line-height: 0.9;
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: start;
+  max-width: calc(450 * var(--u));
+  min-height: calc(500 * var(--u));
+  margin: calc(44 * var(--u)) 0 calc(22 * var(--u)) calc(38 * var(--u));
+  background: linear-gradient(#111 0 1lh, #d52b1e 1lh 2lh, #111 2lh);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font: 900 calc(118 * var(--u)) / 0.86 Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  transform: rotate(-6deg);
-  transform-origin: 0 100%;
-  margin-block: 0.5rem 1rem;
-  max-width: 60cqi;
+  white-space: pre-line;
+  rotate: -10deg;
+  transform-origin: 0 50%;
 }
 
 .root [data-part="lead"] {
-  max-width: min(32rem, 50cqi);
-  border-left: 6px solid #d52b1e;
-  padding-left: 0.625rem;
-}
-
-.root [data-part="eyebrow"] {
-  justify-self: start;
-  padding: 0.125rem 0.5rem;
-  background: #111;
-  color: #f1e9da;
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  letter-spacing: 0.08em;
+  max-width: none;
+  color: #111;
+  font: 700 max(1rem, calc(20 * var(--u))) / 1.25 "Arial Narrow", Arial, sans-serif;
   text-transform: uppercase;
+  white-space: pre-line;
 }
 
-/* A second diagonal: a black bar crossing the page against the wedge's slope, behind the panels. */
-.root [data-part="grid"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -15%;
-  right: -15%;
-  top: 38%;
-  height: clamp(10px, 2cqi, 18px);
-  background: #111;
-  transform: rotate(9deg);
-}
-
-/* A stripe of type along the wedge's slope: the style name (already the eyebrow) repeated, cream on black. */
-.root [data-part="hero"]::after {
-  content: attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label);
-  content: attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label) "  \25B6  " attr(aria-label) / "";
-  position: absolute;
-  z-index: -1;
-  left: calc(100% + 1.5rem);
-  bottom: 8%;
-  width: 60cqi;
-  padding: 0.25rem 0.75rem;
-  overflow: hidden;
-  white-space: nowrap;
-  background: #111;
-  color: #f1e9da;
-  font-family: var(--font-display);
-  font-size: clamp(0.75rem, 2cqi, 1rem);
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  transform: rotate(-12deg);
-  transform-origin: 0 100%;
-  pointer-events: none;
-}
-
-.root [data-part="card-title"] {
-  text-transform: uppercase;
-  font-size: 1.5rem;
+.root [data-part="lead"]::first-line {
+  color: #c4241a;
 }
 
 .root [data-part="button"] {
-  text-transform: uppercase;
+  border-width: 0;
+  font: 400 max(1rem, calc(18 * var(--u))) Impact, "Arial Narrow", sans-serif;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Panels set off square, as on a poster. */
+.root [data-part="grid"] {
+  gap: calc(20 * var(--u));
+  margin-top: calc(48 * var(--u));
+}
+
 .root [data-part="card"] {
-  border-top: 24px solid #d52b1e;
+  border-top-width: 24px;
+  border-top-color: #d52b1e;
   rotate: -2deg;
 }
 
@@ -140,26 +105,59 @@
   color: #f1e9da;
   --surface-muted: #e2d6c2;
   rotate: 1.5deg;
-  translate: 0 0.75rem;
+}
+
+.root :is([data-part="card-title"], [data-part="label"], [data-part="scale"] strong) {
+  font: 400 1.5rem/1.1 Impact, "Arial Narrow", sans-serif;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
 }
 
 .root [data-part="glyphs"] {
-  color: #d52b1e;
+  color: #e5402f;
+  font-family: Impact, "Arial Narrow", sans-serif;
+  font-weight: 400;
 }
 
-@container (max-width: 36rem) {
-  .root [data-part="hero"],
-  .root [data-part="lead"] {
-    max-width: 64cqi;
+@container (max-width: 44rem) {
+  .root {
+    padding: 0 1rem 1.5rem;
   }
 
-  .root [data-part="specimen"] {
-    translate: none;
+  .root [data-part="hero"] {
+    grid-template-columns: 1fr;
+  }
+
+  .root [data-part="title"] {
+    max-width: 45cqi;
+    min-height: 96cqi;
+    margin: 2.5rem 0 0 6.5cqi;
+    font-size: 14.6cqi;
+  }
+
+  .root [data-part="lead"] {
+    font-size: 1.1875rem;
+  }
+
+  .root [data-part="actions"] {
+    margin-top: 1rem;
+  }
+
+  .root [data-part="grid"] {
+    gap: 1.25rem;
+    margin-top: 2rem;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="button"]:hover {
     transform: translate(4px, -2px);
+  }
+}
+
+@media (forced-colors: active) {
+  .root [data-part="title"] {
+    background: none;
+    color: CanvasText;
   }
 }

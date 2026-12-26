@@ -1,8 +1,7 @@
 /*
- * Duotone: two flat inks replace a photo's colour, dark in shadows, bright in highlights; poster-like. The
- * portrait (Decor.tsx) is mapped to the inks by an SVG filter; hovering the sample swaps the whole page to the
- * second pair (deep purple and yellow), photo included, to show the same image under two palettes
- * (data: traits, palette, tokens, motion).
+ * Duotone: a concert poster in two inks, navy in the shadows and hot pink in the lights (./Decor.tsx maps the
+ * portrait with an SVG filter). The enormous title runs from the flat navy over the face. The swatches reprint the
+ * page in deep purple and yellow. Pink on navy is 3.3:1, so it is only used for large type.
  */
 .root,
 .site {
@@ -20,9 +19,9 @@
   --border: #ffffff;
   --border-w: 2px;
   --radius: 0px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --display-weight: 900;
-  --display-tracking: -0.03em;
+  --display-tracking: -0.04em;
   --btn2-fg: #ffffff;
   --btn2-border: #ffffff;
   --field-bg: #ffffff;
@@ -35,65 +34,154 @@
   color-scheme: dark;
 }
 
-/* Second pair from the style's palette; the photo cross-fades in step (Decor.tsx). */
-@media (hover: hover) {
-  .root:hover {
-    --duo-dark: #2d1b69;
-    --duo-light: #ffd60a;
-    --duo-on-light: #2d1b69;
-    --focus: #ff5fa2;
-  }
+.root {
+  /* The poster's own pink; the site keeps a deeper one because it sets small white text on it. */
+  --duo-light: #f0245b;
+  --duo-on-light: var(--duo-dark);
+  --font-display: "Arial Black", "Segoe UI", sans-serif;
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: repeat(3, auto) 1fr auto calc(50 * var(--u)) auto / var(--edge) minmax(0, 1fr) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
+}
+
+/* The second pair of the style's palette, picked with the swatches in the decor. */
+.root:has([data-pair="yellow"]) {
+  --duo-dark: #2d1b69;
+  --duo-light: #ffd60a;
+  --focus: #ff5fa2;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .root,
-  .root [data-part="card"],
-  .root [data-part="glyphs"],
-  .root [data-part="button"] {
+  .root :is([data-part="title"], [data-part="lead"], [data-part="card"], [data-part="glyphs"], [data-part="button"]) {
     transition:
-      background-color 600ms var(--ease),
-      color 600ms var(--ease),
-      border-color 600ms var(--ease),
-      text-shadow 600ms var(--ease),
+      background-color 500ms var(--ease),
+      color 500ms var(--ease),
       transform var(--dur) var(--ease);
   }
 }
 
 .root [data-part="hero"] {
-  max-width: min(30rem, 46cqi);
-  padding-block: clamp(0.5rem, 4cqi, 3rem);
+  display: contents;
+}
+
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  justify-self: start;
+}
+
+.root [data-part="eyebrow"] {
+  grid-row: 1;
+  margin-top: calc(76 * var(--u));
+  font: 400 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
 }
 
 .root [data-part="title"] {
+  grid-row: 2;
+  margin: calc(14 * var(--u)) 0 0 calc(-4 * var(--u));
+  width: calc(372 * var(--u));
+  font-size: calc(76 * var(--u));
+  line-height: 0.84;
   text-transform: uppercase;
-  font-size: clamp(2rem, 6.5cqi, 3.75rem);
-  line-height: 0.92;
+  white-space: pre-line;
+  color: var(--duo-light);
 }
 
-/* The card is printed in the highlight ink. */
+.root [data-part="lead"] {
+  grid-row: 5;
+  align-self: end;
+  max-width: calc(250 * var(--u));
+  font-size: max(1.0625rem, 18 * var(--u));
+  line-height: 1.45;
+  white-space: pre-line;
+  color: #ffffff;
+}
+
+/* The date, on the first line, is the loud one. */
+.root [data-part="lead"]::first-line {
+  font-size: 1.65em;
+  font-weight: 700;
+  color: var(--duo-light);
+}
+
+.root [data-part="actions"] {
+  grid-row: 5;
+  align-self: end;
+  gap: calc(12 * var(--u));
+  margin: 0 0 calc(6 * var(--u)) calc(260 * var(--u));
+}
+
+/* Large enough for the two inks to be read on each other. */
+.root [data-part="button"] {
+  min-height: calc(48 * var(--u));
+  padding-inline: calc(26 * var(--u));
+  font-size: max(1.1875rem, 15 * var(--u));
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  --btn2-bg: var(--duo-dark);
+  border-color: transparent;
+}
+
+.root [data-part="grid"] {
+  grid-area: 7 / 2;
+  margin-top: var(--edge);
+}
+
+/* The card carries the second ink as a band, so its text stays on white. */
 .root [data-part="card"] {
-  background: var(--duo-light);
-  color: var(--duo-on-light);
-  border-color: var(--duo-light);
+  border-top: 0.75rem solid var(--duo-light);
 }
 
-/* Specimen glyphs as a two-ink print: dark ink offset under the bright one. */
+/* Specimen glyphs as a two-ink print: dark ink offset over the bright one. */
 .root [data-part="glyphs"] {
   color: var(--duo-dark);
   text-shadow: 4px 4px 0 var(--duo-light);
 }
 
-/* The field sits on a white card: helper and placeholder need a dark muted tone there (4.5:1). */
 .root [data-part="field"] {
   --surface-muted: #5a6070;
-  --field-placeholder: #6b7280;
+  --field-placeholder: #5f6677;
+  --field-border: var(--duo-dark);
 }
 
-/* Narrow samples: the photo is a header band (decor) and the hero starts below it, full width. */
-@container (max-width: 36rem) {
-  .root [data-part="hero"] {
+@container (max-width: 46rem) {
+  .root {
+    --edge: 1.25rem;
+    grid-template-rows: 90cqi repeat(6, auto);
+  }
+  .root [data-part="eyebrow"] {
+    display: block;
+    align-self: end;
+    margin: 0;
+  }
+  .root [data-part="title"] {
+    margin: 0.5rem 0 0 -0.04em;
+    width: auto;
+    font-size: clamp(2.5rem, 17cqi, 7rem);
+  }
+  .root [data-part="lead"] {
+    grid-row: 4;
     max-width: none;
-    padding-top: 10rem;
-    padding-bottom: 0;
+    margin-top: 1.5rem;
+  }
+  .root [data-part="actions"] {
+    gap: 0.75rem;
+    margin: 1.25rem 0 0;
+  }
+  .root [data-part="button"] {
+    min-height: 3rem;
+    padding-inline: 1.25rem;
+  }
+  .root [data-part="grid"] {
+    margin-top: 2rem;
   }
 }

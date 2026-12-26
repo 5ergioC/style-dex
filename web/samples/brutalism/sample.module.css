@@ -1,7 +1,7 @@
 /*
  * Web brutalism: the bare look of unstyled HTML. Browser-default Times, blue underlined link-buttons,
- * plain white page, visible 1-2px black rules and boxes, no colour blocks, no radius, no motion
- * (data: traits, tokens; matches the emblem, not neubrutalism).
+ * plain white page, thick black rules, a table, no colour blocks, no radius, no motion
+ * (data: traits, tokens; matches the emblem, not neubrutalism). BrutalismDecor (Decor.tsx) holds the table.
  */
 .root,
 .site {
@@ -33,58 +33,162 @@
 }
 
 .root {
-  font-size: 1rem;
+  --u: calc(100cqi / 960);
+  padding: calc(8 * var(--u) + 0.125rem);
+  gap: 0;
+}
+
+.root [data-part="hero"],
+.root [data-part="grid"],
+.root [data-part="field"] {
+  display: contents;
 }
 
 .root [data-part="eyebrow"] {
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  color: #000;
+  font: 400 0.8125rem/1.4 var(--font-mono);
 }
 
 .root [data-part="title"] {
-  font-size: clamp(2rem, 6cqi, 3rem);
-  line-height: 1.1;
-  border-bottom: 2px solid #000;
-  padding-bottom: 0.25rem;
+  padding-bottom: calc(12 * var(--u));
+  border-bottom: 4px solid #000;
+  font-size: calc(112 * var(--u));
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
-/* The primary action is a plain hyperlink, the secondary a default grey form button. */
-.root [data-part="button"][data-variant="primary"] {
-  background: none;
-  color: #0000ee;
-  border: 0;
-  padding-inline: 0;
-  text-decoration: underline;
-  font-weight: 400;
+/* The decor repeats the lead with its highlighted date and link. */
+.root [data-part="lead"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root [data-part="label"] {
+  padding-top: 1.125rem;
+  font-size: max(1.0625rem, calc(18 * var(--u)));
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.root [data-part="input"] {
+  margin: 0.5rem 0;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid #767676;
+  border-radius: 2px;
+  font: 400 1rem/1.2 Arial, sans-serif;
+}
+
+/* A default grey form button beside a plain hyperlink. */
+.root [data-part="actions"] {
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin: 0;
 }
 
 .root [data-part="button"][data-variant="secondary"] {
-  border-radius: 2px;
-  font-family: Arial, sans-serif;
-  font-size: 0.8125rem;
+  order: -1;
+  min-width: 2.75rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid #767676;
+  border-radius: 3px;
+  font: 400 1rem/1.2 Arial, sans-serif;
+}
+
+.root [data-part="button"][data-variant="secondary"]:hover {
+  background: #d8d8d8;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #0000ee;
+  font-size: max(1rem, calc(16 * var(--u)));
   font-weight: 400;
-  padding: 0.125rem 0.5rem;
-}
-
-/* Cards are table-like boxes: hard rules, no fill. */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  border: 1px solid #000;
-  border-radius: 0;
-  box-shadow: none;
-  background: #fff;
-}
-
-.root [data-part="card-title"] {
   text-decoration: underline;
 }
 
-.root [data-part="glyphs"] {
-  font-weight: 400;
+.root [data-part="helper"] {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0 1rem;
+  border-top: 1px solid #767676;
+  color: #000;
+  font-size: max(0.875rem, calc(13 * var(--u)));
 }
 
-.root *,
+.root [data-part="card"],
+.root [data-part="specimen"] {
+  padding: 1rem 0.75rem;
+  border: 0;
+  border-top: 4px solid #000;
+}
+
+.root [data-part="card-title"] {
+  color: #0000ee;
+  font-size: max(1.0625rem, calc(18 * var(--u)));
+  font-weight: 400;
+  text-decoration: underline;
+}
+
+.root [data-part="card-body"] {
+  max-width: 62ch;
+  font-size: max(1rem, calc(16 * var(--u)));
+  line-height: 1.35;
+}
+
+.root [data-part="scale"] {
+  font-size: 1rem;
+}
+
+@container (min-width: 48rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr) calc(300 * var(--u));
+    grid-template-rows: auto auto auto auto auto 1fr auto;
+  }
+  .root [data-part="eyebrow"] { grid-area: 1 / 1 / 2 / 3; }
+  .root [data-part="title"] { grid-area: 2 / 1 / 3 / 3; margin-right: calc(-8 * var(--u) - 0.125rem); }
+  .root [data-part="label"] { grid-area: 3 / 2; }
+  .root [data-part="input"] { grid-area: 4 / 2; }
+  .root [data-part="actions"] { grid-area: 5 / 2; }
+  .root [data-part="helper"] { grid-area: 6 / 2; align-self: start; }
+  .root [data-part="card"] { grid-area: 7 / 1; }
+  .root [data-part="specimen"] { grid-area: 7 / 2; }
+  .root [data-part="label"],
+  .root [data-part="input"],
+  .root [data-part="actions"],
+  .root [data-part="helper"] {
+    margin-inline: 0.75rem 0.25rem;
+  }
+  .root [data-part="input"] { width: auto; min-height: 2rem; }
+  .root [data-part="button"] { min-height: 2rem; }
+  /* The 4px column rule runs the height of the page, whatever sits beside it. */
+  .root::before {
+    content: "";
+    z-index: 0;
+    grid-area: 3 / 2 / 8 / 3;
+    justify-self: start;
+    border-left: 4px solid #000;
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .root { grid-template-columns: minmax(0, 1fr); }
+  .root [data-part="title"] { font-size: clamp(2.25rem, 14cqi, 6rem); }
+  .root > * { order: 0; }
+  .root [data-part="eyebrow"],
+  .root [data-part="title"] { order: -1; }
+  .root [data-part="label"] { order: 1; margin-top: 0; border-top: 4px solid #000; }
+  .root [data-part="input"] { order: 2; }
+  .root [data-part="actions"] { order: 3; }
+  .root [data-part="helper"] { order: 4; }
+  .root [data-part="card"],
+  .root [data-part="specimen"] { order: 5; padding-inline: 0; }
+}
+
 .root [data-part="button"] {
   transition: none;
 }

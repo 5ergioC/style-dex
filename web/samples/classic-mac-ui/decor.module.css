@@ -1,69 +1,176 @@
-/* Classic Mac decor (ClassicMacDecor). Doubled classes beat the template's ".root > *" rule. */
+/* Classic Mac decor. --u is one pixel of the 960px wide photo; doubled classes beat the template's ".root > *" rule. */
+.menubar,
+.icons,
+.paint {
+  color: #000000;
+  font: 700 max(0.9375rem, calc(14.5 * var(--u))) / 1.2 Chicago, Geneva, "Courier New", monospace;
+  user-select: none;
+}
 
-/* Menu bar: white, 1px black rule below, bold system type, apple glyph first. */
 .menubar.menubar {
   position: absolute;
-  z-index: 2;
-  inset: 0 0 auto 0;
-  height: 1.25rem;
+  z-index: 1;
+  inset: 0 0 auto;
+  /* A menu that does not fit wraps out of sight whole, instead of being cut in half. */
   display: flex;
-  align-items: center;
-  gap: 1.125rem;
-  padding: 0 0.75rem;
+  flex-wrap: wrap;
+  column-gap: 1.375rem;
+  height: 1.875rem;
+  padding: 0 calc(38 * var(--u));
   overflow: hidden;
-  background: #ffffff;
   border-bottom: 1px solid #000000;
-  color: #000000;
-  font: 700 0.75rem/1 Chicago, Charcoal, "ChicagoFLF", Geneva, Arial, sans-serif;
+  background: #ffffff;
   white-space: nowrap;
   pointer-events: none;
 }
 
-.apple {
-  flex: none;
-  width: 12px;
-  height: 14px;
-  fill: #000000;
+.menubar span {
+  line-height: 1.875rem;
 }
 
-/* Desktop icons, top right on the dithered desktop. */
+.menubar span:first-child {
+  padding: 0 0.375rem;
+  background: linear-gradient(#000000, #000000) 50% / 100% 1.375rem no-repeat;
+  color: #ffffff;
+}
+
 .icons.icons {
   position: absolute;
   z-index: 0;
-  top: calc(1.25rem + clamp(1rem, 4cqi, 2rem));
-  right: clamp(0.5rem, 2cqi, 1.5rem);
+  top: calc(50 * var(--u));
+  right: calc(30 * var(--u));
   display: grid;
-  gap: 1.25rem;
-  width: 6rem;
+  gap: 1.375rem;
+  justify-items: center;
   pointer-events: none;
 }
 
-.icon {
+.icons span {
   display: grid;
   justify-items: center;
-  gap: 2px;
-  text-align: center;
-}
-
-.art {
-  width: 2rem;
-  height: 2rem;
-}
-
-/* Finder labels: black on a white chip, which stays readable on the dither. */
-.label {
+  gap: 0.25rem;
   padding: 0 3px;
-  background: #ffffff;
-  color: #000000;
-  font: 400 0.75rem/1.25 Geneva, "Lucida Grande", Verdana, sans-serif;
+  background: linear-gradient(#ffffff, #ffffff) 0 100% / 100% 1.1875rem no-repeat;
 }
 
-@container (max-width: 36rem) {
-  .icons.icons {
-    display: none;
+.icons span::before {
+  content: "";
+  width: 2.75rem;
+  height: 2.25rem;
+  border: 1px solid #000000;
+  background: linear-gradient(#000000, #000000) 50% 70% / 60% 1px no-repeat, #ffffff;
+}
+
+.icons [data-kind="disk"]::before {
+  width: 2.25rem;
+  height: 2.25rem;
+  background: linear-gradient(#000000, #000000) 50% 0 / 50% 0.75rem no-repeat, #ffffff;
+}
+
+.icons [data-kind="trash"]::before {
+  width: 1.875rem;
+  height: 2.375rem;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, #ffffff 0 6px, #000000 6px 7px) 5px 6px / 21px calc(100% - 10px) no-repeat, #ffffff;
+}
+
+.paint.paint {
+  position: absolute;
+  z-index: 1;
+  left: calc(70 * var(--u));
+  top: calc(60 * var(--u));
+  display: grid;
+  grid-template: 1.5rem minmax(0, 1fr) / calc(56 * var(--u)) minmax(0, 1fr);
+  gap: calc(8 * var(--u));
+  width: calc(470 * var(--u));
+  height: calc(470 * var(--u));
+  padding: 0 calc(8 * var(--u)) calc(8 * var(--u));
+  border: 1px solid #000000;
+  background: #ffffff;
+  box-shadow: 2px 2px 0 #000000;
+}
+
+.titlebar {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  margin-inline: calc(-8 * var(--u));
+  border-bottom: 1px solid #000000;
+  background: var(--close-box) 9px 4px no-repeat, var(--stripes);
+}
+
+.titlebar span {
+  padding: 0 0.5rem;
+  background: #ffffff;
+}
+
+.tools {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  align-self: start;
+  border: 1px solid #000000;
+}
+
+.tools b {
+  display: grid;
+  place-items: center;
+  height: calc(26 * var(--u));
+  border: 1px solid #000000;
+  font-size: calc(13 * var(--u));
+  cursor: default;
+}
+
+.tools b:hover {
+  text-decoration: underline;
+}
+
+.tools b[data-on] {
+  background: #000000;
+  color: #ffffff;
+}
+
+.canvas {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #000000;
+}
+
+.canvas img {
+  width: calc(280 * var(--u));
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.canvas[data-negative] img {
+  filter: invert(1);
+}
+
+/* Narrow: the drawing comes first and the dialog lies over its lower edge. */
+@container (max-width: 45.99rem) {
+  .menubar.menubar {
+    column-gap: 0.875rem;
+    padding: 0 0.5rem;
   }
 
-  .menubar.menubar {
-    gap: 0.75rem;
+  .paint.paint {
+    --u: min(100cqi / 456, 1.05px);
+    position: relative;
+    inset: auto;
+    width: calc(420 * var(--u));
+    height: calc(470 * var(--u));
+    margin: 2.625rem 0 0 0.625rem;
+  }
+
+  .icons.icons {
+    top: 3.25rem;
+    right: 0.75rem;
+  }
+}
+
+@container (max-width: 35rem) {
+  .icons.icons {
+    display: none;
   }
 }

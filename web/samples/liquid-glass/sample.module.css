@@ -37,109 +37,120 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* A real photo behind the glass, so the refraction has detail to bend (CC0 "Colorful Flower", as in the emblem). */
+/*
+ * The market page: the photo is the page (Decor.tsx), the title is printed on it, and only controls are glass.
+ * White labels need the backdrop a step darker than in the photo, or they vanish over the pale tulips.
+ */
 .root {
-  background-image: url("/sample-img/colorful-flower.webp");
-  background-size: cover;
-  background-position: center 40%;
-}
-
-
-.root [data-part="hero"],
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"],
-.root [data-part="button"][data-variant="secondary"] {
-  backdrop-filter: blur(15px) saturate(180%);
-  -webkit-backdrop-filter: blur(15px) saturate(180%);
-  /* Refraction: Chromium bends the backdrop through the SVG filter in LiquidGlassDecor; others keep the blur above. */
-  backdrop-filter: url(#sd-liquid-glass) saturate(170%);
-}
-
-/* Specular rims: a bright top-left edge, a softer bottom-right one and an inner glow suggest thickness. */
-.root [data-part="hero"],
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  box-shadow:
-    inset 1.5px 1.5px 0 rgb(255 255 255 / 0.95),
-    inset -1px -1px 0 rgb(255 255 255 / 0.5),
-    inset 0 0 18px rgb(255 255 255 / 0.45),
-    0 18px 50px rgb(60 50 120 / 0.18);
+  --font-display: var(--font);
+  --u: calc(100cqi / 960);
+  --fg: #ffffff;
+  --muted: #ffffff;
+  --focus: #ffffff;
+  --glass: url(#sd-liquid-glass) saturate(150%) brightness(0.4);
+  --glass-tint: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 50%, rgb(255 255 255 / 0.06));
+  --btn2-bg: var(--glass-tint);
+  --rim: inset 0 1.5px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.5), inset 0 0 0 1px rgb(255 255 255 / 0.28), 0 10px 30px rgb(20 10 30 / 0.25);
+  grid-template:
+    "pill" auto
+    "copy" auto
+    "tabs" auto
+    "more" auto
+    / minmax(0, 1fr);
+  gap: 0;
+  padding: calc(28 * var(--u)) calc(40 * var(--u)) calc(40 * var(--u));
+  background: #2a2230;
 }
 
 .root [data-part="hero"] {
-  justify-self: start;
-  max-width: min(40rem, 90cqi);
-  padding: 1.25rem 1.5rem;
-  border-radius: var(--radius);
+  grid-area: copy;
+  z-index: 2;
+  justify-items: start;
+  gap: 0;
+  margin-top: calc(32 * var(--u));
+  text-shadow: 0 2px 14px rgb(0 0 0 / 0.4);
 }
 
-/*
- * Clear glass: 20 to 35 percent white, so the photo and its refraction stay visible through every panel
- * (the hero a little denser at the top, behind the title).
- */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  background: linear-gradient(135deg, rgb(255 255 255 / 0.32), rgb(255 255 255 / 0.2));
+/* A soft shade under the words, without an edge, so white holds over the pale petals. */
+.root [data-part="hero"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -2.5rem -1rem -1rem calc(-60 * var(--u));
+  background: rgb(24 14 28 / 0.7);
+  filter: blur(1.75rem);
+  pointer-events: none;
 }
 
-.root [data-part="hero"] {
-  background: linear-gradient(170deg, rgb(255 255 255 / 0.38), rgb(255 255 255 / 0.22));
-}
-
-/*
- * Legibility without fogging the glass: small text sits on its own light capsule (with the panel's
- * tint, at least 64 percent white, which keeps 4.5:1 for the dark text even over black),
- * and large type gets a soft white halo.
- */
-.root [data-part="eyebrow"],
-.root [data-part="lead"],
-.root [data-part="card-title"],
-.root [data-part="card-body"],
-.root [data-part="scale"],
-.root [data-part="label"],
-.root [data-part="helper"] {
-  justify-self: start;
-  width: fit-content;
-  max-width: calc(100% + 1rem);
-  margin-inline: -0.5rem;
-  padding: 0.125rem 0.5rem;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.55);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
-}
-
-.root [data-part="eyebrow"],
-.root [data-part="label"],
-.root [data-part="helper"] {
-  border-radius: 999px;
-}
-
-.root [data-part="eyebrow"],
-.root [data-part="lead"],
-.root [data-part="helper"] {
-  color: #2a2f52;
+.root [data-part="eyebrow"] {
+  font: 600 0.9375rem / 1.4 var(--font);
 }
 
 .root [data-part="title"] {
-  text-shadow:
-    -1px 0 0 rgb(255 0 80 / 0.25),
-    1px 0 0 rgb(0 200 255 / 0.3),
-    0 0 0.35em rgb(255 255 255 / 0.85),
-    0 0 0.12em rgb(255 255 255 / 0.9);
+  font-size: clamp(2.25rem, 4.6cqi, 3.4375rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.root [data-part="glyphs"] {
-  text-shadow:
-    0 0 0.3em rgb(255 255 255 / 0.85),
-    0 0 0.1em rgb(255 255 255 / 0.9);
+.root [data-part="lead"] {
+  margin-top: 0.25rem;
+  font-size: max(1.0625rem, calc(17 * var(--u)));
+  font-weight: 500;
 }
 
-.root {
-  --btn2-bg: rgb(255 255 255 / 0.5);
-  --field-bg: rgb(255 255 255 / 0.62);
+.root [data-part="actions"] {
+  margin-top: max(1.5rem, calc(48 * var(--u)));
+}
+
+.root [data-part="button"] {
+  min-height: max(3rem, calc(56 * var(--u)));
+  padding-inline: max(1.5rem, calc(32 * var(--u)));
+  border: 0;
+  background: var(--glass-tint);
+  backdrop-filter: blur(8px) saturate(150%) brightness(0.4);
+  backdrop-filter: var(--glass);
+  box-shadow: var(--rim);
+  color: #ffffff;
+  font-size: max(1rem, calc(16 * var(--u)));
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* Content is not glass: tags of the same black paper the flowers are wrapped in. The field is a control, so it is. */
+.root [data-part="grid"] {
+  grid-area: more;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-top: max(1.5rem, calc(36 * var(--u)));
+}
+
+.root :is([data-part="card"], [data-part="specimen"]) {
+  border: 0;
+  border-radius: 24px;
+  background: linear-gradient(160deg, #3b3539, #2b262a);
+  box-shadow: 0 14px 34px rgb(20 10 30 / 0.35);
+  color: #ffffff;
+}
+
+.root [data-part="field"] {
+  border: 0;
+  border-radius: 24px;
+  background: var(--glass-tint);
+  backdrop-filter: blur(8px) saturate(150%) brightness(0.4);
+  backdrop-filter: var(--glass);
+  box-shadow: var(--rim);
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.root [data-part="input"] {
+  border: 0;
+  background: rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 1px 3px rgb(20 10 30 / 0.3);
+  color: #2a2230;
+}
+
+.root [data-part="input"]::placeholder {
+  color: #574d5e;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -148,17 +159,36 @@
   }
 }
 
+@container (min-width: 48rem) {
+  /* The flowers get the photo's empty stretch between the button and the tab bar. */
+  .root [data-part="hero"] {
+    min-height: calc(388 * var(--u));
+    align-content: start;
+  }
+
+  .root [data-part="hero"]::before {
+    bottom: auto;
+    height: calc(158 * var(--u));
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .root {
+    padding: 1rem 1rem 1.5rem;
+  }
+
+  .root [data-part="hero"] {
+    margin: 2.5rem 0 5rem;
+  }
+
+  .root [data-part="hero"]::before {
+    inset: -1.5rem -2rem -1rem;
+  }
+}
 
 @media (prefers-reduced-transparency: reduce) {
   .root {
-    --surface: rgb(255 255 255 / 0.94);
-    --field-bg: #ffffff;
-  }
-
-  .root [data-part="hero"],
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"] {
-    background: rgb(255 255 255 / 0.94);
+    --glass: none;
+    --glass-tint: linear-gradient(#4a4149 0 100%);
   }
 }

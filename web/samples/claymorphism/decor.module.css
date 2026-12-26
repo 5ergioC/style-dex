@@ -1,0 +1,155 @@
+/* Pebble's bar and clay cards. Doubled classes beat the template's `.root > *`. Sizes in --u, 1/960 of the sample. */
+.nav.nav {
+  grid-area: nav;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: max(3.75rem, calc(62 * var(--u)));
+  margin-inline: calc(-14 * var(--u));
+  padding: 0.5rem max(0.75rem, calc(24 * var(--u))) 0.5rem max(1.25rem, calc(26 * var(--u)));
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: var(--clay);
+  font-size: max(0.9375rem, calc(16 * var(--u)));
+  font-weight: 700;
+}
+
+.nav b {
+  color: #3f7bd6;
+  font-size: max(1.375rem, calc(22 * var(--u)));
+}
+
+.signUp {
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  background: #7fb2ff;
+  box-shadow: var(--clay-sm);
+}
+
+/* The photo's cluster: a square, a smaller card and the ball resting between them. */
+.board.board {
+  --s: var(--u);
+  grid-area: board;
+  width: calc(400 * var(--s));
+  height: calc(230 * var(--s));
+  margin-top: calc(34 * var(--u));
+}
+
+.streak,
+.stickers {
+  position: absolute;
+  margin: 0;
+  border: 0;
+  border-radius: 36px;
+  box-shadow: var(--clay);
+  color: var(--fg);
+  font: 700 max(1rem, calc(18 * var(--u))) / 1.4 var(--font);
+  text-align: left;
+}
+
+.streak {
+  left: 0;
+  top: 0;
+  width: calc(200 * var(--s));
+  height: calc(200 * var(--s));
+  padding: calc(22 * var(--s)) calc(24 * var(--s));
+  background: #98e8c1;
+}
+
+.streak b {
+  display: block;
+  margin-top: calc(14 * var(--s));
+  font-size: calc(46 * var(--s));
+  font-weight: 800;
+  line-height: 1.33;
+}
+
+.stickers {
+  appearance: none;
+  display: grid;
+  align-content: start;
+  right: 0;
+  top: calc(30 * var(--s));
+  width: calc(180 * var(--s));
+  height: calc(150 * var(--s));
+  padding: calc(20 * var(--s)) calc(20 * var(--s));
+  background: #c9b6ff;
+  cursor: pointer;
+  transition: transform 250ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stickers span,
+.stickers small {
+  color: #353f6b;
+  font-size: max(0.8125rem, calc(14 * var(--u)));
+  font-weight: 500;
+}
+
+.stickers small {
+  position: absolute;
+  left: calc(20 * var(--s));
+  bottom: calc(18 * var(--s));
+  max-width: 55%;
+  line-height: 1.2;
+}
+
+.stickers svg {
+  position: absolute;
+  right: calc(16 * var(--s));
+  bottom: calc(14 * var(--s));
+  width: calc(46 * var(--s));
+  filter: drop-shadow(0 3px 4px rgb(36 48 94 / 0.25));
+}
+
+.ball {
+  appearance: none;
+  position: absolute;
+  left: calc(156 * var(--s));
+  top: calc(-28 * var(--s));
+  width: calc(70 * var(--s));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffd166;
+  box-shadow:
+    inset 6px 6px 12px rgb(255 255 255 / 0.7),
+    inset -8px -8px 14px rgb(0 0 0 / 0.15),
+    8px 12px 20px rgb(36 48 94 / 0.2);
+  cursor: pointer;
+}
+
+.stickers:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stickers:active {
+    transform: scale(0.94, 0.9);
+  }
+
+  .stickers [data-new] {
+    animation: stick 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes stick {
+  from {
+    transform: translateY(-60%) scale(2) rotate(-40deg);
+    opacity: 0;
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .board.board {
+    --s: min(1px, 100cqi / 440);
+    justify-self: center;
+    margin-top: 2.5rem;
+  }
+
+  .menu {
+    display: none;
+  }
+}

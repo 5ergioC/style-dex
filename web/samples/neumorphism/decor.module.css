@@ -1,0 +1,285 @@
+/*
+ * The player and the switches, all in the colour of the wall: raised or pressed in, one light from the top left.
+ * Doubled classes beat the template's `.root > *`. Sizes in --u, 1/960 of the sample.
+ */
+.player.player {
+  grid-area: player;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: max(1.125rem, calc(22 * var(--u)));
+  padding: max(1.25rem, calc(28 * var(--u)));
+  border-radius: 36px;
+  box-shadow: var(--raised);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  color: var(--muted);
+  font-size: max(0.8125rem, calc(13 * var(--u)));
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.round,
+.main {
+  appearance: none;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, calc(44 * var(--u)));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--muted);
+  box-shadow: var(--raised-sm);
+  cursor: pointer;
+  transition: box-shadow 150ms;
+}
+
+.main {
+  width: max(4.25rem, calc(70 * var(--u)));
+  color: #d5441d;
+}
+
+:is(.round, .main) svg {
+  width: 45%;
+}
+
+:is(.round, .main):active,
+.main[data-down] {
+  box-shadow: var(--pressed);
+}
+
+.art {
+  width: min(100%, 210 * var(--s, var(--u)));
+  aspect-ratio: 1;
+  padding: calc(14 * var(--s, var(--u)));
+  border-radius: 50%;
+  box-shadow: var(--raised);
+}
+
+/* The record: a paper label, a dark ring, and one dot so its turning can be seen. */
+.art i {
+  display: block;
+  height: 100%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 14%, #ff7a59 0 2.5%, transparent 3%),
+    radial-gradient(circle, #e0e5ec 0 16%, #31344b 17% 19%, #c7cfdc 20% 100%);
+}
+
+.song {
+  margin: 0;
+  color: var(--muted);
+  font-size: max(0.875rem, calc(14 * var(--u)));
+  text-align: center;
+}
+
+.song b {
+  display: block;
+  color: var(--fg);
+  font-size: max(1.375rem, calc(22 * var(--u)));
+  line-height: 1.3;
+}
+
+.track {
+  appearance: none;
+  width: 100%;
+  height: 2rem;
+  margin: -0.5rem 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+
+.track::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff7a59 var(--at), transparent 0);
+  box-shadow: inset -1px -1px 2px rgb(255 255 255 / 0.8), inset 1px 1px 3px rgb(120 135 165 / 0.6);
+}
+
+.track::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff7a59 var(--at), transparent 0);
+  box-shadow: inset -1px -1px 2px rgb(255 255 255 / 0.8), inset 1px 1px 3px rgb(120 135 165 / 0.6);
+}
+
+.track::-webkit-slider-thumb {
+  appearance: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 6px;
+  background: #ff7a59;
+}
+
+.track::-moz-range-thumb {
+  width: 0.75rem;
+  height: 0.75rem;
+  border: 0;
+  border-radius: 6px;
+  background: #ff7a59;
+}
+
+.keys {
+  display: flex;
+  align-items: center;
+  gap: max(1rem, calc(22 * var(--u)));
+}
+
+.count.count {
+  grid-area: lead;
+  margin: calc(6 * var(--u)) 0 0;
+  color: var(--muted);
+  font-size: var(--lead-size);
+}
+
+.room.room {
+  grid-area: room;
+  display: grid;
+  gap: max(1.25rem, calc(30 * var(--u)));
+  align-content: start;
+  min-width: 0;
+  margin-top: max(1.5rem, calc(26 * var(--u)));
+}
+
+.search {
+  appearance: none;
+  width: 100%;
+  min-height: max(3rem, calc(54 * var(--u)));
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: var(--pressed);
+  font: 400 max(1rem, calc(15 * var(--u))) / 1 var(--font);
+}
+
+.search::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14.5rem), 1fr));
+  gap: max(1.125rem, calc(26 * var(--u)));
+}
+
+.tile {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: max(4.25rem, calc(76 * var(--u)));
+  padding: 0.5rem max(1rem, calc(22 * var(--u)));
+  border-radius: 24px;
+  box-shadow: var(--raised);
+  font-size: max(1rem, calc(16 * var(--u)));
+  cursor: pointer;
+  transition:
+    box-shadow 200ms,
+    opacity 200ms;
+}
+
+.tile[data-sunk] {
+  box-shadow: var(--pressed);
+}
+
+.tile[data-dim] {
+  opacity: 0.35;
+}
+
+.tile small {
+  flex: 1;
+  color: var(--muted);
+  font-size: max(0.8125rem, calc(13 * var(--u)));
+  line-height: 1.3;
+  text-align: center;
+}
+
+.tile input {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 3.75rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 9999px;
+  box-shadow: var(--pressed-sm);
+  cursor: pointer;
+}
+
+.tile[data-sunk] input {
+  box-shadow: var(--raised-sm);
+}
+
+.tile input::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: -3px -3px 6px #ffffff, 3px 3px 6px #a3b1c6;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 200ms;
+}
+
+.tile input:checked::after {
+  background: #ff7a59;
+  box-shadow: none;
+  transform: translateX(1.75rem);
+}
+
+:is(.round, .main, .track, .search, .tile input):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .player[data-playing] .art i {
+    animation: turn 9s linear infinite;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .player.player {
+    justify-self: center;
+    width: min(100%, 22rem);
+    margin-top: 1.75rem;
+  }
+
+  .art {
+    --s: 1px;
+  }
+
+  .search {
+    padding: 0 1.125rem;
+  }
+}
+
+/* The narrowest phones: the whole placeholder still fits. */
+@container (max-width: 19rem) {
+  .search {
+    padding-inline: 1rem;
+    font-size: 0.875rem;
+  }
+}

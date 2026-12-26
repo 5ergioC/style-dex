@@ -1,113 +1,229 @@
-/* Retro Windows decor (RetroWindowsDecor). Doubled classes beat the template's ".root > *" rule. */
-
-/* Desktop icons, top right on the teal desktop. */
-.icons.icons {
-  position: absolute;
-  z-index: 0;
-  top: clamp(1rem, 4cqi, 2.5rem);
-  right: clamp(0.5rem, 2cqi, 1.5rem);
-  display: grid;
-  gap: 1.25rem;
-  width: 5.5rem;
-  pointer-events: none;
+/* Retro Windows decor. --u is one pixel of the 960px wide photo; doubled classes beat the template's ".root > *" rule. */
+.explorer,
+.icons,
+.taskbar {
+  color: #000000;
+  font: max(0.875rem, calc(13.5 * var(--u))) / 1.2 "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif;
+  user-select: none;
 }
 
-.icon {
+.explorer.explorer {
+  position: absolute;
+  z-index: 1;
+  left: calc(40 * var(--u));
+  top: calc(40 * var(--u));
+  display: flex;
+  flex-direction: column;
+  width: calc(560 * var(--u));
+  height: calc(360 * var(--u));
+  padding: 3px;
+  background: #c0c0c0;
+  box-shadow: var(--raised);
+}
+
+.caption {
+  flex: none;
+  height: 1.5rem;
+  padding: 0 0.5rem;
+  background: var(--caption-buttons) right 3px center no-repeat, linear-gradient(90deg, #5e5e5e, #a0a0a0);
+  color: #dfdfdf;
+  font-weight: 700;
+  line-height: 1.5rem;
+}
+
+.menu {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.25rem 0.375rem;
+}
+
+.menu span::first-letter {
+  text-decoration: underline;
+}
+
+.files {
+  flex: 1;
   display: grid;
-  justify-items: center;
-  gap: 0.25rem;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-content: start;
+  gap: 1rem 0.25rem;
+  min-height: 0;
+  margin-inline: 3px;
+  padding: 0.875rem 0.5rem;
+  background: #ffffff;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff, inset 2px 2px #0a0a0a, inset -2px -2px #dfdfdf;
+}
+
+.item {
+  display: grid;
+  grid-template-rows: 2.75rem auto;
+  place-items: end center;
+  gap: 0.375rem;
   text-align: center;
 }
 
-.art {
-  width: 2rem;
-  height: 2rem;
+.files .item {
+  cursor: default;
 }
 
-/* White on teal is 4.8:1. The selected icon gets the navy highlight and a dotted focus ring. */
-.iconLabel {
-  padding: 1px 3px;
-  color: #ffffff;
-  font: 400 0.75rem/1.2 "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif;
+.item > span {
+  padding: 1px 2px;
 }
 
-.icon[data-selected] .iconLabel {
-  background: #000080;
+.item[data-selected] > span {
   outline: 1px dotted #ffff00;
+  background: #000080;
+  color: #ffffff;
 }
 
-/* Taskbar along the bottom edge. */
-.taskbar.taskbar {
+.folder {
+  position: relative;
+  width: 2.625rem;
+  height: 2rem;
+  border: 1px solid #806600;
+  background: linear-gradient(#ffe680, #e6b800);
+}
+
+.folder::before {
+  content: "";
   position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.25rem;
+  left: -1px;
+  top: -7px;
+  width: 1.125rem;
+  height: 7px;
+  border: 1px solid #806600;
+  border-bottom: 0;
+  background: #ffe680;
+}
+
+.doc {
+  width: 1.875rem;
+  height: 2.5rem;
+  border: 1px solid #000000;
+  background: #ffffff;
+  box-shadow: 2px 2px 0 #808080;
+}
+
+.doc[data-kind="computer"] {
+  background: linear-gradient(#008080, #008080) 50% 4px / 1.25rem 0.875rem no-repeat, linear-gradient(#808080, #808080) 50% 80% / 1.25rem 2px no-repeat, #c0c0c0;
+}
+
+.doc[data-kind="bin"] {
+  width: 1.625rem;
+  border-radius: 0 0 4px 4px;
+  background: repeating-linear-gradient(90deg, #e0e0e0 0 4px, #a0a0a0 4px 5px);
+}
+
+.status {
+  margin: 3px 3px 2px;
+  padding: 0.125rem 0.375rem;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+}
+
+.icons.icons {
+  position: absolute;
+  z-index: 0;
+  top: calc(30 * var(--u));
+  right: calc(30 * var(--u));
+  display: grid;
+  gap: 1.125rem;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.taskbar {
+  order: 3;
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 3px 2px;
+  min-width: 0;
+  padding: 4px 3px 3px;
   background: #c0c0c0;
-  box-shadow: inset 0 1px 0 #dfdfdf, inset 0 2px 0 #ffffff;
-  color: #000000;
-  font: 400 0.8125rem/1 "MS Sans Serif", "Microsoft Sans Serif", Tahoma, sans-serif;
+  box-shadow: inset 0 1px #dfdfdf, inset 0 2px #ffffff;
   pointer-events: none;
 }
 
 .start,
-.task {
-  display: inline-flex;
+.task,
+.tray {
+  display: flex;
   align-items: center;
-  gap: 4px;
-  height: 100%;
-  padding: 0 6px;
-  box-shadow: inset -1px -1px 0 #000, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;
+  height: 1.75rem;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+}
+
+.start,
+.task {
+  box-shadow: var(--raised);
 }
 
 .start {
   flex: none;
+  gap: 0.25rem;
   font-weight: 700;
 }
 
-/* The open window's task button is pressed in, with the dithered face Windows 95 used. */
+/* Four flat colours, as on the photo: a start flag of our own, not the Windows logo. */
+.start i {
+  width: 1rem;
+  height: 0.875rem;
+  background: conic-gradient(#ff0000 0 25%, #00aa00 0 50%, #0000ff 0 75%, #ffff00 0);
+}
+
 .task {
+  display: block;
+  flex: 0 1 11rem;
   min-width: 0;
-  max-width: 12rem;
-  font-weight: 700;
-  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
-  box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #fff, inset 2px 2px 0 #808080, inset -2px -2px 0 #dfdfdf;
-}
-
-.taskText {
   overflow: hidden;
+  line-height: 1.75rem;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
-.glyph {
-  flex: none;
-  width: 16px;
-  height: 14px;
+.task[data-open] {
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #ffffff 0 50%) 0 0 / 2px 2px;
+  box-shadow: inset 1px 1px #0a0a0a, inset -1px -1px #ffffff, inset 2px 2px #808080;
+  font-weight: 700;
 }
 
 .tray {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  min-width: 4.5rem;
-  height: 100%;
-  padding: 0 8px;
+  flex: none;
   justify-content: center;
-  box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #fff;
+  min-width: 5rem;
+  margin-left: auto;
+  box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
 }
 
-@container (max-width: 36rem) {
+/* Narrow: the folder comes first and the dialog lies over its lower edge. */
+@container (max-width: 45.99rem) {
+  .explorer.explorer {
+    position: relative;
+    inset: auto;
+    width: calc(100% - 1.5rem);
+    height: auto;
+    margin: 1rem 0 0 0.75rem;
+  }
+
+  .files {
+    padding-bottom: 5rem;
+  }
+
+  .status,
   .icons.icons {
     display: none;
   }
+}
 
-  .task {
+@container (max-width: 30rem) {
+  .files {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .files .item:nth-child(7) {
+    display: none;
+  }
+
+  .task:not([data-open]) {
     display: none;
   }
 }

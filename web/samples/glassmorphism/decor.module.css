@@ -1,0 +1,178 @@
+/* lumen: bar, orbs and debit card. Doubled classes beat the template's `.root > *`. Sizes in --u, 1/960 of the sample. */
+.orbs.orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orbs i {
+  position: absolute;
+  left: calc(120 * var(--u));
+  top: calc(60 * var(--u));
+  width: calc(300 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6bc1, #ff1493 60%, #8b0050);
+}
+
+.orbs i:nth-child(2) {
+  left: calc(560 * var(--u));
+  top: calc(260 * var(--u));
+  width: calc(360 * var(--u));
+  background: radial-gradient(circle at 35% 35%, #6be3ff, #0080ff 60%, #002a6b);
+}
+
+.orbs i:nth-child(3) {
+  left: calc(640 * var(--u));
+  top: calc(20 * var(--u));
+  width: calc(150 * var(--u));
+  background: radial-gradient(circle at 35% 35%, #8ff7d9, #20b2aa 60%, #0b5a55);
+}
+
+.nav.nav {
+  grid-area: nav;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 calc(-20 * var(--u));
+  font-size: max(0.875rem, calc(15 * var(--u)));
+  text-shadow: 0 1px 3px rgb(10 5 50 / 0.7);
+}
+
+.nav b {
+  font-size: max(1.25rem, calc(20 * var(--u)));
+}
+
+.debit.debit {
+  appearance: none;
+  grid-area: debit;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: calc(260 * var(--u));
+  padding: max(1.25rem, calc(28 * var(--u))) max(1.25rem, calc(30 * var(--u)));
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-top-color: rgb(255 255 255 / 0.55);
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(22px) saturate(1.5);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.3);
+  color: #ffffff;
+  font: 400 max(0.875rem, calc(14.5 * var(--u))) / 1.4 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 200ms ease-out;
+}
+
+.debit:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.brand,
+.holder {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chip {
+  width: max(2.5rem, calc(46 * var(--u)));
+  aspect-ratio: 46 / 34;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #f7e27a, #c99a2e);
+}
+
+.number {
+  font: 500 clamp(1.125rem, 2.7cqi, 2.0625rem) / 1 Consolas, "Cascadia Mono", monospace;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+.holder b {
+  display: block;
+  font-size: max(1rem, calc(17 * var(--u)));
+}
+
+.paid.paid {
+  grid-area: paid;
+  z-index: 3;
+  align-self: center;
+  justify-self: end;
+  padding-right: max(1.125rem, calc(20 * var(--u)));
+  font-size: max(1rem, calc(15 * var(--u)));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbs i {
+    animation: drift 13s ease-in-out infinite alternate;
+  }
+
+  .orbs i:nth-child(2) {
+    animation-duration: 17s;
+    animation-direction: alternate-reverse;
+  }
+
+  .orbs i:nth-child(3) {
+    animation-duration: 11s;
+  }
+
+  .orbs[data-offscreen] i {
+    animation-play-state: paused;
+  }
+}
+
+/* Starts and ends near the photo's places. */
+@keyframes drift {
+  from {
+    transform: translate(-1%, 1%);
+  }
+  to {
+    transform: translate(7%, -5%);
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .orbs i {
+    left: -12cqi;
+    top: 1.5rem;
+    width: min(60cqi, 20rem);
+  }
+
+  .orbs i:nth-child(2) {
+    left: auto;
+    right: -20cqi;
+    top: 13rem;
+    width: min(80cqi, 26rem);
+  }
+
+  .orbs i:nth-child(3) {
+    left: auto;
+    right: 4cqi;
+    top: 3.5rem;
+    width: min(28cqi, 9rem);
+  }
+
+  .nav.nav {
+    margin: 0;
+  }
+
+  .debit.debit {
+    min-height: 13rem;
+  }
+
+  .number {
+    font-size: clamp(0.9375rem, 5cqi, 1.625rem);
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .debit.debit {
+    background: #3a1c78;
+  }
+}

@@ -1,100 +1,113 @@
 /*
- * Liquid metal: a pool of merging chrome drops with flowing reflections and red/blue fringes on flat grey, one drop
- * following the pointer; quiet extended type on the calm side. The pool is a lazy WebGL island filling the sample
- * (samples/gl/programs.ts, "metal"); .gl carries a static chrome-drop fallback used without WebGL and before the
- * shader loads; under reduced motion the shader draws one still frame (data: traits, tokens, css_hints).
+ * Liquid metal: a motion studio's page with one chrome form on a light grey backdrop. The form is ray-marched live
+ * (./chrome.ts through the shared ShaderStage) and the pointer stirs it; heavy type sits on the calm side. The
+ * photo's render is the static picture without WebGL. One metal object per view: the panels stay flat.
  */
 .root,
 .site {
-  --bg: #aaaaac;
+  --bg: #cacacc;
   --fg: #1a1a1c;
-  --muted: #2a2a2e;
-  --surface: #bdbdc0;
+  --muted: #3f3f43;
+  --surface: #dcdcde;
   --surface-fg: #1a1a1c;
   --accent: #1a1a1c;
   --accent-fg: #ffffff;
-  --border: #8a8a90;
+  --border: #a3a3a8;
   --border-w: 1px;
-  --radius: 10px;
+  --radius: 4px;
   --radius-btn: 999px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
   --display-weight: 800;
-  --display-tracking: 0.04em;
-  --btn2-bg: linear-gradient(160deg, #ffffff 0%, #c9c9ce 40%, #8a8a90 52%, #e4e4e8 70%, #ffffff 100%);
+  --display-tracking: -0.045em;
+  --btn2-bg: transparent;
   --btn2-fg: #1a1a1c;
-  --btn2-border: #6e6e74;
-  --field-bg: #d6d6d9;
+  --btn2-border: #1a1a1c;
+  --field-bg: #ededee;
   --field-border: #6e6e74;
-  --focus: #2c62e8;
+  --focus: #2c56c8;
+  color-scheme: light;
 }
 
-.gl {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(circle at 74% 50%, #ffffff 0, #d8d8dc 7%, #8a8a90 12%, #1a1a1c 16%, #6e6e74 19%, #e4e4e8 22%, #9a9aa0 24%, transparent 24.4%),
-    radial-gradient(circle at 74% 56%, rgb(0 0 0 / 0.22) 0 22%, transparent 27%);
-}
-
-@container (max-width: 36rem) {
-  .gl {
-    background: radial-gradient(circle 32cqi at 60% 46cqi, #ffffff 0, #d8d8dc 30%, #8a8a90 50%, #1a1a1c 66%, #6e6e74 78%, #e4e4e8 92%, #9a9aa0 99%, transparent 100%);
-  }
-}
-
-.gl[data-ready] {
-  background: none;
-}
-
-/* Frosted cards let the pool show through as a blur instead of cutting it off. */
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  background: rgb(206 206 210 / 0.55);
-  backdrop-filter: blur(14px) saturate(1.1);
-  -webkit-backdrop-filter: blur(14px) saturate(1.1);
+.root {
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: 1fr repeat(3, auto) var(--edge) auto auto / var(--edge) minmax(0, 1fr) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
 }
 
 .root [data-part="hero"] {
-  max-width: min(34rem, 52cqi);
-  min-height: clamp(12rem, 34cqi, 21rem);
-  align-content: center;
+  display: contents;
 }
 
-/* Tall (phone) samples: the pool takes the top of the sample and the text follows below it. */
-@container (max-width: 36rem) {
-  .root [data-part="hero"] {
-    max-width: none;
-    min-height: 0;
-    padding-top: 84cqi;
-  }
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  justify-self: start;
 }
 
-.root [data-part="title"] {
-  font-stretch: expanded;
-  text-transform: uppercase;
-  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"]) {
+  pointer-events: none;
 }
 
 .root [data-part="eyebrow"] {
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: #1a1a1c;
+  grid-row: 2;
+  font: 400 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
 }
 
-.root [data-part="glyphs"] {
-  background: linear-gradient(160deg, #ffffff 0%, #6e6e74 40%, #1a1a1c 52%, #d8d8dc 72%, #ffffff 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /* Fringes as drop shadows: a text-shadow would show through the transparent fill and tint the chrome. */
-  filter: drop-shadow(-1px 0 rgb(224 48 58 / 0.35)) drop-shadow(1px 0 rgb(44 98 232 / 0.35));
+.root [data-part="title"] {
+  grid-row: 3;
+  max-width: calc(440 * var(--u));
+  margin-top: calc(8 * var(--u));
+  font-size: calc(84 * var(--u));
+  line-height: 0.9;
+  white-space: pre-line;
 }
 
-@media (forced-colors: active) {
-  .root [data-part="glyphs"] {
-    background: none;
-    color: CanvasText;
+.root [data-part="lead"] {
+  grid-row: 4;
+  max-width: calc(330 * var(--u));
+  margin-top: calc(14 * var(--u));
+  font-size: max(1rem, 16 * var(--u));
+  line-height: 1.4;
+}
+
+.root [data-part="actions"] {
+  grid-row: 6;
+}
+
+.root [data-part="grid"] {
+  grid-area: 7 / 2;
+  gap: calc(28 * var(--u));
+  margin-top: calc(36 * var(--u));
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  padding: 1.25rem 0 0;
+  background: none;
+  border-width: 2px 0 0;
+  border-color: #1a1a1c;
+  border-radius: 0;
+}
+
+@container (max-width: 46rem) {
+  .root {
+    --edge: 1.25rem;
+    grid-template-rows: repeat(4, auto) 1.25rem auto auto;
+  }
+  .root [data-part="title"] {
+    max-width: none;
+    font-size: clamp(2.75rem, 17.5cqi, 5.5rem);
+  }
+  .root [data-part="lead"] {
+    max-width: none;
+    margin-top: 1rem;
+  }
+  .root [data-part="grid"] {
+    gap: 1.75rem;
+    margin-top: 2rem;
   }
 }

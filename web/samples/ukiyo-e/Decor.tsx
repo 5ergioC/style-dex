@@ -1,12 +1,13 @@
+import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
+import { page } from "./words";
 import css from "./decor.module.css";
 
 /**
- * Ukiyo-e sample decor, all decorative (aria-hidden) and static:
- * - washi paper grain with faint horizontal woodgrain (SVG turbulence, multiplied onto the paper);
- * - a seigaiha (wave-scale) border band along the top, our own drawing;
- * - flat banded clouds (kasumi) in the bokashi sky, our own drawing;
- * - Hokusai's Great Wave (The Met 45434, public domain) across the whole lower half, under the cards;
- * - a large vertical cartouche and red seal.
+ * Ukiyo-e sample: the print room's header, a vertical cartouche with the print's Japanese title (Under the Wave off
+ * Kanagawa) and a red seal, Hokusai's Great Wave (The Met 45434, public domain) on a paper mount, washi grain with
+ * faint horizontal woodgrain, and a seigaiha (wave-scale) border along the foot, our own drawing. Under the pointer
+ * the print comes slowly closer.
  */
 
 /** One seigaiha tile: rows of concentric scales, each lower row drawn over the one above it. */
@@ -20,18 +21,29 @@ const SCALES: [number, number][] = [
   [20, 30],
 ];
 
-export function UkiyoeDecor() {
+export function UkiyoeDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const t = wordsFor(page, locale);
   return (
     <>
-      <svg className={css.grain} aria-hidden="true" focusable="false">
-        <filter id="sd-ukiyoe-washi" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
-          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.42" numOctaves="2" seed="4" result="wood" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="9" result="fibre" />
-          <feBlend in="wood" in2="fibre" mode="multiply" />
-          <feColorMatrix type="matrix" values="0 0 0 0 0.42  0 0 0 0 0.33  0 0 0 0 0.2  -1.6 0 0 0 1.05" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#sd-ukiyoe-washi)" />
-      </svg>
+      <div className={css.header} aria-hidden="true">
+        <b>{t.brand}</b>
+        {t.nav.map((item) => (
+          <span key={item}>{item}</span>
+        ))}
+      </div>
+
+      <div className={css.cartouche} aria-hidden="true">
+        <span lang="ja">神奈川沖浪裏</span>
+        <i className={css.seal} lang="ja">
+          北
+        </i>
+      </div>
+
+      <div className={css.print} aria-hidden="true">
+        <span>
+          <img src="/sample-img/great-wave.webp" alt="" loading="lazy" decoding="async" />
+        </span>
+      </div>
 
       <svg className={css.seigaiha} aria-hidden="true" focusable="false">
         <defs>
@@ -49,18 +61,7 @@ export function UkiyoeDecor() {
         <rect width="100%" height="100%" fill="url(#sd-ukiyoe-seigaiha)" />
       </svg>
 
-      <svg className={css.kasumi} viewBox="0 0 320 120" aria-hidden="true" focusable="false">
-        <path d="M40 24 H252 a12 12 0 0 1 0 24 H196 a10 10 0 0 0 0 20 H300 a12 12 0 0 1 0 24 H88 a12 12 0 0 1 0 -24 H132 a10 10 0 0 0 0 -20 H40 a12 12 0 0 1 0 -24 Z" />
-      </svg>
-
-      <div className={css.wave} aria-hidden="true">
-        <img src="/sample-img/great-wave.webp" alt="" loading="lazy" decoding="async" />
-      </div>
-
-      <div className={css.cartouche} aria-hidden="true">
-        <span lang="ja">浮世絵</span>
-        <i className={css.seal} />
-      </div>
+      <i className={css.grain} aria-hidden="true" />
     </>
   );
 }

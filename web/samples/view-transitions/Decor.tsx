@@ -1,91 +1,100 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useId, useMemo, useRef, useState } from "react";
 import type { SampleCopy } from "../Template";
-import { createMorpher, MorphStyle, nameScope, TILES, tileGradient } from "./morph";
+import { wordsFor } from "../words";
+import { createMorpher, MorphStyle, nameScope } from "./morph";
+import { shop } from "./words";
 import css from "./decor.module.css";
 
-/** The three layouts "Swap layout" cycles through: the template grid, a list, and the card as a full-bleed detail. */
-const LAYOUTS = ["grid", "list", "detail"] as const;
-type Layout = (typeof LAYOUTS)[number];
-
-/** Template parts that fly between layouts. Boxes are cropped while they move; the title is scaled. */
-const BOX_PARTS = ["card", "specimen", "field"] as const;
-const TEXT_PARTS = ["title"] as const;
-
-/** Chips in the toolbar: the demo's gallery tiles, small. Each swap rotates them by one place. */
-const CHIPS = TILES.slice(0, 4);
+const PIECES = [
+  { id: "stoneware", price: "€180" },
+  { id: "flambe", price: "€240" },
+  { id: "rooster", price: "€210" },
+] as const;
+type PieceId = (typeof PIECES)[number]["id"];
 
 /**
- * View transitions sample: "Swap layout" morphs the sample from its grid to a list and then to a
- * full-bleed detail of the card (as the demo's gallery does), inside document.startViewTransition. The
- * colour chips reorder on each swap. Names are set only during the morph and are unique per sample, so
- * two samples on one page (compare view) and the site's own page transitions never clash. Without the
- * API, or under reduced motion, the layout changes at once.
+ * View transitions sample: a small pottery shop. A vase opened from the shelf is the same picture flying to its new
+ * place and size inside document.startViewTransition; its neighbours wait, faded, on either side, and "All vases"
+ * sends everything back to the shelf. The template's title and lead belong to the middle vase; the other two bring
+ * their own. Names are set only during the morph and are unique per sample, so two samples on one page and the
+ * site's own page transitions never clash. Without the API, or under reduced motion, the view changes at once.
  */
-export function ViewTransitionsDecor({ copy }: { copy: SampleCopy }) {
+export function ViewTransitionsDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
   const marker = useRef<HTMLDivElement>(null);
   const scope = nameScope("sdx-vts", useId());
   const morph = useMemo(createMorpher, []);
-  const [layout, setLayout] = useState<Layout>("grid");
-  const [order, setOrder] = useState(() => CHIPS.map((chip) => chip.id));
+  const [open, setOpen] = useState<PieceId | null>("flambe");
   const [naming, setNaming] = useState(false);
+  const t = wordsFor(shop, locale);
+  const nameOf = (id: string) => `${scope}-${id}`;
+  const openIndex = PIECES.findIndex((piece) => piece.id === open);
+  const piece = PIECES[openIndex];
 
-  const partName = (part: string) => `${scope}-${part}`;
-  const chipName = (id: string) => `${scope}-chip-${id}`;
-
-  // The card's colour block uses the same gradient as the demo's first tile.
-  useEffect(() => {
-    marker.current?.parentElement?.style.setProperty("--vt-tile", tileGradient(TILES[0]));
-  }, []);
-
-  /** Names (or un-names) the template parts, which this decor does not render itself. */
-  const nameParts = (on: boolean) => {
+  const show = (next: PieceId | null) => {
     const root = marker.current?.parentElement;
-    if (!root) return;
-    for (const part of [...BOX_PARTS, ...TEXT_PARTS]) {
-      const element = root.querySelector<HTMLElement>(`[data-part="${part}"]`);
-      if (element) element.style.viewTransitionName = on ? partName(part) : "";
-    }
-  };
-
-  const swap = () => {
-    const root = marker.current?.parentElement;
-    const next = LAYOUTS[(LAYOUTS.indexOf(layout) + 1) % LAYOUTS.length];
+    const from = open;
     void morph({
-      name: () => {
-        nameParts(true);
-        setNaming(true);
-      },
+      name: () => setNaming(true),
       update: () => {
-        if (root) root.dataset.layout = next === "grid" ? "" : next;
-        setLayout(next);
-        setOrder((current) => [...current.slice(1), current[0]]);
+        setOpen(next);
+        if (!root) return;
+        root.dataset.view = next ?? "shelf";
+        root.style.setProperty("--price", `"${PIECES.find((entry) => entry.id === next)?.price ?? ""}"`);
       },
-      unname: () => {
-        nameParts(false);
-        setNaming(false);
-      },
+      unname: () => setNaming(false),
     });
+    // "All vases" disappears with the detail: hand the focus to the vase that was open.
+    if (!next && from) requestAnimationFrame(() => root?.querySelector<HTMLElement>(`[data-piece="${from}"]`)?.focus({ preventScroll: true }));
   };
 
   return (
-    <div ref={marker} className={css.toolbar}>
-      <MorphStyle
-        boxes={[...BOX_PARTS.map(partName), ...order.map(chipName)]}
-        texts={TEXT_PARTS.map(partName)}
-        duration={460}
-      />
-      <ul className={css.chips} aria-hidden="true">
-        {order.map((id) => {
-          const tile = TILES.find((entry) => entry.id === id)!;
-          return <li key={id} style={{ background: tileGradient(tile), viewTransitionName: naming ? chipName(id) : undefined }} />;
+    <div ref={marker} className={css.shop}>
+      <MorphStyle boxes={PIECES.map((entry) => nameOf(entry.id))} texts={[]} duration={400} />
+      <div className={css.nav} aria-hidden="true">
+        <b>KILN</b>
+        <span>{t.nav}</span>
+      </div>
+      {open ? (
+        <button type="button" className={css.back} onClick={() => show(null)}>
+          <span aria-hidden="true">← </span>
+          {t.back}
+        </button>
+      ) : (
+        <p className={css.back}>{t.all}</p>
+      )}
+      <div className={css.stage} data-open={open ? "" : undefined}>
+        {PIECES.map((entry, i) => {
+          const slot = !open ? `shelf-${i}` : i === openIndex ? "main" : (i - openIndex + 3) % 3 === 1 ? "next" : "previous";
+          const { name } = t.pieces[entry.id];
+          return (
+            <button
+              key={entry.id}
+              type="button"
+              className={css.piece}
+              data-slot={slot}
+              data-piece={entry.id}
+              aria-label={slot === "main" ? t.back : `${t.open} ${name}, ${entry.price}`}
+              onClick={() => show(slot === "main" ? null : entry.id)}
+            >
+              <span className={css.frame} style={{ viewTransitionName: naming ? nameOf(entry.id) : undefined }}>
+                <span className={css.photo} data-photo={entry.id} />
+              </span>
+              <span className={css.caption}>
+                <span>{name}</span>
+                <span>{entry.price}</span>
+              </span>
+            </button>
+          );
         })}
-      </ul>
-      <button type="button" className={css.swap} data-layout={layout} onClick={swap}>
-        <span className={css.glyph} aria-hidden="true" />
-        {copy.swap}
-      </button>
+      </div>
+      {piece && piece.id !== "flambe" ? (
+        <>
+          <p className={css.name}>{t.pieces[piece.id].name}</p>
+          <p className={css.lead}>{t.pieces[piece.id].lead}</p>
+        </>
+      ) : null}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-/* Pop art: saturated primaries, thick black outlines, Ben-Day dots, starburst, speech bubble, comic caps (data: traits, tokens, css_hints). */
+/* Pop art: Pop Gallery. Flat yellow, a speech bubble for a headline, one face repeated in four colours with Ben-Day dots, a red starburst, thick black outlines, comic caps (data: traits, tokens, css_hints). Tiles, burst and menu are PopArtDecor (Decor.tsx). */
 .root,
 .site {
   --bg: #ffe600;
@@ -13,8 +13,8 @@
   --border-w: 4px;
   --radius: 0px;
   --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-display: Bangers, Anton, Impact, "Arial Black", sans-serif;
-  --display-weight: 700;
+  --font-display: "Arial Black", Impact, Anton, sans-serif;
+  --display-weight: 900;
   --display-tracking: 0.01em;
   --shadow: 6px 6px 0 #111111;
   --btn-shadow: 4px 4px 0 #111111;
@@ -34,121 +34,109 @@
   background-size: auto, 12px 12px;
 }
 
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
 .root {
-  background-size: 12px 12px;
+  --u: calc(100cqi / 960);
+  --bg-image: none;
+  gap: calc(34 * var(--u));
+  padding: calc(66 * var(--u)) calc(40 * var(--u)) calc(44 * var(--u));
 }
 
-/* The hero is a comic panel: flat yellow (text never sits on dots), thick frame, hard shadow. A second panel
-   and the starburst are PopArtPanelDecor (Decor.tsx). */
+/* The bubble, room for the burst under it, then a caption strip with the buttons. */
 .root [data-part="hero"] {
-  justify-self: start;
-  max-width: min(34rem, 60cqi);
-  padding: clamp(1rem, 3cqi, 1.75rem);
-  background: #ffe600;
-  border: 4px solid #111;
-  box-shadow: 8px 8px 0 #111;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: minmax(calc(520 * var(--u)), auto) auto;
+  align-items: center;
+  gap: 0 1.5rem;
+  max-width: none;
 }
 
-/* Lead as a speech bubble: white balloon, black outline, tail down left (outline triangle under a fill triangle). */
-.root [data-part="lead"] {
-  position: relative;
-  justify-self: start;
-  margin-bottom: 0.875rem;
-  padding: 0.625rem 1rem;
-  background: #ffffff;
-  color: #111;
-  border: 3px solid #111;
-  border-radius: 1.5rem;
-}
-
-.root [data-part="lead"]::before,
-.root [data-part="lead"]::after {
-  content: "";
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
+.root [data-part="eyebrow"] {
   position: absolute;
-  top: 100%;
-  left: 1.75rem;
-  width: 1.5rem;
-  height: 1.125rem;
-  clip-path: polygon(0 0, 100% 0, 15% 100%);
-}
-
-.root [data-part="lead"]::before {
-  background: #111;
-}
-
-.root [data-part="lead"]::after {
-  top: calc(100% - 3px);
-  left: calc(1.75rem + 4px);
-  width: calc(1.5rem - 9px);
-  height: calc(1.125rem - 4px);
-  background: #ffffff;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .root [data-part="title"] {
+  position: relative;
+  grid-column: 1 / -1;
+  align-self: start;
+  box-sizing: border-box;
+  width: calc(380 * var(--u));
+  padding: calc(24 * var(--u)) calc(28 * var(--u));
+  background: #ffffff;
+  border: 5px solid #111;
+  border-radius: 50% / 40%;
+  font: 900 calc(29 * var(--u)) / 1.12 "Arial Black", Impact, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
   text-transform: uppercase;
-  color: #e4002b;
-  -webkit-text-stroke: 1.5px #111;
-  paint-order: stroke fill;
-  text-shadow: 3px 3px 0 #111;
 }
 
-/* Eyebrow as the panel's caption box, snapped into the top left corner. */
-.root [data-part="eyebrow"] {
+.root [data-part="title"]::after {
+  content: "";
+  position: absolute;
+  right: 18%;
+  top: calc(100% - 6px);
+  width: calc(30 * var(--u));
+  height: calc(34 * var(--u));
+  background: #111;
+  clip-path: polygon(0 0, 100% 0, 78% 100%);
+}
+
+.root [data-part="lead"] {
   justify-self: start;
-  margin: calc(-1 * clamp(1rem, 3cqi, 1.75rem)) 0 0.25rem calc(-1 * clamp(1rem, 3cqi, 1.75rem));
-  padding: 0.25rem 0.75rem;
+  max-width: 34rem;
+  padding: 0.625rem 1rem;
   background: #ffffff;
-  border-right: 4px solid #111;
-  border-bottom: 4px solid #111;
-  font-family: var(--font-display);
-  font-size: 1rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  border: 5px solid #111;
   color: #111;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.root [data-part="actions"] {
+  margin: 0;
 }
 
 .root [data-part="button"] {
-  font-family: var(--font-display);
-  font-size: 1.0625rem;
-  letter-spacing: 0.05em;
+  font: 900 1rem "Arial Black", Impact, sans-serif;
   text-transform: uppercase;
 }
 
-/* Card as a speech bubble: Ben-Day blue with a tail. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  border-width: 5px;
+  box-shadow: none;
+}
+
 .root [data-part="card"] {
-  position: relative;
-  background:
-    radial-gradient(circle, rgb(255 255 255 / 0.18) 28%, transparent 30%) 0 0 / 8px 8px,
-    #0077c8;
+  background: #0072c0;
   color: #ffffff;
-}
-
-.root [data-part="card"]::after {
-  content: "";
-  position: absolute;
-  left: 2rem;
-  bottom: -24px;
-  width: 30px;
-  height: 22px;
-  background: #111;
-  clip-path: polygon(0 0, 100% 0, 10% 100%);
-}
-
-.root [data-part="card-title"] {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  text-transform: uppercase;
 }
 
 .root [data-part="specimen"] {
-  background: #e5007e;
+  background: #e4002b;
   color: #ffffff;
-  --surface-muted: #ffe0f0;
+  --surface-muted: #ffffff;
 }
 
+.root :is([data-part="card-title"], [data-part="label"], [data-part="scale"] strong) {
+  font: 900 1.125rem/1.15 "Arial Black", Impact, sans-serif;
+  text-transform: uppercase;
+}
+
+/* The burst's lettering: yellow with a black outline. */
 .root [data-part="glyphs"] {
   color: #ffe600;
-  -webkit-text-stroke: 2px #111;
+  font: 900 3.5rem/1 Impact, "Arial Black", sans-serif;
+  -webkit-text-stroke: 6px #111;
   paint-order: stroke fill;
 }
 
@@ -159,8 +147,35 @@
   }
 }
 
-@container (max-width: 36rem) {
+/* Narrow: bubble, then burst and tiles side by side, then the caption. */
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: 2fr 3fr;
+    gap: 1.25rem 0.75rem;
+    padding: 3rem 1rem 1.5rem;
+  }
+
   .root [data-part="hero"] {
-    max-width: 72cqi;
+    display: contents;
+  }
+
+  .root [data-part="title"] {
+    grid-column: 1 / -1;
+    order: -1;
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    font-size: clamp(1.25rem, 6.6cqi, 2.25rem);
+  }
+
+  .root [data-part="title"]::after {
+    right: 70%;
+    width: 1.5rem;
+    height: 1.75rem;
+  }
+
+  .root [data-part="lead"],
+  .root [data-part="actions"],
+  .root [data-part="grid"] {
+    grid-column: 1 / -1;
   }
 }

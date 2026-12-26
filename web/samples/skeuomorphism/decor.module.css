@@ -1,165 +1,330 @@
 /*
- * Skeuomorphism decor (SkeuomorphismDecor): a brushed-aluminium control plate, an item of the sample's grid
- * placed beside the hero by sample.module.css. One light source, top left: highlights up, shadows down.
+ * The Model 7: one light source, from the top. Highlights on upper edges, cast shadows below. Doubled classes
+ * beat the template's `.root > *`. Sizes in --u, 1/960 of the sample; grid lines are named in sample.module.css.
  */
-.plate {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-  display: grid;
-  grid-template-columns: auto auto;
-  align-items: center;
-  gap: 1.25rem;
-  padding: 1.5rem 1.5rem 1.5rem 1.25rem;
-  border-radius: 10px;
+.device.device {
+  grid-area: device-start / device-start / device-end / device-end;
+  border-radius: 26px;
   background:
-    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.14) 0 1px, transparent 1px 2px, rgb(0 0 0 / 0.045) 2px 3px),
-    linear-gradient(180deg, #eef0f2, #cdd1d5 45%, #b5bac0 55%, #d6d9dd);
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.18) 0 1px, rgb(0 0 0 / 0.04) 1px 3px),
+    linear-gradient(#ececec, #bdbdbd);
   box-shadow:
-    inset 0 1px 0 #ffffff,
-    inset 0 -1px 0 rgb(0 0 0 / 0.25),
-    0 2px 3px rgb(0 0 0 / 0.45),
-    0 14px 26px rgb(0 0 0 / 0.4);
+    inset 0 2px 0 #ffffff,
+    inset 0 -3px 6px rgb(0 0 0 / 0.25),
+    0 24px 40px rgb(0 0 0 / 0.55);
 }
 
-/* Slotted screws in the four corners, each slot at its own angle. */
 .screw {
   position: absolute;
-  width: 0.7rem;
+  left: 1rem;
+  top: 1rem;
+  width: 0.9375rem;
   aspect-ratio: 1;
   border-radius: 50%;
-  background:
-    linear-gradient(var(--slot, 30deg), transparent 42%, #3d4146 43% 57%, transparent 58%),
-    radial-gradient(circle at 35% 30%, #ffffff, #a9aeb4 55%, #6c7177);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -1px 1px rgb(0 0 0 / 0.35);
+  background: radial-gradient(circle at 40% 35%, #ffffff, #8a8a8a 70%);
+  box-shadow: 0 1px 1px rgb(0 0 0 / 0.5);
 }
 
-.screw[data-at="tl"] {
-  top: 0.45rem;
-  left: 0.45rem;
-}
-
-.screw[data-at="tr"] {
-  --slot: 115deg;
-  top: 0.45rem;
-  right: 0.45rem;
-}
-
-.screw[data-at="bl"] {
-  --slot: 160deg;
-  bottom: 0.45rem;
-  left: 0.45rem;
-}
-
-.screw[data-at="br"] {
-  --slot: 70deg;
-  bottom: 0.45rem;
-  right: 0.45rem;
-}
-
-/* Knob over a 270-degree tick scale. */
-.dial {
-  position: relative;
-  width: 6.25rem;
-  aspect-ratio: 1;
-}
-
-.ticks {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: repeating-conic-gradient(from -136deg, #2b2f33 0 2deg, transparent 2deg 27deg);
-  -webkit-mask:
-    radial-gradient(circle, transparent 0 62%, #000 63% 71%, transparent 72%),
-    conic-gradient(from -137deg, #000 0 274deg, transparent 0);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    radial-gradient(circle, transparent 0 62%, #000 63% 71%, transparent 72%),
-    conic-gradient(from -137deg, #000 0 274deg, transparent 0);
-  mask-composite: intersect;
-}
-
-/* Brushed face (fine concentric rings), light caught top left and bottom right, knurled dark rim. */
-.knob {
-  position: absolute;
-  inset: 19%;
-  border-radius: 50%;
-  background:
-    repeating-radial-gradient(circle, rgb(255 255 255 / 0.09) 0 1px, rgb(0 0 0 / 0.05) 1px 2px),
-    conic-gradient(from 20deg, #f4f5f6, #9aa0a6 22%, #eceef0 45%, #8e949a 72%, #f4f5f6);
-  box-shadow:
-    0 0 0 3px #7a7f85,
-    0 0 0 4px #2c2f33,
-    0 5px 8px 2px rgb(0 0 0 / 0.45),
-    inset 0 1px 1px #ffffff;
-}
-
-/* The pointer line, set to a mid position on the scale. */
-.pointer {
-  position: absolute;
-  inset: 0;
-  rotate: 40deg;
-}
-
-.pointer::before {
+.screw::after {
   content: "";
   position: absolute;
-  top: 9%;
-  left: calc(50% - 2px);
-  width: 4px;
-  height: 30%;
-  border-radius: 2px;
-  background: #d64533;
-  box-shadow: inset 0 1px 1px rgb(0 0 0 / 0.4), 0 1px 0 rgb(255 255 255 / 0.6);
+  inset: 6px 2px auto;
+  height: 2px;
+  background: #555555;
+  rotate: 35deg;
 }
 
-.controls {
+.screw:nth-child(even) {
+  left: auto;
+  right: 1rem;
+}
+
+.screw:nth-child(n + 3) {
+  top: auto;
+  bottom: 1rem;
+}
+
+.grille.grille {
+  grid-column: grille;
+  grid-row: lcd-start / knobs-end;
+  align-self: start;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(#141414 1.8px, transparent 2.2px) 0 0 / 10px 10px,
+    radial-gradient(circle, #3f3f3f, #161616);
+  box-shadow:
+    inset 0 6px 12px rgb(0 0 0 / 0.8),
+    0 2px 0 #ffffff;
+}
+
+.lcd.lcd {
+  grid-column: panel;
+  grid-row: lcd;
+  border-radius: 8px;
+  background: linear-gradient(#b7c9a0, #9fb588);
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / 0.5),
+    0 2px 0 #ffffff;
+  transition: filter 300ms;
+}
+
+.lcd[data-off] {
+  filter: brightness(0.82) saturate(0.6);
+}
+
+.bars {
+  position: absolute;
+  right: max(0.875rem, calc(20 * var(--u)));
+  bottom: max(0.75rem, calc(16 * var(--u)));
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.bars i {
+  width: 5px;
+  height: 1.125rem;
+  background: rgb(30 42 20 / 0.14);
+}
+
+.bars [data-lit] {
+  background: #1e2a14;
+}
+
+.lcd[data-off] .bars {
+  visibility: hidden;
+}
+
+/* The live reading, set exactly like the template's own lines (sample.module.css). */
+.reading {
+  margin: 0;
+  padding: var(--lcd-pad);
+  color: #1e2a14;
+  font: var(--lcd-font);
+}
+
+.reading b {
+  display: block;
+  font-size: var(--lcd-size);
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+}
+
+.control.control {
+  grid-row: knobs;
+  z-index: 2;
+  align-self: start;
+  justify-self: start;
   display: grid;
   justify-items: center;
   gap: 0.75rem;
+  color: #4a4a4a;
+  font: 700 max(0.75rem, calc(12 * var(--u))) / 1.2 "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.14em;
+  text-shadow: 0 1px 0 #ffffff;
+  text-transform: uppercase;
 }
 
-/* Lit green lamp in a chrome bezel. */
-.lamp {
-  width: 0.9rem;
+.volume.volume {
+  grid-column: panel;
+  margin-left: calc(10 * var(--u));
+}
+
+.tuning.tuning {
+  grid-column: panel;
+  margin-left: calc(160 * var(--u));
+}
+
+.power.power {
+  grid-column: panel;
+  justify-self: end;
+  margin-top: calc(-20 * var(--u));
+  cursor: pointer;
+}
+
+.knob {
+  position: relative;
+  display: block;
+  width: calc(110 * var(--k, var(--u)));
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #f1ffe0, #6fdc3c 45%, #2f7d12);
+  background: radial-gradient(circle at 50% 30%, #fafafa, #b9b9b9 60%, #8a8a8a);
   box-shadow:
-    0 0 0 2px #8b9096,
-    0 0 0 3px #2c2f33,
-    0 0 10px 3px rgb(111 220 60 / 0.55);
+    0 8px 14px rgb(0 0 0 / 0.45),
+    inset 0 2px 0 #ffffff,
+    inset 0 -4px 8px rgb(0 0 0 / 0.2);
 }
 
-/* Slide switch: a dark groove cut into the plate, a ridged metal thumb resting in the upper position. */
-.groove {
-  position: relative;
-  width: 0.9rem;
-  height: 4rem;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #26292d, #474c52 50%, #26292d);
-  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.75), 0 1px 0 rgb(255 255 255 / 0.8);
-}
-
-.thumb {
+.knob::before {
+  content: "";
   position: absolute;
-  top: 0.2rem;
-  left: 50%;
-  width: 1.9rem;
-  height: 1.15rem;
-  translate: -50% 0;
-  border-radius: 4px;
+  inset: 13%;
+  border-radius: 50%;
   background:
-    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.18) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #fbfbfc, #c8ccd1 50%, #abb0b6 51%, #dadde0);
-  box-shadow: inset 0 1px 0 #ffffff, 0 1px 1px rgb(0 0 0 / 0.4), 0 3px 5px rgb(0 0 0 / 0.4);
+    linear-gradient(#e2482a, #e2482a) 50% 5% / 7% 26% no-repeat,
+    repeating-conic-gradient(#d0d0d0 0 4deg, #f0f0f0 4deg 8deg);
+  box-shadow: inset 0 0 3px rgb(0 0 0 / 0.35);
+  rotate: var(--turn);
 }
 
-/* Narrow samples: the plate drops below the hero. */
-@container (max-width: 36rem) {
-  .plate {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: start;
+/* The real control lies over the knob: drag it sideways or use the arrow keys. */
+.knob input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.knob:focus-within {
+  outline: 3px solid #1f5fa8;
+  outline-offset: 3px;
+}
+
+.knob:has(input:not(:focus-visible)) {
+  outline: none;
+}
+
+.switch {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: max(1.25rem, calc(30 * var(--u)));
+}
+
+.switch input {
+  appearance: none;
+  position: relative;
+  width: max(5rem, calc(110 * var(--u)));
+  height: max(2.375rem, calc(46 * var(--u)));
+  margin: 0;
+  border-radius: 9999px;
+  background: linear-gradient(#77706a, #a39d97);
+  box-shadow:
+    inset 0 4px 8px rgb(0 0 0 / 0.45),
+    0 2px 0 #ffffff;
+  cursor: pointer;
+}
+
+.switch input:checked {
+  background: linear-gradient(#3a9e45, #6fd36f);
+}
+
+.switch input::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  height: calc(100% - 4px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#ffffff, #d4d4d4 50%, #bdbdbd 51%, #f2f2f2);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 0.5);
+  transition: left 180ms ease-out;
+}
+
+.switch input:checked::after {
+  left: calc(100% - max(2.375rem, 46 * var(--u)) + 2px);
+}
+
+.switch input:focus-visible {
+  outline: 3px solid #1f5fa8;
+  outline-offset: 3px;
+}
+
+.led {
+  width: max(0.875rem, calc(16 * var(--u)));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #a08a84, #5a2a20 60%, #33120c);
+}
+
+.switch input:checked + .led {
+  background: radial-gradient(circle at 40% 35%, #ffb3a0, #ff3a1a 60%, #a01800);
+  box-shadow: 0 0 12px #ff3a1a;
+}
+
+.tag.tag {
+  grid-column: grille;
+  grid-row: foot;
+  align-self: end;
+  justify-self: start;
+  z-index: 2;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(#fdf6e3, #eadfc0);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.3);
+  color: #4a3a20;
+  font: italic max(1rem, calc(16 * var(--u))) / 1.3 Georgia, serif;
+  white-space: nowrap;
+  rotate: -2deg;
+}
+
+/* Narrow: the radio stands upright, display on top and the speaker at its foot. */
+@container (max-width: 47.99rem) {
+  .grille.grille {
+    grid-column: panel;
+    grid-row: speaker;
+    justify-self: center;
+    width: 100%;
+    aspect-ratio: 2.4;
+    border-radius: 14px;
+  }
+
+  .control.control {
+    --k: 0.8px;
+    letter-spacing: 0.06em;
+  }
+
+  .volume.volume {
+    margin-left: 0;
+  }
+
+  .tuning.tuning {
+    justify-self: center;
+    margin-left: 0;
+  }
+
+  .power.power {
+    margin-top: 1.5rem;
+  }
+
+  .switch {
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+  }
+
+  .switch input {
+    width: 4.5rem;
+  }
+
+  .led {
+    position: absolute;
+    top: -1.375rem;
+  }
+
+  .tag.tag {
+    grid-column: panel;
+    grid-row: tag;
+    justify-self: center;
+    margin-top: 0.875rem;
+  }
+
+  .bars {
+    top: 0.75rem;
+    bottom: auto;
+  }
+}
+
+@container (max-width: 22rem) {
+  .control.control {
+    --k: 0.68px;
   }
 }

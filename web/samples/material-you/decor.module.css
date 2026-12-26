@@ -1,22 +1,218 @@
-/* Seed row: top right, inside the hero's padding (doubled class beats `.root > *`). */
-.seeds.seeds {
-  position: absolute;
-  z-index: 2;
-  top: calc(clamp(1rem, 4cqi, 2.5rem) + clamp(1.25rem, 4cqi, 2rem) - 0.375rem);
-  right: calc(clamp(1rem, 4cqi, 2.5rem) + clamp(1.25rem, 4cqi, 2rem) - 0.375rem);
+/* Trip planner chrome. Doubled classes beat the template's `.root > *`. Sizes in --u, 1/960 of the sample. */
+.rail.rail {
+  grid-area: rail;
   display: flex;
-  gap: 0.375rem;
-  padding: 0.25rem;
-  border-radius: 9999px;
-  background: var(--md-surface);
+  flex-direction: column;
+  align-items: center;
+  gap: max(0.75rem, calc(16 * var(--u)));
+  padding-top: calc(26 * var(--u));
+  background: var(--md-surface-container);
   transition: background-color 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.fab {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  width: max(3.25rem, calc(56 * var(--u)));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 28%;
+  background: var(--md-primary-container);
+  color: var(--md-on-primary-container);
+  cursor: pointer;
+  transition: border-radius 350ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.fab:hover {
+  border-radius: 50%;
+}
+
+.fab svg {
+  width: 45%;
+}
+
+.place {
+  appearance: none;
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--md-on-surface-variant);
+  font: 500 max(0.75rem, calc(12 * var(--u))) / 1.3 var(--font);
+  cursor: pointer;
+}
+
+.place svg {
+  width: max(3.25rem, calc(56 * var(--u)));
+  height: max(2rem, calc(32 * var(--u)));
+  padding: 0.375rem;
+  border-radius: 9999px;
+  transition: background-color 250ms;
+}
+
+.place:hover svg {
+  background: color-mix(in srgb, var(--md-on-surface) 8%, transparent);
+}
+
+.place[aria-current] svg {
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+.head.head {
+  grid-area: head;
+  display: grid;
+  min-width: 0;
+  padding-top: calc(26 * var(--u));
+}
+
+.search {
+  appearance: none;
+  width: 100%;
+  min-height: max(3.25rem, calc(56 * var(--u)));
+  padding: 0 1.5rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--md-search);
+  color: var(--md-on-surface);
+  font: 400 max(1rem, calc(16 * var(--u))) / 1 var(--font);
+}
+
+.search::placeholder {
+  color: var(--md-on-surface-variant);
+  opacity: 1;
+}
+
+.greeting {
+  margin: max(1.25rem, calc(26 * var(--u))) 0 0;
+  font-size: clamp(1.875rem, 3.75cqi, 2.8125rem);
+  line-height: 1.2;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: max(0.75rem, calc(14 * var(--u)));
+}
+
+.chips label {
+  position: relative;
+  cursor: pointer;
+}
+
+.chips input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chips span {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border: 1px solid #79747e;
+  border-radius: 8px;
+  color: var(--md-on-surface-variant);
+  font-size: max(0.875rem, calc(14 * var(--u)));
+  font-weight: 500;
+}
+
+.chips input:checked + span {
+  border-color: transparent;
+  background: var(--md-secondary-container);
+  color: var(--md-on-secondary-container);
+}
+
+:is(.fab, .place, .search):focus-visible,
+.chips input:focus-visible + span {
+  outline: 3px solid var(--md-primary);
+  outline-offset: 2px;
+}
+
+.soon.soon {
+  grid-area: soon;
+  display: flex;
+  flex-direction: column;
+  gap: max(0.75rem, calc(16 * var(--u)));
+  padding: calc(26 * var(--u)) calc(22 * var(--u));
+  background: var(--md-surface-low);
+  transition: background-color 450ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.soonTitle {
+  margin: 0;
+  font-size: max(1.25rem, calc(22 * var(--u)));
+  line-height: 1.3;
+}
+
+.event {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: max(0.75rem, calc(14 * var(--u)));
+  border-radius: 20px;
+  background: var(--md-surface);
+  font-size: max(1rem, calc(16 * var(--u)));
+  line-height: 1.3;
+}
+
+.event p {
+  margin: 0;
+}
+
+.event small {
+  display: block;
+  color: var(--md-on-surface-variant);
+  font-size: max(0.8125rem, calc(13 * var(--u)));
+}
+
+.event b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: max(3rem, calc(48 * var(--u)));
+  aspect-ratio: 1;
+  border-radius: 50% 50% 50% 28%;
+  background: var(--md-badge);
+  color: var(--md-on-primary-container);
+  font-weight: 500;
+}
+
+.shape {
+  align-self: center;
+  width: calc(150 * var(--u));
+  aspect-ratio: 1;
+  margin-top: calc(10 * var(--u));
+  border-radius: 42% 58% 60% 40% / 40% 45% 55% 60%;
+  background: var(--md-tertiary);
+  transition:
+    background-color 450ms cubic-bezier(0.2, 0, 0, 1),
+    border-radius 700ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.soon:hover .shape {
+  border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%;
+}
+
+.seeds {
+  display: flex;
+  align-self: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
 }
 
 .seed {
   appearance: none;
-  display: block;
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 2rem;
+  height: 2rem;
   margin: 0;
   border: 0;
   border-radius: 50%;
@@ -36,7 +232,7 @@
 
 .seed:focus-visible {
   outline: 3px solid var(--md-on-surface);
-  outline-offset: 4px;
+  outline-offset: 5px;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
@@ -45,9 +241,38 @@
   }
 }
 
+/* Narrow: the rail becomes the navigation bar and the agenda closes the page. */
+@container (max-width: 47.99rem) {
+  .rail.rail {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.75rem var(--pad);
+  }
+
+  .head.head {
+    padding: 0 var(--pad);
+  }
+
+  .soon.soon {
+    padding: 1.25rem var(--pad) 1.5rem;
+  }
+
+  .shape {
+    width: 7.5rem;
+  }
+}
+
 @media (forced-colors: active) {
   .seed {
     appearance: auto;
     forced-color-adjust: auto;
+  }
+}
+
+/* The narrowest phones: the whole placeholder still fits. */
+@container (max-width: 19rem) {
+  .search {
+    padding-inline: 1rem;
+    font-size: 0.875rem;
   }
 }

@@ -1,25 +1,174 @@
 /* Custom cursor sample decor (Decor.tsx). The cursor itself is drawn by cursor.module.css. */
-.hint {
+.cursor.cursor {
+  --cursor-accent: #151515;
+  --cursor-accent-fg: #ffffff;
+  --cursor-label-scale: 0.87;
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+}
+
+.gap {
+  margin-left: 1.25rem;
+}
+
+/* --cx and --cy are the eased cursor position (cursor.tsx). Until it comes, the pictures hang where the
+   emblem has them. */
+.index {
+  --rest-x: 64cqi;
+  --rest-y: 22.5cqi;
+  font-size: clamp(1.75rem, 6.45cqi, 4.8rem);
+}
+
+.index ul {
   margin: 0;
-  justify-self: start;
-  padding: 0.25rem 0.625rem;
-  border: 1px dashed currentColor;
-  border-radius: 999px;
-  font: 500 0.8125rem/1.4 var(--font);
+  padding: 0;
+  list-style: none;
+}
+
+.index button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.29em 0 0.26em;
+  border: 0;
+  border-top: 1px solid var(--border);
+  background: none;
+  color: #84827b;
+  font: inherit;
+  text-align: left;
+}
+
+.index strong {
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  transition: color 200ms;
+}
+
+.index button[aria-pressed="true"] strong {
+  color: var(--fg);
+}
+
+.index button span {
+  flex: none;
+  font-size: 0.875rem;
   color: var(--muted);
 }
 
-/* The still picture sits in the hero's empty right side: a trail rising into the labelled ring. */
-.still.still {
-  top: clamp(2.5rem, 9cqi, 5rem);
-  right: clamp(1rem, 5cqi, 3rem);
-  width: clamp(9rem, 30cqi, 17rem);
-  height: clamp(7rem, 22cqi, 12rem);
+.index button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-/* Narrow samples: the title takes the full width, so the picture would run over it. */
+.preview,
+.late,
+.view {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.preview,
+.late {
+  overflow: hidden;
+  transition: transform 90ms linear;
+}
+
+.preview {
+  width: clamp(7rem, 26cqi, 19rem);
+  aspect-ratio: 25 / 33;
+  box-shadow: 0 20px 50px rgb(0 0 0 / 0.25);
+  transform: translate(var(--cx, var(--rest-x)), var(--cy, var(--rest-y))) translate(-50%, -52%) rotate(4deg);
+}
+
+/* The next project's picture arrives late, so a quick move leaves it behind. */
+.late {
+  width: clamp(5rem, 15.6cqi, 11.5rem);
+  aspect-ratio: 3 / 2;
+  opacity: 0.5;
+  transition: transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  transform: translate(var(--cx, var(--rest-x)), var(--cy, var(--rest-y))) translate(12%, 95%) rotate(-3deg);
+}
+
+.preview img,
+.late img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 180ms;
+}
+
+.preview img[data-on],
+.late img[data-on] {
+  opacity: 1;
+}
+
+/* The cursor at rest. It steps aside when the live one takes over. */
+.view {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #151515;
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transform: translate(var(--cx, var(--rest-x)), var(--cy, var(--rest-y))) translate(-50%, -50%);
+}
+
+.index[data-cursor-active] .view {
+  opacity: 0;
+}
+
+/* When the pointer leaves the list the pictures go back, so they never stay over the text below. */
+.index:not([data-cursor-active]) :is(.preview, .late, .view) {
+  --cx: var(--rest-x);
+  --cy: var(--rest-y);
+  transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
 @container (max-width: 40rem) {
-  .still.still {
-    display: none;
+  .index {
+    --rest-x: 70cqi;
+    --rest-y: 34cqi;
+  }
+
+  .index button {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.45em;
+  }
+
+  .preview {
+    width: 34cqi;
+  }
+
+  .view {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .index:is(.index, [data-cursor]) :is(.preview, .late, .view) {
+    transition: none;
   }
 }

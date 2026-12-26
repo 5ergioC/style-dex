@@ -1,10 +1,9 @@
 /*
- * Glitch: red/cyan channel split, horizontal slices jumping sideways in short irregular bursts, scan lines and
- * noise (data: traits, motion, tokens, ratings "risky"). GlitchDecor (./Decor.tsx) is a corrupted video still
- * beside the headline: split channels, displaced slices, noise and a rolling scan band. The type specimen
- * carries sliced red and cyan copies; the title and card burst now and then. Bursts last 240 to 300 ms, a few
- * every 5 to 9 s, far under three flashes per second (WCAG 2.3.1). Loops run only while the sample is on
- * screen ([data-run] set by the decor) and never under reduced motion; the still frame stays.
+ * Glitch: a band's record page as a broadcast that is falling apart. The guitarist's photo fills the first screen
+ * with split channels, torn bands and scan lines (./Decor.tsx); the headline is heavy white type with red and cyan
+ * ghosts and a band of itself printed in the wrong place. Title, card and specimen burst now and then: 240 to
+ * 300 ms every 5 to 9 s, far under three flashes per second (WCAG 2.3.1), only while the sample is on screen
+ * ([data-run] set by the decor) and never under reduced motion.
  */
 .root,
 .site {
@@ -19,10 +18,10 @@
   --border: #333333;
   --border-w: 1px;
   --radius: 0px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font: "Segoe UI", Arial, system-ui, sans-serif;
   --font-display: "Arial Black", Impact, sans-serif;
   --display-weight: 900;
-  --display-tracking: -0.02em;
+  --display-tracking: -0.03em;
   --btn2-fg: #ffffff;
   --btn2-border: #00f0ff;
   --field-bg: #000000;
@@ -31,27 +30,80 @@
 }
 
 .root {
-  /* Width of the decor's still; the hero is at least as tall, so the cards never slide under it. */
-  --gl-still-w: clamp(8.5rem, 30cqi, 15rem);
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  --title: calc(110 * var(--u));
+  --lead: 0.86;
+  --slip: -0.545em;
+  grid-template: 1fr repeat(5, auto) / var(--edge) minmax(0, 1fr) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
+}
+
+/* Room for the tilde of "señal", and the misprinted band falls below the word instead of over it. */
+.root:lang(es) {
+  --lead: 1;
+  --slip: 0.3em;
 }
 
 .root [data-part="hero"] {
-  max-width: min(40rem, 58cqi);
-  min-height: calc(var(--gl-still-w) * 1.25);
-  align-content: start;
+  display: contents;
 }
 
-.root [data-part="title"] {
-  text-transform: uppercase;
-  text-shadow: -3px 0 #ff003c, 3px 0 #00f0ff;
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  justify-self: start;
 }
 
 .root [data-part="eyebrow"] {
-  color: #00f0ff;
+  grid-row: 2;
+  font: 400 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
+  padding-inline: 0.5em;
+  letter-spacing: 0.1em;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.root [data-part="title"] {
+  grid-row: 3;
+  margin-top: calc(10 * var(--u));
+  font-size: var(--title);
+  line-height: var(--lead);
+  text-transform: uppercase;
+  white-space: pre-line;
+  text-shadow: calc(6 * var(--u)) 0 #ff003c, calc(-6 * var(--u)) 0 #00f0ff;
+}
+
+.root [data-part="lead"] {
+  grid-row: 5;
+  max-width: 30em;
+  margin-top: calc(28 * var(--u));
+  font-size: max(1.0625rem, 18 * var(--u));
+  line-height: 1.5;
+}
+
+.root [data-part="actions"] {
+  grid-row: 5;
+  align-self: end;
+  justify-self: end;
+}
+
+.root [data-part="button"] {
+  min-height: max(2.75rem, 44 * var(--u));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .root [data-part="button"][data-variant="primary"] {
-  box-shadow: -2px 0 0 #ff003c, 2px 0 0 #00f0ff;
+  box-shadow: -3px 0 0 #ff003c, 3px 0 0 #00f0ff;
+}
+
+.root [data-part="grid"] {
+  grid-area: 6 / 2;
+  margin-top: calc(32 * var(--u));
 }
 
 .root [data-part="card"] {
@@ -87,14 +139,37 @@
   transform: translateX(4px);
 }
 
-/* Narrow samples: the decor's still is a strip across the top, so the content starts below it. */
-@container (max-width: 36rem) {
+@container (max-width: 46rem) {
   .root {
-    padding-top: calc(6.5rem + clamp(1rem, 4cqi, 2.5rem));
+    --edge: 1.25rem;
+    --title: clamp(3.25rem, 21cqi, 8rem);
+    grid-template-rows: 62cqi repeat(5, auto);
   }
-  .root [data-part="hero"] {
-    max-width: none;
-    min-height: 0;
+  .root [data-part="title"] {
+    text-shadow: 3px 0 #ff003c, -3px 0 #00f0ff;
+  }
+  .root [data-part="lead"] {
+    margin-top: 1.5rem;
+  }
+  .root [data-part="actions"] {
+    grid-row: 6;
+    justify-self: start;
+    margin-top: 1.25rem;
+  }
+  .root [data-part="grid"] {
+    grid-row: 7;
+    margin-top: 2rem;
+  }
+}
+
+/* Compare's shared headline has longer words than the photo's. */
+.root:has([data-shared-words]) {
+  --title: min(13cqi, 84 * var(--u));
+}
+
+@container (max-width: 46rem) {
+  .root:has([data-shared-words]) {
+    --title: 13cqi;
   }
 }
 

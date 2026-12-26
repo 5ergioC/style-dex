@@ -1,0 +1,157 @@
+/* Hum Audio's shop around the live scene (doubled classes beat the template's `.root > *`).
+   --u is one pixel of the 960px wide photo; the rows are named in sample.module.css. */
+.stage.stage {
+  position: relative;
+  z-index: 0;
+  grid-area: 1 / 1 / 7 / -1;
+  align-self: start;
+  aspect-ratio: 1.6;
+  background: url("/sample-img/webgl-3d-scene-still.webp") center / cover;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+.stage:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -6px;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+.nav.nav {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: calc(24 * var(--u)) calc(40 * var(--u));
+  font-size: max(0.875rem, 15 * var(--u));
+  line-height: 1.33;
+  pointer-events: none;
+}
+
+.nav b {
+  font-size: 1.14em;
+  letter-spacing: 0.02em;
+}
+
+.links {
+  display: flex;
+  gap: 1.6em;
+  color: #55575c;
+}
+
+.hint {
+  position: absolute;
+  right: calc(48 * var(--u));
+  bottom: calc(30 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+  font-size: max(0.8125rem, 13 * var(--u));
+  color: #55575c;
+}
+
+.hint b {
+  width: 2.6em;
+  height: 2.6em;
+  display: grid;
+  place-items: center;
+  border: 1px solid #a9a59d;
+  border-radius: 50%;
+  font-weight: 400;
+}
+
+.options {
+  display: contents;
+}
+
+.swatches {
+  position: relative;
+  z-index: 1;
+  grid-area: 4 / 2 / auto / -1;
+  justify-self: start;
+  display: flex;
+  gap: calc(10 * var(--u));
+  margin-top: calc(26 * var(--u));
+}
+
+.swatches button {
+  appearance: none;
+  width: max(1.5rem, 26 * var(--u));
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
+  cursor: pointer;
+}
+
+.swatches button[aria-pressed="true"] {
+  outline: 2px solid #1c1d1f;
+  outline-offset: 3px;
+}
+
+.swatches button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.price {
+  position: relative;
+  z-index: 1;
+  grid-area: 5 / 2;
+  margin: calc(28 * var(--u)) calc(18 * var(--u)) 0 0;
+  font-size: max(1.0625rem, 18 * var(--u));
+  font-weight: 600;
+  line-height: max(2.75rem, 44 * var(--u));
+}
+
+/* Phones: the speaker takes the top of the page and the copy follows. */
+@container (max-width: 46rem) {
+  .stage.stage {
+    grid-row: 1;
+    aspect-ratio: 1;
+  }
+  .nav.nav {
+    padding: 1.125rem 1.25rem;
+  }
+  .links > :not(:last-child) {
+    display: none;
+  }
+  .hint {
+    right: 1.25rem;
+    bottom: 0.5rem;
+  }
+  .swatches {
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .swatches button {
+    width: 1.75rem;
+  }
+  .price {
+    margin: 1.25rem 1rem 0 0;
+  }
+}
+
+/* The smallest phones have no room for the icon beside the style's name. */
+@container (max-width: 21rem) {
+  .hint b {
+    display: none;
+  }
+}

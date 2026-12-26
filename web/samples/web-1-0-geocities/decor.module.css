@@ -1,159 +1,180 @@
-/*
- * GeoCities decor (GeocitiesDecor). The group box disappears (display: contents) so each piece is an item
- * of the sample's own grid; `order` places it around the template parts (hero 0, grid 2, rainbow rule 3).
- */
-.group {
-  display: contents;
-}
-
-.marquee,
-.construction,
-.footer {
-  position: relative;
-  z-index: 1;
-}
-
-/* Marquee strip above the hero: two identical halves, the track slides by one half and repeats. */
+/* GeoCities decor: items of the sample's grid. Phone order first, the three-column page at the end. */
 .marquee {
-  order: -1;
-  justify-self: stretch;
-  overflow: hidden;
-  white-space: nowrap;
-  padding: 0.25rem 0;
-  background: #000080;
-  color: #ffff00;
-  border: 3px inset #c0c0c0;
-  font: 700 1rem/1.3 "Times New Roman", Times, serif;
-}
-
-.track {
-  display: inline-flex;
-  width: max-content;
-}
-
-.half {
-  display: inline-flex;
-  flex-shrink: 0;
-}
-
-/* Under-construction banner: hazard stripes behind a yellow road sign label. */
-.construction {
   order: 1;
-  justify-self: stretch;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0.4rem;
-  background: repeating-linear-gradient(-45deg, #ffff00 0 12px, #000000 12px 24px);
-  border: 2px solid #000000;
+  width: 100%;
+  overflow: hidden;
+  color: #ff00ff;
+  font: 700 max(0.9375rem, calc(21 * var(--u))) / 1.3 "Courier New", Courier, monospace;
 }
 
-.construction .blink {
-  padding: 0.15rem 0.75rem;
+.marquee span {
+  display: inline-block;
+}
+
+.construction {
+  order: 2;
+  justify-self: center;
+  padding: 0.375rem 1rem;
+  background: repeating-linear-gradient(45deg, #ffff00 0 14px, #000000 14px 28px);
+}
+
+.construction span {
+  display: block;
+  padding: 0.125rem 0.5rem;
   background: #ffff00;
   color: #000000;
-  border: 2px solid #000000;
-  font: 700 clamp(0.875rem, 3cqi, 1.125rem) / 1.2 "Comic Sans MS", "Times New Roman", serif;
+  font: 700 max(1.0625rem, calc(17 * var(--u))) / 1.2 Arial, sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 
-.sign {
-  flex: none;
-  width: 2rem;
-  height: auto;
-  padding: 0.1rem;
+.links {
+  order: 8;
+  display: grid;
+  justify-items: start;
+  gap: 0.125rem;
+  padding: 0.75rem;
+  border: 4px ridge #c0c0c0;
+  background: #000080;
+  color: #ffffff;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.links u {
+  padding: 0 3px;
+  background: #ffffff;
+  color: #0000ff;
+}
+
+.links u:nth-of-type(2) {
+  color: #551a8b;
+}
+
+.news {
+  order: 5;
+  justify-self: center;
+  padding-inline: 0.5rem;
+  background: #000010;
+  color: #00ff00;
+  font-size: max(1.125rem, calc(20 * var(--u)));
+  line-height: 1.5;
+}
+
+.news p {
+  margin: 0;
+}
+
+.news p + p {
+  margin-top: 0.75rem;
+}
+
+.news p:first-child b {
+  color: #ff4d4d;
+}
+
+.news .counter {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 0.25rem;
+}
+
+.counter b {
+  padding: 2px 5px;
+  border: 1px solid #00ff00;
   background: #000000;
+  font: 700 1.25rem/1.2 "Courier New", Courier, monospace;
 }
 
-/* Footer: hit counter and webring, centred like a table row. */
-.footer {
-  order: 4;
+.badges {
+  order: 10;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 0.75rem 1.5rem;
-  color: #ffffff;
-  font: 400 0.9375rem/1.3 "Times New Roman", Times, serif;
-}
-
-.counter {
-  display: inline-flex;
-  align-items: center;
   gap: 0.5rem;
 }
 
-.digits {
-  display: inline-flex;
-  padding: 2px;
-  background: #808080;
-  border: 2px inset #c0c0c0;
-}
-
-.digits span {
-  display: inline-grid;
+.badges span {
+  display: grid;
   place-items: center;
-  min-width: 1.1em;
-  padding: 0 0.1em;
-  background: linear-gradient(#1a1a1a 0 48%, #000000 52%);
-  color: #00ff00;
-  font: 700 1.125rem/1.35 "Courier New", Courier, monospace;
-  border-right: 1px solid #333333;
+  width: 7rem;
+  min-height: 2.5rem;
+  padding: 0.125rem 0.25rem;
+  border: 1px solid #ffffff;
+  background: #ffffff;
+  color: #000000;
+  font: 700 0.75rem/1.15 Verdana, sans-serif;
 }
 
-.webring {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+.badges span:nth-child(2) {
+  background: #008000;
+  color: #ffffff;
 }
 
-.link {
-  color: #8ab4ff;
-  text-decoration: underline;
+.badges span:nth-child(3) {
+  background: #800080;
+  color: #ffff00;
 }
 
-/* Visited-link purple, lightened for contrast on black. */
-.ring {
-  color: #c58aff;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
+/* <marquee behavior="alternate">, and a slow blink: 1.6 s a cycle, far below three flashes a second. */
 @media (prefers-reduced-motion: no-preference) {
-  .track {
-    animation: marquee 22s linear infinite;
+  .marquee span {
+    animation: slide 7s ease-in-out infinite alternate;
   }
 
-  /* One on-off cycle every 1.6 s: well under three flashes a second. */
-  .blink {
+  .news p:first-child b {
     animation: blink 1.6s steps(1) infinite;
   }
 
-  .group[data-offscreen] :is(.track, .blink) {
+  .marquee[data-offscreen] span,
+  .marquee[data-offscreen] ~ .news p:first-child b {
     animation-play-state: paused;
   }
 }
 
-@keyframes marquee {
+@keyframes slide {
+  from {
+    transform: translateX(-9cqi);
+  }
   to {
-    transform: translateX(-50%);
+    transform: translateX(9cqi);
   }
 }
 
 @keyframes blink {
-  50% {
+  60% {
     opacity: 0;
   }
 }
 
-@container (max-width: 36rem) {
-  .sign {
-    width: 1.5rem;
+@container (min-width: 46rem) {
+  .marquee {
+    grid-area: 2 / 1 / auto / -1;
   }
 
-  .construction .blink {
-    padding-inline: 0.4rem;
+  .construction {
+    grid-area: 3 / 1 / auto / -1;
+  }
+
+  .links {
+    grid-area: 5 / 1 / span 2 / auto;
+    align-self: start;
+  }
+
+  .news {
+    grid-area: 6 / 2;
+  }
+
+  .badges {
+    grid-area: 8 / 2;
+    align-self: start;
+  }
+}
+
+/* The greeting would lose its ends on a phone: it wraps and stays put. */
+@container (max-width: 45.99rem) {
+  .marquee span {
+    animation: none;
   }
 }

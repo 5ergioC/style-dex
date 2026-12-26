@@ -1,146 +1,161 @@
-/* Magnetic button decor (MagneticDecor). */
-
-.hint {
-  margin: 0;
-  justify-self: start;
-  padding: 0.25rem 0.625rem;
-  border: 1px dashed currentColor;
-  border-radius: 999px;
-  font: 500 0.8125rem/1.4 var(--font);
-  color: var(--muted);
+/* Magnetic button decor: the page around the template. Its parts join the sample's own grid. --mx and --my are the
+   pointer's offset from a magnet's centre, already faded by distance (Decor.tsx); a shell moves 0.4 of it and its
+   label 0.6. */
+.page {
+  display: contents;
 }
 
-/* The row of round buttons sits after the hero (order), in the flow, and never takes pointer events: the
-   pointer is tracked on the whole sample. */
-.orbs {
-  --orb: clamp(3.25rem, 9cqi, 4.75rem);
-  --field: clamp(0.85rem, 2.4cqi, 1.25rem);
-  order: 1;
+.nav {
+  grid-area: nav;
   display: flex;
   flex-wrap: wrap;
-  gap: calc(var(--field) * 2 + 0.5rem);
-  padding: var(--field);
-  pointer-events: none;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  font-size: clamp(0.875rem, 1.55cqi, 1.125rem);
 }
 
-.orb {
-  position: relative;
-  width: var(--orb);
-  height: var(--orb);
+.brand {
+  padding-top: 0.3em;
 }
 
-/* The activation field: a dashed ring wider than the button, faint at rest, lit while the pointer is in. */
-.ring {
-  position: absolute;
-  inset: calc(var(--field) * -1);
-  border: 1.5px dashed rgb(29 29 29 / 0.28);
-  border-radius: 50%;
-  transition: border-color 200ms, opacity 200ms;
+.links {
+  display: flex;
+  gap: clamp(0.5rem, 1.9cqi, 1.4rem);
 }
 
-.shell {
-  position: absolute;
-  inset: 0;
+.pill,
+.round {
   display: grid;
   place-items: center;
-  border: 1.5px solid #1d1d1d;
-  border-radius: 50%;
-  background: #1d1d1d;
-  color: #f3efe8;
-  transition: transform 600ms cubic-bezier(0.2, 1.6, 0.4, 1), background-color 200ms, color 200ms;
+  border: 1px solid #cfcbc2;
+  border-radius: 999px;
+  background: #f1efea;
+  font-style: normal;
+  translate: calc(var(--mx, 0px) * 0.4) calc(var(--my, 0px) * 0.4);
+  transition:
+    translate 600ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 200ms,
+    color 200ms;
 }
 
-.orb:nth-child(3n + 2) .shell {
-  background: #ffffff;
-  color: #1d1d1d;
+.pill {
+  padding: 0.5em 1.05em;
 }
 
-.orb:nth-child(3n) .shell {
-  background: #ff5a36;
-  border-color: #ff5a36;
-  color: #1d1d1d;
+.pill b,
+.round b {
+  font-weight: inherit;
+  translate: calc(var(--mx, 0px) * 0.2) calc(var(--my, 0px) * 0.2);
+  transition: translate 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
-.icon {
-  width: 42%;
-  height: 42%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
+.round {
+  width: clamp(2.75rem, 5.4cqi, 4.25rem);
+  aspect-ratio: 1;
+  font-size: clamp(0.8125rem, 1.35cqi, 1rem);
+  font-weight: 600;
 }
 
-.orb[data-orb="2"] .icon path {
-  fill: currentColor;
+.pill[data-pulled="on"],
+.round[data-pulled="on"],
+:not([data-live]) > .page .pill:nth-child(2) {
+  border-color: #141414;
+  background: #141414;
+  color: #f1efea;
 }
 
-/* Live: quick follow while in the field. */
-.orb[data-magnet="on"] .ring {
-  border-color: #ff5a36;
-  border-style: solid;
+/* The photo's pose: the second pill leans to the left while nobody is around. */
+:not([data-live]) > .page .pill:nth-child(2) {
+  --mx: -15px;
+  --my: 8px;
 }
 
-.orb[data-magnet="on"] .shell,
-.orb[data-magnet="on"] .icon {
-  transition-duration: 150ms;
+.pill[data-pulled="on"],
+.pill[data-pulled="on"] b,
+.round[data-pulled="on"],
+.round[data-pulled="on"] b {
+  transition-duration: 120ms;
   transition-timing-function: ease-out;
 }
 
-.orb[data-magnet="on"] .shell {
-  background: #ff5a36;
-  border-color: #ff5a36;
-  color: #1d1d1d;
+.socials {
+  grid-area: socials;
+  align-items: start;
+  margin-top: 0.75rem;
+  display: flex;
+  gap: clamp(0.5rem, 1.45cqi, 1.1rem);
 }
 
-/* Rest pose (no pointer, touch, reduced motion): the second button leans toward a drawn pointer, its icon
-   a little further than the shell, and its field ring is lit. */
-.ghost {
+/* The field of the big button and the place it left empty. */
+.zone {
+  position: relative;
+  top: var(--lift);
+  grid-area: button;
+  place-self: center;
+  width: calc(var(--disc) * 1.5);
+  aspect-ratio: 1;
+  border: 1px dashed rgb(20 20 20 / 0.22);
+  border-radius: 50%;
+}
+
+.zone::after {
+  content: "";
   position: absolute;
-  top: -0.4rem;
-  right: -1.6rem;
-  width: 1rem;
-  height: 1.25rem;
-  fill: #1d1d1d;
-  stroke: #ffffff;
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  transition: opacity 200ms;
+  inset: 16.67%;
+  border: 1px solid rgb(45 76 255 / 0.3);
+  border-radius: 50%;
 }
 
-.orbs:not([data-live]) .orb[data-orb="1"] .ring {
-  border-color: #ff5a36;
-  border-style: solid;
+.hint {
+  grid-area: hint;
+  align-self: end;
+  margin: 0;
+  color: #55524c;
+  font-size: 0.8125rem;
 }
 
-.orbs:not([data-live]) .orb[data-orb="1"] .shell {
-  transform: translate(9px, -6px);
+/* The pointer. Resting beside the big button until a real one arrives. */
+.dot {
+  position: relative;
+  top: var(--lift);
+  z-index: 4;
+  grid-area: button;
+  place-self: center;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  translate: calc(var(--disc) * 0.39) calc(var(--disc) * -0.36);
 }
 
-.orbs:not([data-live]) .orb[data-orb="1"] .icon {
-  transform: translate(4px, -3px);
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: #141414;
+  box-shadow: 0 0 0 6px rgb(20 20 20 / 0.12);
 }
 
-.orbs[data-live] .ghost {
-  opacity: 0;
+[data-live] > .page .dot {
+  position: absolute;
+  inset: 0 auto auto 0;
+  grid-area: auto;
+  translate: none;
 }
 
-@container (max-width: 26rem) {
-  .orbs {
-    gap: calc(var(--field) * 2);
-    padding-inline: 0;
+@container (max-width: 44rem) {
+  :not([data-live]) > .page .pill:nth-child(2) {
+    --mx: -6px;
   }
-  .orb:nth-child(5) {
-    display: none;
+  .hint {
+    justify-self: center;
+    align-self: start;
   }
 }
 
 @media (forced-colors: active) {
-  .ring {
-    border-color: CanvasText;
-  }
-  .ghost {
+  .dot {
     display: none;
   }
 }

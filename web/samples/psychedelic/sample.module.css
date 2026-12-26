@@ -1,7 +1,7 @@
 /*
- * Psychedelic: vibrating complementary colours, a full-bleed swirl of wavy bands that swims and drifts through
- * the hue wheel (Decor.tsx), lettering warped to a shape for the short headline only; reading stays on small
- * calm cream tags. Slow, never flashing, still under reduced motion (data: traits, palette, tokens, motion).
+ * Psychedelic: the Far Out festival poster. A full-bleed marbled swirl in vibrating colours that flows slowly
+ * outward, with the headline bent over it (both in Decor.tsx); reading stays on calm cream and purple shapes.
+ * Slow, never flashing, still under reduced motion (data: traits, palette, tokens, motion).
  */
 .root,
 .site {
@@ -35,71 +35,102 @@
   color-scheme: dark;
 }
 
-/*
- * No panel: the swirl owns the sample (Decor.tsx). Each hero line is its own small cream tag with a wobbly
- * outline, so reading stays calm while the bands show between and around them.
- */
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
+.root {
+  --u: calc(100cqi / 960);
+  gap: calc(48 * var(--u));
+  padding: calc(520 * var(--u)) calc(40 * var(--u)) calc(56 * var(--u));
+}
+
 .root [data-part="hero"] {
-  justify-self: start;
-  justify-items: start;
-  max-width: min(30rem, 60cqi);
-  gap: 0.6rem;
+  justify-items: center;
+  gap: 1rem;
+  max-width: none;
+  text-align: center;
 }
 
+/* The headline is drawn on the arc in Decor; this one is for screen readers. The style name goes with it. */
 .root [data-part="eyebrow"],
-.root [data-part="title"],
-.root [data-part="lead"] {
-  background: #f6edd9;
-  border: 3px solid #2a0f3d;
-  box-shadow: 4px 4px 0 #2a0f3d;
-}
-
-.root [data-part="eyebrow"] {
-  padding: 0.2rem 0.75rem;
-  border-radius: 999px;
-  color: #2a0f3d;
-  font-weight: 700;
-}
-
-/* Warped headline: bulged with a skew and a wavy stretch, short text only. */
 .root [data-part="title"] {
-  padding: 0.35rem 0.9rem 0.5rem;
-  border-radius: 28px 52px 30px 56px / 40px 30px 52px 34px;
-  font-size: clamp(2rem, 6.5cqi, 3.75rem);
-  color: #b0109a;
-  -webkit-text-stroke: 1px #2a0f3d;
-  text-shadow: 2px 2px 0 #38e54d;
-  transform: perspective(300px) rotateX(10deg) skewX(-6deg);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
+/* The poster's info line, on a strip of the purple. */
 .root [data-part="lead"] {
-  padding: 0.6rem 0.9rem;
-  border-radius: 22px 40px 24px 36px;
-  font-size: 0.95rem;
+  max-width: 100%;
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: #2a0f3d;
+  color: #f6edd9;
+  font: 700 max(1rem, calc(21 * var(--u))) / 1.4 "Segoe UI", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.16em;
+  text-shadow: 0 2px 0 #2843ff;
+  text-transform: uppercase;
+}
+
+.root [data-part="actions"] {
+  justify-content: center;
 }
 
 .root [data-part="button"] {
   border-width: 3px;
-  box-shadow: 3px 3px 0 #2a0f3d;
+  border-color: #2a0f3d;
+  font: 400 1.125rem var(--font-display);
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  border-width: 3px;
-  box-shadow: 5px 5px 0 #2a0f3d;
+  padding: 1.75rem 1.5rem;
+  border: 4px solid #2a0f3d;
 }
 
+/* Three melted shapes, no two corners alike. */
 .root [data-part="card"] {
-  border-radius: 24px 48px 24px 40px;
+  border-radius: 38px 74px 46px 82px / 62px 44px 78px 40px;
 }
 
 .root [data-part="specimen"] {
-  border-radius: 44px 24px 40px 24px;
+  border-radius: 80px 42px 76px 40px / 44px 74px 42px 70px;
 }
 
-@container (max-width: 36rem) {
-  .root [data-part="hero"] {
-    max-width: none;
+.root [data-part="field"] {
+  border-radius: 44px 78px 38px 72px / 72px 40px 66px 46px;
+}
+
+.root :is([data-part="card-title"], [data-part="label"]) {
+  color: #a30f8f;
+  font: 400 1.375rem/1.15 var(--font-display);
+}
+
+.root [data-part="glyphs"] {
+  color: #ff2bd6;
+  font-weight: 400;
+  font-size: 3.5rem;
+  -webkit-text-stroke: 5px #2a0f3d;
+  paint-order: stroke fill;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root [data-part="button"]:hover {
+    transform: scale(1.05) rotate(-1.5deg);
+  }
+}
+
+@container (max-width: 44rem) {
+  .root {
+    gap: 1.5rem;
+    padding: calc(70cqi + 1rem) 1rem 1.5rem;
+  }
+
+  .root [data-part="lead"] {
+    border-radius: 1.75rem;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
   }
 }

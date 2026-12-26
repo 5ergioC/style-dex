@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties, type RefObject } from "react";
+import { useEffect, type RefObject } from "react";
 import css from "./cursor.module.css";
 
 /**
@@ -10,7 +10,8 @@ import css from "./cursor.module.css";
  * Zones are marked with `data-cursor="<mode>"` (plus `data-cursor-label` for the label mode). Inside a
  * zone the native cursor is hidden (fine pointers only, see cursor.module.css) and a small dot marks the
  * exact click point with no lag; the ring eases toward the pointer and changes shape per mode. Outside
- * zones the native cursor stays and the ring just trails it. Text fields always keep the native cursor.
+ * zones the native cursor stays and the ring just trails it. A tapering ribbon follows every movement,
+ * wider in trail zones, and draws itself back into the pointer when it stops. Text fields always keep the native cursor.
  *
  * The loop is input-driven: it starts on pointer move or scroll and stops once the ring and the trail
  * have settled, and it cancels when the tab is hidden, so nothing runs while the page is idle.
@@ -18,14 +19,17 @@ import css from "./cursor.module.css";
 
 export type CursorMode = "default" | "label" | "trail" | "spotlight" | "invert" | "magnet" | "reveal" | "text";
 
-export const TRAIL_DOTS = 12;
+/** Points of the ribbon. Each one follows the point before it, so the ribbon bends like a cord. */
+const RIBBON_POINTS = 26;
+/** Share of the distance to the next point that a ribbon point covers in a 60 Hz frame. */
+const RIBBON_FOLLOW = 0.42;
+/** Width of the ribbon at the pointer, in pixels; it is rounded there and tapers to a tip. */
+const RIBBON_WIDTH = 9;
+const RIBBON_WIDTH_TRAIL = 20;
 /** Share of the remaining distance the ring covers each frame (the data's lerp range is 0.15 to 0.25). */
 export const DEFAULT_EASE = 0.2;
 /** How far a magnet leans toward the pointer, as a share of the pointer's offset from its centre. */
 const MAGNET_PULL = 0.3;
-/** Frames of pointer history between two trail dots. */
-const TRAIL_SPACING = 2;
-const HISTORY = TRAIL_DOTS * TRAIL_SPACING + 1;
 const TEXT_FIELDS = "input, textarea, select, [contenteditable]";
 /** Diameter of the ring's outline shape before scaling (cursor.module.css, .outline). */
 const OUTLINE_BASE = 200;
@@ -43,24 +47,42 @@ export const cursorAllowed = () =>
 
 type Point = { x: number; y: number };
 
+/** Outline of a ribbon through `points` that is `width` wide at the first one and closes to a tip at the last. */
+function ribbonPath(points: Point[], width: number): string {
+  const left: string[] = [];
+  const right: string[] = [];
+  let normal: Point = { x: 0, y: 0 };
+  points.forEach((point, i) => {
+    const from = points[Math.max(0, i - 1)];
+    const to = points[Math.min(points.length - 1, i + 1)];
+    const length = Math.hypot(to.x - from.x, to.y - from.y);
+    if (length > 0.01) normal = { x: -(to.y - from.y) / length, y: (to.x - from.x) / length };
+    const t = i / (points.length - 1);
+    const half = (width / 2) * (1 - t) * Math.min(1, Math.sqrt(t * 6));
+    left.push(`${(point.x + normal.x * half).toFixed(1)} ${(point.y + normal.y * half).toFixed(1)}`);
+    right.unshift(`${(point.x - normal.x * half).toFixed(1)} ${(point.y - normal.y * half).toFixed(1)}`);
+  });
+  return `M${[...left, ...right].join("L")}Z`;
+}
+
 /** Wires the cursor drawn by <CursorLayer> to pointer input over `host`. Returns the cleanup. */
 export function attachCursor(host: HTMLElement, layer: HTMLElement, options: CursorOptions = {}): () => void {
   const ring = layer.querySelector<HTMLElement>("[data-role='ring']");
   const label = layer.querySelector<HTMLElement>("[data-role='label']");
   const dot = layer.querySelector<HTMLElement>("[data-role='dot']");
-  const trail = [...layer.querySelectorAll<HTMLElement>("[data-role='trail']")];
+  const ribbon = layer.querySelector<SVGPathElement>("[data-role='ribbon'] path");
   if (!ring || !label || !dot) return () => {};
 
   const pointer: Point = { x: 0, y: 0 };
   const client: Point = { x: 0, y: 0 };
   const current: Point = { x: 0, y: 0 };
-  const history: Point[] = [];
+  const cord: Point[] = Array.from({ length: RIBBON_POINTS }, () => ({ x: 0, y: 0 }));
+  let ribbonWidth = RIBBON_WIDTH;
+  let lastTime = 0;
   let zone: HTMLElement | null = null;
   let magnetTarget: HTMLElement | null = null;
   let magnetOffset: Point = { x: 0, y: 0 };
   let frame = 0;
-  let idleFrames = 0;
-  let moved = false;
   let hitTest = false;
   let visible = false;
 
@@ -106,8 +128,10 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
     label.textContent = mode === "label" ? (zone?.dataset.cursorLabel ?? "") : "";
   };
 
-  const step = () => {
+  const step = (time: number) => {
     frame = 0;
+    // Frames since the last one at 60 Hz, so the ribbon has the same length on a 120 Hz screen.
+    const frames = lastTime ? Math.min(3, (time - lastTime) / (1000 / 60)) : 1;
     if (document.hidden) return;
     // Reads first, writes after, so the frame never forces a second layout.
     const box = layer.getBoundingClientRect();
@@ -144,24 +168,29 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
     current.x += (goal.x - current.x) * ease;
     current.y += (goal.y - current.y) * ease;
 
-    history.unshift({ x: pointer.x, y: pointer.y });
-    if (history.length > HISTORY) history.length = HISTORY;
-    idleFrames = moved ? 0 : idleFrames + 1;
-    moved = false;
+    const follow = 1 - (1 - RIBBON_FOLLOW) ** frames;
+    cord[0] = { x: pointer.x, y: pointer.y };
+    for (let i = 1; i < cord.length; i++) {
+      cord[i].x += (cord[i - 1].x - cord[i].x) * follow;
+      cord[i].y += (cord[i - 1].y - cord[i].y) * follow;
+    }
+    const wide = mode === "trail" ? RIBBON_WIDTH_TRAIL : mode === "text" ? 0 : RIBBON_WIDTH;
+    ribbonWidth += (wide - ribbonWidth) * 0.2;
 
     ring.style.transform = `translate3d(${current.x}px, ${current.y}px, 0)`;
     dot.style.transform = `translate3d(${pointer.x}px, ${pointer.y}px, 0)`;
-    trail.forEach((node, i) => {
-      const point = history[Math.min((i + 1) * TRAIL_SPACING, history.length - 1)];
-      node.style.transform = `translate3d(${point.x}px, ${point.y}px, 0)`;
-    });
+    const tail = cord[cord.length - 1];
+    const drawnBack = Math.hypot(tail.x - pointer.x, tail.y - pointer.y) < 0.5;
+    ribbon?.setAttribute("d", drawnBack ? "" : ribbonPath(cord, ribbonWidth));
     if (zone && zoneBox) {
       zone.style.setProperty("--cx", `${current.x + box.left - zoneBox.left}px`);
       zone.style.setProperty("--cy", `${current.y + box.top - zoneBox.top}px`);
     }
 
     const settled = Math.abs(goal.x - current.x) + Math.abs(goal.y - current.y) < 0.3;
-    if (!settled || idleFrames < HISTORY) frame = requestAnimationFrame(step);
+    const running = !settled || !drawnBack;
+    lastTime = running ? time : 0;
+    if (running) frame = requestAnimationFrame(step);
   };
 
   const schedule = () => {
@@ -172,14 +201,13 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
     if (event.pointerType !== "mouse") return;
     client.x = event.clientX;
     client.y = event.clientY;
-    moved = true;
     updateZone(event.target as Element);
     if (!visible) {
       // Start the ring and the trail on the pointer instead of sliding in from the corner.
       const box = layer.getBoundingClientRect();
       current.x = client.x - box.left;
       current.y = client.y - box.top;
-      history.length = 0;
+      cord.forEach((point) => Object.assign(point, current));
       visible = true;
       layer.dataset.visible = "";
     }
@@ -203,7 +231,6 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
   const recheckZone = () => {
     if (!visible) return;
     hitTest = true;
-    moved = true;
     schedule();
   };
 
@@ -211,6 +238,7 @@ export function attachCursor(host: HTMLElement, layer: HTMLElement, options: Cur
     if (document.hidden) {
       cancelAnimationFrame(frame);
       frame = 0;
+      lastTime = 0;
     }
   };
 
@@ -256,7 +284,7 @@ export function useCustomCursor(
   }, [layerRef, hostRef, enabled, ease, magnet]);
 }
 
-/** The drawn cursor: trail dots, the ring (with its label) and the hotspot dot. Decorative only. */
+/** The drawn cursor: the ribbon, the ring (with its label) and the hotspot dot. Decorative only. */
 export function CursorLayer({
   ref,
   blend = "difference",
@@ -268,9 +296,9 @@ export function CursorLayer({
 }) {
   return (
     <div ref={ref} className={[css.layer, className].filter(Boolean).join(" ")} data-mode="default" data-blend={blend} aria-hidden="true">
-      {Array.from({ length: TRAIL_DOTS }, (_, i) => (
-        <span key={i} data-role="trail" className={css.trail} style={{ "--i": i } as CSSProperties} />
-      ))}
+      <svg data-role="ribbon" className={css.ribbon}>
+        <path />
+      </svg>
       <span data-role="ring" className={css.ring}>
         <span className={css.fill} />
         <span className={css.outline} />
@@ -282,15 +310,17 @@ export function CursorLayer({
 }
 
 /**
- * A still picture of the cursor (a fading trail leading into a ring, optionally labelled), for touch
- * screens, reduced motion and the resting state. Shared by sample and demo so both draw it alike.
+ * A still picture of the cursor (the ribbon leading into a ring, or a labelled disc alone), for touch
+ * screens, reduced motion and the resting state of the demo's zones.
  */
-export function CursorStill({ label, dots = 6, className }: { label?: string; dots?: number; className?: string }) {
+export function CursorStill({ label, ribbon = false, className }: { label?: string; ribbon?: boolean; className?: string }) {
   return (
     <span className={[css.still, className].filter(Boolean).join(" ")} aria-hidden="true">
-      {Array.from({ length: dots }, (_, i) => (
-        <span key={i} className={css.stillDot} style={{ "--i": i, "--n": dots } as CSSProperties} />
-      ))}
+      {ribbon ? (
+        <svg className={css.stillRibbon} viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M0 88C30 96 34 52 54 54S74 40 80 20C82 14 90 17 87 24C80 48 74 62 56 60S34 100 0 88Z" />
+        </svg>
+      ) : null}
       <span className={css.stillRing} data-labelled={label ? "" : undefined}>
         {label}
       </span>

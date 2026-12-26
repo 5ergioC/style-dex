@@ -1,0 +1,152 @@
+/* Ticktock's bar and phone. Doubled classes beat the template's `.root > *`. Sizes in --u, 1/960 of the sample. */
+.nav.nav {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: calc(64 * var(--u));
+  padding: 0.75rem var(--side);
+  background: #34495e;
+  color: #ffffff;
+  font-size: max(0.875rem, calc(15 * var(--u)));
+}
+
+.nav b {
+  font-size: max(1.125rem, calc(20 * var(--u)));
+}
+
+.menu {
+  display: flex;
+  gap: clamp(0.75rem, 2.5cqi, 1.875rem);
+}
+
+.art.art {
+  --s: var(--u);
+  z-index: 2;
+  grid-area: 2 / 1;
+  align-self: center;
+  justify-self: end;
+  position: relative;
+  width: calc(335 * var(--s));
+  height: calc(230 * var(--s));
+  margin-right: calc(115 * var(--u));
+}
+
+.sun {
+  position: absolute;
+  left: 0;
+  top: calc(30 * var(--s));
+  width: calc(70 * var(--s));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #f1c40f;
+}
+
+.phone {
+  position: absolute;
+  left: calc(90 * var(--s));
+  top: 0;
+  width: calc(140 * var(--s));
+  height: 100%;
+  border-radius: 6px;
+  background: #34495e;
+}
+
+.screen {
+  position: absolute;
+  inset: calc(22 * var(--s)) calc(10 * var(--s)) calc(30 * var(--s));
+  background: #ecf0f1;
+}
+
+.shift {
+  appearance: none;
+  position: absolute;
+  left: calc(8 * var(--s));
+  right: calc(8 * var(--s));
+  top: calc(10 * var(--s));
+  height: calc(30 * var(--s));
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: #2874ab;
+  color: #ffffff;
+  font: 600 0.8125rem/1 var(--font);
+  cursor: pointer;
+  transform: translateY(calc(var(--slot) * 37 * var(--s)));
+  transition:
+    transform 200ms ease-out,
+    background-color 150ms;
+}
+
+.shift:nth-child(2) {
+  background: #8e44ad;
+}
+
+.shift:nth-child(3) {
+  background: #117a65;
+}
+
+.shift:nth-child(4) {
+  background: #c0392b;
+}
+
+.shift:hover {
+  background: #2c3e50;
+}
+
+.shift:focus-visible {
+  outline: 3px solid #2c3e50;
+  outline-offset: 2px;
+}
+
+/* The bubble covers only the phone's frame, so every shift can be pressed. */
+.bubble {
+  position: absolute;
+  left: calc(222 * var(--s));
+  top: calc(40 * var(--s));
+  display: grid;
+  align-items: center;
+  width: calc(132 * var(--s));
+  min-height: calc(70 * var(--s));
+  margin: 0;
+  padding: 0.5rem 0.625rem;
+  border-radius: 4px;
+  background: #e67e22;
+  color: #17222d;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 100%;
+  border: 9px solid transparent;
+  border-top-color: #e67e22;
+}
+
+/* Below the desktop column: the phone sits at the bottom of the panel. */
+@container (max-width: 47.99rem) {
+  .art.art {
+    --s: 1px;
+    align-self: end;
+    justify-self: center;
+    margin: 0 0 2rem;
+    width: min(335px, 100cqi - 2 * var(--side));
+  }
+
+  .sun {
+    left: -10px;
+  }
+
+  .phone {
+    left: calc(100% - 270px);
+  }
+
+  .bubble {
+    left: calc(100% - 134px);
+  }
+}

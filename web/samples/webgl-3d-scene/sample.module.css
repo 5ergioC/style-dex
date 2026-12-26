@@ -1,75 +1,135 @@
 /*
- * WebGL 3D scene: a live render loop filling the sample (lazy WebGL island, "scene": a raymarched torus and orbiting
- * sphere over a grid floor, the camera leaning toward the pointer) behind real DOM text and UI on frosted panels;
- * .gl carries a static CSS poster used without WebGL and before load (data: traits, tokens, css_hints).
+ * WebGL 3D scene: the product page of a clay speaker on a seamless studio backdrop. The speaker is a live
+ * ray-marched scene (./speaker.ts, run by ./ShaderStage.tsx) that turns under the pointer; real text and buttons
+ * sit over it. The photo's own render is the static picture without WebGL and before load.
  */
 .root,
 .site {
-  --bg: #0b0b0f;
-  --fg: #f5f5f7;
-  --muted: #b9b9c6;
-  --surface: rgb(22 22 32 / 0.78);
-  --surface-fg: #f5f5f7;
-  --accent: #8a7dff;
-  --accent-fg: #0b0b0f;
-  --border: #2c2c3c;
+  --bg: #e6dbca;
+  --fg: #1c1d1f;
+  --muted: #4c4b4a;
+  --surface: #f1e9dd;
+  --surface-fg: #1c1d1f;
+  --accent: #1c1d1f;
+  --accent-fg: #ffffff;
+  --border: #cbbfad;
   --border-w: 1px;
-  --radius: 12px;
-  --radius-btn: 8px;
+  --radius: 20px;
+  --radius-btn: 999px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font-display: var(--font);
   --display-weight: 700;
   --display-tracking: -0.03em;
-  --btn2-fg: #f5f5f7;
-  --btn2-border: #4a4a62;
-  --field-bg: #14141c;
-  --field-border: #3a3a50;
-  --focus: #4fe0ff;
-  color-scheme: dark;
+  --btn2-fg: #1c1d1f;
+  --btn2-border: #8d8478;
+  --field-bg: #fbf7f0;
+  --field-border: #8d8478;
+  --focus: #a34a27;
+  color-scheme: light;
 }
 
-.gl {
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background:
-    radial-gradient(ellipse 16% 26% at 72% 40%, #8a7dff 0, #4a3cd6 45%, transparent 70%),
-    radial-gradient(ellipse 22% 5% at 72% 74%, rgb(0 0 0 / 0.8), transparent 70%),
-    radial-gradient(circle at 82% 34%, #4fe0ff 0 1.4%, transparent 1.8%),
-    #0b0b0f;
-}
-
-.gl[data-ready] {
-  background: none;
+.root {
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  grid-template: repeat(5, auto) 1fr auto / calc(48 * var(--u)) auto minmax(0, 1fr) calc(40 * var(--u));
+  gap: 0;
+  padding: 0 0 calc(48 * var(--u));
 }
 
 .root [data-part="hero"] {
-  max-width: min(30rem, 48cqi);
-  min-height: clamp(12rem, 36cqi, 22rem);
-  align-content: center;
+  display: contents;
+}
+
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2 / -1;
+  justify-self: start;
+  max-width: calc(310 * var(--u));
 }
 
 .root [data-part="eyebrow"] {
-  color: #4fe0ff;
+  grid-row: 1;
+  margin-top: calc(118 * var(--u));
+  font: 400 max(0.8125rem, 13 * var(--u)) / 1.4 var(--font);
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
+.root [data-part="title"] {
+  grid-row: 2;
+  margin-top: calc(12 * var(--u));
+  font-size: calc(52 * var(--u));
+  line-height: 1;
+}
+
+.root [data-part="lead"] {
+  grid-row: 3;
+  margin-top: calc(14 * var(--u));
+  font-size: max(1rem, 16 * var(--u));
+  line-height: 1.45;
+}
+
+.root [data-part="actions"] {
+  grid-area: 5 / 3;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  margin-top: calc(28 * var(--u));
+}
+
+.root [data-part="button"] {
+  min-height: max(2.75rem, 44 * var(--u));
+  padding-inline: calc(22 * var(--u));
+  font-size: max(0.9375rem, 15 * var(--u));
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  --btn2-border: transparent;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.root [data-part="grid"] {
+  grid-area: 7 / 2 / auto / 4;
+  margin-left: calc(-8 * var(--u));
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  padding: 1.5rem;
+}
+
 .root [data-part="field"] {
-  background: rgb(22 22 32 / 0.55);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: transparent;
 }
 
-/* Tall (phone) samples: the objects take the top of the sample and the text follows below them. */
-@container (max-width: 36rem) {
-  .gl {
-    background:
-      radial-gradient(circle 26cqi at 50% 60cqi, #8a7dff 0, #4a3cd6 45%, transparent 70%),
-      #0b0b0f;
+@container (max-width: 46rem) {
+  .root {
+    grid-template: auto repeat(6, auto) / 1.25rem auto minmax(0, 1fr) 1.25rem;
+    padding-bottom: 1.25rem;
   }
-  .root [data-part="hero"] {
+  .root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"]) {
+    grid-column: 2 / 4;
     max-width: none;
-    min-height: 0;
-    padding-top: 100cqi;
+  }
+  .root [data-part="eyebrow"] {
+    grid-row: 1;
+    align-self: end;
+    margin: 0 0 1rem;
+  }
+  .root [data-part="title"] {
+    margin-top: 1rem;
+    font-size: clamp(2.5rem, 13cqi, 4rem);
+  }
+  .root [data-part="lead"] {
+    margin-top: 0.75rem;
+  }
+  .root [data-part="actions"] {
+    margin-top: 1.25rem;
+    max-width: none;
+  }
+  .root [data-part="button"] {
+    padding-inline: 1.5rem;
+  }
+  .root [data-part="grid"] {
+    margin: 2rem 0 0;
   }
 }

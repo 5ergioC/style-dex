@@ -1,0 +1,187 @@
+/* Sizes in --u, the photo's pixel (set on the sample's root). Doubled classes beat the template's ".root > *". */
+.scene.scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Rays from the foot of the tower; the mask stays put on the box while the rays turn inside it. */
+.sun {
+  position: absolute;
+  left: 50%;
+  top: calc(-100 * var(--u));
+  width: calc(1400 * var(--u));
+  height: calc(700 * var(--u));
+  translate: -50% 0;
+  overflow: hidden;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, #000 55%, transparent 88%);
+  mask-image: radial-gradient(circle at 50% 100%, #000 55%, transparent 88%);
+}
+
+.sun::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  background: repeating-conic-gradient(from -0.6deg, #c9a14a 0 1.2deg, transparent 1.2deg 6deg);
+}
+
+/* Three steps, widest and lowest first. They run down behind the plinth. */
+.step {
+  position: absolute;
+  left: 50%;
+  top: calc(220 * var(--u));
+  bottom: calc(2 * var(--inset));
+  box-sizing: border-box;
+  width: calc(680 * var(--u));
+  translate: -50% 0;
+  border: 3px double #e6c77a;
+  background: #14342b;
+}
+
+.step:nth-of-type(3) {
+  top: calc(170 * var(--u));
+  width: calc(580 * var(--u));
+}
+
+.step:nth-of-type(4) {
+  top: calc(120 * var(--u));
+  width: calc(480 * var(--u));
+  background: #0e1420;
+}
+
+/* A double hairline frame with a bracket in each corner. */
+.frame {
+  position: absolute;
+  inset: var(--inset);
+  border: 1px solid #c9a14a;
+  outline: 1px solid #c9a14a;
+  outline-offset: -8px;
+}
+
+.frame::after {
+  --arm: max(1.25rem, calc(40 * var(--u)));
+  --gold: linear-gradient(#e6c77a 0 0);
+  content: "";
+  position: absolute;
+  inset: 14px;
+  background:
+    var(--gold) left top / var(--arm) 2px, var(--gold) left top / 2px var(--arm),
+    var(--gold) right top / var(--arm) 2px, var(--gold) right top / 2px var(--arm),
+    var(--gold) left bottom / var(--arm) 2px, var(--gold) left bottom / 2px var(--arm),
+    var(--gold) right bottom / var(--arm) 2px, var(--gold) right bottom / 2px var(--arm);
+  background-repeat: no-repeat;
+}
+
+.nav.nav,
+.since.since {
+  position: absolute;
+  margin: 0;
+  font-family: "Century Gothic", Futura, "Trebuchet MS", sans-serif;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.nav.nav {
+  top: calc(40 * var(--u));
+  left: calc(50 * var(--u));
+  right: calc(50 * var(--u));
+  display: flex;
+  justify-content: space-between;
+  color: #d9b86a;
+  font-size: max(0.75rem, calc(12 * var(--u)));
+  letter-spacing: 0.4em;
+}
+
+.nav span {
+  margin-right: -0.4em;
+  background: #0e1420;
+  box-shadow: 0 0 0 0.35em #0e1420;
+}
+
+.since.since {
+  top: calc(138 * var(--u));
+  left: 0;
+  right: -0.5em;
+  color: #f3e9d2;
+  font-size: max(0.75rem, calc(14 * var(--u)));
+  letter-spacing: 0.5em;
+  text-align: center;
+}
+
+/* The rays turn very slowly, one ray's step at a time so the loop never jumps, and only while the pointer is here. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sun::before {
+    animation: turn 9s linear infinite paused;
+  }
+
+  :hover > .scene .sun::before {
+    animation-play-state: running;
+  }
+}
+
+@keyframes turn {
+  to {
+    rotate: 6deg;
+  }
+}
+
+@container (max-width: 44rem) {
+  .sun {
+    top: 1rem;
+    width: 200cqi;
+    height: 100cqi;
+  }
+
+  .step {
+    top: 6.5rem;
+    width: 92cqi;
+  }
+
+  .step:nth-of-type(3) {
+    top: 5.25rem;
+    width: 84cqi;
+  }
+
+  .step:nth-of-type(4) {
+    top: 4rem;
+    width: 76cqi;
+  }
+
+  .frame {
+    outline-offset: -5px;
+  }
+
+  .frame::after {
+    inset: 9px;
+  }
+
+  .nav.nav {
+    top: 1.875rem;
+    left: 1.75rem;
+    right: 1.75rem;
+    font-size: 0.625rem;
+    letter-spacing: 0.12em;
+  }
+
+  .nav span {
+    margin-right: -0.12em;
+  }
+
+  .since.since {
+    top: 5.75rem;
+    right: -0.3em;
+    letter-spacing: 0.3em;
+  }
+}
+
+@media (forced-colors: active) {
+  .scene.scene {
+    display: none;
+  }
+}

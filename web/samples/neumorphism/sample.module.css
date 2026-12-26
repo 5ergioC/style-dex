@@ -1,150 +1,179 @@
 /*
  * Neumorphism: monochrome soft UI, elements extruded from the background with paired light and dark
- * shadows (-5 -5 15 / 5 5 15), 14px radius, pressed state turns inset (data: tokens, motion).
+ * shadows, generous radii, pressed state turns inset; a home panel with its player (data: tokens, motion).
  * The data lists the shadow colors the other way round; light top-left is used here (see NOTES.md).
  */
 .root,
 .site {
-  --bg: #e6e9ef;
-  --fg: #2f3542;
-  --muted: #535a6b;
-  --surface: #e6e9ef;
-  --accent: #e6e9ef;
-  --accent-fg: #2b4a6f;
+  --bg: #e0e5ec;
+  --fg: #31344b;
+  --muted: #555c7b;
+  --surface: #e0e5ec;
+  --surface-fg: #31344b;
+  --accent: #e0e5ec;
+  --accent-fg: #a8330f;
   --border: transparent;
   --border-w: 0px;
-  --radius: 14px;
+  --radius: 24px;
   --radius-btn: 14px;
   --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --display-weight: 650;
   --shadow: -5px -5px 15px rgb(255 255 255 / 0.85), 5px 5px 15px rgb(163 177 198 / 0.6);
-  --btn2-bg: #e6e9ef;
-  --btn2-fg: #2f3542;
+  --btn2-bg: #e0e5ec;
+  --btn2-fg: #31344b;
   --btn2-border: transparent;
   --btn2-shadow: var(--shadow);
-  --field-bg: #e6e9ef;
+  --field-bg: #e0e5ec;
   --field-border: transparent;
   --field-shadow: inset 4px 4px 8px rgb(163 177 198 / 0.6), inset -4px -4px 8px rgb(255 255 255 / 0.85);
-  --focus: #4a7ab8;
+  --focus: #31344b;
   --dur: 150ms;
 }
 
 /* Whole site: visible edges and a solid accent, because the site's fields and options have none of the sample's shadows. */
 .site {
   --border: #8b94a7;
-  --accent: #2b4a6f;
+  --accent: #a8330f;
   --accent-fg: #ffffff;
   --border-w: 1px;
 }
 
-/* Data tokens: raised 9px/16px, pressed inset 6px/10px, both from one top-left light. */
+/* Raised and pressed, both from one top-left light, in the photo's measures. */
 .root {
-  --raised: -9px -9px 16px rgb(255 255 255 / 0.9), 9px 9px 16px rgb(163 177 198 / 0.7);
-  --raised-sm: -5px -5px 10px rgb(255 255 255 / 0.95), 5px 5px 10px rgb(163 177 198 / 0.75);
-  --pressed: inset 6px 6px 10px rgb(163 177 198 / 0.7), inset -6px -6px 10px rgb(255 255 255 / 0.9);
+  --font-display: var(--font);
+  --u: calc(100cqi / 960);
+  --raised: -9px -9px 18px #ffffff, 9px 9px 18px #a3b1c6;
+  --raised-sm: -5px -5px 10px #ffffff, 5px 5px 10px #a3b1c6;
+  --pressed: inset -6px -6px 12px #ffffff, inset 6px 6px 12px #a3b1c6;
+  --pressed-sm: inset -3px -3px 6px #ffffff, inset 3px 3px 6px #a3b1c6;
   --shadow: var(--raised);
   --btn-shadow: var(--raised-sm);
   --btn2-shadow: var(--raised-sm);
-  --field-shadow: var(--pressed);
+  --field-shadow: var(--pressed-sm);
+  --lead-size: max(1rem, calc(17 * var(--u)));
+  grid-template:
+    "player . eyebrow actions" auto
+    "player . title actions" auto
+    "player . lead actions" auto
+    "player . room room" 1fr
+    "more more more more" auto
+    / calc(300 * var(--u)) calc(40 * var(--u)) minmax(0, 1fr) auto;
+  gap: 0;
+  padding: calc(44 * var(--u)) calc(50 * var(--u)) calc(50 * var(--u));
 }
 
 .root [data-part="hero"] {
-  position: relative;
-  padding: 1.5rem;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  max-width: none;
+  display: contents;
 }
 
-/* Buttons: raised at rest, sink into the surface (inset) on press over the data's 150ms. */
+.root [data-part="eyebrow"] {
+  grid-area: eyebrow;
+  font: 400 0.875rem / 1.4 var(--font);
+}
+
+.root [data-part="title"] {
+  grid-area: title;
+  font-size: clamp(2.125rem, 4.4cqi, 3.25rem);
+  line-height: 1.15;
+}
+
+.root [data-part="lead"] {
+  grid-area: lead;
+  margin-top: calc(6 * var(--u));
+  font-size: var(--lead-size);
+}
+
+.root[data-live] [data-part="lead"] {
+  visibility: hidden;
+}
+
+.root [data-part="actions"] {
+  grid-area: actions;
+  align-self: center;
+  gap: 1.25rem;
+  margin: 0 0 0 1.5rem;
+}
+
+/* Buttons: raised at rest, sunk into the surface on press. */
 .root [data-part="button"] {
   border-radius: 999px;
   padding-inline: 1.5rem;
 }
 
-.root [data-part="button"][data-variant="primary"] {
-  color: #2b4a6f;
-  background: linear-gradient(145deg, #f0f3f9, #d8dde6);
-}
-
-.root [data-part="button"][data-variant]:hover {
-  box-shadow: -7px -7px 14px rgb(255 255 255 / 0.95), 7px 7px 14px rgb(163 177 198 / 0.8);
-}
-
 .root [data-part="button"][data-variant]:active {
   transform: none;
-  background: #e6e9ef;
-  box-shadow: var(--pressed);
+  box-shadow: var(--pressed-sm);
 }
 
-/*
- * A switch, drawn: the track is pressed into the surface (inset), the knob is raised from it and
- * carries the one accent. Raised and pressed side by side, so the still sample shows both states.
- */
-.root [data-part="hero"]::before,
-.root [data-part="hero"]::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
+.root [data-part="grid"] {
+  grid-area: more;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: max(1.5rem, calc(28 * var(--u)));
+  margin-top: max(1.75rem, calc(36 * var(--u)));
 }
 
-.root [data-part="hero"]::before {
-  top: 1.5rem;
-  right: 1.5rem;
-  width: 5.25rem;
-  height: 2.625rem;
-  border-radius: 999px;
-  box-shadow: var(--pressed);
+.root [data-part="helper"] {
+  color: var(--muted);
 }
 
-.root [data-part="hero"]::after {
-  top: calc(1.5rem + 0.35rem);
-  right: calc(1.5rem + 0.35rem);
-  width: 1.925rem;
-  height: 1.925rem;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, #4a6cf7 0 0.3rem, transparent 0.33rem),
-    linear-gradient(145deg, #f0f3f9, #d8dde6);
-  box-shadow: -3px -3px 6px rgb(255 255 255 / 0.95), 3px 3px 6px rgb(163 177 198 / 0.85);
-}
-
-/* Keep the title clear of the switch. */
-.root [data-part="title"] {
-  padding-right: 6.25rem;
-}
-
-/*
- * Type specimen: dark glyphs (about 6:1 on the surface) set in a pressed well, so the soft shadows
- * stay on the shape and the letters stay legible. A 1px light edge gives them a letterpress feel.
- */
+/* Dark glyphs in a pressed well: the soft shadows stay on the shape and the letters stay legible. */
 .root [data-part="glyphs"] {
   justify-self: start;
   padding: 0.5rem 1rem;
-  border-radius: var(--radius);
-  box-shadow: var(--pressed);
-  color: #3d4556;
-  text-shadow: 1px 1px 0 rgb(255 255 255 / 0.9);
+  border-radius: 14px;
+  box-shadow: var(--pressed-sm);
 }
 
-.root [data-part="label"] {
-  color: #2f3542;
+.root [data-part="input"] {
+  padding-inline: 1.125rem;
+  border-radius: 999px;
 }
 
-@container (max-width: 36rem) {
-  .root [data-part="hero"]::before,
-  .root [data-part="hero"]::after {
-    display: none;
+@container (max-width: 63.99rem) {
+  .root {
+    grid-template:
+      "player . eyebrow" auto
+      "player . title" auto
+      "player . lead" auto
+      "player . actions" auto
+      "player . room" 1fr
+      "more more more" auto
+      / minmax(16rem, calc(300 * var(--u))) 2rem minmax(0, 1fr);
+    padding: 1.75rem;
   }
 
-  .root [data-part="title"] {
-    padding-right: 0;
+  .root [data-part="actions"] {
+    justify-self: start;
+    margin: 1rem 0 0;
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .root {
+    grid-template:
+      "eyebrow" auto
+      "title" auto
+      "lead" auto
+      "actions" auto
+      "player" auto
+      "room" auto
+      "more" auto
+      / minmax(0, 1fr);
+    padding: 1.25rem;
   }
 }
 
 @media (forced-colors: active) {
-  .root [data-part="hero"]::before,
-  .root [data-part="hero"]::after {
-    display: none;
+  .root [data-part="button"],
+  .root [data-part="input"] {
+    border: 1px solid;
+  }
+}
+
+/* The narrowest phones: the whole placeholder still fits. */
+@container (max-width: 19rem) {
+  .root [data-part="input"] {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
   }
 }

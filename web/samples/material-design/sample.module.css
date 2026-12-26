@@ -1,4 +1,4 @@
-/* Material Design (2014): flat paper surfaces with elevation shadows, indigo app bar, pink floating action button, 8dp grid, Roboto, ripple feedback (data: traits, palette, tokens). */
+/* Material Design (2014): flat paper surfaces with elevation shadows, indigo app bar, pink floating action button, a mail client as in the photo, 8dp grid, Roboto, ripple feedback (data: traits, palette, tokens). */
 .root,
 .site {
   --bg: #fafafa;
@@ -39,121 +39,96 @@
   --dp6: 0 3px 5px -1px rgb(0 0 0 / 0.2), 0 6px 10px 0 rgb(0 0 0 / 0.14), 0 1px 18px 0 rgb(0 0 0 / 0.12);
   --dp8: 0 5px 5px -3px rgb(0 0 0 / 0.2), 0 8px 10px 1px rgb(0 0 0 / 0.14), 0 3px 14px 2px rgb(0 0 0 / 0.12);
   --dp12: 0 7px 8px -4px rgb(0 0 0 / 0.2), 0 12px 17px 2px rgb(0 0 0 / 0.14), 0 5px 22px 4px rgb(0 0 0 / 0.12);
+  --font-display: var(--font);
+  --btn2-fg: #c2185b;
+  --u: calc(100cqi / 960);
   /* 8dp baseline grid: 24dp outer margin, 16dp at phone width. */
-  --pad: 24px;
-  padding: var(--pad);
-  gap: 32px 24px;
+  --pad: max(1rem, calc(24 * var(--u)));
+  /* A mail client: app bar, drawer, conversation list, trip card. Decor.tsx draws all but the cards. */
+  grid-template:
+    "bar bar bar bar bar" auto
+    "drawer . list trip ." auto
+    "drawer . floor floor ." auto
+    "drawer . more more ." 1fr
+    / auto var(--pad) minmax(0, 1fr) calc(284 * var(--u)) var(--pad);
+  padding: 0 0 var(--pad);
+  gap: var(--pad) 0;
 }
 
-/*
- * Prominent top app bar: the hero sits on the primary colour, under a status bar strip in the dark
- * variant. Its first row (the eyebrow) is the bar itself: navigation icon, title, overflow icon.
- */
+/* The hero is the trip card: a coloured media area with the title at its foot, then text and flat actions. */
 .root [data-part="hero"] {
+  grid-area: trip;
+  align-content: start;
+  gap: 0;
   max-width: none;
-  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
-  padding: 24px var(--pad) 40px;
-  background: linear-gradient(#303f9f, #303f9f) 0 0 / 100% 24px no-repeat, #3f51b5;
+  margin-left: var(--pad);
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 2px;
+  box-shadow: var(--dp2);
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="title"] {
+  padding: 1rem;
+  background: #5262c0;
   color: #ffffff;
-  --btn2-fg: #ffffff;
-  box-shadow: var(--dp4);
-  position: relative;
-  gap: 8px;
-  view-timeline: --md-app-bar block;
 }
 
 .root [data-part="eyebrow"] {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-  min-height: 56px;
-  margin-bottom: 8px;
+  padding-bottom: 0;
   font-family: var(--font);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.0125em;
-  color: #ffffff;
-}
-
-/* Icons are drawn glyphs with an empty alternative text: decoration, not controls. */
-.root [data-part="eyebrow"]::before {
-  content: "\2630" / "";
-  font-size: 1.375rem;
-  line-height: 1;
-}
-
-.root [data-part="eyebrow"]::after {
-  content: "\22EE" / "";
-  margin-left: auto;
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.root [data-part="lead"] {
-  color: rgb(255 255 255 / 0.85);
+  font-size: 0.875rem;
 }
 
 .root [data-part="title"] {
-  font-weight: 400;
-  transform-origin: 0 100%;
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(88 * var(--u));
+  background: linear-gradient(#5262c0, #303f9f);
+  font-size: max(1.5rem, calc(24 * var(--u)));
+  line-height: 1.2;
 }
 
-/* Floating action button riding the app bar edge (6dp at rest). */
-.root [data-part="hero"]::after {
-  content: "+" / "";
-  position: absolute;
-  right: var(--pad);
-  bottom: -28px;
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: #d81b60;
-  color: #fff;
-  font: 400 2rem/1 Roboto, Arial, sans-serif;
-  box-shadow: var(--dp6);
+.root [data-part="lead"] {
+  padding: 1rem;
+  font-size: max(0.875rem, calc(14 * var(--u)));
 }
 
-/* Raised buttons: 2dp at rest, 4dp on hover, 8dp while pressed. Ink ripples come from Decor.tsx. */
+.root [data-part="actions"] {
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0.5rem 0.5rem;
+}
+
+.root [data-part="grid"] {
+  grid-area: more;
+  align-self: start;
+}
+
+/* Flat buttons in the accent, with a light state layer. Ink ripples come from Decor.tsx. */
 .root [data-part="button"] {
   position: relative;
   overflow: hidden;
-  min-height: 36px;
-  padding: 0 16px;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
   text-transform: uppercase;
   letter-spacing: 0.089em;
   font-weight: 500;
-  font-size: 0.875rem;
-  background: #d81b60;
-  border-color: #d81b60;
-}
-
-.root [data-part="button"][data-variant="secondary"] {
+  font-size: max(0.875rem, calc(14 * var(--u)));
   background: transparent;
-  color: #ffffff;
+  border-color: transparent;
+  color: #c2185b;
   box-shadow: none;
 }
 
-.root [data-part="button"][data-variant="primary"]:hover {
-  box-shadow: var(--dp4);
+.root [data-part="button"][data-variant]:hover {
+  background: rgb(194 24 91 / 0.06);
 }
 
 .root [data-part="button"][data-variant]:active {
   transform: none;
-}
-
-.root [data-part="button"][data-variant="primary"]:active {
-  box-shadow: var(--dp8);
-}
-
-/* Flat button: a light state layer on hover and press instead of a shadow. */
-.root [data-part="button"][data-variant="secondary"]:hover {
-  background: rgb(255 255 255 / 0.12);
-}
-
-.root [data-part="button"][data-variant="secondary"]:active {
-  background: rgb(255 255 255 / 0.24);
+  background: rgb(194 24 91 / 0.12);
 }
 
 /*
@@ -224,30 +199,25 @@
   color: #3f51b5;
 }
 
-/*
- * The large title collapses toward the app bar as the bar scrolls out of view (scroll-driven, where
- * supported). Static everywhere else and under reduced motion.
- */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .root [data-part="title"] {
-      animation: md-title-collapse linear both;
-      animation-timeline: --md-app-bar;
-      animation-range: exit 0% exit 60%;
-    }
-  }
-}
-
-@keyframes md-title-collapse {
-  to {
-    transform: translateY(-12px) scale(0.6);
-    opacity: 0.4;
-  }
-}
-
-@container (max-width: 36rem) {
+/* Narrow: one column, in reading order; the drawer opens under the bar. */
+@container (max-width: 47.99rem) {
   .root {
-    --pad: 16px;
-    gap: 32px 16px;
+    grid-template:
+      "bar bar bar" auto
+      "drawer drawer drawer" auto
+      ". list ." auto
+      ". floor ." auto
+      ". trip ." auto
+      ". more ." auto
+      / var(--pad) minmax(0, 1fr) var(--pad);
+    row-gap: 1rem;
+  }
+
+  .root [data-part="hero"] {
+    margin-left: 0;
+  }
+
+  .root [data-part="title"] {
+    min-height: 4rem;
   }
 }

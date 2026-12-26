@@ -1,24 +1,44 @@
+"use client";
+
+import { useState } from "react";
+import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
+import { page, type Tag } from "./words";
 import css from "./decor.module.css";
 
-/** The three card photos of the sample (CC0, see ATTRIBUTION.md), dealt as a hand of cards. */
-const DECK = ["/sample-img/flowers-sill.webp", "/sample-img/ceramics.webp", "/sample-img/salad.webp"] as const;
+const TAGS: Tag[] = ["quick", "vegetarian", "breakfast", "baking"];
 
-/**
- * Card-based layout sample: a fanned deck of the same card (media on top, two text lines, an action dot)
- * beside the hero, so the repeated container reads even in a still. On a fine pointer the hand spreads
- * wider on hover. Text lines are grey bars, not words.
- */
-export function CardDeckDecor() {
+/** Card-based layout: the recipe page's search, filter chips and three recipe cards. Search and chips really filter the cards. */
+export function RecipeBoardDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const t = wordsFor(page, locale);
+  const [tag, setTag] = useState<Tag | null>(null);
+  const [query, setQuery] = useState("");
+  const shown = t.recipes.filter((r) => (!tag || r.tags.includes(tag)) && r.name.toLowerCase().includes(query.trim().toLowerCase()));
+
   return (
-    <div className={css.deck} aria-hidden="true">
-      {DECK.map((src, index) => (
-        <div key={src} className={css.card} data-index={index}>
-          <div className={css.media} style={{ backgroundImage: `url("${src}")` }} />
-          <span className={css.line} />
-          <span className={`${css.line} ${css.short}`} />
-          <span className={css.dot} />
-        </div>
-      ))}
-    </div>
+    <>
+      <input className={css.search} type="search" placeholder={t.search} aria-label={t.search} value={query} onChange={(e) => setQuery(e.target.value)} />
+      <div className={css.chips}>
+        {[null, ...TAGS].map((name) => (
+          <button key={name ?? "all"} type="button" aria-pressed={tag === name} onClick={() => setTag(name)}>
+            {name ? t.tags[name] : t.all}
+          </button>
+        ))}
+      </div>
+      <div className={css.cards} aria-live="polite">
+        {shown.map((r) => (
+          <article key={r.photo} data-photo={r.photo}>
+            <i style={{ backgroundImage: `url("/sample-img/card-based-layout-${r.photo}.webp")` }} />
+            <small>{r.kind}</small>
+            <b>{r.name}</b>
+            <p>
+              <span>{r.time}</span>
+              <span>{r.serves}</span>
+            </p>
+          </article>
+        ))}
+        {shown.length ? null : <p className={css.none}>{t.none}</p>}
+      </div>
+    </>
   );
 }

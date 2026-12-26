@@ -1,84 +1,46 @@
+import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
+import { page } from "./words";
 import css from "./decor.module.css";
 
-const INK = "#1f1a3d";
+/** 45-degree stripes inside the 70px square, as line segments: no pattern id to clash when a page shows the sample twice. */
+const STRIPES = Array.from({ length: 8 }, (_, i) => {
+  const offset = 12 + i * 17;
+  const from = Math.min(offset, 70);
+  const to = Math.max(0, offset - 70);
+  return `M${860 + to} ${60 + from}L${860 + from} ${60 + to}`;
+}).join("");
 
-/** Chords of a circle at 45 degrees, `gap` apart: diagonal stripes that stay inside it without a clipPath (so no ids to clash when a page shows the sample twice). */
-function diagonalStripes(cx: number, cy: number, r: number, gap: number) {
-  const stripes: { x1: number; y1: number; x2: number; y2: number }[] = [];
-  const unit = Math.SQRT1_2;
-  for (let offset = -r + gap / 2; offset < r; offset += gap) {
-    const half = Math.sqrt(r * r - offset * offset);
-    // Normal (unit, unit), direction (unit, -unit).
-    const mx = cx + offset * unit;
-    const my = cy + offset * unit;
-    stripes.push({ x1: mx - half * unit, y1: my + half * unit, x2: mx + half * unit, y2: my - half * unit });
-  }
-  return stripes;
-}
+const GRID = [...Array.from({ length: 10 }, (_, i) => `M${616 + i * 16} 300v110`), ...Array.from({ length: 6 }, (_, i) => `M600 ${316 + i * 16}h170`)].join("");
 
-const STRIPES = diagonalStripes(205, 162, 26, 8);
-
-/** Terrazzo chips inside the blob, as [points, fill]. */
-const CHIPS: [string, string][] = [
-  ["70,130 80,124 82,136", "#ff71ce"],
-  ["100,115 110,118 104,127", "#86ccca"],
-  ["120,135 131,140 122,147", "#6a7bb4"],
-  ["78,160 88,156 90,168 80,170", "#ffce5c"],
-  ["105,170 115,165 117,177", "#ff71ce"],
-  ["95,145 99,140 103,148", INK],
-  ["125,165 132,160 133,170", INK],
-  ["64,150 70,146 72,154", "#86ccca"],
-  ["110,150 116,148 113,156", "#ffce5c"],
-  ["88,183 95,179 97,187", "#6a7bb4"],
-];
-
-/**
- * Memphis sample: a collaged cluster of overlapping primitives (half-moon, triangle, terrazzo blob, striped
- * circle, squiggle, zigzag) top right behind the hero panel, and a second small cluster peeking out from behind
- * the card at the bottom left. Static.
- */
-export function MemphisDecor() {
+/** Memphis decor: the shop's sign and menu, a loose pile of primitives and a crooked label. Static scenery. */
+export function MemphisDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const t = wordsFor(page, locale);
   return (
     <>
-      <svg className={`${css.shapes} ${css.cluster}`} viewBox="0 0 260 220" aria-hidden="true" focusable="false">
-        <path d="M178 104 a 27 27 0 0 1 54 0 Z" fill="#86ccca" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-        <polygon points="150,8 250,150 92,128" fill="#ffce5c" stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-        <path
-          d="M50 120 C 55 85, 120 80, 140 110 C 160 140, 140 195, 95 195 C 55 195, 45 155, 50 120 Z"
-          fill="#ffffff"
-          stroke={INK}
-          strokeWidth="3"
-        />
-        {CHIPS.map(([points, fill]) => (
-          <polygon key={points} points={points} fill={fill} />
-        ))}
-        <circle cx="205" cy="162" r="26" fill="#fffaf2" />
-        {STRIPES.map(({ x1, y1, x2, y2 }) => (
-          <line key={`${x1}-${y1}`} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#ff71ce" strokeWidth="4" />
-        ))}
-        <circle cx="205" cy="162" r="26" fill="none" stroke={INK} strokeWidth="3" />
-        <path d="M24 62 q 14 -22 28 0 t 28 0 t 28 0 t 28 0 t 28 0" fill="none" stroke="#ff71ce" strokeWidth="7" strokeLinecap="round" />
-        <polyline
-          points="176,32 188,18 200,32 212,18 224,32 236,18 248,32"
-          fill="none"
-          stroke={INK}
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <svg className={`${css.shapes} ${css.corner}`} viewBox="0 0 160 120" aria-hidden="true" focusable="false">
-        <circle cx="60" cy="70" r="46" fill="#6a7bb4" stroke={INK} strokeWidth="3" />
-        <polyline
-          points="12,30 28,14 44,30 60,14 76,30 92,14 108,30 124,14 140,30"
-          fill="none"
-          stroke="#ff71ce"
-          strokeWidth="6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path d="M96 110 q 10 -16 20 0 t 20 0 t 20 0" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-      </svg>
+      <div className={css.bar} aria-hidden="true">
+        <b>MILANO 81</b>
+        <span>{t.nav}</span>
+      </div>
+      <div className={css.pile} aria-hidden="true">
+        <svg viewBox="0 0 960 600" stroke="#000" strokeWidth="4" fill="none" focusable="false">
+          <circle cx="760" cy="200" r="120" fill="#5cb6eb" />
+          <path d="M700 200a60 60 0 0 1 120 0z" fill="#d92e1c" />
+          <g transform="rotate(-8 685 355)">
+            <path d={GRID} strokeWidth="1.5" />
+            <path d="M600 300h170v110h-170z" />
+          </g>
+          <path className={css.cone} d="M840 330l90 150h-180z" fill="#fed001" />
+          <path d="M860 60h70v70h-70z" fill="#fff" />
+          <path d={STRIPES} strokeWidth="7" />
+          <path d="M860 60h70v70h-70z" />
+          <path d="M70 520q22-30 44 0t44 0 44 0 44 0 44 0" stroke="#214287" strokeWidth="10" strokeLinecap="round" />
+          <path d="M560 90l20 24 20-24 20 24 20-24 20 24" strokeWidth="7" strokeLinejoin="round" />
+          <circle className={css.ball} cx="590" cy="520" r="26" fill="#ff71ce" />
+          <path d="M420 470h90v90h-90z" fill="#03c147" transform="rotate(14 465 515)" />
+        </svg>
+        <span className={css.tag}>{t.tag}</span>
+      </div>
     </>
   );
 }

@@ -1,14 +1,14 @@
 /*
- * Early web / GeoCities: a tiled pixel-star background, centred content, a marquee, an under-construction
- * banner, rainbow horizontal rules, a table of bevelled cells, a hit counter and a webring (decor in
- * ./Decor.tsx). Default serif, Comic Sans display, web-safe colours. The marquee and blink stop under
- * reduced motion (WCAG 2.2.2, 2.3.1) (data: traits, palette, tokens, css_hints).
- * The star tile is an inline SVG drawn for StyleDex.
+ * Early web / GeoCities: Dana's homepage, April 1999. A tiled star field, a Comic Sans welcome in yellow with a red
+ * shadow, a rainbow rule, and one centred table of three columns with ridged navy boxes; the greeting, construction
+ * sign, links, counter and badges are in ./Decor.tsx. The slide and the blink stop under reduced motion
+ * (WCAG 2.2.2, 2.3.1) (data: traits, palette, tokens, css_hints).
  */
 .root,
 .site {
-  --bg: #000000;
-  --bg-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='8' width='1' height='5'/%3E%3Crect x='10' y='10' width='5' height='1'/%3E%3Crect x='52' y='55' width='1' height='3'/%3E%3Crect x='51' y='56' width='3' height='1'/%3E%3Crect x='54' y='12' width='1' height='1'/%3E%3Crect x='6' y='46' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23ff0'%3E%3Crect x='44' y='37' width='1' height='7'/%3E%3Crect x='41' y='40' width='7' height='1'/%3E%3Crect x='36' y='6' width='1' height='1'/%3E%3C/g%3E%3Crect x='30' y='24' width='1' height='1' fill='%230ff'/%3E%3Crect x='24' y='56' width='1' height='1' fill='%23f0f'/%3E%3C/svg%3E");
+  --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Crect width='90' height='90' fill='%23000010'/%3E%3Ccircle cx='12' cy='18' r='1.2' fill='%23fff'/%3E%3Ccircle cx='60' cy='9' r='0.8' fill='%23ff0'/%3E%3Ccircle cx='40' cy='52' r='1.5' fill='%23fff'/%3E%3Ccircle cx='80' cy='70' r='1' fill='%23aaf'/%3E%3Ccircle cx='22' cy='78' r='0.7' fill='%23fff'/%3E%3C/svg%3E");
+  --bg: #000010;
+  --bg-image: var(--stars);
   --fg: #00ff00;
   --muted: #ffff00;
   --surface: #000080;
@@ -19,7 +19,7 @@
   --border-w: 3px;
   --radius: 0px;
   --font: "Times New Roman", Times, serif;
-  --font-display: "Comic Sans MS", "Times New Roman", serif;
+  --font-display: "Comic Sans MS", "Comic Sans", cursive;
   --display-weight: 700;
   --display-tracking: 0;
   --btn-shadow: inset -2px -2px 0 #808080, inset 2px 2px 0 #ffffff;
@@ -33,88 +33,163 @@
   color-scheme: dark;
 }
 
-/* Whole site: the starfield frames the page, because stars behind small text look like broken letters. */
+/* Whole site: the star field frames the page, because stars behind small text look like broken letters. */
 .site {
-  --bg-image: var(--page-column), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='8' width='1' height='5'/%3E%3Crect x='10' y='10' width='5' height='1'/%3E%3Crect x='52' y='55' width='1' height='3'/%3E%3Crect x='51' y='56' width='3' height='1'/%3E%3Crect x='54' y='12' width='1' height='1'/%3E%3Crect x='6' y='46' width='1' height='1'/%3E%3C/g%3E%3Cg fill='%23ff0'%3E%3Crect x='44' y='37' width='1' height='7'/%3E%3Crect x='41' y='40' width='7' height='1'/%3E%3Crect x='36' y='6' width='1' height='1'/%3E%3C/g%3E%3Crect x='30' y='24' width='1' height='1' fill='%230ff'/%3E%3Crect x='24' y='56' width='1' height='1' fill='%23f0f'/%3E%3C/svg%3E");
+  --bg-image: var(--page-column), var(--stars);
 }
 
 .root {
-  --rainbow: linear-gradient(90deg, #ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+  --u: calc(100cqi / 960);
+  --rainbow: linear-gradient(90deg, #ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 1rem;
   text-align: center;
-  justify-items: center;
 }
 
+/* Every part is a cell of the page's own table. */
 .root [data-part="hero"],
-.root [data-part="actions"] {
-  justify-items: center;
-  justify-content: center;
-  margin-inline: auto;
-}
-
-/* The hero closes with a rainbow <hr>. */
-.root [data-part="hero"] {
-  padding-bottom: 1rem;
-  border-bottom: 4px solid;
-  border-image: var(--rainbow) 1;
+.root [data-part="grid"] {
+  display: contents;
 }
 
 .root [data-part="title"] {
   color: #ffff00;
-  text-shadow: 2px 2px 0 #ff00ff;
+  font-size: clamp(1.875rem, 9.5cqi, 3.5rem);
+  line-height: 1.2;
+  text-shadow: 0.06em 0.06em 0 #ff0000;
 }
 
-.root [data-part="eyebrow"] {
-  font-family: var(--font);
-  font-size: 0.9375rem;
-  color: #00ffff;
+/* The rainbow <hr>. */
+.root::before {
+  content: "";
+  order: 3;
+  height: 5px;
+  margin: 0.25rem 6%;
+  background: var(--rainbow);
 }
 
 .root [data-part="lead"] {
+  order: 4;
+  justify-self: center;
+  max-width: 28rem;
+  padding-inline: 0.5rem;
+  background: #000010;
   color: #00ff00;
+  font-size: max(1.125rem, calc(20 * var(--u)));
 }
 
-/* Underlined default-looking link for the secondary button (light blue for contrast on black). */
+.root [data-part="actions"] {
+  order: 6;
+  justify-content: center;
+  margin: 0;
+}
+
+.root [data-part="button"] {
+  font-size: 1.0625rem;
+}
+
+/* A plain link, in the light blue that can be read on black. */
 .root [data-part="button"][data-variant="secondary"] {
-  text-decoration: underline;
+  padding-inline: 0.5rem;
+  background: #000010;
   font-weight: 400;
+  text-decoration: underline;
 }
 
-/* The three panels form one <table border="3" cellspacing="4">: outset frame, inset cells. */
-.root [data-part="grid"] {
-  order: 2;
-  width: 100%;
-  gap: 4px;
-  padding: 4px;
-  border: 3px outset #c0c0c0;
+.root [data-part="card"] {
+  order: 7;
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
 .root [data-part="field"] {
-  border: 2px inset #c0c0c0;
+  order: 7;
+}
+
+.root [data-part="specimen"] {
+  order: 9;
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  align-self: start;
+  padding: 0.75rem;
+  border: 4px ridge #c0c0c0;
   text-align: left;
 }
 
 .root [data-part="card-title"] {
-  color: #00ffff;
-  text-decoration: underline;
+  font: 700 1.0625rem/1.25 var(--font);
 }
 
-.root [data-part="specimen"] [data-part="glyphs"] {
+.root [data-part="card-body"] {
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  white-space: pre-line;
+}
+
+.root [data-part="glyphs"] {
   color: #ffff00;
+  text-shadow: 2px 2px 0 #ff0000;
 }
 
 .root [data-part="field"] {
+  --surface-muted: #000000;
   background: #c0c0c0;
-  color: #000;
-  --surface-muted: #000;
+  color: #000000;
 }
 
-/* A full-width rainbow rule under the table. */
-.root::after {
-  content: "";
-  order: 3;
-  justify-self: stretch;
-  height: 4px;
-  background: var(--rainbow);
+.root [data-part="input"] {
+  border: 2px inset #c0c0c0;
+}
+
+.root [data-part="eyebrow"] {
+  order: 11;
+  justify-self: center;
+  padding-inline: 0.5rem;
+  background: #000010;
+  color: #00ffff;
+  font: 0.9375rem/1.4 var(--font);
+}
+
+/* 800x600 and up: the three-column table. */
+@container (min-width: 46rem) {
+  .root {
+    grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr);
+    gap: 0.75rem 1.25rem;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+
+  .root::before {
+    grid-area: 4 / 1 / auto / -1;
+    margin-bottom: 0.75rem;
+  }
+
+  .root [data-part="title"] {
+    grid-area: 1 / 1 / auto / -1;
+    font-size: calc(53 * var(--u));
+  }
+
+  .root [data-part="lead"] {
+    grid-area: 5 / 2;
+  }
+
+  .root [data-part="actions"] {
+    grid-area: 7 / 2;
+    align-self: center;
+  }
+
+  .root [data-part="card"] {
+    grid-area: 5 / 3 / span 2 / auto;
+  }
+
+  .root [data-part="specimen"] {
+    grid-area: 7 / 1 / span 2 / auto;
+  }
+
+  .root [data-part="field"] {
+    grid-area: 7 / 3 / span 2 / auto;
+  }
+
+  .root [data-part="eyebrow"] {
+    grid-area: 9 / 1 / auto / -1;
+  }
 }

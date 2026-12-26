@@ -52,13 +52,15 @@ type MarqueeProps = {
   seconds?: number;
   /** Copies of the text per run; enough that one run is wider than the row. */
   repeat?: number;
+  /** What closes each copy of the text. */
+  separator?: string;
   outline?: boolean;
   className?: string;
 };
 
 /** A row of repeated text sliding sideways forever (still under reduced motion). Decorative: aria-hidden. */
-export function Marquee({ text, direction, seconds = 24, repeat = 4, outline = false, className }: MarqueeProps) {
-  const run = Array.from({ length: repeat }, () => `${text} ·`).join(" ");
+export function Marquee({ text, direction, seconds = 24, repeat = 4, separator = " ·", outline = false, className }: MarqueeProps) {
+  const run = Array.from({ length: repeat }, () => `${text}${separator}`).join(" ");
   const classes = [css.marquee, outline && css.outline, className].filter(Boolean).join(" ");
   return (
     <div className={classes} data-dir={direction} style={{ "--speed": `${seconds}s` } as CSSProperties} aria-hidden="true">

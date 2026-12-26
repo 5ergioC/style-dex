@@ -1,51 +1,87 @@
-/* A wall of pins top right, beside the hero (doubled class beats `.root > *`). Hidden on narrow samples, where
-   the hero needs the full width. */
-.wall.wall {
-  position: absolute;
-  z-index: 0;
-  top: clamp(1rem, 4cqi, 2.5rem);
-  right: clamp(1rem, 4cqi, 2.5rem);
-  display: none;
-  gap: 8px;
-  width: clamp(11rem, 32cqi, 17rem);
-  height: clamp(10rem, 24cqi, 13rem);
-  overflow: hidden;
-  pointer-events: none;
-  /* The feed keeps going below the fold. */
-  mask-image: linear-gradient(#000 62%, transparent);
+/* Masonry decor: Moodbin's top bar and its photo pins. Decor.tsx places the pins; see sample.module.css. */
+.wall {
+  display: contents;
 }
 
-@container (min-width: 44rem) {
-  .wall.wall {
-    display: flex;
-  }
+/* Spans the CSS columns that hold the wall before the script runs. */
+.header {
+  column-span: all;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 clamp(0.75rem, 1.9cqi, 1.4rem);
+  padding-bottom: clamp(1rem, 2.1cqi, 1.5rem);
 }
 
-.column {
-  display: grid;
-  align-content: start;
-  gap: 8px;
+.header b {
+  font-size: clamp(1.125rem, 2.1cqi, 1.5rem);
+}
+
+.search {
+  appearance: none;
   flex: 1;
   min-width: 0;
+  height: clamp(2.75rem, 4.6cqi, 3.4rem);
+  padding: 0 clamp(0.9rem, 1.9cqi, 1.5rem);
+  border: 0;
+  border-radius: 999px;
+  background: #efefef;
+  color: #111111;
+  font: inherit;
+  font-size: clamp(1rem, 1.55cqi, 1.125rem);
 }
 
-/* Staggered starts: no shared row line. */
-.column:nth-child(2) {
-  margin-top: -18%;
+.search::placeholder {
+  color: #636363;
+  opacity: 1;
 }
 
-.column:nth-child(3) {
-  margin-top: 12%;
+.search:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.face {
+  width: clamp(2.25rem, 3.75cqi, 2.75rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e2c29a;
+}
+
+.none {
+  flex-basis: 100%;
+  margin: 0;
+  color: #555555;
+}
+
+.none:not(:empty) {
+  padding-top: 0.75rem;
 }
 
 .pin {
-  display: block;
-  border-radius: 6px;
-  background: center / cover no-repeat;
+  break-inside: avoid;
+  margin: 0;
 }
 
-@media (forced-colors: active) {
-  .wall.wall {
-    display: none;
-  }
+.pin i {
+  display: block;
+  border-radius: 16px;
+  background: #efefef center / cover no-repeat;
+  transition: filter 200ms;
+}
+
+.pin:hover i {
+  filter: brightness(0.86);
+}
+
+.pin figcaption {
+  padding: 0.45em 0.3em 0;
+  font-size: clamp(0.8125rem, 1.35cqi, 0.9375rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.pin[data-gone] {
+  visibility: hidden;
+  opacity: 0;
 }

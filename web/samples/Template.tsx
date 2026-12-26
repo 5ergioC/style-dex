@@ -19,7 +19,6 @@ export type SampleCopy = {
   magnetHint: string;
   scrollHint: string;
   parallaxHint: string;
-  panHint: string;
   reduced: string;
   swap: string;
   scrollyLabel: string;
@@ -34,24 +33,14 @@ export type SampleCopy = {
   canvasZoomReset: string;
   canvasFit: string;
   /** Geocities and Windows 95 samples: decor labels. */
-  geoConstruction: string;
-  geoVisitors: string;
-  geoWebring: string;
   winStart: string;
   winComputer: string;
   winTrash: string;
   /** Classic Mac sample: menu bar and desktop icon labels. */
-  macFile: string;
-  macEdit: string;
-  macView: string;
-  macSpecial: string;
-  macDisk: string;
   macTrash: string;
   /** Material You sample: name of the seed colour picker. */
   seedColor: string;
   /** Pop art and hand-drawn samples: decor words. */
-  popArtPow: string;
-  handDrawnNote: string;
 };
 
 type Props = {
@@ -76,7 +65,7 @@ export function SampleTemplate({ slug, name, copy: sharedCopy, locale, sharedWor
   const inputId = `${idPrefix}-${slug}-email`;
   const helperId = `${inputId}-help`;
   return (
-    <div className={[base.frame, className].filter(Boolean).join(" ")} data-sample={slug}>
+    <div className={[base.frame, className].filter(Boolean).join(" ")} data-sample={slug} data-words={sharedWords ? "shared" : undefined}>
       <div className={rootClass}>
         {Decor ? <Decor copy={copy} locale={locale} /> : null}
         <section data-part="hero" aria-label={name}>

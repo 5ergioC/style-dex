@@ -1,0 +1,138 @@
+/* Smooth scroll decor: the portfolio around the template. Its parts join the sample's own grid. */
+.page {
+  display: contents;
+}
+
+.defs {
+  position: absolute;
+}
+
+.nav,
+.nav span:last-child {
+  display: flex;
+  justify-content: space-between;
+  gap: 2.5cqi;
+}
+
+.nav {
+  z-index: 2;
+  grid-area: nav;
+  font-size: clamp(0.8125rem, 1.45cqi, 1.0625rem);
+}
+
+.nav i {
+  color: #a8a49c;
+  font-style: normal;
+}
+
+/* Everything on the first screen leans on one plane: --x is each part's distance from the page's left edge, so
+   their skews line up. -3.5deg is the photo's pose; --lean (Decor.tsx) adds the speed of the scroll. */
+.trail,
+.a,
+.b,
+.label,
+.c {
+  transform: skewY(calc((var(--rest, -3.5) + var(--lean, 0)) * 1deg));
+  transform-origin: calc(-1 * var(--x, 0cqi)) 50%;
+}
+
+/* The blurred copy of the title, a step behind it. It trails further the faster the page moves. */
+.trail {
+  z-index: 0;
+  grid-area: title;
+  margin: 0;
+  padding-block: 2.6cqi 2.4cqi;
+  opacity: calc(0.25 + var(--speed, 0) * 0.04);
+  font: italic 700 var(--title) / 0.88 var(--font);
+  letter-spacing: -0.055em;
+  translate: 0 calc(0.07em + var(--lean, 0) * -0.035em);
+}
+
+.trail::first-line {
+  font-style: normal;
+}
+
+.a,
+.c {
+  margin: 0;
+}
+
+.a figcaption,
+.c figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.6em;
+}
+
+.a figcaption,
+.c figcaption,
+.label {
+  color: #a8a49c;
+  font-size: clamp(0.8125rem, 1.35cqi, 1rem);
+}
+
+.photo {
+  display: block;
+  background: #1d1d1c center / cover no-repeat;
+}
+
+.photo[data-photo="skylight"] {
+  aspect-ratio: 300 / 210;
+  background-image: url("/sample-img/smooth-scroll-skylight.webp");
+}
+
+.photo[data-photo="site"] {
+  aspect-ratio: 21 / 9;
+  background-image: url("/sample-img/smooth-scroll-site.webp");
+}
+
+.a {
+  --x: 58.4cqi;
+  grid-area: a;
+  width: 31.25cqi;
+  margin-top: 6cqi;
+}
+
+.b {
+  --x: 30.2cqi;
+  grid-area: b;
+  align-self: start;
+  aspect-ratio: 340 / 230;
+  background: url("/sample-img/smooth-scroll-brick.webp") center / cover;
+}
+
+.label {
+  --x: 65.6cqi;
+  grid-area: label;
+  margin: 1.6cqi 0 0 2cqi;
+  line-height: 1.5;
+}
+
+.c {
+  --rest: 0;
+  grid-area: c;
+}
+
+.hint {
+  grid-area: hint;
+  margin: 0;
+  color: #a8a49c;
+  font-size: 0.8125rem;
+}
+
+@container (max-width: 44rem) {
+  .a,
+  .b,
+  .label {
+    --x: 0cqi;
+  }
+  .a {
+    width: 82%;
+    margin-top: 0;
+    justify-self: end;
+  }
+  .label {
+    margin: 0;
+  }
+}

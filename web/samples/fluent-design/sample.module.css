@@ -1,4 +1,4 @@
-/* Fluent Design: Acrylic translucent blurred material over a wallpaper, soft layered shadows, 4-8px radii, Segoe UI Variable, neutral greys with one accent (data: traits, palette, tokens). */
+/* Fluent Design: a settings window (Mica) and quick settings (Acrylic) over a wallpaper, soft layered shadows, 4-8px radii, Segoe UI Variable, neutral greys with one accent (data: traits, palette, tokens). */
 .root,
 .site {
   --bg: #dfe7f2;
@@ -36,100 +36,182 @@
   --bg-image: linear-gradient(rgb(255 255 255 / 0.5) 0 100%), radial-gradient(60% 80% at 10% 10%, #6aa6e8, transparent 70%), radial-gradient(60% 80% at 95% 95%, #7d5cc9, transparent 70%);
 }
 
-.root [data-part="hero"],
+/* The desktop of the photo. Decor.tsx draws the wallpaper, the window, its switches and the quick settings. */
+.root {
+  --u: calc(100cqi / 960);
+  --titlebar: max(2.5rem, calc(44 * var(--u)));
+  --mica: rgb(243 243 243 / 0.9);
+  --pane: rgb(255 255 255 / 0.62);
+  --row: #ffffff;
+  --acrylic: rgb(249 249 249 / 0.72);
+  --tile: rgb(255 255 255 / 0.7);
+  --glint: rgb(255 255 255 / 0.4);
+  --line: rgb(0 0 0 / 0.06);
+  --hover: rgb(0 0 0 / 0.05);
+  --track: #757575;
+  grid-template-columns:
+    calc(40 * var(--u)) [window-start] calc(228 * var(--u)) [pane-start lead-start] minmax(0, 1fr) [lead-end act-start] auto [act-end pane-end] calc(28 * var(--u))
+    [window-end] calc(10 * var(--u)) [flyout-start] calc(320 * var(--u)) [flyout-end] calc(30 * var(--u));
+  grid-template-rows:
+    calc(44 * var(--u)) [bar-start] var(--titlebar) [head-start] auto [head-end first-start] auto [first-end second-start] auto [second-end third-start] auto
+    [third-end] calc(96 * var(--u)) [window-end] calc(46 * var(--u)) [flyout-end more-start] auto [more-end];
+  gap: 0;
+  padding: 0 0 calc(40 * var(--u));
+  background: #5c6468;
+}
+
+.root[data-dark] {
+  --fg: #ffffff;
+  --muted: #d0d0d0;
+  --surface-fg: #ffffff;
+  --mica: rgb(32 32 32 / 0.92);
+  --pane: rgb(255 255 255 / 0.04);
+  --row: #323232;
+  --acrylic: rgb(38 38 38 / 0.8);
+  --tile: rgb(255 255 255 / 0.1);
+  --glint: rgb(255 255 255 / 0.12);
+  --line: rgb(255 255 255 / 0.1);
+  --hover: rgb(255 255 255 / 0.08);
+  --track: #9a9a9a;
+  --btn2-bg: rgb(255 255 255 / 0.1);
+  --btn2-fg: #ffffff;
+  --btn2-border: rgb(255 255 255 / 0.16);
+  --field-bg: #1f1f1f;
+  --field-border: rgb(255 255 255 / 0.2);
+  color-scheme: dark;
+}
+
+/* "Transparency effects" off, or the visitor's own setting: every material turns solid. */
+.root[data-solid] {
+  --mica: #f3f3f3;
+  --acrylic: #f3f3f3;
+}
+
+.root[data-solid][data-dark] {
+  --mica: #202020;
+  --acrylic: #262626;
+}
+
+/* The hero's texts are settings of the window: the page title, and the accent row with its two buttons. */
+.root [data-part="hero"] {
+  display: contents;
+}
+
+.root [data-part="hero"] > * {
+  position: relative;
+  z-index: 2;
+}
+
+.root [data-part="eyebrow"],
+.root [data-part="title"] {
+  grid-row: head;
+  grid-column: pane;
+}
+
+.root [data-part="eyebrow"] {
+  align-self: start;
+  margin-top: calc(14 * var(--u));
+  font: 400 0.8125rem / 1.3 var(--font);
+}
+
+.root [data-part="title"] {
+  margin-top: calc(14 * var(--u) + 1.25rem);
+  font-size: clamp(1.5rem, 2.9cqi, 2.1875rem);
+  line-height: 1.2;
+}
+
+.root [data-part="lead"],
+.root [data-part="actions"] {
+  grid-row: second;
+  align-self: center;
+  margin-top: calc(14 * var(--u));
+}
+
+.root [data-part="lead"] {
+  grid-column: lead;
+  padding: 0.625rem 0.5rem 0.625rem max(1rem, calc(18 * var(--u)));
+  color: var(--fg);
+  font-size: max(0.875rem, calc(13 * var(--u)));
+  line-height: 1.35;
+}
+
+.root [data-part="actions"] {
+  grid-column: act;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  padding-right: max(1rem, calc(18 * var(--u)));
+}
+
+.root [data-part="button"] {
+  min-height: 2.375rem;
+  padding: 0.25rem 0.875rem;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+/* Notifications on the desktop, in the same Acrylic as the quick settings. */
+.root [data-part="grid"] {
+  grid-row: more;
+  grid-column: window-start / flyout-end;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  margin-top: calc(24 * var(--u));
+}
+
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  background-image: var(--noise);
-  backdrop-filter: blur(30px) saturate(125%);
-  -webkit-backdrop-filter: blur(30px) saturate(125%);
-}
-
-.root [data-part="hero"] {
-  justify-self: start;
-  padding: 1.25rem 1.5rem;
-  border-radius: 8px;
-  background-color: rgb(252 252 252 / 0.72);
-  border: 1px solid rgb(255 255 255 / 0.7);
-  box-shadow: 0 8px 16px rgb(0 0 0 / 0.14), 0 0 2px rgb(0 0 0 / 0.12);
+  position: relative;
+  background: var(--noise), var(--acrylic);
+  border-color: var(--glint);
+  backdrop-filter: blur(30px) saturate(1.6);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.26);
 }
 
 .root [data-part="input"] {
-  border-bottom: 2px solid #616161;
+  border-bottom: 2px solid var(--muted);
 }
 
 .root [data-part="input"]:focus-visible {
   outline: none;
-  border-bottom-color: #0f6cbd;
+  border-bottom-color: var(--accent);
 }
 
 /*
- * Wallpaper bloom: a soft, folded ribbon of the palette's blues and violet behind the panels, so the
- * Acrylic has shapes to blur (static; painted once).
+ * Reveal highlight. Decor.tsx sets --rx/--ry on each lit surface: the light's position in px from its own
+ * top-left corner. ::before paints the border ring lit around that point (a 1.5px ring cut out with a mask);
+ * ::after is the soft glow under the pointer.
  */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: 28%;
-  right: -18%;
-  top: 22%;
-  bottom: -30%;
-  border-radius: 55% 45% 0 0 / 70% 60% 0 0;
-  background:
-    radial-gradient(60% 50% at 40% 30%, rgb(255 255 255 / 0.55), transparent 70%),
-    conic-gradient(from 200deg at 45% 95%, #0f6cbd, #6aa6e8, #c4dcf7, #7d5cc9, #4f3aa8, #0f6cbd);
-  filter: blur(18px);
-  opacity: 0.85;
-  transform: rotate(-14deg);
-  pointer-events: none;
-}
-
-/*
- * Reveal highlight. Decor.tsx sets --rx/--ry on each panel and button: the light's position in px
- * from that element's own top-left corner. ::before paints the border ring lit around that point
- * (a 1.5px ring cut out with a mask); ::after is the soft glow on the surface under the pointer.
- * Defaults put a parked light at the top left before the script runs.
- */
-.root [data-part="hero"],
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"],
-.root [data-part="button"] {
-  --rx: 30%;
-  --ry: -6px;
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"], [data-part="button"], [data-lit]) {
   --reveal-edge: rgb(0 0 0 / 0.42);
-  --reveal-glow: rgb(255 255 255 / 0.85);
-  --reveal-size: 7rem;
-  --reveal-on: 0.75;
+  --reveal-glow: rgb(255 255 255 / 0.6);
+  --reveal-size: 6rem;
   position: relative;
 }
 
-.root[data-reveal="on"] {
-  --reveal-on: 1;
+.root[data-dark] :is([data-part], [data-lit]) {
+  --reveal-edge: rgb(255 255 255 / 0.6);
+  --reveal-glow: rgb(255 255 255 / 0.1);
 }
 
 .root [data-part="button"][data-variant="primary"] {
   --reveal-edge: rgb(255 255 255 / 0.9);
   --reveal-glow: rgb(255 255 255 / 0.22);
-  --reveal-size: 4.5rem;
 }
 
-.root [data-part="button"][data-variant="secondary"] {
-  --reveal-size: 4.5rem;
-}
-
-.root [data-part="hero"]::before,
-.root [data-part="card"]::before,
-.root [data-part="specimen"]::before,
-.root [data-part="field"]::before,
-.root [data-part="button"]::before {
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"], [data-part="button"], [data-lit])::before,
+.root :is([data-part="button"], [data-lit])::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: 2;
-  padding: 1.5px;
+  inset: 0;
   border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease);
+}
+
+.root :is([data-part], [data-lit])::before {
+  padding: 1.5px;
   background: radial-gradient(circle var(--reveal-size) at var(--rx) var(--ry), var(--reveal-edge), transparent 100%);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -138,35 +220,20 @@
   mask:
     linear-gradient(#000 0 0) content-box exclude,
     linear-gradient(#000 0 0);
-  opacity: var(--reveal-on);
-  pointer-events: none;
 }
 
-/* Hover glow: only while the pointer is over the sample, and only on the surface it is over. */
-.root [data-part="card"]::after,
-.root [data-part="specimen"]::after,
-.root [data-part="field"]::after,
-.root [data-part="button"]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
+.root :is([data-part="button"], [data-lit])::after {
   z-index: -1;
-  border-radius: inherit;
   background: radial-gradient(circle calc(var(--reveal-size) * 0.8) at var(--rx) var(--ry), var(--reveal-glow), transparent 100%);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--dur) var(--ease);
 }
 
-.root[data-reveal="on"] [data-part="card"]:hover::after,
-.root[data-reveal="on"] [data-part="specimen"]:hover::after,
-.root[data-reveal="on"] [data-part="field"]:hover::after,
-.root[data-reveal="on"] [data-part="button"]:hover::after {
+.root[data-reveal] :is([data-part], [data-lit])::before,
+.root[data-reveal] :is([data-part="button"], [data-lit]):hover::after {
   opacity: 1;
 }
 
-/* The glow sits under the text: panels are stacking contexts already (backdrop-filter), buttons become one. */
-.root [data-part="button"] {
+/* The glow sits under the text, so these become stacking contexts. */
+.root :is([data-part="button"], [data-lit]) {
   isolation: isolate;
 }
 
@@ -201,10 +268,56 @@
   }
 }
 
+/* Medium: the window takes the width; quick settings open under it, then the notifications. */
+@container (max-width: 63.99rem) {
+  .root {
+    grid-template-columns:
+      1rem [window-start] 12rem [pane-start lead-start] minmax(0, 1fr) [lead-end act-start] auto [act-end pane-end] 1rem
+      [window-end] 1rem;
+    grid-template-rows:
+      1.5rem [bar-start] var(--titlebar) [head-start] auto [head-end first-start] auto [first-end second-start] auto [second-end third-start] auto
+      [third-end] 1.5rem [window-end flyout-start] auto [flyout-end more-start] auto [more-end];
+    padding-bottom: 1.5rem;
+  }
+
+  .root [data-part="grid"] {
+    grid-column: window-start / window-end;
+    margin-top: 1rem;
+  }
+}
+
+@container (max-width: 35.99rem) {
+  .root {
+    grid-template-columns:
+      0.75rem [window-start] 0.875rem [pane-start lead-start] minmax(0, 1fr) [lead-end act-start] auto [act-end pane-end] 0.875rem
+      [window-end] 0.75rem;
+  }
+
+  .root [data-part="lead"] {
+    padding-left: 0.875rem;
+  }
+
+  .root [data-part="actions"] {
+    padding-right: 0.875rem;
+  }
+}
+
+@container (max-width: 20rem) {
+  .root [data-part="actions"] {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .root {
+    --mica: #f3f3f3;
+    --acrylic: #f3f3f3;
+  }
+}
+
 @media (forced-colors: active) {
-  .root::before,
-  .root [data-part]::before,
-  .root [data-part]::after {
+  .root :is([data-part], [data-lit])::before,
+  .root :is([data-part], [data-lit])::after {
     display: none;
   }
 }

@@ -1,8 +1,7 @@
 /*
- * Classic Mac OS: striped title bars with a close box (and a zoom box on the front window) and a centred
- * title chip, 1px black outlines, hard drop shadows, Chicago-like type, dithered grey desktop with icons,
- * a menu bar with an apple and the Finder menus (./Decor.tsx), a modal dialog with a double frame, rounded
- * push buttons with the thick default-button ring (data: traits, tokens, css_hints).
+ * Classic Mac OS: an afternoon with a paint program. Pure black and white, a dithered desktop, striped title bars with a
+ * close box, 1px outlines and hard shadows, a menu bar, and the save dialog in front of a dithered portrait
+ * (./Decor.tsx). Rounded push buttons, with the thick ring on the default one (data: traits, tokens, css_hints).
  */
 .root,
 .site {
@@ -17,9 +16,9 @@
   --border: #000000;
   --border-w: 1px;
   --radius: 0px;
-  --radius-btn: 6px;
-  --font: Chicago, Charcoal, "Geneva", "Lucida Grande", "Segoe UI", sans-serif;
-  --font-display: Chicago, Charcoal, "ChicagoFLF", Geneva, Arial, sans-serif;
+  --radius-btn: 8px;
+  --font: Geneva, "Lucida Grande", "Segoe UI", sans-serif;
+  --font-display: Chicago, Geneva, "Courier New", monospace;
   --font-mono: Monaco, "Courier New", monospace;
   --display-weight: 700;
   --display-tracking: 0;
@@ -40,115 +39,188 @@
 }
 
 .root {
-  /* Title-bar parts, drawn for StyleDex: the close box and the zoom box, each in its white gap. */
-  --close-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='11' height='11'/%3E%3Crect x='2' y='2' width='9' height='9' fill='%23fff'/%3E%3C/svg%3E");
-  --zoom-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' shape-rendering='crispEdges'%3E%3Crect width='13' height='13' fill='%23fff'/%3E%3Crect x='1' y='1' width='11' height='11'/%3E%3Crect x='2' y='2' width='9' height='9' fill='%23fff'/%3E%3Crect x='2' y='2' width='6' height='6'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23fff'/%3E%3C/svg%3E");
-  --title-rule: linear-gradient(#000, #000) 0 19px / 100% 1px no-repeat;
-  --stripes: repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 2px 4px / calc(100% - 4px) 11px no-repeat;
+  --u: calc(100cqi / 960);
+  /* Title-bar parts, drawn for StyleDex: the stripes and the close box in its white gap. */
+  --close-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='17' height='15' shape-rendering='crispEdges'%3E%3Crect width='17' height='15' fill='%23fff'/%3E%3Crect x='1' y='1' width='13' height='13'/%3E%3Crect x='2' y='2' width='11' height='11' fill='%23fff'/%3E%3C/svg%3E");
+  --stripes: repeating-linear-gradient(#fff 0 2px, #000 2px 3px) 0 4px / 100% 14px no-repeat, #fff;
+  padding: 0;
+  gap: 0;
   background-size: 2px 2px;
-  /* Room for the menu bar (./Decor.tsx). */
-  padding-top: calc(clamp(1rem, 4cqi, 2.5rem) + 1.5rem);
+  font: 700 max(0.9375rem, calc(14 * var(--u))) / 1.35 var(--font-display);
   -webkit-font-smoothing: none;
 }
 
-/* Windows: a striped title bar with the close box on the left, a 1px frame and a hard shadow. */
-.root [data-part="hero"],
-.root [data-part="card"],
-.root [data-part="specimen"] {
+/* The save dialog: a double-weight frame, no title bar. */
+.root > [data-part="hero"] {
+  position: static;
+  z-index: 2;
+  gap: 0.375rem;
+  width: calc(340 * var(--u));
+  min-width: 19rem;
+  max-width: none;
+  margin: calc(250 * var(--u)) 0 0 calc(560 * var(--u));
+  padding: 1.25rem;
+  border: 2px solid #000000;
+  background: #ffffff;
+  box-shadow: 3px 3px 0 #000000;
+}
+
+.root [data-part="title"],
+.root [data-part="lead"] {
   position: relative;
-  padding: 2rem 1rem 1rem;
-  background:
-    var(--close-box) 8px 3px / 13px 13px no-repeat,
-    var(--title-rule),
-    var(--stripes),
-    #fff;
-  border: 1px solid #000;
-  box-shadow: 2px 2px 0 #000;
+  padding-left: 3.25rem;
+  color: #000000;
+  font: 700 1.0625rem/1.35 var(--font-display);
 }
 
-/* The front window also has a zoom box, and room on its right for the desktop icons. */
-.root [data-part="hero"] {
-  max-width: min(40rem, calc(100% - 7.5rem));
-  background:
-    var(--close-box) 8px 3px / 13px 13px no-repeat,
-    var(--zoom-box) right 8px top 3px / 13px 13px no-repeat,
-    var(--title-rule),
-    var(--stripes),
-    #fff;
+.root [data-part="lead"] {
+  font-size: 0.9375rem;
 }
 
-/* The eyebrow becomes the window title: a white chip centred on the stripes. */
+.root [data-part="title"]::before {
+  content: "!";
+  content: "!" / "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2.375rem;
+  border: 2px solid #000000;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: calc(2.375rem - 4px);
+  text-align: center;
+}
+
+.root [data-part="actions"] {
+  flex-direction: row-reverse;
+  justify-content: flex-start;
+  gap: 1.125rem;
+  margin: 0.75rem 0.25rem 0.25rem 0;
+}
+
+.root [data-part="button"] {
+  min-width: 4.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 1.125rem;
+  border: 1px solid #000000;
+  background: #ffffff;
+  color: #000000;
+  font: 700 0.9375rem/1.2 var(--font-display);
+}
+
+/* Default button: the thick rounded ring of the classic dialog. */
+.root [data-part="button"][data-variant="primary"] {
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 5px #000000;
+}
+
+.root [data-part="button"]:is(:active, :hover) {
+  background: #000000;
+  color: #ffffff;
+  transform: none;
+}
+
+.root [data-part="button"]:focus-visible {
+  outline: 2px dotted #000000;
+  outline-offset: 7px;
+}
+
+/* The style's name takes the right end of the menu bar. */
 .root [data-part="eyebrow"] {
   position: absolute;
-  top: 2px;
+  z-index: 4;
+  top: 0;
+  right: 1rem;
+  color: #000000;
+  font: 700 0.9375rem/1.8125rem var(--font-display);
+}
+
+.root [data-part="grid"] {
+  z-index: 1;
+  gap: 1.5rem;
+  margin-top: calc(120 * var(--u));
+  padding: 0 calc(70 * var(--u)) 2rem;
+}
+
+/* Wide: the first row must clear the paint window, which ends at 530. */
+@container (min-width: 46rem) {
+  .root {
+    grid-template-rows: minmax(calc(552 * var(--u)), auto) auto;
+  }
+
+  .root > [data-part="hero"] {
+    align-self: start;
+  }
+
+  .root [data-part="grid"] {
+    margin-top: 0;
+  }
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  position: relative;
+  padding: 2.375rem 1rem 1rem;
+  background: var(--close-box) 9px 4px no-repeat, linear-gradient(#000, #000) 0 23px / 100% 1px no-repeat, var(--stripes);
+  background-color: #ffffff;
+}
+
+.root :is([data-part="card-title"]),
+.root [data-part="specimen"]::before,
+.root [data-part="field"]::before {
+  position: absolute;
+  top: 1px;
   left: 50%;
-  transform: translateX(-50%);
   max-width: calc(100% - 4.5rem);
   padding: 0 0.5rem;
   overflow: hidden;
-  white-space: nowrap;
+  background: #ffffff;
+  font: 700 0.9375rem/1.375rem var(--font-display);
   text-overflow: ellipsis;
-  background: #fff;
-  color: #000;
-  font: 700 0.75rem/16px var(--font-display);
+  white-space: nowrap;
+  translate: -50% 0;
 }
 
-/* The field is a modal dialog: no title bar, the double frame of a classic alert. */
-.root [data-part="field"] {
-  padding: 1.25rem;
-  background: #fff;
-  border: 1px solid #000;
-  box-shadow:
-    inset 0 0 0 2px #fff,
-    inset 0 0 0 5px #000,
-    2px 2px 0 #000;
+.root [data-part="specimen"]::before {
+  content: "Chicago 12";
+  content: "Chicago 12" / "";
 }
 
-/* Title: Chicago where installed, a bold grotesque elsewhere. No filter on the title, so it always paints. */
-.root [data-part="title"] {
-  font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
-  line-height: 1.15;
+.root [data-part="field"]::before {
+  content: "Mail";
+  content: "Mail" / "";
 }
 
-/* Only the decorative specimen glyphs are snapped to a 3px grid (pixelFilter(3), rendered by ./Decor.tsx). */
-.root [data-part="glyphs"] {
-  font-family: var(--font-display);
-  font-weight: 700;
-  filter: url(#sd-pixel-3);
-}
-
-/* Push buttons: a rounded rectangle with a 1px black outline, system type. */
-.root [data-part="button"] {
-  min-height: 2.25rem;
-  padding: 0.25rem 1.25rem;
-  border: 1px solid #000;
-  border-radius: 6px;
-  background: #fff;
-  color: #000;
-  font: 700 0.875rem/1.2 var(--font-display);
-}
-
-/* Default button: the thick rounded outline of the classic dialog. */
-.root [data-part="button"][data-variant="primary"] {
-  box-shadow: 0 0 0 1px #fff, 0 0 0 4px #000;
-  margin: 3px;
-}
-
-.root [data-part="button"]:active {
-  background: #000;
-  color: #fff;
-  transform: none;
+.root [data-part="card-body"] {
+  font-size: 0.9375rem;
 }
 
 /* Text fields were square: a 1px black box. */
 .root [data-part="input"] {
-  min-height: 2.25rem;
-  border: 1px solid #000;
+  min-height: 2.5rem;
   border-radius: 0;
+  font-weight: 700;
 }
 
-@container (max-width: 36rem) {
-  .root [data-part="hero"] {
-    max-width: 100%;
+@container (max-width: 45.99rem) {
+  .root > [data-part="hero"] {
+    justify-self: end;
+    width: min(100% - 1.75rem, 23rem);
+    min-width: 0;
+    margin: -5rem 0.75rem 0 0;
+  }
+
+  .root [data-part="eyebrow"] {
+    display: none;
+  }
+
+  .root [data-part="grid"] {
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding: 0 0.75rem 1.25rem;
+  }
+}
+
+@container (min-width: 32rem) and (max-width: 45.99rem) {
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
   }
 }

@@ -1,33 +1,102 @@
 /*
- * Scrollytelling: a scrollable story block (ScrollytellingDecor) after the template: text steps pass a sticky
- * chart, and the step in view (IntersectionObserver) decides which bar is highlighted. Under reduced motion
- * the states swap without transitions (data: traits, motion, tokens).
+ * Scrollytelling: "The Long Drought", an illustrated story. Decor.tsx draws the header, the text steps and the pinned
+ * chart that follows them; the template's title, lead and buttons belong to the chart. Scrolls with the page, never
+ * in a box of its own. Under reduced motion the states swap without transitions (data: traits, motion, tokens).
  */
 .root,
 .site {
   --bg: #f7f5f0;
-  --fg: #2b2b2b;
-  --muted: #55524b;
+  --fg: #222222;
+  --muted: #615d54;
   --surface: #ffffff;
-  --surface-fg: #2b2b2b;
-  --accent: #b8394b;
+  --surface-fg: #222222;
+  --accent: #b93549;
   --accent-fg: #ffffff;
   --border: #e2ddd3;
   --border-w: 1px;
-  --radius: 6px;
-  --font: Georgia, "Times New Roman", serif;
-  --font-display: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --radius: 0px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
   --display-weight: 700;
-  --display-tracking: -0.02em;
-  --btn2-fg: #2b2b2b;
+  --display-tracking: 0;
+  --btn2-fg: #222222;
+  --btn2-border: #a8a194;
   --field-bg: #ffffff;
-  --focus: #b8394b;
+  --field-border: #a8a194;
+  --focus: #b93549;
+}
+
+.root {
+  --pad: clamp(1rem, 4.17cqi, 3.25rem);
+  padding: 0 var(--pad) var(--pad);
+  grid-template-columns: 37.5% minmax(0, 1fr);
+  grid-template-areas:
+    "header header"
+    "steps title"
+    "steps lead"
+    "steps chart"
+    "actions eyebrow"
+    "grid grid";
+  grid-template-rows: auto auto auto 1fr auto auto;
+  gap: 0;
+  column-gap: 5.2cqi;
+}
+
+.root [data-part="hero"] {
+  display: contents;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(1.75rem, 5.5cqi, 3rem);
+  grid-area: title;
+  margin-top: 4.3cqi;
+  font-size: clamp(1.5rem, 2.3cqi, 1.875rem);
+  line-height: 1.2;
 }
 
 .root [data-part="lead"] {
-  font-size: 1.0625rem;
+  grid-area: lead;
+  margin-top: 0.3em;
+  font-size: clamp(0.875rem, 1.35cqi, 1rem);
+}
+
+.root [data-part="actions"] {
+  grid-area: actions;
+  margin-top: 1.5rem;
+}
+
+.root [data-part="eyebrow"] {
+  grid-area: eyebrow;
+  align-self: center;
+  justify-self: end;
+  margin-top: 1.5rem;
+  font-family: var(--font);
+}
+
+.root [data-part="grid"] {
+  grid-area: grid;
+  margin-top: clamp(1.75rem, 4cqi, 3rem);
+}
+
+.root [data-part="card-body"] {
+  font-family: var(--font-display);
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "title" "lead" "steps" "actions" "eyebrow" "grid";
+    grid-template-rows: none;
+  }
+  .root [data-part="title"] {
+    margin-top: 1.5rem;
+  }
+  .root [data-part="lead"] {
+    margin-bottom: 0.75rem;
+  }
+  .root [data-part="actions"] {
+    margin-top: 2.5rem;
+  }
+  .root [data-part="eyebrow"] {
+    justify-self: start;
+  }
 }

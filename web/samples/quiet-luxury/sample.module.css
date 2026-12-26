@@ -1,4 +1,4 @@
-/* Quiet luxury: ivory, stone and taupe; hairline rules instead of boxes; small widely tracked capitals; a high-contrast serif; a large muted photograph with empty space; slow fades only (data: traits, palette, tokens). */
+/* Quiet luxury: ivory, stone and taupe; hairline rules instead of boxes; small widely tracked capitals; a high-contrast serif; a large muted photograph with empty space; slow fades only (data: traits, palette, tokens). QuietLuxuryDecor (Decor.tsx) holds the house's bar, the photograph and the price. */
 .root,
 .site {
   --bg: #f7f4ee;
@@ -11,7 +11,7 @@
   --border: #d9d2c5;
   --border-w: 1px;
   --radius: 0px;
-  --font: "Helvetica Neue", "Segoe UI", Arial, system-ui, sans-serif;
+  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
   --font-display: Didot, "Bodoni MT", "Playfair Display", "Times New Roman", serif;
   --display-weight: 400;
   --display-tracking: -0.01em;
@@ -26,81 +26,72 @@
 }
 
 .root {
-  --photo-w: clamp(9rem, 34cqi, 20rem);
-  padding: clamp(1.5rem, 7cqi, 5rem);
-  padding-right: calc(var(--photo-w) + clamp(1.5rem, 6cqi, 4rem));
-  gap: clamp(2rem, 6cqi, 4rem);
-}
-
-/* A tall, muted photograph bleeding off the top, right and bottom edges. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  inset: 0 0 0 auto;
-  width: var(--photo-w);
-  background: url("/sample-img/ceramics.webp") 30% 50% / cover;
-  filter: saturate(0.6);
-}
-
-/* A plate number on a hairline, set in the margin beside the photograph. */
-.root::after {
-  content: "01";
-  content: "01" / "";
-  position: absolute;
-  z-index: 0;
-  right: calc(var(--photo-w) + 0.75rem);
-  bottom: clamp(1.5rem, 7cqi, 5rem);
-  padding-top: 6.5rem;
-  writing-mode: vertical-rl;
-  font: 500 0.6875rem/1 var(--font);
-  letter-spacing: 0.24em;
-  color: #5d564d;
-  background: linear-gradient(#b9b0a2, #b9b0a2) 50% 0 / 1px 5.75rem no-repeat;
+  --u: calc(100cqi / 960);
+  --btn2-shadow: none;
+  --caps: max(0.75rem, calc(11 * var(--u)));
+  padding: 0;
+  gap: 0;
+  font-weight: 350;
 }
 
 .root [data-part="hero"] {
-  max-width: 30rem;
-  gap: 1.25rem;
-}
-
-/* Hairline rows beside the photograph, two across when there is room. */
-.root [data-part="grid"] {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  column-gap: clamp(1.25rem, 4cqi, 2.5rem);
+  display: contents;
 }
 
 .root [data-part="eyebrow"] {
-  font-family: var(--font);
-  font-size: 0.75rem;
-  letter-spacing: 0.24em;
+  font: 350 var(--caps) / 1.5 var(--font);
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: #5d564d;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(2rem, 6cqi, 3.75rem);
+  margin-top: calc(18 * var(--u));
+  color: #000;
+  font-size: calc(48 * var(--u));
   line-height: 1.05;
 }
 
-.root [data-part="button"] {
-  min-height: 3rem;
-  padding-inline: 1.75rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+.root [data-part="lead"] {
+  margin-top: calc(18 * var(--u));
+  max-width: 23em;
+  font-size: max(1rem, calc(15 * var(--u)));
+  line-height: 1.7;
 }
 
-.root [data-part="button"][data-variant="secondary"] {
-  padding-inline: 0;
+.root [data-part="actions"] {
+  gap: 0.5rem calc(32 * var(--u));
+  margin-top: calc(18 * var(--u));
+}
+
+/* Both actions are plain capitals; only the first has its hairline, the second gains one when pointed at. */
+.root [data-part="button"] {
+  padding: 0;
+  border: 0;
+  background: linear-gradient(#2b2b2b, #2b2b2b) 0 calc(50% + 1.1em) / 100% 1px no-repeat;
+  color: #2b2b2b;
+  box-shadow: none;
+  font-size: var(--caps);
+  font-weight: 350;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.root [data-part="button"][data-variant="secondary"]:hover {
+  text-decoration: underline 1px;
+  text-underline-offset: 0.7em;
 }
 
 /* Hairlines instead of boxes. */
+.root [data-part="grid"] {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 2.25rem calc(40 * var(--u));
+  padding: calc(48 * var(--u)) calc(56 * var(--u)) calc(56 * var(--u));
+}
+
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
+  gap: 0.75rem;
   padding: 1.5rem 0 0;
   border: 0;
   border-top: 1px solid #d9d2c5;
@@ -109,9 +100,18 @@
 
 .root [data-part="card-title"],
 .root [data-part="label"] {
-  font: 500 0.75rem/1.4 var(--font);
-  letter-spacing: 0.2em;
+  font: 350 var(--caps) / 1.5 var(--font);
+  letter-spacing: 0.24em;
   text-transform: uppercase;
+}
+
+.root [data-part="card-body"] {
+  font-size: max(1rem, calc(14 * var(--u)));
+  line-height: 1.7;
+}
+
+.root [data-part="scale"] strong {
+  font-weight: 400;
 }
 
 .root [data-part="input"] {
@@ -119,44 +119,25 @@
   padding-inline: 0;
 }
 
-/* Narrow samples: the photograph becomes a full-bleed band across the top; the plate number goes. */
-@container (max-width: 36rem) {
+@container (min-width: 48rem) {
   .root {
-    --photo-h: clamp(10rem, 56cqi, 14rem);
-    padding-top: calc(var(--photo-h) + clamp(1.5rem, 7cqi, 5rem));
-    padding-right: clamp(1.5rem, 7cqi, 5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto auto auto auto 1fr auto;
   }
-  .root::before {
-    inset: 0 0 auto 0;
-    width: auto;
-    height: var(--photo-h);
-    background-position: 50% 40%;
-  }
-  .root::after {
-    display: none;
-  }
+  .root [data-part="eyebrow"] { grid-area: 2 / 2; padding-top: calc(110 * var(--u)); }
+  .root [data-part="title"] { grid-area: 3 / 2; max-width: 7.4em; }
+  .root [data-part="lead"] { grid-area: 4 / 2; }
+  .root [data-part="actions"] { grid-area: 6 / 2; align-self: start; padding-bottom: calc(40 * var(--u)); }
+  .root [data-part="hero"] > * { margin-inline: calc(70 * var(--u)) calc(50 * var(--u)); }
+  .root [data-part="grid"] { grid-area: 7 / 1 / 8 / 3; }
 }
 
-/* A slow reveal: the photograph fades in while it settles from a slight scale; nothing bounces. */
-@media (prefers-reduced-motion: no-preference) {
-  .root::before {
-    transform-origin: 50% 30%;
-    animation: settle 2.4s var(--ease) both;
-  }
-  .root::after {
-    animation: settle-caption 2.4s 0.6s var(--ease) both;
-  }
-}
-
-@keyframes settle {
-  from {
-    opacity: 0;
-    transform: scale(1.04);
-  }
-}
-
-@keyframes settle-caption {
-  from {
-    opacity: 0;
-  }
+@container (max-width: 47.99rem) {
+  .root { grid-template-columns: minmax(0, 1fr); }
+  .root [data-part="hero"] > * { margin-inline: 1.5rem; }
+  .root [data-part="eyebrow"] { margin-top: 2.5rem; }
+  .root [data-part="title"] { margin-top: 1rem; font-size: clamp(2.25rem, 11cqi, 3.75rem); }
+  .root [data-part="lead"] { margin-top: 1rem; }
+  .root [data-part="actions"] { order: 2; gap: 0.25rem 2rem; margin-top: 1rem; }
+  .root [data-part="grid"] { order: 3; padding: 2.5rem 1.5rem; }
 }

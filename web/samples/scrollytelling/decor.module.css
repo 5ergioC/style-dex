@@ -1,0 +1,216 @@
+/* Scrollytelling decor: the story around the template. Its parts join the sample's own grid. */
+.story {
+  display: contents;
+}
+
+.header.header {
+  position: sticky;
+  z-index: 4;
+  top: var(--try-h, 0px);
+  grid-area: header;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: clamp(2.75rem, 5cqi, 4rem);
+  margin-inline: calc(-1 * var(--pad));
+  padding-inline: var(--pad);
+  border-bottom: 1px solid #ddd8cc;
+  background: #f7f5f0;
+  font: 600 clamp(0.8125rem, 1.45cqi, 1.0625rem) / 1.3 "Segoe UI", system-ui, sans-serif;
+}
+
+.header i {
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 3px;
+  background: #d1495b;
+  transform: scaleX(0.46);
+  transform-origin: 0 50%;
+  transition: transform 500ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.story[data-step="0"] .header i {
+  transform: scaleX(0.14);
+}
+
+.story[data-step="2"] .header i {
+  transform: scaleX(1);
+}
+
+/* Steps: only the one being read is a card; the others wait, pale but legible. */
+.steps {
+  --narrow: 0;
+  grid-area: steps;
+  margin: 0;
+  padding: 0 0 2cqi;
+  list-style: none;
+}
+
+.steps li {
+  margin-top: 11cqi;
+}
+
+.steps li:first-child {
+  margin-top: 2.4cqi;
+}
+
+.step {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 1.05em 1.2em;
+  border: 1px solid #ebe7de;
+  background: transparent;
+  color: #757066;
+  font: clamp(1.0625rem, 1.77cqi, 1.375rem) / 1.5 Georgia, serif;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 300ms,
+    border-color 300ms,
+    background-color 300ms,
+    box-shadow 300ms;
+}
+
+.step b {
+  font-weight: 700;
+}
+
+.step:hover {
+  border-color: #cfc8b9;
+  color: #4d4a43;
+}
+
+.step[aria-current] {
+  border-color: #d1495b;
+  background: #ffffff;
+  color: #222222;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.08);
+}
+
+.step[aria-current] b {
+  color: #b93549;
+}
+
+.step:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* The chart stays while the steps pass, and no longer: its track ends where they do. */
+.pin {
+  grid-area: chart;
+  pointer-events: none;
+}
+
+.chart {
+  position: sticky;
+  top: calc(clamp(5rem, 20svh, 11rem) + var(--try-h, 0px));
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.9cqi;
+  font: 12px "Segoe UI", system-ui, sans-serif;
+}
+
+.chart rect {
+  fill: #c9c4ba;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transition:
+    transform 600ms cubic-bezier(0.2, 0, 0, 1),
+    fill 400ms,
+    opacity 400ms;
+}
+
+.ground {
+  stroke: #222222;
+}
+
+.years {
+  fill: #6b675e;
+}
+
+.decade,
+.church {
+  opacity: 0;
+  transition: opacity 400ms;
+}
+
+.decade path,
+.church path {
+  fill: none;
+  stroke: #d1495b;
+  stroke-dasharray: 4 4;
+}
+
+.decade text,
+.church text {
+  fill: #b93549;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Step 1: only the good years exist yet. */
+.story[data-step="0"] rect:not([data-years="full"]) {
+  opacity: 0.5;
+  transform: scaleY(0.03);
+}
+
+/* Step 2: the four dry winters. */
+.story[data-step="1"] rect[data-years="dry"] {
+  fill: #d1495b;
+}
+
+.story[data-step="1"] rect[data-years="last"] {
+  opacity: 0.5;
+}
+
+.story[data-step="1"] .decade {
+  opacity: 1;
+}
+
+/* Step 3: every year below the church door. */
+.story[data-step="2"] rect:not([data-low]) {
+  opacity: 0.5;
+}
+
+.story[data-step="2"] rect[data-low] {
+  fill: #d1495b;
+}
+
+.story[data-step="2"] .church {
+  opacity: 1;
+}
+
+@container (max-width: 44rem) {
+  .steps {
+    --narrow: 1;
+    padding-top: calc(69.2cqi + 1.5rem);
+  }
+  .pin {
+    z-index: 3;
+    grid-area: steps;
+  }
+  .steps li {
+    margin-top: 9rem;
+  }
+  .steps li:first-child {
+    margin-top: 2rem;
+  }
+  .chart {
+    top: calc(2.875rem + var(--try-h, 0px));
+    box-sizing: content-box;
+    width: 100%;
+    margin: 0 calc(-1 * var(--pad));
+    padding: 0.75rem var(--pad);
+    border-bottom: 1px solid #ddd8cc;
+    background: #f7f5f0;
+    font-size: 18px;
+  }
+  .decade text,
+  .church text {
+    font-size: 19px;
+  }
+}

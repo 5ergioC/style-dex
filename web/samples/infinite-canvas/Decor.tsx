@@ -1,173 +1,283 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { SampleCopy } from "../Template";
-import { boardCss, CanvasToolbar, Connectors, Minimap, noteStyle, type Link, type MinimapItem, type Note, type Tone } from "./art";
+import { wordsFor } from "../words";
 import { attachCamera, paintCamera, unionRects, type Camera, type CameraControls, type Rect } from "./camera";
+import { board } from "./words";
 import css from "./decor.module.css";
 
-
-/** Template parts that sit on the board and move with the camera. */
-const PARTS = ['[data-part="hero"]', '[data-part="grid"]'];
-/** Presses on these never start a pan: they hold text, form fields and controls. */
-const NO_PAN = "button, input, a, label, [data-part='hero'], [data-part='card'], [data-part='specimen'], [data-part='field'], [data-chrome]";
+/** Template parts that lie on the board and move with the camera: the lead is a sticky note, the grid a row of frames. */
+const PARTS = ['[data-part="lead"]', '[data-part="grid"]'];
+const LEAD_TILT = " rotate(-3deg)";
+/** Presses on these never pan or draw: they hold text, form fields and controls. */
+const NO_PAN = "button, input, a, label, [data-part='card'], [data-part='specimen'], [data-part='field'], [data-chrome]";
+const MOVABLE = "[data-object], [data-part='lead']";
 const HOME: Camera = { x: 0, y: 0, z: 1 };
 
-/**
- * Notes placed by the centre of the sample box at 100% (fractions of its width and height), so they land in
- * the same spots at any sample size. Four sit outside the first view: the connectors running off the edge and
- * the minimap say there is more board, and Fit or a drag shows it.
- */
-const SAMPLE_NOTES: { id: string; cx: number; cy: number; tone: Tone; tilt?: number; size?: number }[] = [
-  { id: "a", cx: 0.68, cy: 0.16, tone: "yellow", tilt: -3 },
-  { id: "b", cx: 0.86, cy: 0.3, tone: "blue" },
-  { id: "c", cx: 0.73, cy: 0.47, tone: "pink", tilt: 4 },
-  { id: "d", cx: 1.14, cy: 0.18, tone: "green", tilt: -2 },
-  { id: "e", cx: 1.32, cy: 0.46, tone: "paper", size: 1.25 },
-  { id: "f", cx: 1.2, cy: 0.86, tone: "yellow", tilt: 3 },
-  { id: "g", cx: 0.62, cy: 1.22, tone: "blue", tilt: -1 },
-];
-const SAMPLE_LINKS: Link[] = [
-  ["a", "b"],
-  ["b", "c"],
-  ["b", "d"],
-  ["d", "e"],
-  ["e", "f"],
-  ["c", "g"],
-];
-const SELECTED = "b";
+/** Connectors run from the right side of one object to the left side of another, at these heights. */
+const LINKS = [
+  { from: "dunes", to: "hero", at: 0.65, into: 0.28 },
+  { from: "palette", to: "empty", at: 0.92, into: 0.2 },
+] as const;
 
-type Layout = { width: number; height: number; parts: Rect[] };
+type Tool = "select" | "hand" | "pen";
+type Added = { id: string; kind: "rect" | "ellipse" | "note"; x: number; y: number };
+type Offset = { x: number; y: number };
 
 /**
- * Infinite canvas sample decor: the whole sample is a board. The template's hero and grid sit on it with
- * sticky notes, connectors and a dot grid, and all of them pan (drag the empty board) and zoom
- * (Ctrl/⌘ + wheel, pinch, or the floating toolbar) through one camera shared with the full-screen demo
- * (./camera.ts). A minimap shows the board and the visible window. Plain wheel and vertical swipes still
- * scroll the page. Under reduced motion the camera jumps instead of gliding and never coasts.
+ * Infinite canvas sample: a team's campaign board. Photos, a palette and sticky notes lie on a dot grid with two
+ * teammates' cursors; the template's title and buttons are the floating chrome, its lead a note and its cards more
+ * frames. Everything pans (drag the empty board, or the hand tool) and zooms (Ctrl or ⌘ + wheel, pinch, the zoom
+ * pill) through the camera shared with the full-screen demo (./camera.ts). Objects drag, or move with the arrow keys
+ * while focused; the toolbar adds shapes and notes, draws, and fits the view. Plain wheel and vertical swipes still
+ * scroll the page. Under reduced motion the camera jumps and the cursors stand still.
  */
-export function InfiniteCanvasSampleDecor({ copy }: { copy: SampleCopy }) {
-  const hint = useRef<HTMLParagraphElement>(null);
+export function InfiniteCanvasSampleDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
   const world = useRef<HTMLDivElement>(null);
+  const links = useRef<SVGSVGElement>(null);
   const level = useRef<HTMLSpanElement>(null);
-  const mapView = useRef<HTMLDivElement>(null);
   const controls = useRef<CameraControls | null>(null);
-  const [layout, setLayout] = useState<Layout>({ width: 0, height: 0, parts: [] });
+  const offsets = useRef(new Map<HTMLElement, Offset>());
+  const [tool, setTool] = useState<Tool>("select");
+  const [selected, setSelected] = useState("hero");
+  const [added, setAdded] = useState<Added[]>([]);
+  const [strokes, setStrokes] = useState<string[]>([]);
+  const live = useRef<Tool>(tool);
+  const t = wordsFor(board, locale);
 
-  const notes = useMemo<Note[]>(() => {
-    if (!layout.width) return [];
-    const side = Math.min(132, Math.max(64, layout.width * 0.15));
-    return SAMPLE_NOTES.map(({ id, cx, cy, tone, tilt, size = 1 }) => {
-      const w = side * size;
-      const h = side * 0.92 * (size > 1 ? 0.8 : 1);
-      return { id, tone, tilt, w, h, x: cx * layout.width - w / 2, y: cy * layout.height - h / 2 };
-    });
-  }, [layout.width, layout.height]);
-
-  const rects = useMemo(() => Object.fromEntries(notes.map((note) => [note.id, note])), [notes]);
-  const bounds = useMemo(() => unionRects([...layout.parts, ...notes], 16), [layout.parts, notes]);
-  const mapItems = useMemo<MinimapItem[]>(
-    () => [...layout.parts.map((rect, i) => ({ id: `part-${i}`, rect, tone: "part" as const })), ...notes.map((note) => ({ id: note.id, rect: note, tone: note.tone }))],
-    [layout.parts, notes],
-  );
-
-  // Latest values for the camera callbacks, which are created once.
-  const live = useRef({ bounds, parts: layout.parts });
-  live.current = { bounds, parts: layout.parts };
-
-  // Measure the sample box and the template parts' untransformed layout (offsets ignore transforms).
   useEffect(() => {
-    const root = hint.current?.parentElement;
-    if (!root) return;
-    const measure = () => {
-      const parts = PARTS.map((selector) => root.querySelector<HTMLElement>(`:scope > ${selector}`))
-        .filter((part): part is HTMLElement => Boolean(part))
-        .map((part) => ({ x: part.offsetLeft, y: part.offsetTop, w: part.offsetWidth, h: part.offsetHeight }));
-      setLayout({ width: root.clientWidth, height: root.clientHeight, parts });
+    live.current = tool;
+    const root = world.current?.parentElement?.parentElement;
+    if (root) root.dataset.tool = tool;
+  }, [tool]);
+
+  useEffect(() => {
+    const root = world.current?.parentElement?.parentElement;
+    if (root) root.dataset.selected = selected;
+  }, [selected]);
+
+  useEffect(() => {
+    const plane = world.current;
+    const root = plane?.parentElement?.parentElement;
+    if (!plane || !root) return;
+    const moved = offsets.current;
+    const parts = PARTS.map((selector) => root.querySelector<HTMLElement>(selector)).filter((part): part is HTMLElement => Boolean(part));
+    const offsetOf = (element: HTMLElement) => moved.get(element) ?? { x: 0, y: 0 };
+    // Layout offsets ignore transforms, so these are world coordinates at any camera.
+    const rectOf = (element: HTMLElement): Rect => {
+      const { x, y } = offsetOf(element);
+      return { x: element.offsetLeft + x, y: element.offsetTop + y, w: element.offsetWidth, h: element.offsetHeight };
     };
-    const observer = new ResizeObserver(measure);
-    observer.observe(root);
-    measure();
-    return () => observer.disconnect();
-  }, []);
+    const objects = () => [...plane.querySelectorAll<HTMLElement>("[data-object]")];
 
-  useEffect(() => {
-    const root = hint.current?.parentElement;
-    if (!root) return;
-    const partNodes = PARTS.map((selector) => root.querySelector<HTMLElement>(`:scope > ${selector}`)).filter((part): part is HTMLElement => Boolean(part));
+    const drawLinks = () => {
+      LINKS.forEach(({ from, to, at, into }, i) => {
+        const a = plane.querySelector<HTMLElement>(`[data-object="${from}"]`);
+        const b = plane.querySelector<HTMLElement>(`[data-object="${to}"]`);
+        if (!a || !b) return;
+        const start = rectOf(a);
+        const end = rectOf(b);
+        const [x1, y1, x2, y2] = [start.x + start.w, start.y + start.h * at, end.x, end.y + end.h * into];
+        const bend = Math.max(40, Math.abs(x2 - x1) / 2);
+        links.current?.children[i]?.setAttribute("d", `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`);
+      });
+    };
 
     const camera = attachCamera({
       viewport: root,
-      canPan: (target) => !target.closest(NO_PAN),
-      keyTarget: root.querySelector<HTMLElement>(`.${boardCss.toolbar}`),
-      bounds: () => live.current.bounds,
-      fitArea: () => ({ x: 20, y: 20, w: Math.max(1, root.clientWidth - 40), h: Math.max(1, root.clientHeight - 76) }),
+      canPan: (target) => live.current !== "pen" && !target.closest(NO_PAN) && (live.current === "hand" || !target.closest(MOVABLE)),
+      keyTarget: root.querySelector<HTMLElement>("[data-chrome='tools']"),
+      bounds: () => unionRects([...parts, ...objects()].map(rectOf), 24),
+      fitArea: () => ({ x: 20, y: 64, w: Math.max(1, root.clientWidth - 40), h: Math.max(1, root.clientHeight - 136) }),
       reduced: () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
       initial: HOME,
       onChange: (cam, view) => {
-        paintCamera({ world: world.current, grid: root, label: level.current, minimapView: mapView.current, zoomState: root }, cam, view, live.current.bounds);
-        // The template parts keep their layout and get the camera as a transform: a part laid out at
-        // (L, T) must land on cam + z × (L, T), so it shifts by cam + (z − 1) × (L, T) and scales from its corner.
-        const identity = cam.x === 0 && cam.y === 0 && cam.z === 1;
-        partNodes.forEach((part, i) => {
-          const at = live.current.parts[i];
-          if (identity || !at) {
-            part.style.transform = "";
-            return;
-          }
-          part.style.transformOrigin = "0 0";
-          part.style.transform = `translate(${cam.x + (cam.z - 1) * at.x}px, ${cam.y + (cam.z - 1) * at.y}px) scale(${cam.z})`;
-        });
+        paintCamera({ world: plane, grid: root, label: level.current }, cam, view, { x: 0, y: 0, w: 1, h: 1 });
+        // The template parts keep their layout and get the camera as a transform: a part laid out at (L, T) and
+        // moved by (x, y) must land on cam + z × (L + x, T + y).
+        for (const part of parts) {
+          const { x, y } = offsetOf(part);
+          const dx = cam.x + (cam.z - 1) * part.offsetLeft + cam.z * x;
+          const dy = cam.y + (cam.z - 1) * part.offsetTop + cam.z * y;
+          part.style.transform = `translate(${dx}px, ${dy}px) scale(${cam.z})${part.dataset.part === "lead" ? LEAD_TILT : ""}`;
+        }
       },
     });
     controls.current = camera;
+
+    const shift = (element: HTMLElement, x: number, y: number) => {
+      moved.set(element, { x, y });
+      if (element.dataset.object) element.style.translate = `${x}px ${y}px`;
+      else camera.refresh();
+      drawLinks();
+    };
+    const nameOf = (element: HTMLElement) => element.dataset.object ?? "lead";
+
+    let grab: { element: HTMLElement; id: number; x: number; y: number; from: Offset } | null = null;
+    let pen: { id: number; points: string } | null = null;
+    const toWorld = (event: PointerEvent) => {
+      const box = root.getBoundingClientRect();
+      const cam = camera.get();
+      return `${((event.clientX - box.left - root.clientLeft - cam.x) / cam.z).toFixed(1)} ${((event.clientY - box.top - root.clientTop - cam.y) / cam.z).toFixed(1)}`;
+    };
+    const down = (event: PointerEvent) => {
+      if (event.button !== 0) return;
+      const target = event.target as Element;
+      if (live.current === "pen" && !target.closest(NO_PAN)) {
+        const at = toWorld(event);
+        pen = { id: event.pointerId, points: `M${at} L${at}` };
+        setStrokes((all) => [...all, pen!.points]);
+        root.setPointerCapture(event.pointerId);
+        event.preventDefault();
+        return;
+      }
+      const element = live.current === "select" ? target.closest<HTMLElement>(MOVABLE) : null;
+      if (!element) return;
+      const known = root.dataset.selected === nameOf(element);
+      setSelected(nameOf(element));
+      // A finger that lands on an unselected object may be scrolling the page: the first tap only selects.
+      if (event.pointerType === "touch" && !known) return;
+      grab = { element, id: event.pointerId, x: event.clientX, y: event.clientY, from: offsetOf(element) };
+      element.setPointerCapture(event.pointerId);
+    };
+    const move = (event: PointerEvent) => {
+      if (pen && event.pointerId === pen.id) {
+        pen.points += ` L${toWorld(event)}`;
+        const { points } = pen;
+        setStrokes((all) => [...all.slice(0, -1), points]);
+        return;
+      }
+      if (!grab || event.pointerId !== grab.id) return;
+      const { z } = camera.get();
+      shift(grab.element, grab.from.x + (event.clientX - grab.x) / z, grab.from.y + (event.clientY - grab.y) / z);
+    };
+    const up = () => {
+      grab = null;
+      pen = null;
+    };
+    const key = (event: KeyboardEvent) => {
+      const element = event.target as HTMLElement;
+      if (!element.dataset.object || event.altKey || event.ctrlKey || event.metaKey) return;
+      const step = event.shiftKey ? 48 : 12;
+      const by = { ArrowLeft: [-step, 0], ArrowRight: [step, 0], ArrowUp: [0, -step], ArrowDown: [0, step] }[event.key];
+      if (!by) return;
+      event.preventDefault();
+      const { x, y } = offsetOf(element);
+      shift(element, x + by[0], y + by[1]);
+    };
+    const focus = (event: FocusEvent) => {
+      const { object } = (event.target as HTMLElement).dataset;
+      if (object) setSelected(object);
+    };
+
+    const listeners = { pointerdown: down, pointermove: move, pointerup: up, pointercancel: up, keydown: key, focusin: focus } as Record<string, (event: never) => void>;
+    for (const [type, listener] of Object.entries(listeners)) root.addEventListener(type, listener as EventListener);
+    const sizes = new ResizeObserver(drawLinks);
+    sizes.observe(root);
+    const seen = new IntersectionObserver(([entry]) => {
+      root.dataset.seen = entry.isIntersecting ? "on" : "";
+    });
+    seen.observe(root);
     return () => {
+      for (const [type, listener] of Object.entries(listeners)) root.removeEventListener(type, listener as EventListener);
+      sizes.disconnect();
+      seen.disconnect();
       camera.destroy();
       controls.current = null;
-      partNodes.forEach((part) => {
-        part.style.transform = "";
-        part.style.transformOrigin = "";
-      });
+      for (const part of parts) part.style.transform = "";
+      moved.clear();
       root.style.backgroundSize = "";
       root.style.backgroundPosition = "";
-      delete root.dataset.zoom;
+      for (const name of ["tool", "selected", "seen"]) delete root.dataset[name];
     };
   }, []);
 
-  // Notes and parts were re-measured: repaint the minimap window and the parts at the current camera.
-  useEffect(() => controls.current?.refresh(), [bounds]);
+  /** Drops a new object in the middle of what is on screen, each one a little aside from the last. */
+  const add = (kind: Added["kind"]) => {
+    const root = world.current?.parentElement?.parentElement;
+    const cam = controls.current?.get();
+    if (!root || !cam) return;
+    const box = root.getBoundingClientRect();
+    const top = Math.max(0, -box.top);
+    const bottom = Math.min(box.height, window.innerHeight - box.top);
+    const aside = (added.length % 5) * 18;
+    const id = `added-${added.length}`;
+    setAdded([...added, { id, kind, x: (root.clientWidth / 2 - cam.x) / cam.z - 60 + aside, y: ((top + bottom) / 2 - cam.y) / cam.z - 50 + aside }]);
+    setSelected(id);
+    setTool("select");
+  };
+
+  const object = (id: string, label: string, content: ReactNode, className: string, style?: CSSProperties) => (
+    <div key={id} className={`${css.object} ${className}`} data-object={id} data-on={selected === id ? "" : undefined} tabIndex={0} role="img" aria-label={label} style={style}>
+      {content}
+      {selected === id ? <i className={css.handles} /> : null}
+    </div>
+  );
+  const pick = (id: Tool, sign: string) => (
+    <button type="button" className={css.tool} aria-label={t.tools[id]} title={t.tools[id]} aria-pressed={tool === id} onClick={() => setTool(id)}>
+      {sign}
+    </button>
+  );
+  const drop = (id: Added["kind"], sign: string) => (
+    <button type="button" className={css.tool} aria-label={t.tools[id]} title={t.tools[id]} onClick={() => add(id)}>
+      {sign}
+    </button>
+  );
 
   return (
     <>
-      <p ref={hint} className={css.hint}>
-        {copy.canvasHint}
-      </p>
-      <div className={css.board} aria-hidden="true">
-        <div ref={world} className={boardCss.world}>
-          <Connectors rects={rects} links={SAMPLE_LINKS} active={SELECTED} />
-          {notes.map((note) => (
-            <span key={note.id} className={boardCss.note} data-tone={note.tone} data-selected={note.id === SELECTED || undefined} style={noteStyle(note)}>
-              <span className={boardCss.lines}>
-                <i />
-                <i />
-                <i />
-              </span>
+      <div className={css.board}>
+        <div ref={world} className={css.world}>
+          <svg ref={links} className={css.links} aria-hidden="true">
+            {LINKS.map(({ from }) => (
+              <path key={from} />
+            ))}
+          </svg>
+          {object("dunes", t.dunes, <><span>{t.dunes}</span><i className={css.photo} /></>, `${css.frame} ${css.dunes}`)}
+          {object("palette", t.palette, <><span>{t.palette}</span><i className={css.swatches} /></>, `${css.frame} ${css.palette}`)}
+          {object("hero", t.hero, <><span>{t.hero}</span><i className={css.photo} /></>, `${css.frame} ${css.hero}`)}
+          {object("due", t.due, t.due, `${css.sticky} ${css.due}`)}
+          {object("empty", t.empty, t.empty, `${css.sticky} ${css.empty}`)}
+          {added.map(({ id, kind, x, y }) => object(id, kind === "note" ? t.note : t.shape, kind === "note" ? t.note : null, kind === "note" ? `${css.sticky} ${css.added}` : css[kind], { left: x, top: y }))}
+          <svg className={css.ink} aria-hidden="true">
+            {strokes.map((d, i) => (
+              <path key={i} d={d} />
+            ))}
+          </svg>
+          {(["Ana", "Leo"] as const).map((name) => (
+            <span key={name} className={css.cursor} data-who={name} aria-hidden="true">
+              <svg viewBox="0 0 18 18">
+                <path d="M1 1 L16 8 L9 10 L7 17 Z" />
+              </svg>
+              <b>{name}</b>
             </span>
           ))}
         </div>
       </div>
-      <CanvasToolbar
-        className={css.toolbar}
-        labelRef={level}
-        labels={{ group: copy.canvasTools, zoomIn: copy.canvasZoomIn, zoomOut: copy.canvasZoomOut, reset: copy.canvasZoomReset, fit: copy.canvasFit }}
-        onZoomOut={() => controls.current?.zoomBy(0.8)}
-        onZoomIn={() => controls.current?.zoomBy(1.25)}
-        onReset={() => controls.current?.set(HOME, true)}
-        onFit={() => controls.current?.fit()}
-      />
-      {notes.length ? (
-        <Minimap className={css.minimap} bounds={bounds} items={mapItems} viewRef={mapView} onPoint={(wx, wy, dragging) => controls.current?.lookAt(wx, wy, !dragging)} />
-      ) : null}
+      <p className={css.hint}>{copy.canvasHint}</p>
+      <div className={css.toolbar} role="group" aria-label={copy.canvasTools} data-chrome="tools">
+        {pick("select", "↖")}
+        {pick("hand", "✋")}
+        {drop("rect", "▭")}
+        {drop("ellipse", "◯")}
+        {drop("note", "T")}
+        {pick("pen", "✎")}
+        <button type="button" className={css.tool} aria-label={copy.canvasFit} title={copy.canvasFit} onClick={() => controls.current?.fit()}>
+          ▣
+        </button>
+      </div>
+      <div className={css.zoom} data-chrome="">
+        <button type="button" aria-label={copy.canvasZoomOut} onClick={() => controls.current?.zoomBy(0.8)}>
+          −
+        </button>
+        <button type="button" aria-label={copy.canvasZoomReset} onClick={() => controls.current?.set(HOME, true)}>
+          <span ref={level}>100%</span>
+        </button>
+        <button type="button" aria-label={copy.canvasZoomIn} onClick={() => controls.current?.zoomBy(1.25)}>
+          +
+        </button>
+      </div>
     </>
   );
 }

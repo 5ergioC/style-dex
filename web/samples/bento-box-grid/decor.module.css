@@ -1,102 +1,163 @@
-/* Extra bento tiles: real grid items of the sample root, placed by grid-area (sample.module.css). */
+/* Real grid items of the sample root, placed by grid-area (sample.module.css). --u is one pixel of the 960px emblem.
+   Doubled classes beat `.root > *`. */
+.title.title {
+  grid-area: title;
+  margin: 0;
+  font-size: calc(30 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.title span {
+  color: #7a7a80;
+}
+
 .tile {
-  display: grid;
   min-width: 0;
-  padding: 1.25rem;
-  border-radius: 24px;
-  box-shadow: 0 4px 6px rgb(0 0 0 / 0.05);
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: #fff;
   overflow: hidden;
 }
 
-/* One number: the style's corner radius, with the corner itself drawn. */
-.stat {
-  grid-area: stat;
-  align-content: space-between;
-  background: #ffffff;
-  color: #1d1d1f;
+.tile small {
+  display: block;
+  color: #6e6e73;
+  font-size: max(0.875rem, calc(13 * var(--u)));
+  font-weight: 600;
+  line-height: 1.4;
 }
 
-.corner {
-  width: 2rem;
-  height: 2rem;
-  fill: none;
-  stroke: #2f6fde;
-  stroke-width: 4;
-  stroke-linecap: round;
+.tile b {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: max(1.125rem, calc(21 * var(--u)));
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
-.number {
-  font-size: clamp(2rem, 7cqi, 3rem);
-  font-weight: 650;
+.wide {
+  grid-area: wide;
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+}
+
+.wide i {
+  flex: none;
+  align-self: stretch;
+  width: calc(200 * var(--u));
+  border-radius: calc(var(--radius) * 0.64);
+  background: url("/sample-img/bento-box-grid-dunes.webp") center / cover;
+}
+
+.wide p {
+  margin: 0;
+}
+
+.dark {
+  grid-area: dark;
+  background: #1d1d1f;
+  color: #f5f5f7;
+}
+
+.dark small {
+  color: #a1a1a6;
+}
+
+.dark b {
+  margin-top: 0.3em;
+  font-size: calc(64 * var(--u));
   letter-spacing: -0.04em;
-  line-height: 1;
 }
 
-.number small {
-  margin-left: 0.125rem;
-  font-size: 0.4em;
-  font-weight: 500;
-  letter-spacing: 0;
-  color: #55555b;
-}
-
-/* One icon on the brand tint. */
-.icon {
-  grid-area: icon;
-  place-items: center;
-  background: #2f6fde;
-}
-
-.icon svg {
-  width: clamp(2.5rem, 9cqi, 3.5rem);
-  height: auto;
-  fill: #ffffff;
-}
-
-/* One chart on the dark tile. */
 .chart {
   grid-area: chart;
-  align-content: space-between;
-  gap: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.chart span {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(8 * var(--u));
+  height: calc(90 * var(--u));
+}
+
+.chart i {
+  position: relative;
+  flex: 1;
+  border-radius: calc(6 * var(--u));
+  background: #0071e3;
+}
+
+/* Pointing at a bar names its month. */
+.chart i::after {
+  content: attr(data-month);
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 50%;
+  translate: -50% 0;
+  opacity: 0;
+  font: 600 0.8125rem/1 var(--font);
+}
+
+.chart i:hover {
   background: #1d1d1f;
 }
 
-.chart svg {
-  width: 100%;
-  height: 2.5rem;
+.chart i:hover::after {
+  opacity: 1;
 }
 
-.spark {
-  fill: none;
-  stroke: #7fb0ff;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
+.cafe {
+  grid-area: cafe;
+  background: url("/sample-img/bento-box-grid-cafe.webp") center / cover;
 }
 
-.bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 6%;
-  height: 2.75rem;
+.blue {
+  grid-area: blue;
+  background: #0071e3;
+  color: #fff;
 }
 
-.bars span {
-  flex: 1;
-  border-radius: 4px 4px 2px 2px;
-  background: #3a3a3f;
+.blue small {
+  color: #fff;
 }
 
-.bars span:last-child {
-  background: #ffffff;
+.blue b {
+  margin-top: 0.6em;
+}
+
+@container (max-width: 47.99rem) {
+  .title.title { font-size: clamp(1.625rem, 7.5cqi, 2.5rem); }
+  .wide { gap: 1rem; min-height: 9.5rem; }
+  .wide i { width: 42%; }
+  .dark b { font-size: 3.5rem; }
+  .chart { gap: 1.5rem; }
+  .chart span { gap: 0.3rem; height: 5rem; }
+  .chart i { border-radius: 4px; }
+  .cafe { min-height: 10rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .tile {
-    transition: transform 200ms ease;
+    transition: scale 200ms ease;
   }
   .tile:hover {
-    transform: scale(1.02);
+    scale: 1.02;
+  }
+  .chart i {
+    transform-origin: bottom;
+    animation: grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.05);
   }
 }

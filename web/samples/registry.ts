@@ -16,7 +16,6 @@ import scrollDrivenAnimation from "./scroll-driven-animation/sample.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient/sample.module.css";
 import ukiyoE from "./ukiyo-e/sample.module.css";
 import webgl3dScene from "./webgl-3d-scene/sample.module.css";
-import { HalftoneDecor, shader } from "./decor";
 import antiDesign from "./anti-design/sample.module.css";
 import artNouveau from "./art-nouveau/sample.module.css";
 import brokenGridLayout from "./broken-grid-layout/sample.module.css";
@@ -54,15 +53,16 @@ import editorialLayout from "./editorial-layout/sample.module.css";
 import handDrawnUi from "./hand-drawn-ui/sample.module.css";
 import quietLuxury from "./quiet-luxury/sample.module.css";
 import webglImageDistortion from "./webgl-image-distortion/sample.module.css";
-import { AsciiFieldDecor } from "./ascii-rendering/Decor";
+import { SpeakerDecor } from "./webgl-3d-scene/Decor";
+import { RippleDecor } from "./webgl-image-distortion/Decor";
+import { MeshDecor } from "./shader-mesh-gradient/Decor";
+import { ChromeDecor } from "./liquid-metal/Decor";
+import { SunsetDecor } from "./grain-noise-texture/Decor";
+import { SleeveDecor } from "./halftone/Decor";
+import { MeshworkDecor } from "./particle-effects/Decor";
+import { AsciiBustDecor } from "./ascii-rendering/Decor";
 import { DitherDecor } from "./dithering/Decor";
 import { OpArtDecor } from "./op-art/Decor";
-import {
-  ParallaxDecor,
-  ParticlesDecor,
-  ScrollytellingDecor,
-  SmoothScrollDecor,
-} from "./interactive";
 import { CustomCursorDecor } from "./custom-cursor/Decor";
 import { InfiniteCanvasSampleDecor } from "./infinite-canvas/Decor";
 import { KineticTypeDecor } from "./kinetic-typography/Decor";
@@ -72,30 +72,54 @@ import { RisographDecor } from "./risograph/Decor";
 import { ArtNouveauDecor } from "./art-nouveau/Decor";
 import { GlitchDecor } from "./glitch-effect/Decor";
 import { MagneticDecor } from "./magnetic-button/Decor";
+import { SmoothScrollPageDecor } from "./smooth-scroll/Decor";
+import { LongDroughtDecor } from "./scrollytelling/Decor";
+import { CloudForestDecor } from "./parallax-scrolling/Decor";
+import { OakmoorDecor } from "./split-screen-layout/Decor";
+import { OstraDecor } from "./broken-grid-layout/Decor";
+import { TideReportDecor } from "./scroll-driven-animation/Decor";
 import { UkiyoeDecor } from "./ukiyo-e/Decor";
 import { LiquidGlassLensDecor } from "./liquid-glass/Decor";
-import { FluentRevealDecor } from "./fluent-design/Decor";
-import { MaterialRippleDecor } from "./material-design/Decor";
+import { FluentDesktopDecor } from "./fluent-design/Decor";
+import { MaterialMailDecor } from "./material-design/Decor";
 import { GeocitiesDecor } from "./web-1-0-geocities/Decor";
 import { RetroWindowsDecor } from "./retro-windows-ui/Decor";
 import { Y2kDecor } from "./y2k/Decor";
 import { FrutigerAeroDecor } from "./frutiger-aero/Decor";
-import { SkeuomorphismDecor } from "./skeuomorphism/Decor";
+import { SkeuomorphismRadioDecor } from "./skeuomorphism/Decor";
 import { PixelArtDecor } from "./pixel-art-ui/Decor";
 import { ClassicMacDecor } from "./classic-mac-ui/Decor";
 import { CybercoreDecor } from "./cybercore/Decor";
 import { MaterialYouDecor } from "./material-you/Decor";
-import { CardDeckDecor } from "./card-based-layout/Decor";
+import { RecipeBoardDecor } from "./card-based-layout/Decor";
 import { BentoTilesDecor } from "./bento-box-grid/Decor";
 import { MasonryWallDecor } from "./masonry-layout/Decor";
 import { CollageDecor } from "./collage/Decor";
-import { PopArtPanelDecor } from "./pop-art/Decor";
-import { PointillismFieldDecor } from "./pointillism/Decor";
+import { PopArtDecor } from "./pop-art/Decor";
+import { PointillismDecor } from "./pointillism/Decor";
+import { ArtDecoDecor } from "./art-deco/Decor";
+import { BauhausDecor } from "./bauhaus/Decor";
+import { ConstructivismDecor } from "./constructivism/Decor";
+import { DeStijlDecor } from "./de-stijl/Decor";
 import { HandDrawnUiDecor } from "./hand-drawn-ui/Decor";
 import { PsychedelicDecor } from "./psychedelic/Decor";
 import { SynthwaveDecor } from "./synthwave-outrun/Decor";
 import { DuotoneDecor } from "./duotone/Decor";
 import { VaporwaveDecor } from "./vaporwave/Decor";
+import { AuroraLightsDecor } from "./aurora-ui/Decor";
+import { GlassBankDecor } from "./glassmorphism/Decor";
+import { ClayPebbleDecor } from "./claymorphism/Decor";
+import { NeumorphismHomeDecor } from "./neumorphism/Decor";
+import { AntiDesignDecor } from "./anti-design/Decor";
+import { BrutalismDecor } from "./brutalism/Decor";
+import { NeubrutalismDecor } from "./neubrutalism/Decor";
+import { SwissDecor } from "./minimalism-swiss/Decor";
+import { EditorialDecor } from "./editorial-layout/Decor";
+import { QuietLuxuryDecor } from "./quiet-luxury/Decor";
+import { MidCenturyDecor } from "./mid-century-modern/Decor";
+import { CyberpunkDecor } from "./cyberpunk-ui/Decor";
+import { MaximalismDecor } from "./maximalism-web/Decor";
+import { FlatDesignDecor } from "./flat-design/Decor";
 
 import terminalUi from "./terminal-ui/sample.module.css";
 import netArt from "./net-art/sample.module.css";
@@ -152,6 +176,73 @@ import neumorphism from "./neumorphism/sample.module.css";
 import skeuomorphism from "./skeuomorphism/sample.module.css";
 import vaporwave from "./vaporwave/sample.module.css";
 import y2k from "./y2k/sample.module.css";
+import { template as asciiRenderingWords } from "./ascii-rendering/words";
+import { template as cybercoreWords } from "./cybercore/words";
+import { template as editorialLayoutWords } from "./editorial-layout/words";
+import { template as handDrawnUiWords } from "./hand-drawn-ui/words";
+import { template as quietLuxuryWords } from "./quiet-luxury/words";
+import { template as webglImageDistortionWords } from "./webgl-image-distortion/words";
+import { template as antiDesignWords } from "./anti-design/words";
+import { template as artNouveauWords } from "./art-nouveau/words";
+import { template as brokenGridLayoutWords } from "./broken-grid-layout/words";
+import { template as cardBasedLayoutWords } from "./card-based-layout/words";
+import { template as classicMacUiWords } from "./classic-mac-ui/words";
+import { template as collageWords } from "./collage/words";
+import { template as customCursorWords } from "./custom-cursor/words";
+import { template as ditheringWords } from "./dithering/words";
+import { template as duotoneWords } from "./duotone/words";
+import { template as fluentDesignWords } from "./fluent-design/words";
+import { template as frutigerAeroWords } from "./frutiger-aero/words";
+import { template as glitchEffectWords } from "./glitch-effect/words";
+import { template as infiniteCanvasWords } from "./infinite-canvas/words";
+import { template as kineticTypographyWords } from "./kinetic-typography/words";
+import { template as magneticButtonWords } from "./magnetic-button/words";
+import { template as masonryLayoutWords } from "./masonry-layout/words";
+import { template as materialDesignWords } from "./material-design/words";
+import { template as materialYouWords } from "./material-you/words";
+import { template as maximalismWebWords } from "./maximalism-web/words";
+import { template as midCenturyModernWords } from "./mid-century-modern/words";
+import { template as parallaxScrollingWords } from "./parallax-scrolling/words";
+import { template as particleEffectsWords } from "./particle-effects/words";
+import { template as pixelArtUiWords } from "./pixel-art-ui/words";
+import { template as psychedelicWords } from "./psychedelic/words";
+import { template as retroWindowsUiWords } from "./retro-windows-ui/words";
+import { template as scrollytellingWords } from "./scrollytelling/words";
+import { template as smoothScrollWords } from "./smooth-scroll/words";
+import { template as splitScreenLayoutWords } from "./split-screen-layout/words";
+import { template as synthwaveOutrunWords } from "./synthwave-outrun/words";
+import { template as viewTransitionsWords } from "./view-transitions/words";
+import { template as web10GeocitiesWords } from "./web-1-0-geocities/words";
+import { template as artDecoWords } from "./art-deco/words";
+import { template as bauhausWords } from "./bauhaus/words";
+import { template as constructivismWords } from "./constructivism/words";
+import { template as deStijlWords } from "./de-stijl/words";
+import { template as grainNoiseTextureWords } from "./grain-noise-texture/words";
+import { template as halftoneWords } from "./halftone/words";
+import { template as liquidMetalWords } from "./liquid-metal/words";
+import { template as opArtWords } from "./op-art/words";
+import { template as pointillismWords } from "./pointillism/words";
+import { template as popArtWords } from "./pop-art/words";
+import { template as risographWords } from "./risograph/words";
+import { template as scrollDrivenAnimationWords } from "./scroll-driven-animation/words";
+import { template as shaderMeshGradientWords } from "./shader-mesh-gradient/words";
+import { template as ukiyoEWords } from "./ukiyo-e/words";
+import { template as webgl3dSceneWords } from "./webgl-3d-scene/words";
+import { template as auroraUiWords } from "./aurora-ui/words";
+import { template as bentoBoxGridWords } from "./bento-box-grid/words";
+import { template as brutalismWords } from "./brutalism/words";
+import { template as claymorphismWords } from "./claymorphism/words";
+import { template as cyberpunkUiWords } from "./cyberpunk-ui/words";
+import { template as flatDesignWords } from "./flat-design/words";
+import { template as glassmorphismWords } from "./glassmorphism/words";
+import { template as liquidGlassWords } from "./liquid-glass/words";
+import { template as memphisDesignWords } from "./memphis-design/words";
+import { template as minimalismSwissWords } from "./minimalism-swiss/words";
+import { template as neubrutalismWords } from "./neubrutalism/words";
+import { template as neumorphismWords } from "./neumorphism/words";
+import { template as skeuomorphismWords } from "./skeuomorphism/words";
+import { template as vaporwaveWords } from "./vaporwave/words";
+import { template as y2kWords } from "./y2k/words";
 
 /**
  * One entry per style in web/samples/<slug>/.
@@ -171,73 +262,73 @@ function css(module: Readonly<Record<string, string>>, Decor?: DecorComponent, w
 }
 
 const SAMPLES: Record<string, Sample> = {
-  "ascii-rendering": css(asciiRendering, AsciiFieldDecor),
-  cybercore: css(cybercore, CybercoreDecor),
-  "editorial-layout": css(editorialLayout),
-  "hand-drawn-ui": css(handDrawnUi, HandDrawnUiDecor),
-  "quiet-luxury": css(quietLuxury),
-  "webgl-image-distortion": css(webglImageDistortion, shader("distort", webglImageDistortion.gl, true)),
-  "anti-design": css(antiDesign),
-  "art-nouveau": css(artNouveau, ArtNouveauDecor),
-  "broken-grid-layout": css(brokenGridLayout),
-  "card-based-layout": css(cardBasedLayout, CardDeckDecor),
-  "classic-mac-ui": css(classicMacUi, ClassicMacDecor),
-  "collage": css(collage, CollageDecor),
-  "custom-cursor": css(customCursor, CustomCursorDecor),
-  "dithering": css(dithering, DitherDecor),
-  "duotone": css(duotone, DuotoneDecor),
-  "fluent-design": css(fluentDesign, FluentRevealDecor),
-  "frutiger-aero": css(frutigerAero, FrutigerAeroDecor),
-  "glitch-effect": css(glitchEffect, GlitchDecor),
-  "infinite-canvas": css(infiniteCanvas, InfiniteCanvasSampleDecor),
-  "kinetic-typography": css(kineticTypography, KineticTypeDecor),
-  "magnetic-button": css(magneticButton, MagneticDecor),
-  "masonry-layout": css(masonryLayout, MasonryWallDecor),
-  "material-design": css(materialDesign, MaterialRippleDecor),
-  "material-you": css(materialYou, MaterialYouDecor),
-  "maximalism-web": css(maximalismWeb),
-  "mid-century-modern": css(midCenturyModern),
-  "parallax-scrolling": css(parallaxScrolling, ParallaxDecor),
-  "particle-effects": css(particleEffects, ParticlesDecor),
-  "pixel-art-ui": css(pixelArtUi, PixelArtDecor),
-  "psychedelic": css(psychedelic, PsychedelicDecor),
-  "retro-windows-ui": css(retroWindowsUi, RetroWindowsDecor),
-  "scrollytelling": css(scrollytelling, ScrollytellingDecor),
-  "smooth-scroll": css(smoothScroll, SmoothScrollDecor),
-  "split-screen-layout": css(splitScreenLayout),
-  "synthwave-outrun": css(synthwaveOutrun, SynthwaveDecor),
-  "view-transitions": css(viewTransitions, ViewTransitionsDecor),
-  "web-1-0-geocities": css(web10Geocities, GeocitiesDecor),
-  "art-deco": css(artDeco),
-  bauhaus: css(bauhaus),
-  constructivism: css(constructivism),
-  "de-stijl": css(deStijl),
-  "grain-noise-texture": css(grainNoiseTexture),
-  halftone: css(halftone, HalftoneDecor),
-  "liquid-metal": css(liquidMetal, shader("metal", liquidMetal.gl, true)),
-  "op-art": css(opArt, OpArtDecor),
-  pointillism: css(pointillism, PointillismFieldDecor),
-  "pop-art": css(popArt, PopArtPanelDecor),
-  risograph: css(risograph, RisographDecor),
-  "scroll-driven-animation": css(scrollDrivenAnimation),
-  "shader-mesh-gradient": css(shaderMeshGradient, shader("mesh", shaderMeshGradient.gl)),
-  "ukiyo-e": css(ukiyoE, UkiyoeDecor),
-  "webgl-3d-scene": css(webgl3dScene, shader("scene", webgl3dScene.gl, true)),
-  "aurora-ui": css(auroraUi),
-  "bento-box-grid": css(bentoBoxGrid, BentoTilesDecor),
-  brutalism: css(brutalism),
-  claymorphism: css(claymorphism),
-  "cyberpunk-ui": css(cyberpunkUi),
-  "flat-design": css(flatDesign),
-  glassmorphism: css(glassmorphism),
-  "liquid-glass": css(liquidGlass, LiquidGlassLensDecor),
-  "memphis-design": css(memphisDesign, MemphisDecor),
-  "minimalism-swiss": css(minimalismSwiss),
-  neubrutalism: css(neubrutalism),
-  neumorphism: css(neumorphism),
-  skeuomorphism: css(skeuomorphism, SkeuomorphismDecor),
-  vaporwave: css(vaporwave, VaporwaveDecor),
-  y2k: css(y2k, Y2kDecor),
+  "ascii-rendering": css(asciiRendering, AsciiBustDecor, asciiRenderingWords),
+  cybercore: css(cybercore, CybercoreDecor, cybercoreWords),
+  "editorial-layout": css(editorialLayout, EditorialDecor, editorialLayoutWords),
+  "hand-drawn-ui": css(handDrawnUi, HandDrawnUiDecor, handDrawnUiWords),
+  "quiet-luxury": css(quietLuxury, QuietLuxuryDecor, quietLuxuryWords),
+  "webgl-image-distortion": css(webglImageDistortion, RippleDecor, webglImageDistortionWords),
+  "anti-design": css(antiDesign, AntiDesignDecor, antiDesignWords),
+  "art-nouveau": css(artNouveau, ArtNouveauDecor, artNouveauWords),
+  "broken-grid-layout": css(brokenGridLayout, OstraDecor, brokenGridLayoutWords),
+  "card-based-layout": css(cardBasedLayout, RecipeBoardDecor, cardBasedLayoutWords),
+  "classic-mac-ui": css(classicMacUi, ClassicMacDecor, classicMacUiWords),
+  "collage": css(collage, CollageDecor, collageWords),
+  "custom-cursor": css(customCursor, CustomCursorDecor, customCursorWords),
+  "dithering": css(dithering, DitherDecor, ditheringWords),
+  "duotone": css(duotone, DuotoneDecor, duotoneWords),
+  "fluent-design": css(fluentDesign, FluentDesktopDecor, fluentDesignWords),
+  "frutiger-aero": css(frutigerAero, FrutigerAeroDecor, frutigerAeroWords),
+  "glitch-effect": css(glitchEffect, GlitchDecor, glitchEffectWords),
+  "infinite-canvas": css(infiniteCanvas, InfiniteCanvasSampleDecor, infiniteCanvasWords),
+  "kinetic-typography": css(kineticTypography, KineticTypeDecor, kineticTypographyWords),
+  "magnetic-button": css(magneticButton, MagneticDecor, magneticButtonWords),
+  "masonry-layout": css(masonryLayout, MasonryWallDecor, masonryLayoutWords),
+  "material-design": css(materialDesign, MaterialMailDecor, materialDesignWords),
+  "material-you": css(materialYou, MaterialYouDecor, materialYouWords),
+  "maximalism-web": css(maximalismWeb, MaximalismDecor, maximalismWebWords),
+  "mid-century-modern": css(midCenturyModern, MidCenturyDecor, midCenturyModernWords),
+  "parallax-scrolling": css(parallaxScrolling, CloudForestDecor, parallaxScrollingWords),
+  "particle-effects": css(particleEffects, MeshworkDecor, particleEffectsWords),
+  "pixel-art-ui": css(pixelArtUi, PixelArtDecor, pixelArtUiWords),
+  "psychedelic": css(psychedelic, PsychedelicDecor, psychedelicWords),
+  "retro-windows-ui": css(retroWindowsUi, RetroWindowsDecor, retroWindowsUiWords),
+  "scrollytelling": css(scrollytelling, LongDroughtDecor, scrollytellingWords),
+  "smooth-scroll": css(smoothScroll, SmoothScrollPageDecor, smoothScrollWords),
+  "split-screen-layout": css(splitScreenLayout, OakmoorDecor, splitScreenLayoutWords),
+  "synthwave-outrun": css(synthwaveOutrun, SynthwaveDecor, synthwaveOutrunWords),
+  "view-transitions": css(viewTransitions, ViewTransitionsDecor, viewTransitionsWords),
+  "web-1-0-geocities": css(web10Geocities, GeocitiesDecor, web10GeocitiesWords),
+  "art-deco": css(artDeco, ArtDecoDecor, artDecoWords),
+  bauhaus: css(bauhaus, BauhausDecor, bauhausWords),
+  constructivism: css(constructivism, ConstructivismDecor, constructivismWords),
+  "de-stijl": css(deStijl, DeStijlDecor, deStijlWords),
+  "grain-noise-texture": css(grainNoiseTexture, SunsetDecor, grainNoiseTextureWords),
+  halftone: css(halftone, SleeveDecor, halftoneWords),
+  "liquid-metal": css(liquidMetal, ChromeDecor, liquidMetalWords),
+  "op-art": css(opArt, OpArtDecor, opArtWords),
+  pointillism: css(pointillism, PointillismDecor, pointillismWords),
+  "pop-art": css(popArt, PopArtDecor, popArtWords),
+  risograph: css(risograph, RisographDecor, risographWords),
+  "scroll-driven-animation": css(scrollDrivenAnimation, TideReportDecor, scrollDrivenAnimationWords),
+  "shader-mesh-gradient": css(shaderMeshGradient, MeshDecor, shaderMeshGradientWords),
+  "ukiyo-e": css(ukiyoE, UkiyoeDecor, ukiyoEWords),
+  "webgl-3d-scene": css(webgl3dScene, SpeakerDecor, webgl3dSceneWords),
+  "aurora-ui": css(auroraUi, AuroraLightsDecor, auroraUiWords),
+  "bento-box-grid": css(bentoBoxGrid, BentoTilesDecor, bentoBoxGridWords),
+  brutalism: css(brutalism, BrutalismDecor, brutalismWords),
+  claymorphism: css(claymorphism, ClayPebbleDecor, claymorphismWords),
+  "cyberpunk-ui": css(cyberpunkUi, CyberpunkDecor, cyberpunkUiWords),
+  "flat-design": css(flatDesign, FlatDesignDecor, flatDesignWords),
+  glassmorphism: css(glassmorphism, GlassBankDecor, glassmorphismWords),
+  "liquid-glass": css(liquidGlass, LiquidGlassLensDecor, liquidGlassWords),
+  "memphis-design": css(memphisDesign, MemphisDecor, memphisDesignWords),
+  "minimalism-swiss": css(minimalismSwiss, SwissDecor, minimalismSwissWords),
+  neubrutalism: css(neubrutalism, NeubrutalismDecor, neubrutalismWords),
+  neumorphism: css(neumorphism, NeumorphismHomeDecor, neumorphismWords),
+  skeuomorphism: css(skeuomorphism, SkeuomorphismRadioDecor, skeuomorphismWords),
+  vaporwave: css(vaporwave, VaporwaveDecor, vaporwaveWords),
+  y2k: css(y2k, Y2kDecor, y2kWords),
   "terminal-ui": css(terminalUi, TerminalDecor, terminalUiWords),
   "net-art": css(netArt, NetArtDecor, netArtWords),
   "pc-98": css(pc98, Pc98Decor, pc98Words),

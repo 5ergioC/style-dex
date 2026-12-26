@@ -1,116 +1,157 @@
-/* Frutiger Aero decor (FrutigerAeroDecor): one layer behind the copy. Doubled class beats ".root > *". */
-.layer.layer {
+/* The valley and the Aero chrome. Doubled classes beat the template's `.root > *`. Sizes in --u, 1/960 of the sample. */
+.valley.valley {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
-  pointer-events: none;
-}
-
-/* Sun in the top corner, with a soft halo. */
-.sun {
-  position: absolute;
-  top: -9rem;
-  right: -7rem;
-  width: 24rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #ffffff 0 9%,
-    rgb(255 255 255 / 0.8) 14%,
-    rgb(255 250 215 / 0.35) 28%,
-    rgb(255 255 255 / 0.08) 48%,
-    transparent 66%
-  );
+  background:
+    linear-gradient(rgb(127 211 247 / 0.5), transparent 45%),
+    url("/sample-img/frutiger-aero-valley.webp") 62% 60% / cover;
 }
 
 .flare {
   position: absolute;
+  left: calc(700 * var(--u));
+  top: calc(-80 * var(--u));
+  width: calc(380 * var(--u));
   aspect-ratio: 1;
-  translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, transparent 52%, var(--tint) 62% 72%, transparent 74%), radial-gradient(circle, var(--tint), transparent 70%);
+  background: radial-gradient(circle, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 60%);
 }
 
-.cloud {
-  position: absolute;
-  height: auto;
-  filter: drop-shadow(0 6px 8px rgb(0 70 120 / 0.15));
-}
-
-.cloudA {
-  top: 18%;
-  right: 14%;
-  width: clamp(7rem, 22cqi, 13rem);
-  opacity: 0.92;
-}
-
-.cloudB {
-  top: 4%;
-  left: 40%;
-  width: clamp(5rem, 14cqi, 8.5rem);
-  opacity: 0.75;
-}
-
-/* Glossy bubble: bright highlight top left, clear middle, aqua rim and a faint bottom reflection. */
 .bubble {
   position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--size) * var(--b, var(--u)));
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  border: 1px solid rgb(255 255 255 / 0.85);
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgb(255 255 255 / 0.95) 0 8%,
+    rgb(255 255 255 / 0.15) 24%,
+    rgb(127 211 247 / 0.25) 60%,
+    rgb(255 255 255 / 0.55) 100%
+  );
+  box-shadow: inset 0 0 12px rgb(255 255 255 / 0.6);
+  cursor: pointer;
+}
+
+.titlebar.titlebar {
+  grid-area: window;
+  z-index: 2;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--titlebar);
+  padding: 0 1rem;
+  color: #112233;
+  font-size: max(0.9375rem, calc(15 * var(--u)));
+}
+
+.titlebar span {
+  display: flex;
+  gap: 4px;
+}
+
+.titlebar i {
+  width: max(1.75rem, calc(28 * var(--u)));
+  height: max(1.125rem, calc(18 * var(--u)));
+  border: 1px solid #6c93aa;
+  border-radius: 4px;
+  background: linear-gradient(#f4fbff, #b9d9ea);
+}
+
+.titlebar .close {
+  width: max(2.75rem, calc(44 * var(--u)));
+  border-color: #7a1e0d;
+  background: linear-gradient(#f2a08f, #c0361b 55%, #d9583c);
+}
+
+/* Glossy tiles at the foot of the window: each one is a colour for the glass. */
+.tints.tints {
+  grid-area: window;
+  z-index: 2;
+  align-self: end;
+  display: flex;
+  gap: max(0.75rem, calc(22 * var(--u)));
+  padding: 0 0 calc(var(--frame) + 38 * var(--u)) calc(var(--frame) + var(--inset));
+}
+
+.tints input {
+  appearance: none;
+  width: max(3rem, calc(64 * var(--u)));
+  aspect-ratio: 1;
+  margin: 0;
+  border-radius: 22%;
   background:
-    radial-gradient(ellipse 34% 22% at 36% 24%, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0) 100%),
-    radial-gradient(ellipse 40% 16% at 56% 86%, rgb(255 255 255 / 0.45), transparent),
-    radial-gradient(circle at 50% 50%, rgb(255 255 255 / 0.05) 55%, rgb(140 225 255 / 0.35) 80%, rgb(255 255 255 / 0.7));
-  box-shadow: inset -3px -4px 8px rgb(0 120 180 / 0.18);
+    linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.1) 48%, transparent 50%),
+    linear-gradient(135deg, #e9f8ff, var(--tile, #7fd3f7));
+  box-shadow:
+    0 4px 10px rgb(0 60 90 / 0.25),
+    inset 0 1px 0 #ffffff;
+  cursor: pointer;
+}
+
+.tints [data-tint="lagoon"] {
+  --tile: #7fe5e0;
+}
+
+.tints [data-tint="leaf"] {
+  --tile: #b5e58c;
+}
+
+.tints [data-tint="dusk"] {
+  --tile: #b9c4f5;
+}
+
+.tints input:checked {
+  outline: 2px solid #1b6fa8;
+  outline-offset: 2px;
+}
+
+.tints input:focus-visible {
+  outline: 3px solid #0b3d2e;
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .bubble {
-    animation: bob var(--dur, 8s) ease-in-out infinite alternate;
+    animation: bob var(--dur) ease-in-out infinite alternate;
   }
 
-  .cloudA {
-    animation: drift 40s ease-in-out infinite alternate;
-  }
-
-  .cloudB {
-    animation: drift 52s ease-in-out infinite alternate-reverse;
-  }
-
-  .layer[data-offscreen] :is(.bubble, .cloud) {
+  .valley[data-offscreen] .bubble {
     animation-play-state: paused;
+  }
+
+  .tints input {
+    transition: transform 200ms;
+  }
+
+  .tints input:hover {
+    transform: translateY(-3px);
   }
 }
 
 @keyframes bob {
+  from {
+    transform: translateY(7px);
+  }
   to {
-    transform: translateY(-14px);
+    transform: translateY(-9px);
   }
 }
 
-@keyframes drift {
-  to {
-    transform: translateX(-2.5rem);
-  }
-}
-
-/* Narrow samples: smaller sun, no flare discs, the far cloud and the smallest bubbles step back. */
-@container (max-width: 36rem) {
-  .sun {
-    width: 16rem;
-    top: -7rem;
-    right: -6rem;
-  }
-
-  .flare,
-  .cloudB {
-    display: none;
-  }
-
+/* Narrow: the window fills the width, the valley shows above and below it with smaller bubbles. */
+@container (max-width: 47.99rem) {
   .bubble {
-    opacity: 0.7;
+    --b: calc(var(--u) * 1.4);
+    top: calc(var(--y) * 0.32 * var(--u));
+  }
+
+  .tints.tints {
+    padding-bottom: calc(var(--frame) + 1.25rem);
   }
 }

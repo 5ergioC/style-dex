@@ -1,119 +1,198 @@
-/* Cybercore decor (CybercoreDecor). Doubled class beats the template's ".root > *" rule. */
-.group.group {
+/* Cybercore decor. --u is one pixel of the 960px wide photo; doubled classes beat the template's ".root > *" rule. */
+.window.window {
   position: absolute;
   z-index: 0;
-  inset: 0;
+  top: calc(120 * var(--u));
+  right: calc(70 * var(--u));
+  width: calc(380 * var(--u));
+  padding: 3px;
+  background: #c0c7d1;
+  box-shadow: inset -1px -1px #3a4255, inset 1px 1px #ffffff, 0 0 24px rgb(0 229 255 / 0.33);
   pointer-events: none;
 }
 
-.group svg {
-  display: block;
-  width: 100%;
-  height: auto;
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 1.375rem;
+  padding: 0 3px 0 0.5rem;
+  background: linear-gradient(90deg, #1f3cff, #00e5ff);
+  color: #ffffff;
+  font: 700 0.8125rem/1 Tahoma, sans-serif;
 }
 
-/* The planet: NASA Blue Marble (public domain) with a cyan glow. */
+.caption i {
+  width: 1rem;
+  height: 0.875rem;
+  background: #c0c7d1;
+  box-shadow: inset -1px -1px #3a4255, inset 1px 1px #ffffff;
+  color: #0a0f2c;
+  font: 700 0.6875rem/0.875rem Tahoma, sans-serif;
+  text-align: center;
+}
+
+.view {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(360 * var(--u));
+  margin-top: 3px;
+  overflow: hidden;
+  background: #000000;
+}
+
 .planet {
-  position: absolute;
-  top: 8%;
-  right: 8%;
-  width: clamp(5.5rem, 22cqi, 11rem);
+  position: relative;
+  width: calc(270 * var(--u));
   aspect-ratio: 1;
   border-radius: 50%;
   background: url("/sample-img/blue-marble.webp") center / 112%;
-  box-shadow: 0 0 30px rgb(0 229 255 / 0.6);
+  box-shadow: 0 0 40px rgb(0 229 255 / 0.6);
 }
 
-/* Its orbit is drawn twice: whole behind the planet, then the near half in front of it. */
 .orbit {
   position: absolute;
-  top: calc(8% + clamp(2.25rem, 8.5cqi, 4.25rem));
-  right: calc(8% - clamp(1.5rem, 5.5cqi, 2.75rem));
-  width: clamp(9.5rem, 34cqi, 17rem);
-  height: clamp(1.5rem, 5cqi, 2.5rem);
-  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  width: calc(360 * var(--u));
+  height: calc(84 * var(--u));
+  translate: -50% -50%;
+  rotate: -18deg;
   border: 2px solid #00e5ff;
-  rotate: -14deg;
+  border-radius: 50%;
   box-shadow: 0 0 10px #00e5ff;
 }
 
 .planet + .orbit {
-  clip-path: inset(50% -1rem -1rem);
+  clip-path: inset(50% -20px -20px);
 }
 
-/* Chrome ring sweeping behind the hero title: a thin stroke, so the chrome title stays readable. */
-.group .ring {
+/* The satellite rides both copies of the orbit, so the planet hides it on the far side. */
+.orbit i {
   position: absolute;
-  top: clamp(1.25rem, 5cqi, 3rem);
-  left: -4%;
-  width: 80%;
-  height: clamp(6rem, 22cqi, 11rem);
-  rotate: -5deg;
-  opacity: 0.85;
-  filter: drop-shadow(0 0 4px rgb(0 229 255 / 0.7));
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: #ffb3d9;
+  box-shadow: 0 0 8px 2px #ffb3d9;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-distance: 14%;
+  animation: orbit 9s linear infinite;
 }
 
-.star {
+.badge {
   position: absolute;
-  display: block;
-  filter: drop-shadow(0 0 3px #00e5ff);
+  left: calc(-90 * var(--u));
+  top: calc(320 * var(--u));
+  padding: 0.5rem 0.875rem;
+  border: 1px solid #ffb3d9;
+  background: rgb(10 15 44 / 0.82);
+  box-shadow: 0 0 12px rgb(255 179 217 / 0.5);
+  color: #ffb3d9;
+  font: max(0.75rem, calc(12 * var(--u))) "Courier New", monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  rotate: -6deg;
 }
 
-.butterfly {
+.spark {
   position: absolute;
-  top: 40%;
-  right: calc(9% + clamp(5rem, 20cqi, 10rem));
-  width: 27px;
+  left: calc(-40 * var(--u));
+  top: calc(-24 * var(--u));
+  width: calc(26 * var(--u));
+  aspect-ratio: 1;
+  background: #ffffff;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: twinkle 3s ease-in-out infinite alternate;
 }
 
-.cursor {
-  position: absolute;
-  top: calc(10% + clamp(6rem, 22cqi, 11rem));
-  right: 7%;
-  width: 20px;
+.spark + .spark {
+  left: calc(370 * var(--u));
+  top: calc(-50 * var(--u));
+  width: calc(16 * var(--u));
+  animation-delay: -1.2s;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .planet {
-    animation: glow 4s ease-in-out infinite alternate;
-  }
-
-  .star {
-    animation: twinkle 3s ease-in-out infinite alternate;
-  }
-
-  .butterfly {
-    animation: drift 5s ease-in-out infinite alternate;
-  }
-
-  .group[data-offscreen] :is(.planet, .star, .butterfly) {
-    animation-play-state: paused;
-  }
+.spark + .spark + .spark {
+  left: calc(10 * var(--u));
+  top: calc(400 * var(--u));
+  width: calc(21 * var(--u));
+  animation-delay: -2.1s;
 }
 
-@keyframes glow {
+.window[data-offscreen] :is(.spark, .orbit i) {
+  animation-play-state: paused;
+}
+
+.taskbar {
+  order: 3;
+  display: flex;
+  justify-content: space-between;
+  padding: 4px;
+  background: #c0c7d1;
+  box-shadow: inset 0 1px #ffffff;
+  color: #0a0f2c;
+  font: 700 0.8125rem/1.2 Tahoma, sans-serif;
+}
+
+.taskbar span {
+  padding: 0.25rem 0.75rem;
+  box-shadow: inset -1px -1px #3a4255, inset 1px 1px #ffffff;
+}
+
+@keyframes orbit {
+  from {
+    offset-distance: 0%;
+  }
   to {
-    box-shadow: 0 0 46px rgb(0 229 255 / 0.9);
+    offset-distance: 100%;
   }
 }
 
 @keyframes twinkle {
   to {
-    opacity: 0.25;
-    transform: scale(0.7);
+    opacity: 0.35;
+    scale: 0.7;
   }
 }
 
-@keyframes drift {
-  to {
-    transform: translate(-6px, -8px) rotate(-6deg);
+/* Narrow: the planet window follows the log, nearly full width. */
+@container (max-width: 45.99rem) {
+  .window.window {
+    position: relative;
+    inset: auto;
+    order: 1;
+    justify-self: center;
+    --u: min(100cqi / 414, 1.15px);
+    margin: 0.5rem 0 1.5rem;
   }
-}
 
-@container (max-width: 36rem) {
-  .star,
-  .butterfly,
-  .cursor {
-    display: none;
+  .badge {
+    left: -0.5rem;
+    top: auto;
+    bottom: 1rem;
+  }
+
+  .spark {
+    left: auto;
+    right: 1rem;
+    top: 2.5rem;
+    width: 1.25rem;
+  }
+
+  .spark + .spark {
+    left: 1rem;
+    top: 3rem;
+    width: 0.875rem;
+  }
+
+  .spark + .spark + .spark {
+    left: auto;
+    right: 2.5rem;
+    top: auto;
+    bottom: 1rem;
+    width: 1rem;
   }
 }

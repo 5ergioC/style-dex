@@ -1,79 +1,184 @@
 /*
- * Magnetic button: buttons translate 0.4 of the pointer's offset, their icon 0.6 (parallax inside the shell),
- * inside an activation field larger than the button (dashed rings), and spring back on leaving (overshooting
- * ease below). MagneticDecor (./Decor.tsx) adds a row of round icon buttons after the hero; at rest one of
- * them leans toward a drawn pointer. Off on touch and under reduced motion (data: traits, motion, tokens).
+ * Magnetic button: a freelance designer's page around one big round button. Magnets translate 0.4 of the pointer's
+ * offset and their labels 0.6, inside a field larger than the button (the dashed ring), and spring back on leaving
+ * (overshooting ease). Decor.tsx writes --mx/--my. Off on touch and under reduced motion, where the page keeps the
+ * photo's pose (data: traits, motion, tokens).
  */
 .root,
 .site {
-  --bg: #f3efe8;
-  --fg: #1d1d1d;
-  --muted: #45413b;
-  --surface: #ffffff;
-  --surface-fg: #1d1d1d;
-  --accent: #1d1d1d;
-  --accent-fg: #f3efe8;
-  --border: #d8d1c6;
+  --bg: #f1efea;
+  --fg: #141414;
+  --muted: #55524c;
+  --surface: #f8f7f4;
+  --surface-fg: #141414;
+  --accent: #2d4cff;
+  --accent-fg: #ffffff;
+  --border: #cfcbc2;
   --border-w: 1px;
-  --radius: 16px;
+  --radius: 20px;
   --radius-btn: 999px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI", system-ui, sans-serif;
   --display-weight: 600;
-  --display-tracking: -0.03em;
-  --btn2-fg: #1d1d1d;
-  --btn2-border: #1d1d1d;
+  --display-tracking: -0.045em;
+  --btn2-fg: #141414;
+  --btn2-border: #141414;
   --field-bg: #ffffff;
-  --focus: #ff5a36;
+  --focus: #141414;
 }
 
-/* The decor's button row comes between the hero and the cards. */
-.root [data-part="grid"] {
-  order: 2;
+.root {
+  --disc: 20.8cqi;
+  --lift: -5cqi;
+  padding: 2.7cqi 4.2cqi 4.2cqi;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    "nav nav"
+    "title title"
+    "lead button"
+    "eyebrow button"
+    "socials button"
+    "hint more"
+    "grid grid";
+  gap: 0;
 }
 
+.root [data-part="hero"],
 .root [data-part="actions"] {
-  gap: 2rem;
-  padding: 1.5rem 0.75rem;
+  display: contents;
 }
 
-.root [data-part="button"] {
+.root [data-part="eyebrow"] {
+  grid-area: eyebrow;
+  align-self: end;
+  margin-top: 5cqi;
+  font-family: var(--font);
+}
+
+.root [data-part="title"] {
+  grid-area: title;
+  max-width: 5.2em;
+  margin-top: 3.9cqi;
+  font-size: clamp(2.75rem, 7.9cqi, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.055em;
+}
+
+.root [data-part="lead"] {
+  grid-area: lead;
+  max-width: 20em;
+  margin-top: 4cqi;
+  font-size: clamp(1rem, 1.85cqi, 1.45rem);
+  line-height: 1.45;
+}
+
+/* The big one. The button box is only its label; the disc is drawn behind it and follows a little less. */
+.root [data-part="button"][data-variant="primary"] {
   position: relative;
-  min-height: 3.5rem;
-  padding-inline: 2rem;
-  transition: transform 600ms cubic-bezier(0.2, 1.6, 0.4, 1), background-color 200ms;
+  top: var(--lift);
+  z-index: 2;
+  grid-area: button;
+  place-self: center;
+  width: var(--disc);
+  height: var(--disc);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  font-size: clamp(1rem, 2.1cqi, 1.6rem);
+  white-space: normal;
+  translate: calc(var(--mx, 0px) * 0.6) calc(var(--my, 0px) * 0.6);
+  transition: translate 600ms cubic-bezier(0.2, 1.6, 0.4, 1);
 }
 
-/* Each button's activation field, drawn as a faint dashed ring around it; solid accent while active. */
-.root [data-part="button"]::before {
+.root [data-part="button"][data-variant="primary"]::before {
   content: "";
   position: absolute;
-  inset: -0.75rem;
-  border: 1.5px dashed rgb(29 29 29 / 0.22);
-  border-radius: inherit;
-  pointer-events: none;
-  transition: border-color 200ms;
+  z-index: -1;
+  inset: 0;
+  border-radius: 50%;
+  background: #2d4cff;
+  box-shadow: 0 2.5cqi 5cqi rgb(45 76 255 / 0.35);
+  translate: calc(var(--mx, 0px) * -0.2) calc(var(--my, 0px) * -0.2);
+  transition:
+    translate 600ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    scale 200ms;
 }
 
-.root [data-part="button"][data-magnet="on"]::before {
-  border-color: #ff5a36;
-  border-style: solid;
+/* The photo's pose while no pointer is over the sample. */
+.root:not([data-live]) [data-part="button"][data-variant="primary"] {
+  --mx: calc(var(--disc) * 0.26);
+  --my: calc(var(--disc) * -0.17);
 }
 
-.root [data-part="button"][data-magnet="on"] {
-  transition-duration: 150ms;
+.root [data-part="button"][data-variant="primary"]:active::before {
+  scale: 0.96;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  grid-area: more;
+  margin-top: -4cqi;
+  place-self: start center;
+  background: #f1efea;
+  translate: calc(var(--mx, 0px) * 0.4) calc(var(--my, 0px) * 0.4);
+  transition:
+    translate 600ms cubic-bezier(0.2, 1.6, 0.4, 1),
+    background-color 200ms,
+    color 200ms;
+}
+
+.root [data-part="button"][data-variant="secondary"][data-pulled="on"] {
+  background: #141414;
+  color: #f1efea;
+}
+
+.root [data-part="button"][data-variant][data-pulled="on"],
+.root [data-part="button"][data-variant][data-pulled="on"]::before {
+  transition-duration: 120ms;
   transition-timing-function: ease-out;
 }
 
-.root [data-part="button"][data-variant="primary"][data-magnet="on"] {
-  background: #ff5a36;
-  border-color: #ff5a36;
-  color: #1d1d1d;
+.root [data-part="grid"] {
+  grid-area: grid;
+  margin-top: 4cqi;
 }
 
-/* Reduced motion: the buttons do not follow the pointer (./Decor.tsx), and the springy return is dropped
-   too; the colour change stays. */
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  padding: 1.5rem;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    --disc: clamp(9rem, 46cqi, 14rem);
+    --lift: 0px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "nav" "title" "lead" "button" "hint" "more" "eyebrow" "socials" "grid";
+    padding: 1rem 1rem 1.5rem;
+  }
+  .root [data-part="title"] {
+    margin-top: 1.75rem;
+    font-size: clamp(2.5rem, 13.5cqi, 4.5rem);
+  }
+  .root [data-part="lead"] {
+    margin-block: 1.25rem 1.5rem;
+  }
+  .root [data-part="button"][data-variant="secondary"] {
+    margin-block: 1rem 0.5rem;
+  }
+  .root [data-part="eyebrow"] {
+    margin-block: 1.5rem 0.75rem;
+  }
+  .root [data-part="grid"] {
+    margin-top: 2rem;
+  }
+}
+
+/* Reduced motion: nothing follows the pointer (./Decor.tsx) and the springy return is dropped too. */
 @media (prefers-reduced-motion: reduce) {
-  .root [data-part="button"] {
+  .root [data-part="button"][data-variant] {
     transition: background-color 200ms;
   }
 }

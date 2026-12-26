@@ -1,98 +1,116 @@
-/* Split screen: two full-height halves, image against a flat text panel, each with one job; the image half stays pinned while the text half scrolls; panels slide in on load (data: traits, tokens, motion).
- * The data breakpoint (48rem) switches the ratio from 1fr 1fr to a narrower photo; the halves only stack
- * below 30rem, so the split still reads in the small Compare columns. */
+/*
+ * Split screen: OAKMOOR's season page. Two halves, a photograph against a flat green panel, each with one job; the
+ * photograph stays pinned while the text half scrolls and the halves slide in on load (data: traits, tokens,
+ * motion). The data breakpoint (48rem) narrows the photograph; the halves only stack below 30rem, so the split
+ * still reads in the small Compare columns.
+ */
 .root,
 .site {
-  --bg: #f4efe7;
-  --fg: #1b1b1b;
-  --muted: #4c463d;
-  --surface: #ffffff;
-  --surface-fg: #1b1b1b;
-  --accent: #b04a25;
-  --accent-fg: #ffffff;
-  --border: #ddd4c6;
+  --bg: #1d3b2f;
+  --fg: #f1ece2;
+  --muted: #c7d3c9;
+  --surface: #17312a;
+  --surface-fg: #f1ece2;
+  --accent: #f1ece2;
+  --accent-fg: #1d3b2f;
+  --border: #4d6a5d;
   --border-w: 1px;
   --radius: 0px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --font-display: Georgia, "Times New Roman", serif;
-  --display-weight: 400;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 700;
   --display-tracking: -0.02em;
-  --btn2-fg: #1b1b1b;
-  --btn2-border: #1b1b1b;
-  --field-bg: #ffffff;
-  --focus: #b04a25;
+  --btn2-fg: #f1ece2;
+  --btn2-border: #f1ece2;
+  --field-bg: #17312a;
+  --field-border: #8fa89b;
+  --focus: #e8b98a;
+  color-scheme: dark;
 }
 
 .root {
-  --pad: clamp(1rem, 4cqi, 3rem);
+  --surface: transparent;
+  --pad: clamp(1rem, 5cqi, 4rem);
   grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto 1fr;
-  column-gap: 0;
+  grid-template-areas:
+    "photo nav"
+    "photo hero"
+    "photo grid";
+  grid-template-rows: auto auto 1fr;
+  gap: 0;
   padding: 0;
-  counter-reset: split;
 }
 
-/* The image half: a real grid column spanning both rows, pinned to the top of the viewport while the
-   text half scrolls past (sticky; the frame clips without becoming a scroll container). */
-.root::before {
-  content: "";
-  grid-column: 1;
-  grid-row: 1 / -1;
-  align-self: start;
-  position: sticky;
-  top: var(--try-h, 0px);
-  z-index: 0;
-  height: min(100%, calc(100svh - var(--try-h, 0px)));
-  min-height: 14rem;
-  background:
-    url("/sample-img/model-pose.webp") 50% 25% / cover,
-    #1d2d3b;
-}
-
-/* The text half: one flat panel, one job. */
-.root > [data-part="hero"],
-.root > [data-part="grid"] {
-  grid-column: 2;
-  margin-inline: var(--pad);
-}
-
+/* The text half's first screen: the title and the buttons sit at the foot, as tall as the photograph. */
 .root > [data-part="hero"] {
-  margin-top: var(--pad);
+  grid-area: hero;
+  align-content: end;
+  min-height: 57cqi;
+  margin-inline: var(--pad);
+  padding-bottom: 5.5cqi;
 }
 
+/* First line light, the rest bold. */
+.root [data-part="title"] {
+  /* Too narrow for both seasons, so the light line holds one of them. */
+  max-width: 5.6em;
+  font-size: clamp(2.25rem, 7.9cqi, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+.root [data-part="title"]::first-line {
+  font-weight: 300;
+}
+
+.root [data-part="eyebrow"] {
+  font-family: var(--font);
+}
+
+.root [data-part="lead"] {
+  max-width: 21.5em;
+  margin-top: 0.75rem;
+  font-size: clamp(1rem, 1.67cqi, 1.25rem);
+}
+
+.root [data-part="actions"] {
+  margin-top: 1.25rem;
+}
+
+.root [data-part="button"] {
+  min-height: 3.25rem;
+  padding-inline: 1.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  font-weight: 400;
+}
+
+/* Rows on hairlines instead of three boxed cards. */
 .root > [data-part="grid"] {
-  align-content: start;
-  margin-bottom: var(--pad);
-}
-
-.root [data-part="grid"] {
+  grid-area: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
+  align-content: start;
+  margin: 0 var(--pad) var(--pad);
 }
 
-/* Numbered rows on hairlines instead of three boxed cards. */
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
-  position: relative;
-  padding: 1.25rem 0 1.25rem 2.75rem;
+  padding: 1.5rem 0;
   border: 0;
-  border-top: 1px solid #c9bfae;
-  background: transparent;
-  box-shadow: none;
-  counter-increment: split;
+  border-top: 1px solid var(--border);
 }
 
-.root [data-part="card"]::before,
-.root [data-part="specimen"]::before,
-.root [data-part="field"]::before {
-  content: counter(split, decimal-leading-zero);
-  content: counter(split, decimal-leading-zero) / "";
-  position: absolute;
-  top: 1.4rem;
-  left: 0;
-  font: 400 0.8125rem/1 var(--font-mono);
-  color: #b04a25;
+.root [data-part="card-body"] {
+  color: var(--muted);
+}
+
+.root [data-part="glyphs"] {
+  font-weight: 300;
 }
 
 /* Narrower photo below the data breakpoint, so the text half keeps a readable measure. */
@@ -100,46 +118,33 @@
   .root {
     grid-template-columns: 2fr 3fr;
   }
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"] {
-    padding-left: 2.25rem;
+  .root [data-part="button"] {
+    padding-inline: 1.1rem;
+    font-size: 0.875rem;
   }
 }
 
-/* Very narrow: the halves stack, the photo as a band on top. */
+/* Very narrow: the halves stack, the photograph first. */
 @container (max-width: 30rem) {
   .root {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "photo" "nav" "hero" "grid";
+    grid-template-rows: none;
   }
-  .root::before {
-    grid-row: 1;
-    position: relative;
-    height: 13rem;
+  .root > [data-part="hero"] {
     min-height: 0;
+    padding-block: 2.5rem 2rem;
   }
-  .root > [data-part="hero"],
-  .root > [data-part="grid"] {
-    grid-column: 1;
+  .root [data-part="title"] {
+    font-size: clamp(2.5rem, 15.5cqi, 4rem);
   }
 }
 
-/* On load the halves slide in from their outer edges. */
+/* On load the text half slides in from its outer edge. */
 @media (prefers-reduced-motion: no-preference) {
-  .root::before {
-    animation: split-photo 900ms cubic-bezier(0.2, 0, 0, 1) both;
-  }
   .root > [data-part="hero"],
   .root > [data-part="grid"] {
     animation: split-text 900ms 120ms cubic-bezier(0.2, 0, 0, 1) both;
-  }
-}
-
-@keyframes split-photo {
-  from {
-    opacity: 0;
-    transform: translateX(-6%);
   }
 }
 

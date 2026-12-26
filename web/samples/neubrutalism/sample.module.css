@@ -1,11 +1,11 @@
-/* Neubrutalism: 3px black outlines, hard 4px 45-degree shadows, flat primary colors, no gradients, bold type (data: tokens). */
+/* Neubrutalism: the Shelfmade shop page from the emblem. 3px black outlines, hard 5px shadows, flat pink, yellow and red on off-white, buttons that press into their shadow (data: traits, tokens). */
 .root,
 .site {
-  --bg: #fffdf3;
+  --bg: #f4f4f0;
   --fg: #000000;
   --muted: #1f1f1f;
   --surface: #ffffff;
-  --accent: #ff5252;
+  --accent: #ffc900;
   --accent-fg: #000000;
   --border: #000000;
   --border-w: 3px;
@@ -13,48 +13,214 @@
   --font: "Arial Black", "Segoe UI", Arial, system-ui, sans-serif;
   --font-display: var(--font);
   --display-weight: 900;
-  --shadow: 4px 4px 0 #000000;
+  --shadow: 5px 5px 0 #000000;
   --btn-border: #000000;
-  --btn2-bg: #ffeb3b;
+  --btn2-bg: #ffffff;
   --btn2-fg: #000000;
   --btn2-border: #000000;
-  --btn2-shadow: 4px 4px 0 #000000;
+  --btn2-shadow: 5px 5px 0 #000000;
   --field-bg: #ffffff;
   --field-border: #000000;
-  --field-shadow: 3px 3px 0 #000000;
-  --focus: #2196f3;
+  --focus: #0b57d0;
   --dur: 90ms;
 }
 
 .root {
+  --u: calc(100cqi / 960);
+  padding: calc(22 * var(--u) + 0.25rem) calc(32 * var(--u)) calc(40 * var(--u));
+  gap: 0 calc(28 * var(--u));
   font-family: "Segoe UI", Arial, system-ui, sans-serif;
 }
 
-.root [data-part="hero"] {
-  background: #ffeb3b;
-  border: 3px solid #000;
-  box-shadow: 6px 6px 0 #000;
-  padding: 1.5rem;
+.root [data-part="hero"],
+.root [data-part="grid"] {
+  display: contents;
 }
 
-.root [data-part="hero"] [data-part="button"][data-variant="secondary"] {
-  background: #ffffff;
+/* The decor sets this headline with its highlighted word. */
+.root [data-part="title"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root [data-part="eyebrow"] {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  justify-self: start;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid #000;
+  background: #fff;
+  color: #000;
+  font: 700 0.8125rem/1.4 Consolas, monospace;
 }
 
 .root [data-part="lead"] {
+  max-width: 26em;
   color: #000;
+  font-size: max(1.0625rem, calc(18 * var(--u)));
+  line-height: 1.45;
 }
 
-.root [data-part="card"] {
-  background: #2196f3;
+.root [data-part="actions"] {
+  align-self: start;
+  gap: 1.125rem;
+  margin: 0;
 }
 
+.root [data-part="button"] {
+  padding: 0.875em 1.375em;
+  font-size: max(1rem, calc(16 * var(--u)));
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+/* Pointed at, a button sinks halfway; pressed, it lands on its shadow. */
 .root [data-part="button"]:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 #000;
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #000;
 }
 
 .root [data-part="button"]:active {
-  transform: translate(4px, 4px);
+  transform: translate(5px, 5px);
   box-shadow: 0 0 0 #000;
+}
+
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  gap: 0.375rem;
+  padding: calc(18 * var(--u)) calc(20 * var(--u));
+}
+
+.root [data-part="card"] {
+  background: #ff90e8;
+}
+
+.root [data-part="card"]::before {
+  content: "NEW" / "";
+  justify-self: start;
+  margin-bottom: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border: 2px solid #000;
+  background: #fff;
+  font: 700 0.8125rem/1.4 Consolas, monospace;
+}
+
+.root:lang(es) [data-part="card"]::before {
+  content: "NUEVO" / "";
+}
+
+.root [data-part="card-title"],
+.root [data-part="label"],
+.root [data-part="scale"] strong {
+  font: 800 max(1.1875rem, calc(19 * var(--u))) / 1.35 "Segoe UI", Arial, system-ui, sans-serif;
+}
+
+.root [data-part="card-body"],
+.root [data-part="scale"] {
+  font-size: max(0.9375rem, calc(15 * var(--u)));
+  line-height: 1.4;
+}
+
+.root [data-part="specimen"] {
+  position: relative;
+  background: #dc341e;
+  color: #fff;
+}
+
+.root [data-part="scale"] {
+  gap: 0;
+}
+
+.root [data-part="mono"] {
+  margin-top: 1.125rem;
+}
+
+.root [data-part="glyphs"] {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  font-family: "Arial Black", Arial, sans-serif;
+  font-size: 2rem;
+}
+
+.root [data-part="input"] {
+  margin-top: 0.375rem;
+  min-height: 3rem;
+  font-size: max(1rem, calc(15 * var(--u)));
+}
+
+.root [data-part="input"]:focus-visible {
+  outline-offset: -6px;
+}
+
+/* "Join" sits on the field's right end, as in the photo; it lets clicks through to the field. */
+.root [data-part="field"]::after {
+  content: "Join" / "";
+  grid-area: 2 / 1;
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  margin-top: 0.375rem;
+  padding: 0 1rem;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.root:lang(es) [data-part="field"]::after {
+  content: "Unirme" / "";
+}
+
+.root [data-part="input"] {
+  grid-area: 2 / 1;
+  padding-right: 6rem;
+}
+
+.root [data-part="helper"] {
+  color: #1f1f1f;
+  font-size: 0.875rem;
+}
+
+@container (min-width: 48rem) {
+  .root {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+  }
+  .root [data-part="eyebrow"] { grid-area: 1 / 1; margin: 0 0 calc(14 * var(--u)) calc(190 * var(--u)); }
+  .root [data-part="lead"] { grid-area: 4 / 1; margin-top: calc(18 * var(--u)); }
+  .root [data-part="actions"] { grid-area: 5 / 1; margin-top: calc(26 * var(--u)); }
+  .root [data-part="grid"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: calc(18 * var(--u));
+    grid-area: 2 / 2 / 6 / 3;
+  }
+  .root [data-part="lead"],
+  .root [data-part="actions"],
+  .root [data-part="grid"] {
+    position: relative;
+    z-index: 1;
+  }
+  .root { row-gap: calc(1 * var(--u)); }
+  .root [data-part="specimen"] { order: 2; }
+  .root [data-part="grid"] { margin-top: calc(18 * var(--u)); }
+}
+
+@container (max-width: 47.99rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.125rem;
+    padding: 1rem 1.25rem 1.75rem 1rem;
+  }
+  .root [data-part="eyebrow"] { order: -1; }
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] { padding: 1.125rem; }
 }

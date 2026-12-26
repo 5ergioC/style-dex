@@ -66,7 +66,7 @@
   }
 
   /* Off screen (set by art.ts): the loops stop costing frames. */
-  .paused :is(.char, .track) {
+  .paused :is(.char, .track, .leaper) {
     animation-play-state: paused;
   }
 }

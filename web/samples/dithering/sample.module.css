@@ -1,6 +1,8 @@
-/* Dithering: two brand colours (plus two in-between steps), tones from patterned pixels, crisp integer-scaled pixels (data: traits, palette, tokens).
-   The decor (DitherDecor, ./art.ts) dithers a moonlit lake across the whole sample (8x8 Bayer, four tones); the
-   full-screen demo draws the same scene with the same code. Text sits on the dark sky with a dark halo, no plate. */
+/*
+ * Dithering: the page of a small tool that turns pictures into two colours. A cat, dithered live from a grey photo
+ * with an 8x8 Bayer matrix at whole pixels (./Decor.tsx, with the ditherer the full-screen demo also uses), looks up
+ * from the dark; monospace type on the plain tone. The text itself is never dithered.
+ */
 .root,
 .site {
   --bg: #0a2540;
@@ -14,10 +16,11 @@
   --border: #00b4ff;
   --border-w: 2px;
   --radius: 0px;
-  --font: "Lucida Console", "Courier New", monospace;
-  --font-mono: "Lucida Console", "Courier New", monospace;
+  --font: Consolas, "Courier New", monospace;
+  --font-display: var(--font);
+  --font-mono: Consolas, "Courier New", monospace;
   --display-weight: 700;
-  --display-tracking: 0.02em;
+  --display-tracking: -0.02em;
   --btn2-fg: #e6f7ff;
   --btn2-bg: #0a2540;
   --btn2-border: #00b4ff;
@@ -33,40 +36,118 @@
 }
 
 .root {
-  /* Shown until the decor has drawn. */
-  background-size: 4px 4px;
-  image-rendering: pixelated;
-  /* A one-colour halo in the dark tone keeps text readable over the dithered sky. */
-  --halo: 1px 1px 0 #0a2540, -1px -1px 0 #0a2540, 1px -1px 0 #0a2540, -1px 1px 0 #0a2540, 0 0 10px #0a2540;
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: repeat(6, auto) 1fr auto / calc(42 * var(--u)) minmax(0, 1fr) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
+  background-image: none;
 }
 
 .root [data-part="hero"] {
-  justify-self: start;
-  max-width: min(32rem, 58cqi);
-  text-shadow: var(--halo);
+  display: contents;
 }
 
-.root [data-part="hero"] [data-part="button"] {
-  text-shadow: none;
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
+  justify-self: start;
+}
+
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"]) {
+  pointer-events: none;
+}
+
+.root [data-part="eyebrow"] {
+  grid-row: 1;
+  margin-top: calc(104 * var(--u));
+  font-size: max(0.8125rem, 13 * var(--u));
+  line-height: 1.4;
 }
 
 .root [data-part="title"] {
-  text-transform: uppercase;
-  font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
+  grid-row: 2;
+  max-width: calc(400 * var(--u));
+  margin-top: calc(18 * var(--u));
+  font-size: calc(64 * var(--u));
+  line-height: 0.98;
+  white-space: pre-line;
 }
 
 .root [data-part="lead"] {
-  color: var(--fg);
+  grid-row: 3;
+  max-width: calc(330 * var(--u));
+  margin-top: calc(56 * var(--u));
+  font-size: max(1rem, 15 * var(--u));
+  line-height: 1.6;
 }
 
-/* Panels: solid dark tone with a dithered ramp along the top, error diffusion on the card and
-   ordered on the specimen, so the two methods sit side by side. */
-.root [data-part="card"],
-.root [data-part="specimen"] {
-  padding-top: 1.75rem;
-  background: var(--dither-ramp-diffused, linear-gradient(90deg, #0a2540, #00b4ff)) top / 100% 0.75rem no-repeat, #0a2540;
+.root [data-part="actions"] {
+  grid-row: 4;
+  gap: 0.75rem;
+  margin-top: calc(26 * var(--u));
 }
 
-.root [data-part="specimen"] {
-  background-image: var(--dither-ramp-ordered, linear-gradient(90deg, #0a2540, #00b4ff));
+.root [data-part="button"] {
+  min-height: max(2.75rem, 46 * var(--u));
+  padding-inline: max(1rem, 20 * var(--u));
+  font-size: max(0.9375rem, 15 * var(--u));
+  font-weight: 400;
+}
+
+.root [data-part="button"][data-variant="primary"] {
+  background: #0a2540;
+  color: #e6f6ff;
+}
+
+.root [data-part="button"][data-variant="primary"]:hover {
+  background: #00b4ff;
+  color: #0a2540;
+}
+
+.root [data-part="button"][data-variant="secondary"] {
+  --btn2-border: transparent;
+  padding-inline: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.root [data-part="grid"] {
+  grid-area: 8 / 2;
+  margin-top: calc(28 * var(--u));
+}
+
+.root [data-part="field"] {
+  --field-bg: #071a2e;
+}
+
+@container (max-width: 46rem) {
+  .root [data-part="button"][data-variant="secondary"] {
+    padding-inline: 0;
+  }
+  .root {
+    --edge: 1.25rem;
+    grid-template: repeat(8, auto) / var(--edge) minmax(0, 1fr) var(--edge);
+  }
+  .root [data-part="eyebrow"] {
+    align-self: end;
+    margin: 0;
+  }
+  .root [data-part="title"] {
+    max-width: none;
+    margin-top: 0.75rem;
+    font-size: clamp(2.25rem, 13.4cqi, 4.5rem);
+  }
+  .root [data-part="lead"] {
+    max-width: none;
+    margin-top: 1rem;
+  }
+  .root [data-part="actions"] {
+    margin-top: 1.25rem;
+  }
+  .root [data-part="grid"] {
+    margin-top: 2rem;
+  }
 }

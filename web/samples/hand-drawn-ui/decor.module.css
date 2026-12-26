@@ -1,3 +1,5 @@
+/* --u is one pixel of the 960px emblem (sample.module.css). Doubled classes beat `.root > *`. */
+
 /* Hidden filter defs: take no space, never seen. */
 .defs.defs {
   position: absolute;
@@ -6,68 +8,187 @@
   overflow: hidden;
 }
 
-/* Margin note top right, beside the headline (doubled class beats `.root > *`). */
-.note.note {
+.bar.bar {
+  display: flex;
+  align-items: baseline;
+  gap: 0 calc(26 * var(--u));
+  padding: calc(26 * var(--u)) calc(100 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u));
+  font: 400 max(1rem, calc(18 * var(--u))) / 1.5 var(--font-display);
+}
+
+.bar::after {
+  content: "";
   position: absolute;
-  z-index: 0;
-  top: clamp(1rem, 5cqi, 3rem);
-  right: clamp(0.75rem, 4cqi, 3rem);
+  inset: auto 0 0;
+  border-bottom: 1.6px solid #1f1f1f;
+  filter: url(#sdx-hand-rough);
+}
+
+.bar b {
+  margin-right: auto;
+  font-size: max(1.25rem, calc(26 * var(--u)));
+}
+
+/* A note circled in blue pen. */
+.note.note {
   display: grid;
-  justify-items: end;
-  width: clamp(7rem, 24cqi, 12rem);
-  pointer-events: none;
-  rotate: -5deg;
-}
-
-.noteText {
-  order: -1;
-  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", "Chalkboard SE", cursive;
-  font-size: clamp(0.9375rem, 2.6cqi, 1.25rem);
-  line-height: 1.2;
-  text-align: right;
+  place-items: center;
+  margin: 0;
   color: #3b5bdb;
+  font: 400 max(1.0625rem, calc(18 * var(--u))) / 1.35 var(--font-display);
 }
 
-.noteArrow {
-  width: 72%;
-  height: auto;
-  margin-top: 0.125rem;
+.note svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
+.note svg ellipse,
+.arrow path {
+  fill: none;
+  stroke: #3b5bdb;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note svg,
+.arrow {
+  overflow: visible;
+  filter: url(#sdx-hand-rough);
+}
+
+.note span {
+  max-width: 13em;
+  rotate: -4deg;
+}
+
+.arrow.arrow {
+  z-index: 0;
+  pointer-events: none;
+}
+
+.sprint.sprint {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+  margin: 0;
+  padding: calc(18 * var(--u)) calc(22 * var(--u)) calc(30 * var(--u));
+  border: 0;
+  isolation: isolate;
+  font: 400 max(1.0625rem, calc(18 * var(--u))) / 1.6 var(--font-display);
+}
+
+.sprint::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border: 2.4px solid #1f1f1f;
+  border-radius: 10px;
+  background: #fff;
+  filter: url(#sdx-hand-rough);
+}
+
+.sprint legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 0.25rem;
+  padding: 0;
+  border-bottom: 1.4px solid #1f1f1f;
+  font-size: max(1.1875rem, calc(20 * var(--u)));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sprint label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 1.75rem;
+  cursor: pointer;
+}
+
+.sprint input {
+  position: absolute;
+  opacity: 0;
+}
+
+.sprint i {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2.4px solid #1f1f1f;
+  border-radius: 4px;
+  filter: url(#sdx-hand-rough);
+}
+
+.sprint i svg {
+  display: block;
+  overflow: visible;
+  opacity: 0;
+}
+
+.sprint i path {
+  fill: none;
+  stroke: #e03131;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 26;
+  stroke-dashoffset: 26;
+}
+
+.sprint input:checked + i svg {
+  opacity: 1;
+}
+
+.sprint input:checked + i path {
+  stroke-dashoffset: 0;
+}
+
+.sprint input:focus-visible + i {
+  outline: 3px solid #3b5bdb;
+  outline-offset: 3px;
+  filter: none;
+}
+
+@container (min-width: 48rem) {
+  .bar.bar { grid-area: 1 / 1 / 2 / 3; }
+  .note.note { grid-area: 2 / 2; justify-self: start; width: calc(312 * var(--u)); height: calc(146 * var(--u)); margin: calc(8 * var(--u)) 0 0 calc(74 * var(--u)); }
+  .arrow.arrow { grid-area: 2 / 1 / 4 / 3; position: absolute; left: calc(442 * var(--u)); top: calc(122 * var(--u)); width: calc(172 * var(--u)); height: calc(100% - 114 * var(--u)); }
+  .sprint.sprint { grid-area: 3 / 2 / 5 / 3; align-self: start; width: calc(322 * var(--u)); min-height: calc(200 * var(--u)); margin: calc(42 * var(--u)) 0 0 calc(49 * var(--u)); }
+}
+
+@container (max-width: 47.99rem) {
+  .bar.bar { order: -3; margin: 0; padding: 0 0 0.75rem; }
+  .bar span:not(:last-child) { display: none; }
+  .note.note { order: 1; justify-self: end; width: min(100%, 18rem); height: 7.5rem; }
+  .arrow.arrow { order: 1; display: none; }
+  .sprint.sprint { order: 1; padding: 1.125rem 1.25rem 1.5rem; }
+}
+
+/* The pen draws the ring; a tick is a single stroke. The arrow stays still: Chrome can fail to repaint an animated path
+   in a filtered SVG and leave it blank. */
 @media (prefers-reduced-motion: no-preference) {
-  .noteArrow [data-draw] {
-    stroke-dasharray: 120;
-    stroke-dashoffset: 120;
-    animation: draw 800ms ease-out 900ms forwards;
+  .note ellipse {
+    stroke-dasharray: 1;
+    animation: draw 700ms ease-out 300ms backwards;
   }
-  .noteArrow [data-draw="2"] {
-    animation-delay: 1600ms;
-  }
-  .noteText {
-    animation: write 500ms ease-out 400ms both;
+  .sprint i path {
+    transition: stroke-dashoffset 220ms ease-out;
   }
 }
 
 @keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes write {
   from {
+    stroke-dashoffset: 1;
     opacity: 0;
-    clip-path: inset(0 0 0 100%);
   }
-  to {
+  5% {
     opacity: 1;
-    clip-path: inset(0);
-  }
-}
-
-/* Narrow samples: the headline takes the width; the note would crowd it. */
-@container (max-width: 34rem) {
-  .note.note {
-    display: none;
   }
 }

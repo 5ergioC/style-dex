@@ -13,7 +13,7 @@ export const template: Words<Partial<TemplateWords>> = {
     specimenHeading: "My label hand",
     specimenBody: "Black ink, no erasing. Mistakes go in the log.",
     label: "Moth mail",
-    placeholder: "you@yourporch.net",
+    placeholder: "you@yourporch.example",
     helper: "One letter every new moon. I type it, you get it, that's the whole system.",
   },
   es: {
@@ -27,7 +27,7 @@ export const template: Words<Partial<TemplateWords>> = {
     specimenHeading: "Mi letra de etiquetas",
     specimenBody: "Tinta negra, sin borrar. Los errores van al diario.",
     label: "Correo polillero",
-    placeholder: "tu@tuporche.net",
+    placeholder: "tu@tuporche.example",
     helper: "Una carta cada luna nueva. Yo la escribo, a ti te llega, y ese es todo el sistema.",
   },
 };

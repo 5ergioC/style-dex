@@ -1,7 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
 import css from "./decor.module.css";
+import { market } from "./words";
 
 /**
  * Displacement map for the lens, as an SVG image: one channel ramps across the lens (255 to 0), and a
@@ -28,15 +31,27 @@ const GLIDE_MS = 140;
 /** Strongest stretch along the direction of travel (0.1 = 10% longer, 10% narrower). */
 const MAX_STRETCH = 0.1;
 
+/** Each tab frames another corner of the market: zoom, and the point of the photo it zooms into. */
+const VIEWS = [
+  { zoom: 1.3, at: "12% 8%" },
+  { zoom: 1, at: "50% 50%" },
+  { zoom: 1.45, at: "78% 42%" },
+  { zoom: 1.4, at: "30% 92%" },
+];
+/** The tab that is selected in the photo. */
+const STALLS = 1;
+
 /**
- * Liquid glass sample. Two SVG filters for Chromium's `backdrop-filter: url()`: the panels' soft
- * refraction (as before) and a lens that bends the photo at its rim. The lens is a glass drop that
- * rests at the top right of the sample, glides after a fine pointer while it is over the sample
- * (clamped inside the sample, eased the same way in every direction) and stretches a little along its
- * path, then settles back to rest. It sits behind the text panels, so it never distorts copy. On
- * touch screens and under reduced motion it stays at rest; other browsers show a clear rimmed drop.
+ * Liquid glass sample. The flowers fill the page and only the controls are glass: two SVG filters for Chromium's
+ * `backdrop-filter: url()` bend the photo under the bars, and a glass drop follows a fine pointer over the sample
+ * (clamped inside, eased the same way in every direction, stretched a little along its path). The tab bar's drop
+ * slides to the chosen tab and the photo moves to another corner of the market under all the glass. The pointer's
+ * drop is absent at rest, on touch screens and under reduced motion; other browsers show clear, blurred glass.
  */
-export function LiquidGlassLensDecor() {
+export function LiquidGlassLensDecor({ locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const words = wordsFor(market, locale);
+  const name = useId();
+  const [tab, setTab] = useState(STALLS);
   const lensRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -101,17 +116,22 @@ export function LiquidGlassLensDecor() {
         x: Math.min(Math.max(event.clientX - box.left - half, 0), root.clientWidth - size),
         y: Math.min(Math.max(event.clientY - box.top - half, 0), root.clientHeight - size),
       };
+      if (!following) {
+        // The drop condenses where the pointer comes in.
+        at = { ...target };
+        place(0, 0);
+      }
       following = true;
+      lens.dataset.on = "";
       glide();
     };
     const onLeave = () => {
       if (!following) return;
       following = false;
-      target = rest();
-      glide();
+      delete lens.dataset.on;
     };
     const onReduce = () => {
-      following = false;
+      onLeave();
       target = rest();
       snap();
     };
@@ -162,7 +182,24 @@ export function LiquidGlassLensDecor() {
           <feDisplacementMap in="SourceGraphic" in2="map" scale="0.3" xChannelSelector="R" yChannelSelector="G" />
         </filter>
       </svg>
+      <div
+        className={css.photo}
+        style={{ "--zoom": VIEWS[tab].zoom, "--at": VIEWS[tab].at } as CSSProperties}
+        aria-hidden="true"
+      />
       <div ref={lensRef} className={css.lens} aria-hidden="true" />
+      <p className={css.pill} aria-hidden="true">
+        {words.menu}
+      </p>
+      <div className={css.tabs} role="radiogroup" aria-label={words.tabs} style={{ "--tab": tab } as CSSProperties}>
+        <i key={tab} className={css.drop} aria-hidden="true" />
+        {words.places.map((place, i) => (
+          <label key={place}>
+            <input type="radio" name={name} checked={i === tab} onChange={() => setTab(i)} />
+            <span>{place}</span>
+          </label>
+        ))}
+      </div>
     </>
   );
 }

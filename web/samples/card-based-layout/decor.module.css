@@ -1,97 +1,131 @@
-/* A fanned hand of three cards, top right beside the hero (doubled class beats `.root > *`). Hidden on narrow
-   samples, where the hero needs the full width. */
-.deck.deck {
-  position: absolute;
-  z-index: 0;
-  top: clamp(1rem, 4cqi, 2.5rem);
-  right: clamp(1.5rem, 6cqi, 4rem);
-  display: none;
-  width: clamp(9rem, 24cqi, 13rem);
-  aspect-ratio: 1 / 1;
-}
-
-@container (min-width: 44rem) {
-  .deck.deck {
-    display: block;
-  }
-}
-
-.card {
-  position: absolute;
-  left: 22%;
-  bottom: 0;
-  display: grid;
-  align-content: start;
-  gap: 6%;
-  width: 56%;
-  aspect-ratio: 3 / 4;
-  padding-bottom: 8%;
-  border: 1px solid #dfe3ea;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 6px 16px rgb(29 36 48 / 0.08);
-  overflow: hidden;
-  transform-origin: 50% 130%;
-  transition: transform 320ms cubic-bezier(0.2, 0, 0, 1);
-}
-
-.card[data-index="0"] {
-  transform: rotate(-14deg);
-}
-
-.card[data-index="1"] {
-  transform: rotate(-2deg);
-}
-
-.card[data-index="2"] {
-  transform: rotate(10deg) translateY(-2%);
-}
-
-.media {
-  aspect-ratio: 16 / 10;
-  background: center / cover no-repeat;
-}
-
-.line {
-  display: block;
-  height: 0.375rem;
-  margin-inline: 10%;
+/* --u is one pixel of the 960px emblem (sample.module.css). Doubled classes beat `.root > *`. */
+.search.search {
+  appearance: none;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid #e2ded6;
   border-radius: 999px;
-  background: #d9dee7;
+  background: #fff;
+  color: #1f1d1a;
+  font: 400 max(1rem, calc(14 * var(--u))) / 1.3 var(--font);
 }
 
-.short {
-  width: 45%;
+.search::placeholder {
+  color: #6b655c;
+  opacity: 1;
 }
 
-.dot {
-  position: absolute;
-  right: 9%;
-  bottom: 7%;
-  width: 0.875rem;
-  height: 0.875rem;
-  border-radius: 50%;
-  background: #2f5fe0;
+.chips.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
 }
 
-/* Fine pointer: the hand spreads when hovered. */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .deck.deck {
-    pointer-events: auto;
-  }
-  .deck:hover .card[data-index="0"] {
-    transform: rotate(-24deg) translateX(-6%);
-  }
-  .deck:hover .card[data-index="1"] {
-    transform: rotate(-3deg) translateY(-6%);
-  }
-  .deck:hover .card[data-index="2"] {
-    transform: rotate(18deg) translateX(6%);
-  }
+.chips button {
+  min-height: 2.5rem;
+  padding: 0 1.0625rem;
+  border: 1px solid #e2ded6;
+  border-radius: 999px;
+  background: #fff;
+  color: #1f1d1a;
+  font: 400 max(0.9375rem, calc(14 * var(--u))) / 1.3 var(--font);
+  cursor: pointer;
 }
 
-@media (forced-colors: active) {
-  .deck.deck {
-    display: none;
+.chips button:hover {
+  border-color: #1f1d1a;
+}
+
+.chips button[aria-pressed="true"] {
+  border-color: #1f1d1a;
+  background: #1f1d1a;
+  color: #fff;
+}
+
+.search:focus-visible,
+.chips button:focus-visible {
+  outline: 3px solid #3d7a4a;
+  outline-offset: 2px;
+}
+
+.cards.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: calc(22 * var(--u));
+}
+
+.cards article {
+  overflow: hidden;
+  padding-bottom: calc(18 * var(--u));
+  border-radius: var(--radius);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.cards article > :not(i) {
+  display: block;
+  margin: 0 calc(18 * var(--u));
+}
+
+.cards i {
+  display: block;
+  height: calc(190 * var(--u));
+  background: center / cover;
+}
+
+.cards small {
+  padding-top: calc(16 * var(--u));
+  color: #3d7a4a;
+  font-size: max(0.8125rem, calc(12 * var(--u)));
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cards b {
+  padding-top: calc(4 * var(--u));
+  font-size: max(1.125rem, calc(19 * var(--u)));
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.cards article > p {
+  display: flex;
+  justify-content: space-between;
+  padding-top: calc(12 * var(--u));
+  color: #6b655c;
+  font-size: max(0.9375rem, calc(14 * var(--u)));
+}
+
+.none {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 3rem 0;
+  color: #6b655c;
+  text-align: center;
+}
+
+/* One card is picked up, as in the photo, until the pointer picks another. */
+.cards:not(:hover) [data-photo="strawberries"],
+.cards article:hover {
+  translate: 0 -6px;
+  box-shadow: 0 2px 4px rgb(60 50 30 / 0.08), 0 18px 40px rgb(60 50 30 / 0.16);
+}
+
+@container (min-width: 48rem) {
+  .search.search { grid-area: 1 / 2; width: calc(280 * var(--u)); }
+  .chips.chips { grid-area: 2 / 1 / 3 / 3; margin-top: calc(26 * var(--u)); }
+  .cards.cards { grid-area: 3 / 1 / 4 / 3; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: calc(22 * var(--u)); }
+}
+
+@container (max-width: 47.99rem) {
+  .search.search { order: -1; }
+  .chips.chips { order: -1; }
+  .cards.cards { --u: 1px; order: -1; gap: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards article {
+    transition: translate 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
   }
 }

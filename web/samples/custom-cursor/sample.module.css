@@ -1,38 +1,48 @@
 /*
- * Custom cursor: the drawn cursor of cursor.tsx (shared with the full-screen demo), mounted by Decor.tsx.
- * White with mix-blend-mode: difference, eased toward the pointer; it trails dots over the hero, locks onto
- * the buttons, labels the card, inverts the specimen and leaves the email field its text cursor. Off on
- * touch devices and under reduced motion, where a still picture of the states shows (data: traits, motion,
- * tokens). The page tokens below are the demo's too (samples/demos/custom-cursor/demo.module.css).
+ * Custom cursor: the index page of a studio on warm paper, the same page as the emblem. The drawn cursor
+ * (cursor.tsx, shared with the full-screen demo) carries the project's picture, leaves a ribbon behind it,
+ * locks onto the buttons, labels the card, inverts the specimen and leaves the email field its text cursor.
  */
 .root,
 .site {
-  --bg: #121212;
-  --fg: #f2f2f2;
-  --muted: #b5b5b5;
-  --surface: #1e1e1e;
-  --surface-fg: #f2f2f2;
-  --accent: #ff5a36;
-  --accent-fg: #121212;
-  --border: #333333;
+  --bg: #ecebe7;
+  --fg: #151515;
+  --muted: #5e5c56;
+  --surface: #f6f5f2;
+  --surface-fg: #151515;
+  --accent: #151515;
+  --accent-fg: #ffffff;
+  --border: #c9c7c0;
   --border-w: 1px;
-  --radius: 4px;
+  --radius: 0px;
   --radius-btn: 999px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --display-weight: 500;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: "Segoe UI", system-ui, sans-serif;
+  --display-weight: 600;
   --display-tracking: -0.04em;
-  --btn2-fg: #f2f2f2;
-  --btn2-border: #555555;
-  --field-bg: #121212;
-  --focus: #ff5a36;
-  color-scheme: dark;
+  --btn2-fg: #151515;
+  --btn2-border: #84827b;
+  --field-bg: #ffffff;
+  --focus: #151515;
+  color-scheme: light;
+}
+
+.root [data-part="hero"] {
+  max-width: none;
+  padding-top: clamp(1rem, 4cqi, 2.5rem);
+  border-top: 1px solid var(--border);
 }
 
 .root [data-part="title"] {
-  font-size: clamp(2rem, 7cqi, 4.25rem);
-  font-weight: 300;
+  font-size: clamp(2rem, 6.45cqi, 4.8rem);
 }
 
-.root [data-part="title"]::first-line {
-  font-weight: 700;
+/* Under the pictures, which hang over the edge of the list. */
+.root [data-part="hero"],
+.root [data-part="grid"] {
+  z-index: 0;
+}
+
+.root [data-part="input"] {
+  border-radius: 0;
 }

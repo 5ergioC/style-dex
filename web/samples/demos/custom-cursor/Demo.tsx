@@ -21,7 +21,7 @@ const clampPercent = (value: number) => Math.min(100, Math.max(0, value));
 /**
  * Custom cursor, full screen: a playground of zones where the same drawn cursor as the boxed sample
  * (samples/custom-cursor/cursor.tsx) changes its job: a headline it reveals, a label ring over pictures
- * that a click enlarges and over a draggable strip, a trail of fading dots, a spotlight that shows an inverted layer through a
+ * that a click enlarges and over a draggable strip, a ribbon that follows the pointer, a spotlight that shows an inverted layer through a
  * mask, and a magnetic button. Below, a live easing slider and a blend-mode switch explain how it works.
  * The native cursor is hidden only inside zones and only on fine pointers; on touch screens and under
  * reduced motion every zone shows a still picture of its state, and the cursor never runs.
@@ -159,7 +159,7 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
                 }}
               />
             ) : null}
-            <CursorStill label={t.viewLabel} dots={0} className={css.zoneStill} />
+            <CursorStill label={t.viewLabel} className={css.zoneStill} />
             {caption("02", t.viewName, t.viewTip)}
           </li>
 
@@ -181,7 +181,7 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
                 </span>
               ))}
             </div>
-            <CursorStill label={t.dragLabel} dots={0} className={css.zoneStill} />
+            <CursorStill label={t.dragLabel} className={css.zoneStill} />
             {caption("03", t.dragName, t.dragTip)}
           </li>
 
@@ -206,7 +206,7 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
           </li>
 
           <li className={`${css.zone} ${css.trail}`} data-cursor="trail">
-            <CursorStill dots={9} className={css.trailStill} />
+            <CursorStill ribbon className={css.trailStill} />
             {caption("05", t.trailName, t.trailTip)}
           </li>
 
@@ -246,7 +246,7 @@ export function CustomCursorDemo({ name, copy }: DemoProps) {
           </label>
         </div>
         <div className={`${css.zone} ${css.lab}`} data-cursor="default">
-          <CursorStill dots={5} className={css.labStill} />
+          <CursorStill ribbon className={css.labStill} />
           <p className={css.caption}>{t.followTry}</p>
         </div>
       </section>

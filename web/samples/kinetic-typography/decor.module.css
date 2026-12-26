@@ -1,33 +1,93 @@
-/* Kinetic typography decor: the marquee rows from ./Kinetic, sized for the boxed sample. */
-
-/* Behind the template parts. The doubled class beats the template's `.root > *` (position: relative; z-index: 1). */
-.layer.layer {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
+/* Kinetic typography decor: the poster's lines around the template's title. They join the sample's own grid. */
+.poster {
+  display: contents;
 }
 
-/* Big outlined copy of the title, sliding left behind the hero. */
-.ghost {
-  position: absolute;
-  inset-inline: 0;
-  top: clamp(1.75rem, 7cqi, 3.5rem);
-  font: 400 clamp(4rem, 18cqi, 10rem) / 1 var(--font-display);
+.nav {
+  grid-area: nav;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 2.3cqi;
+  font: 600 clamp(0.8125rem, 1.45cqi, 1.0625rem) / 1.4 "Segoe UI", system-ui, sans-serif;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  --stroke: 1.5px;
-  --stroke-color: rgb(17 17 17 / 0.32);
 }
 
-/* Solid band sliding right, full bleed between the hero and the cards (grid `order` in sample.module.css). */
-.band {
-  order: 1;
+.line {
+  --stroke: max(1px, 0.21cqi);
+  --stroke-color: #f6d6c8;
   margin-inline: calc(-1 * var(--kt-pad));
-  padding-block: 0.55rem 0.45rem;
-  background: #111111;
-  color: #f6d6c8;
-  font: 400 clamp(1.25rem, 4cqi, 2rem) / 1 var(--font-display);
-  letter-spacing: 0.03em;
+  font: 900 var(--type) / var(--leading) var(--font-display);
+  letter-spacing: -0.04em;
   text-transform: uppercase;
+  /* Room for the strokes and for letters taller than the tight line. */
+  padding-block: 0.03em;
+  margin-block: -0.03em;
+}
+
+.first {
+  grid-area: first;
+}
+
+.third {
+  grid-area: third;
+}
+
+/* One word leaping up and to the right, over the line above it. */
+.leap {
+  z-index: 2;
+  grid-area: leap;
+  margin: 0 0 0 calc(-1 * var(--kt-pad) - 0.08em);
+  color: #e84a1b;
+  font: 900 var(--type) / var(--leading) var(--font-display);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.step {
+  --up: calc(var(--n) * -0.115em);
+  --turn: calc((var(--n) * var(--n) * 0.75 - var(--n) * 4) * 1deg);
+  --ink: calc(1 - max(0, var(--n) - 2) * 0.21);
+  display: inline-block;
+  translate: 0 var(--up);
+  rotate: var(--turn);
+  opacity: var(--ink);
+}
+
+.band {
+  z-index: 1;
+  grid-area: band;
+  align-content: center;
+  height: max(3rem, 6.7cqi);
+  margin-inline: calc(-1 * var(--kt-pad));
+  background: #e84a1b;
+  color: #111111;
+  font: 900 max(1.25rem, 3.1cqi) / 1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .step {
+    animation: leap 3.4s cubic-bezier(0.5, 0, 0.2, 1) calc(var(--n) * 90ms) infinite alternate both;
+  }
+}
+
+/* Down on the line for a moment, up in the photo's pose for the rest. */
+@keyframes leap {
+  0%,
+  12% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 1;
+  }
+  45%,
+  100% {
+    translate: 0 var(--up);
+    rotate: var(--turn);
+    opacity: var(--ink);
+  }
 }

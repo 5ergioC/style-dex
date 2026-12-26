@@ -1,153 +1,209 @@
-/* Claymorphism: chunky soft 3D, pastel fills, 3-4px borders, inner + outer shadows, bouncy press (data: traits, tokens). */
+/* Claymorphism: Pebble's page. Inflated pastel shapes with two inner shadows and one soft outer shadow, bouncy press (data: traits, tokens). */
 .root,
 .site {
-  --bg: #f7f1ff;
-  --fg: #33264d;
-  --muted: #574a70;
-  --surface: #fdbcb4;
-  --surface-fg: #33264d;
-  --accent: #add8e6;
-  --accent-fg: #1f2a44;
+  --bg: #eaf2ff;
+  --fg: #24305e;
+  --muted: #4b5785;
+  --surface: #ffffff;
+  --surface-fg: #24305e;
+  --accent: #fdbcb4;
+  --accent-fg: #24305e;
   --border: rgb(255 255 255 / 0.7);
   --border-w: 3px;
-  --radius: 24px;
-  --radius-btn: 20px;
-  --font: ui-rounded, "Nunito", "Arial Rounded MT Bold", "Segoe UI", system-ui, sans-serif;
+  --radius: 36px;
+  --radius-btn: 36px;
+  --font: "Segoe UI", "Nunito", ui-rounded, system-ui, sans-serif;
   --display-weight: 800;
   --display-tracking: -0.01em;
   --shadow:
     inset -4px -4px 10px rgb(0 0 0 / 0.1),
     inset 4px 4px 10px rgb(255 255 255 / 0.7),
-    8px 10px 24px rgb(90 60 140 / 0.22);
+    8px 10px 24px rgb(36 48 94 / 0.22);
   --btn-border: rgb(255 255 255 / 0.8);
-  --btn2-bg: #98ff98;
-  --btn2-fg: #1f3d2a;
+  --btn2-bg: #ffffff;
+  --btn2-fg: #24305e;
   --btn2-border: rgb(255 255 255 / 0.8);
   --btn2-shadow: var(--shadow);
   --field-bg: #ffffff;
-  --field-border: #e6e6fa;
-  --field-shadow: inset 3px 3px 8px rgb(90 60 140 / 0.12);
-  --focus: #6a4fb3;
+  --field-border: #c5d3ee;
+  --field-shadow: inset 3px 3px 8px rgb(36 48 94 / 0.12);
+  --focus: #3a5bbf;
   --dur: 200ms;
   --ease: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/*
- * Inflated clay pieces behind the hero: a lilac blob, a blue ball and a peach capsule, each lit top-left with a
- * light inner shadow, darkened bottom-right with a tinted one, and lifted by a soft outer shadow. They float up
- * a little when the sample is hovered and spring back.
- */
-.root::before,
-.root::after,
-.root [data-part="hero"]::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  pointer-events: none;
-  transition: transform 600ms var(--ease);
+/* The page of the photo: bar, copy on the left, clay cards on the right. The template's card is the goal card. */
+.root {
+  --font-display: var(--font);
+  --u: calc(100cqi / 960);
+  --goal: 68%;
+  --clay: inset 8px 8px 16px rgb(255 255 255 / 0.6), inset -10px -10px 20px rgb(0 0 0 / 0.12), 18px 24px 40px rgb(36 48 94 / 0.18);
+  --clay-sm: inset 4px 4px 8px rgb(255 255 255 / 0.6), inset -5px -5px 10px rgb(0 0 0 / 0.1), 8px 12px 20px rgb(36 48 94 / 0.16);
+  --shadow: var(--clay);
+  --btn-shadow: var(--clay-sm);
+  --btn2-shadow: var(--clay-sm);
+  --border-w: 0px;
+  --border: transparent;
+  --field-shadow: inset 4px 4px 8px rgb(0 0 0 / 0.1), inset -4px -4px 8px rgb(255 255 255 / 0.8);
+  grid-template:
+    "nav nav nav" auto
+    "copy . board" auto
+    "copy . goal" auto
+    "type . mail" auto
+    / minmax(0, 420fr) minmax(0, 50fr) minmax(0, 400fr);
+  gap: 0;
+  padding: calc(24 * var(--u)) calc(50 * var(--u)) calc(50 * var(--u));
 }
 
-.root::before {
-  top: clamp(0.75rem, 5cqi, 2.5rem);
-  right: 7%;
-  width: clamp(5.5rem, 22cqi, 11rem);
-  aspect-ratio: 1;
-  border-radius: 58% 42% 55% 45% / 50% 58% 42% 50%;
-  background: radial-gradient(circle at 34% 28%, #f3edff, #c9b6ff 42%, #a891f0);
-  box-shadow:
-    inset 10px 10px 18px rgb(255 255 255 / 0.75),
-    inset -12px -14px 22px rgb(86 58 160 / 0.3),
-    14px 20px 32px rgb(90 60 140 / 0.25);
+.root [data-part="grid"] {
+  display: contents;
 }
 
-.root::after {
-  top: clamp(5rem, 24cqi, 12rem);
-  right: 19%;
-  width: clamp(3rem, 11cqi, 5.5rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #ffffff, #a9cbff 38%, #7fb2ff);
-  box-shadow:
-    inset 6px 6px 12px rgb(255 255 255 / 0.8),
-    inset -8px -9px 14px rgb(40 80 160 / 0.28),
-    10px 14px 24px rgb(60 80 150 / 0.25);
-}
-
-.root [data-part="hero"]::after {
-  z-index: -1;
-  left: calc(100% + 5cqi);
-  bottom: 6%;
-  width: clamp(4.5rem, 15cqi, 7.5rem);
-  aspect-ratio: 2.4;
-  border-radius: 999px;
-  background: radial-gradient(ellipse at 32% 26%, #fff3ef, #fdbcb4 50%, #f59e93);
-  box-shadow:
-    inset 5px 5px 10px rgb(255 255 255 / 0.75),
-    inset -6px -7px 12px rgb(170 70 60 / 0.25),
-    8px 12px 20px rgb(150 70 90 / 0.22);
-  transform: rotate(-18deg);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .root:hover::before {
-    transform: translateY(-10px) rotate(-6deg) scale(1.03);
-  }
-
-  .root:hover::after {
-    transform: translateY(-14px) scale(1.05);
-  }
-
-  .root:hover [data-part="hero"]::after {
-    transform: translateY(-8px) rotate(-10deg);
-  }
-}
-
-/* The hero keeps to the left two thirds so the clay pieces never sit under body text. */
 .root [data-part="hero"] {
-  max-width: min(44rem, 62cqi);
+  grid-area: copy;
+  align-content: start;
+  justify-items: start;
+  gap: 0;
+  margin-top: calc(30 * var(--u));
 }
 
-/* Puffy display type; the soft shadows also give the title clean, fringe-free edges. */
+.root [data-part="eyebrow"] {
+  font: 600 0.875rem / 1.4 var(--font);
+}
+
 .root [data-part="title"] {
-  text-shadow:
-    0 2px 0 rgb(255 255 255 / 0.9),
-    0 8px 18px rgb(90 60 140 / 0.22);
+  margin-top: 0.25rem;
+  font-size: clamp(2.25rem, 5.6cqi, 4.1875rem);
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+}
+
+.root [data-part="lead"] {
+  max-width: max(28rem, calc(400 * var(--u)));
+  margin-top: max(0.875rem, calc(16 * var(--u)));
+  font-size: max(1.0625rem, calc(18 * var(--u)));
+  line-height: 1.45;
+}
+
+.root [data-part="actions"] {
+  gap: 1rem;
+  margin-top: max(1.5rem, calc(30 * var(--u)));
+}
+
+.root [data-part="button"] {
+  min-height: max(3.25rem, calc(56 * var(--u)));
+  padding-inline: max(1.5rem, calc(30 * var(--u)));
+  font-size: max(1rem, calc(17 * var(--u)));
+  font-weight: 800;
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  position: relative;
+  z-index: 1;
+  gap: 0.25rem;
+  padding: max(1.375rem, calc(24 * var(--u)));
+}
+
+.root [data-part="card"] {
+  grid-area: goal;
+  align-self: start;
+  width: calc(340 * var(--u));
+  min-height: calc(160 * var(--u));
+  margin-left: calc(40 * var(--u));
+}
+
+.root [data-part="card-title"] {
+  font-size: max(1.125rem, calc(18 * var(--u)));
+  font-weight: 700;
+}
+
+.root [data-part="card-body"] {
+  color: var(--muted);
+  font-size: max(0.9375rem, calc(14 * var(--u)));
+  font-weight: 500;
+}
+
+/* The bar: a groove pressed into the card and a roll of blue clay inside it. */
+.root [data-part="card"]::before,
+.root [data-part="card"]::after {
+  content: "";
+  grid-area: 3 / 1;
+  height: max(1.375rem, calc(22 * var(--u)));
+  margin-top: max(0.75rem, calc(16 * var(--u)));
+  border-radius: 999px;
+}
+
+.root [data-part="card"]::before {
+  background: #eaf2ff;
+  box-shadow: inset 4px 4px 8px rgb(0 0 0 / 0.1), inset -4px -4px 8px rgb(255 255 255 / 0.8);
+}
+
+.root [data-part="card"]::after {
+  width: var(--goal);
+  background: #7fb2ff;
+  box-shadow: inset 4px 4px 8px rgb(255 255 255 / 0.5), inset -4px -4px 8px rgb(0 0 0 / 0.12);
+  transition: width 500ms var(--ease);
+}
+
+.root :is([data-part="specimen"], [data-part="field"]) {
+  margin-top: max(1.75rem, calc(44 * var(--u)));
 }
 
 .root [data-part="specimen"] {
-  background: #add8e6;
+  grid-area: type;
+  background: #ffe1a3;
 }
 
 .root [data-part="field"] {
-  background: #e6e6fa;
+  grid-area: mail;
+  background: #c9e0ff;
 }
 
-.root [data-part="button"]:active {
-  transform: scale(0.96);
+.root [data-part="helper"] {
+  color: #353f6b;
 }
 
-@container (max-width: 36rem) {
-  .root [data-part="hero"] {
-    max-width: none;
-  }
-
-  .root::before {
-    right: -6%;
-    top: 0.5rem;
-  }
-
-  .root::after {
-    right: 18%;
-    top: 4.5rem;
-  }
-
-  .root [data-part="hero"]::after {
-    display: none;
-  }
+.root [data-part="input"] {
+  padding-inline: 1.125rem;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .root [data-part="button"]:hover {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
+  }
+
+  .root [data-part="button"]:active {
+    transform: scale(0.97, 0.92);
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .root {
+    grid-template:
+      "nav" auto
+      "copy" auto
+      "board" auto
+      "goal" auto
+      "type" auto
+      "mail" auto
+      / minmax(0, 1fr);
+    padding: 1rem 1.25rem 2rem;
+  }
+
+  .root [data-part="hero"] {
+    margin-top: 1.75rem;
+  }
+
+  .root [data-part="card"] {
+    width: auto;
+    margin: 0.5rem 0 0;
+  }
+}
+
+/* The narrowest phones: the whole placeholder still fits. */
+@container (max-width: 19rem) {
+  .root [data-part="input"] {
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
   }
 }

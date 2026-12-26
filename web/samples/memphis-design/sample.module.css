@@ -1,69 +1,181 @@
-/* Memphis design: a collage of bold primitives (triangle, half-moon, terrazzo, stripes, squiggles, zigzags; MemphisDecor) on a dot pattern, tilted outlined blocks, dashed borders, bold sans; text kept on plain panels (data: traits, palette guidance, tokens, css_hints). */
+/*
+ * Memphis design: Milano 81, a lamp shop. Black dots on white, a crooked hot pink card with a hard cobalt shadow, and a
+ * pile of primitives in clashing colours with thick black outlines (./Decor.tsx); every text sits on a flat panel
+ * (data: traits, palette guidance, tokens, css_hints).
+ */
 .root,
 .site {
-  --bg: #fffaf2;
-  --bg-image: radial-gradient(#6a7bb4 1.6px, transparent 1.8px);
-  --fg: #1f1a3d;
-  --muted: #3b3561;
-  --surface: #ffce5c;
-  --surface-fg: #1f1a3d;
+  --bg: #ffffff;
+  --bg-image: radial-gradient(#000000 1.6px, transparent 1.8px);
+  --fg: #000000;
+  --muted: #1c1c1c;
+  --surface: #fed001;
+  --surface-fg: #000000;
   --accent: #ff71ce;
-  --accent-fg: #1f1a3d;
-  --border: #1f1a3d;
+  --accent-fg: #000000;
+  --border: #000000;
   --border-w: 3px;
   --radius: 0px;
-  --radius-btn: 999px;
-  --font: Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
-  --display-weight: 800;
-  --display-tracking: -0.01em;
-  --shadow: 6px 6px 0 #86ccca;
-  --btn-shadow: 4px 4px 0 #1f1a3d;
-  --btn2-bg: #86ccca;
-  --btn2-fg: #1f1a3d;
-  --btn2-border: #1f1a3d;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: "Arial Black", "Segoe UI", sans-serif;
+  --display-weight: 900;
+  --display-tracking: -0.02em;
+  --shadow: none;
+  --btn-shadow: none;
+  --btn2-bg: #ffffff;
+  --btn2-fg: #000000;
+  --btn2-border: #000000;
   --field-bg: #ffffff;
-  --focus: #6a7bb4;
+  --focus: #214287;
+  color-scheme: light;
+}
+
+/* Whole site: the dots frame the page, clear of the text. */
+.site {
+  --bg-image: var(--page-column), radial-gradient(#000000 1.6px, transparent 1.8px);
+  background-size: auto, 22px 22px;
 }
 
 .root {
-  background-size: 20px 20px;
+  --u: calc(100cqi / 960);
+  gap: 0;
+  padding: 0;
+  --dot: max(18px, calc(22 * var(--u)));
+  background-size: var(--dot) var(--dot);
 }
 
-/* The copy sits on a plain outlined panel, clear of the dots; the shape cluster tucks in behind its right edge. */
 .root [data-part="hero"] {
-  justify-self: start;
-  margin-right: clamp(4.5rem, 28cqi, 14rem);
-  padding: clamp(1rem, 3cqi, 1.75rem);
-  background: #ffffff;
-  border: 3px solid #1f1a3d;
-  box-shadow: 8px 8px 0 #ff71ce;
+  align-self: start;
+  align-content: start;
+  gap: 0;
+  width: calc(470 * var(--u));
+  max-width: none;
+  margin: calc(130 * var(--u)) 0 calc(64 * var(--u)) calc(70 * var(--u));
+  padding: calc(34 * var(--u)) calc(36 * var(--u));
+  border: 4px solid #000000;
+  background: #ff71ce;
+  box-shadow: calc(14 * var(--u)) calc(14 * var(--u)) 0 #214287;
+  rotate: -2deg;
 }
 
-/* A marker stroke under each line of the headline. */
 .root [data-part="title"] {
-  text-decoration: underline 0.32em #86ccca;
-  text-decoration-skip-ink: none;
-  text-underline-offset: -0.14em;
+  color: #000000;
+  font-size: calc(64 * var(--u));
+  line-height: 0.96;
+}
+
+.root [data-part="lead"] {
+  max-width: 26rem;
+  margin-top: calc(16 * var(--u));
+  color: #000000;
+  font-size: max(1.0625rem, calc(18 * var(--u)));
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.root [data-part="actions"] {
+  margin-top: calc(22 * var(--u));
+}
+
+.root [data-part="button"] {
+  min-height: max(3rem, calc(56 * var(--u)));
+  padding-inline: max(1.125rem, calc(24 * var(--u)));
+  font-size: max(1rem, calc(16 * var(--u)));
+  border-color: #000000;
+  background: #fed001;
+  font-family: var(--font-display);
+  font-weight: 900;
+  transition: translate 160ms, box-shadow 160ms;
+}
+
+.root [data-part="button"]:hover {
+  box-shadow: 5px 5px 0 #000000;
+  translate: -3px -3px;
+}
+
+/* The style's name is a label stuck on the card's edge. */
+.root [data-part="eyebrow"] {
+  position: absolute;
+  z-index: 1;
+  right: calc(24 * var(--u));
+  bottom: -0.875rem;
+  padding: 0.125rem 0.625rem;
+  background: #000000;
+  color: #ffffff;
+  font: 700 0.875rem/1.5 var(--font);
+}
+
+.root [data-part="grid"] {
+  order: 2;
+  gap: 2rem;
+  padding: 0 calc(40 * var(--u)) 2.75rem;
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
+  border-width: 4px;
+  box-shadow: 9px 9px 0 var(--drop);
 }
 
 .root [data-part="card"] {
-  transform: rotate(-2deg);
+  --drop: #03c147;
+  rotate: 1deg;
 }
 
 .root [data-part="specimen"] {
+  --drop: #d92e1c;
   background: #ffffff;
-  border-style: dashed;
-  transform: rotate(1.5deg);
-  --shadow: 6px 6px 0 #ff71ce;
+  rotate: -1.2deg;
 }
 
 .root [data-part="field"] {
-  background: #c9d1f0;
-  border-style: dotted;
-  --shadow: 6px 6px 0 #ffce5c;
+  --drop: #ff71ce;
+  background: #5cb6eb;
 }
 
-.root [data-part="glyphs"] {
-  color: #6a7bb4;
-  -webkit-text-stroke: 1px #1f1a3d;
+.root [data-part="card-title"] {
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+
+.root :is([data-part="card-body"], [data-part="label"]) {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.root [data-part="helper"] {
+  color: #000000;
+  font-weight: 600;
+}
+
+@container (max-width: 45.99rem) {
+  .root [data-part="hero"] {
+    width: auto;
+    margin: 5.25rem 1.75rem 2.25rem 1rem;
+    padding: 1.5rem 1.25rem 1.75rem;
+    box-shadow: 10px 10px 0 #214287;
+  }
+
+  .root [data-part="title"] {
+    font-size: clamp(2.25rem, 11.5cqi, 4rem);
+    letter-spacing: -0.04em;
+  }
+
+  .root [data-part="lead"] {
+    margin-top: 0.875rem;
+  }
+
+  .root [data-part="actions"] {
+    margin-top: 1rem;
+  }
+
+  .root [data-part="grid"] {
+    gap: 1.75rem;
+    padding: 0.75rem 1.5rem 2rem 1rem;
+  }
+}
+
+@container (min-width: 32rem) and (max-width: 45.99rem) {
+  .root [data-part="field"] {
+    grid-column: 1 / -1;
+  }
 }

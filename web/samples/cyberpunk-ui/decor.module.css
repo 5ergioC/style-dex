@@ -1,0 +1,164 @@
+/* Cyberpunk UI decor. --u is one pixel of the 960px wide photo; the doubled class beats the template's ".root > *". */
+.scene.scene {
+  position: absolute;
+  z-index: 0;
+  inset: 0 0 auto;
+  height: calc(600 * var(--u));
+  pointer-events: none;
+}
+
+.street {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: calc(600 * var(--u));
+  background:
+    linear-gradient(90deg, #0d0d0d, transparent 50%),
+    url("/sample-img/cyberpunk-ui-street.webp") center / cover;
+}
+
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.25) 2px 3px);
+}
+
+.bar {
+  position: absolute;
+  z-index: 1;
+  inset: calc(22 * var(--u)) calc(32 * var(--u)) auto;
+  display: flex;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: max(0.75rem, calc(13 * var(--u)));
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.bar b {
+  color: #fcee0a;
+}
+
+.bar span {
+  padding: 0.125rem 0.5rem;
+  background: rgb(13 13 13 / 0.72);
+}
+
+.hud {
+  position: absolute;
+  z-index: 1;
+  right: calc(30 * var(--u));
+  bottom: calc(34 * var(--u));
+  display: grid;
+  width: calc(280 * var(--u));
+  padding: calc(16 * var(--u)) calc(18 * var(--u));
+  border: 1px solid #00ffff;
+  background: rgb(13 13 13 / 0.8);
+  color: #ffffff;
+  font-size: max(0.75rem, calc(13 * var(--u)));
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+.hud::before,
+.hud::after {
+  content: "";
+  position: absolute;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 2px solid #fcee0a;
+}
+
+.hud::before {
+  left: -6px;
+  top: -6px;
+  border-width: 2px 0 0 2px;
+}
+
+.hud::after {
+  right: -6px;
+  bottom: -6px;
+  border-width: 0 2px 2px 0;
+}
+
+.hud b {
+  color: #00ff66;
+  font-weight: 400;
+}
+
+.hud small {
+  margin-top: 0.375rem;
+  color: #fcee0a;
+  font-size: 0.75rem;
+}
+
+.meter {
+  height: 6px;
+  margin-top: 6px;
+  background: #222222;
+}
+
+.meter i {
+  display: block;
+  width: 72%;
+  height: 100%;
+  background: #ff00ff;
+  box-shadow: 0 0 8px #ff00ff;
+  transform-origin: 0 50%;
+  animation: uplink 5s steps(24) infinite;
+}
+
+.scene[data-offscreen] .meter i {
+  animation-play-state: paused;
+}
+
+@keyframes uplink {
+  0% {
+    transform: scaleX(0.08);
+  }
+  45%,
+  100% {
+    transform: none;
+  }
+}
+
+/* Narrow: the street is a band on top and fades down into the title. */
+@container (max-width: 45.99rem) {
+  .scene.scene {
+    height: 96cqi;
+    max-height: 32rem;
+  }
+
+  .street {
+    width: 100%;
+    background:
+      linear-gradient(transparent 45%, #0d0d0d 96%),
+      url("/sample-img/cyberpunk-ui-street.webp") 50% 40% / cover;
+  }
+
+  .bar {
+    inset: 0 0 auto;
+    padding: 0.75rem 1rem;
+    background: rgb(13 13 13 / 0.78);
+    letter-spacing: 0.1em;
+  }
+
+  .bar span {
+    padding: 0;
+    background: none;
+  }
+
+  .hud {
+    top: 3.75rem;
+    right: 1rem;
+    bottom: auto;
+    width: 13rem;
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+@container (max-width: 25rem) {
+  .bar span {
+    display: none;
+  }
+}

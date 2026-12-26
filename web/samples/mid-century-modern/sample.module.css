@@ -1,4 +1,4 @@
-/* Mid-century modern: mustard, teal, burnt orange, olive and walnut on cream; an atomic-age cluster (mustard sun with orbit line work, starburst, kidney) beside the copy, a boomerang pattern strip; flat print look (data: traits, palette, tokens). */
+/* Mid-century modern: the Atomic Home page from the emblem. Mustard, teal, burnt orange, olive and walnut on grained cream, a flat living room beside a round geometric headline, pill buttons (data: traits, palette, tokens). MidCenturyDecor (Decor.tsx) holds the bar, headline and room. */
 .root,
 .site {
   --bg: #f2e8d5;
@@ -15,123 +15,117 @@
   --font: Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
   --font-display: Futura, "Century Gothic", "Trebuchet MS", system-ui, sans-serif;
   --display-weight: 700;
-  --display-tracking: 0.01em;
+  --display-tracking: -0.01em;
   --btn2-bg: #e0a526;
   --btn2-fg: #4a3022;
   --btn2-border: #e0a526;
   --field-bg: #ffffff;
   --focus: #c8552b;
-  --atom: clamp(6.5rem, 27cqi, 14rem);
 }
 
-/* Starburst, in burnt orange, above the atom. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 4%;
-  right: calc(clamp(1rem, 4cqi, 2.5rem) + var(--atom) * 0.85);
-  width: clamp(3.5rem, 11cqi, 6rem);
-  aspect-ratio: 1;
-  background: #c8552b;
-  clip-path: polygon(50% 0, 55% 40%, 85% 15%, 60% 45%, 100% 50%, 60% 55%, 85% 85%, 55% 60%, 50% 100%, 45% 60%, 15% 85%, 40% 55%, 0 50%, 40% 45%, 15% 15%, 45% 40%);
+.root {
+  --u: calc(100cqi / 960);
+  --btn2-bg: transparent;
+  --btn2-border: #4a3022;
+  gap: 0;
+  padding: calc(34 * var(--u)) calc(44 * var(--u)) calc(40 * var(--u));
 }
 
-/* Kidney (boomerang) table top, tucked under the atom. */
+/* Paper grain over the whole print, as in the emblem. */
 .root::after {
   content: "";
   position: absolute;
-  z-index: 0;
-  top: calc(clamp(1rem, 4cqi, 2.5rem) + var(--atom) * 0.62);
-  right: calc(clamp(1rem, 4cqi, 2.5rem) + var(--atom) * 0.45);
-  width: calc(var(--atom) * 0.9);
-  aspect-ratio: 2 / 1;
-  border-radius: 60% 40% 55% 45% / 70% 60% 40% 30%;
-  background: #2a7f7f;
-  rotate: -14deg;
+  z-index: 5;
+  inset: 0;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.5 0 0 0 0 0.35 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* The hero spans the width so the boomerang strip can run edge to edge; the copy keeps to the left. */
 .root [data-part="hero"] {
-  max-width: none;
+  display: contents;
 }
 
-.root [data-part="hero"] > * {
-  max-width: min(34rem, 58cqi);
-}
-
-/* Atomic-age sun: a mustard disc with three walnut orbit lines and their electrons. */
-.root [data-part="hero"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  right: 0;
-  width: var(--atom);
-  aspect-ratio: 1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-64 -64 128 128'%3E%3Ccircle r='34' fill='%23e0a526'/%3E%3Cg fill='none' stroke='%234a3022' stroke-width='2'%3E%3Cellipse rx='60' ry='17'/%3E%3Cellipse rx='60' ry='17' transform='rotate(60)'/%3E%3Cellipse rx='60' ry='17' transform='rotate(-60)'/%3E%3C/g%3E%3Cg fill='%234a3022'%3E%3Ccircle cx='60' r='4'/%3E%3Ccircle cx='60' r='4' transform='rotate(120)'/%3E%3Ccircle cx='60' r='4' transform='rotate(240)'/%3E%3C/g%3E%3Ccircle r='7' fill='%23c8552b'/%3E%3C/svg%3E") center / contain no-repeat;
-}
-
-/* Boomerang pattern strip closing the hero: teal and orange boomerangs with walnut sparks, between two walnut rules. */
-.root [data-part="hero"]::after {
-  content: "";
-  max-width: none;
-  height: clamp(1.75rem, 5cqi, 2.5rem);
-  margin: 0.75rem calc(-1 * clamp(1rem, 4cqi, 2.5rem)) 0;
-  border-block: 2px solid #4a3022;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40'%3E%3Cpath d='M4 28Q12 7 26 5Q41 7 47 22Q46 28 40 26Q33 18 26 19Q18 21 12 33Q6 35 4 28Z' fill='%232a7f7f' transform='rotate(-12 25 20) translate(2 4)'/%3E%3Cpath d='M4 28Q12 7 26 5Q41 7 47 22Q46 28 40 26Q33 18 26 19Q18 21 12 33Q6 35 4 28Z' fill='%23c8552b' transform='translate(60 0) rotate(168 25 20) translate(0 -2)'/%3E%3Cg fill='%234a3022'%3E%3Ccircle cx='56' cy='32' r='2.2'/%3E%3Ccircle cx='112' cy='8' r='2.2'/%3E%3Cpath d='M56 6l1.2 4.8 4.8 1.2-4.8 1.2-1.2 4.8-1.2-4.8-4.8-1.2 4.8-1.2z'/%3E%3C/g%3E%3C/svg%3E") 0 50% / auto 100% repeat-x #f7eedc;
-}
-
+/* The decor sets this headline with its teal phrase. */
 .root [data-part="title"] {
-  font-size: clamp(1.75rem, 5.5cqi, 3.25rem);
-  color: #c8552b;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.root [data-part="eyebrow"] {
+  color: #4a3022;
+  font: 400 max(0.875rem, calc(14 * var(--u))) / 1.3 var(--font);
+}
+
+.root [data-part="lead"] {
+  max-width: 22em;
+  color: #4a3022;
+  font-size: max(1.0625rem, calc(17 * var(--u)));
+}
+
+.root [data-part="actions"] {
+  gap: 0.75rem calc(14 * var(--u));
+  margin: 0;
+}
+
+.root [data-part="button"] {
+  padding: 0.75em 1.45em;
+  background: #e0a526;
+  border-color: #e0a526;
+  color: #4a3022;
+  font-size: max(1rem, calc(15 * var(--u)));
+  font-weight: 700;
+  transition: background-color var(--dur), border-color var(--dur), color var(--dur);
+}
+
+.root [data-part="button"]:hover {
+  --btn2-bg: #4a3022;
+  --btn2-fg: #f2e8d5;
+  background: #4a3022;
+  border-color: #4a3022;
+  color: #f2e8d5;
 }
 
 .root [data-part="card"] {
   background: #5c6a30;
+  border-color: #5c6a30;
   color: #fbf4e6;
   border-radius: 40px 4px 40px 4px;
 }
 
 .root [data-part="specimen"] {
   background: #e0a526;
+  border-color: #e0a526;
   border-radius: 4px 40px 4px 40px;
 }
 
-@container (max-width: 36rem) {
+.root [data-part="card-title"],
+.root [data-part="label"] {
+  font-size: max(1.125rem, calc(17 * var(--u)));
+  font-weight: 700;
+}
+
+.root [data-part="mono"] {
+  font-family: var(--font);
+}
+
+@container (min-width: 48rem) {
   .root {
-    --atom: clamp(5rem, 30cqi, 7rem);
+    grid-template-columns: minmax(0, 1fr) calc(426 * var(--u));
+    grid-template-rows: auto auto auto auto 1fr auto;
   }
-
-  .root [data-part="hero"] > * {
-    max-width: none;
-  }
-
-  .root [data-part="eyebrow"],
-  .root [data-part="title"] {
-    margin-right: var(--atom);
-  }
-
-  /* Small: the starburst tucks into the atom's corner and the kidney steps out, clear of the copy. */
-  .root::before {
-    top: clamp(1rem, 4cqi, 2.5rem);
-    right: calc(clamp(1rem, 4cqi, 2.5rem) + var(--atom) * 0.7);
-    width: 2.25rem;
-  }
-
-  .root::after {
-    content: none;
-  }
+  .root [data-part="lead"] { grid-area: 3 / 1; margin-top: calc(34 * var(--u)); }
+  .root [data-part="actions"] { grid-area: 4 / 1; margin-top: calc(40 * var(--u)); }
+  .root [data-part="eyebrow"] { grid-area: 5 / 1; align-self: end; }
+  .root [data-part="grid"] { grid-area: 6 / 1 / 7 / 3; margin-top: calc(28 * var(--u)); }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .root::before {
-    animation: turn 40s linear infinite;
-  }
-}
-
-@keyframes turn {
-  to {
-    rotate: 360deg;
-  }
+@container (max-width: 47.99rem) {
+  .root { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; padding: 1.25rem 1rem 1.5rem; }
+  .root [data-part="eyebrow"] { order: -2; }
+  .root [data-part="grid"] { order: 2; }
 }

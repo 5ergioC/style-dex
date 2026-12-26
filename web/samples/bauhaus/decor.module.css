@@ -1,0 +1,146 @@
+/* Cells of the sample's root grid, in --u, the photo's pixel. Doubled classes beat the template's ".root > *". */
+.nav.nav {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1rem;
+  min-height: calc(64 * var(--u));
+  margin: 0;
+  padding: 0.5rem calc(28 * var(--u));
+  border-bottom: var(--rule);
+  font-size: max(0.8125rem, calc(15 * var(--u)));
+  letter-spacing: 0.1em;
+}
+
+.nav b {
+  font-size: max(1.125rem, calc(18 * var(--u)));
+  letter-spacing: 0.02em;
+}
+
+.poster.poster {
+  z-index: 0;
+  grid-area: 2 / 1 / 6 / 2;
+  min-height: calc(416 * var(--u));
+  overflow: hidden;
+  border-right: var(--rule);
+}
+
+.poster i {
+  position: absolute;
+  transition: transform 500ms cubic-bezier(0.3, 0, 0, 1);
+}
+
+.circle {
+  left: calc(60 * var(--u));
+  top: calc(40 * var(--u));
+  width: calc(300 * var(--u));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d7261e;
+}
+
+.square {
+  left: calc(290 * var(--u));
+  top: calc(150 * var(--u));
+  width: calc(230 * var(--u));
+  aspect-ratio: 1;
+  background: #1f4e9c;
+  mix-blend-mode: multiply;
+}
+
+.triangle {
+  left: calc(430 * var(--u));
+  top: calc(60 * var(--u));
+  width: calc(210 * var(--u));
+  height: calc(180 * var(--u));
+  background: #f2b705;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.bar {
+  left: calc(40 * var(--u));
+  right: calc(40 * var(--u));
+  top: calc(318 * var(--u));
+  height: calc(12 * var(--u));
+  background: #111;
+}
+
+.heading.heading,
+.dates.dates {
+  grid-column: 2;
+  margin: 0;
+  padding-inline: calc(28 * var(--u));
+  font-weight: 700;
+}
+
+.heading.heading {
+  grid-row: 2;
+  padding-top: calc(28 * var(--u));
+  font-size: max(1.25rem, calc(30 * var(--u)));
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.dates.dates {
+  grid-row: 5;
+  padding-block: calc(24 * var(--u));
+  font-size: calc(44 * var(--u));
+  line-height: 1;
+}
+
+/* The shapes slide along the grid while the pointer is on the sample. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :hover > .poster .circle {
+    transform: translateX(calc(60 * var(--u)));
+  }
+
+  :hover > .poster .square {
+    transform: translateX(calc(-70 * var(--u)));
+  }
+
+  :hover > .poster .triangle {
+    transform: translateX(calc(-60 * var(--u)));
+  }
+}
+
+@container (max-width: 44rem) {
+  .nav.nav {
+    padding: 0.75rem 1rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  .poster.poster {
+    --u: calc(100cqi / 640);
+    grid-area: 2 / 1;
+    border-right: 0;
+    border-bottom: var(--rule);
+  }
+
+  .heading.heading,
+  .dates.dates {
+    grid-column: 1;
+    padding-inline: 1rem;
+  }
+
+  .heading.heading {
+    grid-row: 3;
+    padding-top: 1.25rem;
+    font-size: 1.5rem;
+  }
+
+  .dates.dates {
+    grid-row: 6;
+    padding-block: 1.25rem;
+    font-size: 2.25rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .poster.poster {
+    display: none;
+  }
+}

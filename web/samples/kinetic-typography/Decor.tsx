@@ -1,30 +1,33 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type CSSProperties } from "react";
 import type { SampleCopy } from "../Template";
+import { wordsFor } from "../words";
 import { lettersIn, pauseOffscreen, splitInto, trackSwell } from "./art";
 import { Marquee } from "./KineticText";
+import { poster } from "./words";
+import kinetic from "./kinetic.module.css";
 import css from "./decor.module.css";
 
 /**
- * Kinetic typography sample decor, the same motion as the full-screen demo (shared code in ./art and ./KineticText):
- * the template's title is split into letters that rise in with a stagger and then ripple; letters swell near a
- * mouse or pen pointer and the title skews with it; two marquee rows of the title slide in opposite directions
- * (a big outlined one behind the hero, a solid band between the hero and the cards).
- * Under reduced motion everything is still; on touch the pointer swell is off. The loops pause off screen.
+ * Kinetic typography sample: the poster of a type festival, its lines set on top of each other and all moving. Two
+ * outlined lines slide in opposite directions, one word leaps letter by letter, the template's title rises in and
+ * ripples, and a band runs along the bottom. Every letter swells near a mouse or pen pointer and the title skews
+ * with it. The splitting, swell and marquees are the full-screen demo's own (./art, ./KineticText).
+ * Under reduced motion it is the still poster of the photo; on touch the swell is off. Loops pause off screen.
  */
-export function KineticTypeDecor({ copy }: { copy: SampleCopy }) {
-  const layer = useRef<HTMLDivElement>(null);
+export function KineticTypeDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
+  const marker = useRef<HTMLDivElement>(null);
+  const t = wordsFor(poster, locale);
 
   useEffect(() => {
-    const root = layer.current?.parentElement;
-    const hero = root?.querySelector<HTMLElement>('[data-part="hero"]');
-    const title = hero?.querySelector<HTMLElement>('[data-part="title"]');
-    if (!root || !hero || !title) return;
+    const root = marker.current?.parentElement;
+    const title = root?.querySelector<HTMLElement>('[data-part="title"]');
+    if (!root || !title) return;
     const restore = splitInto(title, copy.heroTitle);
     const stopSwell = trackSwell(
-      hero,
-      () => lettersIn(title),
+      root,
+      () => lettersIn(root),
       () => parseFloat(getComputedStyle(title).fontSize) * 1.1,
     );
     const stopPause = pauseOffscreen(root);
@@ -36,11 +39,21 @@ export function KineticTypeDecor({ copy }: { copy: SampleCopy }) {
   }, [copy.heroTitle]);
 
   return (
-    <>
-      <div className={css.layer} ref={layer} aria-hidden="true">
-        <Marquee text={copy.heroTitle} direction="left" seconds={40} repeat={3} outline className={css.ghost} />
+    <div ref={marker} className={css.poster} aria-hidden="true">
+      <div className={css.nav}>
+        <span>{t.brand}</span>
+        <span>{t.nav}</span>
       </div>
-      <Marquee text={copy.heroTitle} direction="right" seconds={28} repeat={3} className={css.band} />
-    </>
+      <Marquee text={t.outline} separator="" direction="right" seconds={26} repeat={3} outline className={`${css.line} ${css.first}`} />
+      <p className={css.leap}>
+        {Array.from(t.leap).map((char, i) => (
+          <span key={i} className={`${css.step} ${kinetic.leaper}`} style={{ "--n": i } as CSSProperties}>
+            <span className={kinetic.char}>{char}</span>
+          </span>
+        ))}
+      </p>
+      <Marquee text={t.outline} separator="" direction="left" seconds={20} repeat={3} outline className={`${css.line} ${css.third}`} />
+      <Marquee text={t.band.join(" ✶ ")} separator=" ✶" direction="left" seconds={24} repeat={3} className={css.band} />
+    </div>
   );
 }

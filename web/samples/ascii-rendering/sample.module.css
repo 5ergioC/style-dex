@@ -1,10 +1,7 @@
 /*
- * ASCII rendering: a monospace character grid as the only drawing medium, brightness mapped to the ramp
- * " .:-=+*#%@", green on black. AsciiFieldDecor (./Decor.tsx, scene in ./art.tsx, shared with the
- * full-screen demo) fills the whole sample with a live torus over terrain and draws the hero, card,
- * specimen and field frames in box-drawing characters inside the grid, blank inside so text reads on black.
- * Without script the parts keep plain dark panels; once the grid is drawn ([data-ready]) the panels go
- * transparent and the character frames take over.
+ * ASCII rendering: the page of a small renderer. A marble bust drawn with the ramp " .:-=+*#%@" in green on black
+ * (./bust.ts, redrawn live by ./Decor.tsx), white monospace type, an amber prompt and thin grey boxes. The torus in
+ * ./art.tsx belongs to the full-screen demo.
  */
 .root,
 .site {
@@ -15,11 +12,12 @@
   --surface-fg: #f0f0f0;
   --accent: #00ff66;
   --accent-fg: #000000;
-  --border: #1f3a28;
+  --border: #333333;
   --border-w: 1px;
   --radius: 0px;
-  --font: "Cascadia Mono", Consolas, "Courier New", monospace;
-  --font-display: "Cascadia Mono", Consolas, "Courier New", monospace;
+  --font: Consolas, "Courier New", monospace;
+  --font-display: var(--font);
+  --font-mono: var(--font);
   --display-weight: 700;
   --display-tracking: -0.02em;
   --btn2-fg: #00ff66;
@@ -31,49 +29,104 @@
   color-scheme: dark;
 }
 
+.root {
+  /* One pixel of the 960px wide photo. */
+  --u: calc(100cqi / 960);
+  --edge: calc(40 * var(--u));
+  grid-template: repeat(6, auto) 1fr auto / var(--edge) minmax(0, 1fr) var(--edge);
+  gap: 0;
+  padding: 0 0 var(--edge);
+}
+
 .root [data-part="hero"] {
+  display: contents;
+}
+
+.root :is([data-part="eyebrow"], [data-part="title"], [data-part="lead"], [data-part="actions"]) {
+  position: relative;
+  z-index: 1;
+  grid-column: 2;
   justify-self: start;
-  max-width: min(34rem, 56cqi);
-  padding: clamp(1.25rem, 3cqi, 2rem) clamp(1.25rem, 3.5cqi, 2.25rem);
-  background: #000000;
-  border: 1px solid var(--border);
+  max-width: calc(460 * var(--u));
+}
+
+.root [data-part="eyebrow"] {
+  grid-row: 1;
+  margin-top: calc(94 * var(--u));
+  font-size: max(0.8125rem, 13 * var(--u));
+  line-height: 1.4;
 }
 
 .root [data-part="title"] {
-  font-size: clamp(1.5rem, 4.5cqi, 2.5rem);
-  color: #00ff66;
+  grid-row: 2;
+  margin-top: calc(16 * var(--u));
+  font-size: calc(54 * var(--u));
+  line-height: 1.02;
+  white-space: pre-line;
 }
 
-.root [data-part="title"]::before {
-  content: "> " / "";
-  color: #f0f0f0;
+.root [data-part="lead"] {
+  grid-row: 3;
+  max-width: calc(410 * var(--u));
+  margin-top: calc(50 * var(--u));
+  font-size: max(1rem, 16 * var(--u));
+  line-height: 1.6;
 }
 
-.root [data-part="button"][data-variant="secondary"]::before {
-  content: "[ " / "";
+.root [data-part="actions"] {
+  grid-row: 6;
+  margin-top: calc(18 * var(--u));
 }
 
-.root [data-part="button"][data-variant="secondary"]::after {
-  content: " ]" / "";
+.root [data-part="button"] {
+  font-size: max(0.9375rem, 15 * var(--u));
 }
 
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  padding: clamp(1.25rem, 2.5cqi, 1.75rem);
+.root [data-part="button"][data-variant="secondary"] {
+  --btn2-border: transparent;
+  padding-inline: 0.5rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.root [data-part="grid"] {
+  grid-area: 8 / 2;
+  margin-top: calc(24 * var(--u));
+}
+
+.root :is([data-part="card"], [data-part="specimen"], [data-part="field"]) {
   background: #000000;
 }
 
-/* The character grid is drawn: frames come from box-drawing characters, insides are blank cells. */
-.root:has([data-ascii-field][data-ready]) :is([data-part="hero"], [data-part="card"], [data-part="specimen"], [data-part="field"]) {
-  background: transparent;
-  border-color: transparent;
-  box-shadow: none;
+.root [data-part="card-title"] {
+  color: #00ff66;
 }
 
-@container (max-width: 40rem) {
-  .root [data-part="hero"] {
+@container (max-width: 46rem) {
+  .root [data-part="button"][data-variant="secondary"] {
+    padding-inline: 0;
+  }
+  .root {
+    --edge: 1.25rem;
+    grid-template-rows: repeat(8, auto);
+  }
+  .root :is([data-part="title"], [data-part="lead"], [data-part="actions"]) {
     max-width: none;
+  }
+  .root [data-part="eyebrow"] {
     margin-top: 5rem;
+  }
+  .root [data-part="title"] {
+    margin-top: 0.5rem;
+    font-size: clamp(2.25rem, 14cqi, 4.5rem);
+  }
+  .root [data-part="lead"] {
+    margin-top: 1.25rem;
+  }
+  .root [data-part="actions"] {
+    margin-top: 1rem;
+  }
+  .root [data-part="grid"] {
+    margin-top: 1.5rem;
   }
 }

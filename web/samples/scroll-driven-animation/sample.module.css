@@ -1,89 +1,104 @@
 /*
- * Scroll-driven animation: a progress bar scrubbed by the sample's own trip through the viewport, and parts that
- * reveal as they enter (CSS scroll timelines only, no JS). Content is fully visible without support and under
- * reduced motion; only transform and opacity animate (data: traits, tokens, css_hints).
+ * Scroll-driven animation: an article from The Tide Report, scrubbed by its own trip through the viewport (CSS
+ * scroll timelines only, no JS; Decor.tsx draws the masthead, the photograph, the quote and the section marks).
+ * Content is fully visible without support and under reduced motion (data: traits, tokens, css_hints).
  */
 .root,
 .site {
-  --bg: #f6f7fb;
-  --fg: #121826;
-  --muted: #424b5e;
+  --bg: #f4f5f7;
+  --fg: #10213f;
+  --muted: #2c3a52;
   --surface: #ffffff;
-  --surface-fg: #121826;
-  --accent: #0a66ff;
+  --surface-fg: #10213f;
+  --accent: #0a5fee;
   --accent-fg: #ffffff;
-  --border: #dfe3ee;
+  --border: #dde1e9;
   --border-w: 1px;
-  --radius: 12px;
-  --radius-btn: 8px;
-  --font: "Segoe UI", "Helvetica Neue", Arial, system-ui, sans-serif;
+  --radius: 6px;
+  --radius-btn: 6px;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
   --display-weight: 700;
-  --display-tracking: -0.02em;
-  --btn2-fg: #121826;
-  --btn2-border: #c4cbdb;
+  --display-tracking: -0.01em;
+  --btn2-fg: #10213f;
+  --btn2-border: #aab3c2;
   --field-bg: #ffffff;
+  --field-border: #aab3c2;
   --focus: #0a66ff;
   --reveal-distance: 2rem;
 }
 
 .root {
+  --pad: clamp(1rem, 4.17cqi, 3.25rem);
   view-timeline: --sample block;
-  padding-top: calc(clamp(1rem, 4cqi, 2.5rem) + 6px);
+  padding: 0 var(--pad) var(--pad);
+  grid-template-columns: 9.1% 63.6% minmax(0, 1fr);
+  grid-template-areas:
+    "header header header"
+    ". picture steps"
+    ". caption steps"
+    ". title steps"
+    ". lead steps"
+    ". quote steps"
+    ". actions steps"
+    ". eyebrow steps"
+    "grid grid grid";
+  gap: 0;
 }
 
-/* The progress bar: static at a third when timelines are unsupported, scrubbed by the sample's view timeline otherwise. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 2;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: #0a66ff;
-  transform-origin: 0 50%;
-  transform: scaleX(0.33);
+.root [data-part="hero"] {
+  display: contents;
 }
 
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0 0 auto 0;
-  height: 4px;
-  background: #dfe3ee;
+.root [data-part="title"] {
+  grid-area: title;
+  margin-top: 0.55em;
+  font-size: clamp(1.75rem, 3.55cqi, 2.75rem);
+  line-height: 1.12;
+}
+
+.root [data-part="lead"] {
+  grid-area: lead;
+  margin-top: 0.75em;
+  max-width: 35em;
+  font-size: clamp(1rem, 1.67cqi, 1.25rem);
+  line-height: 1.6;
+}
+
+.root [data-part="actions"] {
+  grid-area: actions;
+  margin-top: clamp(1.25rem, 2.5cqi, 2rem);
+}
+
+.root [data-part="eyebrow"] {
+  grid-area: eyebrow;
+  margin-top: 1rem;
+  color: #5b6578;
+  font-family: var(--font);
+}
+
+.root [data-part="grid"] {
+  grid-area: grid;
+  margin-top: clamp(1.75rem, 4cqi, 3rem);
 }
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .root::before {
-      animation: progress linear both;
-      animation-timeline: --sample;
-      animation-range: contain 0% contain 100%;
-    }
-
     .root [data-part="card"],
     .root [data-part="specimen"],
     .root [data-part="field"] {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 0% cover 30%;
+      animation-range: entry 0% entry 90%;
     }
 
     .root [data-part="specimen"] {
-      animation-range: entry 10% cover 35%;
+      animation-range: entry 10% entry 100%;
     }
 
     .root [data-part="field"] {
-      animation-range: entry 20% cover 40%;
+      animation-range: entry 20% entry 110%;
     }
-  }
-}
-
-@keyframes progress {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
   }
 }
 
@@ -92,18 +107,11 @@
     opacity: 0;
     transform: translateY(var(--reveal-distance));
   }
-  to {
-    opacity: 1;
-    transform: none;
+}
+
+@container (max-width: 44rem) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "header" "picture" "caption" "title" "lead" "quote" "actions" "eyebrow" "grid";
   }
-}
-
-.root [data-part="eyebrow"] {
-  color: #0a4fc4;
-}
-
-.root [data-part="card"],
-.root [data-part="specimen"],
-.root [data-part="field"] {
-  box-shadow: 0 8px 24px rgb(20 30 60 / 0.06);
 }

@@ -1,7 +1,7 @@
 /*
  * Frutiger Aero: glossy panels and buttons with a hard white top-half highlight, translucent glass chrome,
- * sky and grass, humanist sans. The sun, lens flare, clouds and bubbles come from ./Decor.tsx; buttons get
- * a slow shimmer on hover (data: traits, palette, tokens, motion).
+ * sky and grass, humanist sans. A Welcome Center window over a green valley (./Decor.tsx); buttons get a slow
+ * shimmer on hover (data: traits, palette, tokens, motion).
  */
 .root,
 .site {
@@ -17,7 +17,7 @@
   --border-w: 1px;
   --radius: 8px;
   --radius-btn: 999px;
-  --font: Frutiger, "Segoe UI", "Myriad Pro", Calibri, system-ui, sans-serif;
+  --font: "Segoe UI", Frutiger, "Myriad Pro", Calibri, system-ui, sans-serif;
   --display-weight: 600;
   --display-tracking: -0.01em;
   --shadow: 0 6px 18px rgb(0 60 90 / 0.25), inset 0 1px 0 rgb(255 255 255 / 0.9);
@@ -38,56 +38,165 @@
   --accent-fg: #ffffff;
 }
 
-/* Grass hill. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  left: -20%;
-  right: -20%;
-  bottom: -40%;
-  height: 70%;
-  border-radius: 50%;
-  background: linear-gradient(#a8e063, #5cb85c 45%, #2e8b3e);
-  box-shadow: inset 0 10px 18px rgb(255 255 255 / 0.5);
+/* The desktop of the photo: Decor.tsx draws the valley, the bubbles and the window's chrome. */
+.root {
+  --font-display: var(--font);
+  --u: calc(100cqi / 960);
+  --titlebar: max(2.625rem, calc(46 * var(--u)));
+  --frame: max(0.625rem, calc(14 * var(--u)));
+  --inset: max(1.125rem, calc(28 * var(--u)));
+  --glass: rgb(220 245 255 / 0.45);
+  grid-template:
+    ". . ." calc(80 * var(--u) - 1.75rem)
+    ". window ." auto
+    ". more more" auto
+    / calc(38 * var(--u)) calc(520 * var(--u)) minmax(0, 1fr);
+  gap: 1.75rem 0;
+  padding-inline-start: calc(32 * var(--u));
+  background-image: none;
 }
 
-/* Glossy buttons: a light band sweeps across on hover (below). */
+/* The colour of the glass, from the checked tile. */
+.root:has([data-tint="lagoon"]:checked) {
+  --glass: rgb(120 235 225 / 0.5);
+}
+
+.root:has([data-tint="leaf"]:checked) {
+  --glass: rgb(180 235 130 / 0.55);
+}
+
+.root:has([data-tint="dusk"]:checked) {
+  --glass: rgb(165 175 250 / 0.55);
+}
+
+/* Aero window: translucent chrome with a white highlight on the title bar, and a nearly white page inside. */
+.root [data-part="hero"] {
+  grid-area: window;
+  align-content: start;
+  justify-items: start;
+  gap: 0;
+  max-width: none;
+  margin: 0;
+  padding: calc(var(--titlebar) + 22 * var(--u)) calc(var(--frame) + var(--inset)) calc(var(--frame) + max(3rem, 64 * var(--u)) + 68 * var(--u));
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.85);
+  border-radius: 10px;
+  background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.25)) 0 0 / 100% var(--titlebar) no-repeat, var(--glass);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 12px 40px rgb(0 40 60 / 0.35),
+    inset 0 1px 0 #ffffff;
+  transition: background-color 400ms;
+}
+
+.root [data-part="hero"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--titlebar) var(--frame) var(--frame);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 0.88);
+}
+
+.root [data-part="eyebrow"] {
+  font: 400 0.875rem / 1.4 var(--font);
+  color: #24504a;
+}
+
+.root [data-part="title"] {
+  font-size: clamp(1.75rem, 3.5cqi, 2.625rem);
+  font-weight: 300;
+  line-height: 1.2;
+  color: #1b6fa8;
+}
+
+.root [data-part="lead"] {
+  max-width: calc(400 * var(--u) + 4rem);
+  margin-top: max(0.5rem, calc(8 * var(--u)));
+  font-size: max(1rem, calc(16 * var(--u)));
+  color: #24504a;
+}
+
+.root [data-part="actions"] {
+  margin-top: max(1rem, calc(20 * var(--u)));
+}
+
+/* Glossy pills: hard white highlight on the upper half, white text on a deep enough middle. */
 .root [data-part="button"] {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.6);
+  min-height: max(2.75rem, calc(40 * var(--u)));
+  padding-inline: 1.625rem;
+  font-size: max(1rem, calc(16 * var(--u)));
+  border-color: #1f5c1f;
+  background: linear-gradient(#5fa838, #2f7d32 32%, #2f7d32 68%, #57ab50);
+  box-shadow: 0 2px 6px rgb(0 60 0 / 0.3);
+  color: #ffffff;
 }
 
+.root [data-part="hero"] {
+  --btn2-border: #124d74;
+  --btn2-bg: linear-gradient(#4aa9d8, #146ba3 32%, #146ba3 68%, #2f94cf);
+  --btn2-fg: #ffffff;
+  --btn2-shadow: 0 2px 6px rgb(0 40 80 / 0.3);
+}
+
+.root [data-part="button"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 2px 6px auto;
+  height: 26%;
+  border-radius: 999px;
+  background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.15));
+}
+
+/* A light band sweeps across on hover. */
 .root [data-part="button"]::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55) 48%, transparent 66%);
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.4) 48%, transparent 66%);
   transform: translateX(-110%);
   pointer-events: none;
 }
 
-.root [data-part="title"] {
-  color: #0b3d2e;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 0 18px rgb(255 255 255 / 0.6);
+.root [data-part="button"]:active {
+  filter: brightness(0.9);
 }
 
-.root [data-part="lead"],
-.root [data-part="eyebrow"] {
-  color: #0b3d2e;
+/* Gadgets on the desktop: the same glass, frosted enough to read on. */
+.root [data-part="grid"] {
+  grid-area: more;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
   background:
-    linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.15) 50%, rgb(255 255 255 / 0.05) 51%),
-    rgb(255 255 255 / 0.4);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+    linear-gradient(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1) 46%, transparent 47%),
+    linear-gradient(rgb(255 255 255 / 0.62) 0 100%),
+    var(--glass);
+  backdrop-filter: blur(10px);
+}
+
+.root [data-part="card-title"],
+.root [data-part="glyphs"] {
+  font-weight: 400;
+  color: #14598a;
+}
+
+.root [data-part="helper"] {
+  color: #0b3d2e;
+}
+
+.root [data-part="input"] {
+  border-radius: 4px;
+  border-color: #6c93aa;
+  box-shadow: inset 0 2px 4px rgb(0 60 90 / 0.18);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -97,5 +206,28 @@
 
   .root [data-part="button"]:hover::after {
     transform: translateX(110%);
+  }
+}
+
+@container (max-width: 47.99rem) {
+  .root {
+    grid-template:
+      "." 4.5rem
+      "window" auto
+      "more" auto
+      / minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0 0.75rem 1.25rem;
+  }
+
+  .root [data-part="hero"] {
+    padding-top: calc(var(--titlebar) + 1rem);
+    padding-bottom: calc(var(--frame) + 5.5rem);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .root {
+    --glass: #d5effa;
   }
 }

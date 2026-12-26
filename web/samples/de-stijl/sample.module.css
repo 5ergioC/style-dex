@@ -1,4 +1,4 @@
-/* De Stijl: only horizontals and verticals, thick black rules running across the whole sample, unequal cells, flat primaries in a few blocks (data: traits, tokens, css_hints). */
+/* De Stijl: Grid House. The page is the composition: one asymmetric grid whose gaps are the black rules, flat primaries in a few cells, type set inside the white ones (data: traits, tokens, css_hints). The empty and labelled cells are DeStijlDecor (Decor.tsx). */
 .root,
 .site {
   --bg: #ffffff;
@@ -21,56 +21,93 @@
   --field-border: #111111;
   --focus: #e10600;
   --dur: 200ms;
-  /* Rule thickness, page padding, the right column's width and the height of its red cell. */
-  --rule: 10px;
-  --pad: clamp(1rem, 4cqi, 2.5rem);
-  --col: 26%;
-  --red-h: clamp(6rem, 28cqi, 12rem);
-  --edge: clamp(0.75rem, 3cqi, 1.75rem);
 }
 
+/* --u is one pixel of the 960px photo, so the poster keeps its proportions at every width. */
 .root {
-  border: var(--rule) solid #111;
-  gap: 0;
-}
-
-/* The hero fills the whole top band edge to edge and carries the composition as flat blocks: a red cell top right,
-   a yellow cell bottom right, a blue cell down the left edge, all bounded by black rules. The right column's rule
-   lines up with the grid's last column below, so it reads as one line through the page. */
-.root [data-part="hero"] {
-  max-width: none;
-  margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) 0;
-  padding: var(--pad) calc(var(--col) + var(--pad)) var(--pad) calc(var(--edge) + var(--rule) + var(--pad));
-  /* Every block is anchored to a corner and painted over black underlays, so the rules are what shows between them. */
-  background:
-    linear-gradient(#e10600 0 0) right top / var(--col) var(--red-h) no-repeat,
-    linear-gradient(#ffd500 0 0) right bottom / calc(var(--col) * 0.55) 38% no-repeat,
-    linear-gradient(#111 0 0) right bottom / calc(var(--col) * 0.55 + var(--rule)) calc(38% + var(--rule)) no-repeat,
-    linear-gradient(#fff 0 0) right bottom / var(--col) calc(100% - var(--red-h) - var(--rule)) no-repeat,
-    linear-gradient(#0047ab 0 0) left top / var(--edge) 58% no-repeat,
-    linear-gradient(#fff 0 0) left bottom / var(--edge) calc(42% - var(--rule)) no-repeat,
-    linear-gradient(#111 0 0) right top / calc(var(--col) + var(--rule)) 100% no-repeat,
-    linear-gradient(#111 0 0) left top / calc(var(--edge) + var(--rule)) 100% no-repeat;
-}
-
-/* The grid's black background shows through the gaps as the rules; its columns line up with the hero's right column. */
-.root [data-part="grid"] {
-  grid-template-columns: 50fr 24fr 26fr;
+  --u: calc(100cqi / 960);
+  --rule: calc(12 * var(--u));
+  --btn2-bg: #e10600;
+  --btn2-fg: #ffffff;
+  grid-template-columns: calc(210 * var(--u)) calc(120 * var(--u)) 1fr calc(160 * var(--u)) calc(90 * var(--u));
+  grid-template-rows: calc(90 * var(--u)) minmax(calc(352 * var(--u)), auto) auto calc(70 * var(--u)) auto;
   gap: var(--rule);
+  padding: 0;
   background: #111;
-  margin-inline: calc(-1 * var(--pad));
-  margin-bottom: calc(-1 * var(--pad));
-  border-top: var(--rule) solid #111;
+}
+
+/* The hero sits on the composition's own lines; its white ground is a cell drawn in Decor. */
+.root [data-part="hero"] {
+  grid-area: 2 / 3 / 5 / 5;
+  grid-template: subgrid / subgrid;
+  gap: inherit;
+  max-width: none;
+}
+
+/* The photo has no style name; the hero keeps it as its label for screen readers. */
+.root [data-part="eyebrow"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.root [data-part="title"] {
+  grid-area: 1 / 1 / 2 / -1;
+  align-self: end;
+  padding: calc(16 * var(--u)) calc(18 * var(--u)) 0;
+  font: 700 calc(76 * var(--u)) / 0.9 Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  white-space: pre-line;
+}
+
+.root [data-part="lead"] {
+  grid-area: 2 / 1 / 3 / -1;
+  padding: 0 calc(18 * var(--u)) calc(20 * var(--u));
+  color: #111;
+  font: 400 max(1rem, calc(18 * var(--u))) / 1.35 "Arial Narrow", Arial, sans-serif;
+}
+
+/* The buttons are cells: white and red. */
+.root [data-part="actions"] {
+  display: contents;
+}
+
+.root [data-part="button"] {
+  grid-row: 3;
+  justify-content: flex-start;
+  min-width: 0;
+  padding: 0.5rem calc(18 * var(--u));
+  border: 0;
+  background: #ffffff;
+  color: #111;
+  font: 700 max(0.9375rem, calc(18 * var(--u))) / 1.1 "Arial Narrow", Arial, sans-serif;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.root [data-part="button"]:focus-visible {
+  outline-color: #0047ab;
+  outline-offset: -6px;
+}
+
+/* The lower band keeps the same two left columns, then divides on its own. */
+.root [data-part="grid"] {
+  grid-column: 1 / -1;
+  grid-template-columns: calc(342 * var(--u)) 1fr minmax(15rem, calc(262 * var(--u)));
+  gap: var(--rule);
 }
 
 .root [data-part="card"],
 .root [data-part="specimen"],
 .root [data-part="field"] {
+  padding: calc(20 * var(--u)) calc(18 * var(--u)) calc(28 * var(--u));
   border: 0;
-}
-
-.root [data-part="card"] {
-  background: #ffd500;
 }
 
 .root [data-part="specimen"] {
@@ -79,20 +116,71 @@
   --surface-muted: #dce6f5;
 }
 
-@container (max-width: 40rem) {
+.root :is([data-part="card-title"], [data-part="label"]) {
+  font: 700 1.25rem/1.1 Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.root [data-part="glyphs"] {
+  font: 700 3.5rem/0.9 Arial, "Helvetica Neue", sans-serif;
+  letter-spacing: -0.035em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* The rule between red and blue slides along its axis under the pointer. */
   .root {
-    --col: 15%;
-    --red-h: 5rem;
-    --edge: 0.5rem;
+    transition: grid-template-columns 420ms cubic-bezier(0.3, 0, 0, 1);
+  }
+
+  .root:hover {
+    grid-template-columns: calc(120 * var(--u)) calc(210 * var(--u)) 1fr calc(160 * var(--u)) calc(90 * var(--u));
+  }
+
+  .root [data-part="actions"] > [data-part="button"]:hover {
+    background: #ffd500;
+    color: #111;
+  }
+}
+
+/* Narrow: the same cells, with red and blue as slim columns beside the title and one row per button. */
+@container (max-width: 44rem) {
+  .root,
+  .root:hover {
+    --rule: 7px;
+    grid-template-columns: 13cqi 7cqi 1fr 9cqi;
+    grid-template-rows: auto minmax(56cqi, auto) auto auto auto auto;
+  }
+
+  .root [data-part="hero"] {
+    grid-area: 2 / 3 / 6 / 5;
+  }
+
+  .root [data-part="title"] {
+    padding: 1rem 0.75rem 0;
+    font-size: clamp(2.25rem, 14.5cqi, 5rem);
+  }
+
+  .root [data-part="lead"] {
+    padding: 0 0.75rem 1rem;
+  }
+
+  .root [data-part="button"] {
+    grid-column: 1 / -1;
+    min-height: 3.25rem;
+    padding-inline: 0.75rem;
+  }
+
+  .root [data-part="button"][data-variant="secondary"] {
+    grid-row: 4;
   }
 
   .root [data-part="grid"] {
     grid-template-columns: 1fr;
   }
-}
 
-@media (prefers-reduced-motion: no-preference) {
-  .root [data-part="button"]:hover {
-    transform: translateY(-3px);
+  .root [data-part="card"],
+  .root [data-part="specimen"],
+  .root [data-part="field"] {
+    padding: 1rem 0.75rem 1.25rem;
   }
 }

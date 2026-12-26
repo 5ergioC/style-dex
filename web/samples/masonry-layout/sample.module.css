@@ -1,125 +1,142 @@
-/* Masonry: fixed column widths, variable heights, no row lines, even gutters; CSS columns, so the order runs down each column (data: traits, tokens, ratings).
- * Two extra photo pins come from the grid's own ::before and ::after, so they flow in the same columns as the
- * template parts; Decor.tsx adds a small wall of pins beside the hero. */
+/*
+ * Masonry: Moodbin, a wall of pins in equal columns with no row lines. The template's hero and cards are pins too.
+ * Decor.tsx measures them and drops each into the shortest column (data-wall); until then CSS columns stand in
+ * (data: traits, tokens, ratings).
+ */
 .root,
 .site {
-  --bg: #f6f5f2;
-  --fg: #22201c;
-  --muted: #4d4942;
-  --surface: #ffffff;
-  --surface-fg: #22201c;
-  --accent: #22201c;
-  --accent-fg: #f6f5f2;
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #555555;
+  --surface: #f4f4f4;
+  --surface-fg: #111111;
+  --accent: #111111;
+  --accent-fg: #ffffff;
   --border: transparent;
   --border-w: 0px;
-  --radius: 8px;
+  --radius: 16px;
   --radius-btn: 999px;
-  --font: "Helvetica Neue", Arial, system-ui, sans-serif;
-  --display-weight: 700;
-  --display-tracking: -0.02em;
-  --btn2-fg: #22201c;
-  --btn2-border: #c9c3b8;
-  --field-bg: #f6f5f2;
-  --field-border: #d9d4ca;
-  --focus: #b86b54;
+  --font: "Segoe UI", system-ui, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --display-weight: 600;
+  --display-tracking: 0;
+  --btn2-fg: #111111;
+  --btn2-bg: #ffffff;
+  --field-bg: #ffffff;
+  --focus: #8a5a20;
 }
 
-/* Whole site: a visible edge for the site's fields and buttons, which have none of the sample's shadows. */
+/* Whole site: a visible edge for the site's fields and buttons, which have none of the sample's pastel pins. */
 .site {
-  --border: #c9c4b8;
+  --border: #c9c9c9;
   --border-w: 1px;
 }
 
-/* Leave room for the wall of pins while it shows. */
-@container (min-width: 44rem) {
-  .root [data-part="hero"] {
-    max-width: min(36rem, 56cqi);
-    min-height: clamp(10rem, 24cqi, 13rem);
-    align-content: center;
-  }
+.root {
+  --gap-px: 14;
+  display: block;
+  columns: 5 10rem;
+  column-gap: 14px;
+  padding: 1.7cqi 2.5cqi 2.5cqi;
+}
+
+.root [data-part="hero"],
+.root [data-part="card"],
+.root [data-part="specimen"],
+.root [data-part="field"] {
+  break-inside: avoid;
+  margin-bottom: 0;
 }
 
 .root [data-part="grid"] {
-  display: block;
-  columns: 3 14rem;
-  column-gap: 16px;
+  display: contents;
 }
 
+/* Text pins: pastel cards set in the serif. */
+.root [data-part="hero"],
 .root [data-part="card"],
 .root [data-part="specimen"],
-.root [data-part="field"],
-.root [data-part="grid"]::before,
-.root [data-part="grid"]::after {
-  break-inside: avoid;
-  margin-bottom: 16px;
+.root [data-part="field"] {
+  align-content: start;
+  max-width: none;
+  padding: clamp(0.875rem, 1.75cqi, 1.25rem);
+  border-radius: 16px;
 }
 
-/* Extra pins: photo-only tiles in the same column flow (first and last in the order). */
-.root [data-part="grid"]::before,
-.root [data-part="grid"]::after {
-  content: "";
-  display: block;
-  border-radius: 8px;
-  aspect-ratio: 4 / 5;
-  background: url("/sample-img/cat-pet.webp") center / cover;
+.root [data-part="hero"] {
+  gap: 0.6rem;
+  background: #f4ead8;
 }
 
-.root [data-part="grid"]::after {
-  aspect-ratio: 1 / 1;
-  background: url("/sample-img/library-books.webp") center / cover;
+.root [data-part="title"],
+.root [data-part="card-title"] {
+  font-size: clamp(1.0625rem, 1.9cqi, 1.4rem);
+  line-height: 1.3;
 }
 
-/* Photo tiles (CC0, the same set as the emblem) of mixed aspect ratios, part of the stagger. */
-.root [data-part="card"]::before,
-.root [data-part="field"]::after {
-  content: "";
-  display: block;
-  margin: -1.25rem -1.25rem 0.75rem;
-  border-radius: 8px 8px 0 0;
-  aspect-ratio: 3 / 4;
-  background: url("/sample-img/desert-canyons.webp") center / cover;
+.root [data-part="eyebrow"] {
+  order: 1;
+  font-family: var(--font);
 }
 
-.root [data-part="field"]::after {
-  margin: 0.75rem -1.25rem -1.25rem;
-  border-radius: 0 0 8px 8px;
-  aspect-ratio: 4 / 3;
-  background: url("/sample-img/sneakers.webp") center / cover;
+.root [data-part="lead"],
+.root [data-part="card-body"] {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.root [data-part="actions"] {
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.root [data-part="button"] {
+  padding: 0.5rem 1.05rem;
+  font-size: 0.875rem;
+}
+
+.root [data-part="card"] {
+  background: #dfe9f2;
 }
 
 .root [data-part="specimen"] {
-  background: #2e3a4a;
-  color: #f6f5f2;
-  --surface-muted: #d5dbe3;
-  padding-block: 2.5rem;
+  background: #e6ecdf;
 }
 
-/* Phones keep two columns of pins; the form field spans both so the input stays wide enough. */
-@container (max-width: 30rem) {
-  .root [data-part="grid"] {
-    columns: 2;
-    column-gap: 12px;
-  }
-  .root [data-part="card"],
-  .root [data-part="specimen"],
-  .root [data-part="field"],
-  .root [data-part="grid"]::before {
-    margin-bottom: 12px;
-  }
-  .root [data-part="card"],
-  .root [data-part="specimen"] {
-    padding: 0.875rem;
-  }
-  .root [data-part="card"]::before {
-    margin: -0.875rem -0.875rem 0.625rem;
-  }
-  .root [data-part="glyphs"] {
-    font-size: 2.25rem;
-  }
-  .root [data-part="field"] {
-    column-span: all;
-  }
-  .root [data-part="grid"]::after {
-    display: none;
+.root [data-part="glyphs"] {
+  font-size: clamp(1.75rem, 0.9rem + 3.3cqi, 3.5rem);
+  white-space: nowrap;
+}
+
+/* The wall, once measured. */
+.root[data-wall] {
+  columns: auto;
+}
+
+.root[data-wall]::after {
+  content: "";
+  display: block;
+  height: var(--wall);
+}
+
+.root[data-wall] [data-pin],
+.root[data-wall] [data-part="hero"],
+.root[data-wall] [data-part="card"],
+.root[data-wall] [data-part="specimen"],
+.root[data-wall] [data-part="field"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-wall="live"] [data-pin],
+  .root[data-wall="live"] [data-part="hero"],
+  .root[data-wall="live"] [data-part="card"],
+  .root[data-wall="live"] [data-part="specimen"],
+  .root[data-wall="live"] [data-part="field"] {
+    transition:
+      transform 420ms cubic-bezier(0.2, 0, 0, 1),
+      opacity 220ms;
   }
 }
