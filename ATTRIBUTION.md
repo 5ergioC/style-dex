@@ -98,17 +98,17 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | *Marble portrait bust of a woman*, ca. 100-120 CE | [The Metropolitan Museum of Art, 248897](https://www.metmuseum.org/art/collection/search/248897) | Public domain (Open Access, CC0) | `vaporwave` |
 | "Fog Mountain", photo by Burst | [StockSnap](https://stocksnap.io/photo/fog-mountain-ZKN6UKFKEO), found through Openverse | CC0 1.0 | `parallax-scrolling` |
 | "Ocean Waves", photo by JJ Skys the Limit | [StockSnap, found through Openverse](https://stocksnap.io/photo/ocean-waves-KGRO3GY1DL) | CC0 1.0 | `scroll-driven-animation` |
-| "Skylight Building", photo by Liam Andrew | [StockSnap, found through Openverse](https://stocksnap.io/photo/skylight-building-52E91D0C67) | CC0 1.0 | `smooth-scroll` |
+| "Skylight Building", photo by Liam Andrew | [StockSnap, found through Openverse](https://stocksnap.io/photo/skylight-building-52E91D0C67) | CC0 1.0 | `smooth-scroll`, `custom-cursor` |
 | "Brickwall Building", photo by Tony Diaz | [StockSnap, found through Openverse](https://stocksnap.io/photo/brickwall-building-UVSNXMW1SY) | CC0 1.0 | `smooth-scroll` |
 | Factory of Olivier de Sorra, Vase, ca. 1885 | [The Metropolitan Museum of Art, 208035](https://www.metmuseum.org/art/collection/search/208035) | Public domain (Open Access, CC0) | `view-transitions` |
 | Haviland & Co., Vase with rooster, ca. 1884 | [The Metropolitan Museum of Art, 239358](https://www.metmuseum.org/art/collection/search/239358) | Public domain (Open Access, CC0) | `view-transitions` |
 | Georges Hoentschel, Vase, ca. 1890-1900 | [The Metropolitan Museum of Art, 238560](https://www.metmuseum.org/art/collection/search/238560) | Public domain (Open Access, CC0) | `view-transitions` |
-| "Flower Closeup", photo by The World is a Stage | [StockSnap, found through Openverse](https://stocksnap.io/photo/flower-closeup-G5LOHCTGWQ) | CC0 1.0 | `webgl-image-distortion` |
+| "Flower Closeup", photo by The World is a Stage | [StockSnap, found through Openverse](https://stocksnap.io/photo/flower-closeup-G5LOHCTGWQ) | CC0 1.0 | `webgl-image-distortion`, `custom-cursor` |
 | "Portrait Girl", photo by Alexander Krivitskiy | [StockSnap, found through Openverse](https://stocksnap.io/photo/portrait-girl-LGWI9MW3KR) | CC0 1.0 | `duotone` |
 | Roger Fenton, Self-Portrait, 1852 | [The Metropolitan Museum of Art, 286386](https://www.metmuseum.org/art/collection/search/286386) | Public domain (Open Access, CC0) | `collage` |
-| Butterflies on Roses, 1700-1750 | [Cleveland Museum of Art, 2025.112](https://clevelandart.org/art/2025.112) | CC0 | `collage` |
+| Butterflies on Roses, 1700-1750 | [Cleveland Museum of Art, 2025.112](https://clevelandart.org/art/2025.112) | CC0 | `collage`, `webgl-image-distortion` |
 | "Vegetable Salad", photo by Hermes Rivera | [StockSnap, found through Openverse](https://stocksnap.io/photo/vegetable-salad-20SEYTHOU6) | CC0 1.0 | `card-based-layout` |
-| "Strawberries Fruits", photo by Igor Trepeshchenok | [StockSnap, found through Openverse](https://stocksnap.io/photo/strawberries-fruits-RTRCZHW8HI) | CC0 1.0 | `card-based-layout` |
+| "Strawberries Fruits", photo by Igor Trepeshchenok | [StockSnap, found through Openverse](https://stocksnap.io/photo/strawberries-fruits-RTRCZHW8HI) | CC0 1.0 | `card-based-layout`, `webgl-image-distortion` |
 | "Family Breakfast", photo by Direct Media | [StockSnap, found through Openverse](https://stocksnap.io/photo/family-breakfast-ERWVLD9KER) | CC0 1.0 | `card-based-layout` |
 | "Lake Mountains", photo by Elliott Chau | [StockSnap, found through Openverse](https://stocksnap.io/photo/lake-mountains-VZBJUVPO25) | CC0 1.0 | `fluent-design` |
 | "Building Construction", photo by Leeroy | [StockSnap, found through Openverse](https://stocksnap.io/photo/building-construction-Q309TP8KY1) | CC0 1.0 | `custom-cursor` |
@@ -141,7 +141,7 @@ Gallery previews are screenshots of small pages written for StyleDex (`web/emble
 | "Desert Canyons", photo by Blake Verdoorn | [StockSnap, found through Openverse](https://stocksnap.io/photo/desert-canyons-S2D5B6PV5K) | CC0 1.0 | `bento-box-grid` |
 | "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `bento-box-grid` |
 | "Coffee Cafe", photo by Jeff Sheldon | [StockSnap, found through Openverse](https://stocksnap.io/photo/coffee-cafe-8C35014CE3) | CC0 1.0 | `bento-box-grid` |
-| "Library Books", photo by Josh Felise | [StockSnap, found through Openverse](https://stocksnap.io/photo/library-books-4TDHSPIMJ6) | CC0 1.0 | `broken-grid-layout` |
+| "Library Books", photo by Josh Felise | [StockSnap, found through Openverse](https://stocksnap.io/photo/library-books-4TDHSPIMJ6) | CC0 1.0 | `broken-grid-layout`, `card-based-layout` |
 | "Clothes Sneakers", photo by Kasia Serbin | [StockSnap, found through Openverse](https://stocksnap.io/photo/clothes-sneakers-1U68PK9DJ0) | CC0 1.0 | `broken-grid-layout` |
 | "Cat Pet", photo by Jonas Nilsson Lee | [StockSnap, found through Openverse](https://stocksnap.io/photo/cat-pet-C9D795487E) | CC0 1.0 | `broken-grid-layout` |
 | "Sanddunes Desert", photo by Luca Zanon | [StockSnap, found through Openverse](https://stocksnap.io/photo/sanddunes-desert-B64740E164) | CC0 1.0 | `infinite-canvas` |
