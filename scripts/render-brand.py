@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Render brand/*.svg to PNG and favicon.ico with headless Chrome (no extra dependencies).
 
-Usage: python scripts/render-brand.py
+Usage: python scripts/render-brand.py [name ...]   (all files when no name is given)
+The scene behind social-card comes from Blender: see scripts/social-card.py.
 Set CHROME_PATH if Chrome is not in a default location.
 """
+import base64
 import os
 import struct
 import subprocess
@@ -35,14 +37,25 @@ JOBS = [
     ("icon-512", "mark.svg", 512, 512, 432, "transparent"),
     ("mark-1024", "mark.svg", 1024, 1024, 1024, "transparent"),
     ("lockup", "lockup.svg", 1600, 400, 1600, "transparent"),
-    ("social-card", "lockup.svg", 1200, 630, 900, "#f6f5f2"),
 ]
 
 
-def render(name, svg, w, h, size, bg):
+def mark_page(svg, w, h, size, bg):
     svg_url = (BRAND / svg).resolve().as_uri()
-    html = f"""<!doctype html><meta charset=utf-8><style>html,body{{margin:0;width:{w}px;height:{h}px;background:{bg};}}
+    return f"""<!doctype html><meta charset=utf-8><style>html,body{{margin:0;width:{w}px;height:{h}px;background:{bg};}}
 body{{display:grid;place-items:center}}img{{width:{size}px;height:auto;display:block}}</style><img src="{svg_url}">"""
+
+
+def social_card_page():
+    scene = (BRAND / "social-card-scene.jpg").as_uri()
+    font = base64.b64encode((BRAND.parent / "third_party/archivo-black/ArchivoBlack-Regular.ttf").read_bytes()).decode()
+    return f"""<!doctype html><meta charset=utf-8><style>@font-face{{font-family:Archivo Black;src:url(data:font/ttf;base64,{font})}}
+html,body{{margin:0;width:1200px;height:630px;overflow:hidden}}body{{background:url({scene});font-family:Archivo Black;color:#111}}
+h1,p{{position:absolute;left:56px;margin:0;font-weight:400}}h1{{top:404px;font-size:88px;line-height:1;letter-spacing:-.02em}}
+p{{top:508px;font-size:30px;line-height:1.2}}</style><h1>StyleDex</h1><p>Web design styles,<br>named and live</p>"""
+
+
+def render(name, html, w, h):
     with tempfile.TemporaryDirectory() as tmp:
         page = Path(tmp) / "p.html"
         page.write_text(html, encoding="utf-8")
@@ -66,6 +79,11 @@ def build_ico(sizes):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
-for job in JOBS:
-    render(*job)
-build_ico([16, 32, 48])
+wanted = sys.argv[1:]
+for name, svg, w, h, size, bg in JOBS:
+    if not wanted or name in wanted:
+        render(name, mark_page(svg, w, h, size, bg), w, h)
+if not wanted or "social-card" in wanted:
+    render("social-card", social_card_page(), 1200, 630)
+if not wanted:
+    build_ico([16, 32, 48])

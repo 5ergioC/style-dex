@@ -31,6 +31,7 @@ npm run build && npm run test:e2e
 - Only `web/node_modules` is needed: `next.config.ts` aliases the `zod` import in `../schema` to web's own copy, and `turbopack.root` is the repo root so `../schema` and `../data` are readable.
 - Optional env `NEXT_PUBLIC_SITE_URL` (for example `https://style-dex.vercel.app`, no trailing slash) makes links in `llms.txt`, `styles.json`, the agent briefs and `sitemap.xml` absolute. Unset, they are relative, and `robots.txt` does not name the sitemap.
 - `public/google46e8e010e4e6b566.html` proves to Google Search Console that Sergio owns the site. Keep it: without it the site loses its verification. Vercel serves `.html` files of a Next export without the extension, so `vercel.json` answers at the address Google asks for.
+- `vercel.json` also sets the security headers: no other site can show this one in a frame, and pages cannot use the camera, microphone or location. The test server (`e2e/serve.mjs`) sends the same headers.
 - `/` is a static page that picks `en` or `es` from the browser language, with plain links as fallback (static export has no server redirects).
 - `scripts/flatten-segments.mjs` exists because Next 16 writes per-segment prefetch files as nested folders while the client asks for dotted file names; without it every client prefetch 404s on a plain static host. Remove it if a later Next version fixes this.
 

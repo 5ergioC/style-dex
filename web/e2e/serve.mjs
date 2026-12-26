@@ -1,10 +1,13 @@
 // Minimal static server for the browser tests: serves web/out as a plain host would. Usage: node e2e/serve.mjs <port>
-import { createReadStream, existsSync, statSync } from "node:fs";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const OUT = fileURLToPath(new URL("../out", import.meta.url));
+// The headers Vercel adds to every response, so the tests see what they block.
+const [{ headers }] = JSON.parse(readFileSync(new URL("../vercel.json", import.meta.url), "utf8")).headers;
+const HEADERS = Object.fromEntries(headers.map(({ key, value }) => [key.toLowerCase(), value]));
 const TYPES = {
   ".css": "text/css",
   ".html": "text/html; charset=utf-8",
@@ -31,6 +34,6 @@ createServer((request, response) => {
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
   const found = existsSync(file);
   if (!found) file = join(OUT, "404.html");
-  response.writeHead(found ? 200 : 404, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
+  response.writeHead(found ? 200 : 404, { ...HEADERS, "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
   createReadStream(file).pipe(response);
 }).listen(Number(process.argv[2]), "127.0.0.1");

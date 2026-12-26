@@ -12,6 +12,8 @@ The mark is a fan of three index cards: the same card, restyled. Its geometry ne
 | `mark-mono-black.svg`, `mark-mono-white.svg` | One color, transparent cutout. |
 | `lockup.svg` | Mark plus the word "StyleDex", outlined from Archivo Black (no live text). |
 | `png/`, `favicon.ico` | Generated: `python scripts/render-brand.py` (needs Chrome). |
+| `png/mark-3d.png`, `social-card-scene.jpg` | The mark in 3D, and the same mark in front of a wall of real previews. Generated: `blender -b -P scripts/social-card.py`. |
+| `png/social-card.png` | The link preview: `social-card-scene.jpg` plus the name. After a new scene run `python scripts/render-brand.py social-card` and copy the result to `web/public/`. |
 | `preview.html` | Local check page: serve this folder and open it. |
 
 ## Using the themable mark
@@ -39,8 +41,9 @@ Variables: `--sx-card`, `--sx-tab`, `--sx-a` (left card), `--sx-b` (right card),
 
 - Minimum size: 16 px with `favicon.svg`; 24 px with `mark.svg`.
 - Clear space: at least half the width of the front card on every side.
-- Use the neubrutalism skin for static contexts (favicon, social, LinkedIn). Other skins are for the live site.
-- Do not recolor, rotate, stretch, or add effects to the static mark.
+- Use the neubrutalism skin for static contexts (favicon, icons). Other skins are for the live site.
+- Use the 3D mark only large, from about 200 px: link previews, posts, a profile. The flat mark stays the logo of the site.
+- Do not recolor, rotate, stretch, or add effects to the flat mark.
 
 ## Fonts
 
