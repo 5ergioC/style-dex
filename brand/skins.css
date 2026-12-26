@@ -1,4 +1,4 @@
-/* StyleDex logo skins. Put a class on the <svg class="sx-mark"> (or any ancestor) and set --sx-size: 96px.
+/* Stylonym logo skins. Put a class on the <svg class="sx-mark"> (or any ancestor) and set --sx-size: 96px.
    The mark's geometry never changes; these variables restyle it. --sx-u scales soft shadows with the size. */
 .sx-mark { --sx-u: calc(var(--sx-size, 96px) / 100); width: var(--sx-size, 96px); height: var(--sx-size, 96px); transition: filter .35s; }
 .sx-mark * { transition: fill .35s, stroke .35s; }

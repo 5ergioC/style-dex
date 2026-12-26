@@ -164,8 +164,8 @@
   "tech": {
     "libraries": [],
     "notes": {
-      "en": "CSS gradients for dots and stripes, clip-path and border-radius for shapes, and small inline SVGs for squiggles. memphis.it uses SVG pattern files as backgrounds; for StyleDex samples, draw original patterns rather than copying theirs.",
-      "es": "Degradados CSS para puntos y rayas, clip-path y border-radius para las formas, y SVG en línea pequeños para los garabatos. memphis.it usa archivos SVG de patrones como fondos; para las muestras de StyleDex, dibuja patrones originales en lugar de copiar los suyos."
+      "en": "CSS gradients for dots and stripes, clip-path and border-radius for shapes, and small inline SVGs for squiggles. memphis.it uses SVG pattern files as backgrounds; for Stylonym samples, draw original patterns rather than copying theirs.",
+      "es": "Degradados CSS para puntos y rayas, clip-path y border-radius para las formas, y SVG en línea pequeños para los garabatos. memphis.it usa archivos SVG de patrones como fondos; para las muestras de Stylonym, dibuja patrones originales en lugar de copiar los suyos."
     }
   },
   "ratings": {
@@ -259,7 +259,7 @@
   "provenance": {
     "origin": "ui-ux-pro-max",
     "license": "MIT",
-    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for StyleDex from the sources listed on this page."
+    "note": "Started from the UI/UX Pro Max styles dataset (MIT) and rewritten for Stylonym from the sources listed on this page."
   },
   "status": "verified",
   "review": {

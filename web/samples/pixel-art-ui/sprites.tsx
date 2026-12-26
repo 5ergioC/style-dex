@@ -1,5 +1,5 @@
 /**
- * Pixel sprites drawn for StyleDex as character maps: one string per row, one character per pixel, "." is
+ * Pixel sprites drawn for Stylonym as character maps: one string per row, one character per pixel, "." is
  * transparent. Each run of equal characters on a row becomes one <rect>, rendered with crispEdges so the
  * sprite scales with hard edges at any size.
  */

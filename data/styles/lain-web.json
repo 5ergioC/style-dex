@@ -28,8 +28,8 @@
     "serious"
   ],
   "summary": {
-    "en": "Dark, noisy personal pages built around the 1998 anime Serial Experiments Lain and its virtual world, the Wired: scan lines, split color, overlapping old windows and very small text. 'Lain web' is StyleDex's own name, because no source found names this look as a web style.",
-    "es": "Páginas personales oscuras y ruidosas en torno al anime de 1998 Serial Experiments Lain y su mundo virtual, the Wired: líneas de barrido, color separado, ventanas antiguas superpuestas y texto muy pequeño. 'Lain web' es un nombre propio de StyleDex, porque ninguna fuente encontrada nombra este aspecto como estilo web."
+    "en": "Dark, noisy personal pages built around the 1998 anime Serial Experiments Lain and its virtual world, the Wired: scan lines, split color, overlapping old windows and very small text. 'Lain web' is Stylonym's own name, because no source found names this look as a web style.",
+    "es": "Páginas personales oscuras y ruidosas en torno al anime de 1998 Serial Experiments Lain y su mundo virtual, the Wired: líneas de barrido, color separado, ventanas antiguas superpuestas y texto muy pequeño. 'Lain web' es un nombre propio de Stylonym, porque ninguna fuente encontrada nombra este aspecto como estilo web."
   },
   "traits": {
     "en": [
@@ -146,8 +146,8 @@
     }
   },
   "prompt": {
-    "en": "Restyle this page in StyleDex's 'Lain web' look: black background with fine dim red and blue scan lines around a solid black reading panel, a few overlapping gray windows with title bars, an original anime-style portrait lit by a monitor with a slight RGB split, wide-tracked small titles and a boot-text intro. Keep reading text at 16px or more with strong contrast. No strobing, no autoplaying sound and no images from the anime.",
-    "es": "Rediseña esta página con el aspecto que StyleDex llama 'Lain web': fondo negro con finas líneas de barrido rojas y azules apagadas alrededor de un panel de lectura negro sólido, unas cuantas ventanas grises superpuestas con barra de título, un retrato original de estilo anime iluminado por un monitor con leve separación RGB, títulos pequeños muy espaciados y una entrada con texto de arranque. Deja el texto de lectura a 16px o más con buen contraste. Sin estrobo, sin sonido automático y sin imágenes del anime."
+    "en": "Restyle this page in Stylonym's 'Lain web' look: black background with fine dim red and blue scan lines around a solid black reading panel, a few overlapping gray windows with title bars, an original anime-style portrait lit by a monitor with a slight RGB split, wide-tracked small titles and a boot-text intro. Keep reading text at 16px or more with strong contrast. No strobing, no autoplaying sound and no images from the anime.",
+    "es": "Rediseña esta página con el aspecto que Stylonym llama 'Lain web': fondo negro con finas líneas de barrido rojas y azules apagadas alrededor de un panel de lectura negro sólido, unas cuantas ventanas grises superpuestas con barra de título, un retrato original de estilo anime iluminado por un monitor con leve separación RGB, títulos pequeños muy espaciados y una entrada con texto de arranque. Deja el texto de lectura a 16px o más con buen contraste. Sin estrobo, sin sonido automático y sin imágenes del anime."
   },
   "examples": [
     {
@@ -219,7 +219,7 @@
   "provenance": {
     "origin": "research",
     "license": "CC-BY-4.0",
-    "note": "Written for StyleDex from the sources listed on this page. The name of the style is StyleDex's own."
+    "note": "Written for Stylonym from the sources listed on this page. The name of the style is Stylonym's own."
   },
   "status": "verified",
   "review": {

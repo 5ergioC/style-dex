@@ -9,7 +9,7 @@ import { TryButton, TryNote } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
 import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
 import { cssHintsOf } from "@/lib/derive";
-import { englishOnly, format, formatDate, getMessages, langAttr, languageLinks, LOCALES, localize, pick, titleLang } from "@/lib/i18n";
+import { englishOnly, format, formatDate, getMessages, langAttr, pageAlternates, LOCALES, localize, pick, titleLang } from "@/lib/i18n";
 import { getStyle, getStyles } from "@/lib/styles";
 import { hasSample } from "@/samples/registry";
 import { SampleTemplate } from "@/samples/Template";
@@ -30,13 +30,13 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const m = getMessages(locale);
   const brand = brandMetadata(locale, `${title} · ${m.meta.title}`, description, m.meta.ogAlt);
   return {
-    title,
+    title: format(m.style.metaTitle, { name: title }, locale),
     description,
     // A child segment replaces the parent openGraph object, so the shared image and site name are restated.
     openGraph: brand.openGraph,
     twitter: brand.twitter,
     alternates: {
-      languages: languageLinks(`styles/${slug}/`),
+      ...pageAlternates(locale, `styles/${slug}/`),
       types: { "text/markdown": `/styles/${slug}.md` },
     },
   };

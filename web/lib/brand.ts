@@ -58,7 +58,7 @@ export function brandMetadata(locale: string, title: string, description: string
     manifest: "/manifest.webmanifest",
     openGraph: {
       type: "website",
-      siteName: "StyleDex",
+      siteName: "Stylonym",
       title,
       description,
       locale: OG_LOCALE[locale] ?? locale,

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Picker } from "@/components/Picker";
 import { MOODS } from "@/lib/derive";
-import { decadeLabel, getMessages, languageLinks } from "@/lib/i18n";
+import { decadeLabel, getMessages, pageAlternates } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { viewsOf } from "@/lib/view";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
-  return { title: getMessages(locale).pick.title, alternates: { languages: languageLinks("pick/") } };
+  const m = getMessages(locale).pick;
+  return { title: m.title, description: m.description, alternates: pageAlternates(locale, "pick/") };
 }
 
 export default async function PickPage({ params }: { params: Promise<{ locale: string }> }) {

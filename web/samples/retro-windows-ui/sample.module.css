@@ -2,7 +2,7 @@
  * Retro Windows (95/98): a family computer copying photos to a floppy. Teal desktop, silver windows with light and dark
  * bevels, an inactive folder window behind the active copy dialog, whose caption is the sample's title and whose
  * progress bar fills in blocks; more windows below and a taskbar (./Decor.tsx) (data: traits, palette, tokens,
- * css_hints). Caption buttons are an inline SVG drawn for StyleDex.
+ * css_hints). Caption buttons are an inline SVG drawn for Stylonym.
  */
 .root,
 .site {

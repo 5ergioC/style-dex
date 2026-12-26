@@ -1,8 +1,8 @@
 {
   "meta": {
-    "title": "StyleDex",
+    "title": "Stylonym",
     "description": "Un catálogo de estilos de diseño web con nombres precisos, muestras en vivo y briefs para tu agente de IA.",
-    "ogAlt": "El logotipo de StyleDex, un abanico de tres fichas, junto a un muro de páginas web en distintos estilos."
+    "ogAlt": "El logotipo de Stylonym, un abanico de tres fichas, junto a un muro de páginas web en distintos estilos."
   },
   "nav": {
     "gallery": "Estilos",
@@ -15,7 +15,7 @@
     "themeLight": "Claro",
     "themeDark": "Oscuro",
     "main": "Principal",
-    "home": "StyleDex, página de inicio"
+    "home": "Stylonym, página de inicio"
   },
   "common": {
     "draft": "Borrador",
@@ -100,6 +100,7 @@
   },
   "style": {
     "back": "Todos los estilos",
+    "metaTitle": "{name}: qué es y ejemplos en diseño web",
     "summary": "Resumen",
     "traits": "Rasgos",
     "useWhen": "Úsalo cuando",
@@ -126,7 +127,7 @@
     "checklist": "Lista de control",
     "sources": "Fuentes",
     "liveSample": "Muestra en vivo",
-    "liveSampleNote": "Hecha por StyleDex a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
+    "liveSampleNote": "Hecha por Stylonym a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
     "try": "Probar este estilo en todo el sitio",
     "compareWith": "Comparar con otros",
     "provenance": "Procedencia",
@@ -144,7 +145,7 @@
     },
     "origins": {
       "ui-ux-pro-max": "Conjunto de datos UI/UX Pro Max",
-      "research": "Investigación de StyleDex",
+      "research": "Investigación de Stylonym",
       "original": "Original",
       "community": "Comunidad"
     },
@@ -163,6 +164,7 @@
   },
   "compare": {
     "title": "Comparar estilos",
+    "description": "Compara dos o tres estilos de diseño web lado a lado: muestra en vivo, rasgos, paleta, rendimiento y accesibilidad.",
     "lead": "Elige dos o tres estilos para verlos lado a lado.",
     "slot": "Estilo {n}",
     "none": "Ninguno",
@@ -170,6 +172,7 @@
   },
   "pick": {
     "title": "Elegir un estilo",
+    "description": "Encuentra un estilo de diseño web para tu proyecto según ánimo, época, complejidad, rendimiento y accesibilidad.",
     "lead": "Responde lo que te importa. La lista se reduce a medida que avanzas.",
     "mood": "Ánimo",
     "era": "Época",
@@ -276,12 +279,12 @@
   },
   "about": {
     "title": "Acerca del proyecto y créditos",
-    "lead": "Qué es StyleDex, cómo se hizo, de dónde salen sus datos y cómo puedes ayudar.",
+    "lead": "Qué es Stylonym, cómo se hizo, de dónde salen sus datos y cómo puedes ayudar.",
     "toc": "En esta página",
-    "whatTitle": "Qué es StyleDex",
-    "what": "StyleDex es un catálogo de estilos de diseño web con nombres precisos, como neubrutalismo, glassmorphism, Bauhaus o scrollytelling: {count} por ahora. Cada entrada explica qué define al estilo, de dónde viene, cuándo usarlo y cuándo no, incluye una muestra en vivo construida a partir de esa descripción, enlaza ejemplos reales y te da un brief para pasarle a un agente de IA. La meta es un vocabulario común: decir el nombre exacto de un aspecto en lugar de describirlo desde cero.",
+    "whatTitle": "Qué es Stylonym",
+    "what": "Stylonym es un catálogo de estilos de diseño web con nombres precisos, como neubrutalismo, glassmorphism, Bauhaus o scrollytelling: {count} por ahora. Cada entrada explica qué define al estilo, de dónde viene, cuándo usarlo y cuándo no, incluye una muestra en vivo construida a partir de esa descripción, enlaza ejemplos reales y te da un brief para pasarle a un agente de IA. La meta es un vocabulario común: decir el nombre exacto de un aspecto en lugar de describirlo desde cero.",
     "builtTitle": "Cómo se construyó",
-    "built": "StyleDex es de código abierto. Lo hizo Sergio Alejandro Castaño Arcila con la asistencia de Claude, de Anthropic, que ayudó a investigar las entradas y a escribir el sitio. El sitio es una exportación estática de Next.js, sin backend, sin analítica y sin cookies. Lo único que se guarda en tu navegador es tu tema y el estilo que estás probando, y nunca sale de él.",
+    "built": "Stylonym es de código abierto. Lo hizo Sergio Alejandro Castaño Arcila con la asistencia de Claude, de Anthropic, que ayudó a investigar las entradas y a escribir el sitio. El sitio es una exportación estática de Next.js, sin backend, sin analítica y sin cookies. Lo único que se guarda en tu navegador es tu tema y el estilo que estás probando, y nunca sale de él.",
     "dataTitle": "De dónde salen los datos",
     "data": "Quince entradas partieron del conjunto de datos UI/UX Pro Max, con licencia MIT, y luego se ampliaron. El resto viene de investigar libros, colecciones de museos, textos de diseño, documentación y sitios en funcionamiento. Cada entrada lista sus fuentes y ejemplos reales. No se inventa nada: afirmaciones, fechas y ejemplos deben poder comprobarse, y lo que no es seguro se marca como tal.",
     "reviewTitle": "Cómo se revisan las entradas",
@@ -304,7 +307,7 @@
     "open": "Abrir la demo a pantalla completa",
     "back": "Volver a la ficha",
     "scroll": "Desplázate",
-    "note": "Demo a pantalla completa hecha por StyleDex a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
+    "note": "Demo a pantalla completa hecha por Stylonym a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
     "reduced": "Tu sistema pide reducir el movimiento, así que las capas se quedan quietas.",
     "parallax": {
       "title": "Profundidad que recorres con el scroll",

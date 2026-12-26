@@ -13,7 +13,7 @@ const MIXED_ROWS = [3, 4];
 type Props = { text: string; className?: string; top?: string; bottom?: string; shadow?: string };
 
 /**
- * Capital letters drawn as square pixels for StyleDex (no font file). The upper rows take one colour, the
+ * Capital letters drawn as square pixels for Stylonym (no font file). The upper rows take one colour, the
  * lower rows another, and the rows between them mix both as a checker, as PC-98 titles do. Decorative: the
  * caller keeps the readable text elsewhere. Size it with --cell (whole px) from CSS.
  */

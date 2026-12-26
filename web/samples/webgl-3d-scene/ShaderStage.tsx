@@ -49,7 +49,7 @@ export function ShaderStage({ load, frame, stage: shared, className }: Props) {
         if (shared) shared.current = own.current;
         sync();
       } catch (error) {
-        console.warn("StyleDex stage:", error);
+        console.warn("Stylonym stage:", error);
       }
     };
     const observer = new IntersectionObserver(

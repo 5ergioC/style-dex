@@ -46,7 +46,7 @@ export function SiteFooter({ locale, m, markSvg }: Props) {
         <div className="footer-brand">
           <Link href={`/${locale}/`} className="brand" aria-label={m.nav.home}>
             <TriedLogo svg={markSvg} size="2.25rem" />
-            <span aria-hidden="true">StyleDex</span>
+            <span aria-hidden="true">Stylonym</span>
           </Link>
           <p>{f.tagline}</p>
         </div>

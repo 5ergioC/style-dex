@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild brand/lockup.svg: the mark plus "StyleDex" outlined from Archivo Black (SIL OFL, third_party/archivo-black).
+"""Rebuild brand/lockup.svg: the mark plus "Stylonym" outlined from Archivo Black (SIL OFL, third_party/archivo-black).
 
 Usage: python scripts/build-lockup.py   (needs fontTools)
 The text becomes vector paths, so the file does not depend on any installed font.
@@ -16,7 +16,7 @@ FONT = ROOT / "third_party" / "archivo-black" / "ArchivoBlack-Regular.ttf"
 MARK = ROOT / "brand" / "mark.svg"
 OUT = ROOT / "brand" / "lockup.svg"
 
-TEXT = "StyleDex"
+TEXT = "Stylonym"
 SIZE = 56  # font size in lockup units (the mark is 100 tall)
 TRACKING = -0.02  # em, tightens the heavy face a little
 GAP = 14  # space between the mark and the text
@@ -43,7 +43,7 @@ baseline = 56 + cap * scale / 2  # centre the capitals on the front card
 width = round(text_x + text_width + 6, 1)
 
 svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} 100" width="{round(width * 2)}" height="200" role="img" aria-labelledby="t">
-  <title id="t">StyleDex</title>
+  <title id="t">Stylonym</title>
   <g>
     {mark_inner}
   </g>

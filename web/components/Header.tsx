@@ -139,7 +139,7 @@ export function Header({ locale, locales, labels, markSvg }: Props) {
       <div className="wrap">
         <Link href={`/${locale}/`} className="brand" aria-label={labels.home}>
           <TriedLogo svg={markSvg} size="2rem" />
-          <span aria-hidden="true">StyleDex</span>
+          <span aria-hidden="true">Stylonym</span>
         </Link>
         <nav className="site-nav" aria-label={labels.main}>
           <ul>

@@ -14,7 +14,7 @@ const readClock = () => new Date().toLocaleTimeString(undefined, { hour: "numeri
 /**
  * Retro Windows decor: the folder window behind the copy dialog, where files can be selected with the pointer, the
  * desktop icons and the taskbar. The clock shows the reader's time once mounted, so the static HTML holds an empty
- * tray rather than a wrong time. Scenery drawn for StyleDex, hidden from assistive technology.
+ * tray rather than a wrong time. Scenery drawn for Stylonym, hidden from assistive technology.
  */
 export function RetroWindowsDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
   const t = wordsFor(page, locale);

@@ -13,7 +13,7 @@ const PATTERN = 7;
 /**
  * Classic Mac OS decor: the menu bar, the desktop icons and the paint window with a dithered Augustus (The Met 247993,
  * public domain, see ATTRIBUTION.md). The tools answer to the pointer, and the pattern tool swaps black for white.
- * Scenery drawn for StyleDex, hidden from assistive technology.
+ * Scenery drawn for Stylonym, hidden from assistive technology.
  */
 export function ClassicMacDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
   const t = wordsFor(page, locale);

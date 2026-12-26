@@ -1,7 +1,7 @@
 import { DEFAULT_LOCALE, type Locale } from "./i18n";
 
 /** The public repository. Every GitHub link on the site starts here. */
-export const REPO_URL = "https://github.com/5ergioC/style-dex";
+export const REPO_URL = "https://github.com/5ergioC/stylonym";
 
 /** Files and pages in the repository, linked from the footer and the about page. */
 export const REPO_LINKS = {

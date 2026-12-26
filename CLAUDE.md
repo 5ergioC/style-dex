@@ -1,4 +1,4 @@
-# StyleDex: rules for every chat working here
+# Stylonym: rules for every chat working here
 
 Read `docs/decisions.md` first. Then read your brief in `briefs/` if you have one.
 
@@ -10,7 +10,7 @@ Run `pwd` and `git branch --show-current`. Know which folder and branch you are 
 
 | Branch | What | How it changes |
 |---|---|---|
-| `main` | What is published at style-dex.vercel.app | Only by pull request from `dev`, tests passing, with a merge commit (no squash) |
+| `main` | What is published at stylonym.vercel.app | Only by pull request from `dev`, tests passing, with a merge commit (no squash) |
 | `dev` | Finished work waiting to be published | By pull request, or by the main chat when Sergio asks |
 | short branches (`data/…`, `site/…`, `docs/…`) | One change each | Yours while you work on it; deleted after the merge |
 
