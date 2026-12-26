@@ -12,7 +12,7 @@ type Props = {
 };
 
 /**
- * The StyleDex mark, inlined, with a skin class from brand/skins.css on its wrapper.
+ * The Stylonym mark, inlined, with a skin class from brand/skins.css on its wrapper.
  * Decorative: put it inside an element that carries the accessible name. Skin changes cross-fade,
  * and skins.css turns those transitions off under prefers-reduced-motion.
  */

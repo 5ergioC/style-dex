@@ -27,7 +27,7 @@ const within = (value: number, max: number) => Math.min(max, Math.max(0, value))
 
 /**
  * Pixel art UI decor: the bridge scene, the status bars and the command menu, which works: each command moves the
- * sprites in steps and changes the bars. All sprites are drawn for StyleDex.
+ * sprites in steps and changes the bars. All sprites are drawn for Stylonym.
  */
 export function PixelArtDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
   const t = wordsFor(page, locale);

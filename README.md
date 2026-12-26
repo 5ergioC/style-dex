@@ -1,10 +1,10 @@
-# StyleDex
+# Stylonym
 
 A catalog of web design styles, each with its specific name, what defines it, where it came from, real examples, and a brief you can hand to an AI agent. Browse, compare and pick a style, instead of describing it from scratch.
 
-**Live site: [style-dex.vercel.app](https://style-dex.vercel.app)**, in English and Spanish.
+**Live site: [stylonym.vercel.app](https://stylonym.vercel.app)**, in English and Spanish.
 
-![StyleDex](brand/png/social-card.png)
+![Stylonym](brand/png/social-card.png)
 
 > Status: first version. 80 styles, each with sources, real examples and a live sample. Sergio reviewed every entry in English and Spanish; the newest Spanish texts inside the samples are still a draft. 11 also have a full-screen demo. The site is a static Next.js app in `web/`.
 
@@ -16,7 +16,7 @@ A catalog of web design styles, each with its specific name, what defines it, wh
 | `schema/` | The data contract (`style.schema.ts` is the source; `style.schema.json` is generated) |
 | `research/` | Notes, sources and the census behind the data |
 | `web/` | The Next.js site |
-| `brand/` | The StyleDex logo: SVGs, themable skins, favicon and PNGs |
+| `brand/` | The Stylonym logo: SVGs, themable skins, favicon and PNGs |
 | `docs/decisions.md` | What was decided and why |
 | `briefs/`, `CLAUDE.md` | How it was made: the instructions given to the AI agents |
 
@@ -34,9 +34,9 @@ The tests need their browsers once: `npx playwright install firefox webkit chrom
 
 ## Data for agents
 
-- [`/llms.txt`](https://style-dex.vercel.app/llms.txt): index of every style, one line each.
-- [`/styles.json`](https://style-dex.vercel.app/styles.json): the whole catalog.
-- `/styles/<slug>.md`: the brief of one style, for example [`/styles/pc-98.md`](https://style-dex.vercel.app/styles/pc-98.md).
+- [`/llms.txt`](https://stylonym.vercel.app/llms.txt): index of every style, one line each.
+- [`/styles.json`](https://stylonym.vercel.app/styles.json): the whole catalog.
+- `/styles/<slug>.md`: the brief of one style, for example [`/styles/pc-98.md`](https://stylonym.vercel.app/styles/pc-98.md).
 
 ## Working on the data
 

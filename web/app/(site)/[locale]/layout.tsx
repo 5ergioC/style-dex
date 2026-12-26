@@ -5,7 +5,7 @@ import "../../globals.css";
 import { Header } from "@/components/Header";
 import { SiteFooter } from "@/components/SiteFooter";
 import { TryStyleProvider } from "@/components/TryStyle";
-import { getMessages, isLocale, languageLinks, localeLabel, LOCALES } from "@/lib/i18n";
+import { getMessages, isLocale, pageAlternates, localeLabel, LOCALES } from "@/lib/i18n";
 import { llmsPath } from "@/lib/links";
 import { getStyles } from "@/lib/styles";
 import { brandMark, brandMetadata } from "@/lib/brand";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     ...brandMetadata(locale, m.meta.title, m.meta.description, m.meta.ogAlt),
     title: { default: `${m.meta.title} · ${m.gallery.title}`, template: `%s · ${m.meta.title}` },
     description: m.meta.description,
-    alternates: { languages: languageLinks() },
+    alternates: pageAlternates(locale),
   };
 }
 

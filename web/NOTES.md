@@ -1,6 +1,6 @@
 # web/ notes
 
-The StyleDex site: Next.js App Router, static export (`output: "export"`), React, TypeScript, Zod, CSS custom properties. No backend, no analytics, no third-party scripts or fonts.
+The Stylonym site: Next.js App Router, static export (`output: "export"`), React, TypeScript, Zod, CSS custom properties. No backend, no analytics, no third-party scripts or fonts.
 
 ## Run
 
@@ -29,7 +29,7 @@ npm run build && npm run test:e2e
 
 - Project root directory: `web`. Framework preset: Next.js. Build command: `npm run build`. Output directory: `out`.
 - Only `web/node_modules` is needed: `next.config.ts` aliases the `zod` import in `../schema` to web's own copy, and `turbopack.root` is the repo root so `../schema` and `../data` are readable.
-- Optional env `NEXT_PUBLIC_SITE_URL` (for example `https://style-dex.vercel.app`, no trailing slash) makes links in `llms.txt`, `styles.json`, the agent briefs and `sitemap.xml` absolute. Unset, they are relative, and `robots.txt` does not name the sitemap.
+- Optional env `NEXT_PUBLIC_SITE_URL` (for example `https://stylonym.vercel.app`, no trailing slash) makes links in `llms.txt`, `styles.json`, the agent briefs and `sitemap.xml` absolute. Unset, they are relative, and `robots.txt` does not name the sitemap.
 - `public/google46e8e010e4e6b566.html` proves to Google Search Console that Sergio owns the site. Keep it: without it the site loses its verification. Vercel serves `.html` files of a Next export without the extension, so `vercel.json` answers at the address Google asks for.
 - `vercel.json` also sets the security headers: no other site can show this one in a frame, and pages cannot use the camera, microphone or location. The test server (`e2e/serve.mjs`) sends the same headers.
 - `/` is a static page that picks `en` or `es` from the browser language, with plain links as fallback (static export has no server redirects).
@@ -83,7 +83,7 @@ WebGL samples (liquid metal, shader mesh gradient, 3D scene): the server renders
   - System font stacks only: no web fonts are loaded, so type is approximate (for example Futura falls back to Century Gothic or Trebuchet).
 - **Entry status**: only a draft shows a badge, on cards, in Compare, on its page and in its brief. Verified is the normal case and is not shown; the About page explains the review.
 - **Footer and about page**: the footer mark is a second inline copy without `<defs>` (`brandMark({ defs: false })`), so the page has one set of pattern and filter ids. "Contribute", "Licenses" and "Markdown per style" point to sections of the about page, which links CONTRIBUTING.md, ATTRIBUTION.md, LICENSE and an example brief. The about page counts entries and verified entries from the data at build time. GitHub links assume the repository is public.
-- **Logo skins**: while a style is tried, the header mark takes its skin: neubrutalism, claymorphism, glassmorphism, halftone, pixel-art-ui (pixel), hand-drawn-ui (sketch) and minimalism-swiss (swiss); every other style uses the default neubrutalism skin. The map lives in `lib/skins.ts`, and the build fails if it names a slug that is not in `data/styles`. The link's accessible name is localized ("StyleDex, página de inicio"); the mark itself is aria-hidden. Skin changes cross-fade over 0.35s, and skins.css drops the transition under reduced motion. The mark's pattern and filter ids are fixed (skins.css refers to them), so only one inline mark per page.
+- **Logo skins**: while a style is tried, the header mark takes its skin: neubrutalism, claymorphism, glassmorphism, halftone, pixel-art-ui (pixel), hand-drawn-ui (sketch) and minimalism-swiss (swiss); every other style uses the default neubrutalism skin. The map lives in `lib/skins.ts`, and the build fails if it names a slug that is not in `data/styles`. The link's accessible name is localized ("Stylonym, página de inicio"); the mark itself is aria-hidden. Skin changes cross-fade over 0.35s, and skins.css drops the transition under reduced motion. The mark's pattern and filter ids are fixed (skins.css refers to them), so only one inline mark per page.
 - **Open Graph image** URLs are absolute only with `NEXT_PUBLIC_SITE_URL` set (or on Vercel, where Next falls back to the production URL); a local build shows localhost.
 - **Batch 3** (ASCII rendering, cybercore, editorial layout, hand-drawn UI, quiet luxury, WebGL image distortion). ASCII: a `<pre>` redrawn about 24 times a second from a lit sphere and wave field, brighter under the pointer; the server renders frame 0, which is the fallback without script and under reduced motion; paused off-screen. WebGL image distortion: the `distort` shader ripples a CC0 flower photo around the eased pointer, with a red/blue split; the CSS fallback is the same photo; reduced motion shows it without ripple. Hand-drawn: an SVG roughness filter on border pseudo-elements only, so text stays crisp, and annotation strokes that draw in; the look follows kits like Drawably (MIT), with no code taken from them.
 - **Alternative styles** (the 13 entries of `briefs/web-alt.md`). Each sample is a page of an invented owner, not a restyled hero with three cards. Shared calls:

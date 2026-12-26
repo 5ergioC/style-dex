@@ -2,7 +2,7 @@
  * Skeuomorphism: real-world materials (walnut, paper, brushed metal), many-stop gradients,
  * layered shadows, noise texture, tactile press. A brushed-metal radio with knobs, a switch and a
  * lit display on a walnut top (./Decor.tsx) (data: traits, palette, css_hints, tokens).
- * The noise is an inline SVG turbulence filter written for StyleDex, not a copied asset.
+ * The noise is an inline SVG turbulence filter written for Stylonym, not a copied asset.
  */
 .root,
 .site {

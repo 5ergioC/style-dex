@@ -41,6 +41,8 @@ test("every page points to itself in each language", async ({ request }) => {
     const links = [...html.matchAll(/hrefLang="(\w+)" href="([^"]+)"/g)].map(([, lang, url]) => [lang, new URL(url, "http://localhost").pathname]);
     const rest = page.replace(/^\/\w+\//, "");
     expect(links, page).toEqual(["en", "es"].map((lang) => [lang, `/${lang}/${rest}`]));
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1] ?? "";
+    expect(new URL(canonical, "http://localhost").pathname, page).toBe(page);
   }
 });
 

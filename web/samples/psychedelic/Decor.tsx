@@ -63,7 +63,7 @@ const fit = (text: string, size: number, room: number) => Math.min(size, Math.ro
 
 /**
  * Psychedelic sample: a full-bleed marbled swirl whose colours flow slowly outward, with the headline bent over it
- * and a second line under it. Slow, never flashing; stops off screen and under reduced motion. Drawn for StyleDex.
+ * and a second line under it. Slow, never flashing; stops off screen and under reduced motion. Drawn for Stylonym.
  */
 export function PsychedelicDecor({ copy, locale = "en" }: { copy: SampleCopy; locale?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

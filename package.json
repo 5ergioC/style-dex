@@ -1,8 +1,8 @@
 {
-  "name": "style-dex",
+  "name": "stylonym",
   "private": true,
   "type": "module",
-  "description": "StyleDex: a catalog of web design styles with names, examples and agent-readable data.",
+  "description": "Stylonym: a catalog of web design styles with names, examples and agent-readable data.",
   "license": "MIT",
   "scripts": {
     "validate": "tsx scripts/validate-data.ts",

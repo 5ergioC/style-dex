@@ -1,4 +1,4 @@
-# Contributing to StyleDex
+# Contributing to Stylonym
 
 Thank you for helping. Pull requests are welcome for new styles, fixes, examples and translations.
 

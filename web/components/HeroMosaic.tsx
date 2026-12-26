@@ -17,10 +17,10 @@ import css from "./HeroMosaic.module.css";
 export type MosaicStyle = { slug: string; name: string; kinds: string[] };
 
 /** Sent by the gallery whenever its results change. `slugs` is null when no filter is active. */
-export const RESULTS_EVENT = "styledex:results";
+export const RESULTS_EVENT = "stylonym:results";
 export type ResultsDetail = { slugs: string[] | null; kinds: string[] };
 /** Sent by the mosaic's chips: show only this kind in the gallery, or every kind when null. */
-export const KIND_EVENT = "styledex:kind";
+export const KIND_EVENT = "stylonym:kind";
 export type KindDetail = { kind: string | null };
 
 const COLUMNS = 9;

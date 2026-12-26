@@ -15,7 +15,7 @@ const stripName = (summary: string, name: string) => summary.replace(new RegExp(
 export function llmsTxt(locale: Locale): string {
   const m = getMessages(locale).machine;
   const lines = [
-    "# StyleDex",
+    "# Stylonym",
     "",
     `> ${m.lead}`,
     "",
@@ -68,7 +68,7 @@ function localizedStyle(style: Style, locale: Locale) {
 export function stylesJson(locale: Locale): string {
   const styles = getStyles();
   const body = {
-    name: "StyleDex",
+    name: "Stylonym",
     language: locale,
     description: getMessages(locale).machine.description,
     license: { code: "MIT", content: "CC BY 4.0", note: "Entries with provenance.origin = ui-ux-pro-max keep the MIT notice of that dataset." },

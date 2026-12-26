@@ -6,7 +6,7 @@ import { themeScript } from "@/lib/theme";
  * The site-wide 404. A static host serves this one file for every missing URL in both languages, so it
  * speaks both (each block carries its own lang) and links to both homes.
  */
-export const metadata: Metadata = { title: "404 · StyleDex", robots: { index: false } };
+export const metadata: Metadata = { title: "404 · Stylonym", robots: { index: false } };
 
 export default function GlobalNotFound() {
   return (

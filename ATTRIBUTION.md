@@ -1,6 +1,6 @@
 # Attribution
 
-StyleDex was built by Sergio Alejandro Castaño Arcila with Claude (Anthropic). It stands on other people's work, listed here. Every project's license is respected; where a license does not allow showing or reusing something, we link to it instead of copying it.
+Stylonym was built by Sergio Alejandro Castaño Arcila with Claude (Anthropic). It stands on other people's work, listed here. Every project's license is respected; where a license does not allow showing or reusing something, we link to it instead of copying it.
 
 ## Seed data (reused, with the MIT notice)
 
@@ -12,7 +12,7 @@ StyleDex was built by Sergio Alejandro Castaño Arcila with Claude (Anthropic). 
 
 | Font | License | Use |
 |---|---|---|
-| [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) by The Archivo Black Project Authors | SIL OFL 1.1 (`third_party/archivo-black/OFL.txt`) | The word "StyleDex" in the logo lockup, outlined to vector paths. |
+| [Archivo Black](https://github.com/Omnibus-Type/ArchivoBlack) by The Archivo Black Project Authors | SIL OFL 1.1 (`third_party/archivo-black/OFL.txt`) | The word "Stylonym" in the logo lockup, outlined to vector paths. |
 | [Manufacturing Consent](https://github.com/google/fonts/tree/main/ofl/manufacturingconsent) | SIL OFL 1.1 | Lettering in `neo-gothic`, as outlines or inside pictures. |
 | [Krona One](https://github.com/google/fonts/tree/main/ofl/kronaone) | SIL OFL 1.1 | Lettering in `silicon-dreams`, as outlines or inside pictures. |
 | [Caprasimo](https://github.com/google/fonts/tree/main/ofl/caprasimo) | SIL OFL 1.1 | Lettering in `indie-web-revival`, as outlines or inside pictures. |
@@ -90,7 +90,7 @@ The libraries table above is generated: run `npm run attribution` after changing
 
 ## Images in gallery previews and live samples
 
-Gallery previews are screenshots of small pages written for StyleDex (`web/emblems/src/`), rendered to `web/public/emblems/`. Some live samples reuse the same images, resized in `web/public/sample-img/`. The pages and samples are our own code (MIT); the images are public domain or CC0:
+Gallery previews are screenshots of small pages written for Stylonym (`web/emblems/src/`), rendered to `web/public/emblems/`. Some live samples reuse the same images, resized in `web/public/sample-img/`. The pages and samples are our own code (MIT); the images are public domain or CC0:
 
 | Image | Source | License | Used in |
 |---|---|---|---|
