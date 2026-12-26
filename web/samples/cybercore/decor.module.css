@@ -12,6 +12,35 @@
   height: auto;
 }
 
+/* The planet: NASA Blue Marble (public domain) with a cyan glow. */
+.planet {
+  position: absolute;
+  top: 8%;
+  right: 8%;
+  width: clamp(5.5rem, 22cqi, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url("/sample-img/blue-marble.webp") center / 112%;
+  box-shadow: 0 0 30px rgb(0 229 255 / 0.6);
+}
+
+/* Its orbit is drawn twice: whole behind the planet, then the near half in front of it. */
+.orbit {
+  position: absolute;
+  top: calc(8% + clamp(2.25rem, 8.5cqi, 4.25rem));
+  right: calc(8% - clamp(1.5rem, 5.5cqi, 2.75rem));
+  width: clamp(9.5rem, 34cqi, 17rem);
+  height: clamp(1.5rem, 5cqi, 2.5rem);
+  border-radius: 50%;
+  border: 2px solid #00e5ff;
+  rotate: -14deg;
+  box-shadow: 0 0 10px #00e5ff;
+}
+
+.planet + .orbit {
+  clip-path: inset(50% -1rem -1rem);
+}
+
 /* Chrome ring sweeping behind the hero title: a thin stroke, so the chrome title stays readable. */
 .group .ring {
   position: absolute;
@@ -45,6 +74,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .planet {
+    animation: glow 4s ease-in-out infinite alternate;
+  }
+
   .star {
     animation: twinkle 3s ease-in-out infinite alternate;
   }
@@ -53,8 +86,14 @@
     animation: drift 5s ease-in-out infinite alternate;
   }
 
-  .group[data-offscreen] :is(.star, .butterfly) {
+  .group[data-offscreen] :is(.planet, .star, .butterfly) {
     animation-play-state: paused;
+  }
+}
+
+@keyframes glow {
+  to {
+    box-shadow: 0 0 46px rgb(0 229 255 / 0.9);
   }
 }
 

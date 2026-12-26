@@ -49,7 +49,7 @@ const STARS = [
 ];
 
 /**
- * Cybercore sample: a chrome ring sweeping behind the hero, twinkling pixel stars, a pixel butterfly near the
+ * Cybercore sample: a planet with its orbit, a chrome ring sweeping behind the hero, twinkling pixel stars, a pixel butterfly near the
  * planet and an old arrow cursor. All drawn for StyleDex. Loops stop off screen and under reduced motion.
  */
 export function CybercoreDecor() {
@@ -66,6 +66,10 @@ export function CybercoreDecor() {
 
   return (
     <div ref={group} className={css.group} aria-hidden="true">
+      <span className={css.orbit} />
+      <span className={css.planet} />
+      <span className={css.orbit} />
+
       <svg className={css.ring} viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="cybercore-chrome" x1="0" y1="0" x2="1" y2="0">

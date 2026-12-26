@@ -28,34 +28,6 @@
   color-scheme: dark;
 }
 
-/* The planet: NASA Blue Marble (public domain) with a cyan glow. */
-.root::before {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: 8%;
-  right: 8%;
-  width: clamp(5.5rem, 22cqi, 11rem);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: url("/sample-img/blue-marble.webp") center / 112%;
-  box-shadow: 0 0 30px rgb(0 229 255 / 0.6);
-}
-
-.root::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  top: calc(8% + clamp(2.25rem, 8.5cqi, 4.25rem));
-  right: calc(8% - clamp(1.5rem, 5.5cqi, 2.75rem));
-  width: clamp(9.5rem, 34cqi, 17rem);
-  height: clamp(1.5rem, 5cqi, 2.5rem);
-  border-radius: 50%;
-  border: 2px solid #00e5ff;
-  rotate: -14deg;
-  box-shadow: 0 0 10px #00e5ff;
-}
-
 .root [data-part="title"] {
   max-width: 66cqi;
   text-transform: uppercase;
@@ -93,18 +65,6 @@
   width: 46px;
   height: 14px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='14' shape-rendering='crispEdges'%3E%3Cg id='b'%3E%3Crect width='14' height='14' fill='%230a0f2c'/%3E%3Crect x='1' y='1' width='12' height='12' fill='%23c0c7d1'/%3E%3Crect x='1' y='1' width='12' height='5' fill='%23ffffff'/%3E%3Crect x='1' y='12' width='12' height='1' fill='%237d8794'/%3E%3C/g%3E%3Cuse href='%23b' x='16'/%3E%3Cuse href='%23b' x='32'/%3E%3Crect x='4' y='9' width='6' height='2' fill='%230a0f2c'/%3E%3Crect x='19' y='3' width='8' height='2' fill='%230a0f2c'/%3E%3Crect x='19' y='3' width='1' height='8' fill='%230a0f2c'/%3E%3Crect x='26' y='3' width='1' height='8' fill='%230a0f2c'/%3E%3Crect x='19' y='10' width='8' height='1' fill='%230a0f2c'/%3E%3Cpath d='M35.5 3.5l7 7m0-7l-7 7' stroke='%230a0f2c' stroke-width='2' shape-rendering='geometricPrecision'/%3E%3C/svg%3E") no-repeat;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .root::before {
-    animation: glow 4s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes glow {
-  to {
-    box-shadow: 0 0 46px rgb(0 229 255 / 0.9);
-  }
 }
 
 @media (forced-colors: active) {
