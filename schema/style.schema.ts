@@ -26,11 +26,11 @@ export const MOODS = [
   "serious",
 ] as const;
 
-const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "kebab-case slug");
-const text = z.object({ en: z.string().min(1), es: z.string().min(1).optional() });
+export const slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "kebab-case slug");
+export const text = z.object({ en: z.string().min(1), es: z.string().min(1).optional() });
 /** A plain string is English; use {en, es} to localize. Keeps older entries valid. */
 const maybeText = z.union([z.string().min(1), text]);
-const list = z.object({ en: z.array(z.string().min(1)), es: z.array(z.string().min(1)).optional() });
+export const list = z.object({ en: z.array(z.string().min(1)), es: z.array(z.string().min(1)).optional() });
 
 export const ExampleSchema = z.object({
   title: z.string().min(1),

@@ -13,7 +13,8 @@ A catalog of web design styles, each with its specific name, what defines it, wh
 | Path | What |
 |---|---|
 | `data/styles/` | One JSON file per style, validated against the schema |
-| `schema/` | The data contract (`style.schema.ts` is the source; `style.schema.json` is generated) |
+| `data/wireframes/` | One JSON file per page wireframe, for the mixer in development (`docs/mixer-plan.md`) |
+| `schema/` | The data contract (the `.ts` files are the source; the `.json` files are generated) |
 | `research/` | Notes, sources and the census behind the data |
 | `web/` | The Next.js site |
 | `brand/` | The Stylonym logo: SVGs, themable skins, favicon and PNGs |
@@ -42,7 +43,7 @@ The tests need their browsers once: `npx playwright install firefox webkit chrom
 
 ```bash
 npm install
-npm run validate        # checks every file in data/styles against the schema
+npm run validate        # checks every file in data/ against its schema
 npm run schema:json     # regenerates schema/style.schema.json
 ```
 

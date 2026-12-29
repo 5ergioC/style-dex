@@ -6,6 +6,10 @@ import { expect, type Page } from "@playwright/test";
 export const SLUGS = readdirSync(join(process.cwd(), "..", "data", "styles")).map((file) => file.replace(/\.json$/, ""));
 export const DEMOS = SLUGS.filter((slug) => existsSync(join(process.cwd(), "out", "en", "styles", slug, "demo", "index.html")));
 
+/** Page wireframes, and the styles that are complete in the mixer (web/mixer/outfits/README.md). */
+export const WIREFRAMES = readdirSync(join(process.cwd(), "..", "data", "wireframes")).map((file) => file.replace(/\.json$/, ""));
+export const OUTFITS = readdirSync(join(process.cwd(), "mixer", "outfits")).flatMap((file) => file.match(/^(.+)\.module\.css$/)?.[1] ?? []);
+
 /** The address of every page in the build, except the language chooser at /, the 404 pages and the unlisted prototype at /mix/. */
 export const PAGES = readdirSync(join(process.cwd(), "out"), { recursive: true, encoding: "utf8" })
   .map((file) => `/${file.replaceAll("\\", "/")}`)

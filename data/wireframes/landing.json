@@ -1,0 +1,166 @@
+{
+  "slug": "landing",
+  "name": {
+    "en": "Landing page",
+    "es": "Landing"
+  },
+  "summary": {
+    "en": "Presents one offer and leads to one action.",
+    "es": "Presenta una sola oferta y lleva a una sola acción."
+  },
+  "use_when": {
+    "en": [
+      "You have one product, service or event to explain",
+      "You want people to sign up, write or buy"
+    ],
+    "es": [
+      "Tienes un producto, servicio o evento que explicar",
+      "Quieres que la gente se registre, escriba o compre"
+    ]
+  },
+  "rows": 13,
+  "blocks": [
+    {
+      "role": "nav",
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "h": 1,
+      "items": {
+        "en": [
+          "Work",
+          "Prices",
+          "Contact"
+        ],
+        "es": [
+          "Trabajo",
+          "Precios",
+          "Contacto"
+        ]
+      }
+    },
+    {
+      "role": "title",
+      "x": 0,
+      "y": 1,
+      "w": 7,
+      "h": 3,
+      "text": {
+        "en": "Say what you offer in one line",
+        "es": "Di qué ofreces en una línea"
+      }
+    },
+    {
+      "role": "text",
+      "x": 0,
+      "y": 4,
+      "w": 6,
+      "h": 1,
+      "text": {
+        "en": "One or two sentences about who it is for and what changes for them.",
+        "es": "Una o dos frases sobre para quién es y qué le cambia."
+      }
+    },
+    {
+      "role": "actions",
+      "x": 0,
+      "y": 5,
+      "w": 6,
+      "h": 1,
+      "items": {
+        "en": [
+          "Main action",
+          "See more"
+        ],
+        "es": [
+          "Acción principal",
+          "Ver más"
+        ]
+      }
+    },
+    {
+      "role": "image",
+      "x": 7,
+      "y": 1,
+      "w": 5,
+      "h": 5
+    },
+    {
+      "role": "panel",
+      "x": 0,
+      "y": 7,
+      "w": 4,
+      "h": 2,
+      "holds": [
+        "title",
+        "text"
+      ],
+      "title": {
+        "en": "First reason",
+        "es": "Primera razón"
+      },
+      "text": {
+        "en": "What it does, in words your customer would use.",
+        "es": "Qué hace, con las palabras que usaría tu cliente."
+      }
+    },
+    {
+      "role": "panel",
+      "x": 4,
+      "y": 7,
+      "w": 4,
+      "h": 2,
+      "holds": [
+        "title",
+        "text"
+      ],
+      "title": {
+        "en": "Second reason",
+        "es": "Segunda razón"
+      },
+      "text": {
+        "en": "A fact you can prove: a number, a deadline, a guarantee.",
+        "es": "Un dato que puedas probar: una cifra, un plazo, una garantía."
+      }
+    },
+    {
+      "role": "panel",
+      "x": 8,
+      "y": 7,
+      "w": 4,
+      "h": 2,
+      "holds": [
+        "title",
+        "text"
+      ],
+      "title": {
+        "en": "Third reason",
+        "es": "Tercera razón"
+      },
+      "text": {
+        "en": "The doubt most people have, and your answer.",
+        "es": "La duda que casi todos tienen y tu respuesta."
+      }
+    },
+    {
+      "role": "panel",
+      "x": 0,
+      "y": 10,
+      "w": 12,
+      "h": 2,
+      "holds": [
+        "title",
+        "field"
+      ],
+      "title": {
+        "en": "Leave your email",
+        "es": "Deja tu correo"
+      },
+      "action": {
+        "en": "Send",
+        "es": "Enviar"
+      }
+    }
+  ],
+  "status": "draft"
+}

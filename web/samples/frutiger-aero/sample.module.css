@@ -32,10 +32,12 @@
   --focus: #0b3d2e;
 }
 
-/* Whole site: buttons are flat blue here, without the sample's light gloss, so their text is white. */
+/* Whole site: buttons are flat blue here, without the sample's light gloss, so their text is white.
+   --btn-fg is for the mixer, which does paint them with --btn-bg. */
 .site {
   --muted: #0b3d2e;
   --accent-fg: #ffffff;
+  --btn-fg: #0b2a3d;
 }
 
 /* The desktop of the photo: Decor.tsx draws the valley, the bubbles and the window's chrome. */

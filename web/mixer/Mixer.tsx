@@ -7,35 +7,38 @@ import { format, type Locale } from "@/lib/i18n";
 import { useQuerySync } from "@/lib/useQuerySync";
 import { copyFor } from "./copy";
 import { MixedPage } from "./MixedPage";
-import { drawingOf, PAGE_WIREFRAMES, type PageWireframe } from "./pages";
+import { COMPLETE_STYLES } from "./outfits";
+import { drawingOf, type PageWireframe } from "./pages";
 import css from "./mixer.module.css";
 
 export type MixStyle = { slug: string; name: string; brief: string };
 
 /** The page as text for an agent, which cannot see the drawing. */
 function pageBrief(page: PageWireframe, locale: Locale): string {
-  const { ui, names } = copyFor(locale);
-  const lines = page.blocks.map(({ role, holds, x, y, w, h }) => `- ${role}${holds ? ` (${holds.join(", ")})` : ""}: ${x + 1}-${x + w} / ${y + 1}-${y + h}`);
-  return `${format(ui.page, { name: names[page.slug], rows: page.rows }, locale)}\n\n${lines.join("\n")}\n`;
+  const { ui } = copyFor(locale);
+  const lines = page.blocks.map((block) => {
+    const { role, x, y, w, h } = block;
+    return `- ${role}${"holds" in block ? ` (${block.holds.join(", ")})` : ""}: ${x + 1}-${x + w} / ${y + 1}-${y + h}`;
+  });
+  return `${format(ui.page, { name: page.name, rows: page.rows }, locale)}\n${page.summary}\n\n${lines.join("\n")}\n`;
 }
 
 /** Prototype: pick a page wireframe and a style, and see the page. */
-export function Mixer({ locale, styles, dressed }: { locale: Locale; styles: MixStyle[]; dressed: string[] }) {
-  const copy = copyFor(locale);
-  const { ui } = copy;
-  const [pageSlug, setPage] = useState<string>("landing");
-  const [styleSlug, setStyle] = useState(dressed[0]);
+export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWireframe[]; styles: MixStyle[] }) {
+  const { ui, brand } = copyFor(locale);
+  const [pageSlug, setPage] = useState(pages[0].slug);
+  const [styleSlug, setStyle] = useState(COMPLETE_STYLES[0]);
   const [phone, setPhone] = useState(false);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const [wanted, look] = [query.get("page"), query.get("style")];
-    if (PAGE_WIREFRAMES.some((p) => p.slug === wanted)) setPage(wanted!);
+    if (pages.some((p) => p.slug === wanted)) setPage(wanted!);
     if (styles.some((s) => s.slug === look)) setStyle(look!);
-  }, [styles]);
+  }, [pages, styles]);
   useQuerySync(`page=${pageSlug}&style=${styleSlug}`);
 
-  const page = PAGE_WIREFRAMES.find((p) => p.slug === pageSlug)!;
+  const page = pages.find((p) => p.slug === pageSlug)!;
   const style = styles.find((s) => s.slug === styleSlug)!;
   const options = (list: MixStyle[]) =>
     list.map((s) => (
@@ -49,10 +52,10 @@ export function Mixer({ locale, styles, dressed }: { locale: Locale; styles: Mix
       <div className={css.controls}>
         <fieldset className={css.pages}>
           <legend>{ui.wireframe}</legend>
-          {PAGE_WIREFRAMES.map((p) => (
+          {pages.map((p) => (
             <label key={p.slug}>
               <input type="radio" name="page" value={p.slug} checked={p.slug === pageSlug} onChange={() => setPage(p.slug)} />
-              <span>{copy.names[p.slug]}</span>
+              <span>{p.name}</span>
               <Wireframe data={drawingOf(p)} />
             </label>
           ))}
@@ -62,8 +65,8 @@ export function Mixer({ locale, styles, dressed }: { locale: Locale; styles: Mix
             {ui.style}
           </label>
           <select id="mix-style" className="select" value={styleSlug} onChange={(e) => setStyle(e.target.value)}>
-            <optgroup label={ui.dressed}>{options(styles.filter((s) => dressed.includes(s.slug)))}</optgroup>
-            <optgroup label={ui.basic}>{options(styles.filter((s) => !dressed.includes(s.slug)))}</optgroup>
+            <optgroup label={ui.dressed}>{options(styles.filter((s) => COMPLETE_STYLES.includes(s.slug)))}</optgroup>
+            <optgroup label={ui.basic}>{options(styles.filter((s) => !COMPLETE_STYLES.includes(s.slug)))}</optgroup>
           </select>
           <label className="label" htmlFor="mix-width">
             {ui.width}
@@ -76,11 +79,11 @@ export function Mixer({ locale, styles, dressed }: { locale: Locale; styles: Mix
         </div>
       </div>
       <h2 className={css.heading}>
-        {ui.preview}: {copy.names[page.slug]} + {style.name}
+        {ui.preview}: {page.name} + {style.name}
       </h2>
-      {dressed.includes(styleSlug) ? null : <p className="small">{ui.basicNote}</p>}
+      {COMPLETE_STYLES.includes(styleSlug) ? null : <p className="small">{ui.basicNote}</p>}
       <div className={css.stage} data-phone={phone || undefined}>
-        <MixedPage page={page} style={styleSlug} copy={copy} label={ui.preview} />
+        <MixedPage page={page} style={styleSlug} brand={brand} label={ui.preview} />
       </div>
     </>
   );

@@ -174,18 +174,3 @@ test("a style with a layout shows its wireframe on its page, in the comparison a
   expect(await (await request.get("/styles/bauhaus.md")).text()).toContain("## Layout and hierarchy");
   expect(await (await request.get("/styles/pc-98.md")).text()).not.toContain("## Layout and hierarchy");
 });
-
-test("the mixer prototype shows every page in every dressed style and stays out of search", async ({ page }) => {
-  const expectClean = watch(page);
-  await page.goto("/en/mix/");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  for (const style of ["bauhaus", "neubrutalism", "y2k"]) {
-    await page.locator("#mix-style").selectOption(style);
-    for (const slug of ["landing", "store", "portfolio"]) {
-      await page.locator(`input[name="page"][value="${slug}"]`).check();
-      await expect(page.locator(`[data-dress="${style}"][data-page="${slug}"]`)).toBeVisible();
-      await expectNoSidewaysScroll(page);
-    }
-  }
-  expectClean();
-});

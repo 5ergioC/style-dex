@@ -1,0 +1,226 @@
+{
+  "slug": "store",
+  "name": {
+    "en": "Shop",
+    "es": "Tienda"
+  },
+  "summary": {
+    "en": "Shows several products of a collection so people can compare and add them.",
+    "es": "Muestra varios productos de una colección para compararlos y añadirlos."
+  },
+  "use_when": {
+    "en": [
+      "You sell several things that are told apart by picture and price",
+      "People arrive wanting to look around and filter"
+    ],
+    "es": [
+      "Vendes varias cosas que se distinguen por la imagen y el precio",
+      "La gente llega con ganas de mirar y filtrar"
+    ]
+  },
+  "rows": 13,
+  "blocks": [
+    {
+      "role": "nav",
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "h": 1,
+      "items": {
+        "en": [
+          "Work",
+          "Prices",
+          "Contact"
+        ],
+        "es": [
+          "Trabajo",
+          "Precios",
+          "Contacto"
+        ]
+      }
+    },
+    {
+      "role": "title",
+      "x": 0,
+      "y": 1,
+      "w": 12,
+      "h": 2,
+      "text": {
+        "en": "Name of the collection",
+        "es": "Nombre de la colección"
+      }
+    },
+    {
+      "role": "tags",
+      "x": 0,
+      "y": 3,
+      "w": 12,
+      "h": 1,
+      "items": {
+        "en": [
+          "All",
+          "New",
+          "On sale",
+          "Gifts"
+        ],
+        "es": [
+          "Todo",
+          "Nuevo",
+          "En oferta",
+          "Regalos"
+        ]
+      }
+    },
+    {
+      "role": "panel",
+      "x": 0,
+      "y": 4,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title",
+        "price",
+        "action"
+      ],
+      "title": {
+        "en": "Product 1",
+        "es": "Producto 1"
+      },
+      "price": {
+        "en": "$00",
+        "es": "$00"
+      },
+      "action": {
+        "en": "Add",
+        "es": "Añadir"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 4,
+      "y": 4,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title",
+        "price",
+        "action"
+      ],
+      "title": {
+        "en": "Product 2",
+        "es": "Producto 2"
+      },
+      "price": {
+        "en": "$00",
+        "es": "$00"
+      },
+      "action": {
+        "en": "Add",
+        "es": "Añadir"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 8,
+      "y": 4,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title",
+        "price",
+        "action"
+      ],
+      "title": {
+        "en": "Product 3",
+        "es": "Producto 3"
+      },
+      "price": {
+        "en": "$00",
+        "es": "$00"
+      },
+      "action": {
+        "en": "Add",
+        "es": "Añadir"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 0,
+      "y": 8,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title",
+        "price",
+        "action"
+      ],
+      "title": {
+        "en": "Product 4",
+        "es": "Producto 4"
+      },
+      "price": {
+        "en": "$00",
+        "es": "$00"
+      },
+      "action": {
+        "en": "Add",
+        "es": "Añadir"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 4,
+      "y": 8,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title",
+        "price",
+        "action"
+      ],
+      "title": {
+        "en": "Product 5",
+        "es": "Producto 5"
+      },
+      "price": {
+        "en": "$00",
+        "es": "$00"
+      },
+      "action": {
+        "en": "Add",
+        "es": "Añadir"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 8,
+      "y": 8,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title",
+        "price",
+        "action"
+      ],
+      "title": {
+        "en": "Product 6",
+        "es": "Producto 6"
+      },
+      "price": {
+        "en": "$00",
+        "es": "$00"
+      },
+      "action": {
+        "en": "Add",
+        "es": "Añadir"
+      }
+    }
+  ],
+  "status": "draft"
+}

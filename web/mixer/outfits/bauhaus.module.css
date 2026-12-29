@@ -1,0 +1,107 @@
+/* Bauhaus: cells ruled in black that touch, flat primaries, basic shapes as pictures, lowercase. */
+.outfit[data-dress] {
+  --ink: 2px solid #111;
+  gap: 0;
+  padding: 0;
+  text-transform: lowercase;
+}
+
+.outfit[data-dress] button {
+  text-transform: inherit;
+}
+
+.outfit[data-dress] > * {
+  padding: clamp(0.75rem, 2cqi, 1.75rem);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-block: 0.875rem;
+  border-bottom: var(--ink);
+}
+
+.outfit[data-dress] [data-block="image"] {
+  padding: 0;
+  border-left: var(--ink);
+}
+
+.outfit[data-dress] [data-block="actions"] {
+  gap: 0;
+}
+
+.outfit[data-dress] [data-quiet] {
+  margin-left: -2px;
+}
+
+.outfit[data-dress] [data-block="panel"] {
+  border-width: 2px;
+  margin: 0 -2px -2px 0;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="words"] {
+  background: #f2b705;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="0"] {
+  background: #d7261e;
+  color: #fff;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="1"] {
+  background: #1f4e9c;
+  color: #fff;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  background: #111;
+  color: #f4f0e6;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background: #f4f0e6;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  opacity: 1;
+  mix-blend-mode: multiply;
+}
+
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  inset: 10% auto auto 10%;
+  height: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #d7261e;
+}
+
+.outfit[data-dress] [data-mix="image"] i:last-child {
+  inset: auto 10% 10% auto;
+  height: 60%;
+  aspect-ratio: 1;
+  background: #1f4e9c;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
+  background: #f2b705;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: #f2b705;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
+  border-radius: 0 100% 0 0;
+  background: #111;
+}
+
+/* On yellow, multiplying would turn the blue green. */
+.outfit[data-dress] [data-mix="image"][data-n="2"] i {
+  mix-blend-mode: normal;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="image"] {
+    border-left: 0;
+    border-top: var(--ink);
+  }
+}

@@ -2,13 +2,12 @@ import type { Metadata } from "next";
 import { SITE_URL, styleBrief } from "@/lib/brief";
 import { compareText, pageAlternates, pick } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
+import { getWireframes } from "@/lib/wireframes";
 import { copyFor } from "@/mixer/copy";
 import { Mixer } from "@/mixer/Mixer";
+import { inLanguage } from "@/mixer/pages";
 
 type Params = { params: Promise<{ locale: string }> };
-
-/** Styles with rules of their own in mixer/mixer.module.css. */
-const DRESSED = ["bauhaus", "neubrutalism", "y2k"];
 
 /** Prototype: nothing links here and search engines are told to skip it. */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -21,6 +20,9 @@ export default async function MixPage({ params }: Params) {
   const { locale } = await params;
   const { ui } = copyFor(locale);
   const compare = compareText(locale);
+  const pages = getWireframes()
+    .map((page) => inLanguage(page, locale))
+    .sort((a, b) => compare(a.name, b.name));
   const styles = getStyles()
     .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, brief: styleBrief(style, SITE_URL, locale) }))
     .sort((a, b) => compare(a.name, b.name));
@@ -31,7 +33,7 @@ export default async function MixPage({ params }: Params) {
         <h1>{ui.title}</h1>
         <p className="lead">{ui.lead}</p>
       </div>
-      <Mixer locale={locale} styles={styles} dressed={DRESSED} />
+      <Mixer locale={locale} pages={pages} styles={styles} />
     </div>
   );
 }

@@ -1,0 +1,78 @@
+/* Neubrutalism: one thick outline everywhere, hard shadows that buttons press into, a highlighted title, flat stickers. */
+.outfit[data-dress] {
+  --gap: clamp(1rem, 2.4cqi, 1.75rem);
+}
+
+.outfit[data-dress] :is(p, input, [data-block="nav"]) {
+  font-family: "Segoe UI", Arial, system-ui, sans-serif;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.625rem 1rem;
+  background: #fff;
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0 #000;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  text-decoration: underline 0.42em #ff90e8;
+  text-decoration-skip-ink: none;
+  text-underline-offset: -0.28em;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background: #ffc900;
+  border: 3px solid #000;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  box-shadow: 5px 5px 0 #000;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: #ff90e8;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: #dc341e;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  opacity: 1;
+  background: #fff;
+  border: 3px solid #000;
+}
+
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  inset: 22% auto auto 14%;
+  width: 46%;
+  height: 58%;
+  box-shadow: 5px 5px 0 #000;
+  rotate: -5deg;
+}
+
+.outfit[data-dress] [data-mix="image"] i:last-child {
+  inset: auto 12% 12% auto;
+  height: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="0"] {
+  background: #ff90e8;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  background: #ffc900;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  box-shadow: 5px 5px 0 #000;
+  transition: transform 90ms, box-shadow 90ms;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]):active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 #000;
+}

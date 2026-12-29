@@ -1,11 +1,10 @@
 import type { CSSProperties } from "react";
+import type { PanelPart } from "@schema/wireframe.schema";
 import frame from "@/samples/template.module.css";
 import { siteClassFor } from "@/samples/registry";
-import type { copyFor } from "./copy";
-import type { PageBlock, PageWireframe, Part } from "./pages";
+import { outfitFor } from "./outfits";
+import type { PageBlock, PageWireframe, PanelBlock } from "./pages";
 import css from "./mixer.module.css";
-
-type Copy = ReturnType<typeof copyFor>;
 
 /** Placeholder picture. Each style draws its own with the two empty shapes; `n` varies it from one picture to the next. */
 const Picture = ({ n }: { n: number }) => (
@@ -15,83 +14,86 @@ const Picture = ({ n }: { n: number }) => (
   </div>
 );
 
-function PanelPart({ part, block, copy, n }: { part: Part; block: PageBlock; copy: Copy; n: number }) {
-  const words = copy.blocks[block.copy!];
+function PanelPiece({ part, panel, n }: { part: PanelPart; panel: PanelBlock; n: number }) {
   switch (part) {
     case "image":
       return <Picture n={n} />;
     case "title":
-      return <h4 data-mix="panel-title">{words.title}</h4>;
+      return <h4 data-mix="panel-title">{panel.title}</h4>;
     case "text":
-      return <p>{words.text}</p>;
+      return <p>{panel.text}</p>;
     case "price":
-      return <p data-mix="price">{words.price}</p>;
+      return <p data-mix="price">{panel.price}</p>;
     case "action":
       return (
         <button type="button" data-mix="button">
-          {words.action}
+          {panel.action}
         </button>
       );
     case "field":
       return (
         <div data-mix="field">
-          <input type="email" aria-label={words.title} placeholder="@" autoComplete="off" />
+          <input type="email" aria-label={panel.title} placeholder="@" autoComplete="off" />
           <button type="button" data-mix="button">
-            {words.action}
+            {panel.action}
           </button>
         </div>
       );
   }
 }
 
-function Block({ block, copy, n }: { block: PageBlock; copy: Copy; n: number }) {
-  const words = block.copy ? copy.blocks[block.copy] : undefined;
+function Block({ block, brand, n }: { block: PageBlock; brand: string; n: number }) {
   switch (block.role) {
     case "nav":
       return (
         <>
-          <strong>{copy.brand}</strong>
+          <strong>{brand}</strong>
           <span>
-            {copy.nav.map((item) => (
+            {block.items.map((item) => (
               <span key={item}>{item}</span>
             ))}
           </span>
         </>
       );
     case "title":
-      return <h3>{words!.title}</h3>;
+      return <h3>{block.text}</h3>;
     case "text":
-      return <p>{words!.text}</p>;
+      return <p>{block.text}</p>;
     case "image":
       return <Picture n={n} />;
     case "actions":
     case "tags":
-      return words!.items!.map((item, i) => (
+      return block.items.map((item, i) => (
         <button key={item} type="button" data-mix={block.role === "tags" ? "tag" : "button"} data-quiet={i > 0 || undefined}>
           {item}
         </button>
       ));
     case "panel":
-      return block.holds!.map((part) => <PanelPart key={part} part={part} block={block} copy={copy} n={n} />);
+      return block.holds.map((part) => <PanelPiece key={part} part={part} panel={block} n={n} />);
   }
 }
 
+/** Tells an outfit what a panel is without naming the page it is on. */
+const kindOf = (block: PageBlock) =>
+  block.role !== "panel" ? undefined : block.holds.includes("image") ? "picture" : block.holds.includes("field") ? "form" : "words";
+
 /**
  * A page wireframe as real HTML in a style. The style's tokens come from its sample's .site class, which every style
- * has; what tokens cannot say (drawings, pressed buttons, chrome) comes from the style's rules in mixer.module.css.
+ * has; what tokens cannot say (drawings, pressed buttons, chrome) comes from its outfit, for the styles that have one.
  */
-export function MixedPage({ page, style, copy, label }: { page: PageWireframe; style: string; copy: Copy; label: string }) {
+export function MixedPage({ page, style, brand, label }: { page: PageWireframe; style: string; brand: string; label: string }) {
   return (
     <div className={frame.frame} role="group" aria-label={label}>
-      <div className={[css.page, siteClassFor(style)].filter(Boolean).join(" ")} data-dress={style} data-page={page.slug}>
+      <div className={[css.page, siteClassFor(style), outfitFor(style)].filter(Boolean).join(" ")} data-dress={style} data-page={page.slug}>
         {page.blocks.map((block, i) => (
           <div
             key={i}
             data-block={block.role}
+            data-kind={kindOf(block)}
             data-n={i % 3}
             style={{ "--col": `${block.x + 1} / span ${block.w}`, "--row": `${block.y + 1} / span ${block.h}` } as CSSProperties}
           >
-            <Block block={block} copy={copy} n={i} />
+            <Block block={block} brand={brand} n={i} />
           </div>
         ))}
       </div>
