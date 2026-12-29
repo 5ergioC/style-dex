@@ -91,7 +91,8 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - a way out: a combined brief for an agent, and maybe the HTML.
 Decide after the pilot.
 
-### 2026-12-29: mixer prototype (branch `site/mixer-prototype`, not published)
+### 2026-12-29: mixer prototype (branch `site/mixer`, not published)
 - `/<locale>/mix/`: three page wireframes (landing, shop, portfolio) by three styles (`bauhaus`, `neubrutalism`, `y2k`), with a live preview, a phone width and a combined brief. Nothing links to it and it is `noindex`.
 - Finding: a sample's own CSS is tied to its page and cannot be reused, but the `.site` tokens every style already has can. Colors, type and borders therefore work on any wireframe at no cost. What makes a style recognizable (drawings, chrome, pressed buttons) needs a short outfit written by hand; the three here take between 80 and 110 lines of CSS each.
 - Open: whether the style may also rearrange the first screen (its `composition`) or the wireframe always decides, as now.
+- Sergio decided to develop the whole feature on `site/mixer` and publish it only when it is reasonably complete. Plan: `docs/mixer-plan.md`.
