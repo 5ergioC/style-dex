@@ -6,10 +6,10 @@ import { expect, type Page } from "@playwright/test";
 export const SLUGS = readdirSync(join(process.cwd(), "..", "data", "styles")).map((file) => file.replace(/\.json$/, ""));
 export const DEMOS = SLUGS.filter((slug) => existsSync(join(process.cwd(), "out", "en", "styles", slug, "demo", "index.html")));
 
-/** The address of every page in the build, except the language chooser at / and the 404 pages. */
+/** The address of every page in the build, except the language chooser at /, the 404 pages and the unlisted prototype at /mix/. */
 export const PAGES = readdirSync(join(process.cwd(), "out"), { recursive: true, encoding: "utf8" })
   .map((file) => `/${file.replaceAll("\\", "/")}`)
-  .filter((file) => file.endsWith("/index.html") && file !== "/index.html" && !/^\/(404|_not-found)\//.test(file))
+  .filter((file) => file.endsWith("/index.html") && file !== "/index.html" && !/^\/(404|_not-found)\//.test(file) && !/^\/\w+\/mix\//.test(file))
   .map((file) => file.replace(/index\.html$/, ""));
 
 /** Collects uncaught errors and failed requests; call the returned function to assert there were none. */
