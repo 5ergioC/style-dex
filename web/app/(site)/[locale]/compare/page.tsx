@@ -28,6 +28,7 @@ export default async function ComparePage({ params }: { params: Promise<{ locale
         labels={{
           ...m.compare,
           traits: m.style.traits,
+          composition: m.style.composition,
           palette: m.style.palette,
           era: m.style.era,
           ratings: m.style.ratings,

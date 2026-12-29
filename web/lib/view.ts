@@ -1,4 +1,4 @@
-import type { Kind, Style } from "@schema/style.schema";
+import type { Kind, Style, Wireframe } from "@schema/style.schema";
 import { styleBrief, SITE_URL } from "./brief";
 import { allAliases, decadeOf, moodsOf, techOf, type Mood, type Tech } from "./derive";
 import { compareText, pick, type Locale, type Localized } from "./i18n";
@@ -12,6 +12,7 @@ export type StyleView = {
   tags: string[];
   summary: Localized<string>;
   traits: Localized<string[]>;
+  composition?: { wireframe: Wireframe; hierarchy: Localized<string[]>; status: "draft" | "verified" };
   era: Localized<string>;
   decade: string | null;
   moods: Mood[];
@@ -41,6 +42,11 @@ export function toView(style: Style, locale: Locale): StyleView {
     tags: style.tags,
     summary: pick(style.summary, locale)!,
     traits: pick(style.traits, locale)!,
+    composition: style.composition && {
+      wireframe: style.composition.wireframe,
+      hierarchy: pick(style.composition.hierarchy, locale)!,
+      status: style.composition.status,
+    },
     era: pick({ en: style.origin.era }, locale)!,
     decade: decadeOf(style.origin.era),
     moods: moodsOf(style).moods,

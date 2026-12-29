@@ -49,6 +49,12 @@ function localizedStyle(style: Style, locale: Locale) {
     name: t(style.name),
     summary: t(style.summary),
     traits: t(style.traits),
+    composition: style.composition && {
+      ...style.composition,
+      hero: t(style.composition.hero),
+      hierarchy: t(style.composition.hierarchy),
+      structure: t(style.composition.structure),
+    },
     use_when: t(style.use_when),
     avoid_when: t(style.avoid_when),
     palette: style.palette && { ...style.palette, guidance: t(style.palette.guidance) },

@@ -1226,6 +1226,91 @@ body[data-trying] .try-bar {
   outline-offset: -4px;
 }
 
+/* Layout wireframe (components/Wireframe.tsx) */
+.composition {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem min(2rem, 5vw);
+  align-items: start;
+}
+
+.composition figure {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.composition-text {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.composition-text h3:not(:first-child) {
+  margin-top: 0.5rem;
+}
+
+.composition ol {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.wireframe {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: 0.5rem;
+  border: var(--border-w) solid var(--rule);
+  background: var(--surface);
+  color: var(--surface-fg);
+}
+
+.wf-strong {
+  fill: currentColor;
+  fill-opacity: 0.72;
+}
+
+.wf-ink {
+  fill: currentColor;
+  fill-opacity: 0.38;
+}
+
+.wf-mid {
+  fill: currentColor;
+  fill-opacity: 0.26;
+}
+
+.wf-soft {
+  fill: currentColor;
+  fill-opacity: 0.08;
+}
+
+.wf-line {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.45;
+  stroke-width: 0.5;
+}
+
+.wf-badge {
+  fill: #c4201b;
+  stroke: #fff;
+  stroke-width: 0.6;
+}
+
+.wf-number {
+  fill: #fff;
+  font: 700 5px/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@media (max-width: 48rem) {
+  .composition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Compare */
 .compare-pickers {
   display: grid;
@@ -1264,7 +1349,8 @@ body[data-trying] .try-bar {
   font-size: 0.9375rem;
 }
 
-.compare-table ul {
+.compare-table ul,
+.compare-table ol {
   display: grid;
   gap: 0.25rem;
   padding-left: 1.125rem;

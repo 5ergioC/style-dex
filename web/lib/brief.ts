@@ -1,4 +1,4 @@
-import type { Style } from "@schema/style.schema";
+import type { Composition, Style } from "@schema/style.schema";
 import { cssHintsOf } from "./derive";
 import { DEFAULT_LOCALE, format, getMessages, localize, pick, type Locale } from "./i18n";
 
@@ -6,6 +6,24 @@ const bullets = (items: string[] | undefined) => (items?.length ? items.map((ite
 
 function section(title: string, body: string | undefined): string {
   return body && body.trim() ? `## ${title}\n\n${body.trim()}\n` : "";
+}
+
+/** The layout as text: an agent cannot see the drawing, so its blocks are listed with their cells. */
+function compositionText({ status, hero, hierarchy, structure, wireframe }: Composition, locale: Locale): string {
+  const { brief: b, style: s } = getMessages(locale);
+  const blocks = wireframe.blocks.map(({ role, form, quiet, x, y, w, h, step }) => {
+    const cells = format(b.wireframeBlock, { x1: x + 1, x2: x + w, y1: y + 1, y2: y + h }, locale);
+    return `${[quiet && "quiet", form, role].filter(Boolean).join(" ")}: ${cells}${step ? ` (${step})` : ""}`;
+  });
+  return [
+    status === "draft" ? `_${b.compositionDraft}_` : "",
+    `**${s.hero}.** ${pick(hero, locale)!.value}`,
+    `**${s.hierarchy}:**\n\n${pick(hierarchy, locale)!.value.map((item, i) => `${i + 1}. ${item}`).join("\n")}`,
+    `**${s.structure}.** ${pick(structure, locale)!.value}`,
+    `${format(b.wireframe, { rows: wireframe.rows }, locale)}\n\n${bullets(blocks)}`,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
 }
 
 /** Path of a style's brief file. English keeps the original /styles/<slug>.md. */
@@ -50,6 +68,7 @@ export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_
     header + "\n",
     section(b.prompt, t(style.prompt)),
     section(b.traits, bullets(t(style.traits))),
+    section(m.style.composition, style.composition && compositionText(style.composition, locale)),
     section(b.useWhen, bullets(t(style.use_when))),
     section(b.avoidWhen, bullets(t(style.avoid_when))),
     section(b.palette, [t(style.palette?.guidance), swatches].filter(Boolean).join("\n\n")),

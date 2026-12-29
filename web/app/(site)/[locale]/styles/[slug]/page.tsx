@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import { brandMetadata } from "@/lib/brand";
 import { CopyButton } from "@/components/CopyButton";
 import { StatusBadge } from "@/components/StatusBadge";
+import { Wireframe } from "@/components/Wireframe";
 import { TryButton, TryNote } from "@/components/TryStyle";
 import { Local, Untranslated } from "@/components/Local";
 import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
@@ -72,6 +73,10 @@ export default async function StylePage({ params }: Params) {
   const traits = pick(style.traits, locale)!;
   const useWhen = pick(style.use_when, locale);
   const avoidWhen = pick(style.avoid_when, locale);
+  const { composition } = style;
+  const hero = pick(composition?.hero, locale);
+  const hierarchy = pick(composition?.hierarchy, locale);
+  const structure = pick(composition?.structure, locale);
   const palette = pick(style.palette?.guidance, locale);
   const typography = pick(style.typography?.guidance, locale);
   const motion = pick(style.motion, locale);
@@ -168,6 +173,31 @@ export default async function StylePage({ params }: Params) {
           </ul>
           <Untranslated field={traits} locale={locale} note={nt} />
         </Section>
+
+        {composition && hierarchy ? (
+          <Section title={m.style.composition} className="sec sec-wide">
+            <div className="composition">
+              <figure>
+                <Wireframe data={composition.wireframe} />
+                <figcaption className="small">{m.style.wireframeNote}</figcaption>
+              </figure>
+              <div className="composition-text">
+                <StatusBadge status={composition.status} label={m.common.draft} />
+                <h3>{m.style.hero}</h3>
+                <Local as="p" field={hero} locale={locale} note={nt} />
+                <h3>{m.style.hierarchy}</h3>
+                <ol lang={langAttr(hierarchy, locale)}>
+                  {hierarchy.value.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ol>
+                <Untranslated field={hierarchy} locale={locale} note={nt} />
+                <h3>{m.style.structure}</h3>
+                <Local as="p" field={structure} locale={locale} note={nt} />
+              </div>
+            </div>
+          </Section>
+        ) : null}
 
         <Section title={m.style.palette}>
           {palette ? (

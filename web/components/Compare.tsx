@@ -9,6 +9,7 @@ import { Local, Untranslated } from "./Local";
 import { SampleTemplate, type SampleCopy } from "@/samples/Template";
 import { CopyButton } from "./CopyButton";
 import { StatusBadge } from "./StatusBadge";
+import { Wireframe } from "./Wireframe";
 import { earlyValue } from "@/lib/earlyInput";
 import { useQuerySync } from "@/lib/useQuerySync";
 
@@ -17,6 +18,7 @@ type Labels = {
   none: string;
   needTwo: string;
   traits: string;
+  composition: string;
   palette: string;
   era: string;
   ratings: string;
@@ -106,6 +108,25 @@ export function Compare({ locale, styles, labels, sampleCopy }: { locale: string
                     </ul>
                     <Untranslated field={style.traits} locale={locale} note={labels.notTranslated} />
                   </div>
+                  {chosen.some((s) => s.composition) ? (
+                    <div>
+                      <h3>{labels.composition}</h3>
+                      {style.composition ? (
+                        <>
+                          <StatusBadge status={style.composition.status} label={labels.draft} />
+                          <Wireframe data={style.composition.wireframe} />
+                          <ol lang={langAttr(style.composition.hierarchy, locale)}>
+                            {style.composition.hierarchy.value.map((item) => (
+                              <li key={item}>{item}</li>
+                            ))}
+                          </ol>
+                          <Untranslated field={style.composition.hierarchy} locale={locale} note={labels.notTranslated} />
+                        </>
+                      ) : (
+                        <p>{labels.notRecorded}</p>
+                      )}
+                    </div>
+                  ) : null}
                   <div>
                     <h3>{labels.palette}</h3>
                     {style.palette ? <Local as="p" field={style.palette} locale={locale} note={labels.notTranslated} /> : <p>{labels.notRecorded}</p>}

@@ -162,3 +162,15 @@ test("going back from a style returns to the filtered gallery", async ({ page })
   await expect(page).toHaveURL(/\?q=pc-98$/);
   await expect(page.locator(".card")).toHaveCount(1);
 });
+
+test("a style with a layout shows its wireframe on its page, in the comparison and in its brief", async ({ page, request }) => {
+  await page.goto("/en/styles/bauhaus/");
+  await expect(page.locator(".composition .wireframe")).toBeVisible();
+  await expect(page.locator(".composition ol li")).toHaveCount(await page.locator(".composition .wf-badge").count());
+  await expectNoSidewaysScroll(page);
+  await page.goto("/en/compare/?s=bauhaus,neubrutalism,pc-98");
+  await expect(page.locator(".compare-col .wireframe")).toHaveCount(2);
+  await expectNoSidewaysScroll(page);
+  expect(await (await request.get("/styles/bauhaus.md")).text()).toContain("## Layout and hierarchy");
+  expect(await (await request.get("/styles/pc-98.md")).text()).not.toContain("## Layout and hierarchy");
+});
