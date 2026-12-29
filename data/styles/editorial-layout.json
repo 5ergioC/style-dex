@@ -50,6 +50,46 @@
       "La maquetación cambia de una página a otra en lugar de repetir una plantilla"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The opening works like a magazine cover: a title as wide as the page, one art-directed image and a short standfirst in a corner, with empty space between them. The reading columns start below.",
+      "es": "La apertura funciona como la portada de una revista: un título tan ancho como la página, una imagen con dirección de arte y una entradilla corta en una esquina, con espacio vacío entre ellos. Las columnas de lectura empiezan debajo."
+    },
+    "hierarchy": {
+      "en": [
+        "Title, at cover size",
+        "The opening image",
+        "Standfirst, then body text and captions"
+      ],
+      "es": [
+        "El título, a tamaño de portada",
+        "La imagen de apertura",
+        "La entradilla y, después, el texto y los pies de foto"
+      ]
+    },
+    "structure": {
+      "en": "Reading pages in columns, with narrow caption rails, alternate with full-width images and pull quotes so the pace changes. Column edges and hairline rules separate the parts, instead of rounded cards.",
+      "es": "Las páginas de lectura en columnas, con márgenes estrechos para los pies de foto, se alternan con imágenes a todo el ancho y citas destacadas para cambiar el ritmo. Los bordes de columna y los filetes finos separan las partes, en lugar de tarjetas redondeadas."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        { "role": "title", "x": 0, "y": 0, "w": 12, "h": 2, "step": 1 },
+        { "role": "image", "x": 6, "y": 2, "w": 6, "h": 3, "step": 2 },
+        { "role": "text", "x": 0, "y": 3, "w": 4, "h": 2, "step": 3 },
+        { "role": "rule", "x": 0, "y": 6, "w": 12, "h": 1 },
+        { "role": "text", "x": 0, "y": 6, "w": 4, "h": 2 },
+        { "role": "text", "x": 4, "y": 6, "w": 4, "h": 2 },
+        { "role": "text", "x": 8, "y": 6, "w": 4, "h": 2 }
+      ]
+    },
+    "based_on": [
+      "https://www.readvisions.com/",
+      "https://trends.daisyui.com/trend/editorial-design/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "Print lineage from early periodicals; digital adaptation since the 1990s",
     "notes": {

@@ -59,6 +59,55 @@
       "Tipografía display redondeada, futurista o pixelada; letras de burbuja"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A wide banner with a centred stack: chrome or glossy lettering, then one large pill button. Cut-out pictures, blobs or bubbles surround the stack, and a row of small pill links can run right under the banner.",
+      "es": "Un banner ancho con una pila centrada: letras cromadas o brillantes y, debajo, un solo botón grande en forma de píldora. Alrededor van imágenes recortadas, manchas o burbujas, y justo bajo el banner puede ir una fila de enlaces en píldoras pequeñas."
+    },
+    "hierarchy": {
+      "en": [
+        "Headline in chrome or glossy lettering",
+        "The large pill button",
+        "The row of small pills, then panels"
+      ],
+      "es": [
+        "El titular en letras cromadas o brillantes",
+        "El botón grande en forma de píldora",
+        "La fila de píldoras pequeñas y, después, los paneles"
+      ]
+    },
+    "structure": {
+      "en": "Layers more than a flat grid: small window-like panels, bubbles and cut-outs overlap around the main text. Where there is data or long reading, line the rounded panels up in plain columns so the page stays clear.",
+      "es": "Capas más que una retícula plana: pequeños paneles tipo ventana, burbujas y recortes se superponen alrededor del texto principal. Donde haya datos o lectura larga, alinea los paneles redondeados en columnas simples para que la página siga clara."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        { "role": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "role": "panel", "x": 0, "y": 1, "w": 12, "h": 5 },
+        { "role": "shape", "x": 0, "y": 3, "w": 3, "h": 3, "form": "circle" },
+        { "role": "shape", "x": 9, "y": 1, "w": 3, "h": 3, "form": "circle" },
+        { "role": "title", "x": 3, "y": 2, "w": 6, "h": 2, "align": "center", "step": 1 },
+        { "role": "action", "x": 4, "y": 4, "w": 4, "h": 1, "step": 2 },
+        { "role": "action", "x": 0, "y": 6, "w": 2, "h": 1, "quiet": true, "step": 3 },
+        { "role": "action", "x": 2, "y": 6, "w": 2, "h": 1, "quiet": true },
+        { "role": "action", "x": 4, "y": 6, "w": 2, "h": 1, "quiet": true },
+        { "role": "action", "x": 6, "y": 6, "w": 2, "h": 1, "quiet": true },
+        { "role": "action", "x": 8, "y": 6, "w": 2, "h": 1, "quiet": true },
+        { "role": "action", "x": 10, "y": 6, "w": 2, "h": 1, "quiet": true },
+        { "role": "panel", "x": 0, "y": 7, "w": 4, "h": 1 },
+        { "role": "panel", "x": 4, "y": 7, "w": 4, "h": 1 },
+        { "role": "panel", "x": 8, "y": 7, "w": 4, "h": 1 }
+      ]
+    },
+    "based_on": [
+      "https://vapor95.com/",
+      "https://trends.daisyui.com/y2k/admin/demo/",
+      "https://trends.daisyui.com/trend/y2k/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "Late 1990s to early 2000s; revival (Neo-Y2K) from the late 2010s",
     "notes": {

@@ -56,6 +56,52 @@ export const SourceSchema = z.object({
   note: maybeText.optional(),
 });
 
+/** What a block of a wireframe stands for. The vocabulary is shared by every style, so a wireframe can be drawn in any of them. */
+export const BLOCK_ROLES = ["nav", "title", "text", "action", "image", "shape", "panel", "rule"] as const;
+export const WIREFRAME_COLUMNS = 12;
+
+const cell = z.number().int().min(0);
+export const BlockSchema = z.object({
+  role: z.enum(BLOCK_ROLES),
+  /** Position and size in grid cells, counted from the top left. */
+  x: cell,
+  y: cell,
+  w: cell.min(1),
+  h: cell.min(1),
+  /** Place in the reading order: the matching line of `hierarchy`, counted from 1. */
+  step: z.number().int().min(1).optional(),
+  align: z.enum(["start", "center"]).optional(),
+  /** Outline of a "shape" block. */
+  form: z.enum(["block", "circle", "triangle"]).optional(),
+  /** A secondary action, drawn as an outline. */
+  quiet: z.boolean().optional(),
+});
+
+/** How the style arranges a first screen: one common arrangement, not the only one. */
+export const CompositionSchema = z
+  .object({
+    /** Reviewed apart from the entry, because it was added after the entries were verified. */
+    status: z.enum(["draft", "verified"]).default("draft"),
+    hero: text,
+    /** What is seen first, second and third. */
+    hierarchy: list,
+    structure: text,
+    wireframe: z.object({ rows: z.number().int().min(4).max(16), blocks: z.array(BlockSchema).min(1) }),
+    /** Addresses of this entry's examples and sources that the text rests on. */
+    based_on: z.array(z.url()).min(1),
+    /** ISO date (YYYY-MM-DD) when they were last looked at for this. */
+    checked_at: z.iso.date(),
+  })
+  .superRefine(({ hierarchy, wireframe }, ctx) => {
+    const issue = (path: (string | number)[], message: string) => ctx.addIssue({ code: "custom", path, message });
+    wireframe.blocks.forEach((block, i) => {
+      if (block.x + block.w > WIREFRAME_COLUMNS || block.y + block.h > wireframe.rows) issue(["wireframe", "blocks", i], "block leaves the grid");
+    });
+    const steps = wireframe.blocks.flatMap((block) => block.step ?? []).sort((a, b) => a - b);
+    if (steps.join() !== hierarchy.en.map((_, i) => i + 1).join()) issue(["wireframe", "blocks"], "every line of hierarchy needs exactly one block with its step");
+    if (hierarchy.es && hierarchy.es.length !== hierarchy.en.length) issue(["hierarchy", "es"], "needs as many lines as the English list");
+  });
+
 export const StyleSchema = z
   .object({
     slug,
@@ -67,6 +113,8 @@ export const StyleSchema = z
     moods: z.array(z.enum(MOODS)).default([]),
     summary: text,
     traits: list,
+    /** Layout of a first screen. Left out where it does not apply, such as a cursor effect. */
+    composition: CompositionSchema.optional(),
     origin: z.object({
       era: z.string().min(1),
       place: z.string().optional(),
@@ -114,6 +162,10 @@ export const StyleSchema = z
       .optional(),
   })
   .superRefine((style, ctx) => {
+    const known = new Set([...style.examples, ...style.sources].map((item) => item.url));
+    style.composition?.based_on.forEach((url, i) => {
+      if (!known.has(url)) ctx.addIssue({ code: "custom", path: ["composition", "based_on", i], message: "must be one of the entry's examples or sources" });
+    });
     if (style.status !== "verified") return;
     const need = (ok: boolean, path: (string | number)[], message: string) => {
       if (!ok) ctx.addIssue({ code: "custom", path, message });
@@ -126,5 +178,8 @@ export const StyleSchema = z
   });
 
 export type Style = z.infer<typeof StyleSchema>;
+export type Composition = z.infer<typeof CompositionSchema>;
+export type Wireframe = Composition["wireframe"];
+export type WireframeBlock = z.infer<typeof BlockSchema>;
 export type Kind = (typeof KINDS)[number];
 export type Mood = (typeof MOODS)[number];

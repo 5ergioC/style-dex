@@ -57,6 +57,50 @@
       "Guiños retro como ventanas al estilo Windows 98 o etiquetas monoespaciadas"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A centred stack: a bold headline, a short lead and one or two bordered buttons, close together. Flat stickers or cut-out shapes sit near the edges, away from the text, and outlined boxes can already show at the bottom of the screen.",
+      "es": "Una pila centrada: titular grueso, entradilla corta y uno o dos botones con borde, muy juntos. Las pegatinas planas o las formas recortadas van cerca de los bordes, lejos del texto, y al pie de la pantalla ya pueden asomar cajas con contorno."
+    },
+    "hierarchy": {
+      "en": [
+        "Headline, at least twice the size of the body text",
+        "Main button, set apart by its fill, border and hard shadow",
+        "Stickers and outlined boxes around the message"
+      ],
+      "es": [
+        "El titular, al menos el doble de grande que el texto",
+        "El botón principal, que destaca por relleno, borde y sombra dura",
+        "Las pegatinas y cajas con contorno alrededor del mensaje"
+      ]
+    },
+    "structure": {
+      "en": "Separate blocks that share the same border, with generous padding inside and clear space between them. Size and colour intensity set the order, so few elements should shout at once.",
+      "es": "Bloques separados que comparten el mismo borde, con relleno interior generoso y espacio claro entre ellos. El tamaño y la intensidad del color marcan el orden, así que pocos elementos deben gritar a la vez."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        { "role": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "role": "title", "x": 3, "y": 1, "w": 6, "h": 2, "align": "center", "step": 1 },
+        { "role": "text", "x": 4, "y": 3, "w": 4, "h": 1, "align": "center" },
+        { "role": "action", "x": 4, "y": 4, "w": 2, "h": 1, "step": 2 },
+        { "role": "action", "x": 6, "y": 4, "w": 2, "h": 1, "quiet": true },
+        { "role": "shape", "x": 0, "y": 1, "w": 2, "h": 2, "form": "circle" },
+        { "role": "shape", "x": 10, "y": 3, "w": 2, "h": 2, "form": "circle" },
+        { "role": "panel", "x": 0, "y": 6, "w": 4, "h": 2, "step": 3 },
+        { "role": "panel", "x": 4, "y": 6, "w": 4, "h": 2 },
+        { "role": "panel", "x": 8, "y": 6, "w": 4, "h": 2 }
+      ]
+    },
+    "based_on": [
+      "https://gumroad.com/",
+      "https://www.neobrutalism.dev/",
+      "https://www.nngroup.com/articles/neobrutalism/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "Early 2020s UI trend",
     "notes": {

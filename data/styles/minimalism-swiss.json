@@ -58,6 +58,46 @@
       "Cero ornamento: sin sombras, texturas ni redondeos decorativos"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One very large headline, flush left across several columns, and the small text in separate narrow columns lower down. A single image or accent block balances it, and a large part of the screen stays empty on purpose.",
+      "es": "Un titular muy grande, alineado a la izquierda sobre varias columnas, y el texto pequeño más abajo, en columnas estrechas aparte. Una sola imagen o un bloque de acento lo equilibra, y buena parte de la pantalla queda vacía a propósito."
+    },
+    "hierarchy": {
+      "en": [
+        "Headline, by scale and weight",
+        "The one image or accent block",
+        "Small text in narrow columns"
+      ],
+      "es": [
+        "El titular, por escala y peso",
+        "La única imagen o bloque de acento",
+        "El texto pequeño en columnas estrechas"
+      ]
+    },
+    "structure": {
+      "en": "A modular grid with text and image placed asymmetrically, all sharing the same vertical and horizontal lines. Rules and bars align and label the parts, instead of cards. Text is flush left with a ragged right edge.",
+      "es": "Una retícula modular con el texto y la imagen colocados de forma asimétrica, sobre las mismas líneas verticales y horizontales. Los filetes y las barras alinean y rotulan las partes, en lugar de tarjetas. El texto va alineado a la izquierda, con el borde derecho irregular."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        { "role": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "role": "title", "x": 0, "y": 1, "w": 8, "h": 3, "step": 1 },
+        { "role": "rule", "x": 0, "y": 5, "w": 12, "h": 1 },
+        { "role": "image", "x": 0, "y": 5, "w": 3, "h": 3, "step": 2 },
+        { "role": "text", "x": 6, "y": 5, "w": 3, "h": 2, "step": 3 },
+        { "role": "text", "x": 9, "y": 5, "w": 3, "h": 2 }
+      ]
+    },
+    "based_on": [
+      "https://www.nb.admin.ch/en/the-international-style-1950-1970",
+      "https://trends.daisyui.com/trend/swiss-style/",
+      "https://swissincss.com/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "1950s–1970s",
     "place": "Switzerland and Germany",

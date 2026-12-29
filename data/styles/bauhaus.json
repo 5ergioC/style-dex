@@ -54,6 +54,51 @@
       "Sin ornamento, degradados ni sombras suaves"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Divide the first screen into the cells of a drawn grid. The headline fills the cells on one side, large and tight; the other side holds a single image. Flat colour panels and basic shapes fill whole cells below.",
+      "es": "Divide la primera pantalla en las celdas de una retícula dibujada. El titular ocupa las celdas de un lado, grande y apretado; el otro lado lleva una sola imagen. Debajo, paneles de color plano y formas básicas llenan celdas enteras."
+    },
+    "hierarchy": {
+      "en": [
+        "Headline, by size alone",
+        "Flat colour panels and basic shapes",
+        "Short text and links in narrow ruled cells"
+      ],
+      "es": [
+        "El titular, solo por su tamaño",
+        "Los paneles de color plano y las formas básicas",
+        "El texto breve y los enlaces, en celdas estrechas con filetes"
+      ]
+    },
+    "structure": {
+      "en": "Rows and cells of different widths, divided by rules and aligned to one grid. The balance is asymmetric: a heavy block on one side is answered by an empty cell or a smaller shape on the other. Text, bars, shapes and images belong to the same construction.",
+      "es": "Filas y celdas de distinto ancho, separadas por filetes y alineadas a una sola retícula. El equilibrio es asimétrico: a un bloque pesado de un lado le responde una celda vacía o una forma menor del otro. Texto, barras, formas e imágenes son parte de la misma construcción."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        { "role": "nav", "x": 0, "y": 0, "w": 12, "h": 1 },
+        { "role": "panel", "x": 0, "y": 1, "w": 6, "h": 4 },
+        { "role": "panel", "x": 6, "y": 1, "w": 6, "h": 4 },
+        { "role": "title", "x": 0, "y": 1, "w": 6, "h": 4, "step": 1 },
+        { "role": "image", "x": 6, "y": 1, "w": 6, "h": 4 },
+        { "role": "shape", "x": 0, "y": 5, "w": 3, "h": 3, "form": "circle" },
+        { "role": "shape", "x": 3, "y": 5, "w": 3, "h": 3, "form": "block", "step": 2 },
+        { "role": "shape", "x": 6, "y": 5, "w": 3, "h": 3, "form": "triangle" },
+        { "role": "panel", "x": 9, "y": 5, "w": 3, "h": 3 },
+        { "role": "text", "x": 9, "y": 5, "w": 3, "h": 2, "step": 3 },
+        { "role": "action", "x": 9, "y": 7, "w": 2, "h": 1 }
+      ]
+    },
+    "based_on": [
+      "https://nikebauhaus.vercel.app/",
+      "https://bauhaus100.uni-weimar.de/",
+      "https://trends.daisyui.com/trend/bauhaus/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "1919-1933, Germany (Weimar, Dessau, Berlin)",
     "place": "Germany",
