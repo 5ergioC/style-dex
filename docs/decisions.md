@@ -78,3 +78,15 @@ Agreed with Sergio before the repo existed. Do not re-ask these; if one looks wr
 - `research/` and `briefs/` keep the old name because they record how the project was made. The logo is the same.
 - The address is https://stylonym.vercel.app, and style-dex.vercel.app redirects to it. `NEXT_PUBLIC_SITE_URL` in Vercel must hold the new address; its type is Config, because it is public.
 - For search engines: every page names its canonical address, style titles say what the page answers, and the root address carries the site name as structured data.
+
+### 2026-12-29: layout and hierarchy, pilot with five styles
+- A friend of Sergio's asked for layouts and information hierarchy, because a hero differs from one style to the next. Sergio approved a pilot: `bauhaus`, `neubrutalism`, `minimalism-swiss`, `editorial-layout` and `y2k`.
+- It lives inside each style, not in a section of its own: optional field `composition` (first screen, what is seen first, structure, wireframe). It appears on the style page, in the brief and in the comparison. Leave it out where it does not apply, such as a cursor effect.
+- Its text must rest on the entry's own examples and sources (`based_on`), and it has its own `status`: the pilot texts are a draft until Sergio reviews them in both languages. The entries themselves stay `verified`.
+- A wireframe is data: blocks with a role on a grid of 12 columns, without colors or type.
+
+**Idea for later, not started: wireframes as a section of their own, combined with a style.** Sergio's idea: a person picks a wireframe, picks a style and sees a preview of the page they want. What is already in place for it: wireframes share one vocabulary of roles and hold no style. What is missing:
+- wireframes that belong to no style (landing page, shop, portfolio, article, dashboard);
+- a renderer that turns each role into real HTML dressed by the style. The samples in `web/samples/` style a fixed page, so check with two or three styles whether their CSS can be reused before promising all 80;
+- a way out: a combined brief for an agent, and maybe the HTML.
+Decide after the pilot.
