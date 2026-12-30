@@ -56,6 +56,76 @@
       "Aire artesanal de taller de impresión independiente"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The print itself opens the page: one illustration as wide as the screen, with its big lettering drawn inside. The site's own text stays small and plain, above or below, so nothing competes with the inks.",
+      "es": "El impreso mismo abre la página: una ilustración tan ancha como la pantalla, con sus letras grandes dibujadas dentro. El texto propio del sitio se queda pequeño y sencillo, arriba o abajo, para que nada compita con las tintas."
+    },
+    "hierarchy": {
+      "en": [
+        "The wide print",
+        "The lettering inside it",
+        "The plain text and links around it"
+      ],
+      "es": [
+        "El impreso, a todo el ancho",
+        "Las letras dibujadas dentro",
+        "El texto sencillo y los enlaces de alrededor"
+      ]
+    },
+    "structure": {
+      "en": "A simple poster structure: one large picture, then even rows of smaller blocks. The colour stays in the pictures, and the paper shows between them.",
+      "es": "Una estructura simple de cartel: una imagen grande y, después, filas parejas de bloques menores. El color se queda en las imágenes y entre ellas se ve el papel."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 6,
+          "w": 6,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://risottostudio.com/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "Stencil-duplicator printing; web grain shaders documented from 2022",
     "notes": {

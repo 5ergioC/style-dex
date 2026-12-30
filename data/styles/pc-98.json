@@ -46,6 +46,100 @@
       "Horizontes nocturnos con ventanitas encendidas"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The logo or title sits centred over a dark pixel scene, usually a night skyline. Near it, a character portrait stands beside a framed box with one or two lines of text, as in a visual novel.",
+      "es": "El logo o título va centrado sobre una escena oscura de píxeles, casi siempre una ciudad de noche. Cerca, el retrato de un personaje acompaña a una caja con marco y una o dos líneas de texto, como en una novela visual."
+    },
+    "hierarchy": {
+      "en": [
+        "Title, in the brightest colours",
+        "The portrait",
+        "The line of text in its framed box"
+      ],
+      "es": [
+        "El título, en los colores más vivos",
+        "El retrato",
+        "La línea de texto en su caja con marco"
+      ]
+    },
+    "structure": {
+      "en": "A fixed screen divided into framed boxes: a wide one in the middle for the text and narrow ones at the sides for menus, pictures and controls.",
+      "es": "Una pantalla fija dividida en cajas con marco: una ancha en el centro para el texto y otras estrechas a los lados para menús, imágenes y controles."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "title",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "step": 1,
+          "align": "center"
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 4,
+          "h": 3,
+          "step": 2
+        },
+        {
+          "role": "panel",
+          "x": 4,
+          "y": 3,
+          "w": 8,
+          "h": 3
+        },
+        {
+          "role": "text",
+          "x": 4,
+          "y": 3,
+          "w": 7,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "panel",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "panel",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://waifubartending.com/",
+      "https://jessceelee.neocities.org/",
+      "https://karasevuy.neocities.org/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "PC-9800 series games, 1980s and 1990s",
     "place": "Japan",

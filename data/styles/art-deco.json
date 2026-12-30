@@ -59,6 +59,87 @@
       "Arcos y remates redondeados en los marcos de imagen"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One wide, monumental image, and under it a headline in capitals on the central axis with a single button. Short facts stand at both sides in equal numbers, like the wings of a building.",
+      "es": "Una sola imagen ancha y monumental y, debajo, un titular en mayúsculas sobre el eje central con un único botón. A los dos lados van datos cortos en igual número, como las alas de un edificio."
+    },
+    "hierarchy": {
+      "en": [
+        "The monumental image",
+        "Headline in capitals, on the axis",
+        "The button under it, then the facts at the sides"
+      ],
+      "es": [
+        "La imagen monumental",
+        "El titular en mayúsculas, sobre el eje",
+        "El botón debajo y, después, los datos de los lados"
+      ]
+    },
+    "structure": {
+      "en": "Everything mirrors around one vertical axis: logo, headline, button and frames. Blocks step inwards or outwards in tiers, and an even number of panels keeps the balance.",
+      "es": "Todo se refleja alrededor de un eje vertical: logo, titular, botón y marcos. Los bloques entran o salen por escalones, y un número par de paneles mantiene el equilibrio."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 4,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 3,
+          "y": 5,
+          "w": 6,
+          "h": 2,
+          "step": 2,
+          "align": "center"
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 2,
+          "align": "center"
+        },
+        {
+          "role": "text",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "h": 2,
+          "align": "center"
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.esbnyc.com/",
+      "https://trends.daisyui.com/trend/art-deco/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "1920s-1930s, France then international",
     "place": "Paris, France",

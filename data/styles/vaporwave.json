@@ -55,6 +55,99 @@
       "Maquetación de collage con ventanas flotantes y objetos recortados superpuestos"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Large lettering centred at the top of a wide scene, a sunset or a plaza, with a lot of empty space around it. Below, floating windows go down the middle and let the scene show at both sides.",
+      "es": "Letras grandes centradas en lo alto de una escena amplia, un atardecer o una plaza, con mucho espacio vacío alrededor. Debajo, ventanas flotantes bajan por el centro y dejan ver la escena a los dos lados."
+    },
+    "hierarchy": {
+      "en": [
+        "The lettering, centred at the top",
+        "The scene and its cut-out objects",
+        "The floating windows with the text"
+      ],
+      "es": [
+        "Las letras, centradas arriba",
+        "La escena y sus objetos recortados",
+        "Las ventanas flotantes con el texto"
+      ]
+    },
+    "structure": {
+      "en": "The scene stays behind and the windows pass over it in one central column. Objects such as busts, columns or palms sit at the sides, away from the text.",
+      "es": "La escena se queda atrás y las ventanas pasan sobre ella en una sola columna central. Los objetos, como bustos, columnas o palmeras, van a los lados, lejos del texto."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "step": 1,
+          "align": "center"
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 3,
+          "h": 5,
+          "step": 2
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 3,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "role": "panel",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "h": 3,
+          "step": 3
+        },
+        {
+          "role": "text",
+          "x": 3,
+          "y": 3,
+          "w": 5,
+          "h": 2
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "role": "panel",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "h": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://wp-themes.com/feelingood/",
+      "https://trends.daisyui.com/trend/vaporwave/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "Early 2010s internet music microgenre and aesthetic, drawing on 1980s-1990s imagery",
     "notes": {

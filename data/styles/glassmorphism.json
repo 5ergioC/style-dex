@@ -54,6 +54,100 @@
       "Esquinas redondeadas y sombras suaves; apenas otra decoración"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Headline, short text and one button on one side; on the other, a tall glass panel that partly covers a colourful object, so the blur has something to work on. Another option centres a title as wide as the page and hangs the panel under it.",
+      "es": "Titular, texto corto y un botón a un lado; al otro, un panel de vidrio alto que tapa en parte un objeto de color, para que el desenfoque tenga qué mostrar. Otra opción centra un título tan ancho como la página y cuelga el panel debajo."
+    },
+    "hierarchy": {
+      "en": [
+        "Headline, on the plain part of the backdrop",
+        "The glass panel over the coloured object",
+        "The main button"
+      ],
+      "es": [
+        "El titular, sobre la parte tranquila del fondo",
+        "El panel de vidrio sobre el objeto de color",
+        "El botón principal"
+      ]
+    },
+    "structure": {
+      "en": "Three depths: the backdrop, the objects on it and one or two panes in front. The pane holds what people have to use or compare; loose text stays on a calm part of the backdrop.",
+      "es": "Tres profundidades: el fondo, los objetos sobre él y uno o dos vidrios delante. El vidrio lleva lo que la gente tiene que usar o comparar; el texto suelto se queda en una parte tranquila del fondo."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 1
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "shape",
+          "x": 5,
+          "y": 2,
+          "w": 4,
+          "h": 4,
+          "form": "circle"
+        },
+        {
+          "role": "panel",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 2,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 4,
+          "w": 3,
+          "h": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://hype4.academy/tools/glassmorphism-generator",
+      "https://css.glass/",
+      "https://www.nngroup.com/articles/glassmorphism/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "2020s UI trend, named in late 2020 alongside macOS Big Sur's translucency",
     "year_start": 2020,

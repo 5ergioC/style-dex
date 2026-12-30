@@ -48,6 +48,99 @@
       "Efecto CRT opcional: líneas de barrido, brillo de fósforo, curvatura"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One column of text from the top left, under a bar of tabs. The headline is only a little larger than the rest, a command or an input line is the main action, and the right side can stay empty. Pictures, if any, come after the text.",
+      "es": "Una sola columna de texto desde arriba a la izquierda, bajo una barra de pestañas. El titular es apenas mayor que el resto, un comando o una línea de entrada es la acción principal y el lado derecho puede quedar vacío. Las imágenes, si las hay, van después del texto."
+    },
+    "hierarchy": {
+      "en": [
+        "The first line or headline, at the top left",
+        "The command or input line, marked by its background",
+        "Pictures or tables after the text"
+      ],
+      "es": [
+        "La primera línea o el titular, arriba a la izquierda",
+        "El comando o la línea de entrada, marcada por su fondo",
+        "Las imágenes o tablas, después del texto"
+      ]
+    },
+    "structure": {
+      "en": "Lines and columns measured in characters. Numbers, brackets and blank lines separate the parts, and tables or ruled boxes hold data.",
+      "es": "Líneas y columnas medidas en caracteres. Números, corchetes y líneas en blanco separan las partes, y las tablas o cajas con filetes guardan los datos."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 1,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 2,
+          "w": 7,
+          "h": 1
+        },
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 4,
+          "w": 7,
+          "h": 1,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "image",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "image",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.terminal.shop/",
+      "https://opencode.ai/",
+      "https://owickstrom.github.io/the-monospace-web"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "2010s-2020s web use of an older computing look",
     "notes": {

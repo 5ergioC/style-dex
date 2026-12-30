@@ -53,6 +53,85 @@
       "Pocas imágenes o ninguna, y páginas muy ligeras"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "No banner. A short text at default size sits in the top left corner with one plain link, and the title or the first item starts beside it or lower down, off the centre. Large parts of the screen stay empty.",
+      "es": "No hay banner. Un texto corto a tamaño normal ocupa la esquina superior izquierda con un enlace sencillo, y el título o el primer elemento empieza a su lado o más abajo, fuera del centro. Buena parte de la pantalla queda vacía."
+    },
+    "hierarchy": {
+      "en": [
+        "The title or first item, off the centre",
+        "The short text and its link, in the corner",
+        "The plain list of everything else"
+      ],
+      "es": [
+        "El título o primer elemento, fuera del centro",
+        "El texto corto y su enlace, en la esquina",
+        "La lista sencilla de todo lo demás"
+      ]
+    },
+    "structure": {
+      "en": "Plain columns of unequal width with no cards: a narrow one for notes and links, a wide one for the content. The order comes from the HTML, not from decoration.",
+      "es": "Columnas sencillas de ancho desigual y sin tarjetas: una estrecha para notas y enlaces, una ancha para el contenido. El orden viene del HTML, no de la decoración."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "text",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 2,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 4,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 4,
+          "y": 3,
+          "w": 5,
+          "h": 3
+        },
+        {
+          "role": "text",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "text",
+          "x": 9,
+          "y": 6,
+          "w": 3,
+          "h": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://brutalistwebsites.com/",
+      "https://musicforprogramming.net/",
+      "https://blog.logrocket.com/ux-design/web-brutalism/"
+    ],
+    "checked_at": "2026-12-29"
+  },
   "origin": {
     "era": "Mid-2010s web (brutalistwebsites.com founded 2014; mainstream press 2016)",
     "year_start": 2014,
