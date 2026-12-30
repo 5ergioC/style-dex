@@ -85,7 +85,7 @@ test("mixer: the first screen changes the page, the address and the brief, and c
   expect(await imageIsAbove()).toBe(true);
   await expect(page).toHaveURL(/first=style$/);
   await page.getByRole("button", { name: "Copy brief for my agent" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-copied", /\*\*Page title\*\* \(centered\), columns 2-11, rows 7-8:[\s\S]*Layout and hierarchy[\s\S]*First screen/);
+  await expect(page.locator("html")).toHaveAttribute("data-copied", /\*\*Page title\*\* \(centred\), columns 2-11, rows 7-8:[\s\S]*Layout and hierarchy[\s\S]*First screen/);
   // One grid only: the style's own would contradict the page's.
   await expect(page.locator("html")).not.toHaveAttribute("data-copied", /Wireframe of the first screen/);
   await page.locator("#mix-first").selectOption("page");

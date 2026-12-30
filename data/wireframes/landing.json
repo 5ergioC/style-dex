@@ -28,12 +28,12 @@
       "h": 1,
       "items": {
         "en": [
-          "Work",
+          "How it works",
           "Prices",
           "Contact"
         ],
         "es": [
-          "Trabajo",
+          "Cómo funciona",
           "Precios",
           "Contacto"
         ]
@@ -58,7 +58,7 @@
       "h": 1,
       "text": {
         "en": "One or two sentences about who it is for and what changes for them.",
-        "es": "Una o dos frases sobre para quién es y qué le cambia."
+        "es": "En una o dos frases, para quién es y qué le cambia."
       }
     },
     {

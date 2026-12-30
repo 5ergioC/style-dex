@@ -57,8 +57,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "Headline, short text and one button on one side; on the other, a tall glass panel that partly covers a colourful object, so the blur has something to work on. Another option centres a title as wide as the page and hangs the panel under it.",
-      "es": "Titular, texto corto y un botón a un lado; al otro, un panel de vidrio alto que tapa en parte un objeto de color, para que el desenfoque tenga qué mostrar. Otra opción centra un título tan ancho como la página y cuelga el panel debajo."
+      "en": "Headline, short text and one button on one side; on the other, a tall glass panel that partly covers a colourful object, so the blur has something to work on.",
+      "es": "Titular, texto corto y un botón a un lado; al otro, un panel de vidrio alto que tapa en parte un objeto de color, para que el desenfoque tenga qué mostrar."
     },
     "hierarchy": {
       "en": [

@@ -6,7 +6,7 @@
   },
   "summary": {
     "en": "Holds a long text that people read from start to end.",
-    "es": "Sostiene un texto largo que la gente lee de principio a fin."
+    "es": "Presenta un texto largo que la gente lee de principio a fin."
   },
   "use_when": {
     "en": [
@@ -81,12 +81,10 @@
       "items": {
         "en": [
           "The problem",
-          "What we tried",
           "What worked"
         ],
         "es": [
           "El problema",
-          "Qué probamos",
           "Qué funcionó"
         ]
       }
