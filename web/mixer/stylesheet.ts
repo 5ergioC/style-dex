@@ -2,6 +2,7 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { SITE_URL } from "@/lib/brief";
+import { dataUri } from "./data-uri";
 
 type Rule = { prelude: string; body: string };
 
@@ -39,6 +40,10 @@ function rulesFor(css: string, name: string): string {
     .join("\n\n");
 }
 
+/** The drawings go inside the CSS, so the copied page needs no other file. */
+const withDrawings = (css: string) =>
+  css.replace(/url\("\.\.\/drawings\/([\w-]+\.svg)"\)/g, (_, file) => `url("${dataUri(readFileSync(join(process.cwd(), "mixer", "drawings", file), "utf8"))}")`);
+
 /** Outside url() and comments: the copied page has the whole document, so its title is the h1 and its parts are h2. */
 const raiseHeadings = (css: string) => css.replace(/url\("[^"]*"\)|\/\*[\s\S]*?\*\/|\bh([34])\b/g, (match, level) => (level ? `h${Number(level) - 2}` : match));
 
@@ -58,7 +63,7 @@ export function stylesheetOf(slug: string): string {
     rulesFor(read("samples", slug, "sample.module.css"), "site"),
     read("mixer", "page.module.css"),
     ".frame {\n  border: 0;\n}\n\n.page {\n  min-height: 100vh;\n  align-content: start;\n}",
-    existsSync(join(process.cwd(), outfit)) ? read(outfit) : "",
+    existsSync(join(process.cwd(), outfit)) ? withDrawings(read(outfit)) : "",
   ];
   return `${raiseHeadings(parts.filter(Boolean).join("\n\n")).replaceAll('url("/', `url("${SITE_URL}/`)}\n`;
 }

@@ -1,5 +1,7 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectNoSidewaysScroll, OUTFITS, SLUGS, watch, WIREFRAMES } from "./helpers";
+import { dataUri } from "../mixer/data-uri";
 
 /** Blocks that overlap another, leave the page, or cut their own content, title words split between two lines, and pictures squeezed to nothing. Empty when the page holds together. */
 const broken = (page: Page | Locator) =>
@@ -160,6 +162,13 @@ test("mixer: a style's page leads to its best wireframe", async ({ page }) => {
   await expect(page.locator('[data-dress="terminal-ui"][data-page="dashboard"]')).toBeVisible();
 });
 
+const withoutSites = (text: string) => text.replaceAll(/https?:\/\/[^/"]+/g, "");
+
+/** The site links each drawing and the copied file carries it inside: both become its name, so they can be compared. */
+const DRAWINGS = readdirSync("mixer/drawings").map((file) => ({ file, inside: withoutSites(dataUri(readFileSync(`mixer/drawings/${file}`, "utf8"))) }));
+const named = (looks: string[]) =>
+  looks.map((look) => DRAWINGS.reduce((text, { file, inside }) => text.replaceAll(inside, file), look).replace(/[^"]*\/media\/([\w-]+?)\.[\w-]+\.svg/g, "$1.svg"));
+
 /** The copied file must look like the preview: same size and place for every element, and the same paint. */
 const looks = (root: Locator) =>
   root.evaluate((el) => {
@@ -201,7 +210,7 @@ for (const style of [...OUTFITS, "de-stijl", "indie-web-revival"]) {
       // A window has whole pixels and the preview may not: sizes follow the width of the page.
       await alone.addStyleTag({ content: `body { width: ${width}px; }` });
       // Firefox may measure a moment before it has the installed fonts, so a difference counts only if it stays.
-      await expect(async () => expect(await looks(alone.locator("[data-page]")), wireframe).toEqual(await looks(preview))).toPass({ timeout: 5000 });
+      await expect(async () => expect(named(await looks(alone.locator("[data-page]"))), wireframe).toEqual(named(await looks(preview)))).toPass({ timeout: 5000 });
       await alone.close();
     }
   });

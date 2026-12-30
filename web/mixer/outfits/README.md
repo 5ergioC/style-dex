@@ -14,7 +14,7 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 - Never name a wireframe. Aim at what a block is, so the outfit also works on pages that do not exist yet.
 - Do not move blocks: the wireframe decides where things go. Spacing, padding and lines are yours.
 - The one exception is the first screen, which a style may arrange from its `composition`: see `../openings.ts`. Its loose drawings are `[data-block="shape"]` with `data-form`; centered blocks carry `data-align="center"`.
-- Draw with CSS, with no third-party images or fonts. This site's own frames in `public/sample-img` may be reused.
+- Draw with CSS, or with an original SVG in `../drawings` when shapes are not enough: 600 by 200 with the subject in the middle 200, because the same picture is cut wide and square, and used as `url("../drawings/<slug>-<n>.svg")` at `center / auto 100%`, so a very wide picture repeats the sides: nothing should be cut at the left and right edges. No third-party images or fonts. This site's own frames in `public/sample-img` may be reused.
 - Text keeps a contrast of at least 4.5:1, or 3:1 when large. Text painted with a background needs a plain color under `@media (forced-colors: active)`.
 - A phone is `@container (max-width: 40rem)`, because the preview can be narrow on a wide screen.
 

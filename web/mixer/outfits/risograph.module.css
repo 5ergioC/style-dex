@@ -58,60 +58,26 @@
   padding: 1.25rem;
 }
 
-/* Two inks and their crossing. */
+/* Drawn prints (../drawings): one plate per ink, overprinted, with grain. A picture on its own carries its lettering.
+   Sized by their height: a narrow picture shows the middle, and a very wide one repeats the sides. */
 .outfit[data-dress] [data-mix="image"] {
-  isolation: isolate;
-  background: radial-gradient(circle, var(--blue) 0 1.4px, transparent 1.9px) 0 0 / 7px 7px, var(--surface);
-}
-
-.outfit[data-dress] [data-mix="image"] i {
-  opacity: 1;
-  mix-blend-mode: multiply;
-}
-
-.outfit[data-dress] [data-mix="image"] i:first-child {
-  inset: 8% auto auto 14%;
-  height: 78%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--pink);
-}
-
-.outfit[data-dress] [data-mix="image"] i:last-child {
-  inset: 34% 12% 0 34%;
-  background: radial-gradient(circle, #ffffff 0 1.4px, transparent 1.9px) 0 0 / 7px 7px, var(--blue);
-  clip-path: polygon(0 100%, 30% 25%, 48% 62%, 70% 0, 100% 100%);
+  background: url("../drawings/risograph-0.svg") center / auto 100%;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background: var(--yellow);
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
-  inset: 14% auto auto 30%;
-  border-radius: 0 100% 0 100%;
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
-  inset: 30% 18% auto auto;
-  height: 62%;
-  aspect-ratio: 1;
-  border-radius: 100% 0;
-  clip-path: none;
+  background-image: url("../drawings/risograph-1.svg");
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background: radial-gradient(circle, var(--pink) 0 1.4px, transparent 1.9px) 0 0 / 7px 7px, var(--surface);
+  background-image: url("../drawings/risograph-2.svg");
 }
 
-.outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
-  inset: 12% auto auto 46%;
-  background: var(--yellow);
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background-image: url("../drawings/risograph-print.svg");
 }
 
-.outfit[data-dress] [data-mix="image"][data-n="2"] i:last-child {
-  inset: 40% 30% 0 10%;
-  clip-path: polygon(0 100%, 0 30%, 25% 0, 50% 30%, 50% 55%, 75% 25%, 100% 55%, 100% 100%);
+.outfit[data-dress] [data-mix="image"] i {
+  display: none;
 }
 
 .outfit[data-dress] [data-block="menu"] li {

@@ -47,30 +47,41 @@
   pointer-events: none;
 }
 
+/* Glossy objects (../drawings) over a candy gradient; the first empty shape holds the drawing. */
 .outfit[data-dress] [data-mix="image"] {
   background: linear-gradient(150deg, #8fe3ff, #b9a7ff 60%, #ff9fd2);
-  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.8);
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: linear-gradient(150deg, #ffd6ec, #ff9fd2 45%, #b9a7ff);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
   background: linear-gradient(150deg, #d2ff7a, #8fe3ff 70%);
 }
 
-.outfit[data-dress] [data-mix="image"] i {
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  inset: 0;
+  border-radius: inherit;
+  background: url("../drawings/y2k-0.svg") center / auto 100%;
+  box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.8);
   opacity: 1;
-  border-radius: 50%;
-  aspect-ratio: 1;
-  background: radial-gradient(circle at 32% 26%, #fff 0 9%, rgb(255 255 255 / 0.35) 22%, rgb(148 0 211 / 0.28) 75%, rgb(255 255 255 / 0.6) 100%);
 }
 
-.outfit[data-dress] [data-mix="image"] i:first-child {
-  inset: 14% auto auto 16%;
-  height: 72%;
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
+  background-image: url("../drawings/y2k-1.svg");
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
+  background-image: url("../drawings/y2k-2.svg");
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] i:first-child {
+  background-image: url("../drawings/y2k-wide.svg");
 }
 
 .outfit[data-dress] [data-mix="image"] i:last-child {
-  inset: auto 14% 10% auto;
-  height: 34%;
+  display: none;
 }
 
 .outfit[data-dress] [data-block="quote"] {
