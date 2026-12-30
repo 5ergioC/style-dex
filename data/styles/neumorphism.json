@@ -50,6 +50,79 @@
       "Como mucho un color de acento, para iconos o estados activos"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A centred title in a light face over an even, pale ground, with one line of text and a small raised button. Below, a few soft controls come out of the same surface.",
+      "es": "Un título centrado, de trazo liviano, sobre un fondo claro y parejo, con una línea de texto y un botón pequeño en relieve. Abajo, unos pocos controles suaves salen de la misma superficie."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The soft controls",
+        "The text and the raised button"
+      ],
+      "es": [
+        "El título",
+        "Los controles suaves",
+        "El texto y el botón en relieve"
+      ]
+    },
+    "structure": {
+      "en": "Large rounded plates with a lot of air between them, all lit from the top left. Groups come from space and shadow, never from lines or fills.",
+      "es": "Placas grandes y redondeadas con mucho aire entre ellas, todas con luz desde arriba a la izquierda. Los grupos se hacen con espacio y sombra, nunca con líneas ni rellenos."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://demo.themesberg.com/neumorphism-ui/",
+      "https://neumorphism.io/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Dribbble and Instagram UI trend, late 2019",
     "year_start": 2019,

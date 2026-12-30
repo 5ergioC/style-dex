@@ -55,6 +55,77 @@
       "A menudo animado: los puntos flotan, se agrupan o responden al cursor"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A serif title and a short text at the left on quiet paper, with two or three plain buttons. A field of dots gathers at the right and turns into a picture as you step back.",
+      "es": "Un título con serifa y un texto corto a la izquierda sobre papel tranquilo, con dos o tres botones sencillos. Un campo de puntos se junta a la derecha y se vuelve imagen al alejarse."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The picture made of dabs",
+        "The text and the buttons"
+      ],
+      "es": [
+        "El título",
+        "La imagen hecha de toques",
+        "El texto y los botones"
+      ]
+    },
+    "structure": {
+      "en": "A light page with wide margins and thin boxes, so the only dense area is the picture. The dots thin out before they reach the words.",
+      "es": "Una página clara, de márgenes amplios y cajas finas, donde lo único denso es la imagen. Los puntos se dispersan antes de llegar a las palabras."
+    },
+    "wireframe": {
+      "rows": 7,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://trinlol.github.io/dotfield/",
+      "https://sciartio.github.io/stippling/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1880s France (Neo-Impressionism)",
     "place": "France",

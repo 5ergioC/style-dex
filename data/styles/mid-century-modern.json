@@ -51,6 +51,76 @@
       "Retículas limpias y diseños funcionales"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A calm title at the top left over a wide field of sand, with one orange button at the right. Under it, a flat picture of a single object, such as a chair, on a plain pale green or cream.",
+      "es": "Un título tranquilo arriba a la izquierda sobre un campo amplio color arena, con un botón naranja a la derecha. Debajo, una imagen plana de un solo objeto, como una silla, sobre verde pálido o crema liso."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The object on a plain ground",
+        "The short text and the button"
+      ],
+      "es": [
+        "El título",
+        "El objeto sobre fondo liso",
+        "El texto corto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "A clean grid of low, wide boxes with thin lines and small rounded corners. The shapes that decorate stay in the pictures and the margins.",
+      "es": "Una cuadrícula limpia de cajas bajas y anchas, con líneas finas y esquinas apenas redondeadas. Las formas decorativas se quedan en las imágenes y los márgenes."
+    },
+    "wireframe": {
+      "rows": 6,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 5,
+          "h": 5,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 6,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://trends.daisyui.com/mid-century-modern/admin/demo/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "About 1933 to 1965, United States and Europe; term popularised in 1984",
     "place": "United States and Europe",

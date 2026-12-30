@@ -55,6 +55,79 @@
       "Líneas de barrido, resplandor y un ligero desenfoque cromático"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One name in glowing letters at the centre of an almost black page, a short line under it and two plain buttons. The horizon closes the screen at the bottom.",
+      "es": "Un nombre en letras luminosas en el centro de una página casi negra, una línea corta debajo y dos botones sencillos. El horizonte cierra la pantalla por abajo."
+    },
+    "hierarchy": {
+      "en": [
+        "The glowing name",
+        "The horizon with its grid",
+        "The short line and the buttons"
+      ],
+      "es": [
+        "El nombre luminoso",
+        "El horizonte con su cuadrícula",
+        "La línea corta y los botones"
+      ]
+    },
+    "structure": {
+      "en": "A narrow centred column on a dark ground with a lot of empty space. Light marks what matters, and everything else stays dim.",
+      "es": "Una columna angosta y centrada sobre fondo oscuro, con mucho espacio vacío. La luz marca lo importante y lo demás se queda apagado."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.themidnightofficial.com/",
+      "https://gunshipmusic.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Music genre from the mid-to-late 2000s; visual 'outrun' look referencing the 1980s",
     "notes": {

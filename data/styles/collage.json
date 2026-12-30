@@ -57,6 +57,77 @@
       "Un recorte focal claro sostiene la composición"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Loose objects lie on one surface at slight angles, some over others, with one of them clearly the largest. The name is set in very big letters that mix two hands or faces, and the text is short.",
+      "es": "Objetos sueltos reposan sobre una superficie con leves inclinaciones, unos sobre otros, y uno es claramente el mayor. El nombre va en letras muy grandes que mezclan dos trazos o tipografías, y el texto es corto."
+    },
+    "hierarchy": {
+      "en": [
+        "The large cut-out",
+        "The name",
+        "The short text and the button"
+      ],
+      "es": [
+        "El recorte grande",
+        "El nombre",
+        "El texto corto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "Pieces of different sizes, each on its own sheet, with uneven gaps between them. The eye moves by size and overlap, while the reading text stays straight.",
+      "es": "Piezas de distinto tamaño, cada una en su propia hoja, con espacios desiguales. El ojo avanza por tamaño y superposición, mientras el texto de lectura se queda derecho."
+    },
+    "wireframe": {
+      "rows": 9,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 5,
+          "y": 3,
+          "w": 7,
+          "h": 6,
+          "step": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.seated.nyc/",
+      "https://davesocozy.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Early 20th century, Europe; web revival in the 2020s",
     "notes": {

@@ -53,6 +53,77 @@
       "Barra de menús a lo ancho de la parte superior"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A desktop with one window in the middle that holds the picture, a menu bar along the top edge and a row of icons below. The title is large, in the system's own letters, on plain white.",
+      "es": "Un escritorio con una ventana en el centro que contiene la imagen, una barra de menús en el borde superior y una fila de iconos abajo. El título es grande, con la letra del propio sistema, sobre blanco liso."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The window with the picture",
+        "The text and the buttons"
+      ],
+      "es": [
+        "El título",
+        "La ventana con la imagen",
+        "El texto y los botones"
+      ]
+    },
+    "structure": {
+      "en": "A narrow window with the list of contents at the left and a wide one with the document at the right. Windows have one thin black line and a small hard shadow.",
+      "es": "Una ventana angosta con el índice a la izquierda y una ancha con el documento a la derecha. Las ventanas llevan una línea negra fina y una sombra dura y pequeña."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://sakofchit.github.io/system.css/",
+      "https://poolsuite.net/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1980s to 1990s classic Macintosh; web recreations in the 2020s",
     "place": "Apple, Cupertino",

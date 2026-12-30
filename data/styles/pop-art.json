@@ -52,6 +52,76 @@
       "Tipografía de exhibición pesada, a menudo mayúsculas de cómic"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A slogan in heavy capitals, flush left on flat yellow, with one red button beside a single line of text. Right under it, a strip of the same product repeated in shifted colours.",
+      "es": "Un eslogan en mayúsculas gruesas, alineado a la izquierda sobre amarillo liso, con un botón rojo y una sola línea de texto. Justo debajo, una tira con el mismo producto repetido en colores cambiados."
+    },
+    "hierarchy": {
+      "en": [
+        "The slogan",
+        "The repeated picture",
+        "The line of text and the button"
+      ],
+      "es": [
+        "El eslogan",
+        "La imagen repetida",
+        "La línea de texto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "White boxes with one thick black line and a hard shadow, set close together like panels of a comic. One column can be a flat field of yellow.",
+      "es": "Cajas blancas con una misma línea negra gruesa y sombra dura, muy juntas, como viñetas de cómic. Una columna puede ser un campo liso de amarillo."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://trends.daisyui.com/pop-art/admin/demo/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "mid-1950s Britain, late 1950s United States",
     "place": "United Kingdom and United States",

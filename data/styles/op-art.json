@@ -54,6 +54,77 @@
       "Movimiento lento opcional o distorsión que sigue al cursor"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One pattern fills a wide band from edge to edge, and nothing is written on it. The title and a short text stand below on a flat ground, small beside the band.",
+      "es": "Un patrón llena una banda ancha de borde a borde y no lleva nada escrito encima. El título y un texto corto van debajo, sobre fondo liso, pequeños frente a la banda."
+    },
+    "hierarchy": {
+      "en": [
+        "The pattern",
+        "The title",
+        "The short text and the button"
+      ],
+      "es": [
+        "El patrón",
+        "El título",
+        "El texto corto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "One area of pattern per screen and calm, empty panels around it. Edges are sharp and columns are wide.",
+      "es": "Un área de patrón por pantalla y paneles tranquilos y vacíos alrededor. Los bordes son nítidos y las columnas, anchas."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.framer.com/marketplace/components/op-art-stripes-bg/",
+      "https://alvaromontoro.com/blog/68091/css-optical-illusions"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "late 1950s-1960s",
     "notes": {

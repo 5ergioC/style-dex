@@ -51,6 +51,77 @@
       "Formas orgánicas que parecen derretirse"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A picture takes more than half of the screen, dense with colour or drawing. The title stands beside it on a plain field, centred and heavy, with one line of text under it.",
+      "es": "Una imagen ocupa más de media pantalla, densa en color o dibujo. El título va a su lado sobre un campo liso, centrado y grueso, con una línea de texto debajo."
+    },
+    "hierarchy": {
+      "en": [
+        "The picture",
+        "The title on its plain field",
+        "The line of text and the button"
+      ],
+      "es": [
+        "La imagen",
+        "El título en su campo liso",
+        "La línea de texto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "Dense and calm areas take turns: a picture that vibrates, then a plain column to read. The screen is split in two, and the colour never enters the text.",
+      "es": "Las zonas densas y las tranquilas se turnan: una imagen que vibra y luego una columna lisa para leer. La pantalla se parte en dos y el color nunca entra en el texto."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 7,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 3,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 7,
+          "y": 4,
+          "w": 5,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 7,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://eyeondesign.aiga.org/celebrating-the-50th-anniversary-of-the-summer-of-love-with-seminal-psychedelic-posters/",
+      "https://www.rhiannin.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1960s (San Francisco, London)",
     "place": "United States and United Kingdom",

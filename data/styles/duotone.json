@@ -47,6 +47,78 @@
       "Aspecto de cartel, de alto contraste"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A strong title over a plain ground, a line of text, and right under them one large picture in two flat colours with a single figure cut against the light tone.",
+      "es": "Un título fuerte sobre fondo liso, una línea de texto y, justo debajo, una imagen grande en dos colores planos con una sola figura recortada contra el tono claro."
+    },
+    "hierarchy": {
+      "en": [
+        "The picture in two colours",
+        "The title",
+        "The line of text and the button"
+      ],
+      "es": [
+        "La imagen en dos colores",
+        "El título",
+        "La línea de texto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "One narrow column with pictures as wide as the text. The two inks of the pictures come back in buttons and blocks, and no third colour enters.",
+      "es": "Una columna angosta con imágenes tan anchas como el texto. Las dos tintas de las imágenes vuelven en botones y bloques, y no entra un tercer color."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 2,
+          "y": 5,
+          "w": 8,
+          "h": 6,
+          "step": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://jmperezperez.com/blog/duotone-using-css-blend-modes"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Print reproduction technique; CSS and SVG web recipes from 2017",
     "notes": {

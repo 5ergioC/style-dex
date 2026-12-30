@@ -53,6 +53,77 @@
       "Bordes nítidos y de alto contraste"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A figure made of dots comes out of the plain ground at the right, bright against dark. A sentence sits at the left, and one or two huge words close the screen along the bottom.",
+      "es": "Una figura hecha de puntos sale del fondo liso a la derecha, clara contra oscuro. Una frase va a la izquierda y una o dos palabras enormes cierran la pantalla por abajo."
+    },
+    "hierarchy": {
+      "en": [
+        "The large words",
+        "The figure made of dots",
+        "The sentence and the button"
+      ],
+      "es": [
+        "Las palabras grandes",
+        "La figura hecha de puntos",
+        "La frase y el botón"
+      ]
+    },
+    "structure": {
+      "en": "The dots gather in one picture or one band and thin out toward the text. Everything else is flat ink on paper.",
+      "es": "Los puntos se juntan en una imagen o una franja y se van afinando hacia el texto. Todo lo demás es tinta lisa sobre papel."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 3,
+          "w": 6,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://muhammad-tanveer-dev.vercel.app/",
+      "https://css-irl.info/css-halftone-patterns/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Commercial printing from the late 19th century; CSS recreations documented from 2022",
     "place": "Europe and the United States",

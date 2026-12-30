@@ -53,6 +53,77 @@
       "Una misma mano y un mismo grosor de trazo en todo"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A short, bold title and one button at the left, and at the right a small group of ink drawings with one or two marker colours. The drawing explains the idea, it does not fill the screen.",
+      "es": "Un título corto y fuerte con un botón a la izquierda y, a la derecha, un grupo pequeño de dibujos a tinta con uno o dos colores de marcador. El dibujo explica la idea, no llena la pantalla."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The drawings",
+        "The button and its line of text"
+      ],
+      "es": [
+        "El título",
+        "Los dibujos",
+        "El botón y su línea de texto"
+      ]
+    },
+    "structure": {
+      "en": "Wide margins on pale paper, few boxes, and small notes with arrows beside what they explain. The layout is orderly: only the line trembles.",
+      "es": "Márgenes amplios sobre papel claro, pocas cajas y notas pequeñas con flechas junto a lo que explican. La disposición es ordenada: solo tiembla la línea."
+    },
+    "wireframe": {
+      "rows": 7,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.notion.com/product/ai",
+      "https://www.drawably.dev/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Craft traditions adapted to screens; current wave in the 2020s",
     "notes": {

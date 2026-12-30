@@ -52,6 +52,77 @@
       "A menudo aplicado en tiempo real a escenas 3D o fotos"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A wide picture in two colours, built from visible square dots, dominates the page. The name and a plain line of text stand over it or beside it in small, sober type.",
+      "es": "Una imagen ancha en dos colores, hecha de puntos cuadrados visibles, domina la página. El nombre y una línea sencilla de texto van encima o al lado, en letra pequeña y sobria."
+    },
+    "hierarchy": {
+      "en": [
+        "The dithered picture",
+        "The name",
+        "The plain line of text"
+      ],
+      "es": [
+        "La imagen tramada",
+        "El nombre",
+        "La línea sencilla de texto"
+      ]
+    },
+    "structure": {
+      "en": "A strict grid of pictures with flat grounds and thin rules, close to a printed bulletin. Each picture keeps the same two colours and the same cell size.",
+      "es": "Una cuadrícula estricta de imágenes con fondos lisos y líneas finas, cercana a un boletín impreso. Cada imagen conserva los mismos dos colores y el mismo tamaño de celda."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://solar.lowtechmagazine.com/",
+      "https://shaders.paper.design/dithering"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Technique from early computer graphics and printing; revived in 2020s web shaders",
     "notes": {

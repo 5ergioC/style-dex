@@ -57,6 +57,76 @@
       "Tipografía sans serif sencilla colocada dentro de las celdas"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The screen is cut by thick black rules into cells of different sizes. The title takes a large white cell at the left, a flat colour fills the one beside it, and a thin yellow band crosses above.",
+      "es": "La pantalla se corta con líneas negras gruesas en celdas de distinto tamaño. El título ocupa una celda blanca grande a la izquierda, un color liso llena la de al lado y una banda amarilla fina cruza por arriba."
+    },
+    "hierarchy": {
+      "en": [
+        "The title in the large white cell",
+        "The block of flat colour",
+        "The small cells with the text"
+      ],
+      "es": [
+        "El título en la celda blanca grande",
+        "El bloque de color liso",
+        "Las celdas pequeñas con el texto"
+      ]
+    },
+    "structure": {
+      "en": "Unequal cells that share their rules, with no gaps, no curves and no shadows. Three or four cells take colour and the rest stay white.",
+      "es": "Celdas desiguales que comparten sus líneas, sin huecos, curvas ni sombras. Tres o cuatro celdas llevan color y las demás se quedan blancas."
+    },
+    "wireframe": {
+      "rows": 6,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 3,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "role": "image",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://stijldemo.wordpress.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1917-1931, Netherlands",
     "place": "Netherlands",

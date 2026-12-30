@@ -49,6 +49,77 @@
       "Paleta limitada, rellenos planos, sin suavizado"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A title set in large letters inside a heavy square frame, with a small pixel label above or below. The sprites are few and sit beside the words like icons of a game menu.",
+      "es": "Un título en letras grandes dentro de un marco cuadrado y grueso, con una etiqueta pequeña en píxeles arriba o abajo. Los sprites son pocos y acompañan a las palabras como iconos de un menú de juego."
+    },
+    "hierarchy": {
+      "en": [
+        "The framed title",
+        "The scene in sprites",
+        "The label and the buttons"
+      ],
+      "es": [
+        "El título enmarcado",
+        "La escena de sprites",
+        "La etiqueta y los botones"
+      ]
+    },
+    "structure": {
+      "en": "One column of framed boxes with a heading cut into the frame, all on the same grid of squares. Buttons stand in rows and take one flat colour each.",
+      "es": "Una columna de cajas enmarcadas, con el encabezado metido en el marco, todo sobre la misma cuadrícula de cuadros. Los botones van en filas y cada uno lleva un color liso."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://nostalgic-css.github.io/NES.css/",
+      "https://noeinoi.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Late-1970s and 1980s video games and early computers; web UI kits from the 2010s",
     "notes": {
