@@ -1,0 +1,116 @@
+/* Hand drawn: wobbly boxes of one ink weight, a marker line under the title, hatching in the pictures. Text people read or type stays in a plain face. */
+.outfit[data-dress] {
+  --ink: #1f1f1f;
+  --wobble: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --wobble-b: 18px 230px 20px 240px / 240px 16px 225px 18px;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.5rem;
+  border-bottom: 2.5px solid var(--ink);
+  border-radius: 0 0 60% 40% / 0 0 6px 10px;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 16px;
+  margin-top: 0.25rem;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16'%3E%3Cpath d='M4 10C40 3 70 12 110 7S190 4 236 9M30 14C90 9 150 13 210 12' fill='none' stroke='%23e8590c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") left / 240px 16px no-repeat;
+}
+
+.outfit[data-dress] [data-block="title"][data-align="center"]::after {
+  background-position: center;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 2.5px solid var(--ink);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"])[data-n="1"] {
+  border-radius: var(--wobble-b);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #fff3bf;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #dbe4ff;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 2.5px solid #1f1f1f;
+  border-radius: 18px 230px 20px 240px / 240px 16px 225px 18px;
+  background:url("../drawings/hand-drawn-ui-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/hand-drawn-ui-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/hand-drawn-ui-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px;
+  background:url("../drawings/hand-drawn-ui-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble);
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]):nth-child(even) {
+  border-radius: var(--wobble-b);
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffe066;
+  color: var(--ink);
+}
+
+.outfit[data-dress] input {
+  border-radius: var(--wobble-b);
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem 1.5rem;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--wobble-b);
+  background: #fff3bf;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 2.5px solid transparent;
+  border-radius: var(--wobble);
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: var(--ink);
+  background: #ffe066;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2.5px solid var(--ink);
+  border-radius: 12px 4px 0 0 / 5px 12px 0 0;
+  background: repeating-linear-gradient(-52deg, #3b5bdb 0 2px, #ffffff 2px 8px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: repeating-linear-gradient(-52deg, #e8590c 0 2px, #ffffff 2px 6px);
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 2.5px solid var(--ink);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 2px solid var(--ink);
+}

@@ -183,7 +183,7 @@ const looks = (root: Locator) =>
     });
   });
 
-for (const style of [...OUTFITS, "de-stijl", "indie-web-revival"]) {
+for (const style of [...OUTFITS, ...SLUGS.filter((slug) => !OUTFITS.includes(slug)).slice(0, 2)]) {
   test(`mixer: the copied HTML of ${style} works alone and looks the same`, async ({ page, context }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text) } });

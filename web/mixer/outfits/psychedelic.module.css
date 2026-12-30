@@ -1,0 +1,118 @@
+/* Psychedelic: rings of complementary colour in the pictures and at the borders, a soft heavy serif, and every word on calm cream. */
+.outfit[data-dress] {
+  --rainbow: #ff6b1a 0 12px, #2843ff 12px 24px, #ffd21f 24px 36px, #d6249f 36px 48px, #19b89a 48px 60px;
+  background: #f6edd9;
+  color: #2a0f3d;
+}
+
+.outfit[data-dress] [data-block="text"] {
+  color: #3e1d55;
+}
+
+.outfit[data-dress] input {
+  border: 3px solid #2a0f3d;
+  background: #ffffff;
+  color: #2a0f3d;
+}
+
+.outfit[data-dress] input::placeholder {
+  color: #5a3a70;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: #2a0f3d;
+  color: #ffffff;
+}
+
+.outfit[data-dress] h3 {
+  color: #2a0f3d;
+  letter-spacing: -0.02em;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 1.5rem;
+  margin-top: 0.75rem;
+  border-radius: 999px;
+  background: repeating-radial-gradient(ellipse 60px 34px at 50% 130%, var(--rainbow));
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 3px solid #2a0f3d;
+  background: #fffaf0;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #ffd21f;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #ffb48a;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #8fe0cf;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 3px solid #2a0f3d;
+  border-radius: 1.5rem 3rem 1.5rem 3rem;
+  background:url("../drawings/psychedelic-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/psychedelic-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/psychedelic-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 3rem;
+  background:url("../drawings/psychedelic-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 3px solid #2a0f3d;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffd21f;
+  color: #2a0f3d;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.5rem 3.5rem;
+  border: 3px solid #2a0f3d;
+  border-radius: 2rem;
+  background: repeating-radial-gradient(circle at -40px 50%, var(--rainbow)) left / 2.25rem 100% no-repeat, #fffaf0;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #2a0f3d;
+  background: #ffd21f;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 3px solid #2a0f3d;
+  border-radius: 999px 999px 0 0;
+  background: repeating-radial-gradient(circle at 50% 100%, var(--rainbow));
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 3px solid #2a0f3d;
+}

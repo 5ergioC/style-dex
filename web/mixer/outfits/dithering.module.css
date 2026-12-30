@@ -1,0 +1,111 @@
+/* Dithering: two blues, tones made of square cells at whole sizes, and text on flat navy, never on the pattern. */
+.outfit[data-dress] {
+  --ink: #00b4ff;
+  --half: repeating-conic-gradient(var(--ink) 0 25%, #0a2540 0 50%) 0 0 / 8px 8px;
+  --quarter: conic-gradient(var(--ink) 0 25%, transparent 0) 0 0 / 8px 8px;
+}
+
+.outfit[data-dress] {
+  background: #0a2540;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1.5rem;
+  background: var(--half);
+  background-size: 8px 8px;
+  background: linear-gradient(#0a2540 calc(100% - 12px), transparent calc(100% - 12px)), var(--half);
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.04em;
+}
+
+/* Three steps of tone. */
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 24px;
+  margin-top: 0.75rem;
+  background: linear-gradient(var(--ink), var(--ink)) 0 0 / 34% 100% no-repeat, linear-gradient(#0a2540, #0a2540) 100% 0 / 0 100% no-repeat, var(--half);
+  background-blend-mode: normal;
+  -webkit-mask: linear-gradient(90deg, #000 67%, rgb(0 0 0 / 0.4) 67%);
+  mask: linear-gradient(90deg, #000 67%, rgb(0 0 0 / 0.4) 67%);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16px;
+  background: var(--half);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::before {
+  background: var(--quarter);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::before {
+  background: var(--ink);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  image-rendering: pixelated;
+  border: 2px solid #00b4ff;
+  background:url("../drawings/dithering-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/dithering-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/dithering-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/dithering-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:hover {
+  background: #e6f7ff;
+  border-color: #e6f7ff;
+  color: #0a2540;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 0.5rem 0 0.5rem 2.5rem;
+  border: 0;
+  background: linear-gradient(90deg, transparent 16px, #0a2540 16px), var(--half);
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border: 0;
+  background: var(--ink);
+  color: #0a2540;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2px solid var(--ink);
+  background: var(--half);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: var(--quarter);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: var(--ink);
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 2px solid var(--ink);
+}

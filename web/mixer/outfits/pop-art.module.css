@@ -1,0 +1,130 @@
+/* Pop art: flat primaries inside thick black lines, dots in strips and corners, a speech bubble for the quote. Words stand on flat colour, never on the dots. */
+.outfit[data-dress] {
+  --dots: radial-gradient(circle, #e5007e 30%, transparent 32%) 0 0 / 10px 10px;
+  background: #ffe600;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.625rem 1rem;
+  border: 4px solid #111111;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  width: min(100%, 22rem);
+  height: 18px;
+  margin-top: 0.75rem;
+  border: 4px solid #111111;
+  background: var(--dots), #ffffff;
+}
+
+/* A corner of dots, clear of the words. */
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  position: relative;
+  padding-bottom: 2.75rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1.5rem;
+  border-top: 4px solid #111111;
+  background: var(--dots), #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #0077c8;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #ffe600;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 4px solid #111111;
+  background:url("../drawings/pop-art-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/pop-art-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/pop-art-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/pop-art-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.outfit[data-dress] button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 #111111;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  position: relative;
+  margin-bottom: 1.75rem;
+  padding: 1.5rem;
+  border: 4px solid #111111;
+  border-radius: 2rem;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"]::after {
+  content: "";
+  position: absolute;
+  left: 2.5rem;
+  bottom: -1.75rem;
+  width: 2.25rem;
+  height: 1.75rem;
+  background: linear-gradient(to bottom right, #ffffff calc(50% - 3px), #111111 calc(50% - 3px) calc(50% + 2px), transparent calc(50% + 2px));
+  border-left: 4px solid #111111;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 4px solid transparent;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #111111;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 4px solid #111111;
+  border-bottom-width: 0;
+  background: #e4002b;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: var(--dots), #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #0077c8;
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 4px solid #111111;
+}

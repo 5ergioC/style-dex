@@ -1,0 +1,103 @@
+/* Synthwave: a horizon line with a grid under the title, neon only on headings and main actions, body text without glow. */
+.outfit[data-dress] {
+  --pink: #ff2a6d;
+  --cyan: #05d9e8;
+  background: linear-gradient(#12061f, #1c0a33);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--pink);
+  box-shadow: 0 6px 12px -8px var(--pink);
+}
+
+.outfit[data-dress] h3 {
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 0 6px rgb(255 42 109 / 0.9), 0 0 22px rgb(255 42 109 / 0.75);
+}
+
+/* The floor: lines that meet the horizon. */
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 2.25rem;
+  margin-top: 0.875rem;
+  border-top: 2px solid var(--cyan);
+  background: repeating-linear-gradient(90deg, var(--pink) 0 1px, transparent 1px 28px), linear-gradient(var(--pink), var(--pink)) 0 7px / 100% 1px no-repeat, linear-gradient(var(--pink), var(--pink)) 0 18px / 100% 1px no-repeat;
+  -webkit-mask: linear-gradient(#000, transparent);
+  mask: linear-gradient(#000, transparent);
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="figure"] {
+  color: #ffe55c;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="1"] {
+  border-color: var(--pink);
+  box-shadow: 0 0 14px rgb(255 42 109 / 0.5);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #ff2a6d;
+  background:url("../drawings/synthwave-outrun-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/synthwave-outrun-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/synthwave-outrun-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/synthwave-outrun-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffe55c;
+  color: #12061f;
+  border-color: #ffe55c;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  border-left: 3px solid var(--cyan);
+  box-shadow: -8px 0 12px -8px var(--cyan);
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: var(--pink);
+  background: #2b1050;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-top: 3px solid #ffffff;
+  background: linear-gradient(#ffe55c, #ff7a59 45%, #ff2a8d);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#ffffff, var(--cyan));
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 1px solid var(--cyan);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #7a3fb0;
+}

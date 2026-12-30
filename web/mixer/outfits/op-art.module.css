@@ -1,0 +1,100 @@
+/* Op art: hard black and white bands that swell and shrink, one orange, and every word on a flat plate. Nothing moves. */
+.outfit[data-dress] {
+  --swell: linear-gradient(90deg, #000000 0 2%, #ffffff 2% 4%, #000000 4% 7%, #ffffff 7% 10%, #000000 10% 14%, #ffffff 14% 18%, #000000 18% 24%, #ffffff 24% 30%, #000000 30% 38%, #ffffff 38% 46%, #000000 46% 54%, #ffffff 54% 62%, #000000 62% 70%, #ffffff 70% 76%, #000000 76% 82%, #ffffff 82% 86%, #000000 86% 90%, #ffffff 90% 93%, #000000 93% 96%, #ffffff 96% 98%, #000000 98%);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1.5rem;
+  background: var(--swell) bottom / 100% 0.75rem no-repeat;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  position: relative;
+  padding-top: 2.25rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1.125rem;
+  border-bottom: 2px solid #000000;
+  background: var(--swell);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::before {
+  background: repeating-linear-gradient(135deg, #000000 0 6px, #ffffff 6px 12px);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::before {
+  background: repeating-conic-gradient(#000000 0 25%, #ffffff 0 50%) 0 0 / 18px 18px;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 2px solid #000000;
+  background:url("../drawings/op-art-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/op-art-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/op-art-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/op-art-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  font-weight: 700;
+}
+
+.outfit[data-dress] button:hover {
+  background: #f04e23;
+  border-color: #000000;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-mix="tag"][data-quiet] {
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 0.5rem 0 0.5rem 2.5rem;
+  border: 0;
+  background: repeating-linear-gradient(#000000 0 4px, #ffffff 4px 8px) left / 1.5rem 100% no-repeat;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border: 0;
+  background: #000000;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2px solid #000000;
+  background: repeating-linear-gradient(#000000 0 5px, #ffffff 5px 10px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: repeating-linear-gradient(90deg, #000000 0 5px, #ffffff 5px 10px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #f04e23;
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 2px solid #000000;
+}

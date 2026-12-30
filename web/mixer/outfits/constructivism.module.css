@@ -1,0 +1,125 @@
+/* Constructivism: one diagonal per block in red, black or paper, condensed capitals, reading text always level. */
+.outfit[data-dress] {
+  --red: #b3201a;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1rem;
+  background: #111111;
+  color: #f1e9da;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.outfit[data-dress] h3 {
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 7.4cqi, 5.75rem);
+  line-height: 0.98;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 1.75rem;
+  margin-top: 0.75rem;
+  background: linear-gradient(#b3201a, #b3201a) 0 0 / 62% 100% no-repeat, linear-gradient(#111111, #111111) 100% 100% / 34% 45% no-repeat;
+  clip-path: polygon(0 40%, 100% 0, 100% 60%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  text-transform: uppercase;
+  font-size: 1.375rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  border-width: 0 0 0 1rem;
+  padding-block: 0.75rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border: 0;
+  padding: 1.25rem 1.25rem 2.25rem;
+  background: var(--red);
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.25rem), 0 100%);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/constructivism-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/constructivism-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/constructivism-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
+  background:url("../drawings/constructivism-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="actions"] button:first-child {
+  background: var(--red);
+  border-color: var(--red);
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="actions"] [data-quiet] {
+  background: #111111;
+  border-color: #111111;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem 0 1.25rem 1.5rem;
+  border-left: 1.25rem solid var(--red);
+}
+
+.outfit[data-dress] blockquote {
+  text-transform: uppercase;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border: 0;
+  background: #111111;
+  color: #f1e9da;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: #111111;
+  clip-path: polygon(0 min(14px, 40%), 100% 0, 100% 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: var(--red);
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 6px solid #111111;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 3px solid #111111;
+}

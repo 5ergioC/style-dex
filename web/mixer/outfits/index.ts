@@ -2,16 +2,32 @@ import artDeco from "./art-deco.module.css";
 import artNouveau from "./art-nouveau.module.css";
 import bauhaus from "./bauhaus.module.css";
 import brutalism from "./brutalism.module.css";
+import classicMacUi from "./classic-mac-ui.module.css";
 import claymorphism from "./claymorphism.module.css";
+import collage from "./collage.module.css";
+import constructivism from "./constructivism.module.css";
+import deStijl from "./de-stijl.module.css";
+import dithering from "./dithering.module.css";
+import duotone from "./duotone.module.css";
 import editorialLayout from "./editorial-layout.module.css";
 import glassmorphism from "./glassmorphism.module.css";
+import halftone from "./halftone.module.css";
+import handDrawnUi from "./hand-drawn-ui.module.css";
 import memphisDesign from "./memphis-design.module.css";
+import midCenturyModern from "./mid-century-modern.module.css";
 import minimalismSwiss from "./minimalism-swiss.module.css";
 import neubrutalism from "./neubrutalism.module.css";
+import neumorphism from "./neumorphism.module.css";
+import opArt from "./op-art.module.css";
 import pc98 from "./pc-98.module.css";
+import pixelArtUi from "./pixel-art-ui.module.css";
+import pointillism from "./pointillism.module.css";
+import popArt from "./pop-art.module.css";
+import psychedelic from "./psychedelic.module.css";
 import punkZine from "./punk-zine.module.css";
 import retroWindowsUi from "./retro-windows-ui.module.css";
 import risograph from "./risograph.module.css";
+import synthwaveOutrun from "./synthwave-outrun.module.css";
 import terminalUi from "./terminal-ui.module.css";
 import ukiyoE from "./ukiyo-e.module.css";
 import vaporwave from "./vaporwave.module.css";
@@ -23,16 +39,32 @@ const OUTFITS: Record<string, string> = {
   "art-nouveau": artNouveau.outfit,
   bauhaus: bauhaus.outfit,
   brutalism: brutalism.outfit,
+  "classic-mac-ui": classicMacUi.outfit,
   claymorphism: claymorphism.outfit,
+  collage: collage.outfit,
+  constructivism: constructivism.outfit,
+  "de-stijl": deStijl.outfit,
+  dithering: dithering.outfit,
+  duotone: duotone.outfit,
   "editorial-layout": editorialLayout.outfit,
   glassmorphism: glassmorphism.outfit,
+  halftone: halftone.outfit,
+  "hand-drawn-ui": handDrawnUi.outfit,
   "memphis-design": memphisDesign.outfit,
+  "mid-century-modern": midCenturyModern.outfit,
   "minimalism-swiss": minimalismSwiss.outfit,
   neubrutalism: neubrutalism.outfit,
+  neumorphism: neumorphism.outfit,
+  "op-art": opArt.outfit,
   "pc-98": pc98.outfit,
+  "pixel-art-ui": pixelArtUi.outfit,
+  pointillism: pointillism.outfit,
+  "pop-art": popArt.outfit,
+  psychedelic: psychedelic.outfit,
   "punk-zine": punkZine.outfit,
   "retro-windows-ui": retroWindowsUi.outfit,
   risograph: risograph.outfit,
+  "synthwave-outrun": synthwaveOutrun.outfit,
   "terminal-ui": terminalUi.outfit,
   "ukiyo-e": ukiyoE.outfit,
   vaporwave: vaporwave.outfit,

@@ -1,0 +1,85 @@
+/* Duotone: every picture is mapped to the same two inks, navy and crimson, and the page uses the same pair as flat fields. */
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid #ff4f7b;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0 0 1.25rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] > :not([data-mix="image"]) {
+  margin-inline: 1.25rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #c4174a;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #ffd3de;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/duotone-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/duotone-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/duotone-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/duotone-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffffff;
+  border-color: #1e2a5a;
+  color: #1e2a5a;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  background: #c4174a;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border: 0;
+  background: #ffffff;
+  color: #1e2a5a;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(#d41a4f, #1e2a5a);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #ff4f7b;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #1e2a5a;
+}

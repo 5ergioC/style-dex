@@ -1,0 +1,99 @@
+/* Pointillism: pictures built from loose dabs of pure colour, a line of dabs under the title, and text on plain warm paper. */
+.outfit[data-dress] {
+  --dabs: radial-gradient(circle at 6px 9px, #e8743b 0 4px, transparent 4.6px), radial-gradient(circle at 17px 5px, #2f5da8 0 4px, transparent 4.6px), radial-gradient(circle at 27px 11px, #f5c02f 0 4px, transparent 4.6px), radial-gradient(circle at 38px 6px, #4c9a3a 0 4px, transparent 4.6px), radial-gradient(circle at 47px 12px, #d6249f 0 3.4px, transparent 4px), radial-gradient(circle at 56px 7px, #8fbbe8 0 4px, transparent 4.6px);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #b9ae97;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  width: min(100%, 15.75rem);
+  height: 17px;
+  margin-top: 0.75rem;
+  background-image: var(--dabs);
+  background-size: 63px 17px;
+}
+
+.outfit[data-dress] [data-block="title"][data-align="center"]::after {
+  margin-inline: auto;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  position: relative;
+  padding-top: 2.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem 1.25rem auto;
+  height: 17px;
+  background-image: var(--dabs);
+  background-size: 63px 17px;
+  background-repeat: repeat-x;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::before {
+  background-position-x: 21px;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::before {
+  background-position-x: 40px;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/pointillism-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/pointillism-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/pointillism-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/pointillism-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:hover {
+  background: #2f2a40;
+  border-color: #2f2a40;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 0.25rem 0 0.25rem 2rem;
+  border: 0;
+  background: radial-gradient(circle at 7px 7px, #e8743b 0 4.5px, transparent 5px), radial-gradient(circle at 12px 20px, #2f5da8 0 4.5px, transparent 5px), radial-gradient(circle at 5px 33px, #f5c02f 0 4.5px, transparent 5px);
+  background-size: 18px 40px;
+  background-repeat: repeat-y;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border: 0;
+  background: #e4ecf7;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: radial-gradient(circle at 4px 5px, #2f5da8 0 3.6px, transparent 4px), radial-gradient(circle at 12px 9px, #8fbbe8 0 3.6px, transparent 4px), radial-gradient(circle at 7px 15px, #4c9a3a 0 3.6px, transparent 4px), radial-gradient(circle at 16px 18px, #6b3fa0 0 3.6px, transparent 4px), #cfe0f5;
+  background-size: 20px 21px;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: radial-gradient(circle at 4px 5px, #e8743b 0 3.6px, transparent 4px), radial-gradient(circle at 12px 9px, #f5c02f 0 3.6px, transparent 4px), radial-gradient(circle at 7px 15px, #d0402e 0 3.6px, transparent 4px), radial-gradient(circle at 16px 18px, #d6249f 0 3.6px, transparent 4px), #fbe0bf;
+  background-size: 20px 21px;
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 1px solid #b9ae97;
+}

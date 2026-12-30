@@ -1,0 +1,103 @@
+/* Neumorphism: everything is the colour of the page and only light separates it. Raised can be pressed, sunken holds something; one warm accent marks what is active. */
+.outfit[data-dress] {
+  --up: -6px -6px 14px rgb(255 255 255 / 0.9), 6px 6px 14px rgb(163 177 198 / 0.75);
+  --down: inset 4px 4px 9px rgb(163 177 198 / 0.75), inset -4px -4px 9px rgb(255 255 255 / 0.9);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  box-shadow: var(--up);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 1.5rem;
+  box-shadow: var(--up);
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="figure"] {
+  box-shadow: var(--down);
+}
+
+.outfit[data-dress] [data-mix="figure"] {
+  color: #a8330f;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  background:url("../drawings/neumorphism-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/neumorphism-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/neumorphism-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 28px;
+  box-shadow: var(--up);
+  background:url("../drawings/neumorphism-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 1px solid rgb(255 255 255 / 0.7);
+  box-shadow: var(--up);
+}
+
+.outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
+  box-shadow: var(--down);
+  font-weight: 700;
+}
+
+.outfit[data-dress] button:hover {
+  box-shadow: -3px -3px 7px rgb(255 255 255 / 0.9), 3px 3px 7px rgb(163 177 198 / 0.8);
+}
+
+.outfit[data-dress] button:active {
+  box-shadow: var(--down);
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem 1.75rem;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: var(--down);
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  padding: 0.625rem;
+  border-radius: 24px;
+  box-shadow: var(--up);
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 14px;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  box-shadow: var(--down);
+  color: #a8330f;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: var(--up);
+  background: #e0e5ec;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#ffab7d, #e2571f);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 1px solid rgb(163 177 198 / 0.6);
+}

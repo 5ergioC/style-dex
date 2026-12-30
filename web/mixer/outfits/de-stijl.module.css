@@ -1,0 +1,123 @@
+/* De Stijl: one weight of black rule, upright and level only, and a few cells in flat red, yellow or blue. Most of the page stays white. */
+.outfit[data-dress] {
+  --rule: 8px solid #111111;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.875rem;
+  border-bottom: var(--rule);
+  font-weight: 700;
+}
+
+/* Three unequal cells close the title. */
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 1.75rem;
+  margin-top: 1rem;
+  border-block: var(--rule);
+  background: linear-gradient(90deg, #e10600 18%, #111111 18% calc(18% + 8px), #ffffff calc(18% + 8px) 70%, #111111 70% calc(70% + 8px), #ffd500 calc(70% + 8px) 88%, #111111 88% calc(88% + 8px), #0047ab calc(88% + 8px));
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: var(--rule);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #ffd500;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #0047ab;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/de-stijl-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/de-stijl-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/de-stijl-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 8px solid #111111;
+  background:url("../drawings/de-stijl-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] [data-block="panel"] [data-mix="image"] {
+  margin: -1.25rem -1.25rem 0;
+  border-bottom: var(--rule);
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 4px solid #111111;
+  font-weight: 700;
+}
+
+.outfit[data-dress] button:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: var(--rule);
+  border-left: 2rem solid #e10600;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  gap: 0;
+  border: var(--rule);
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+}
+
+.outfit[data-dress] [data-block="menu"] li + li {
+  border-top: 4px solid #111111;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #ffd500;
+}
+
+.outfit[data-dress] [data-mix="chart"] {
+  gap: 0;
+  border-bottom: 4px solid #111111;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 4px solid #111111;
+  border-bottom: 0;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(2) i {
+  background: #ffd500;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(4) i {
+  background: #0047ab;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #e10600;
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 4px solid #111111;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 4px solid #111111;
+}
