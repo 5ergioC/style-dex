@@ -48,6 +48,72 @@
       "Recortes irregulares, cinta adhesiva y composición que ignora la retícula"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Laid out like the cover of a fanzine: the name in big rough letters, centred at the top, a line of text and the links under it, and a black-and-white drawing below that runs off the bottom of the screen.",
+      "es": "Ordenada como la portada de un fanzine: el nombre en letras grandes y toscas, centrado arriba, una línea de texto y los enlaces debajo, y más abajo un dibujo en blanco y negro que se sale por el borde inferior de la pantalla."
+    },
+    "hierarchy": {
+      "en": [
+        "The name, in cut-out or hand-drawn capitals",
+        "The cover drawing",
+        "The strip of text and the links between them"
+      ],
+      "es": [
+        "El nombre, en mayúsculas recortadas o dibujadas",
+        "El dibujo de la portada",
+        "La tira de texto y los enlaces que van entre los dos"
+      ]
+    },
+    "structure": {
+      "en": "One centred column that reads like a pile of pasted scraps, with narrow columns beside it when there is more to say. Reading text and forms stay straight, on clean paper.",
+      "es": "Una columna centrada que se lee como una pila de recortes pegados, con columnas estrechas al lado cuando hay más que decir. El texto de lectura y los formularios van rectos, sobre papel limpio."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "title",
+          "x": 2,
+          "y": 0,
+          "w": 8,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "nav",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 3,
+          "y": 4,
+          "w": 6,
+          "h": 4,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://pega-um.neocities.org/",
+      "https://distorama.neocities.org/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Mid-1970s punk scenes",
     "place": "United Kingdom and United States",

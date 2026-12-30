@@ -49,6 +49,78 @@
       "Suele combinarse con ilustraciones o iconos 3D suaves con el mismo aspecto de arcilla"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One large inflated card holds the message and the main button. Beside it floats a big soft object, or a small group of them, in the same clay and larger than any icon, on a flat, light ground.",
+      "es": "Una gran tarjeta inflada lleva el mensaje y el botón principal. A su lado flota un objeto blando y grande, o un grupo pequeño, de la misma arcilla y mayor que cualquier icono, sobre un fondo liso y claro."
+    },
+    "hierarchy": {
+      "en": [
+        "The headline, heavy and rounded",
+        "The clay object beside it",
+        "The main button, inflated like the card"
+      ],
+      "es": [
+        "El titular, grueso y redondeado",
+        "El objeto de arcilla, a su lado",
+        "El botón principal, inflado como la tarjeta"
+      ]
+    },
+    "structure": {
+      "en": "Few pieces with a lot of air between them, so every shadow has room. Each piece takes its own colour, and long text stays on a flat surface.",
+      "es": "Pocas piezas con mucho aire entre ellas, para que cada sombra tenga sitio. Cada pieza lleva su color, y el texto largo se queda sobre una superficie plana."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 6
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 2,
+          "w": 5,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 1,
+          "y": 4,
+          "w": 5,
+          "h": 1
+        },
+        {
+          "role": "action",
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "shape",
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 6,
+          "form": "circle",
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://hype4.academy/tools/claymorphism-generator",
+      "https://codeadrian.github.io/clay.css/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Post-neumorphism UI trend, early 2020s",
     "notes": {

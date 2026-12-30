@@ -54,6 +54,77 @@
       "Composición asimétrica con mucho espacio negativo"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A framed print on one side, with its thin double border and a narrow upright label, and the title with a short text on the other, on plain paper. The print can also fill the screen; then the lettering stays small, at its edges.",
+      "es": "Una estampa enmarcada a un lado, con su borde doble y fino y una etiqueta vertical estrecha, y al otro el título con un texto corto, sobre papel liso. La estampa también puede llenar la pantalla; entonces las letras se quedan pequeñas, en los bordes."
+    },
+    "hierarchy": {
+      "en": [
+        "The print",
+        "The title beside it",
+        "The short text and the links"
+      ],
+      "es": [
+        "La estampa",
+        "El título, a su lado",
+        "El texto corto y los enlaces"
+      ]
+    },
+    "structure": {
+      "en": "Unequal sides and a lot of bare paper. Pictures keep their frame, the red seal appears once or twice, and long text runs in one calm column.",
+      "es": "Lados desiguales y mucho papel vacío. Las imágenes conservan su marco, el sello rojo aparece una o dos veces y el texto largo va en una sola columna tranquila."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "h": 6,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 7,
+          "y": 3,
+          "w": 5,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 7,
+          "y": 5,
+          "w": 2,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://nazarakanov.vercel.app/",
+      "https://eddiezhu.dev/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Tokugawa (Edo) period Japan, 1603–1867",
     "place": "Japan",
