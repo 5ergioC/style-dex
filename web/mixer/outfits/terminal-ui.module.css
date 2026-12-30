@@ -87,34 +87,26 @@
   color: #111213;
 }
 
-/* Character cells: water as dots, land as solid blocks with a stepped coast. */
+/* Drawn in character cells and single lines (../drawings). */
 .outfit[data-dress] [data-mix="image"] {
-  background: radial-gradient(circle, #31577c 0 1.5px, transparent 2px) 0 0 / var(--cell) var(--cell) #111213;
+  background: url("../drawings/terminal-ui-0.svg") center / auto 100% #111213;
   border: 1px solid var(--border);
 }
 
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("../drawings/terminal-ui-1.svg") center / auto 100% #111213;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("../drawings/terminal-ui-2.svg") center / auto 100% #111213;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background: url("../drawings/terminal-ui-wide.svg") center / auto 100% #111213;
+}
+
 .outfit[data-dress] [data-mix="image"] i {
-  opacity: 1;
-}
-
-.outfit[data-dress] [data-mix="image"] i:first-child {
-  inset: 25% 45% 0 0;
-  background: repeating-linear-gradient(90deg, transparent 0 1px, #ecd08f 1px var(--cell)), #111213;
-  clip-path: polygon(0 20%, 15% 20%, 15% 0, 45% 0, 45% 15%, 60% 15%, 60% 40%, 80% 40%, 80% 65%, 100% 65%, 100% 100%, 0 100%);
-}
-
-.outfit[data-dress] [data-mix="image"] i:last-child {
-  inset: 18% 10% 38% 62%;
-  background: repeating-linear-gradient(90deg, #111213 0 2px, transparent 2px var(--cell)), repeating-linear-gradient(#6faae0 0 5px, #111213 5px var(--cell));
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
-  inset: 35% 0 0 45%;
-  scale: -1 1;
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
-  inset: 16% 62% 44% 10%;
+  display: none;
 }
 
 .outfit[data-dress] [data-block="quote"] {
