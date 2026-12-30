@@ -1,0 +1,99 @@
+/* Particles: a dark blue ground with a few still dots, a network as the picture, solid cards. The dots never sit under small text. */
+.outfit[data-dress] {
+  background: radial-gradient(circle at 50% 50%, #4a5a94 0 1px, transparent 1.6px) 0 0 / 7rem 6rem, radial-gradient(circle at 50% 50%, #3f7f98 0 1.4px, transparent 2px) 3rem 2rem / 9rem 7rem, radial-gradient(60% 26rem at 50% 0, #1b2c66, transparent), #0b1026;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #2a3668;
+  border-radius: 10px;
+  background: #121a3a;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #34437c;
+  background: radial-gradient(circle, #5ce1e6 0 2px, transparent 2.5px) calc(100% - 0.75rem) 0.75rem / 0.5rem 0.5rem no-repeat, #121a3a;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  flex: none;
+  width: 4.5rem;
+  height: 1.25rem;
+  background: radial-gradient(circle at 4px 12px, #ffffff 0 3px, transparent 3.5px), radial-gradient(circle at 28px 5px, #5ce1e6 0 3.5px, transparent 4px), radial-gradient(circle at 50px 15px, #ffb86b 0 3px, transparent 3.5px), radial-gradient(circle at 67px 6px, #ffffff 0 2.5px, transparent 3px), linear-gradient(163deg, transparent 48%, #3f7f98 0 53%, transparent 0) 4px 4px / 24px 9px no-repeat, linear-gradient(24deg, transparent 47%, #3f7f98 0 54%, transparent 0) 28px 5px / 22px 10px no-repeat, linear-gradient(152deg, transparent 47%, #3f7f98 0 54%, transparent 0) 50px 6px / 17px 9px no-repeat;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 8px;
+  background:url("../drawings/particle-effects-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/particle-effects-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/particle-effects-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px #34437c;
+  background:url("../drawings/particle-effects-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  background: #121a3a;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #2a3668;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #5b68a3;
+  background: #0b1026;
+  color: #f2f5ff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #5ce1e6;
+  border-radius: 10px;
+  background: #121a3a;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 8px;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #2a3668;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 4px 4px 0 0;
+  background: radial-gradient(circle, #5ce1e6 0 2px, transparent 2.6px) 0 0 / 8px 8px, #1b2c66;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: radial-gradient(circle, #ffb86b 0 2px, transparent 2.6px) 0 0 / 8px 8px, #4a3324;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #2a3668;
+}

@@ -1,0 +1,130 @@
+/* Net art: a page with no styling to speak of. Default serif, underlined links, grey frames, and code drawn as an image. */
+.outfit[data-dress] {
+  background: #ffffff;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #808080;
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: 0;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 3px solid;
+  border-color: #dfdfdf #808080 #808080 #dfdfdf;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #ffff00;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #000000;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #c0c0c0;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #808080;
+  background:url("../drawings/net-art-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/net-art-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/net-art-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/net-art-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #0000ee;
+  text-decoration: underline;
+  font-weight: 400;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]),
+.outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
+  border: 2px outset #dfdfdf;
+  background: #c0c0c0;
+  color: #000000;
+  text-decoration: none;
+}
+
+.outfit[data-dress] button:active {
+  border-style: inset;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #0000ee;
+  color: #ffffff;
+}
+
+.outfit[data-dress] input {
+  border: 2px inset #c0c0c0;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1rem;
+  border: 0;
+  background: #000000;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: none;
+  color: #551a8b;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: repeating-linear-gradient(90deg, #000000 0 2px, transparent 2px 5px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #0000ee;
+}
+
+.outfit[data-dress] table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border: 1px inset #808080;
+  padding: 0.25rem 0.5rem;
+}

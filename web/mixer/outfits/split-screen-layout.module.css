@@ -1,0 +1,120 @@
+/* Split screen: the page is cut in two flat halves, deep green and cream, and every card repeats the cut. Below a wide screen the halves stack. */
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #4d6a5d;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.04em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  background: #17312a;
+}
+
+.outfit[data-dress] [data-block="panel"]:nth-child(odd):is([data-kind="words"], [data-kind="figure"], [data-kind="form"]),
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"],
+.outfit[data-dress] [data-block="chart"] {
+  background: #f1ece2;
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0;
+  gap: 0;
+  background: #f1ece2;
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"][data-n="1"] {
+  background: #17312a;
+  color: #f1ece2;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] > :not([data-mix="image"]) {
+  margin: 0.75rem 1rem;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/split-screen-layout-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/split-screen-layout-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/split-screen-layout-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/split-screen-layout-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #f0b08c;
+  border-color: #f0b08c;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #f1ece2;
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] :is([data-block="panel"][data-kind="picture"], [data-block="panel"][data-kind="form"]) [data-mix="button"]:not([data-quiet]) {
+  background: #d97b4a;
+  border-color: #d97b4a;
+  color: #14281f;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #1d3b2f;
+  background: #ffffff;
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] input::placeholder {
+  color: #48564e;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  background: linear-gradient(90deg, #d97b4a 0 1rem, #f1ece2 0);
+  padding-left: 2.25rem;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-bottom: 1px solid #4d6a5d;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #f1ece2;
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(90deg, #1d3b2f 50%, #5fa181 50%);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(90deg, #b3552a 50%, #e99a6b 50%);
+}
+
+.outfit[data-dress] [data-block="chart"] :is([data-mix="panel-title"], span, strong) {
+  color: #1d3b2f;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #4d6a5d;
+}

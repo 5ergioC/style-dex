@@ -1,0 +1,113 @@
+/* Masonry: columns of equal width whose cards start at different heights, even gaps, a serif title and no borders. On phones it is one column. */
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  background: #f4f4f4;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="1"] {
+  margin-top: 1.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="2"] {
+  margin-top: 0.625rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0 0 1rem;
+  overflow: hidden;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] > :not([data-mix="image"]) {
+  margin-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #fbe3d6;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #dceaf0;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #e4ecd9;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/masonry-layout-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/masonry-layout-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/masonry-layout-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 16px;
+  background:url("../drawings/masonry-layout-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  border-color: transparent;
+  background: #ececec;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #8f3c28;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #dcdcdc;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #7c7c7c;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 16px;
+  background: #fbe3d6;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #111111;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 10px;
+  background: #88b4c4;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(3n + 2) i {
+  background: #8fae7c;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #c9613f;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #dcdcdc;
+}

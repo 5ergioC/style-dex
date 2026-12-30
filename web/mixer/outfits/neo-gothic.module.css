@@ -1,0 +1,108 @@
+/* Neo-gothic: black with bone text, a red first letter, gold double rules and pointed arches in the pictures. No symbols tied to hate groups. */
+.outfit[data-dress] {
+  background: repeating-linear-gradient(45deg, rgb(184 146 74 / 0.06) 0 1px, transparent 1px 18px), repeating-linear-gradient(-45deg, rgb(184 146 74 / 0.06) 0 1px, transparent 1px 18px), #0f0e0d;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 3px double #b8924a;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.outfit[data-dress] h3::first-letter {
+  color: #e8574c;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 9px;
+  margin-top: 0.75rem;
+  background: radial-gradient(circle at 50% 50%, #b8924a 0 3.5px, transparent 4px) 50% 50% / 100% 9px no-repeat, linear-gradient(90deg, transparent, #b8924a 30%, transparent 48% 52%, #b8924a 70%, transparent) 50% 50% / 100% 1px no-repeat;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 1.25rem;
+  border: 5px double #b8924a;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  border-top: 4px solid #a3241d;
+}
+
+.outfit[data-dress] [data-mix="panel-title"]::first-letter {
+  color: #f0786e;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/neo-gothic-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/neo-gothic-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/neo-gothic-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/neo-gothic-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 1px solid #b8924a;
+  font-variant: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #a3241d;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #b8924a;
+  color: #0f0e0d;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #b8924a;
+  background: #e8dfc8;
+  color: #0f0e0d;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 3px double #b8924a;
+  background: #5c1512;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-bottom: 1px solid #4a3d25;
+  font-variant: small-caps;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #b8924a;
+  color: #f0c878;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  clip-path: polygon(50% 0, 78% 0.9rem, 100% 2rem, 100% 100%, 0 100%, 0 2rem, 22% 0.9rem);
+  background: linear-gradient(#e9cf8c, #8a6526);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#e8574c, #7a1c18);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #4a3d25;
+}

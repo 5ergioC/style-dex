@@ -1,0 +1,119 @@
+/* Cards: one container repeated everywhere, picture to the edges on top, words below, a thin border and a soft shadow. */
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.25rem;
+  border: 1px solid #e2ded6;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"], [data-block="prose"], [data-block="list"]) {
+  border: 1px solid #e2ded6;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(60 50 30 / 0.06), 0 8px 24px rgb(60 50 30 / 0.08);
+}
+
+.outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
+  padding: 1.25rem;
+}
+
+.outfit[data-dress] [data-block="panel"] {
+  transition: none;
+}
+
+.outfit[data-dress] [data-block="panel"]:hover {
+  border-color: #b9ab90;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  border-top: 6px solid #e3a457;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-top-color: #3f8f73;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  border-top-color: #6b83d6;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 10px;
+  background:url("../drawings/card-based-layout-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/card-based-layout-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/card-based-layout-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 14px;
+  background:url("../drawings/card-based-layout-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #2f6d57;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #f5f3ef;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #8d8574;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem 1.5rem;
+  border: 1px solid #e2ded6;
+  border-left: 6px solid #3f8f73;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  overflow: hidden;
+  border: 1px solid #e2ded6;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-bottom: 1px solid #ece8e0;
+}
+
+.outfit[data-dress] [data-block="menu"] li:last-child {
+  border-bottom: 0;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #dff0e8;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 6px 6px 0 0;
+  background: #e3a457;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #3f8f73;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #e2ded6;
+}

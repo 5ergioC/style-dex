@@ -1,0 +1,132 @@
+/* ASCII: everything on a character grid, green on black, borders drawn with dashes, bars filled with characters. The pictures are real light fields. */
+.outfit[data-dress] {
+  --g: #00ff66;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed #0a9c45;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+  color: #00ff66;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-";
+  display: block;
+  overflow: hidden;
+  margin-top: 0.5rem;
+  color: #0cb351;
+  white-space: nowrap;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px dashed #0cb351;
+  background: #000000;
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  color: #00ff66;
+}
+
+.outfit[data-dress] [data-mix="panel-title"]::before {
+  content: "# ";
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px dashed #0cb351;
+  background:url("../drawings/ascii-rendering-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/ascii-rendering-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/ascii-rendering-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 1px dashed #0cb351;
+  background:url("../drawings/ascii-rendering-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-radius: 0;
+}
+
+.outfit[data-dress] [data-mix="button"][data-quiet]::before {
+  content: "[ ";
+}
+
+.outfit[data-dress] [data-mix="button"][data-quiet]::after {
+  content: " ]";
+}
+
+.outfit[data-dress] [data-mix="button"][data-quiet] {
+  border-color: transparent;
+}
+
+.outfit[data-dress] [data-mix="tag"][data-quiet] {
+  border-style: dashed;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #00ff66;
+  color: #000000;
+}
+
+.outfit[data-dress] input {
+  border: 1px dashed #00ff66;
+  background: #000000;
+  color: #f0f0f0;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  border-left: 0;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.outfit[data-dress] [data-block="quote"]::before {
+  content: ">\A>\A>";
+  position: absolute;
+  left: 0;
+  top: 0.25rem;
+  color: #00ff66;
+  white-space: pre;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #00ff66;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: radial-gradient(circle, #0cb351 0 1.6px, transparent 2px) 0 0 / 6px 8px;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: radial-gradient(circle, #00ff66 0 2.6px, transparent 3px) 0 0 / 6px 8px;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 1px dashed #0a7a37;
+}

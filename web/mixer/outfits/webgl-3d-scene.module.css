@@ -1,0 +1,109 @@
+/* 3D scene: warm paper ground, a small lit set as the picture, white rounded panels beside it. The mixer shows a still image, as a fallback would. */
+.outfit[data-dress] {
+  background: linear-gradient(#efe6d8, #e0d3be);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: #fbf6ed;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.04em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  background: #fbf6ed;
+  box-shadow: 0 1px 0 #ffffff inset, 0 14px 24px -14px rgb(90 74 52 / 0.55);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #fff4e6, #f0846a 38%, #7d2e1d);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::before {
+  background: radial-gradient(circle at 36% 28%, #ffffff, #9cc4d6 40%, #2f566b);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::before {
+  background: radial-gradient(circle at 36% 28%, #fbffe9, #93a86a 40%, #3f5228);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 14px;
+  background:url("../drawings/webgl-3d-scene-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/webgl-3d-scene-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/webgl-3d-scene-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 22px;
+  box-shadow: 0 14px 24px -14px rgb(90 74 52 / 0.55);
+  background:url("../drawings/webgl-3d-scene-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #a8432e;
+  border-color: #a8432e;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ffffff;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #8d8478;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 20px;
+  background: #1c1d1f;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #f6efe2;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #1c1d1f;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(90deg, #9cc4d6 55%, #4b7a93 55%);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(90deg, #f0846a 55%, #a8432e 55%);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #dccfb9;
+}

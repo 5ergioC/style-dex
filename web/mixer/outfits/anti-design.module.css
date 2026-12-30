@@ -1,0 +1,146 @@
+/* Anti-design: striped ground, clashing flats, raw borders and boxes that sit crooked. Text keeps a solid fill and the order stays logical. */
+.outfit[data-dress] {
+  background: repeating-linear-gradient(90deg, #ff8fab 0 40px, #c6ff00 40px 80px);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.5rem 1rem;
+  border: 3px solid #000000;
+  background: #ffff00;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.outfit[data-dress] [data-block="title"] {
+  padding: 1rem;
+  background: #0000ff;
+}
+
+.outfit[data-dress] h3 {
+  color: #ffffff;
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] [data-block="text"] {
+  padding: 0.5rem 0.75rem;
+  border: 3px dashed #000000;
+  background: #ffffff;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0 #0000ff;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="0"] {
+  rotate: -1deg;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #ffff00;
+  font-family: "Courier New", monospace;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="1"] {
+  border-style: dashed;
+  rotate: 0.8deg;
+  box-shadow: -8px 8px 0 #d70f0f;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #7ff0ee;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="2"] {
+  border-width: 6px 2px 2px 6px;
+  border-radius: 0 3rem 0 0;
+  box-shadow: 8px 8px 0 #000000;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 3px solid #000000;
+  background:url("../drawings/anti-design-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/anti-design-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/anti-design-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 3px solid #000000;
+  box-shadow: 8px 8px 0 #0000ff;
+  background:url("../drawings/anti-design-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]) {
+  border-radius: 0 1rem 0 1rem;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  font-family: "Courier New", monospace;
+  font-weight: 700;
+}
+
+.outfit[data-dress] button:hover {
+  background: #000000;
+  color: #ffff00;
+}
+
+.outfit[data-dress] input {
+  border: 3px solid #000000;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1rem 1.25rem;
+  border: 6px double #000000;
+  background: #ffff00;
+  rotate: -0.8deg;
+}
+
+.outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
+  padding: 0.75rem 1rem;
+  border: 3px solid #000000;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 3px solid #000000;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #d70f0f;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 3px solid #000000;
+  background: #00a3a3;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  border-radius: 50% 50% 0 0;
+  background: #ff8fab;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: repeating-linear-gradient(45deg, #ffff00 0 8px, #000000 8px 12px);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border: 2px solid #000000;
+  padding: 0.25rem 0.5rem;
+}

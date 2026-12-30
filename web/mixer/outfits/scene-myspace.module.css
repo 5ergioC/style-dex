@@ -1,0 +1,135 @@
+/* Scene: hot pink stars on black, leopard and checkers in the pictures, pink title bars over black boxes. The sparkle is still. */
+.outfit[data-dress] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23c70f73' stroke-width='3'%3E%3Cpath d='M24 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3Cpath d='M72 56l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3C/g%3E%3C/svg%3E") #0a0a0a;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.625rem 1rem;
+  border: 2px solid #ff1493;
+  background: #0a0a0a;
+  color: #ffd6ea;
+}
+
+.outfit[data-dress] [data-block="title"] {
+  padding: 0.875rem;
+  outline: 2px solid #ff1493;
+  background: #0a0a0a;
+}
+
+.outfit[data-dress] h3 {
+  color: #ff7cc4;
+}
+
+.outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
+  padding: 0.75rem;
+  background: #0a0a0a;
+}
+
+.outfit[data-dress] [data-block="text"] {
+  padding: 0.5rem 0.75rem;
+  background: #0a0a0a;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding-top: 0;
+  box-shadow: 0 0 0 2px #0a0a0a, 0 0 14px 2px rgb(255 20 147 / 0.6);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) [data-mix="panel-title"] {
+  margin: 0 -1rem;
+  padding: 0.375rem 1rem;
+  background: #ff1493;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] [data-mix="panel-title"] {
+  order: -1;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 2px solid #ffd6ea;
+  background:url("../drawings/scene-myspace-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/scene-myspace-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/scene-myspace-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 2px solid #ff1493;
+  background:url("../drawings/scene-myspace-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-width: 2px;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #00f5d4;
+  border-color: #00f5d4;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ffd6ea;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] input {
+  border: 2px solid #ff1493;
+  background: #ffd6ea;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem;
+  border: 2px solid #ff1493;
+  border-left-width: 1rem;
+  background: #ffd6ea;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 2px solid #ff1493;
+  background: #0a0a0a;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #00f5d4;
+  background: #ff1493;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: repeating-linear-gradient(135deg, #ff1493 0 8px, #ff6bbd 8px 16px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: conic-gradient(#ffffff 25%, #0a0a0a 0 50%, #ffffff 0 75%, #0a0a0a 0) 0 0 / 1rem 1rem;
+  box-shadow: inset 0 0 0 2px #00f5d4;
+}
+
+.outfit[data-dress] th {
+  background: #ff1493;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] td {
+  background: #ffd6ea;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border: 2px solid #0a0a0a;
+  padding: 0.375rem 0.5rem;
+}

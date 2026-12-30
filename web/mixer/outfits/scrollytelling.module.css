@@ -1,0 +1,124 @@
+/* Scrollytelling: a serif title, one graphic that stays while the text moves, step markers and red for what the current step talks about. */
+.outfit[data-dress] {
+  background: linear-gradient(90deg, #b93549 0 38%, #e2ddd3 0) 0 0 / 100% 6px no-repeat, #f7f5f0;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e2ddd3;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.02em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #e2ddd3;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  position: relative;
+  padding-left: 2.25rem;
+  border-width: 0 0 0 2px;
+  border-color: #d3c8b2;
+  background: transparent;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 1.375rem;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 3px solid #a69980;
+  border-radius: 50%;
+  background: #f7f5f0;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #ffffff;
+  border-color: #b93549;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"]::before {
+  border-color: #b93549;
+  background: #b93549;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/scrollytelling-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/scrollytelling-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/scrollytelling-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/scrollytelling-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #8f2435;
+  border-color: #8f2435;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ffffff;
+  border-color: #b93549;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #857c6b;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  border: 0;
+  border-left: 6px solid #b93549;
+}
+
+.outfit[data-dress] [data-block="prose"] p {
+  max-width: 38rem;
+}
+
+.outfit[data-dress] [data-block="list"] li {
+  border-left: 2px solid #d3c8b2;
+  padding-left: 0.875rem;
+}
+
+.outfit[data-dress] [data-block="list"] li:first-of-type {
+  border-color: #b93549;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 2px solid #d3c8b2;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-left: 6px solid #b93549;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: #cfc8ba;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #b93549;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #e2ddd3;
+}

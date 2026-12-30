@@ -1,0 +1,144 @@
+/* Web 1.0: tiled stars, centred default type, ridged table borders, a rainbow rule under the title. Nothing blinks. */
+.outfit[data-dress] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ccircle cx='12' cy='18' r='1.2' fill='%23fff'/%3E%3Ccircle cx='60' cy='9' r='0.8' fill='%23ff0'/%3E%3Ccircle cx='40' cy='52' r='1.5' fill='%23fff'/%3E%3Ccircle cx='80' cy='70' r='1' fill='%23aaf'/%3E%3Ccircle cx='22' cy='78' r='0.7' fill='%23fff'/%3E%3C/svg%3E") #000010;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.5rem 1rem;
+  border: 3px ridge #c0c0c0;
+  background: #000080;
+  color: #ffff00;
+  text-decoration: underline;
+}
+
+.outfit[data-dress] h3 {
+  color: #ffff00;
+  text-shadow: 2px 2px 0 #d00000;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 6px;
+  margin-top: 0.75rem;
+  background: linear-gradient(90deg, #ff0000, #ff9900, #ffff00, #00cc00, #3399ff, #9933ff, #ff0000);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 4px ridge #c0c0c0;
+  background: #000080;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  align-items: center;
+  text-align: center;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #6b0000;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #004d00;
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  color: #ffff00;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 3px ridge #c0c0c0;
+  background:url("../drawings/web-1-0-geocities-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/web-1-0-geocities-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/web-1-0-geocities-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 5px ridge #c0c0c0;
+  background:url("../drawings/web-1-0-geocities-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] [data-mix="button"],
+.outfit[data-dress] [data-mix="tag"] {
+  border: 0;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]),
+.outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
+  background: #c0c0c0;
+  font-weight: 700;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  background: #000010;
+  box-shadow: inset 0 0 0 1px #8ab4ff;
+  color: #8ab4ff;
+  text-decoration: underline;
+}
+
+.outfit[data-dress] button:active {
+  box-shadow: inset 2px 2px 0 #808080, inset -2px -2px 0 #ffffff;
+}
+
+.outfit[data-dress] input {
+  border: 2px inset #c0c0c0;
+  background: #ffffff;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1rem;
+  border: 4px ridge #ff9900;
+  background: #000000;
+}
+
+.outfit[data-dress] blockquote {
+  color: #00ffff;
+}
+
+.outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
+  padding: 0.75rem;
+  background: #000010;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 4px ridge #c0c0c0;
+  background: #000080;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #ffff00;
+  background: #c0c0c0;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2px outset #7fdcff;
+  background: #0066ff;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  border-color: #ff9a9a;
+  background: #e00000;
+}
+
+.outfit[data-dress] table {
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border: 1px inset #c0c0c0;
+  padding: 0.375rem 0.5rem;
+}

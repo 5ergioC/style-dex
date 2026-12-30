@@ -1,0 +1,120 @@
+/* Lain web: black panels with a window bar, scan lines behind, bone text and one cold blue. The drawings are original. */
+.outfit[data-dress] {
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.5) 2px 3px), radial-gradient(70% 30rem at 70% 0, #3d121f, transparent), #14060b;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.625rem 1rem;
+  border: 1px solid #7a2f4a;
+  background: #000000;
+  letter-spacing: 0.05em;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: 0.04em;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  width: 0.75rem;
+  height: 1.25rem;
+  margin-top: 0.5rem;
+  background: #59cfff;
+}
+
+.outfit[data-dress] [data-block="title"][data-align="center"]::after {
+  margin-inline: auto;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding-top: 2.25rem;
+  background: linear-gradient(90deg, #e6d7b8 0 5rem, transparent 0) 0.5rem 0.5625rem / calc(100% - 1rem) 3px no-repeat, linear-gradient(#262638 1.25rem, #7c7c8c 0 calc(1.25rem + 1px), #000000 0);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-color: #a3476a;
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  letter-spacing: 0.03em;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #7c7c8c;
+  background:url("../drawings/lain-web-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/lain-web-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/lain-web-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 1px solid #7a2f4a;
+  background:url("../drawings/lain-web-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  letter-spacing: 0.04em;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  border-color: #a3476a;
+  background: #000000;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #e6d7b8;
+  color: #000000;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #e6d7b8;
+  border-color: #e6d7b8;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #7c7c8c;
+  background: #000000;
+  color: #e6d7b8;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem;
+  border: 1px solid #a3476a;
+  background: #000000;
+}
+
+.outfit[data-dress] blockquote {
+  color: #59cfff;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 1px solid #7c7c8c;
+  background: #000000;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #59cfff;
+  color: #59cfff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: repeating-linear-gradient(#a3476a 0 2px, transparent 2px 4px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: repeating-linear-gradient(#59cfff 0 2px, transparent 2px 4px);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 1px dashed #5a4650;
+}

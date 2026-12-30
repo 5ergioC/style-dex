@@ -1,0 +1,91 @@
+/* Parallax: cut-out planes of one landscape in the pictures and along the page foot, a serif title on a calm layer. The mixer keeps it still. */
+.outfit[data-dress] {
+  --ridges: radial-gradient(50% 100% at 50% 100%, #d9cfb8 99%, transparent) 0 100% / 22rem 7rem repeat-x, radial-gradient(50% 100% at 50% 100%, #e6dfcd 99%, transparent) 9rem 100% / 28rem 11rem repeat-x;
+  background: var(--ridges), linear-gradient(#fbeccb, #f4f1ea 24rem);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1d2621;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.02em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #d5d0c3;
+  background: #ffffff;
+  box-shadow: 0 5px 0 -1px #c98a68, 0 10px 0 -3px #8a5a52, 0 15px 0 -5px #4a3540;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 2px;
+  background:url("../drawings/parallax-scrolling-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/parallax-scrolling-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/parallax-scrolling-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 4px;
+  background:url("../drawings/parallax-scrolling-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #8a4a3a;
+  border-color: #8a4a3a;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #1d2621;
+  color: #f4f1ea;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #7a776b;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: #1d2621;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #f4f1ea;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 1px solid #d5d0c3;
+  border-radius: 4px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #c98a68;
+  background: #fbeccb;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(#e9b583 0 34%, #c98a68 0 67%, #8a5a52 0);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#6f8f86 0 34%, #3d5a52 0 67%, #1d2621 0);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #d5d0c3;
+}

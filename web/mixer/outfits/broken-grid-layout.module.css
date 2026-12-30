@@ -1,0 +1,132 @@
+/* Broken grid: a real grid with faint column lines, blocks pushed off it on purpose, a lime highlight behind the first line of the title. */
+.outfit[data-dress] {
+  background: linear-gradient(90deg, transparent calc(100% - 1px), #dcd7cc 0) 0 0 / 8.333% 100%, #f2efe9;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 6px solid #151515;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.05em;
+}
+
+.outfit[data-dress] [data-block="title"] {
+  position: relative;
+  z-index: 1;
+}
+
+.outfit[data-dress] [data-block="title"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -0.5rem;
+  top: -0.25rem;
+  width: 58%;
+  height: 2.75rem;
+  background: #d5f04a;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  border-top: 4px solid #151515;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="1"] {
+  margin-top: 1.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-n="2"] {
+  margin-top: 0.625rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #d5f04a;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-top-color: #d5f04a;
+  background: #4a2be0;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/broken-grid-layout-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/broken-grid-layout-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  box-shadow: -1rem 1rem 0 #d5f04a;
+  background:url("../drawings/broken-grid-layout-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-width: 2px;
+  font-weight: 700;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #4a2be0;
+  border-color: #4a2be0;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #d5f04a;
+}
+
+.outfit[data-dress] input {
+  border: 0;
+  border-bottom: 3px solid #151515;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  background: #4a2be0;
+  box-shadow: -0.75rem 0.75rem 0 #d5f04a;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-bottom: 1px solid #151515;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #d5f04a;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: #151515;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: #4a2be0;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #d5f04a;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #cfc9bc;
+}

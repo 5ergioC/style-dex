@@ -1,0 +1,122 @@
+/* Seapunk: a pool-water ground, white panels with hard magenta or navy edges, dolphins, shells and a pink sun. Magenta is the accent only. */
+.outfit[data-dress] {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360'%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.013 0.019' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -8 0 0 0 0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E") #7fe9e4;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1rem;
+  border: 2px solid #0b4f6c;
+  background: #ffffff;
+}
+
+.outfit[data-dress] h3 {
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.045em;
+  color: #a80076;
+}
+
+.outfit[data-dress] [data-block="title"] {
+  padding: 0.625rem 0.75rem;
+  border: 2px solid #a80076;
+  background: linear-gradient(100deg, #ffffff, #dffcf8);
+}
+
+.outfit[data-dress] [data-block="text"] {
+  padding: 0.5rem 0.75rem;
+  background: #ffffff;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 2px solid #0b4f6c;
+  box-shadow: 6px 6px 0 #ff7fd4;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-color: #a80076;
+  box-shadow: 6px 6px 0 #19b8cf;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #0b4f6c;
+  background:url("../drawings/seapunk-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/seapunk-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/seapunk-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 2px solid #0b4f6c;
+  box-shadow: 6px 6px 0 #ff7fd4;
+  background:url("../drawings/seapunk-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-width: 2px;
+  font-weight: 700;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #0b4f6c;
+  border-color: #0b4f6c;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ffe0f5;
+}
+
+.outfit[data-dress] input {
+  border: 2px solid #0b4f6c;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem;
+  border: 2px solid #a80076;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #19b8cf;
+}
+
+.outfit[data-dress] blockquote {
+  color: #a80076;
+  font-style: italic;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 2px solid #0b4f6c;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #c4008a;
+  background: #c4008a;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2px solid #0b4f6c;
+  background: linear-gradient(#8ff3ea, #19b8cf);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  border-color: #a80076;
+  background: linear-gradient(#ff9be0, #c4008a);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #7fc9cf;
+}
+
+.outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
+  padding: 0.75rem 1rem;
+  background: #ffffff;
+}
