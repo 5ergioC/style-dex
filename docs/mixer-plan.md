@@ -8,9 +8,9 @@ Pick a page wireframe, pick a style, see the page. All of it is developed on the
 |---|---|---|
 | **1. Wireframes** | 5 pages as data in `data/wireframes/`, checked by `schema/wireframe.schema.ts`: name, what the page is for, when to use it, blocks, texts in English and Spanish | Sergio's review of the texts |
 | **2. Renderer** | `web/mixer/MixedPage.tsx` turns blocks into HTML; one column on a phone. Besides the first roles: running text, quote, list, table, bar chart, side menu, large figure | Nothing known |
-| **3. Outfits** | One file per style in `web/mixer/outfits/`, with a guide (`README.md`) and the list of complete styles (`index.ts`): 15. The other 65 show colors, type and borders, with a notice | Sergio's review |
+| **3. Outfits** | One file per style in `web/mixer/outfits/`, with a guide (`README.md`) and the list of complete styles (`index.ts`): 18. The other 62 show colors, type and borders, with a notice | Sergio's review |
 | **Recommendations** | `data/pairings.json` names the 2 or 3 wireframes that suit each of the 80 styles, best first. The page marks them, puts them first, and warns on the others with the style's own `avoid_when` | Sergio's review |
-| **4. First screen** | `web/mixer/openings.ts` places the first screen of the 15 complete styles, drawn from their `composition`; a selector switches between the wireframe and the style. A dashboard keeps its own order | Sergio's review |
+| **4. First screen** | `web/mixer/openings.ts` places the first screen of the 18 complete styles, drawn from their `composition`; a selector switches between the wireframe and the style. A dashboard keeps its own order | Sergio's review |
 | **5. Page** | Styles chosen by picture, with search; full screen; phone width; address that keeps the choice; a link from each style page, which opens the style's best wireframe | Sergio's review |
 | **6. Way out** | Combined brief; the page copied as one HTML file, with the CSS written at build time from the source files (`web/mixer/stylesheet.ts`, served at `/mix/<slug>.css`); wireframes and recommendations in `styles.json`, announced in `llms.txt` | Nothing known. Two agents that saw only the brief built a landing page in Risograph and a shop in Y2K on 2026-12-29; what confused the first one was corrected before the second |
 | **7. Tests** | `e2e/mixer.spec.ts` and `e2e/a11y.spec.ts` find wireframes and styles by themselves. Complete styles by every wireframe: no overlaps or cut content, wide and phone, accessibility, forced colors, reduced motion. All 80 styles: readable text, gradients included. The copied HTML of 14 styles, opened alone, matches the preview element by element | The new roles and options as they arrive |
@@ -21,16 +21,16 @@ Each phase ends with something Sergio can open and judge.
 
 1. **Base** (done 2026-12-29). Wireframes as validated data, one file per outfit, the test for every combination. Nothing new to see, but the rest rests on it.
 2. **Pages** (done 2026-12-29). Article and dashboard, with the roles they need, in the three styles that exist.
-3. **Styles** (done 2026-12-29, Sergio's review pending). Nine more outfits, in groups of three, each group reviewed by Sergio. Three more on 2026-12-30: `ukiyo-e`, `claymorphism`, `punk-zine`.
+3. **Styles** (done 2026-12-29, Sergio's review pending). Nine more outfits, in groups of three, each group reviewed by Sergio. Six more on 2026-12-30: `ukiyo-e`, `claymorphism`, `punk-zine`, `memphis-design`, `art-nouveau`, `retro-windows-ui`.
 4. **First screen by style** (done 2026-12-29, Sergio's review pending). The complete styles have `composition` and a first screen of their own.
 5. **Page and way out** (done 2026-12-29, Sergio's review pending). Final interface, full screen, HTML copy. Two agents tested the brief.
 6. **Review.** Spanish and English texts, a real phone, all tests. Then a pull request to `dev`.
 
-The 15 complete styles: `bauhaus`, `neubrutalism`, `y2k`, `minimalism-swiss`, `editorial-layout`, `glassmorphism`, `art-deco`, `terminal-ui`, `pc-98`, `risograph`, `vaporwave`, `brutalism`, `ukiyo-e`, `claymorphism`, `punk-zine`.
+The 18 complete styles: `bauhaus`, `neubrutalism`, `y2k`, `minimalism-swiss`, `editorial-layout`, `glassmorphism`, `art-deco`, `terminal-ui`, `pc-98`, `risograph`, `vaporwave`, `brutalism`, `ukiyo-e`, `claymorphism`, `punk-zine`, `memphis-design`, `art-nouveau`, `retro-windows-ui`.
 
 ## Ready to publish
 
-- [x] 5 wireframes and 15 complete styles
+- [x] 5 wireframes and 18 complete styles
 - [x] The other styles work in basic form and say so
 - [ ] Every combination passes the tests
 - [ ] Texts reviewed by Sergio in both languages, including the `composition` texts

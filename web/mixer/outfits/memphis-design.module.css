@@ -1,0 +1,156 @@
+/* Memphis: flat clashing tiles with a black line, one band of black-and-white pattern under the title, a shape that hangs
+   from some corners. Patterns never go behind words. */
+.outfit[data-dress] {
+  --pink: #ff71ce;
+  --sky: #5cb6eb;
+  --cobalt: #214287;
+  --green: #03c147;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.625rem 1rem;
+  background: #000000;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 24px;
+  margin-top: 0.75rem;
+  border-block: 3px solid #000000;
+  background: url("../drawings/memphis-design-band.svg") 0 0 / 288px 24px;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  position: relative;
+}
+
+.outfit[data-dress] :is([data-block="panel"][data-kind="picture"], [data-block="chart"], [data-block="table"]) {
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: var(--sky);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: var(--green);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  padding-right: 3.25rem;
+}
+
+/* A quarter disc in the corner, clear of the words. */
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: solid #000000;
+  border-width: 3px 0 0 3px;
+  border-radius: 100% 0 0;
+  background: var(--pink);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::after {
+  border-radius: 0;
+  background: linear-gradient(45deg, #000 25%, transparent 25% 75%, #000 75%) 0 0 / 14px 14px, linear-gradient(45deg, #000 25%, #fff 25% 75%, #000 75%) 7px 7px / 14px 14px;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::after {
+  background: #fed001;
+}
+
+/* Objects made of stacked primitives (../drawings). */
+.outfit[data-dress] [data-mix="image"] {
+  border: 3px solid #000000;
+  background: url("../drawings/memphis-design-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("../drawings/memphis-design-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("../drawings/memphis-design-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background: url("../drawings/memphis-design-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display: none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 3px solid #000000;
+  border-radius: 0;
+  font-weight: 800;
+}
+
+.outfit[data-dress] [data-block="tags"] [data-quiet]:nth-child(even) {
+  background: var(--sky);
+}
+
+.outfit[data-dress] button:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 3px solid #000000;
+  background: var(--pink);
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #000000;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 3px solid transparent;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #000000;
+  background: #fed001;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 3px solid #000000;
+  border-bottom-width: 0;
+  background: var(--pink);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(3n + 2) i {
+  background: repeating-linear-gradient(135deg, #000 0 5px, #fff 5px 10px);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(3n) i {
+  background: var(--sky);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #d92e1c;
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 3px solid #000000;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 3px solid #000000;
+}

@@ -1,0 +1,134 @@
+/* Art Nouveau: cream paper inside a thin gold frame, arched pictures, a whiplash line under the title. The ornament stays
+   at the edges, never behind the words. */
+.outfit[data-dress] {
+  --gold: #b8862b;
+  --olive: #7a8b5a;
+  --rose: #c9a0a0;
+  box-shadow: inset 0 0 0 6px var(--bg), inset 0 0 0 7.5px var(--gold);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.75rem;
+  border-bottom: 1.5px solid var(--gold);
+}
+
+.outfit[data-dress] h3 {
+  font-size: clamp(2rem, 5.4cqi, 4rem);
+  line-height: 1.16;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 24px;
+  margin-top: 0.5rem;
+  background: url("../drawings/art-nouveau-rule.svg") left center / 240px 24px no-repeat;
+}
+
+.outfit[data-dress] [data-block="title"][data-align="center"]::after {
+  background-position: center;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border-width: 1.5px;
+  border-radius: 26px 26px 6px 6px;
+  outline: 1px solid var(--gold);
+  outline-offset: -7px;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #e3e4cb;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  background: #f0ddd6;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  background: #e3e4cb;
+}
+
+/* Original panels (../drawings) under an arch. */
+.outfit[data-dress] [data-mix="image"] {
+  border: 1.5px solid #4a3426;
+  border-radius: 50% 50% 4px 4px / 34% 34% 4px 4px;
+  background: url("../drawings/art-nouveau-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("../drawings/art-nouveau-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("../drawings/art-nouveau-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 50% 50% 6px 6px / 30% 30% 6px 6px;
+  outline: 1.5px solid var(--gold);
+  outline-offset: 4px;
+  background: url("../drawings/art-nouveau-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display: none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-width: 1.5px;
+  border-radius: 999px;
+  letter-spacing: 0.03em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outfit[data-dress] button {
+    transition: box-shadow 250ms ease;
+  }
+}
+
+.outfit[data-dress] button:hover {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold);
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: solid var(--gold);
+  border-width: 1.5px 0;
+  text-align: center;
+}
+
+.outfit[data-dress] blockquote {
+  margin-inline: auto;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-radius: 999px;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #dfe0c4;
+  color: var(--fg);
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 1.5px solid #4a3426;
+  border-radius: 999px 999px 0 0;
+  background: #a9b48a;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: #d3a24b;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: var(--rose);
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 1.5px solid #4a3426;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 1px solid var(--gold);
+}
