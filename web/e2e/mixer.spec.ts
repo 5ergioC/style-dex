@@ -1,8 +1,8 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { expectNoSidewaysScroll, OUTFITS, watch, WIREFRAMES } from "./helpers";
+import { expectNoSidewaysScroll, OUTFITS, SLUGS, watch, WIREFRAMES } from "./helpers";
 
 /** Blocks that overlap another, leave the page, or cut their own content, title words split between two lines, and pictures squeezed to nothing. Empty when the page holds together. */
-const broken = (page: Page) =>
+const broken = (page: Page | Locator) =>
   page.locator("[data-page]").evaluate((root) => {
     const name = (el: Element) => `${el.getAttribute("data-block")} ${[...root.children].indexOf(el)}`;
     const outer = root.getBoundingClientRect();
@@ -36,12 +36,14 @@ for (const style of OUTFITS) {
       const expectClean = watch(page);
       await page.goto(`/en/mix/?page=${wireframe}&style=${style}`);
       await expect(page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`)).toBeVisible();
-      await expect(page.locator("#mix-style optgroup").first().locator(`option[value="${style}"]`)).toHaveCount(1);
+      await expect(page.locator(`fieldset > div input[name="style"][value="${style}"]`), "among the complete styles").toHaveCount(1);
       for (const width of ["wide", "phone"]) {
         await page.locator("#mix-width").selectOption(width);
         await expectNoSidewaysScroll(page);
         expect(await broken(page), width).toEqual([]);
       }
+      await page.getByRole("button", { name: "Full screen" }).click();
+      expect(await broken(page.getByRole("dialog")), "full screen").toEqual([]);
       expectClean();
     });
   }
@@ -87,7 +89,8 @@ test("mixer: the first screen changes the page, the address and the brief, and c
   await page.locator("#mix-first").selectOption("page");
   expect(await imageIsAbove()).toBe(false);
   await expect(page).toHaveURL(/style=art-deco$/);
-  await page.locator("#mix-style").selectOption("de-stijl");
+  await page.getByRole("searchbox", { name: "Search a style" }).fill("stijl");
+  await page.getByRole("radio", { name: "De Stijl" }).check();
   await expect(page.getByText("This style has no first screen of its own here yet.")).toBeVisible();
 });
 
@@ -99,7 +102,7 @@ test("mixer: choosing changes the preview, the address and the brief", async ({ 
   });
   await page.goto("/en/mix/");
   await page.locator('input[name="page"][value="store"]').check();
-  await page.locator("#mix-style").selectOption("y2k");
+  await page.getByRole("radio", { name: "Y2K" }).check();
   await expect(page.locator('[data-dress="y2k"][data-page="store"]')).toBeVisible();
   await expect(page).toHaveURL(/\?page=store&style=y2k$/);
   await page.getByRole("button", { name: "Copy brief for my agent" }).click();
@@ -120,4 +123,95 @@ test("mixer: recommends pages for a style, and warns about the others", async ({
   await expect(page.getByText("This page may not look as good in Terminal UI.")).toBeVisible();
   await page.getByRole("button", { name: "Portfolio" }).click();
   await expect(page.locator('[data-dress="terminal-ui"][data-page="portfolio"]')).toBeVisible();
+});
+
+test("mixer: full screen opens on top, closes with Escape and gives the focus back", async ({ page }) => {
+  await page.goto("/en/mix/?page=store&style=y2k");
+  const button = page.getByRole("button", { name: "Full screen" });
+  for (const close of [() => page.keyboard.press("Escape"), () => page.getByRole("button", { name: "Close" }).click()]) {
+    await button.click();
+    const dialog = page.getByRole("dialog", { name: "Shop + Y2K" });
+    await expect(dialog.locator('[data-page="store"]')).toBeVisible();
+    expect((await dialog.boundingBox())!.width).toBe(await page.evaluate(() => window.innerWidth));
+    await close();
+    await expect(dialog).toHaveCount(0);
+    await expect(button).toBeFocused();
+  }
+});
+
+test("mixer: a style is found by name or alias, and an unknown one says so", async ({ page }) => {
+  await page.goto("/en/mix/");
+  const search = page.getByRole("searchbox", { name: "Search a style" });
+  await expect(page.getByRole("radio", { name: "De Stijl" })).toBeHidden();
+  await search.fill("STÍJL");
+  await expect(page.getByRole("radio", { name: "De Stijl" })).toBeVisible();
+  await search.fill("nothing is called this");
+  await expect(page.getByText("No style has that name.")).toBeVisible();
+  await expect(page.locator('input[name="style"]')).toHaveCount(0);
+  await search.fill("");
+  await expect(page.locator('input[name="style"]')).toHaveCount(SLUGS.length);
+});
+
+test("mixer: a style's page leads to its best wireframe", async ({ page }) => {
+  await page.goto("/en/styles/terminal-ui/");
+  await page.getByRole("link", { name: "See it on a page" }).click();
+  await expect(page.locator('[data-dress="terminal-ui"][data-page="dashboard"]')).toBeVisible();
+});
+
+/** The copied file must look like the preview: same size and place for every element, and the same paint. */
+const looks = (root: Locator) =>
+  root.evaluate((el) => {
+    const { left, top } = el.getBoundingClientRect();
+    const paint = ["color", "backgroundColor", "backgroundImage", "fontFamily", "fontSize", "fontWeight", "lineHeight", "letterSpacing", "textTransform", "textDecorationLine", "borderTopWidth", "borderTopColor", "borderRadius", "boxShadow", "padding", "clipPath", "opacity", "transform", "rotate"] as const;
+    return [...el.querySelectorAll("*")].map((node) => {
+      const box = node.getBoundingClientRect();
+      const styles = ["", "::before", "::after"].map((part) => paint.map((key) => getComputedStyle(node, part)[key]).join("|").replaceAll(/https?:\/\/[^/"]+/g, ""));
+      // Something not drawn has no place to compare.
+      const place = box.width || box.height ? [box.left - left, box.top - top, box.width, box.height].map((n) => Math.round(n)) : [];
+      return [node.getAttribute("data-block") ?? node.getAttribute("data-mix") ?? "", ...place, ...styles].join(" ");
+    });
+  });
+
+for (const style of [...OUTFITS, "de-stijl", "indie-web-revival"]) {
+  test(`mixer: the copied HTML of ${style} works alone and looks the same`, async ({ page, context }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text) } });
+    });
+    // Reduced motion, so a blinking cursor is not caught at two different moments.
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    for (const wireframe of ["landing", "article", "dashboard"]) {
+      await page.goto(`/en/mix/?page=${wireframe}&style=${style}&first=style`);
+      const preview = page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`);
+      await expect(preview).toBeVisible();
+      await page.getByRole("button", { name: "Copy HTML" }).click();
+      await expect(page.getByText("Copied").first()).toBeVisible();
+      const html = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+      expect(html).not.toMatch(/module__|_next|undefined/);
+      expect(html.match(/<h1/g)).toHaveLength(1);
+
+      const alone = await context.newPage();
+      // Only the look is compared: the test does not depend on the published site.
+      await alone.route("https://**", (route) => route.abort());
+      const width = await preview.evaluate((el) => el.getBoundingClientRect().width);
+      await alone.setViewportSize({ width: Math.round(width), height: 400 });
+      await alone.emulateMedia({ reducedMotion: "reduce" });
+      await alone.setContent(html);
+      // A window has whole pixels and the preview may not: sizes follow the width of the page.
+      await alone.addStyleTag({ content: `body { width: ${width}px; }` });
+      expect(await looks(alone.locator("[data-page]")), wireframe).toEqual(await looks(preview));
+      await alone.close();
+    }
+  });
+}
+
+test("mixer: styles.json carries the wireframes and the ones that suit each style", async ({ request }) => {
+  for (const path of ["/styles.json", "/es/styles.json"]) {
+    const { wireframes, styles } = await (await request.get(path)).json();
+    const slugs = wireframes.map((wireframe: { slug: string }) => wireframe.slug);
+    expect([...slugs].sort()).toEqual([...WIREFRAMES].sort());
+    for (const style of styles) {
+      expect(style.wireframes.length, style.slug).toBeGreaterThanOrEqual(2);
+      expect(slugs, style.slug).toEqual(expect.arrayContaining(style.wireframes));
+    }
+  }
 });

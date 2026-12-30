@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL, styleBrief } from "@/lib/brief";
+import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
 import { compareText, pageAlternates, pick } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { getPairings, getWireframes } from "@/lib/wireframes";
@@ -9,7 +9,7 @@ import { inLanguage } from "@/mixer/pages";
 
 type Params = { params: Promise<{ locale: string }> };
 
-/** Prototype: nothing links here and search engines are told to skip it. */
+/** Not in the menu yet, and search engines are told to skip it: see docs/mixer-plan.md. */
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const { ui } = copyFor(locale);
@@ -25,7 +25,7 @@ export default async function MixPage({ params }: Params) {
     .sort((a, b) => compare(a.name, b.name));
   const pairings = getPairings();
   const styles = getStyles()
-    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, brief: styleBrief(style, SITE_URL, locale), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [], hero: pick(style.composition?.hero, locale)?.value }))
+    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, search: [...Object.values(style.name), ...uniqueAliases(style)].join(" "), brief: styleBrief(style, SITE_URL, locale), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [], hero: pick(style.composition?.hero, locale)?.value }))
     .sort((a, b) => compare(a.name, b.name));
 
   return (

@@ -10,6 +10,7 @@ import { KIND_EVENT, RESULTS_EVENT, type KindDetail, type ResultsDetail } from "
 import { markMorphSource } from "@/lib/morph";
 import { StatusBadge } from "./StatusBadge";
 import { earlyChecked, earlyValue } from "@/lib/earlyInput";
+import { normalize } from "@/lib/normalize";
 import { useQuerySync } from "@/lib/useQuerySync";
 
 type Labels = {
@@ -36,8 +37,6 @@ type Props = {
   kindLabels: Record<string, string>;
   labels: Labels;
 };
-
-const normalize = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
 export function Gallery({ locale, styles, kindLabels, labels }: Props) {
   const [query, setQuery] = useState("");

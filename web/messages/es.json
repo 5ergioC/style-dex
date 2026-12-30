@@ -135,6 +135,7 @@
     "liveSampleNote": "Hecha por Stylonym a partir de la descripción de esta entrada. Es una interpretación, no una copia de ningún sitio.",
     "try": "Probar este estilo en todo el sitio",
     "compareWith": "Comparar con otros",
+    "mix": "Verlo en una página",
     "provenance": "Procedencia",
     "aliases": "También llamado",
     "machine": "Markdown para agentes",
@@ -280,7 +281,7 @@
     "note": "Las entradas marcadas como borrador aún no están revisadas. El inglés es la versión canónica; el texto en español es un borrador y los campos sin traducir aparecen en inglés.",
     "data": "Datos",
     "styles": "Estilos",
-    "json": "todos los estilos en JSON, en español con respaldo en inglés",
+    "json": "todos los estilos en JSON, en español con respaldo en inglés, con wireframes de página y los que le van a cada estilo",
     "draft": "borrador",
     "description": "Un catálogo de estilos de diseño web con nombres precisos, rasgos, prompts, tokens y ejemplos reales.",
     "otherLanguages": "Otros idiomas"

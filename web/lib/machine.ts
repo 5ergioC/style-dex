@@ -3,6 +3,8 @@ import type { Style } from "@schema/style.schema";
 import { briefPath, SITE_URL, styleBrief } from "./brief";
 import { DEFAULT_LOCALE, getMessages, LOCALES, localize, pick, type Locale } from "./i18n";
 import { getStyle, getStyles } from "./styles";
+import { getPairings, getWireframes } from "./wireframes";
+import { inLanguage } from "@/mixer/pages";
 
 /** Locales that get their own /<locale>/ machine-readable files; English keeps the root paths. */
 export const translatedLocales = () => LOCALES.filter((locale) => locale !== DEFAULT_LOCALE);
@@ -73,6 +75,7 @@ function localizedStyle(style: Style, locale: Locale) {
 /** styles.json. English keeps the full multilingual records; other languages get one-language records. */
 export function stylesJson(locale: Locale): string {
   const styles = getStyles();
+  const [wireframes, pairings] = [getWireframes(), getPairings()];
   const body = {
     name: "Stylonym",
     language: locale,
@@ -85,7 +88,11 @@ export function stylesJson(locale: Locale): string {
         page: `${SITE_URL}/${locale}/styles/${style.slug}/`,
         markdown: `${SITE_URL}${briefPath(style.slug, locale)}`,
       },
+      /** Wireframes that suit it, best first. */
+      wireframes: pairings[style.slug],
     })),
+    /** Whole pages that belong to no style, on a grid of 12 columns. */
+    wireframes: locale === DEFAULT_LOCALE ? wireframes : wireframes.map((wireframe) => inLanguage(wireframe, locale)),
   };
   return JSON.stringify(body, null, 2);
 }

@@ -10,7 +10,7 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 
 ## Rules
 
-- Start every selector with `.outfit[data-dress]`. That makes it win over `mixer.module.css` whatever the order the files load in.
+- Start every selector with `.outfit[data-dress]`. That makes it win over `page.module.css` whatever the order the files load in.
 - Never name a wireframe. Aim at what a block is, so the outfit also works on pages that do not exist yet.
 - Do not move blocks: the wireframe decides where things go. Spacing, padding and lines are yours.
 - The one exception is the first screen, which a style may arrange from its `composition`: see `../openings.ts`. Its loose drawings are `[data-block="shape"]` with `data-form`; centered blocks carry `data-align="center"`.

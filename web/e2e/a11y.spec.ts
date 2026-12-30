@@ -35,6 +35,8 @@ for (const style of OUTFITS) {
       expect(await violations(page)).toEqual([]);
       await page.locator("#mix-width").selectOption("phone");
       expect(await violations(page)).toEqual([]);
+      await page.getByRole("button", { name: "Full screen" }).click();
+      expect(await violations(page)).toEqual([]);
     });
   }
 

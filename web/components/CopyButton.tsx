@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 type Labels = { idle: string; done: string; failed: string };
 
-export function CopyButton({ text, labels, className = "btn" }: { text: string; labels: Labels; className?: string }) {
+type Props = { /** A function is called on the click, for text that is costly to build. */ text: string | (() => string); labels: Labels; className?: string; disabled?: boolean };
+
+export function CopyButton({ text, labels, className = "btn", disabled }: Props) {
   const [state, setState] = useState<"idle" | "done" | "failed">("idle");
   const timer = useRef<number | undefined>(undefined);
 
@@ -12,7 +14,7 @@ export function CopyButton({ text, labels, className = "btn" }: { text: string; 
 
   async function copy() {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(typeof text === "string" ? text : text());
       setState("done");
     } catch {
       setState("failed");
@@ -23,7 +25,7 @@ export function CopyButton({ text, labels, className = "btn" }: { text: string; 
 
   return (
     <>
-      <button type="button" className={className} onClick={copy}>
+      <button type="button" className={className} disabled={disabled} onClick={copy}>
         {state === "done" ? labels.done : labels.idle}
       </button>
       <span role="status" className="small">

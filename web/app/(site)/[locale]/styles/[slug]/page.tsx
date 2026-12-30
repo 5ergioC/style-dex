@@ -130,6 +130,9 @@ export default async function StylePage({ params }: Params) {
           <Link className="btn btn-ghost" href={`/${locale}/compare/?s=${style.slug}`}>
             {m.style.compareWith}
           </Link>
+          <Link className="btn btn-ghost" href={`/${locale}/mix/?style=${style.slug}`}>
+            {m.style.mix}
+          </Link>
           <Link className="small" href={`/${locale}/styles/${style.slug}/brief/`}>
             {m.style.machine}
           </Link>

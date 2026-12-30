@@ -5,7 +5,7 @@ import frame from "@/samples/template.module.css";
 import { siteClassFor } from "@/samples/registry";
 import { outfitFor } from "./outfits";
 import type { PageBlock, PageWireframe, PanelBlock } from "./pages";
-import css from "./mixer.module.css";
+import css from "./page.module.css";
 
 /** Placeholder picture. Each style draws its own with the two empty shapes; `n` varies it from one picture to the next. */
 const Picture = ({ n }: { n: number }) => (

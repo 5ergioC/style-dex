@@ -135,6 +135,7 @@
     "liveSampleNote": "Built by Stylonym from this entry's description. It is an interpretation, not a copy of any site.",
     "try": "Try this style on the whole site",
     "compareWith": "Compare with others",
+    "mix": "See it on a page",
     "provenance": "Provenance",
     "aliases": "Also called",
     "machine": "Markdown for agents",
@@ -280,7 +281,7 @@
     "note": "Entries marked draft are not reviewed yet. English is canonical; Spanish names and aliases are included when present.",
     "data": "Data",
     "styles": "Styles",
-    "json": "every style as JSON, validated against the Stylonym schema",
+    "json": "every style as JSON, validated against the Stylonym schema, with page wireframes and the ones that suit each style",
     "draft": "draft",
     "description": "A catalog of web design styles with specific names, traits, prompts, tokens and real examples.",
     "otherLanguages": "Other languages"
