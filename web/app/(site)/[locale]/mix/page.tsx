@@ -25,7 +25,7 @@ export default async function MixPage({ params }: Params) {
     .sort((a, b) => compare(a.name, b.name));
   const pairings = getPairings();
   const styles = getStyles()
-    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, brief: styleBrief(style, SITE_URL, locale), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [] }))
+    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, brief: styleBrief(style, SITE_URL, locale), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [], hero: pick(style.composition?.hero, locale)?.value }))
     .sort((a, b) => compare(a.name, b.name));
 
   return (

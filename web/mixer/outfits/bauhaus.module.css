@@ -163,3 +163,30 @@
     border-right: var(--ink);
   }
 }
+
+/* Basic shapes that fill whole cells. */
+.outfit[data-dress] [data-block="shape"] {
+  border: var(--ink);
+  margin: 0 -2px -2px 0;
+  background: #f2b705;
+}
+
+.outfit[data-dress] [data-form="block"] {
+  background: #111;
+}
+
+.outfit[data-dress] [data-form="triangle"] {
+  background: #1f4e9c;
+}
+
+.outfit[data-dress] [data-form="circle"] i {
+  background: #d7261e;
+}
+
+.outfit[data-dress] [data-form="block"] i {
+  background: #f4f0e6;
+}
+
+.outfit[data-dress] [data-form="triangle"] i {
+  background: #f2b705;
+}

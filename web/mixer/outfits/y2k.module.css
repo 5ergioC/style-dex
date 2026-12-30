@@ -127,3 +127,8 @@
     color: CanvasText;
   }
 }
+
+/* Bubbles around the title. */
+.outfit[data-dress] [data-block="shape"] i {
+  background: radial-gradient(circle at 32% 26%, #fff 0 9%, rgb(255 255 255 / 0.35) 22%, rgb(148 0 211 / 0.28) 75%, rgb(255 255 255 / 0.6) 100%);
+}

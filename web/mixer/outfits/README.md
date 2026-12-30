@@ -13,6 +13,7 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 - Start every selector with `.outfit[data-dress]`. That makes it win over `mixer.module.css` whatever the order the files load in.
 - Never name a wireframe. Aim at what a block is, so the outfit also works on pages that do not exist yet.
 - Do not move blocks: the wireframe decides where things go. Spacing, padding and lines are yours.
+- The one exception is the first screen, which a style may arrange from its `composition`: see `../openings.ts`. Its loose drawings are `[data-block="shape"]` with `data-form`; centered blocks carry `data-align="center"`.
 - Draw with CSS, with no third-party images or fonts. This site's own frames in `public/sample-img` may be reused.
 - Text keeps a contrast of at least 4.5:1, or 3:1 when large. Text painted with a background needs a plain color under `@media (forced-colors: active)`.
 - A phone is `@container (max-width: 40rem)`, because the preview can be narrow on a wide screen.

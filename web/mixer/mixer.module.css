@@ -233,6 +233,35 @@
   box-shadow: var(--btn2-shadow, none);
 }
 
+/* A first screen placed by the style. */
+.page :where([data-align="center"]) {
+  justify-content: center;
+  text-align: center;
+}
+
+.page :where([data-block="text"][data-align="center"]) {
+  justify-self: center;
+}
+
+.page :where([data-block="shape"]) {
+  display: grid;
+  place-items: center;
+}
+
+.page :where([data-block="shape"] i) {
+  width: min(100%, 11cqi);
+  aspect-ratio: 1;
+  background: var(--accent);
+}
+
+.page :where([data-form="circle"] i) {
+  border-radius: 50%;
+}
+
+.page :where([data-form="triangle"] i) {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
 .page :where([data-mix="figure"]) {
   font: var(--display-weight) clamp(2rem, 4cqi, 3rem) / 1 var(--font-display);
 }
@@ -394,6 +423,9 @@
   }
   .page :where([data-block="image"]) {
     min-height: 60cqi;
+  }
+  .page > [data-block="shape"] {
+    display: none;
   }
   .page :where([data-block="menu"] ul) {
     display: flex;

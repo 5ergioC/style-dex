@@ -116,3 +116,17 @@
 .outfit[data-dress] :is(th, td) {
   border-top: 3px solid #000;
 }
+
+/* Stickers. */
+.outfit[data-dress] [data-block="shape"] i {
+  border: 3px solid #000;
+  background: #ffc900;
+  box-shadow: 5px 5px 0 #000;
+  rotate: -8deg;
+}
+
+.outfit[data-dress] [data-form="block"] i {
+  width: min(80%, 8cqi);
+  background: #ff90e8;
+  rotate: 10deg;
+}

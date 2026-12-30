@@ -122,6 +122,18 @@ for (const style of SLUGS) {
   });
 }
 
+for (const style of OUTFITS) {
+  test(`mixer: the first screen of ${style} is readable and passes axe`, async ({ page }) => {
+    for (const wireframe of WIREFRAMES.filter((slug) => slug !== "dashboard")) {
+      await page.goto(`/en/mix/?page=${wireframe}&style=${style}&first=style`);
+      await expect(page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`)).toBeVisible();
+      await expect(page.locator("#mix-first")).toHaveValue("style");
+      expect(await fadedTexts(page), wireframe).toEqual([]);
+      expect(await violations(page), wireframe).toEqual([]);
+    }
+  });
+}
+
 test("keyboard: tab reaches the skip link first, and Enter moves to the content", async ({ page }) => {
   await page.goto("/en/about/");
   await page.keyboard.press("Tab");

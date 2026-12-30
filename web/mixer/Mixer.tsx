@@ -7,18 +7,20 @@ import { format, type Locale } from "@/lib/i18n";
 import { useQuerySync } from "@/lib/useQuerySync";
 import { copyFor } from "./copy";
 import { MixedPage } from "./MixedPage";
+import { arrange, canRearrange, hasOpening } from "./openings";
 import { COMPLETE_STYLES } from "./outfits";
 import { drawingOf, type PageWireframe } from "./pages";
 import css from "./mixer.module.css";
 
-export type MixStyle = { slug: string; name: string; brief: string; best: string[]; avoid: string[] };
+export type MixStyle = { slug: string; name: string; brief: string; best: string[]; avoid: string[]; hero?: string };
 
 /** The page as text for an agent, which cannot see the drawing. */
 function pageBrief(page: PageWireframe, locale: Locale): string {
   const { ui } = copyFor(locale);
   const lines = page.blocks.map((block) => {
     const { role, x, y, w, h } = block;
-    return `- ${role}${"holds" in block ? ` (${block.holds.join(", ")})` : ""}: ${x + 1}-${x + w} / ${y + 1}-${y + h}`;
+    const detail = "holds" in block ? block.holds.join(", ") : "form" in block ? block.form : "align" in block ? block.align : "";
+    return `- ${role}${detail ? ` (${detail})` : ""}: ${x + 1}-${x + w} / ${y + 1}-${y + h}`;
   });
   return `${format(ui.page, { name: page.name, rows: page.rows }, locale)}\n${page.summary}\n\n${lines.join("\n")}\n`;
 }
@@ -29,6 +31,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
   const [pageSlug, setPage] = useState("landing");
   const [styleSlug, setStyle] = useState("bauhaus");
   const [phone, setPhone] = useState(false);
+  const [byStyle, setByStyle] = useState(false);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -38,13 +41,17 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
     // A link that names only the style opens its best page.
     if (pages.some((p) => p.slug === wanted)) setPage(wanted!);
     else if (asked) setPage(asked.best[0]);
+    if (query.get("first") === "style") setByStyle(true);
   }, [pages, styles]);
-  useQuerySync(`page=${pageSlug}&style=${styleSlug}`);
+  useQuerySync(`page=${pageSlug}&style=${styleSlug}${byStyle ? "&first=style" : ""}`);
 
   const page = pages.find((p) => p.slug === pageSlug)!;
   const style = styles.find((s) => s.slug === styleSlug)!;
   const best = style.best.map((slug) => pages.find((p) => p.slug === slug)!);
   const suits = best.includes(page);
+  const whyNot = !hasOpening(styleSlug) ? ui.firstNoStyle : !canRearrange(page) ? ui.firstNoPage : null;
+  const arranged = byStyle && !whyNot;
+  const shown = arranged ? arrange(page, styleSlug) : page;
   const options = (list: MixStyle[]) =>
     list.map((s) => (
       <option key={s.slug} value={s.slug}>
@@ -61,7 +68,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
             <label key={p.slug}>
               <input type="radio" name="page" value={p.slug} checked={p.slug === pageSlug} onChange={() => setPage(p.slug)} />
               <span>{p.name}</span>
-              <Wireframe data={drawingOf(p)} />
+              <Wireframe data={drawingOf(p === page ? shown : p)} />
               {best.includes(p) ? <em className={css.badge}>{ui.best}</em> : null}
             </label>
           ))}
@@ -74,6 +81,18 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
             <optgroup label={ui.dressed}>{options(styles.filter((s) => COMPLETE_STYLES.includes(s.slug)))}</optgroup>
             <optgroup label={ui.basic}>{options(styles.filter((s) => !COMPLETE_STYLES.includes(s.slug)))}</optgroup>
           </select>
+          <label className="label" htmlFor="mix-first">
+            {ui.first}
+          </label>
+          <select id="mix-first" className="select" value={arranged ? "style" : "page"} disabled={Boolean(whyNot)} aria-describedby={whyNot ? "mix-first-note" : undefined} onChange={(e) => setByStyle(e.target.value === "style")}>
+            <option value="page">{ui.firstPage}</option>
+            <option value="style">{ui.firstStyle}</option>
+          </select>
+          {whyNot ? (
+            <p id="mix-first-note" className="small">
+              {whyNot}
+            </p>
+          ) : null}
           <label className="label" htmlFor="mix-width">
             {ui.width}
           </label>
@@ -81,7 +100,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
             <option value="wide">{ui.wide}</option>
             <option value="phone">{ui.phone}</option>
           </select>
-          <CopyButton text={`${pageBrief(page, locale)}\n${style.brief}`} labels={{ idle: ui.copy, done: ui.copied, failed: ui.failed }} />
+          <CopyButton text={`${pageBrief(shown, locale)}\n${style.brief}`} labels={{ idle: ui.copy, done: ui.copied, failed: ui.failed }} />
         </div>
       </div>
       <h2 className={css.heading}>
@@ -112,8 +131,13 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
         </div>
       )}
       {COMPLETE_STYLES.includes(styleSlug) ? null : <p className="small">{ui.basicNote}</p>}
+      {arranged ? (
+        <p className="small">
+          {style.hero} {ui.firstPhone}
+        </p>
+      ) : null}
       <div className={css.stage} data-phone={phone || undefined}>
-        <MixedPage page={page} style={styleSlug} brand={brand} label={ui.preview} />
+        <MixedPage page={shown} style={styleSlug} brand={brand} label={ui.preview} />
       </div>
     </>
   );

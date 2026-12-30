@@ -147,6 +147,8 @@ function Block({ block, brand, n }: { block: PageBlock; brand: string; n: number
           </tbody>
         </table>
       );
+    case "shape":
+      return <i />;
     case "panel":
       return block.holds.map((part) => <PanelPiece key={part} part={part} panel={block} n={n} />);
   }
@@ -161,6 +163,8 @@ const kindOf = (block: PageBlock) =>
  * has; what tokens cannot say (drawings, pressed buttons, chrome) comes from its outfit, for the styles that have one.
  */
 export function MixedPage({ page, style, brand, label }: { page: PageWireframe; style: string; brand: string; label: string }) {
+  // Shapes do not count, so a page keeps its colors and pictures when the style rearranges it.
+  const turn = (i: number) => page.blocks.slice(0, i).filter(({ role }) => role !== "shape").length;
   return (
     <div className={frame.frame} role="group" aria-label={label}>
       <div className={[css.page, siteClassFor(style), outfitFor(style)].filter(Boolean).join(" ")} data-dress={style} data-page={page.slug}>
@@ -169,11 +173,14 @@ export function MixedPage({ page, style, brand, label }: { page: PageWireframe; 
             key={i}
             data-block={block.role}
             data-kind={kindOf(block)}
+            data-form={block.role === "shape" ? block.form : undefined}
+            data-align={"align" in block ? block.align : undefined}
+            aria-hidden={block.role === "shape" || undefined}
             data-wide={block.w === WIREFRAME_COLUMNS || undefined}
-            data-n={i % 3}
+            data-n={turn(i) % 3}
             style={{ "--col": `${block.x + 1} / span ${block.w}`, "--row": `${block.y + 1} / span ${block.h}` } as CSSProperties}
           >
-            <Block block={block} brand={brand} n={i} />
+            <Block block={block} brand={brand} n={turn(i)} />
           </div>
         ))}
       </div>
