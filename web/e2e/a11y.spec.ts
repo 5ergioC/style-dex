@@ -77,7 +77,7 @@ async function fadedTexts(page: Page) {
     });
   });
   const hide = await page.addStyleTag({
-    content: `[data-page] * { color: transparent !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; text-decoration: none !important }
+    content: `[data-page] *, [data-page] *::first-letter { color: transparent !important; -webkit-text-stroke: 0 !important; text-shadow: none !important; text-decoration: none !important }
       [data-page] h3 { background: none !important; filter: none !important }`,
   });
   const photo = (await root.screenshot({ scale: "css" })).toString("base64");
