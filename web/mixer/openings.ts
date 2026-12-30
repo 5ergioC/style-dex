@@ -25,6 +25,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     image: { text: [0, 0, 3, 2], actions: [0, 2, 3, 1], title: [4, 0, 8, 3], image: [4, 3, 6, 4] },
     plain: { text: [0, 0, 3, 3], title: [4, 0, 8, 3], tags: [4, 3, 8, 1] },
   },
+  claymorphism: {
+    image: { image: [7, 0, 5, 6], title: [0, 1, 7, 2], text: [0, 3, 6, 1], actions: [0, 4, 6, 1] },
+    plain: { title: [0, 0, 8, 2], shapes: [["circle", 8, 0, 2, 2], ["block", 10, 1, 2, 2]], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   "editorial-layout": {
     image: { title: [0, 0, 12, 2], image: [5, 2, 7, 5], text: [0, 4, 4, 2], actions: [0, 6, 5, 1] },
     plain: { title: [0, 0, 12, 2], text: [7, 2, 5, 1], tags: [0, 3, 12, 1] },
@@ -45,6 +49,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     image: { center: true, title: [0, 0, 12, 2], image: [0, 2, 4, 4], text: [4, 2, 8, 3], actions: [4, 5, 8, 1] },
     plain: { center: true, title: [0, 0, 12, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
+  "punk-zine": {
+    image: { center: true, title: [0, 0, 12, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [1, 4, 10, 5] },
+    plain: { center: true, title: [0, 0, 12, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   risograph: {
     image: { image: [0, 0, 12, 6], title: [0, 6, 7, 2], text: [8, 6, 4, 1], actions: [8, 7, 4, 1] },
     plain: { title: [0, 0, 12, 2], text: [0, 2, 6, 1], tags: [0, 3, 12, 1] },
@@ -52,6 +60,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   "terminal-ui": {
     image: { title: [0, 0, 9, 1], text: [0, 1, 8, 1], actions: [0, 2, 8, 1], image: [0, 4, 12, 4] },
     plain: { title: [0, 0, 9, 1], text: [0, 1, 8, 1], tags: [0, 2, 12, 1] },
+  },
+  "ukiyo-e": {
+    image: { image: [0, 0, 6, 6], title: [7, 0, 5, 3], text: [7, 3, 5, 1], actions: [7, 4, 5, 1] },
+    plain: { title: [0, 0, 8, 2], text: [0, 2, 6, 1], tags: [0, 3, 12, 1] },
   },
   vaporwave: {
     image: { center: true, title: [0, 0, 12, 2], image: [2, 2, 8, 5], text: [2, 7, 8, 1], actions: [2, 8, 8, 1] },

@@ -4,7 +4,7 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 
 ## Before writing
 
-1. Open `/en/mix/?style=<slug>` with the three wireframes. The colors, type, borders and shadows are already there: they come from the tokens of `samples/<slug>/sample.module.css`. Write only what is missing.
+1. Open `/en/mix/?style=<slug>` with every wireframe. The colors, type, borders and shadows are already there: they come from the tokens of `samples/<slug>/sample.module.css`. Write only what is missing.
 2. See which wireframes `data/pairings.json` recommends for the style, and make those the best. The others only have to hold together. If looking at the result changes your mind, change the file: it is an opinion.
 3. Read the style's `traits` and `checklist` in `data/styles/<slug>.json`. The outfit has to show the ones that make it recognizable.
 

@@ -46,7 +46,12 @@
 
 .page :where([data-block="nav"] > span) {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.page :where([data-block="nav"] > span > *) {
+  white-space: nowrap;
 }
 
 .page :where([data-block="title"]) {

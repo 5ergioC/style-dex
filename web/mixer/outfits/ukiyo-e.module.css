@@ -1,0 +1,123 @@
+/* Ukiyo-e: warm paper with a trace of wood grain, a dark key line with a thin second one, framed prints, and one red seal. */
+.outfit[data-dress] {
+  --indigo: #1f3a5f;
+  --seal: #c8402e;
+  background:
+    repeating-linear-gradient(91deg, rgb(107 74 53 / 0.05) 0 1px, transparent 1px 7px, rgb(107 74 53 / 0.035) 7px 9px, transparent 9px 17px),
+    var(--bg);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 0.75rem;
+  border-bottom: 5px double #1b1b1b;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  color: var(--indigo);
+  font-size: clamp(2rem, 5.4cqi, 4rem);
+  line-height: 1.12;
+}
+
+/* The seal closes the title, like a signature. */
+.outfit[data-dress] h3::after {
+  content: "";
+  display: inline-block;
+  width: 0.46em;
+  height: 0.46em;
+  margin-left: 0.3em;
+  border-radius: 2px;
+  background: linear-gradient(#f6eedd, #f6eedd) 50% 32% / 58% 9% no-repeat, linear-gradient(#f6eedd, #f6eedd) 50% 68% / 58% 9% no-repeat, var(--seal);
+  rotate: -3deg;
+}
+
+.outfit[data-dress] :is([data-mix="panel-title"], [data-block="prose"] h4, thead th, [data-mix="figure"]) {
+  color: var(--indigo);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border-width: 2px;
+  outline: 1px solid #1b1b1b;
+  outline-offset: 3px;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  background: #c9d3cf;
+}
+
+/* Original prints (../drawings), each in its frame. */
+.outfit[data-dress] [data-mix="image"] {
+  border: 2px solid #1b1b1b;
+  background: url("../drawings/ukiyo-e-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("../drawings/ukiyo-e-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("../drawings/ukiyo-e-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  outline: 1px solid #1b1b1b;
+  outline-offset: 3px;
+  background: url("../drawings/ukiyo-e-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display: none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-width: 1.5px;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outfit[data-dress] button:hover {
+    box-shadow: 3px 3px 0 #1b1b1b;
+    transform: translate(-1px, -1px);
+  }
+}
+
+/* An upright label, ochre and red, beside the words. */
+.outfit[data-dress] [data-block="quote"] {
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  border-left: 14px solid #d9a441;
+  box-shadow: -2px 0 0 #1b1b1b, inset 2px 0 0 #1b1b1b;
+  color: var(--indigo);
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 5px solid transparent;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: var(--seal);
+  background: #f6eedd;
+  color: var(--indigo);
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2px solid #1b1b1b;
+  border-bottom-width: 0;
+  background: #3e6e9c;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: var(--indigo);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: var(--seal);
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 2px solid #1b1b1b;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 1px solid #1b1b1b;
+}

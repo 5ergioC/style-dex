@@ -1,0 +1,200 @@
+/* Punk zine: photocopied paper, black and one red, cut-out titles, typed strips, tape. What people read and fill in stays
+   straight, on clean paper. */
+.outfit[data-dress] {
+  --red: #a3231d;
+  --cut: polygon(0 5%, 22% 1%, 48% 4%, 75% 0, 100% 3%, 99.2% 48%, 100% 96%, 70% 100%, 41% 96%, 18% 100%, 0.5% 97%, 1% 52%);
+  background: url("../drawings/punk-zine-paper.svg") 0 0 / 1200px auto var(--bg);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.5rem 0.75rem;
+  background: #111111;
+  clip-path: var(--cut);
+  color: #fbf9f2;
+  font-weight: 700;
+}
+
+.outfit[data-dress] h3 {
+  justify-self: start;
+  position: relative;
+  isolation: isolate;
+  padding: 0.28em 0.42em 0.3em;
+  color: #fbf9f2;
+  font-family: Impact, Haettenschweiler, "Arial Narrow", sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* The black scrap under the title. */
+.outfit[data-dress] h3::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #111111;
+  clip-path: polygon(0 5%, 31% 1%, 64% 4%, 100% 0, 99% 55%, 100% 95%, 58% 99%, 27% 96%, 1% 100%, 0.8% 50%);
+}
+
+.outfit[data-dress] h3[data-align="center"],
+.outfit[data-dress] [data-align="center"] h3 {
+  justify-self: center;
+}
+
+.outfit[data-dress] :is([data-mix="panel-title"], [data-block="prose"] h4) {
+  font-family: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+
+.outfit[data-dress] [data-block="prose"] h4 {
+  padding-bottom: 0.25rem;
+  border-bottom: 5px solid #111111;
+}
+
+/* A typed strip. */
+.outfit[data-dress] [data-block="text"] {
+  padding: 0.375rem 0.75rem;
+  background: #fbf9f2;
+  clip-path: var(--cut);
+  color: #111111;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="prose"] {
+  padding: 1rem 1.25rem;
+  background: #fbf9f2;
+}
+
+/* Boxed with a pen, corners not quite meeting. */
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  position: relative;
+  border: 2px solid #111111;
+  border-radius: 2px 9px 3px 7px / 8px 2px 6px 3px;
+  outline: 1px solid #111111;
+  outline-offset: 2px;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  background: #111111;
+  color: #fbf9f2;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] * {
+  color: inherit;
+}
+
+/* A bit of tape on the pasted pictures. */
+.outfit[data-dress] [data-block="panel"][data-kind="picture"]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0.375rem;
+  left: calc(50% - 2rem);
+  width: 4rem;
+  height: 1.25rem;
+  background: rgb(216 208 186 / 0.92);
+  clip-path: polygon(0 0, 4% 25%, 0 50%, 4% 75%, 0 100%, 100% 100%, 96% 75%, 100% 50%, 96% 25%, 100% 0);
+  rotate: -4deg;
+}
+
+/* Original cut-outs (../drawings), worn like a photocopy. */
+.outfit[data-dress] [data-mix="image"] {
+  background: url("../drawings/punk-zine-0.svg") center / auto 100%;
+  clip-path: polygon(0 2%, 30% 0, 66% 2%, 100% 0, 99% 50%, 100% 98%, 62% 100%, 28% 98%, 0.5% 100%, 1% 48%);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("../drawings/punk-zine-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("../drawings/punk-zine-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background: url("../drawings/punk-zine-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display: none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-width: 0;
+  clip-path: polygon(1% 6%, 40% 0, 99% 5%, 98% 48%, 100% 93%, 58% 100%, 0 95%, 1.4% 50%);
+  font-weight: 700;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  border: 2px solid #111111;
+  border-radius: 2px 9px 3px 7px / 8px 2px 6px 3px;
+  clip-path: none;
+}
+
+.outfit[data-dress] button:hover {
+  background: #111111;
+  color: #fbf9f2;
+}
+
+/* The cut would hide the focus ring. */
+.outfit[data-dress] button:focus-visible {
+  clip-path: none;
+}
+
+.outfit[data-dress] input {
+  border: 2px solid #111111;
+  border-bottom-width: 4px;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  background: var(--red);
+  clip-path: var(--cut);
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: inherit;
+}
+
+.outfit[data-dress] blockquote {
+  font-family: Rockwell, "Rockwell Nova", "Roboto Slab", Georgia, serif;
+  font-weight: 700;
+}
+
+.outfit[data-dress] :is([data-block="menu"], [data-block="list"]) {
+  align-self: start;
+  padding: 0.75rem;
+  background: #fbf9f2;
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: var(--red);
+  clip-path: var(--cut);
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: #111111;
+  clip-path: polygon(3% 1%, 52% 0, 98% 2%, 100% 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: radial-gradient(circle, #111111 0 1.6px, transparent 2.1px) 0 0 / 6px 6px, #fbf9f2;
+  box-shadow: inset 0 0 0 2px #111111;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: var(--red);
+  box-shadow: none;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 2px solid #111111;
+}
