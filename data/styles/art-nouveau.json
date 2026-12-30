@@ -56,6 +56,93 @@
       "Simetría dentro de los marcos, flujo orgánico fuera de ellos"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A calm serif title, centred and with air around it, and under it a row of tall panels or one arched picture. The ornament belongs to the pictures and their frames, and the words stay plain.",
+      "es": "Un título con serifa, tranquilo, centrado y con aire alrededor, y debajo una fila de paneles altos o una sola imagen en arco. El ornamento es de las imágenes y sus marcos, y las palabras se quedan sencillas."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The arched picture or the tall panels",
+        "The short text and the button"
+      ],
+      "es": [
+        "El título",
+        "La imagen en arco o los paneles altos",
+        "El texto corto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "Symmetrical, with thin frames and rounded tops. One surface of cream paper, few colours, and ornament only at the edges of each block.",
+      "es": "Simétrica, con marcos finos y partes altas redondeadas. Una sola superficie de papel crema, pocos colores y ornamento solo en los bordes de cada bloque."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 2,
+          "y": 1,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 3,
+          "y": 2,
+          "w": 6,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 3,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "h": 4,
+          "step": 2
+        },
+        {
+          "role": "image",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "h": 4
+        },
+        {
+          "role": "image",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "h": 4
+        }
+      ]
+    },
+    "based_on": [
+      "https://buy.mucha.cz/",
+      "https://trends.daisyui.com/art-nouveau/admin/demo/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1890s to 1910s, Europe",
     "place": "Europe (Brussels, Paris, Vienna, Munich, Barcelona, Glasgow)",

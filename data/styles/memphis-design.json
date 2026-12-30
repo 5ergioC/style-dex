@@ -57,6 +57,91 @@
       "Objetos y bloques que parecen apilados o en collage en lugar de alineados"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The name runs across the whole width in heavy capitals, with a band of black-and-white pattern right under it. Below, a flat block of bright colour holds a short text and a button, beside a picture of an odd, stacked object on plain white.",
+      "es": "El nombre cruza todo el ancho en mayúsculas gruesas, con una franja de patrón en blanco y negro justo debajo. Más abajo, un bloque liso de color vivo lleva un texto corto y un botón, junto a la imagen de un objeto raro y apilado sobre blanco liso."
+    },
+    "hierarchy": {
+      "en": [
+        "The name, as wide as the page",
+        "The patterned band and the block of colour",
+        "The object beside it"
+      ],
+      "es": [
+        "El nombre, tan ancho como la página",
+        "La franja con patrón y el bloque de color",
+        "El objeto, a su lado"
+      ]
+    },
+    "structure": {
+      "en": "Large flat tiles, side by side, that change colour and swap sides from one row to the next. Patterns stay in thin bands and in the pictures, so words always sit on a plain field.",
+      "es": "Losas grandes y lisas, una junto a otra, que cambian de color y de lado en cada fila. Los patrones se quedan en franjas finas y en las imágenes, así las palabras van siempre sobre un campo liso."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "shape",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 1,
+          "form": "block",
+          "step": 2
+        },
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 4
+        },
+        {
+          "role": "text",
+          "x": 1,
+          "y": 4,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "action",
+          "x": 1,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 4,
+          "w": 6,
+          "h": 4,
+          "step": 3
+        }
+      ]
+    },
+    "based_on": [
+      "https://memphis.it/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1980s",
     "place": "Milan, Italy",

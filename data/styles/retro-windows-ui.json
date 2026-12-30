@@ -54,6 +54,92 @@
       "Metáforas de escritorio: barra de tareas, iconos, cuadros de diálogo"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A plain title and one line of text at the top left, then a real window with its title bar, a short message and two buttons. A list of sections, like a file tree, can stand on the left.",
+      "es": "Un título sencillo y una línea de texto arriba a la izquierda, y luego una ventana de verdad con su barra de título, un mensaje corto y dos botones. A la izquierda puede ir una lista de secciones, como un árbol de archivos."
+    },
+    "hierarchy": {
+      "en": [
+        "The title, much larger than the system type",
+        "The window, marked by its navy bar",
+        "The list of sections at the side"
+      ],
+      "es": [
+        "El título, mucho mayor que la letra del sistema",
+        "La ventana, marcada por su barra azul marino",
+        "La lista de secciones, a un lado"
+      ]
+    },
+    "structure": {
+      "en": "Everything that can be used lives in a window or a sunken box, and the bevel says which is raised and which is pressed. Windows line up on the desktop, with their main button at the bottom right.",
+      "es": "Todo lo que se puede usar vive en una ventana o en una caja hundida, y el bisel dice qué está levantado y qué está pulsado. Las ventanas se alinean sobre el escritorio, con su botón principal abajo a la derecha."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 0,
+          "w": 3,
+          "h": 8,
+          "step": 3
+        },
+        {
+          "role": "title",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 1,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "h": 1
+        },
+        {
+          "role": "panel",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "h": 4,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 4,
+          "y": 4,
+          "w": 4,
+          "h": 1
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "role": "action",
+          "x": 7,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        }
+      ]
+    },
+    "based_on": [
+      "https://jdan.github.io/98.css/",
+      "https://botoxparty.github.io/XP.css/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "1990s Windows 9x desktop; web recreations in the 2020s",
     "place": "Microsoft",
