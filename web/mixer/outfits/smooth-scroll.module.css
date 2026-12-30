@@ -1,0 +1,99 @@
+/* Smooth scroll: a dark, calm page with long lines that slow down and one warm mark. The scroll itself stays the browser's own, as the checklist asks. */
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #35342f;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.05em;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin-top: 1rem;
+  background: radial-gradient(circle at 96% 50%, #ff6a3d 0 3.5px, transparent 4px), linear-gradient(90deg, transparent, #efece6 96%, transparent 0) 0 50% / 100% 1px no-repeat;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  border-top: 1px solid #6d6a63;
+  background: linear-gradient(#1f1f1e, #121212);
+  padding-top: 1.25rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  padding-bottom: 2.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-top-color: #ff6a3d;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/smooth-scroll-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/smooth-scroll-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/smooth-scroll-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/smooth-scroll-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #ff6a3d;
+  border-color: #ff6a3d;
+  color: #121212;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #efece6;
+  color: #121212;
+}
+
+.outfit[data-dress] input {
+  border: 0;
+  border-bottom: 1px solid #a8a49c;
+  border-radius: 0;
+  background: transparent;
+  color: #efece6;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 2rem 0;
+  border: 0;
+  border-block: 1px solid #6d6a63;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 1px solid #35342f;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-left: 3px solid #ff6a3d;
+  background: #1b1b1a;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(#8a867c, #2a2927);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#ff6a3d, #5a2412);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #35342f;
+}

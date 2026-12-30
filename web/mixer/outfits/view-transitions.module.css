@@ -1,0 +1,95 @@
+/* View transitions: a quiet shop where the picture is the same object in two places, with thin frames that mark the way between them. The mixer shows it still. */
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dedad3;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #dedad3;
+  background: #f9f8f5;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0 0 1rem;
+  border: 0;
+  background: transparent;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  border: 1px solid #a8a194;
+  box-shadow: 5px 5px 0 -1px #f2f0ec, 5px 5px 0 0 #c4bdb0, 10px 10px 0 -1px #f2f0ec, 10px 10px 0 0 #dedad3;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/view-transitions-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/view-transitions-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/view-transitions-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/view-transitions-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #a4492c;
+  border-color: #a4492c;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ffffff;
+  border-color: #22201c;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #857d6e;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem 0;
+  border: 0;
+  border-block: 1px solid #a8a194;
+}
+
+.outfit[data-dress] blockquote {
+  font-weight: 400;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-bottom: 1px solid #dedad3;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #22201c;
+  background: #f9f8f5;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 1px solid #a8a194;
+  border-bottom: 0;
+  background: linear-gradient(#e7e2d9 0 0) 0 0.5rem / 100% 100% no-repeat, #f9f8f5;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#a4492c 0 0) 0 0.5rem / 100% 100% no-repeat, #f0ddd2;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #dedad3;
+}

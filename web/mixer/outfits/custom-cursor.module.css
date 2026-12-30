@@ -1,0 +1,129 @@
+/* Custom cursor: a dot as the pointer, a ring over what can be pressed, and pictures cut by a disc that turns them negative. The dot does not trail here. */
+@media (hover: hover) and (pointer: fine) {
+  .outfit[data-dress] {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='12' fill='%23151515' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 14 14, auto;
+  }
+
+  .outfit[data-dress] button {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='21' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Ccircle cx='24' cy='24' r='21' fill='none' stroke='%23151515' stroke-width='2'/%3E%3Ccircle cx='24' cy='24' r='3' fill='%23151515' stroke='%23fff'/%3E%3C/svg%3E") 24 24, pointer;
+  }
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #151515;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.045em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  border-top: 1px solid #151515;
+  background: transparent;
+  padding-inline: 0;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  padding-inline: 1.25rem;
+  border: 1px solid #151515;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  position: relative;
+  overflow: hidden;
+  padding-inline: 1.25rem;
+  border: 0;
+  background: radial-gradient(circle at 100% 0, #151515 0 3.5rem, transparent 3.55rem), #f6f5f2;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-bottom: 1.5rem;
+  border-radius: 50%;
+  background: #151515;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/custom-cursor-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/custom-cursor-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/custom-cursor-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/custom-cursor-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffffff;
+  color: #151515;
+  box-shadow: 0 0 0 5px #ecebe7, 0 0 0 6px #151515;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #151515;
+  color: #ffffff;
+}
+
+.outfit[data-dress] input {
+  border: 0;
+  border-bottom: 1px solid #151515;
+  border-radius: 0;
+  background: transparent;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #151515;
+  padding-inline: 3rem;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="quote"] {
+    border-radius: 2rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #151515;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 999px 999px 0 0;
+  background: #b9b6ad;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #151515;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #c9c7c0;
+}

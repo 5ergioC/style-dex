@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
+import { hasOpening } from "../mixer/openings";
 import { OUTFITS, SLUGS, WIREFRAMES } from "./helpers";
 
 /** What a screen reader depends on: names, roles, labels, headings, landmarks, language and contrast (WCAG 2.2 A and AA). */
@@ -124,7 +125,7 @@ for (const style of SLUGS) {
   });
 }
 
-for (const style of OUTFITS) {
+for (const style of OUTFITS.filter(hasOpening)) {
   test(`mixer: the first screen of ${style} is readable and passes axe`, async ({ page }) => {
     for (const wireframe of WIREFRAMES.filter((slug) => slug !== "dashboard")) {
       await page.goto(`/en/mix/?page=${wireframe}&style=${style}&first=style`);

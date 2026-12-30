@@ -13,6 +13,7 @@ import classicMacUi from "./classic-mac-ui.module.css";
 import claymorphism from "./claymorphism.module.css";
 import collage from "./collage.module.css";
 import constructivism from "./constructivism.module.css";
+import customCursor from "./custom-cursor.module.css";
 import cybercore from "./cybercore.module.css";
 import cyberpunkUi from "./cyberpunk-ui.module.css";
 import deStijl from "./de-stijl.module.css";
@@ -33,6 +34,7 @@ import kineticTypography from "./kinetic-typography.module.css";
 import lainWeb from "./lain-web.module.css";
 import liquidGlass from "./liquid-glass.module.css";
 import liquidMetal from "./liquid-metal.module.css";
+import magneticButton from "./magnetic-button.module.css";
 import masonryLayout from "./masonry-layout.module.css";
 import materialDesign from "./material-design.module.css";
 import materialYou from "./material-you.module.css";
@@ -58,18 +60,22 @@ import quietLuxury from "./quiet-luxury.module.css";
 import retroWindowsUi from "./retro-windows-ui.module.css";
 import risograph from "./risograph.module.css";
 import sceneMyspace from "./scene-myspace.module.css";
+import scrollDrivenAnimation from "./scroll-driven-animation.module.css";
 import scrollytelling from "./scrollytelling.module.css";
 import seapunk from "./seapunk.module.css";
 import shaderMeshGradient from "./shader-mesh-gradient.module.css";
 import siliconDreams from "./silicon-dreams.module.css";
 import skeuomorphism from "./skeuomorphism.module.css";
+import smoothScroll from "./smooth-scroll.module.css";
 import splitScreenLayout from "./split-screen-layout.module.css";
 import synthwaveOutrun from "./synthwave-outrun.module.css";
 import terminalUi from "./terminal-ui.module.css";
 import ukiyoE from "./ukiyo-e.module.css";
 import vaporwave from "./vaporwave.module.css";
+import viewTransitions from "./view-transitions.module.css";
 import web10Geocities from "./web-1-0-geocities.module.css";
 import webgl3dScene from "./webgl-3d-scene.module.css";
+import webglImageDistortion from "./webgl-image-distortion.module.css";
 import weirdcore from "./weirdcore.module.css";
 import y2k from "./y2k.module.css";
 
@@ -90,6 +96,7 @@ const OUTFITS: Record<string, string> = {
   claymorphism: claymorphism.outfit,
   collage: collage.outfit,
   constructivism: constructivism.outfit,
+  "custom-cursor": customCursor.outfit,
   cybercore: cybercore.outfit,
   "cyberpunk-ui": cyberpunkUi.outfit,
   "de-stijl": deStijl.outfit,
@@ -110,6 +117,7 @@ const OUTFITS: Record<string, string> = {
   "lain-web": lainWeb.outfit,
   "liquid-glass": liquidGlass.outfit,
   "liquid-metal": liquidMetal.outfit,
+  "magnetic-button": magneticButton.outfit,
   "masonry-layout": masonryLayout.outfit,
   "material-design": materialDesign.outfit,
   "material-you": materialYou.outfit,
@@ -135,18 +143,22 @@ const OUTFITS: Record<string, string> = {
   "retro-windows-ui": retroWindowsUi.outfit,
   risograph: risograph.outfit,
   "scene-myspace": sceneMyspace.outfit,
+  "scroll-driven-animation": scrollDrivenAnimation.outfit,
   scrollytelling: scrollytelling.outfit,
   seapunk: seapunk.outfit,
   "shader-mesh-gradient": shaderMeshGradient.outfit,
   "silicon-dreams": siliconDreams.outfit,
   skeuomorphism: skeuomorphism.outfit,
+  "smooth-scroll": smoothScroll.outfit,
   "split-screen-layout": splitScreenLayout.outfit,
   "synthwave-outrun": synthwaveOutrun.outfit,
   "terminal-ui": terminalUi.outfit,
   "ukiyo-e": ukiyoE.outfit,
   vaporwave: vaporwave.outfit,
+  "view-transitions": viewTransitions.outfit,
   "web-1-0-geocities": web10Geocities.outfit,
   "webgl-3d-scene": webgl3dScene.outfit,
+  "webgl-image-distortion": webglImageDistortion.outfit,
   weirdcore: weirdcore.outfit,
   y2k: y2k.outfit,
 };

@@ -1,0 +1,94 @@
+/* Image distortion: calm lilac page, plain type, and pictures that ripple as if under water. They are still drawings here; the live effect needs WebGL. */
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #1d1d1f;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.05em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  background: #ebe8f0;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0 0 1rem;
+  background: transparent;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  height: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: radial-gradient(circle at 50% 130%, transparent 0.5rem, #b0568c 0.55rem 0.7rem, transparent 0.75rem) 0 0 / 1.5rem 100% repeat-x;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/webgl-image-distortion-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/webgl-image-distortion-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/webgl-image-distortion-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/webgl-image-distortion-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #7d2f61;
+  border-color: #7d2f61;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #6d667b;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.75rem;
+  border: 0;
+  background: linear-gradient(100deg, #2b2350, #7d2f61);
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-left: 0;
+  border-bottom: 1px solid #a49db2;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #1d1d1f;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(#f79a6b, #b0568c 60%, #2b2350);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:not(:last-child) i {
+  opacity: 0.55;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #a49db2;
+}

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { expectNoSidewaysScroll, OUTFITS, SLUGS, watch, WIREFRAMES } from "./helpers";
+import { hasOpening } from "../mixer/openings";
 import { dataUri } from "../mixer/data-uri";
 
 /** Blocks that overlap another, leave the page, or cut their own content, title words split between two lines, and pictures squeezed to nothing. Empty when the page holds together. */
@@ -56,7 +57,7 @@ for (const style of OUTFITS) {
       await page.goto(`/en/mix/?page=${wireframe}&style=${style}&first=style`);
       await expect(page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`)).toBeVisible();
       const first = page.locator("#mix-first");
-      if (wireframe === "dashboard") {
+      if (wireframe === "dashboard" || !hasOpening(style)) {
         await expect(first).toBeDisabled();
         continue;
       }
