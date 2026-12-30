@@ -47,6 +47,77 @@
       "Cada mitad tiene una sola función clara"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The screen is cut in two tall panels. One is flat, with a short title, a few lines and one link; the other is a large picture that touches three edges.",
+      "es": "La pantalla se corta en dos paneles altos. Uno es liso, con un título corto, unas pocas líneas y un enlace; el otro es una imagen grande que toca tres bordes."
+    },
+    "hierarchy": {
+      "en": [
+        "The picture half",
+        "The title",
+        "The single action"
+      ],
+      "es": [
+        "La mitad con imagen",
+        "El título",
+        "La única acción"
+      ]
+    },
+    "structure": {
+      "en": "The text half can stay in place while the picture half changes with the scroll. Later sections swap sides or keep the same cut.",
+      "es": "La mitad del texto puede quedarse quieta mientras la mitad de la imagen cambia al bajar. Las secciones siguientes cambian de lado o mantienen el mismo corte."
+    },
+    "wireframe": {
+      "rows": 9,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 8,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 5,
+          "w": 5,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 7,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://stoutcollective.com/",
+      "https://jeanda.agency/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Web landing-page pattern; described by 2017",
     "notes": {

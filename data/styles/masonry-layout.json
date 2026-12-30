@@ -50,6 +50,77 @@
       "El número de columnas cambia con el ancho de pantalla"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A title block sits at the top of the first columns, and pictures of different heights pack in around it. No horizontal line crosses the screen; only the gaps are regular.",
+      "es": "Un bloque de título ocupa el comienzo de las primeras columnas, y a su alrededor encajan imágenes de alturas distintas. Ninguna línea horizontal cruza la pantalla; solo las separaciones son regulares."
+    },
+    "hierarchy": {
+      "en": [
+        "The wall of pictures",
+        "The title block",
+        "The small actions"
+      ],
+      "es": [
+        "La pared de imágenes",
+        "El bloque del título",
+        "Las acciones pequeñas"
+      ]
+    },
+    "structure": {
+      "en": "Fixed column widths, free heights. Pictures come first with almost no text, and more of them load below while the columns stay the same.",
+      "es": "Anchos de columna fijos y alturas libres. Las imágenes van primero y casi sin texto, y abajo aparecen más mientras las columnas siguen iguales."
+    },
+    "wireframe": {
+      "rows": 12,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 7,
+          "step": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://masonry.desandro.com/",
+      "https://webkit.org/demos/grid3/photos/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "JavaScript library pattern from the late 2000s; native CSS proposed in the 2020s",
     "notes": {

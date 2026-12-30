@@ -49,6 +49,77 @@
       "Una retícula oculta sigue gobernando la alineación"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Pictures float at different heights with wide, uneven gaps between them, or one huge heavy title takes over with a highlighted word. Nothing lines up at first sight, yet the edges share hidden columns.",
+      "es": "Las imágenes flotan a distintas alturas con espacios amplios y desiguales, o un título enorme y pesado se toma la pantalla con una palabra resaltada. A primera vista nada se alinea, pero los bordes comparten columnas ocultas."
+    },
+    "hierarchy": {
+      "en": [
+        "The heavy title with its highlight",
+        "The picture off the line",
+        "The text set to one side"
+      ],
+      "es": [
+        "El título pesado con su resaltado",
+        "La imagen fuera de línea",
+        "El texto puesto a un lado"
+      ]
+    },
+    "structure": {
+      "en": "Pictures of different sizes are scattered down the page and a plain fixed bar holds the links. On a phone everything falls back to one column.",
+      "es": "Imágenes de distintos tamaños se reparten por la página y una barra fija y sencilla lleva los enlaces. En el celular todo vuelve a una sola columna."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 1,
+          "y": 5,
+          "w": 4,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 1,
+          "y": 7,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://lmchabot.com/",
+      "https://thisisdash.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Web design pattern named in 2020s sources; origin date not found",
     "notes": {

@@ -54,6 +54,77 @@
       "La tarjeta más grande marca el mensaje más importante"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One dark or brightly lit card fills most of the screen and carries a short title and two buttons. Smaller cards with the same corners start right under it.",
+      "es": "Una tarjeta oscura o muy iluminada llena casi toda la pantalla y lleva un título corto y dos botones. Justo debajo empiezan tarjetas más pequeñas con las mismas esquinas."
+    },
+    "hierarchy": {
+      "en": [
+        "The largest card and its title",
+        "The picture card",
+        "The small cards"
+      ],
+      "es": [
+        "La tarjeta más grande y su título",
+        "La tarjeta con imagen",
+        "Las tarjetas pequeñas"
+      ]
+    },
+    "structure": {
+      "en": "Wide, tall and square cards pack one grid with no holes. Each holds one idea, and the page background only shows through the gutters.",
+      "es": "Tarjetas anchas, altas y cuadradas llenan una sola cuadrícula sin huecos. Cada una lleva una idea, y el fondo de la página solo se ve en las separaciones."
+    },
+    "wireframe": {
+      "rows": 7,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 3,
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 4,
+          "h": 3,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 3
+        }
+      ]
+    },
+    "based_on": [
+      "https://linear.app/",
+      "https://procreate.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2020s product-marketing web, popularised by Apple product pages and keynote graphics (origin disputed)",
     "notes": {

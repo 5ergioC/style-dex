@@ -51,6 +51,77 @@
       "Filetes finos en lugar de cajas, movimiento lento y sutil"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One large, calm photograph fills almost the whole screen. The name is small, centred and widely spaced at the top, and the links around it are smaller still.",
+      "es": "Una sola fotografía grande y serena llena casi toda la pantalla. El nombre va arriba, pequeño, centrado y muy espaciado, y los enlaces a su alrededor son todavía más pequeños."
+    },
+    "hierarchy": {
+      "en": [
+        "The large picture",
+        "The title in a fine serif",
+        "The small, spaced links"
+      ],
+      "es": [
+        "La imagen grande",
+        "El título en una serifa fina",
+        "Los enlaces pequeños y espaciados"
+      ]
+    },
+    "structure": {
+      "en": "Wide halves or full-width pictures one after another, each with a short centred line and one underlined link. Hairlines separate what space alone cannot.",
+      "es": "Mitades anchas o imágenes a todo lo ancho, una tras otra, cada una con una línea corta y centrada y un solo enlace subrayado. Las líneas finas separan lo que el espacio solo no alcanza a separar."
+    },
+    "wireframe": {
+      "rows": 9,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 6,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 7,
+          "w": 7,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 7,
+          "y": 7,
+          "w": 5,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 7,
+          "y": 8,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.therow.com/",
+      "https://www.brunellocucinelli.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Long-standing discreet-luxury dressing; trend label surged in 2023",
     "place": "European and American fashion media",

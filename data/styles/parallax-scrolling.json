@@ -50,6 +50,78 @@
       "La profundidad se percibe al hacer scroll, no en reposo"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Several cut-out planes of one landscape fill the whole screen, pale at the back and dark at the front. The title floats in the open sky, on the layer that moves least.",
+      "es": "Varios planos recortados de un mismo paisaje llenan toda la pantalla, claros al fondo y oscuros al frente. El título flota en el cielo abierto, en la capa que menos se mueve."
+    },
+    "hierarchy": {
+      "en": [
+        "The layered landscape",
+        "The title",
+        "The small links"
+      ],
+      "es": [
+        "El paisaje en capas",
+        "El título",
+        "Los enlaces pequeños"
+      ]
+    },
+    "structure": {
+      "en": "The dark front layer ends in a flat color, and the page goes on there as normal sections. Text blocks sit on that flat ground, never on the moving planes.",
+      "es": "La capa oscura del frente termina en un color liso, y la página sigue ahí con secciones normales. Los textos van sobre ese fondo liso, nunca sobre los planos que se mueven."
+    },
+    "wireframe": {
+      "rows": 13,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 8,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 9,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 11,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 12,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "http://www.firewatchgame.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Early 2010s long-scroll sites",
     "year_start": 2012,

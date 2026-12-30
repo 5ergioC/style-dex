@@ -47,6 +47,78 @@
       "Lemas sobre estar conectado, cableado o solo"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A dark room fills the screen with one glowing monitor in it, and a short line about being connected is set in pixel or terminal letters. Small windows overlap on top, not all of them useful.",
+      "es": "Un cuarto oscuro llena la pantalla, con un monitor encendido, y una frase corta sobre estar conectado va en letras de píxel o de terminal. Encima se superponen ventanas pequeñas, no todas útiles."
+    },
+    "hierarchy": {
+      "en": [
+        "The glowing screen",
+        "The short line",
+        "The entrance link"
+      ],
+      "es": [
+        "La pantalla encendida",
+        "La frase corta",
+        "El enlace de entrada"
+      ]
+    },
+    "structure": {
+      "en": "One black box in the middle of a dull red or black field, with spaced text and links in a single line. A plain column at the side can hold the real menu.",
+      "es": "Una caja negra en medio de un campo rojo apagado o negro, con texto espaciado y enlaces en una sola línea. Una columna sencilla al lado puede llevar el menú de verdad."
+    },
+    "wireframe": {
+      "rows": 7,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 6,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://a-heretics-wired.neocities.org/",
+      "https://fauux.neocities.org/",
+      "https://intothewired.neocities.org/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Contemporary fan sites; the series is from 1998",
     "place": "Neocities and other personal sites",

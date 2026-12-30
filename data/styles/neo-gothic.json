@@ -47,6 +47,80 @@
       "Negro o pergamino con rojo, oro o metal"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One large blackletter word with a red, illuminated first letter crosses the top. Under it a painted figure stands inside a pointed arch, and small modern text stays at the edges.",
+      "es": "Una sola palabra grande en letra gótica, con la primera letra roja e iluminada, cruza la parte de arriba. Debajo hay una figura pintada dentro de un arco apuntado, y un texto pequeño y moderno queda en los bordes."
+    },
+    "hierarchy": {
+      "en": [
+        "The word with its red initial",
+        "The figure in the arch",
+        "The small modern text"
+      ],
+      "es": [
+        "La palabra con su inicial roja",
+        "La figura en el arco",
+        "El texto pequeño y moderno"
+      ]
+    },
+    "structure": {
+      "en": "An engraved banner at the top, a narrow stack of links in small capitals at the side and one wide column of dated entries. Frames and rules replace shadows.",
+      "es": "Una franja ilustrada arriba, una pila angosta de enlaces en versalitas al lado y una columna ancha de entradas con fecha. Los marcos y las líneas reemplazan a las sombras."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 9,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 10,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://teenage.engineering/products/ep-1320",
+      "https://corvusobscurus.com/",
+      "https://www.chromehearts.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2020s revival",
     "notes": {

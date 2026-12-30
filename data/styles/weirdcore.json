@@ -44,6 +44,80 @@
       "Piezas desalineadas e interfaces anticuadas"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "An empty, ordinary place takes the whole view, with one cut-out thing that does not belong. A short sentence in a default font speaks to the visitor, and a plain button leads out.",
+      "es": "Un lugar vacío y común ocupa toda la vista, con una sola cosa recortada que no debería estar ahí. Una frase corta en una letra por defecto le habla a quien visita, y un botón sencillo lleva afuera."
+    },
+    "hierarchy": {
+      "en": [
+        "The place and what is wrong in it",
+        "The sentence to the visitor",
+        "The way out"
+      ],
+      "es": [
+        "El lugar y lo que no encaja",
+        "La frase para quien visita",
+        "La salida"
+      ]
+    },
+    "structure": {
+      "en": "Very few elements, loosely centred and not quite aligned. When there is a list, it is a dated grid of small pictures with grey buttons.",
+      "es": "Muy pocos elementos, más o menos centrados y sin alinear del todo. Cuando hay una lista, es una cuadrícula anticuada de imágenes pequeñas con botones grises."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "image",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 1,
+          "y": 8,
+          "w": 7,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 6,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://ikhaos.neocities.org/",
+      "https://normalplaceshouses.neocities.org/",
+      "https://you-are-dreaming-mate.neocities.org/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Internet art trend, documented by 2021",
     "place": "Online",

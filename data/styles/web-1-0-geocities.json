@@ -53,6 +53,80 @@
       "Insignias, contadores, anillos web (webrings) y enlaces al libro de visitas"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A tile of small stars covers the page. A picture sits in the middle with the site's sections as small objects around it, and the rest is centred text with underlined links.",
+      "es": "Un mosaico de estrellas pequeñas cubre la página. En el centro hay una imagen con las secciones del sitio como objetos pequeños a su alrededor, y el resto es texto centrado con enlaces subrayados."
+    },
+    "hierarchy": {
+      "en": [
+        "The picture in the middle",
+        "The centred title",
+        "The text and its links"
+      ],
+      "es": [
+        "La imagen del centro",
+        "El título centrado",
+        "El texto y sus enlaces"
+      ]
+    },
+    "structure": {
+      "en": "One centred column on the tiled ground, cut by horizontal rules. Lists of links are set as plain tables with several narrow columns.",
+      "es": "Una columna centrada sobre el fondo en mosaico, cortada por líneas horizontales. Las listas de enlaces van en tablas sencillas de varias columnas angostas."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.spacejam.com/1996/",
+      "https://geocities.restorativland.org/",
+      "https://www.cameronsworld.net/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Mid-1990s to 2000s personal homepages; related revivals include webcore and the indie web",
     "year_start": 1994,

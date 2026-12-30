@@ -49,6 +49,78 @@
       "La retícula pasa de una a varias columnas"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A plain title and one line say what the collection is, and the first cards already show at the foot of the screen. The page background is quiet, so the cards stand out.",
+      "es": "Un título sencillo y una línea dicen de qué es la colección, y las primeras tarjetas ya asoman al pie de la pantalla. El fondo de la página es discreto para que las tarjetas resalten."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The picture of the first card",
+        "The line and its action"
+      ],
+      "es": [
+        "El título",
+        "La imagen de la primera tarjeta",
+        "La línea y su acción"
+      ]
+    },
+    "structure": {
+      "en": "The same card repeats in an even grid: picture, heading, short text. Side columns hold the filters or the index, and everything folds to one column on a phone.",
+      "es": "La misma tarjeta se repite en una cuadrícula pareja: imagen, título, texto corto. Las columnas laterales llevan los filtros o el índice, y todo pasa a una sola columna en el celular."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 6,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://m3.material.io/components/cards/overview",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
+      "https://dev.to/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2010s tablet and mobile era; adopted by Material Design and others",
     "notes": {

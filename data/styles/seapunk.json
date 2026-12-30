@@ -47,6 +47,77 @@
       "Lemas con hashtags y símbolos"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Bright pool water covers the whole page. A slanted slogan in capitals sits in a small patterned banner at the top left, and white boxes float over the water.",
+      "es": "Agua brillante de piscina cubre toda la página. Un lema inclinado en mayúsculas va en una pancarta pequeña y estampada arriba a la izquierda, y cajas blancas flotan sobre el agua."
+    },
+    "hierarchy": {
+      "en": [
+        "The slogan",
+        "The picture on the water",
+        "The text and the pink buttons"
+      ],
+      "es": [
+        "El lema",
+        "La imagen sobre el agua",
+        "El texto y los botones rosados"
+      ]
+    },
+    "structure": {
+      "en": "Two or three loose columns: a wide one for posts and narrow ones for the profile, links and stickers. The water stays visible between all of them.",
+      "es": "Dos o tres columnas sueltas: una ancha para las entradas y otras angostas para el perfil, los enlaces y las calcomanías. El agua se ve siempre entre ellas."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 5,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 3,
+          "w": 4,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "h": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://s34punk.tumblr.com/",
+      "https://medicinebottle.neocities.org/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2011",
     "place": "Twitter and Tumblr",

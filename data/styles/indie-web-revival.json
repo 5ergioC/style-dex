@@ -50,6 +50,80 @@
       "Navegación peculiar, hecha solo para ese sitio"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A greeting set in big, playful letters opens the page, and a collage of things the author likes surrounds it. Under it there is a short personal note and one plain way in.",
+      "es": "Un saludo en letras grandes y juguetonas abre la página, rodeado por un collage de cosas que le gustan a su autor. Debajo hay una nota personal corta y una sola entrada clara."
+    },
+    "hierarchy": {
+      "en": [
+        "The greeting",
+        "The collage",
+        "The personal note"
+      ],
+      "es": [
+        "El saludo",
+        "El collage",
+        "La nota personal"
+      ]
+    },
+    "structure": {
+      "en": "A side column holds the menu and a stack of small badges, and a black panel holds the writing. The ground between them is a pattern made for this site.",
+      "es": "Una columna lateral lleva el menú y una pila de insignias pequeñas, y un panel negro lleva el texto. El fondo entre ambos es un patrón hecho para este sitio."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://melonking.net/",
+      "https://dreamcult.xyz/",
+      "https://yesterweb.org/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2010s to present",
     "year_start": 2011,

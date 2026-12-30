@@ -52,6 +52,77 @@
       "Un punto focal claro pese a la densidad"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "Striped borders full of small text frame the screen on all four sides, and a big heavy title sits over a loud picture. Stickers and drawings spill across the edges.",
+      "es": "Bordes a rayas llenos de texto pequeño enmarcan la pantalla por los cuatro lados, y un título grande y pesado va sobre una imagen llamativa. Calcomanías y dibujos se salen de los bordes."
+    },
+    "hierarchy": {
+      "en": [
+        "The heavy title and its picture",
+        "The patterned frame",
+        "The text on a flat patch"
+      ],
+      "es": [
+        "El título pesado y su imagen",
+        "El marco con patrones",
+        "El texto sobre un parche liso"
+      ]
+    },
+    "structure": {
+      "en": "Layers instead of columns: pattern, picture, sticker, text. Density is even everywhere, so one oversized element has to lead.",
+      "es": "Capas en vez de columnas: patrón, imagen, calcomanía, texto. La densidad es pareja en todas partes, así que un elemento enorme tiene que mandar."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 7,
+          "w": 12,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 9,
+          "w": 7,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 7,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://teardwn.com/",
+      "https://curry.cafe/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2020s web trend, as a reaction to minimalism",
     "notes": {

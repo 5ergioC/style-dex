@@ -46,6 +46,78 @@
       "Estructura de perfil: foto, estado de ánimo, tabla de intereses, Top 8"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A wide banner of leopard print, stars and portraits crosses the top, with the nickname over it in bold pink letters. The menu is a thin row of links right above or below.",
+      "es": "Un encabezado ancho de estampado de leopardo, estrellas y retratos cruza la parte de arriba, con el apodo encima en letras rosadas y fuertes. El menú es una fila delgada de enlaces justo arriba o debajo."
+    },
+    "hierarchy": {
+      "en": [
+        "The banner",
+        "The nickname",
+        "The welcome text"
+      ],
+      "es": [
+        "El encabezado",
+        "El apodo",
+        "El texto de bienvenida"
+      ]
+    },
+    "structure": {
+      "en": "A profile in two columns inside a pink border: a narrow one with photo, mood and links, and a wide one with the greeting and a table of interests. The star pattern stays outside.",
+      "es": "Un perfil de dos columnas dentro de un borde rosado: una angosta con foto, ánimo y enlaces, y una ancha con el saludo y una tabla de intereses. El patrón de estrellas queda afuera."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 6,
+          "w": 8,
+          "h": 2,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 8,
+          "y": 7,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://xx-dart-darling-xx.neocities.org/",
+      "https://scenegirl.online/",
+      "https://m00nch4ser.neocities.org/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Mid-2000s to early 2010s, with a later revival",
     "place": "MySpace",
