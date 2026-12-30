@@ -1,0 +1,116 @@
+/* Liquid Glass: clear capsules with a bright rim over a coloured ground, for menus and buttons only. Content sits on nearly opaque plates. */
+.outfit[data-dress] {
+  --rim: inset 1px 1px 1px rgb(255 255 255 / 0.95), inset -1px -1px 1px rgb(255 255 255 / 0.7), inset 0 0 12px rgb(255 255 255 / 0.6), 0 10px 28px rgb(60 50 120 / 0.2);
+  background: radial-gradient(45% 55% at 8% 8%, #ffcdee, transparent 75%), radial-gradient(45% 45% at 95% 12%, #bfeeff, transparent 75%), radial-gradient(60% 50% at 60% 100%, #dccfff, transparent 75%), radial-gradient(50% 40% at 5% 80%, #fff0c2, transparent 75%), #eef0fb;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.3));
+  box-shadow: var(--rim);
+  -webkit-backdrop-filter: blur(6px) saturate(1.6);
+  backdrop-filter: blur(6px) saturate(1.6);
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.035em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: 0 12px 34px rgb(60 50 120 / 0.12);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 18px;
+  background:url("../drawings/liquid-glass-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/liquid-glass-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/liquid-glass-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 32px;
+  background:url("../drawings/liquid-glass-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 0;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]),
+.outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.55), inset -1px -1px 1px rgb(255 255 255 / 0.3), 0 8px 20px rgb(22 26 51 / 0.28);
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  background: linear-gradient(rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.4));
+  box-shadow: var(--rim);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .outfit[data-dress] [data-block="nav"],
+  .outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+    background: #ffffff;
+  }
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ffffff;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #c3c7de;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.75rem 2rem;
+  border: 0;
+  border-radius: 28px;
+  background: rgb(255 255 255 / 0.82);
+  box-shadow: 0 12px 34px rgb(60 50 120 / 0.12);
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  padding: 0.5rem;
+  border-radius: 28px;
+  background: linear-gradient(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.4));
+  box-shadow: var(--rim);
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #161a33;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 999px 999px 10px 10px;
+  background: linear-gradient(135deg, #5fd4ff, #4b6bff);
+  box-shadow: inset 1px 1px 1px rgb(255 255 255 / 0.8), inset -1px -1px 2px rgb(255 255 255 / 0.4);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(135deg, #ff8fc7, #ff7d6b);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #d5d8ea;
+}

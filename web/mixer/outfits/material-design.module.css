@@ -1,0 +1,158 @@
+/* Material Design: a coloured app bar, white paper cards at fixed heights, 8px spacing, uppercase flat buttons. Higher means more important. */
+.outfit[data-dress] {
+  --dp1: 0 2px 1px -1px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.12);
+  --dp4: 0 2px 4px -1px rgb(0 0 0 / 0.2), 0 4px 5px rgb(0 0 0 / 0.14), 0 1px 10px rgb(0 0 0 / 0.12);
+  --dp8: 0 5px 5px -3px rgb(0 0 0 / 0.2), 0 8px 10px 1px rgb(0 0 0 / 0.14), 0 3px 14px 2px rgb(0 0 0 / 0.12);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 1rem 1.5rem;
+  border-radius: 4px;
+  background: #3f51b5;
+  box-shadow: var(--dp4);
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="nav"] > strong {
+  font-size: 1.25rem;
+  font-weight: 500;
+}
+
+.outfit[data-dress] h3 {
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  font-weight: 500;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 1rem;
+  box-shadow: var(--dp1);
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0 0 1rem;
+  overflow: hidden;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] > :not([data-mix="image"]) {
+  margin-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  border-top: 4px solid #3f51b5;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-top-color: #ff4081;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  border-top-color: #009688;
+}
+
+@media (hover: hover) {
+  .outfit[data-dress] [data-block="panel"] {
+    transition: box-shadow 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .outfit[data-dress] [data-block="panel"]:hover {
+    box-shadow: var(--dp8);
+  }
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 0;
+  background:url("../drawings/material-design-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/material-design-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/material-design-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 4px;
+  box-shadow: var(--dp4);
+  background:url("../drawings/material-design-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] [data-mix="button"] {
+  padding-inline: 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.outfit[data-dress] [data-mix="tag"] {
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.outfit[data-dress] [data-mix="tag"][data-quiet] {
+  background: #e0e0e0;
+  color: #212121;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]):hover {
+  background: #303f9f;
+  box-shadow: var(--dp8);
+}
+
+.outfit[data-dress] [data-mix="button"][data-quiet]:hover {
+  background: #e8eaf6;
+}
+
+.outfit[data-dress] input {
+  border: 0;
+  border-bottom: 2px solid #3f51b5;
+  border-radius: 4px 4px 0 0;
+  background: #f0f0f0;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 4px;
+  background: #3f51b5;
+  box-shadow: var(--dp4);
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+.outfit[data-dress] blockquote {
+  font-weight: 400;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border: 0;
+  border-radius: 4px;
+  background: #e8eaf6;
+  color: #303f9f;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 2px 2px 0 0;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #ff4081;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #e0e0e0;
+}

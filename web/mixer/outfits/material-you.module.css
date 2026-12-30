@@ -1,0 +1,144 @@
+/* Material You: one seed colour in several tones, large radii that change with the state, pills and soft shapes. Tone separates the surfaces. */
+.outfit[data-dress] {
+  --spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  background: #f3edf7;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 1.5rem;
+  box-shadow: none;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  background: #eaddff;
+  color: #21005d;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-radius: 28px 28px 28px 72px;
+  padding-bottom: 2rem;
+  background: #ffd8e4;
+  color: #31111d;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] > * {
+  margin-left: 0.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  border-radius: 28px 72px 28px 28px;
+  background: #e8def8;
+  color: #1d192b;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] [data-mix="panel-title"] {
+  padding-right: 1.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0.75rem 0.75rem 1.5rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] > :not([data-mix="image"]) {
+  margin-inline: 0.75rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  background: #eaddff;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 20px;
+  background:url("../drawings/material-you-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/material-you-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/material-you-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 48px;
+  background:url("../drawings/material-you-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] [data-mix="tag"] {
+  border-radius: 8px;
+}
+
+.outfit[data-dress] [data-mix="tag"][data-quiet] {
+  background: #e8def8;
+  color: #1d192b;
+}
+
+.outfit[data-dress] [data-mix="button"][data-quiet] {
+  background: #e8def8;
+  color: #1d192b;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outfit[data-dress] button {
+    transition: border-radius 300ms var(--spring);
+  }
+}
+
+.outfit[data-dress] button:active {
+  border-radius: 12px;
+}
+
+.outfit[data-dress] input {
+  border: 0;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 2rem;
+  border: 0;
+  border-radius: 28px;
+  background: #6750a4;
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #e8def8;
+  color: #1d192b;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 999px 999px 12px 12px;
+  background: #d0bcff;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #6750a4;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #cac4d0;
+}

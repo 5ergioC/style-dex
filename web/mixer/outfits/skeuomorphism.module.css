@@ -1,0 +1,130 @@
+/* Skeuomorphism: a leather ground with stitching, paper cards, metal buttons that sink when pressed. All light comes from above. */
+.outfit[data-dress] {
+  --stitch: 2px dashed rgb(240 220 174 / 0.75);
+  --metal: linear-gradient(#f7f8f9, #cfd3d7 48%, #b4bac1 52%, #d5d9dd);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.35' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.45 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), radial-gradient(120% 90% at 50% 0%, #6d4a31, #3f2818 85%);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.875rem 1.25rem;
+  border: var(--stitch);
+  border-radius: 10px;
+  box-shadow: 0 0 0 5px rgb(0 0 0 / 0.28), 0 3px 6px 4px rgb(0 0 0 / 0.35), inset 0 2px 5px rgb(0 0 0 / 0.35);
+  background: #4a2f1d;
+  color: #f6e7cf;
+}
+
+.outfit[data-dress] h3 {
+  text-shadow: 0 -1px 1px rgb(0 0 0 / 0.75), 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #b9a27f;
+  background: linear-gradient(#fbf5e4, #eadfc4);
+  box-shadow: inset 0 1px 0 #ffffff, 0 1px 1px rgb(0 0 0 / 0.4), 0 8px 14px rgb(0 0 0 / 0.4);
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  padding-top: 2.5rem;
+  background: linear-gradient(transparent 1.75rem, #d98a80 1.75rem calc(1.75rem + 1px), transparent calc(1.75rem + 1px)), linear-gradient(#fbf5e4, #eadfc4);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #5c4630;
+  border-radius: 4px;
+  box-shadow: inset 0 0 8px rgb(0 0 0 / 0.6);
+  background:url("../drawings/skeuomorphism-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/skeuomorphism-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/skeuomorphism-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 8px 14px rgb(0 0 0 / 0.5);
+  background:url("../drawings/skeuomorphism-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 1px solid #5d636b;
+  background: var(--metal);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 3px rgb(0 0 0 / 0.5);
+  color: #1f2226;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.8);
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]) {
+  border-color: #6d4d17;
+  background: linear-gradient(#f7e3a8, #ddb560 48%, #cfa24a 52%, #e8c97e);
+}
+
+.outfit[data-dress] :is(button:active, [data-mix="tag"]:not([data-quiet])) {
+  background: linear-gradient(#a9afb6, #c6cbd0);
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.3);
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #8f7a58;
+  background: #fffdf5;
+  box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.3), 0 1px 0 #ffffff;
+  color: #3b2a1a;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem 1.75rem;
+  border: 1px solid #d3b85f;
+  border-radius: 2px;
+  background: linear-gradient(#fff3a8, #f5e184);
+  box-shadow: 0 10px 14px -4px rgb(0 0 0 / 0.5);
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #3b2a1a;
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: #2b1a10;
+  box-shadow: inset 0 3px 8px rgb(0 0 0 / 0.7), 0 1px 0 rgb(255 255 255 / 0.15);
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 6px;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: var(--metal);
+  box-shadow: inset 0 1px 0 #ffffff, 0 2px 3px rgb(0 0 0 / 0.5);
+  color: #1f2226;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 1px solid #6d4d17;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(90deg, #a87a2c, #f7e3a8 35%, #c79a45 70%, #8a6322);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  border-color: #5a1710;
+  background: linear-gradient(90deg, #7a2318, #d9685a 35%, #a5352a 70%, #641a11);
+}
+
+.outfit[data-dress] [data-mix="chart"] span {
+  border-top: 2px solid #8f7a58;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #b9a27f;
+}

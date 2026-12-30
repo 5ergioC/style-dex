@@ -1,5 +1,6 @@
 import artDeco from "./art-deco.module.css";
 import artNouveau from "./art-nouveau.module.css";
+import auroraUi from "./aurora-ui.module.css";
 import bauhaus from "./bauhaus.module.css";
 import brutalism from "./brutalism.module.css";
 import classicMacUi from "./classic-mac-ui.module.css";
@@ -10,9 +11,15 @@ import deStijl from "./de-stijl.module.css";
 import dithering from "./dithering.module.css";
 import duotone from "./duotone.module.css";
 import editorialLayout from "./editorial-layout.module.css";
+import flatDesign from "./flat-design.module.css";
+import fluentDesign from "./fluent-design.module.css";
+import frutigerAero from "./frutiger-aero.module.css";
 import glassmorphism from "./glassmorphism.module.css";
 import halftone from "./halftone.module.css";
 import handDrawnUi from "./hand-drawn-ui.module.css";
+import liquidGlass from "./liquid-glass.module.css";
+import materialDesign from "./material-design.module.css";
+import materialYou from "./material-you.module.css";
 import memphisDesign from "./memphis-design.module.css";
 import midCenturyModern from "./mid-century-modern.module.css";
 import minimalismSwiss from "./minimalism-swiss.module.css";
@@ -27,6 +34,7 @@ import psychedelic from "./psychedelic.module.css";
 import punkZine from "./punk-zine.module.css";
 import retroWindowsUi from "./retro-windows-ui.module.css";
 import risograph from "./risograph.module.css";
+import skeuomorphism from "./skeuomorphism.module.css";
 import synthwaveOutrun from "./synthwave-outrun.module.css";
 import terminalUi from "./terminal-ui.module.css";
 import ukiyoE from "./ukiyo-e.module.css";
@@ -37,6 +45,7 @@ import y2k from "./y2k.module.css";
 const OUTFITS: Record<string, string> = {
   "art-deco": artDeco.outfit,
   "art-nouveau": artNouveau.outfit,
+  "aurora-ui": auroraUi.outfit,
   bauhaus: bauhaus.outfit,
   brutalism: brutalism.outfit,
   "classic-mac-ui": classicMacUi.outfit,
@@ -47,9 +56,15 @@ const OUTFITS: Record<string, string> = {
   dithering: dithering.outfit,
   duotone: duotone.outfit,
   "editorial-layout": editorialLayout.outfit,
+  "flat-design": flatDesign.outfit,
+  "fluent-design": fluentDesign.outfit,
+  "frutiger-aero": frutigerAero.outfit,
   glassmorphism: glassmorphism.outfit,
   halftone: halftone.outfit,
   "hand-drawn-ui": handDrawnUi.outfit,
+  "liquid-glass": liquidGlass.outfit,
+  "material-design": materialDesign.outfit,
+  "material-you": materialYou.outfit,
   "memphis-design": memphisDesign.outfit,
   "mid-century-modern": midCenturyModern.outfit,
   "minimalism-swiss": minimalismSwiss.outfit,
@@ -64,6 +79,7 @@ const OUTFITS: Record<string, string> = {
   "punk-zine": punkZine.outfit,
   "retro-windows-ui": retroWindowsUi.outfit,
   risograph: risograph.outfit,
+  skeuomorphism: skeuomorphism.outfit,
   "synthwave-outrun": synthwaveOutrun.outfit,
   "terminal-ui": terminalUi.outfit,
   "ukiyo-e": ukiyoE.outfit,

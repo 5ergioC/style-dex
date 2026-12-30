@@ -21,6 +21,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [2, 4, 8, 5] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
+  "aurora-ui": {
+    image: { title: [0, 0, 8, 3], text: [0, 3, 6, 1], actions: [0, 4, 6, 1], image: [0, 5, 12, 5] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   bauhaus: {
     image: { title: [0, 0, 6, 4], image: [6, 0, 6, 4], shapes: [["circle", 0, 4, 3, 3], ["block", 3, 4, 2, 3], ["triangle", 5, 4, 3, 3]], text: [8, 4, 4, 2], actions: [8, 6, 4, 1] },
     plain: { title: [0, 0, 6, 3], shapes: [["circle", 6, 0, 3, 3], ["triangle", 9, 0, 3, 3]], text: [0, 3, 12, 1], tags: [0, 4, 12, 1] },
@@ -61,6 +65,18 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     image: { title: [0, 0, 12, 2], image: [5, 2, 7, 5], text: [0, 4, 4, 2], actions: [0, 6, 5, 1] },
     plain: { title: [0, 0, 12, 2], text: [7, 2, 5, 1], tags: [0, 3, 12, 1] },
   },
+  "flat-design": {
+    image: { image: [0, 0, 12, 5], title: [0, 5, 7, 2], text: [7, 5, 5, 1], actions: [7, 6, 5, 1] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "fluent-design": {
+    image: { title: [0, 0, 8, 2], text: [0, 2, 7, 1], actions: [0, 3, 7, 1], image: [0, 4, 12, 5] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "frutiger-aero": {
+    image: { title: [0, 0, 9, 2], text: [0, 2, 8, 1], actions: [0, 3, 8, 1], image: [0, 4, 12, 6] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   glassmorphism: {
     image: { image: [6, 0, 6, 6], title: [0, 1, 6, 2], text: [0, 3, 5, 1], actions: [0, 4, 5, 1] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
@@ -72,6 +88,18 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   "hand-drawn-ui": {
     image: { image: [6, 0, 6, 6], title: [0, 1, 6, 2], text: [0, 3, 5, 1], actions: [0, 4, 5, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "liquid-glass": {
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [0, 4, 12, 6] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "material-design": {
+    image: { image: [6, 0, 6, 6], title: [0, 1, 6, 2], text: [0, 3, 5, 1], actions: [0, 4, 5, 1] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "material-you": {
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [0, 4, 12, 5] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "memphis-design": {
     image: { title: [0, 0, 12, 2], text: [0, 2, 5, 2], actions: [0, 4, 5, 1], image: [6, 2, 6, 5] },
@@ -128,6 +156,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   risograph: {
     image: { image: [0, 0, 12, 6], title: [0, 6, 7, 2], text: [8, 6, 4, 1], actions: [8, 7, 4, 1] },
     plain: { title: [0, 0, 12, 2], text: [0, 2, 6, 1], tags: [0, 3, 12, 1] },
+  },
+  skeuomorphism: {
+    image: { center: true, image: [1, 0, 10, 5], title: [1, 5, 10, 2], text: [2, 7, 8, 1], actions: [2, 8, 8, 1] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "synthwave-outrun": {
     image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [0, 4, 12, 5] },
