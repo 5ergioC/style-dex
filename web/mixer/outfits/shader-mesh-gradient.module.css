@@ -1,0 +1,103 @@
+/* Mesh gradient: a soft colour field behind the page and in the pictures, still here. Text sits on white or on the palest part. */
+.outfit[data-dress] {
+  background: radial-gradient(38rem 26rem at 0 0, #ffc2d9, transparent 75%), radial-gradient(40rem 26rem at 100% 4rem, #d9b8f5, transparent 75%), radial-gradient(46rem 30rem at 60% 100%, #b9c4ff, transparent 75%), #eef2ff;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.875rem 1.5rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.8);
+}
+
+.outfit[data-dress] h3 {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  border-radius: 22px;
+  background: rgb(255 255 255 / 0.86);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 14px;
+  background:url("../drawings/shader-mesh-gradient-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/shader-mesh-gradient-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/shader-mesh-gradient-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 26px;
+  background:url("../drawings/shader-mesh-gradient-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]),
+.outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
+  border: 0;
+  background: linear-gradient(100deg, #b3205f, #7a2fb0 55%, #241d9a);
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #241d9a;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  border: 0;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #dfe4ff;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #8f8ac4;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.75rem;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(110deg, #a81c58, #6f2aa6 55%, #241d9a);
+}
+
+.outfit[data-dress] [data-block="quote"] :is(blockquote, figcaption) {
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #241d9a;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 14px 14px 4px 4px;
+  background: linear-gradient(#ff9a62, #f75092 45%, #9f50d3);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#f75092, #9f50d3 40%, #241d9a);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #cdd2f2;
+}

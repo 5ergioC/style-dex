@@ -1,0 +1,110 @@
+/* Cybercore: electric blue ground, dark windows framed in chrome with a title bar, cyan glow around boxes but never on body text. */
+.outfit[data-dress] {
+  --chrome: linear-gradient(#ffffff, #c0c7d1 45%, #8d97a5 52%, #e6eaf0);
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 229 255 / 0.05) 2px 3px), radial-gradient(60% 30rem at 50% 0, #1b35c8, transparent), #0a0f2c;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.625rem 1rem;
+  border: 1px solid #00e5ff;
+  background: #050818;
+  box-shadow: 0 0 14px rgb(0 229 255 / 0.5);
+}
+
+.outfit[data-dress] h3 {
+  font-stretch: 125%;
+  text-shadow: 0 0 18px #1f6cff;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 2.625rem 1rem 1rem;
+  border: 2px solid #dfe5ee;
+  background: linear-gradient(90deg, #1f3cff, #0a7fd0) 0 0 / 100% 1.625rem no-repeat, #050818;
+  box-shadow: 0 0 18px rgb(0 229 255 / 0.35);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  position: relative;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"])::after {
+  content: "";
+  position: absolute;
+  top: 0.3125rem;
+  right: 0.375rem;
+  width: 3rem;
+  height: 1rem;
+  background: linear-gradient(#0a0f2c 0 0) 2px 11px / 8px 2px no-repeat, linear-gradient(#0a0f2c 0 0) 19px 4px / 9px 8px no-repeat, linear-gradient(#0a0f2c 0 0) 36px 4px / 9px 8px no-repeat, repeating-linear-gradient(90deg, #dfe5ee 0 14px, transparent 14px 17px);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #c0c7d1;
+  background:url("../drawings/cybercore-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/cybercore-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/cybercore-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 2px solid #00e5ff;
+  box-shadow: 0 0 24px rgb(0 229 255 / 0.6);
+  background:url("../drawings/cybercore-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 1px solid #ffffff;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  background: var(--chrome);
+  color: #0a0f2c;
+}
+
+.outfit[data-dress] button:hover {
+  box-shadow: 0 0 20px #00e5ff;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #00e5ff;
+  background: #0a0f2c;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem;
+  border: 1px solid #00e5ff;
+  background: #050818;
+  box-shadow: 0 0 18px rgb(0 229 255 / 0.35);
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  border: 2px solid #dfe5ee;
+  background: #050818;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #00e5ff;
+  background: #1f3cff;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(90deg, #8d97a5, #ffffff 40%, #aeb8c8 60%, #6f7a92);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(90deg, #0a7fd0, #9af4ff 40%, #00e5ff 60%, #1f3cff);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #2a3f8f;
+}

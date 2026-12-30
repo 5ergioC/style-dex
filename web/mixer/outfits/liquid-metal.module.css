@@ -1,0 +1,109 @@
+/* Liquid metal: one chrome object per screen on plain grey. The controls carry a thin metal rim, and everything else is quiet. */
+.outfit[data-dress] {
+  --rim: linear-gradient(120deg, #ffffff, #55555b 18%, #f4f4f5 34%, #1a1a1c 50%, #ffffff 64%, #8d8d94 80%, #ffffff);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #a3a3a8;
+}
+
+.outfit[data-dress] h3 {
+  letter-spacing: -0.04em;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
+  border-radius: 16px;
+  background: #dcdcde;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
+  content: "";
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #ffffff 0 12%, transparent 30%), conic-gradient(from 210deg, #1a1a1c, #f4f4f5 14%, #8d8d94 28%, #ffffff 42%, #2a2a2d 58%, #d8d8dc 74%, #55555b 88%, #1a1a1c);
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 12px;
+  background:url("../drawings/liquid-metal-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/liquid-metal-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/liquid-metal-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 16px;
+  background:url("../drawings/liquid-metal-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(#1a1a1c 0 0) padding-box, var(--rim) border-box;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  background: linear-gradient(#dcdcde 0 0) padding-box, var(--rim) border-box;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  box-shadow: 0 0 0 1px #77777d;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: linear-gradient(#3a3a3e 0 0) padding-box, var(--rim) border-box;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: linear-gradient(#f4f4f5 0 0) padding-box, var(--rim) border-box;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #77777d;
+  border-radius: 999px;
+  background: #ececee;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.5rem;
+  border: 3px solid transparent;
+  border-radius: 16px;
+  background: linear-gradient(#dcdcde 0 0) padding-box, var(--rim) border-box;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+  border-radius: 999px;
+  padding-inline: 1rem;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: #1a1a1c;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(90deg, #55555b, #ffffff 30%, #a3a3a8 50%, #f4f4f5 70%, #77777d);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(90deg, #0e0e10, #a3a3a8 30%, #1a1a1c 50%, #77777d 70%, #0e0e10);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #b4b4b9;
+}

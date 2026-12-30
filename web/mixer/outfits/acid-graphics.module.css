@@ -1,0 +1,136 @@
+/* Acid graphics: black ground, chrome and acid green pictures, one stretched word. Links, prices and text stay plain. */
+.outfit[data-dress] {
+  --check: conic-gradient(#b6ff00 25%, #050505 0 50%, #b6ff00 0 75%, #050505 0) 0 0 / 1.25rem 1.25rem;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ff5ee0;
+  color: #ff7de7;
+}
+
+.outfit[data-dress] h3 {
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  font-style: italic;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 0.625rem;
+  margin-top: 0.75rem;
+  background: var(--check);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #c8ccd4;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+  border-color: #b6ff00;
+  background: #b6ff00;
+  color: #050505;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+  border-color: #ff5ee0;
+  background: #ff5ee0;
+  color: #050505;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+  border-color: #e4e8f0;
+  background: linear-gradient(160deg, #ffffff, #b9c0cc 50%, #eef1f7 52%, #c6ccd8);
+  color: #050505;
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/acid-graphics-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/acid-graphics-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/acid-graphics-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/acid-graphics-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  border-color: #ff5ee0;
+  color: #ff7de7;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #ffffff;
+  border-color: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #ff5ee0;
+  color: #050505;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #b6ff00;
+  border-radius: 999px;
+  background: #050505;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  position: relative;
+  padding: 0.5rem 0 0.5rem 2.25rem;
+  border: 0;
+}
+
+.outfit[data-dress] [data-block="quote"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.25rem;
+  background: var(--check);
+}
+
+.outfit[data-dress] blockquote {
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #b6ff00;
+  background: #b6ff00;
+  color: #050505;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: var(--check);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: #ff5ee0;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #4b4f58;
+}

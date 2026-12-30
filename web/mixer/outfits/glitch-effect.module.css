@@ -1,0 +1,100 @@
+/* Glitch: black and white with a red and cyan edge on the title. The offset is still; the picture carries the broken slices. */
+.outfit[data-dress] {
+  --split: -0.05em 0 #ff2a4d, 0.05em 0 #00d5e3;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #ffffff;
+}
+
+.outfit[data-dress] h3 {
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  text-shadow: var(--split);
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 1.125rem;
+  margin-top: 0.75rem;
+  background: linear-gradient(#ff2a4d 0 0) 0 0 / 38% 4px no-repeat, linear-gradient(#ffffff 0 0) 12% 7px / 62% 4px no-repeat, linear-gradient(#00f0ff 0 0) 70% 14px / 30% 4px no-repeat;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 1px solid #5a5a5a;
+  box-shadow: -4px 0 0 #ff2a4d, 4px 0 0 #00f0ff;
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  text-transform: uppercase;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  background:url("../drawings/glitch-effect-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/glitch-effect-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/glitch-effect-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background:url("../drawings/glitch-effect-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]) {
+  box-shadow: -4px 0 0 #ff2a4d, 4px 0 0 #00f0ff;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  box-shadow: 4px 0 0 #ff2a4d, -4px 0 0 #00f0ff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #00f0ff;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #ffffff;
+  background: #0a0a0a;
+  color: #ffffff;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  border-left: 6px solid #ff2a4d;
+  box-shadow: -4px 0 0 #00f0ff;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-color: #ff2a4d;
+  background: #ffffff;
+  color: #0a0a0a;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(transparent 62%, #0a0a0a 0 66%, transparent 0), #f4f4f4;
+  box-shadow: -3px 0 0 #ff2a4d, 3px 0 0 #00f0ff;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(transparent 30%, #0a0a0a 0 34%, transparent 0 70%, #0a0a0a 0 73%, transparent 0), #00f0ff;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #4a4a4a;
+}

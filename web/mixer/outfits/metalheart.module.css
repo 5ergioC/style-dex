@@ -1,0 +1,118 @@
+/* Metalheart: one steel blue, machined panels with cut corners and seams, hairlines and registration marks as decoration, readable text. */
+.outfit[data-dress] {
+  --cut: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 1.25rem 100%, 0 calc(100% - 1.25rem));
+  --seam: linear-gradient(#93a1b8 0 0);
+  background: repeating-linear-gradient(90deg, rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), repeating-linear-gradient(rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), radial-gradient(80% 40rem at 50% 0, #2c3d5e, transparent), #1a2436;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.25rem;
+  border-block: 1px solid #93a1b8;
+  background: linear-gradient(#36476a, #1d2940);
+  letter-spacing: 0.08em;
+}
+
+.outfit[data-dress] h3 {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 500;
+}
+
+.outfit[data-dress] [data-block="title"]::after {
+  content: "";
+  display: block;
+  height: 9px;
+  margin-top: 0.75rem;
+  background: linear-gradient(#c9d3e0 0 0) 0 4px / 100% 1px no-repeat, repeating-linear-gradient(90deg, #c9d3e0 0 1px, transparent 1px 24px);
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 1.25rem;
+  border: 0;
+  background: linear-gradient(#dfe7f2 0 0) 0 0 / 3rem 2px no-repeat, linear-gradient(160deg, #35466a, #202c44 60%);
+  clip-path: var(--cut);
+}
+
+.outfit[data-dress] [data-mix="panel-title"] {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #6f7f99;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.outfit[data-dress] [data-mix="image"] {
+  border: 1px solid #93a1b8;
+  background:url("../drawings/metalheart-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background:url("../drawings/metalheart-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background:url("../drawings/metalheart-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  clip-path: var(--cut);
+  background:url("../drawings/metalheart-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  display:none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 1px solid #dfe7f2;
+  background: linear-gradient(#eef3fa, #a9b7cc 50%, #93a3bc 52%, #c9d3e0);
+  color: #101827;
+  letter-spacing: 0.06em;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])[data-quiet] {
+  border-color: #93a1b8;
+  background: linear-gradient(#3a4b6e, #1f2b43);
+  color: #e3e9f2;
+}
+
+.outfit[data-dress] button:not([data-quiet]):hover {
+  background: #ffffff;
+}
+
+.outfit[data-dress] [data-quiet]:hover {
+  background: #465a84;
+}
+
+.outfit[data-dress] input {
+  border: 1px solid #93a1b8;
+  background: #131c2c;
+  color: #e3e9f2;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem 1.5rem;
+  border: 0;
+  border-left: 2px solid #c9d3e0;
+  background: #25314a;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border-bottom: 1px solid #3c4c6c;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  border-left-color: #c9d3e0;
+  background: linear-gradient(90deg, #465a84, #25314a);
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: linear-gradient(90deg, #4a5a78, #c9d3e0 40%, #7f8fab 60%, #36466a);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(90deg, #8c9bb5, #ffffff 40%, #dfe7f2 60%, #7f8fab);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top-color: #4a5a78;
+}

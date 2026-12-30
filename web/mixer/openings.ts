@@ -13,6 +13,10 @@ type Opening = Partial<Record<Role, Place>> & { center?: boolean; shapes?: [form
  * others may be missing: those rows close up.
  */
 const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
+  "acid-graphics": {
+    image: { image: [0, 0, 12, 5], title: [0, 5, 12, 2], text: [0, 7, 6, 1], actions: [7, 7, 5, 1] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   "art-deco": {
     image: { center: true, image: [0, 0, 12, 5], title: [1, 5, 10, 2], text: [2, 7, 8, 1], actions: [2, 8, 8, 1] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
@@ -49,6 +53,14 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     image: { title: [0, 0, 7, 3], text: [0, 3, 6, 1], actions: [0, 4, 6, 1], image: [7, 0, 5, 6] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
+  cybercore: {
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [0, 4, 12, 5] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "cyberpunk-ui": {
+    image: { title: [0, 0, 7, 3], text: [0, 3, 6, 1], actions: [0, 4, 6, 1], image: [7, 0, 5, 6] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   "de-stijl": {
     image: { title: [0, 0, 7, 3], text: [0, 3, 4, 2], actions: [4, 3, 3, 2], image: [7, 0, 5, 5] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
@@ -81,6 +93,14 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     image: { image: [6, 0, 6, 6], title: [0, 1, 6, 2], text: [0, 3, 5, 1], actions: [0, 4, 5, 1] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
+  "glitch-effect": {
+    image: { title: [0, 0, 12, 2], image: [0, 2, 8, 5], text: [8, 3, 4, 2], actions: [8, 5, 4, 1] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "grain-noise-texture": {
+    image: { title: [0, 0, 8, 2], text: [0, 2, 6, 1], actions: [0, 3, 6, 1], image: [0, 4, 12, 6] },
+    plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
   halftone: {
     image: { title: [0, 0, 8, 2], text: [0, 2, 6, 1], actions: [0, 3, 6, 1], image: [6, 2, 6, 5] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
@@ -91,6 +111,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   },
   "liquid-glass": {
     image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [0, 4, 12, 6] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  "liquid-metal": {
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [1, 4, 10, 5] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "material-design": {
@@ -104,6 +128,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   "memphis-design": {
     image: { title: [0, 0, 12, 2], text: [0, 2, 5, 2], actions: [0, 4, 5, 1], image: [6, 2, 6, 5] },
     plain: { title: [0, 0, 12, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
+  },
+  metalheart: {
+    image: { center: true, image: [1, 0, 10, 5], title: [1, 5, 10, 2], text: [2, 7, 8, 1], actions: [2, 8, 8, 1] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "mid-century-modern": {
     image: { image: [0, 0, 5, 5], title: [6, 0, 6, 2], text: [6, 2, 6, 1], actions: [6, 3, 6, 1] },
@@ -156,6 +184,10 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   risograph: {
     image: { image: [0, 0, 12, 6], title: [0, 6, 7, 2], text: [8, 6, 4, 1], actions: [8, 7, 4, 1] },
     plain: { title: [0, 0, 12, 2], text: [0, 2, 6, 1], tags: [0, 3, 12, 1] },
+  },
+  "shader-mesh-gradient": {
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [0, 4, 12, 6] },
+    plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   skeuomorphism: {
     image: { center: true, image: [1, 0, 10, 5], title: [1, 5, 10, 2], text: [2, 7, 8, 1], actions: [2, 8, 8, 1] },
