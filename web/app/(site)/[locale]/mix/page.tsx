@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SITE_URL, styleBrief } from "@/lib/brief";
 import { compareText, pageAlternates, pick } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
-import { getWireframes } from "@/lib/wireframes";
+import { getPairings, getWireframes } from "@/lib/wireframes";
 import { copyFor } from "@/mixer/copy";
 import { Mixer } from "@/mixer/Mixer";
 import { inLanguage } from "@/mixer/pages";
@@ -23,8 +23,9 @@ export default async function MixPage({ params }: Params) {
   const pages = getWireframes()
     .map((page) => inLanguage(page, locale))
     .sort((a, b) => compare(a.name, b.name));
+  const pairings = getPairings();
   const styles = getStyles()
-    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, brief: styleBrief(style, SITE_URL, locale) }))
+    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, brief: styleBrief(style, SITE_URL, locale), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [] }))
     .sort((a, b) => compare(a.name, b.name));
 
   return (

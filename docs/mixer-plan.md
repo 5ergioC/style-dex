@@ -8,7 +8,8 @@ Pick a page wireframe, pick a style, see the page. All of it is developed on the
 |---|---|---|
 | **1. Wireframes** | 5 pages as data in `data/wireframes/`, checked by `schema/wireframe.schema.ts`: name, what the page is for, when to use it, blocks, texts in English and Spanish | Sergio's review of the texts |
 | **2. Renderer** | `web/mixer/MixedPage.tsx` turns blocks into HTML; one column on a phone. Besides the first roles: running text, quote, list, table, bar chart, side menu, large figure | Nothing known |
-| **3. Outfits** | One file per style in `web/mixer/outfits/`, with a guide (`README.md`) and the list of complete styles (`index.ts`): 3. The other 77 show colors, type and borders, with a notice | 9 more |
+| **3. Outfits** | One file per style in `web/mixer/outfits/`, with a guide (`README.md`) and the list of complete styles (`index.ts`): 6. The other 74 show colors, type and borders, with a notice | 6 more |
+| **Recommendations** | `data/pairings.json` names the 2 or 3 wireframes that suit each of the 80 styles, best first. The page marks them, puts them first, and warns on the others with the style's own `avoid_when` | Sergio's review |
 | **4. First screen** | The wireframe always decides | An option to let the style arrange it, using its `composition` data |
 | **5. Page** | Selectors, preview, phone width, address that keeps the choice | Choosing styles by picture, a full-screen view, links from each style page |
 | **6. Way out** | Combined brief | Brief checked with a real agent; copy of the page's HTML and CSS; wireframes in `styles.json` and `llms.txt` |
@@ -20,7 +21,7 @@ Each phase ends with something Sergio can open and judge.
 
 1. **Base** (done 2026-12-29). Wireframes as validated data, one file per outfit, the test for every combination. Nothing new to see, but the rest rests on it.
 2. **Pages** (done 2026-12-29). Article and dashboard, with the roles they need, in the three styles that exist.
-3. **Styles.** Nine more outfits, in groups of three, each group reviewed by Sergio.
+3. **Styles** (first group done 2026-12-29: `terminal-ui`, `pc-98`, `risograph`). Nine more outfits, in groups of three, each group reviewed by Sergio.
 4. **First screen by style.** For the styles that have `composition`; add it to the 12 where it is missing.
 5. **Page and way out.** Final interface, full screen, HTML copy, brief tested with an agent.
 6. **Review.** Spanish and English texts, a real phone, all tests. Then a pull request to `dev`.

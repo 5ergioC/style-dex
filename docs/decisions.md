@@ -96,3 +96,4 @@ Decide after the pilot.
 - Finding: a sample's own CSS is tied to its page and cannot be reused, but the `.site` tokens every style already has can. Colors, type and borders therefore work on any wireframe at no cost. What makes a style recognizable (drawings, chrome, pressed buttons) needs a short outfit written by hand; the three here take between 80 and 110 lines of CSS each.
 - Open: whether the style may also rearrange the first screen (its `composition`) or the wireframe always decides, as now.
 - Sergio decided to develop the whole feature on `site/mixer` and publish it only when it is reasonably complete. Plan: `docs/mixer-plan.md`.
+- Sergio decided that each style recommends 2 or 3 wireframes, and that the others say they may not look as good while still being made as good as possible. The choices in `data/pairings.json` are a draft by Claude, drawn from each style's `use_when` and `avoid_when`.

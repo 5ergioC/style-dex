@@ -55,3 +55,14 @@ test("mixer: stays out of search while it is unfinished", async ({ page }) => {
   await page.goto("/en/mix/");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
 });
+
+test("mixer: recommends pages for a style, and warns about the others", async ({ page }) => {
+  await page.goto("/en/mix/?style=terminal-ui");
+  await expect(page.locator('[data-dress="terminal-ui"][data-page="dashboard"]')).toBeVisible();
+  await expect(page.getByText("One of the best pages for Terminal UI.")).toBeVisible();
+  await expect(page.locator('label:has([name="page"])', { hasText: "Recommended" })).toHaveCount(3);
+  await page.locator('input[name="page"][value="article"]').check();
+  await expect(page.getByText("This page may not look as good in Terminal UI.")).toBeVisible();
+  await page.getByRole("button", { name: "Portfolio" }).click();
+  await expect(page.locator('[data-dress="terminal-ui"][data-page="portfolio"]')).toBeVisible();
+});

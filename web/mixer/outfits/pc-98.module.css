@@ -1,0 +1,169 @@
+/* PC-98: the screen of an adventure game. Bevelled steel windows on a dithered ground, a night skyline with lit windows,
+   tone made of visible pixel patterns and never of smooth gradients. The frames are this site's own (public/sample-img). */
+.outfit[data-dress] {
+  --dither: 4px 4px;
+  background: repeating-conic-gradient(#222255 0 25%, #111122 0 50%) 0 0 / var(--dither);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.5rem 0.875rem;
+  border: 2px solid;
+  border-color: #88aaee #223388 #223388 #88aaee;
+  background: #111122;
+  color: #44ddcc;
+}
+
+.outfit[data-dress] h3 {
+  font-size: clamp(1.875rem, 4.8cqi, 3.5rem);
+  line-height: 1.15;
+  text-shadow: 3px 3px 0 #882255;
+}
+
+/* Letters stand on plain ground, not on the pattern. */
+.outfit[data-dress] :is([data-block="title"], [data-block="text"], [data-block="prose"], [data-block="list"]) {
+  padding: 0.75rem 1rem;
+  background: #111122;
+}
+
+.outfit[data-dress] [data-block="text"] {
+  color: #ffdd88;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"], [data-block="quote"], [data-block="menu"]) {
+  padding: 0.75rem;
+  border: 10px solid;
+  border-image: url("/sample-img/pc-98-steel.png") 10 / 10px;
+  background: #222255;
+  background-clip: padding-box;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="form"], [data-kind="figure"]) {
+  border-image-source: url("/sample-img/pc-98-brass.png");
+}
+
+.outfit[data-dress] :is([data-mix="panel-title"], [data-block="prose"] h4) {
+  color: #ffdd88;
+  font-size: 1.125rem;
+}
+
+.outfit[data-dress] [data-mix="figure"] {
+  color: #44ddcc;
+}
+
+/* A two-tone bevel and the hand that points at the choice. */
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  border: 2px solid;
+  border-color: #ffccaa #882255 #882255 #ffccaa;
+  outline: 2px solid #111122;
+  box-shadow: none;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"], [data-current]):not([data-quiet])::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 12px;
+  margin-right: 0.625rem;
+  background: currentColor;
+  clip-path: polygon(0 0, 2px 0, 2px 2px, 4px 2px, 4px 4px, 6px 4px, 6px 5px, 100% 5px, 100% 7px, 6px 7px, 6px 8px, 4px 8px, 4px 10px, 2px 10px, 2px 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-quiet] {
+  border-color: #88aaee #223388 #223388 #88aaee;
+  color: #ffffff;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffdd88;
+  color: #111122;
+}
+
+.outfit[data-dress] button:focus-visible {
+  outline: 3px solid #ffdd88;
+}
+
+/* The city at night: bands of sky mixed by dithering, a stepped skyline with small windows, and a moon. */
+.outfit[data-dress] [data-mix="image"] {
+  border: 2px solid #111122;
+  background:
+    repeating-conic-gradient(#ff3366 0 25%, transparent 0 50%) 0 100% / 4px 4px repeat-x,
+    linear-gradient(#111122 0 25%, transparent 0),
+    repeating-conic-gradient(#882255 0 25%, transparent 0 50%) 0 0 / var(--dither),
+    linear-gradient(#222255 0 60%, #882255 0);
+  background-size: 4px 4px, auto, var(--dither), auto;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  opacity: 1;
+}
+
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  z-index: 1;
+  inset: 35% 0 0;
+  background:
+    repeating-linear-gradient(90deg, #111122 0 8px, transparent 8px 12px),
+    repeating-linear-gradient(#111122 0 10px, #ffdd88 10px 14px);
+  clip-path: polygon(0 40%, 9% 40%, 9% 15%, 20% 15%, 20% 55%, 31% 55%, 31% 0, 42% 0, 42% 35%, 55% 35%, 55% 62%, 66% 62%, 66% 22%, 78% 22%, 78% 48%, 90% 48%, 90% 30%, 100% 30%, 100% 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="image"] i:last-child {
+  inset: 10% 14% auto auto;
+  width: 56px;
+  height: 56px;
+  background: #ffdd88;
+  clip-path: polygon(28% 0, 72% 0, 72% 7%, 86% 7%, 86% 14%, 93% 14%, 93% 28%, 100% 28%, 100% 72%, 93% 72%, 93% 86%, 86% 86%, 86% 93%, 72% 93%, 72% 100%, 28% 100%, 28% 93%, 14% 93%, 14% 86%, 7% 86%, 7% 72%, 0 72%, 0 28%, 7% 28%, 7% 14%, 14% 14%, 14% 7%, 28% 7%);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
+  scale: -1 1;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
+  inset: 14% auto auto 12%;
+  background: #44ddcc;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] i:last-child {
+  inset: 12% auto auto 46%;
+  background: #ff3366;
+}
+
+/* The speaker's name on its plate. */
+.outfit[data-dress] blockquote {
+  font-size: clamp(1.125rem, 2.2cqi, 1.5rem);
+}
+
+.outfit[data-dress] figcaption {
+  width: fit-content;
+  margin-top: 0.75rem;
+  padding: 0 0.625rem;
+  background: #111122;
+  color: #44ddcc;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 0;
+}
+
+.outfit[data-dress] [data-current] {
+  background: #ff3366;
+  color: #111122;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 2px solid #44ddcc;
+  background: repeating-conic-gradient(#44ddcc 0 25%, #223388 0 50%) 0 0 / var(--dither);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  border-color: #ff3366;
+  background: repeating-conic-gradient(#ff3366 0 25%, #441144 0 50%) 0 0 / var(--dither);
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 2px dotted #4466cc;
+}
+
+.outfit[data-dress] thead th {
+  color: #44ddcc;
+}

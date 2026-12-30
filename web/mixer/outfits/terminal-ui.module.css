@@ -1,0 +1,179 @@
+/* Terminal UI: a text program. Panes with their title set into the border, inverse video for what has focus, prompts,
+   numbered menus, and pictures made of character cells. Buff is focus, blue is data; nothing glows. */
+.outfit[data-dress] {
+  --cell: 0.75rem;
+  --water: #6faae0;
+  line-height: 1.5;
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.25rem 1ch;
+  background: #eceae3;
+  color: #111213;
+}
+
+.outfit[data-dress] h3 {
+  font-size: clamp(1.625rem, 3.6cqi, 2.75rem);
+  line-height: 1.2;
+}
+
+.outfit[data-dress] h3::before {
+  content: "> " / "";
+  color: var(--accent);
+}
+
+/* The block cursor. */
+.outfit[data-dress] h3::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1em;
+  margin-left: 0.25em;
+  background: var(--accent);
+  vertical-align: -0.12em;
+}
+
+.outfit[data-dress] :is([data-mix="panel-title"], blockquote, [data-block="prose"] h4) {
+  font-size: 1.0625rem;
+}
+
+.outfit[data-dress] [data-block="prose"] h4::before {
+  content: "## " / "";
+  color: var(--water);
+}
+
+/* The title sits in the pane's border. */
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"]) > [data-mix="panel-title"]:first-child {
+  align-self: flex-start;
+  margin-top: -2rem;
+  padding-inline: 1ch;
+  background: var(--bg);
+}
+
+.outfit[data-dress] caption {
+  position: relative;
+  top: -2rem;
+  height: 0;
+  padding: 0;
+  line-height: 1.5rem;
+}
+
+.outfit[data-dress] caption::first-line {
+  background: var(--bg);
+}
+
+.outfit[data-dress] :is([data-mix="panel-title"], thead th) {
+  color: var(--accent);
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  padding-inline: 1.5ch;
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])::before {
+  content: "[ " / "";
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])::after {
+  content: " ]" / "";
+}
+
+.outfit[data-dress] [data-quiet] {
+  border-color: transparent;
+}
+
+.outfit[data-dress] button:hover {
+  background: #ffffff;
+  color: #111213;
+}
+
+/* Character cells: water as dots, land as solid blocks with a stepped coast. */
+.outfit[data-dress] [data-mix="image"] {
+  background: radial-gradient(circle, #31577c 0 1.5px, transparent 2px) 0 0 / var(--cell) var(--cell) #111213;
+  border: 1px solid var(--border);
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  opacity: 1;
+}
+
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  inset: 25% 45% 0 0;
+  background: repeating-linear-gradient(90deg, transparent 0 1px, #ecd08f 1px var(--cell)), #111213;
+  clip-path: polygon(0 20%, 15% 20%, 15% 0, 45% 0, 45% 15%, 60% 15%, 60% 40%, 80% 40%, 80% 65%, 100% 65%, 100% 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="image"] i:last-child {
+  inset: 18% 10% 38% 62%;
+  background: repeating-linear-gradient(90deg, #111213 0 2px, transparent 2px var(--cell)), repeating-linear-gradient(#6faae0 0 5px, #111213 5px var(--cell));
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
+  inset: 35% 0 0 45%;
+  scale: -1 1;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
+  inset: 16% 62% 44% 10%;
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  border-left: 1px solid var(--water);
+}
+
+.outfit[data-dress] figcaption::before {
+  content: "-- " / "";
+}
+
+.outfit[data-dress] [data-block="list"] li::before {
+  content: "- " / "";
+  color: var(--water);
+}
+
+.outfit[data-dress] [data-block="menu"] {
+  counter-reset: item;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  padding: 0.25rem 1ch;
+  border: 0;
+  counter-increment: item;
+}
+
+.outfit[data-dress] [data-block="menu"] li::before {
+  content: counter(item) " " / "";
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: var(--accent);
+  color: #111213;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  background: repeating-linear-gradient(0deg, var(--water) 0 calc(var(--cell) - 2px), transparent calc(var(--cell) - 2px) var(--cell));
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: repeating-linear-gradient(0deg, var(--accent) 0 calc(var(--cell) - 2px), transparent calc(var(--cell) - 2px) var(--cell));
+}
+
+.outfit[data-dress] :is(th, td) {
+  padding-block: 0.3rem;
+  border-top: 0;
+}
+
+.outfit[data-dress] thead {
+  border-bottom: 1px dashed var(--border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .outfit[data-dress] h3::after {
+    animation: cursor 1.2s steps(1) infinite;
+  }
+}
+
+@keyframes cursor {
+  50% {
+    opacity: 0;
+  }
+}

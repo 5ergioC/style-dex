@@ -5,14 +5,15 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 ## Before writing
 
 1. Open `/en/mix/?style=<slug>` with the three wireframes. The colors, type, borders and shadows are already there: they come from the tokens of `samples/<slug>/sample.module.css`. Write only what is missing.
-2. Read the style's `traits` and `checklist` in `data/styles/<slug>.json`. The outfit has to show the ones that make it recognizable.
+2. See which wireframes `data/pairings.json` recommends for the style, and make those the best. The others only have to hold together. If looking at the result changes your mind, change the file: it is an opinion.
+3. Read the style's `traits` and `checklist` in `data/styles/<slug>.json`. The outfit has to show the ones that make it recognizable.
 
 ## Rules
 
 - Start every selector with `.outfit[data-dress]`. That makes it win over `mixer.module.css` whatever the order the files load in.
 - Never name a wireframe. Aim at what a block is, so the outfit also works on pages that do not exist yet.
 - Do not move blocks: the wireframe decides where things go. Spacing, padding and lines are yours.
-- Draw with CSS only, with no third-party images or fonts.
+- Draw with CSS, with no third-party images or fonts. This site's own frames in `public/sample-img` may be reused.
 - Text keeps a contrast of at least 4.5:1, or 3:1 when large. Text painted with a background needs a plain color under `@media (forced-colors: active)`.
 - A phone is `@container (max-width: 40rem)`, because the preview can be narrow on a wide screen.
 

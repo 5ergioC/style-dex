@@ -90,6 +90,21 @@ export const PageWireframeSchema = z
     });
   });
 
+/** The two or three wireframes that suit each style best, best first. An opinion drawn from its `use_when` and `avoid_when`, not a sourced fact. */
+export const PairingsSchema = z.record(slug, z.array(slug).min(2).max(3));
+
+/** Styles without a recommendation, and recommendations of something that does not exist or is repeated. */
+export function pairingProblems(pairings: z.infer<typeof PairingsSchema>, styles: string[], wireframes: string[]): string[] {
+  return [
+    ...styles.filter((style) => !pairings[style]).map((style) => `pairings.json: no wireframes for "${style}"`),
+    ...Object.entries(pairings).flatMap(([style, picks]) => [
+      ...(styles.includes(style) ? [] : [`pairings.json: unknown style "${style}"`]),
+      ...picks.filter((pick) => !wireframes.includes(pick)).map((pick) => `pairings.json: ${style} names unknown wireframe "${pick}"`),
+      ...(new Set(picks).size === picks.length ? [] : [`pairings.json: ${style} repeats a wireframe`]),
+    ]),
+  ];
+}
+
 export type PageWireframe = z.infer<typeof PageWireframeSchema>;
 export type PageBlock = PageWireframe["blocks"][number];
 export type PanelPart = (typeof PANEL_PARTS)[number];

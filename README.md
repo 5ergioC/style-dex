@@ -13,6 +13,7 @@ A catalog of web design styles, each with its specific name, what defines it, wh
 | Path | What |
 |---|---|
 | `data/styles/` | One JSON file per style, validated against the schema |
+| `data/pairings.json` | The wireframes recommended for each style |
 | `data/wireframes/` | One JSON file per page wireframe, for the mixer in development (`docs/mixer-plan.md`) |
 | `schema/` | The data contract (the `.ts` files are the source; the `.json` files are generated) |
 | `research/` | Notes, sources and the census behind the data |
