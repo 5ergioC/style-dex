@@ -52,6 +52,80 @@
       "Ondas opcionales que reaccionan al puntero"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One chrome object floats in the middle of a plain grey field, with a thin fringe of colour at its edges. The title above it is small and still, so the reflections are the only thing that moves.",
+      "es": "Un solo objeto de cromo flota en el centro de un campo gris y liso, con una franja fina de color en los bordes. El título de arriba es pequeño y quieto, así que los reflejos son lo único que se mueve."
+    },
+    "hierarchy": {
+      "en": [
+        "The chrome object",
+        "The title",
+        "The button with a metal rim"
+      ],
+      "es": [
+        "El objeto de cromo",
+        "El título",
+        "El botón con borde de metal"
+      ]
+    },
+    "structure": {
+      "en": "A wide, empty field for the object and plain text around it. The next blocks are flat greys, so the metal stays a single moment.",
+      "es": "Un campo ancho y vacío para el objeto y texto sencillo alrededor. Los bloques que siguen son grises planos, para que el metal sea un momento único."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 1,
+          "y": 5,
+          "w": 10,
+          "h": 5,
+          "step": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://shaders.paper.design/liquid-metal",
+      "https://reactbits.dev/backgrounds/liquid-chrome",
+      "https://threeui.com/buttons/liquid-metal-button/pill"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Mid-2020s WebGL shader effects",
     "notes": {

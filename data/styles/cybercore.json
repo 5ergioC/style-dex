@@ -50,6 +50,79 @@
       "Tipografía de exhibición ancha, futurista o tecno"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A thin glowing frame holds a chrome and blue collage. The name sits in the middle in wide, glowing letters with one outlined button to enter.",
+      "es": "Un marco fino y brillante contiene un collage de cromo y azul. El nombre va en el centro, en letras anchas que brillan, con un solo botón de contorno para entrar."
+    },
+    "hierarchy": {
+      "en": [
+        "The glowing name",
+        "The collage in its frame",
+        "The button to enter"
+      ],
+      "es": [
+        "El nombre que brilla",
+        "El collage en su marco",
+        "El botón para entrar"
+      ]
+    },
+    "structure": {
+      "en": "One centred window with a menu on top and a status bar at the foot. Smaller windows and stickers overlap around it, and the text stays in one plain dark panel.",
+      "es": "Una ventana centrada con un menú arriba y una barra de estado al pie. Ventanas más pequeñas y calcomanías se superponen alrededor, y el texto queda en un solo panel oscuro y liso."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://rei-music.neocities.org/",
+      "https://trends.daisyui.com/trend/cybercore/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Early-2020s revival of late-1990s and early-2000s sources",
     "place": "Pinterest, TikTok and online nostalgia communities",

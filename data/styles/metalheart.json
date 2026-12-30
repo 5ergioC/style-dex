@@ -49,6 +49,80 @@
       "Un solo color oscuro dominante, como azul acero o rojo sangre de buey"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A single column of one dark hue stands in the middle of an almost empty screen. A machined emblem opens it, the name follows in small wide capitals, and one bevelled button leads in.",
+      "es": "Una sola columna de un tono oscuro está en medio de una pantalla casi vacía. La abre un emblema de aspecto mecánico, sigue el nombre en mayúsculas pequeñas y anchas, y un botón biselado da la entrada."
+    },
+    "hierarchy": {
+      "en": [
+        "The metal emblem",
+        "The name in wide capitals",
+        "The button to enter"
+      ],
+      "es": [
+        "El emblema de metal",
+        "El nombre en mayúsculas anchas",
+        "El botón para entrar"
+      ]
+    },
+    "structure": {
+      "en": "A fixed, centred panel with visible seams and side bands left dark. Content is split into small framed cells around one larger cell.",
+      "es": "Un panel fijo y centrado, con uniones visibles y franjas oscuras a los lados. El contenido se reparte en celdas pequeñas con marco alrededor de una más grande."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://v4prophecy.2advanced.com/",
+      "https://v3.2advanced.com/v3expansionsreboot/",
+      "https://www.depthcore.com/archive/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Around 1998-2004",
     "year_start": 1998,

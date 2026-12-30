@@ -58,6 +58,79 @@
       "El contenido encima es sencillo: tipografía grande y pocos botones"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "One colour field fills the whole screen, melting from one hue to the next. A large, light title floats in the middle with two lines of text, and a single button waits near the foot.",
+      "es": "Un solo campo de color llena toda la pantalla y se funde de un tono al siguiente. Un título grande y liviano flota en el centro con dos líneas de texto, y un único botón espera cerca del pie."
+    },
+    "hierarchy": {
+      "en": [
+        "The colour field",
+        "The centred title",
+        "The single button"
+      ],
+      "es": [
+        "El campo de color",
+        "El título centrado",
+        "El botón único"
+      ]
+    },
+    "structure": {
+      "en": "The gradient is the background and the content is minimal: one centred group and a small floating bar of controls. Lower sections turn to plain, light surfaces.",
+      "es": "El degradado es el fondo y el contenido es mínimo: un grupo centrado y una barra pequeña de controles que flota. Las secciones de abajo pasan a superficies claras y sencillas."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 6,
+          "step": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://shadergradient.co/",
+      "https://shaders.paper.design/mesh-gradient"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2020s WebGL hero backgrounds; name taken from vector-tool gradient meshes",
     "notes": {

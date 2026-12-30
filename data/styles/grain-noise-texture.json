@@ -57,6 +57,78 @@
       "Grano más grueso para aspectos de risografía, fotocopia o cartel de cine"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A medium title of two lines at the left, over a soft gradient whose speckle is only noticed up close. Two small buttons follow, and a large picture takes the lower half.",
+      "es": "Un título mediano de dos líneas a la izquierda, sobre un degradado suave cuyo grano solo se nota de cerca. Siguen dos botones pequeños, y una imagen grande ocupa la mitad de abajo."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The large picture",
+        "The text and the buttons"
+      ],
+      "es": [
+        "El título",
+        "La imagen grande",
+        "El texto y los botones"
+      ]
+    },
+    "structure": {
+      "en": "A plain, orderly layout: one reading column on a clean sheet and side notes. The texture belongs to the ground and the pictures, not to the layout.",
+      "es": "Una estructura sencilla y ordenada: una columna de lectura sobre una hoja limpia y notas al lado. La textura es del fondo y de las imágenes, no de la estructura."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 6,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://linear.app/",
+      "https://css-tricks.com/grainy-gradients/",
+      "https://shaders.paper.design/grain-gradient"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2020s web, borrowing from print and film",
     "notes": {

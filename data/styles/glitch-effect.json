@@ -49,6 +49,76 @@
       "Líneas de escaneo y ruido"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A dark, almost empty screen shows one scene, broken now and then into shifted slices with red and cyan edges. A short, quiet warning with one button comes before anything flashes.",
+      "es": "Una pantalla oscura y casi vacía muestra una sola escena, que de vez en cuando se rompe en franjas corridas con bordes rojos y cian. Antes de cualquier destello hay una advertencia corta y sobria con un solo botón."
+    },
+    "hierarchy": {
+      "en": [
+        "The title with its split edges",
+        "The broken picture",
+        "The text and the button"
+      ],
+      "es": [
+        "El título con los bordes separados",
+        "La imagen rota",
+        "El texto y el botón"
+      ]
+    },
+    "structure": {
+      "en": "Plain black panels with thin lines hold the content. The effect stays in the first screen and in short moments, never under text to read.",
+      "es": "Paneles negros y sencillos, con líneas finas, llevan el contenido. El efecto queda en la primera pantalla y en momentos cortos, nunca debajo de un texto para leer."
+    },
+    "wireframe": {
+      "rows": 8,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 3,
+          "w": 8,
+          "h": 5,
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 4,
+          "w": 4,
+          "h": 2,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 8,
+          "y": 6,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://threejs.org/examples/webgl_postprocessing_glitch.html"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Glitch art with 20th-century roots; CSS and WebGL glitch effects on the web",
     "notes": {

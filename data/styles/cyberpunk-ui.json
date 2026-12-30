@@ -57,6 +57,77 @@
       "Opcional: líneas de barrido, desplazamiento cromático o un glitch breve al pasar el cursor"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A heavy uppercase title in several short lines holds the left side, with an outlined button below it. The art fills the right, and a menu bar with its corners cut hangs from the top edge.",
+      "es": "Un título pesado en mayúsculas, en varias líneas cortas, ocupa la izquierda, con un botón de contorno debajo. La ilustración llena la derecha, y una barra de menú con las esquinas cortadas cuelga del borde de arriba."
+    },
+    "hierarchy": {
+      "en": [
+        "The uppercase title",
+        "The art on the right",
+        "The text and the outlined button"
+      ],
+      "es": [
+        "El título en mayúsculas",
+        "La ilustración de la derecha",
+        "El texto y el botón de contorno"
+      ]
+    },
+    "structure": {
+      "en": "Notched panels on a visible grid, each with a thin outline and a machine-style label. The next section shows its first cards at the foot of the screen.",
+      "es": "Paneles con muescas sobre una cuadrícula visible, cada uno con un contorno fino y una etiqueta de máquina. La sección siguiente asoma sus primeras tarjetas al pie de la pantalla."
+    },
+    "wireframe": {
+      "rows": 7,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 7,
+          "h": 3,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 6,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.cyberpunk.net/",
+      "https://augmented-ui.com/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Sci-fi film and game HUDs; web frameworks 2010s-2020s",
     "notes": {
