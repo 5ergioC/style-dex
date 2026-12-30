@@ -20,10 +20,14 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 
 | Selector | What it is |
 |---|---|
-| `[data-block="nav"]`, `"title"`, `"text"`, `"actions"`, `"tags"`, `"image"`, `"panel"` | A block of the wireframe |
-| `[data-block="panel"][data-kind="picture"]`, `"words"`, `"form"` | A panel with an image, with text only, or with a field |
+| `[data-block="nav"]`, `"title"`, `"text"`, `"actions"`, `"tags"`, `"image"`, `"panel"`, `"prose"`, `"quote"`, `"list"`, `"menu"`, `"chart"`, `"table"` | A block of the wireframe |
+| `[data-block="panel"][data-kind="picture"]`, `"words"`, `"figure"`, `"form"` | A panel with an image, with text only, with a large number, or with a field |
+| `[data-wide]` | A block as wide as the page, with nothing beside it |
 | `[data-n="0"]`, `"1"`, `"2"` | Turns that repeat, to vary color from one block or image to the next |
 | `h3`, `[data-mix="panel-title"]` | The page's title and a panel's title |
 | `[data-mix="image"]` and its two empty `i` | A picture, and the two shapes to draw it with |
 | `[data-mix="button"]`, `[data-mix="tag"]`, `[data-quiet]` | A button, a filter, and the secondary ones |
-| `[data-mix="field"]`, `input`, `[data-mix="price"]` | A field with its button, and a price |
+| `[data-mix="field"]`, `input`, `[data-mix="price"]`, `[data-mix="figure"]` | A field with its button, a price, and a large number |
+| `blockquote`, `figcaption` | A quote and who said it |
+| `[data-mix="chart"] i` and `span` | A bar and its label |
+| `th`, `td`, `[data-current]` | Table cells, and the chosen item of a side menu |

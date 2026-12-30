@@ -2,7 +2,7 @@ import { z } from "zod";
 import { list, slug, text, WIREFRAME_COLUMNS } from "./style.schema";
 
 /** What a panel can hold, in the order it is stacked. */
-export const PANEL_PARTS = ["image", "title", "text", "price", "action", "field"] as const;
+export const PANEL_PARTS = ["image", "title", "text", "figure", "price", "action", "field"] as const;
 
 const cell = z.number().int().min(0);
 /** Position and size in grid cells, counted from the top left. */
@@ -24,9 +24,21 @@ const PageBlockSchema = z.discriminatedUnion("role", [
     holds: z.array(z.enum(PANEL_PARTS)).min(1),
     title: text.optional(),
     text: text.optional(),
+    /** One number, large. Written as "00": the page never shows made-up figures. */
+    figure: text.optional(),
     price: text.optional(),
     action: text.optional(),
   }),
+  /** Running text: one item per paragraph. */
+  z.strictObject({ role: z.literal("prose"), ...place, title: text.optional(), paragraphs: list }),
+  z.strictObject({ role: z.literal("quote"), ...place, text, source: text }),
+  /** Links under a heading, such as the contents of an article. */
+  z.strictObject({ role: z.literal("list"), ...place, title: text, items: list }),
+  /** Side menu: the first is the page being seen. */
+  z.strictObject({ role: z.literal("menu"), ...place, items: list }),
+  /** Bars, 0 to 100. They are only a shape: the page prints no values. */
+  z.strictObject({ role: z.literal("chart"), ...place, title: text, labels: list, values: z.array(z.number().int().min(0).max(100)).min(2) }),
+  z.strictObject({ role: z.literal("table"), ...place, title: text, columns: list, lines: z.array(list).min(1) }),
 ]);
 
 /** A whole page that belongs to no style. The words say what goes in each place: no made-up companies, people or figures. */
@@ -56,14 +68,23 @@ export const PageWireframeSchema = z
         const apart = block.x >= other.x + other.w || other.x >= block.x + block.w || block.y >= other.y + other.h || other.y >= block.y + block.h;
         if (!apart) issue(path, `block overlaps block ${j}`);
       });
-      if ("items" in block) {
-        sameLength([...path, "items"], block.items);
-        if (block.items.en.length === 0) issue([...path, "items"], "needs at least one item");
+      const lists = { items: "items" in block && block.items, paragraphs: "paragraphs" in block && block.paragraphs, labels: "labels" in block && block.labels, columns: "columns" in block && block.columns };
+      for (const [key, value] of Object.entries(lists)) {
+        if (!value) continue;
+        sameLength([...path, key], value);
+        if (value.en.length === 0) issue([...path, key], "needs at least one item");
+      }
+      if (block.role === "chart" && block.labels.en.length !== block.values.length) issue([...path, "values"], "needs one value per label");
+      if (block.role === "table") {
+        block.lines.forEach((line, j) => {
+          sameLength([...path, "lines", j], line);
+          if (line.en.length !== block.columns.en.length) issue([...path, "lines", j], "needs one cell per column");
+        });
       }
       if (block.role !== "panel") return;
       const needed = new Set(block.holds.flatMap((part) => (part === "image" ? [] : part === "field" ? (["title", "action"] as const) : [part])));
       if (new Set(block.holds).size !== block.holds.length) issue([...path, "holds"], "each part appears once");
-      for (const key of ["title", "text", "price", "action"] as const) {
+      for (const key of ["title", "text", "figure", "price", "action"] as const) {
         if (needed.has(key) !== Boolean(block[key])) issue([...path, key], needed.has(key) ? "the panel holds this part but has no words for it" : "the panel does not hold this part");
       }
     });

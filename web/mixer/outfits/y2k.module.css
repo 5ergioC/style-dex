@@ -73,6 +73,54 @@
   height: 34%;
 }
 
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1.25rem 1.75rem;
+  border: 2px solid rgb(255 255 255 / 0.9);
+  border-radius: 28px;
+  background: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.55) 48%, rgb(255 214 240 / 0.75) 52%, rgb(255 236 250 / 0.9));
+  box-shadow: 0 10px 24px rgb(148 0 211 / 0.2);
+  color: #7a00b0;
+}
+
+.outfit[data-dress] blockquote {
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-block="prose"] h4 {
+  color: #7a00b0;
+  font-family: var(--font);
+  font-weight: 700;
+}
+
+.outfit[data-dress] [data-mix="figure"] {
+  color: #7a00b0;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  padding-inline: 1.125rem;
+  border-left: 0;
+  border-radius: 999px;
+}
+
+.outfit[data-dress] [data-block="menu"] [data-current] {
+  background: linear-gradient(#ffd6ec, #ff9fd2 48%, #ff69b4 52%, #ff9fd2);
+  box-shadow: 0 8px 18px rgb(255 105 180 / 0.45);
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border-radius: 16px 16px 0 0;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0) 12%, rgb(255 255 255 / 0.75) 28%, rgb(255 255 255 / 0) 46%), linear-gradient(#ff69b4, #b9a7ff);
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(even) i {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0) 12%, rgb(255 255 255 / 0.75) 28%, rgb(255 255 255 / 0) 46%), linear-gradient(#a6f03c, #8fe3ff);
+}
+
+.outfit[data-dress] thead th {
+  color: #7a00b0;
+}
+
 @media (forced-colors: active) {
   .outfit[data-dress] h3 {
     background: none;

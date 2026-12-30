@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { WIREFRAME_COLUMNS } from "@schema/style.schema";
 import type { PanelPart } from "@schema/wireframe.schema";
 import frame from "@/samples/template.module.css";
 import { siteClassFor } from "@/samples/registry";
@@ -22,6 +23,8 @@ function PanelPiece({ part, panel, n }: { part: PanelPart; panel: PanelBlock; n:
       return <h4 data-mix="panel-title">{panel.title}</h4>;
     case "text":
       return <p>{panel.text}</p>;
+    case "figure":
+      return <p data-mix="figure">{panel.figure}</p>;
     case "price":
       return <p data-mix="price">{panel.price}</p>;
     case "action":
@@ -68,6 +71,82 @@ function Block({ block, brand, n }: { block: PageBlock; brand: string; n: number
           {item}
         </button>
       ));
+    case "prose":
+      return (
+        <>
+          {block.title ? <h4>{block.title}</h4> : null}
+          {block.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </>
+      );
+    case "quote":
+      return (
+        <figure>
+          <blockquote>{block.text}</blockquote>
+          <figcaption>{block.source}</figcaption>
+        </figure>
+      );
+    case "list":
+      return (
+        <>
+          <h4 data-mix="panel-title">{block.title}</h4>
+          <ul>
+            {block.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </>
+      );
+    case "menu":
+      return (
+        <ul>
+          {block.items.map((item, i) => (
+            <li key={item} data-current={i === 0 || undefined}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      );
+    case "chart":
+      return (
+        <>
+          <h4 data-mix="panel-title">{block.title}</h4>
+          <ol data-mix="chart">
+            {block.labels.map((label, i) => (
+              <li key={label}>
+                <i style={{ "--bar": block.values[i] / 100 } as CSSProperties} />
+                <span>{label}</span>
+              </li>
+            ))}
+          </ol>
+        </>
+      );
+    case "table":
+      return (
+        <table>
+          <caption data-mix="panel-title">{block.title}</caption>
+          <thead>
+            <tr>
+              {block.columns.map((column) => (
+                <th key={column} scope="col">
+                  {column}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {block.lines.map(([first, ...rest]) => (
+              <tr key={first}>
+                <th scope="row">{first}</th>
+                {rest.map((cell) => (
+                  <td key={cell}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      );
     case "panel":
       return block.holds.map((part) => <PanelPiece key={part} part={part} panel={block} n={n} />);
   }
@@ -75,7 +154,7 @@ function Block({ block, brand, n }: { block: PageBlock; brand: string; n: number
 
 /** Tells an outfit what a panel is without naming the page it is on. */
 const kindOf = (block: PageBlock) =>
-  block.role !== "panel" ? undefined : block.holds.includes("image") ? "picture" : block.holds.includes("field") ? "form" : "words";
+  block.role !== "panel" ? undefined : block.holds.includes("image") ? "picture" : block.holds.includes("field") ? "form" : block.holds.includes("figure") ? "figure" : "words";
 
 /**
  * A page wireframe as real HTML in a style. The style's tokens come from its sample's .site class, which every style
@@ -90,6 +169,7 @@ export function MixedPage({ page, style, brand, label }: { page: PageWireframe; 
             key={i}
             data-block={block.role}
             data-kind={kindOf(block)}
+            data-wide={block.w === WIREFRAME_COLUMNS || undefined}
             data-n={i % 3}
             style={{ "--col": `${block.x + 1} / span ${block.w}`, "--row": `${block.y + 1} / span ${block.h}` } as CSSProperties}
           >

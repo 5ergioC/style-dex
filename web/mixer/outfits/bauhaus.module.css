@@ -24,6 +24,11 @@
   border-left: var(--ink);
 }
 
+.outfit[data-dress] [data-block="image"][data-wide] {
+  border-left: 0;
+  border-block: var(--ink);
+}
+
 .outfit[data-dress] [data-block="actions"] {
   gap: 0;
 }
@@ -32,21 +37,21 @@
   margin-left: -2px;
 }
 
-.outfit[data-dress] [data-block="panel"] {
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   border-width: 2px;
   margin: 0 -2px -2px 0;
 }
 
-.outfit[data-dress] [data-block="panel"][data-kind="words"] {
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
   background: #f2b705;
 }
 
-.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="0"] {
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
   background: #d7261e;
   color: #fff;
 }
 
-.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="1"] {
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
   background: #1f4e9c;
   color: #fff;
 }
@@ -103,5 +108,58 @@
   .outfit[data-dress] [data-block="image"] {
     border-left: 0;
     border-top: var(--ink);
+  }
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding-left: clamp(4.5rem, 9cqi, 7rem);
+  border: var(--ink);
+  background: #f2b705 linear-gradient(#d7261e, #d7261e) left / clamp(3rem, 6cqi, 5rem) 100% no-repeat;
+  color: #111;
+}
+
+.outfit[data-dress] [data-block="menu"] {
+  padding: 0;
+  border-right: var(--ink);
+}
+
+.outfit[data-dress] [data-block="menu"] ul {
+  gap: 0;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  padding: 0.875rem clamp(0.75rem, 2cqi, 1.75rem);
+  border-left: 0;
+  border-bottom: var(--ink);
+}
+
+.outfit[data-dress] [data-current] {
+  background: #d7261e;
+  color: #fff;
+}
+
+.outfit[data-dress] [data-mix="chart"] {
+  gap: 0;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(3n + 2) i {
+  background: #1f4e9c;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:nth-child(3n) i {
+  background: #f2b705;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: var(--ink);
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="menu"] {
+    border-right: 0;
+  }
+  .outfit[data-dress] [data-block="menu"] li {
+    flex: 1 1 auto;
+    border-right: var(--ink);
   }
 }

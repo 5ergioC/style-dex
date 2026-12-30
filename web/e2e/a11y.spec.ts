@@ -40,18 +40,20 @@ for (const style of OUTFITS) {
 
   test(`mixer: ${style} keeps its title with forced colors and stays still with reduced motion`, async ({ page }) => {
     await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
-    await page.goto(`/en/mix/?style=${style}`);
-    const mixed = page.locator(`[data-dress="${style}"]`);
-    await expect(mixed).toBeVisible();
-    const found = await mixed.evaluate((root) => ({
-      title: getComputedStyle(root.querySelector("h3")!).color,
-      moving: [...root.querySelectorAll("*")].filter((el) => {
-        const { transitionDuration, animationName } = getComputedStyle(el);
-        return animationName !== "none" || transitionDuration.split(", ").some((time) => time !== "0s");
-      }).length,
-    }));
-    expect(found.title, "a see-through title").not.toMatch(/^rgba\(.*, 0\)$/);
-    expect(found.moving).toBe(0);
+    for (const wireframe of WIREFRAMES) {
+      await page.goto(`/en/mix/?page=${wireframe}&style=${style}`);
+      const mixed = page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`);
+      await expect(mixed).toBeVisible();
+      const found = await mixed.evaluate((root) => ({
+        title: getComputedStyle(root.querySelector("h3")!).color,
+        moving: [...root.querySelectorAll("*")].filter((el) => {
+          const { transitionDuration, animationName } = getComputedStyle(el);
+          return animationName !== "none" || transitionDuration.split(", ").some((time) => time !== "0s");
+        }).length,
+      }));
+      expect(found.title, "a see-through title").not.toMatch(/^rgba\(.*, 0\)$/);
+      expect(found.moving).toBe(0);
+    }
   });
 }
 
@@ -63,7 +65,7 @@ async function fadedTexts(page: Page) {
   const root = page.locator("[data-page]");
   const texts = await root.evaluate((el) => {
     const outer = el.getBoundingClientRect();
-    return [...el.querySelectorAll("h3, h4, p, button, strong, span > span")].map((node) => {
+    return [...el.querySelectorAll("h3, h4, p, button, strong, span > span, li:not(:has(*)), li > span, blockquote, figcaption, caption, th, td")].map((node) => {
       const range = document.createRange();
       range.selectNodeContents(node);
       const box = range.getBoundingClientRect();

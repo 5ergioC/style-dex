@@ -1,0 +1,196 @@
+{
+  "slug": "article",
+  "name": {
+    "en": "Article",
+    "es": "Artículo"
+  },
+  "summary": {
+    "en": "Holds a long text that people read from start to end.",
+    "es": "Sostiene un texto largo que la gente lee de principio a fin."
+  },
+  "use_when": {
+    "en": [
+      "You publish news, guides, essays or case studies",
+      "Reading comfortably matters more than anything around the text"
+    ],
+    "es": [
+      "Publicas noticias, guías, ensayos o casos de estudio",
+      "Leer con comodidad importa más que todo lo que rodea al texto"
+    ]
+  },
+  "rows": 20,
+  "blocks": [
+    {
+      "role": "nav",
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "h": 1,
+      "items": {
+        "en": [
+          "Work",
+          "Prices",
+          "Contact"
+        ],
+        "es": [
+          "Trabajo",
+          "Precios",
+          "Contacto"
+        ]
+      }
+    },
+    {
+      "role": "title",
+      "x": 0,
+      "y": 1,
+      "w": 9,
+      "h": 2,
+      "text": {
+        "en": "What the reader is going to learn",
+        "es": "Lo que el lector va a aprender"
+      }
+    },
+    {
+      "role": "text",
+      "x": 0,
+      "y": 3,
+      "w": 9,
+      "h": 1,
+      "text": {
+        "en": "Author, date and reading time",
+        "es": "Autor, fecha y tiempo de lectura"
+      }
+    },
+    {
+      "role": "image",
+      "x": 0,
+      "y": 4,
+      "w": 12,
+      "h": 4
+    },
+    {
+      "role": "list",
+      "x": 0,
+      "y": 8,
+      "w": 3,
+      "h": 3,
+      "title": {
+        "en": "In this article",
+        "es": "En este artículo"
+      },
+      "items": {
+        "en": [
+          "The problem",
+          "What we tried",
+          "What worked"
+        ],
+        "es": [
+          "El problema",
+          "Qué probamos",
+          "Qué funcionó"
+        ]
+      }
+    },
+    {
+      "role": "prose",
+      "x": 3,
+      "y": 8,
+      "w": 8,
+      "h": 3,
+      "title": {
+        "en": "The problem",
+        "es": "El problema"
+      },
+      "paragraphs": {
+        "en": [
+          "Open with the situation your reader already knows. Two or three sentences are enough to make them feel that this text is about them.",
+          "Then say what changes. Short paragraphs, one idea in each, and the important word near the start of the line."
+        ],
+        "es": [
+          "Empieza con la situación que tu lector ya conoce. Dos o tres frases bastan para que sienta que este texto habla de lo suyo.",
+          "Después di qué cambia. Párrafos cortos, una idea en cada uno, y la palabra importante cerca del comienzo de la línea."
+        ]
+      }
+    },
+    {
+      "role": "quote",
+      "x": 3,
+      "y": 11,
+      "w": 9,
+      "h": 2,
+      "text": {
+        "en": "The sentence you would like people to remember goes here.",
+        "es": "Aquí va la frase que te gustaría que la gente recordara."
+      },
+      "source": {
+        "en": "Who said it",
+        "es": "Quién la dijo"
+      }
+    },
+    {
+      "role": "prose",
+      "x": 3,
+      "y": 13,
+      "w": 8,
+      "h": 2,
+      "title": {
+        "en": "What worked",
+        "es": "Qué funcionó"
+      },
+      "paragraphs": {
+        "en": [
+          "Close with something the reader can use today: a step, a list or a question worth keeping."
+        ],
+        "es": [
+          "Cierra con algo que el lector pueda usar hoy: un paso, una lista o una pregunta que valga la pena guardar."
+        ]
+      }
+    },
+    {
+      "role": "panel",
+      "x": 0,
+      "y": 16,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title"
+      ],
+      "title": {
+        "en": "Next article",
+        "es": "Siguiente artículo"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 4,
+      "y": 16,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title"
+      ],
+      "title": {
+        "en": "A related one",
+        "es": "Uno relacionado"
+      }
+    },
+    {
+      "role": "panel",
+      "x": 8,
+      "y": 16,
+      "w": 4,
+      "h": 4,
+      "holds": [
+        "image",
+        "title"
+      ],
+      "title": {
+        "en": "The most read",
+        "es": "El más leído"
+      }
+    }
+  ],
+  "status": "draft"
+}
