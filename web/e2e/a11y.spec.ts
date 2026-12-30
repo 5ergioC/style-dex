@@ -152,3 +152,18 @@ test("trying a style is announced and can be removed with the keyboard", async (
   await expect(page.getByRole("status").filter({ hasText: "Style removed." })).toHaveCount(1);
   await expect(page.locator("#main")).toBeFocused();
 });
+
+test("axe: the copied HTML of every wireframe, with its landmarks", async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text) } });
+  });
+  for (const wireframe of WIREFRAMES) {
+    await page.goto(`/en/mix/?page=${wireframe}&style=risograph&first=style`);
+    await expect(page.locator(`[data-dress="risograph"][data-page="${wireframe}"]`)).toBeVisible();
+    await page.getByRole("button", { name: "Copy HTML" }).click();
+    await expect(page.getByText("Copied").first()).toBeVisible();
+    await page.setContent(await page.evaluate(() => (window as unknown as { copied: string }).copied));
+    const { violations: found } = await new AxeBuilder({ page }).analyze();
+    expect(found.map(({ id }) => id), wireframe).toEqual([]);
+  }
+});

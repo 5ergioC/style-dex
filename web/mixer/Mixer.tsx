@@ -6,6 +6,7 @@ import { Wireframe } from "@/components/Wireframe";
 import { earlyChecked } from "@/lib/earlyInput";
 import { format, type Locale } from "@/lib/i18n";
 import { useQuerySync } from "@/lib/useQuerySync";
+import { pageBrief } from "./brief";
 import { copyFor } from "./copy";
 import { FullScreen } from "./FullScreen";
 import { documentOf } from "./markup";
@@ -16,18 +17,7 @@ import { drawingOf, type PageWireframe } from "./pages";
 import { StylePicker } from "./StylePicker";
 import css from "./mixer.module.css";
 
-export type MixStyle = { slug: string; name: string; search: string; brief: string; best: string[]; avoid: string[]; hero?: string };
-
-/** The page as text for an agent, which cannot see the drawing. */
-function pageBrief(page: PageWireframe, locale: Locale): string {
-  const { ui } = copyFor(locale);
-  const lines = page.blocks.map((block) => {
-    const { role, x, y, w, h } = block;
-    const detail = "holds" in block ? block.holds.join(", ") : "form" in block ? block.form : "align" in block ? block.align : "";
-    return `- ${role}${detail ? ` (${detail})` : ""}: ${x + 1}-${x + w} / ${y + 1}-${y + h}`;
-  });
-  return `${format(ui.page, { name: page.name, rows: page.rows }, locale)}\n${page.summary}\n\n${lines.join("\n")}\n`;
-}
+export type MixStyle = { slug: string; name: string; search: string; brief: string; best: string[]; avoid: string[]; hero?: string; composition?: string };
 
 /** The CSS of a style, fetched ahead: Safari only lets a page copy right after the click. Null until it arrives. */
 function useStylesheet(slug: string) {
@@ -136,7 +126,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
           <button ref={opener} type="button" className="btn btn-ghost" onClick={() => setFull(true)}>
             {ui.full}
           </button>
-          <CopyButton text={`${pageBrief(shown, locale)}\n${style.brief}`} labels={{ idle: ui.copy, done: ui.copied, failed: ui.failed }} />
+          <CopyButton text={[pageBrief(shown, locale), arranged && style.composition, style.brief].filter(Boolean).join("\n\n")} labels={{ idle: ui.copy, done: ui.copied, failed: ui.failed }} />
           <CopyButton text={html} disabled={sheet === null} labels={{ idle: ui.html, done: ui.copied, failed: ui.failed }} className="btn btn-ghost" />
         </div>
 

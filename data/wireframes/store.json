@@ -28,13 +28,13 @@
       "h": 1,
       "items": {
         "en": [
-          "Work",
-          "Prices",
+          "Shop",
+          "Shipping",
           "Contact"
         ],
         "es": [
-          "Trabajo",
-          "Precios",
+          "Tienda",
+          "Envíos",
           "Contacto"
         ]
       }

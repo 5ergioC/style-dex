@@ -8,8 +8,8 @@ function section(title: string, body: string | undefined): string {
   return body && body.trim() ? `## ${title}\n\n${body.trim()}\n` : "";
 }
 
-/** The layout as text: an agent cannot see the drawing, so its blocks are listed with their cells. */
-function compositionText({ status, hero, hierarchy, structure, wireframe }: Composition, locale: Locale): string {
+/** The layout as text: an agent cannot see the drawing, so its blocks are listed with their cells, unless a page already gives them. */
+export function compositionText({ status, hero, hierarchy, structure, wireframe }: Composition, locale: Locale, withCells = true): string {
   const { brief: b, style: s } = getMessages(locale);
   const blocks = wireframe.blocks.map(({ role, form, quiet, x, y, w, h, step }) => {
     const cells = format(b.wireframeBlock, { x1: x + 1, x2: x + w, y1: y + 1, y2: y + h }, locale);
@@ -20,7 +20,7 @@ function compositionText({ status, hero, hierarchy, structure, wireframe }: Comp
     `**${s.hero}.** ${pick(hero, locale)!.value}`,
     `**${s.hierarchy}:**\n\n${pick(hierarchy, locale)!.value.map((item, i) => `${i + 1}. ${item}`).join("\n")}`,
     `**${s.structure}.** ${pick(structure, locale)!.value}`,
-    `${format(b.wireframe, { rows: wireframe.rows }, locale)}\n\n${bullets(blocks)}`,
+    withCells ? `${format(b.wireframe, { rows: wireframe.rows }, locale)}\n\n${bullets(blocks)}` : "",
   ]
     .filter(Boolean)
     .join("\n\n");
@@ -42,9 +42,10 @@ export function uniqueAliases(style: Style): string[] {
 
 /**
  * Markdown brief for an AI agent, in the reader's language with English fallback per field.
+ * Without the composition for the mixer, where the page already says what goes where.
  * Used by the copy buttons and by the static /styles/<slug>.md (English) and /<locale>/briefs/<slug>.md files.
  */
-export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_LOCALE): string {
+export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_LOCALE, withComposition = true): string {
   const m = getMessages(locale);
   const b = m.brief;
   const t = <T,>(field: { en: T } | undefined) => pick(field, locale)?.value;
@@ -68,7 +69,7 @@ export function styleBrief(style: Style, siteUrl = "", locale: Locale = DEFAULT_
     header + "\n",
     section(b.prompt, t(style.prompt)),
     section(b.traits, bullets(t(style.traits))),
-    section(m.style.composition, style.composition && compositionText(style.composition, locale)),
+    section(m.style.composition, withComposition && style.composition ? compositionText(style.composition, locale) : undefined),
     section(b.useWhen, bullets(t(style.use_when))),
     section(b.avoidWhen, bullets(t(style.avoid_when))),
     section(b.palette, [t(style.palette?.guidance), swatches].filter(Boolean).join("\n\n")),

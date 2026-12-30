@@ -8,6 +8,14 @@ function indented(element: Element, depth: number): string {
   return [pad + open, ...[...element.children].map((child) => indented(child, depth + 1)), pad + close].join("\n");
 }
 
+/** The same element with another tag. */
+function retag(element: Element, tag: string) {
+  const changed = document.createElement(tag);
+  for (const { name, value } of element.attributes) changed.setAttribute(name, value);
+  changed.append(...element.childNodes);
+  element.replaceWith(changed);
+}
+
 /** The previewed page as one HTML file that works on its own, with the CSS of /mix/<slug>.css (./stylesheet.ts) inside. */
 export function documentOf(preview: Element, { css, title, lang, note }: { css: string; title: string; lang: string; note: string }): string {
   const frame = preview.cloneNode(true) as Element;
@@ -15,6 +23,9 @@ export function documentOf(preview: Element, { css, title, lang, note }: { css: 
   frame.removeAttribute("role");
   frame.removeAttribute("aria-label");
   frame.firstElementChild!.className = "page site outfit";
+  // The preview cannot say this, because it stands inside the main content of another page.
+  retag(frame.firstElementChild!.firstElementChild!, "header");
+  retag(frame.firstElementChild!, "main");
   const body = indented(frame, 1).replace(/<(\/?)h([34])\b/g, (_, slash, level) => `<${slash}h${Number(level) - 2}`);
   return `<!DOCTYPE html>
 <html lang="${lang}">

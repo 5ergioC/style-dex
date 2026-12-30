@@ -245,8 +245,8 @@
     }
   },
   "prompt": {
-    "en": "Design this page as if it were printed on a Risograph. Use only two spot inks, fluorescent pink and a mid blue, on an off-white paper tone, and let overlapping shapes mix with mix-blend-mode: multiply. Offset the blue layer by about 2px to suggest misregistration, and add a subtle static grain overlay with an SVG feTurbulence filter. Headlines in a chunky grotesque; body text dark and solid with at least 4.5:1 contrast. No gradients, no drop shadows.",
-    "es": "Diseña esta página como si estuviera impresa en una Risograph. Usa solo dos tintas planas, rosa fluorescente y un azul medio, sobre un tono papel, y deja que las formas que se cruzan se mezclen con mix-blend-mode: multiply. Desplaza la capa azul unos 2px para sugerir desregistro y añade una capa de grano estática y sutil con un filtro SVG feTurbulence. Titulares en una grotesca gruesa; texto corrido oscuro y sólido con contraste de al menos 4.5:1. Sin degradados ni sombras."
+    "en": "Design this page as if it were printed on a Risograph. Use two spot inks, fluorescent pink and a mid blue, or three at most with yellow, on an off-white paper tone, and let overlapping shapes mix with mix-blend-mode: multiply. Offset the blue layer by about 2px to suggest misregistration, and add a subtle static grain overlay with an SVG feTurbulence filter. Headlines in a chunky grotesque; body text dark and solid with at least 4.5:1 contrast. No gradients, no drop shadows.",
+    "es": "Diseña esta página como si estuviera impresa en una Risograph. Usa dos tintas planas, rosa fluorescente y un azul medio, o como mucho tres con amarillo, sobre un tono papel, y deja que las formas que se cruzan se mezclen con mix-blend-mode: multiply. Desplaza la capa azul unos 2px para sugerir desregistro y añade una capa de grano estática y sutil con un filtro SVG feTurbulence. Titulares en una grotesca gruesa; texto corrido oscuro y sólido con contraste de al menos 4.5:1. Sin degradados ni sombras."
   },
   "examples": [
     {

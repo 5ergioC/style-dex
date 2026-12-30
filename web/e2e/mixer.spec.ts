@@ -85,7 +85,9 @@ test("mixer: the first screen changes the page, the address and the brief, and c
   expect(await imageIsAbove()).toBe(true);
   await expect(page).toHaveURL(/first=style$/);
   await page.getByRole("button", { name: "Copy brief for my agent" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-copied", /- title \(center\): 2-11 \/ 7-8/);
+  await expect(page.locator("html")).toHaveAttribute("data-copied", /\*\*Page title\*\* \(centered\), columns 2-11, rows 7-8:[\s\S]*Layout and hierarchy[\s\S]*First screen/);
+  // One grid only: the style's own would contradict the page's.
+  await expect(page.locator("html")).not.toHaveAttribute("data-copied", /Wireframe of the first screen/);
   await page.locator("#mix-first").selectOption("page");
   expect(await imageIsAbove()).toBe(false);
   await expect(page).toHaveURL(/style=art-deco$/);
@@ -106,7 +108,7 @@ test("mixer: choosing changes the preview, the address and the brief", async ({ 
   await expect(page.locator('[data-dress="y2k"][data-page="store"]')).toBeVisible();
   await expect(page).toHaveURL(/\?page=store&style=y2k$/);
   await page.getByRole("button", { name: "Copy brief for my agent" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-copied", /Page to build: Shop[\s\S]*panel \(image, title, price, action\)[\s\S]*Y2K/);
+  await expect(page.locator("html")).toHaveAttribute("data-copied", /Page to build: Shop[\s\S]*\*\*Panel\*\*, columns 1-4, rows 5-8: picture \+ title "[\s\S]*Y2K/);
 });
 
 test("mixer: stays out of search while it is unfinished", async ({ page }) => {
@@ -187,7 +189,7 @@ for (const style of [...OUTFITS, "de-stijl", "indie-web-revival"]) {
       await expect(page.getByText("Copied").first()).toBeVisible();
       const html = await page.evaluate(() => (window as unknown as { copied: string }).copied);
       expect(html).not.toMatch(/module__|_next|undefined/);
-      expect(html.match(/<h1/g)).toHaveLength(1);
+      for (const once of [/<h1/g, /<header/g, /<main/g]) expect(html.match(once)).toHaveLength(1);
 
       const alone = await context.newPage();
       // Only the look is compared: the test does not depend on the published site.
@@ -198,7 +200,8 @@ for (const style of [...OUTFITS, "de-stijl", "indie-web-revival"]) {
       await alone.setContent(html);
       // A window has whole pixels and the preview may not: sizes follow the width of the page.
       await alone.addStyleTag({ content: `body { width: ${width}px; }` });
-      expect(await looks(alone.locator("[data-page]")), wireframe).toEqual(await looks(preview));
+      // Firefox may measure a moment before it has the installed fonts, so a difference counts only if it stays.
+      await expect(async () => expect(await looks(alone.locator("[data-page]")), wireframe).toEqual(await looks(preview))).toPass({ timeout: 5000 });
       await alone.close();
     }
   });

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
-import { compareText, pageAlternates, pick } from "@/lib/i18n";
+import { compositionText, SITE_URL, styleBrief, uniqueAliases } from "@/lib/brief";
+import { compareText, getMessages, pageAlternates, pick } from "@/lib/i18n";
 import { getStyles } from "@/lib/styles";
 import { getPairings, getWireframes } from "@/lib/wireframes";
 import { copyFor } from "@/mixer/copy";
@@ -25,7 +25,7 @@ export default async function MixPage({ params }: Params) {
     .sort((a, b) => compare(a.name, b.name));
   const pairings = getPairings();
   const styles = getStyles()
-    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, search: [...Object.values(style.name), ...uniqueAliases(style)].join(" "), brief: styleBrief(style, SITE_URL, locale), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [], hero: pick(style.composition?.hero, locale)?.value }))
+    .map((style) => ({ slug: style.slug, name: pick(style.name, locale)!.value, search: [...Object.values(style.name), ...uniqueAliases(style)].join(" "), brief: styleBrief(style, SITE_URL, locale, false), best: pairings[style.slug], avoid: pick(style.avoid_when, locale)?.value ?? [], hero: pick(style.composition?.hero, locale)?.value, composition: style.composition && `## ${getMessages(locale).style.composition}\n\n${compositionText(style.composition, locale, false)}` }))
     .sort((a, b) => compare(a.name, b.name));
 
   return (
