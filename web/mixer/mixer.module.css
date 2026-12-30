@@ -372,6 +372,11 @@
   font: inherit;
 }
 
+.page :where(input)::placeholder {
+  color: var(--field-placeholder, var(--field-fg, var(--fg)));
+  opacity: 0.8;
+}
+
 .page :is(button, input):focus-visible {
   outline: 3px solid var(--focus, var(--accent));
   outline-offset: 2px;

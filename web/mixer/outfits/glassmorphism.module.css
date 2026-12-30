@@ -1,0 +1,114 @@
+/* Glassmorphism: frosted panes with a lit top edge over bright orbs. The orbs under loose text are deep enough for white
+   letters; the vivid ones live in the pictures. */
+.outfit[data-dress] {
+  --glass: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(52 18 110 / 0.45);
+  background:
+    radial-gradient(circle at 88% 14%, #a8126c 0 11cqi, transparent 11.2cqi),
+    radial-gradient(circle at 6% 52%, #0b6a86 0 13cqi, transparent 13.2cqi),
+    radial-gradient(circle at 70% 88%, #3a3fc4 0 15cqi, transparent 15.2cqi),
+    var(--bg-image);
+}
+
+.outfit[data-dress] :is([data-block="nav"], [data-block="panel"], [data-block="chart"], [data-block="table"], [data-block="quote"], [data-block="menu"]) {
+  border: 1px solid rgb(255 255 255 / 0.28);
+  border-top-color: rgb(255 255 255 / 0.6);
+  border-radius: 22px;
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.28);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding: 0.75rem 1.25rem;
+  border-radius: 18px;
+}
+
+.outfit[data-dress] :is([data-block="quote"], [data-block="menu"]) {
+  padding: 1.25rem;
+}
+
+.outfit[data-dress] [data-block="menu"] {
+  align-self: start;
+  padding: 0.625rem;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  border: 1px solid transparent;
+  border-radius: 14px;
+}
+
+.outfit[data-dress] [data-current] {
+  border-color: rgb(255 255 255 / 0.4);
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* A vivid backdrop, an orb, and a pane that blurs both. */
+.outfit[data-dress] [data-mix="image"] {
+  border-radius: 14px;
+  background: linear-gradient(135deg, #0080ff, #8b00ff 55%, #ff1493);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: linear-gradient(135deg, #20b2aa, #0080ff 50%, #8b00ff);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: linear-gradient(135deg, #ff1493, #8b00ff 50%, #20b2aa);
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border-radius: 22px;
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  opacity: 1;
+}
+
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  inset: 12% auto auto 12%;
+  height: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #ffd3ec, #ff5fb4 45%, #c2107a);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
+  background: radial-gradient(circle at 32% 28%, #d8fff9, #3fd6cb 45%, #0c7d86);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
+  background: radial-gradient(circle at 32% 28%, #d6ecff, #4aa5ff 45%, #1548c4);
+}
+
+.outfit[data-dress] [data-mix="image"] i:last-child {
+  inset: 38% 12% 14% 30%;
+  border: 1px solid rgb(255 255 255 / 0.45);
+  border-top-color: rgb(255 255 255 / 0.85);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.2);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgb(20 0 60 / 0.3);
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-top-color: #ffffff;
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.12));
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: linear-gradient(#ff7cc3, rgb(255 20 147 / 0.35));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .outfit[data-dress] {
+    --glass: #3a1c78;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .outfit[data-dress] {
+    --glass: #3a1c78;
+  }
+}

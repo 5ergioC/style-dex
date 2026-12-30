@@ -20,7 +20,7 @@
   "de-stijl": ["portfolio", "article", "landing"],
   "dithering": ["landing", "portfolio"],
   "duotone": ["landing", "portfolio"],
-  "editorial-layout": ["article", "portfolio"],
+  "editorial-layout": ["article", "portfolio", "landing"],
   "flat-design": ["dashboard", "landing", "store"],
   "fluent-design": ["dashboard", "landing"],
   "frutiger-aero": ["landing", "store"],

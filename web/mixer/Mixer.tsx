@@ -27,7 +27,7 @@ function pageBrief(page: PageWireframe, locale: Locale): string {
 export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWireframe[]; styles: MixStyle[] }) {
   const { ui, brand } = copyFor(locale);
   const [pageSlug, setPage] = useState("landing");
-  const [styleSlug, setStyle] = useState(COMPLETE_STYLES[0]);
+  const [styleSlug, setStyle] = useState("bauhaus");
   const [phone, setPhone] = useState(false);
 
   useEffect(() => {

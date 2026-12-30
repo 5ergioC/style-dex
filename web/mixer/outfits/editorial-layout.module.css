@@ -1,0 +1,204 @@
+/* Editorial layout: a magazine spread. A large light serif headline, an italic standfirst, hairlines instead of boxes,
+   a drop cap, a pull quote between rules, and one red for the issue. */
+.outfit[data-dress] {
+  --red: #c8102e;
+  --gap: clamp(0.875rem, 2.4cqi, 2rem);
+}
+
+.outfit[data-dress] [data-block="nav"] {
+  padding-block: 0.625rem;
+  border-top: 1px solid #111111;
+  border-bottom: 3px double #111111;
+}
+
+.outfit[data-dress] [data-block="nav"] strong {
+  font-size: 1.375rem;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.outfit[data-dress] h3 {
+  font-size: clamp(2.375rem, 7.4cqi, 5.75rem);
+  line-height: 0.98;
+}
+
+.outfit[data-dress] h3::first-line {
+  font-style: italic;
+}
+
+.outfit[data-dress] [data-block="text"] {
+  font-size: 1.1875rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  padding: 0.875rem 0 0;
+  border-width: 1px 0 0;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="form"] {
+  padding-block: 1.25rem;
+  border-width: 3px 0 1px;
+  border-top-color: var(--red);
+}
+
+.outfit[data-dress] :is([data-mix="panel-title"], [data-block="prose"] h4) {
+  font-size: 1.375rem;
+  font-style: italic;
+}
+
+.outfit[data-dress] [data-mix="figure"] {
+  font-size: clamp(3rem, 6.5cqi, 5rem);
+}
+
+.outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  font-weight: 400;
+}
+
+.outfit[data-dress] [data-quiet] {
+  border-color: transparent transparent var(--red);
+  font-style: italic;
+}
+
+.outfit[data-dress] button:hover {
+  border-color: var(--red);
+  background: var(--red);
+  color: #ffffff;
+}
+
+/* A still life in three tones: wall, table, and one red fruit. */
+.outfit[data-dress] [data-mix="image"] {
+  background: linear-gradient(#cfc4b4 0 66%, #6d5f52 66%);
+}
+
+.outfit[data-dress] [data-mix="image"] i {
+  opacity: 1;
+}
+
+.outfit[data-dress] [data-mix="image"] i:first-child {
+  inset: 14% auto auto 26%;
+  height: 66%;
+  aspect-ratio: 0.62;
+  background: linear-gradient(90deg, #2c2723, #4a423b 40%, #1d1916);
+  clip-path: polygon(38% 0, 62% 0, 62% 20%, 82% 34%, 100% 58%, 92% 86%, 74% 100%, 26% 100%, 8% 86%, 0 58%, 18% 34%, 38% 20%);
+}
+
+.outfit[data-dress] [data-mix="image"] i:last-child {
+  inset: 58% 26% auto auto;
+  height: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #e4405a, var(--red) 45%, #7d0a1d);
+}
+
+/* Hills under a low sun. */
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: linear-gradient(#e6ddcf, #cdbfae);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
+  inset: 48% 0 0;
+  height: auto;
+  aspect-ratio: auto;
+  background: linear-gradient(#5b5148, #2c2723);
+  clip-path: polygon(0 40%, 18% 12%, 34% 34%, 58% 0, 80% 30%, 100% 14%, 100% 100%, 0 100%);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
+  inset: 14% 22% auto auto;
+  height: 30%;
+}
+
+/* A doorway and its light. */
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: linear-gradient(90deg, #3a332d 0 34%, #d9cfc0 34%);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
+  inset: 18% auto 0 50%;
+  height: auto;
+  aspect-ratio: 0.5;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(115deg, #1d1916 48%, #6d5f52 48.5%);
+  clip-path: none;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] i:last-child {
+  inset: auto auto 0 16%;
+  height: 34%;
+  aspect-ratio: 0.5;
+  border-radius: 0;
+  background: var(--red);
+}
+
+.outfit[data-dress] [data-block="quote"] {
+  padding: 1rem 0;
+  border: 0;
+  border-top: 3px solid var(--red);
+  border-bottom: 1px solid #111111;
+}
+
+.outfit[data-dress] blockquote {
+  font-size: clamp(1.625rem, 3.6cqi, 2.75rem);
+  font-style: italic;
+  line-height: 1.12;
+}
+
+.outfit[data-dress] blockquote::before {
+  content: "\201C" / "";
+  color: var(--red);
+}
+
+.outfit[data-dress] blockquote::after {
+  content: "\201D" / "";
+  color: var(--red);
+}
+
+/* Only the opening gets a drop cap. */
+.outfit[data-dress] [data-block="prose"]:not([data-block="prose"] ~ *) h4 + p::first-letter {
+  float: left;
+  padding: 0.08em 0.1em 0 0;
+  color: var(--red);
+  font-size: 3.6em;
+  line-height: 0.8;
+}
+
+.outfit[data-dress] [data-block="list"] {
+  padding-top: 0.5rem;
+  border-top: 1px solid #111111;
+}
+
+.outfit[data-dress] [data-block="menu"] li {
+  padding-inline: 0;
+  border: 0;
+  border-bottom: 1px solid rgb(17 17 17 / 0.25);
+}
+
+.outfit[data-dress] [data-current] {
+  color: #a50d26;
+  font-style: italic;
+}
+
+.outfit[data-dress] [data-mix="chart"] i {
+  width: 38%;
+  align-self: center;
+}
+
+.outfit[data-dress] [data-mix="chart"] li:last-child i {
+  background: var(--red);
+}
+
+.outfit[data-dress] thead th {
+  font-style: italic;
+  font-weight: 400;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] h3 {
+    font-size: clamp(2.25rem, 12cqi, 3.75rem);
+  }
+  .outfit[data-dress] [data-block="menu"] ul {
+    gap: 0.25rem 1.25rem;
+  }
+}

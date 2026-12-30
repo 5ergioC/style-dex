@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { expectNoSidewaysScroll, OUTFITS, watch, WIREFRAMES } from "./helpers";
 
-/** Blocks that overlap another, leave the page, or cut their own content. Empty when the page holds together. */
+/** Blocks that overlap another, leave the page, or cut their own content, and title words split between two lines. Empty when the page holds together. */
 const broken = (page: Page) =>
   page.locator("[data-page]").evaluate((root) => {
     const name = (el: Element) => `${el.getAttribute("data-block")} ${[...root.children].indexOf(el)}`;
@@ -9,14 +9,21 @@ const broken = (page: Page) =>
     const blocks = [...root.children].map((el) => ({ el, box: el.getBoundingClientRect() }));
     // Neighbours may share a ruled line of up to 2px; the rest allows for rounding.
     const slack = 2.5;
-    return blocks.flatMap(({ el, box }, i) => [
+    const letters = root.querySelector("h3")!.firstChild as Text;
+    const splitWords = [...letters.data.matchAll(/\S+/g)].flatMap(({ 0: word, index }) => {
+      const range = document.createRange();
+      range.setStart(letters, index);
+      range.setEnd(letters, index + word.length);
+      return range.getBoundingClientRect().height > parseFloat(getComputedStyle(root.querySelector("h3")!).fontSize) * 1.8 ? [`"${word}" is split`] : [];
+    });
+    return splitWords.concat(blocks.flatMap(({ el, box }, i) => [
       ...(box.left < outer.left - slack || box.right > outer.right + slack || box.bottom > outer.bottom + slack ? [`${name(el)} leaves the page`] : []),
       ...(el.scrollWidth > el.clientWidth + slack ? [`${name(el)} is wider than its place`] : []),
       ...blocks
         .slice(0, i)
         .filter(({ box: other }) => box.left < other.right - slack && other.left < box.right - slack && box.top < other.bottom - slack && other.top < box.bottom - slack)
         .map(({ el: other }) => `${name(el)} overlaps ${name(other)}`),
-    ]);
+    ]));
   });
 
 for (const style of OUTFITS) {
