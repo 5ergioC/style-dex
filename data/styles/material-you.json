@@ -53,6 +53,79 @@
       "Movimiento basado en muelles y formas que se transforman (Expressive)"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A tinted page holds one large rounded surface, a tone lighter. A big friendly title sits in it, followed by a line of text and a pill, and an illustration of soft shapes fills the next surface.",
+      "es": "Una página teñida contiene una sola superficie grande y redondeada, un tono más clara. Dentro va un título grande y amable, una línea de texto y una píldora, y una ilustración de formas suaves llena la superficie siguiente."
+    },
+    "hierarchy": {
+      "en": [
+        "The title on its surface",
+        "The illustration of soft shapes",
+        "The text and the pill"
+      ],
+      "es": [
+        "El título en su superficie",
+        "La ilustración de formas suaves",
+        "El texto y la píldora"
+      ]
+    },
+    "structure": {
+      "en": "Rounded surfaces nested by tone, from the page to the container to the control, with a rail of icons at the side in wide windows. Almost no shadow and no lines.",
+      "es": "Superficies redondeadas que se anidan por tono, de la página al contenedor y al control, con una barra lateral de iconos en ventanas anchas. Casi sin sombras ni líneas."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://material-web.dev/",
+      "https://m3.material.io/components/cards/overview"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Google design language introduced with Android 12 (2021); Material 3 Expressive update in 2025",
     "place": "Google",

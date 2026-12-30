@@ -51,6 +51,77 @@
       "Respuesta en onda (ripple) al tocar"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A large, light title and a short text at the left, with one filled button and one of text only. At the right, real components on white cards, each at its own height over the page.",
+      "es": "Un título grande y liviano con un texto corto a la izquierda, un botón relleno y otro solo de texto. A la derecha, componentes reales sobre tarjetas blancas, cada una a su altura sobre la página."
+    },
+    "hierarchy": {
+      "en": [
+        "The title",
+        "The raised cards",
+        "The filled button and its text"
+      ],
+      "es": [
+        "El título",
+        "Las tarjetas elevadas",
+        "El botón relleno y su texto"
+      ]
+    },
+    "structure": {
+      "en": "An app bar across the top and cards on a grid of 8 pixels. Shadow, not lines, says what is above and what can be moved.",
+      "es": "Una barra de aplicación arriba y tarjetas sobre una cuadrícula de 8 píxeles. La sombra, y no las líneas, dice qué está encima y qué se puede mover."
+    },
+    "wireframe": {
+      "rows": 7,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 1,
+          "w": 6,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 2,
+          "w": 6,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 5,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://mui.com/material-ui/",
+      "https://m2.material.io/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Google design language announced at Google I/O 2014 (Android L)",
     "place": "Google, Mountain View",

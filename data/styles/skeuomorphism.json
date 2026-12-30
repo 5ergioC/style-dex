@@ -51,6 +51,78 @@
       "Pequeños detalles que hacen creíble el objeto: costuras, tornillos, etiquetas, desgaste"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "The screen is the front of a device: knobs, a grille and a dial frame a dark panel in the middle that holds the name. The buttons sit in the same panel, thick and lit from above.",
+      "es": "La pantalla es el frente de un aparato: perillas, una rejilla y un medidor rodean un panel oscuro en el centro, donde va el nombre. Los botones están en el mismo panel, gruesos y con luz desde arriba."
+    },
+    "hierarchy": {
+      "en": [
+        "The device",
+        "The name on its panel",
+        "The buttons"
+      ],
+      "es": [
+        "El aparato",
+        "El nombre en su panel",
+        "Los botones"
+      ]
+    },
+    "structure": {
+      "en": "Everything is a part mounted on one body: plates with screws, sunken displays, raised controls. Groups follow the object they imitate and not a web grid.",
+      "es": "Todo es una pieza montada en un mismo cuerpo: placas con tornillos, pantallas hundidas, controles en relieve. Los grupos siguen el objeto que imitan y no una cuadrícula web."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 5,
+          "step": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 6,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 2
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 8,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 9,
+          "w": 3,
+          "h": 1
+        }
+      ]
+    },
+    "based_on": [
+      "https://arrowdynamics.dev/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Early graphical interfaces; peaked in early-2010s mobile UI, before iOS 7 (2013)",
     "notes": {

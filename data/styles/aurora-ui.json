@@ -54,6 +54,77 @@
       "Opcional: deriva lenta de las manchas o una capa de grano fino que oculta el bandeado del degradado"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A long title in a tight, medium face takes two thirds of the width at the left, with its second half in a quieter tone. The colour field enters from the right and stays behind, and two buttons close the group.",
+      "es": "Un título largo, de letra apretada y peso medio, ocupa dos tercios del ancho a la izquierda, con su segunda mitad en un tono más callado. El campo de color entra por la derecha y se queda atrás, y dos botones cierran el grupo."
+    },
+    "hierarchy": {
+      "en": [
+        "The long title",
+        "The colour field behind it",
+        "The two buttons"
+      ],
+      "es": [
+        "El título largo",
+        "El campo de color detrás",
+        "Los dos botones"
+      ]
+    },
+    "structure": {
+      "en": "Plenty of empty space, one wide column and a strip of quiet elements at the foot. Colour is atmosphere, so cards and text never depend on it.",
+      "es": "Mucho espacio vacío, una columna ancha y una franja de elementos discretos al pie. El color es atmósfera, así que las tarjetas y el texto nunca dependen de él."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 3,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 4,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 5,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 6,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://stripe.com/",
+      "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "2020s UI trend, named in early 2021",
     "year_start": 2021,

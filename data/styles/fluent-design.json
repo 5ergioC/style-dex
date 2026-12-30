@@ -53,6 +53,76 @@
       "Grises neutros y tranquilos con un solo color de acento"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A very large title at the top left over a pale tinted ground, with one line under it in the same family. Below, two or three low cards with an icon each lead to the main sections.",
+      "es": "Un título muy grande arriba a la izquierda sobre un fondo pálido y teñido, con una línea debajo en la misma familia. Más abajo, dos o tres tarjetas bajas con un icono cada una llevan a las secciones principales."
+    },
+    "hierarchy": {
+      "en": [
+        "The large title",
+        "The layered cards",
+        "The line of text"
+      ],
+      "es": [
+        "El título grande",
+        "Las tarjetas en capas",
+        "La línea de texto"
+      ]
+    },
+    "structure": {
+      "en": "A white side menu and a tinted content area. Layers go from the ground to the card to the floating menu, with radii of 4 to 8 pixels.",
+      "es": "Un menú lateral blanco y un área de contenido teñida. Las capas van del fondo a la tarjeta y al menú flotante, con radios de 4 a 8 píxeles."
+    },
+    "wireframe": {
+      "rows": 10,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 0,
+          "y": 1,
+          "w": 8,
+          "h": 2,
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 3,
+          "w": 7,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 5,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://fluent2.microsoft.design/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Microsoft, 2017 (Windows 10), succeeding Metro",
     "place": "Microsoft",

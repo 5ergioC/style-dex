@@ -52,6 +52,79 @@
       "Movimiento fluido: las formas se transforman y se funden cuando los controles se expanden o se contraen"
     ]
   },
+  "composition": {
+    "status": "draft",
+    "hero": {
+      "en": "A short, bold title centred over the ground and a small line under it. The product fills the lower half of the screen, and the only glass is a row of capsules that floats above it.",
+      "es": "Un título corto y fuerte, centrado sobre el fondo, y una línea pequeña debajo. El producto llena la mitad baja de la pantalla, y lo único de vidrio es una fila de cápsulas que flota encima."
+    },
+    "hierarchy": {
+      "en": [
+        "The centred title",
+        "The large picture",
+        "The glass capsules"
+      ],
+      "es": [
+        "El título centrado",
+        "La imagen grande",
+        "Las cápsulas de vidrio"
+      ]
+    },
+    "structure": {
+      "en": "Two layers: content below, edge to edge, and controls above in glass. The controls are few, rounded and grouped in one capsule.",
+      "es": "Dos capas: abajo el contenido, de borde a borde, y arriba los controles en vidrio. Los controles son pocos, redondeados y agrupados en una cápsula."
+    },
+    "wireframe": {
+      "rows": 11,
+      "blocks": [
+        {
+          "role": "nav",
+          "x": 0,
+          "y": 0,
+          "w": 12,
+          "h": 1
+        },
+        {
+          "role": "title",
+          "x": 1,
+          "y": 1,
+          "w": 10,
+          "h": 2,
+          "align": "center",
+          "step": 1
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 1,
+          "align": "center",
+          "step": 3
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 5,
+          "w": 12,
+          "h": 6,
+          "step": 2
+        }
+      ]
+    },
+    "based_on": [
+      "https://www.apple.com/os/",
+      "https://www.apple.com/os/ios/"
+    ],
+    "checked_at": "2026-12-30"
+  },
   "origin": {
     "era": "Apple platform design language, introduced at WWDC 2025 (iOS 26 and siblings)",
     "place": "Cupertino, United States (Apple)",
