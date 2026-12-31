@@ -94,9 +94,10 @@ test("mixer: the first screen changes the page, the address and the brief, and c
   await page.locator("#mix-first").selectOption("page");
   expect(await imageIsAbove()).toBe(false);
   await expect(page).toHaveURL(/style=art-deco$/);
-  await page.getByRole("searchbox", { name: "Search a style" }).fill("stijl");
-  await page.getByRole("radio", { name: "De Stijl" }).check();
-  await expect(page.getByText("This style has no first screen of its own here yet.")).toBeVisible();
+  await page.getByRole("searchbox", { name: "Search a style" }).fill("custom cursor");
+  await page.getByRole("radio", { name: "Custom Cursor" }).check();
+  await expect(page.getByText("so it does not order the first screen")).toBeVisible();
+  await expect(page.locator("#mix-first")).toBeDisabled();
 });
 
 test("mixer: choosing changes the preview, the address and the brief", async ({ page }) => {
@@ -147,9 +148,10 @@ test("mixer: full screen opens on top, closes with Escape and gives the focus ba
 test("mixer: a style is found by name or alias, and an unknown one says so", async ({ page }) => {
   await page.goto("/en/mix/");
   const search = page.getByRole("searchbox", { name: "Search a style" });
-  await expect(page.getByRole("radio", { name: "De Stijl" })).toBeHidden();
+  await expect(page.locator('input[name="style"]')).toHaveCount(SLUGS.length);
   await search.fill("STÍJL");
   await expect(page.getByRole("radio", { name: "De Stijl" })).toBeVisible();
+  await expect(page.locator('input[name="style"]')).toHaveCount(1);
   await search.fill("nothing is called this");
   await expect(page.getByText("No style has that name.")).toBeVisible();
   await expect(page.locator('input[name="style"]')).toHaveCount(0);

@@ -12,6 +12,8 @@
   color: var(--fg);
   font-family: var(--font);
   line-height: 1.5;
+  /* Impact has one weight: thickened by the browser, its letters close up. */
+  font-synthesis-weight: none;
 }
 
 .page > * {

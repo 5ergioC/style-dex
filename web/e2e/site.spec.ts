@@ -168,9 +168,9 @@ test("a style with a layout shows its wireframe on its page, in the comparison a
   await expect(page.locator(".composition .wireframe")).toBeVisible();
   await expect(page.locator(".composition ol li")).toHaveCount(await page.locator(".composition .wf-badge").count());
   await expectNoSidewaysScroll(page);
-  await page.goto("/en/compare/?s=bauhaus,neubrutalism,de-stijl");
+  await page.goto("/en/compare/?s=bauhaus,neubrutalism,custom-cursor");
   await expect(page.locator(".compare-col .wireframe")).toHaveCount(2);
   await expectNoSidewaysScroll(page);
   expect(await (await request.get("/styles/bauhaus.md")).text()).toContain("## Layout and hierarchy");
-  expect(await (await request.get("/styles/de-stijl.md")).text()).not.toContain("## Layout and hierarchy");
+  expect(await (await request.get("/styles/custom-cursor.md")).text()).not.toContain("## Layout and hierarchy");
 });
