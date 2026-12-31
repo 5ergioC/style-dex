@@ -16,8 +16,8 @@ function retag(element: Element, tag: string) {
   element.replaceWith(changed);
 }
 
-/** The previewed page as one HTML file that works on its own, with the CSS of /mix/<slug>.css (./stylesheet.ts) inside. */
-export function documentOf(preview: Element, { css, title, lang, note }: { css: string; title: string; lang: string; note: string }): string {
+/** The previewed page as one HTML file that works on its own, with the CSS of /mix/<slug>.css (./stylesheet.ts) inside, and the script of /mix/<slug>.js (./script.ts) when the style moves. */
+export function documentOf(preview: Element, { css, script, title, lang, note }: { css: string; script: string; title: string; lang: string; note: string }): string {
   const frame = preview.cloneNode(true) as Element;
   frame.className = "frame";
   frame.removeAttribute("role");
@@ -38,7 +38,9 @@ ${css}  </style>
 </head>
 <body>
   <!-- ${escapeHtml(note)} -->
-${body}
+${body}${script && `
+  <script>
+${script}  </script>`}
 </body>
 </html>
 `;

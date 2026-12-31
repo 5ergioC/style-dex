@@ -21,6 +21,18 @@ for (const path of ["/en/", "/es/", "/en/compare/?s=bauhaus,pc-98", "/en/pick/",
 /** Accepted on purpose: the net art sample is built from the tiny native form controls of a 1990s page. */
 const EXCEPTIONS: Record<string, string[]> = { "net-art": ["target-size"] };
 
+test.describe("with motion", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+  test("axe: mixer, a picture that opens", async ({ page }) => {
+    await page.goto("/en/mix/?page=store&style=view-transitions");
+    await expect(page.locator("[data-opens]").first()).toBeAttached();
+    expect(await violations(page)).toEqual([]);
+    await page.locator('[data-block="panel"] [data-opens]').first().click();
+    await page.waitForTimeout(600);
+    expect(await violations(page)).toEqual([]);
+  });
+});
+
 for (const slug of SLUGS) {
   test(`axe: ${slug}`, async ({ page }) => {
     await page.goto(`/en/styles/${slug}/`);

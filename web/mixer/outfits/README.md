@@ -13,10 +13,19 @@ An outfit is what a style adds to a page wireframe beyond its colors, type and b
 - Start every selector with `.outfit[data-dress]`. That makes it win over `page.module.css` whatever the order the files load in.
 - Never name a wireframe. Aim at what a block is, so the outfit also works on pages that do not exist yet.
 - Do not move blocks: the wireframe decides where things go. Spacing, padding and lines are yours.
-- The one exception is the first screen, which a style may arrange from its `composition`: see `../openings.ts`. Its loose drawings are `[data-block="shape"]` with `data-form`; centered blocks carry `data-align="center"`. A style that is only a way of moving or reacting, such as a cursor effect, has no `composition` and no line in `openings.ts`: its pictures show the effect held still.
+- The one exception is the first screen, which a style may arrange from its `composition`: see `../openings.ts`. Its loose drawings are `[data-block="shape"]` with `data-form`; centered blocks carry `data-align="center"`. A style that is only a way of moving or reacting, such as a cursor effect, has no `composition` and no line in `openings.ts`: it has an effect in `../motion` instead.
 - Draw with CSS, or with an original SVG in `../drawings` when shapes are not enough: 600 by 200 with the subject in the middle 200, because the same picture is cut wide and square, and used as `url("../drawings/<slug>-<n>.svg")` at `center / auto 100%`, so a very wide picture repeats the sides: nothing should be cut at the left and right edges. No third-party images or fonts. This site's own frames in `public/sample-img` may be reused.
 - Text keeps a contrast of at least 4.5:1, or 3:1 when large. Text painted with a background needs a plain color under `@media (forced-colors: active)`.
 - A phone is `@container (max-width: 40rem)`, because the preview can be narrow on a wide screen.
+
+## Styles that move
+
+The styles that are a way of moving or reacting have an effect in `../motion/<slug>.ts`, with a line in its `index.ts` and one in `tries` of `../copy.ts`, which tells people how to try it.
+
+- The same file moves the preview, the full screen and the copied HTML, where it goes as plain JavaScript (`../script.ts`). It may import only types, and it receives what scrolls the page instead of assuming it is the window.
+- It returns a function that leaves the page exactly as it was. The mixer calls it before copying, so nothing the effect adds ends up in the file.
+- It does not run when the reader asks for less motion, and the page must be complete without it. An effect that follows a pointer does nothing on touch.
+- It does not move blocks or change the page's height, and it stops its loop when nothing changes.
 
 ## What to aim at
 

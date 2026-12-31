@@ -1,4 +1,4 @@
-/* Smooth scroll: a dark, calm page where everything leaves a trail that slows down and stops at one warm mark. The scroll itself stays the browser's own, as the checklist asks. */
+/* Smooth scroll: a dark, calm page where everything leaves a trail that slows down and stops at one warm mark. ../motion/smooth-scroll.ts makes the wheel glide and says in --trail how fast the page goes. */
 .outfit[data-dress] [data-block="nav"] {
   padding-bottom: 1rem;
   border-bottom: 1px solid #35342f;
@@ -6,6 +6,11 @@
 
 .outfit[data-dress] h3 {
   letter-spacing: -0.05em;
+}
+
+/* The title leaves copies behind, in the direction it comes from. */
+.outfit[style*="--trail"] h3 {
+  text-shadow: 0 calc(var(--trail) * 1px) rgb(239 236 230 / 0.32), 0 calc(var(--trail) * 1.9px) rgb(239 236 230 / 0.18), 0 calc(var(--trail) * 2.7px) rgb(255 106 61 / 0.22);
 }
 
 /* The same line at even moments of one glide: far apart at first, then almost still. */
@@ -31,7 +36,8 @@
   border-top: 1px solid #6d6a63;
   background: linear-gradient(#2b2a28, #1f1f1d);
   padding-top: 1.25rem;
-  box-shadow: 0 9px 0 -3px #1c1c1a, 0 10px 0 -3px #5a574f, 0 16px 0 -7px #181817, 0 17px 0 -7px #44423c, 0 21px 0 -11px #151514, 0 22px 0 -11px #312f2b;
+  --far: calc(var(--trail, 0) * 1px);
+  box-shadow: 0 calc(9px + var(--far) * 0.5) 0 -3px #1c1c1a, 0 calc(10px + var(--far) * 0.5) 0 -3px #5a574f, 0 calc(16px + var(--far)) 0 -7px #181817, 0 calc(17px + var(--far)) 0 -7px #44423c, 0 calc(21px + var(--far) * 1.5) 0 -11px #151514, 0 calc(22px + var(--far) * 1.5) 0 -11px #312f2b;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {

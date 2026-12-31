@@ -10,7 +10,8 @@ import { pageBrief } from "./brief";
 import { copyFor } from "./copy";
 import { FullScreen } from "./FullScreen";
 import { documentOf } from "./markup";
-import { MixedPage } from "./MixedPage";
+import { MOTIONS } from "./motion";
+import { atRest, MovingPage } from "./MovingPage";
 import { arrange, canRearrange, hasOpening } from "./openings";
 import { COMPLETE_STYLES } from "./outfits";
 import { drawingOf, type PageWireframe } from "./pages";
@@ -19,18 +20,20 @@ import css from "./mixer.module.css";
 
 export type MixStyle = { slug: string; name: string; search: string; brief: string; best: string[]; avoid: string[]; hero?: string; composition?: string };
 
-/** The CSS of a style, fetched ahead: Safari only lets a page copy right after the click. Null until it arrives. */
-function useStylesheet(slug: string) {
-  const [sheet, setSheet] = useState<{ slug: string; text: string | Error } | null>(null);
+const fetchText = (address: string, signal: AbortSignal) => fetch(address, { signal }).then((response) => (response.ok ? response.text() : Promise.reject(new Error(`${response.status}`))));
+
+/** The CSS and the script of a style, fetched ahead: Safari only lets a page copy right after the click. Null until they arrive. */
+function useTakeaway(slug: string) {
+  const [takeaway, setTakeaway] = useState<{ slug: string; files: { css: string; script: string } | Error } | null>(null);
   useEffect(() => {
     const request = new AbortController();
-    fetch(`/mix/${slug}.css`, { signal: request.signal })
-      .then((response) => (response.ok ? response.text() : Promise.reject(new Error(`${response.status}`))))
+    Promise.all([fetchText(`/mix/${slug}.css`, request.signal), MOTIONS[slug] ? fetchText(`/mix/${slug}.js`, request.signal) : ""])
+      .then(([css, script]) => ({ css, script }))
       .catch((error: Error) => error)
-      .then((text) => request.signal.aborted || setSheet({ slug, text }));
+      .then((files) => request.signal.aborted || setTakeaway({ slug, files }));
     return () => request.abort();
   }, [slug]);
-  return sheet?.slug === slug ? sheet.text : null;
+  return takeaway?.slug === slug ? takeaway.files : null;
 }
 
 const [FIRST_PAGE, FIRST_STYLE] = ["landing", "bauhaus"];
@@ -45,7 +48,9 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
   const [full, setFull] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
-  const sheet = useStylesheet(styleSlug);
+  const files = useTakeaway(styleSlug);
+  const [below, setBelow] = useState(false);
+  const [chosen, setChosen] = useState(false);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
@@ -61,6 +66,17 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
   }, [pages, styles]);
   useQuerySync(`page=${pageSlug}&style=${styleSlug}${byStyle ? "&first=style" : ""}`);
 
+  // On a phone the page is far below the choices.
+  useEffect(() => {
+    const seen = new IntersectionObserver(([entry]) => setBelow(!entry.isIntersecting && entry.boundingClientRect.top > 0));
+    seen.observe(stage.current!);
+    return () => seen.disconnect();
+  }, []);
+  const goToPage = () => {
+    stage.current!.focus({ preventScroll: true });
+    stage.current!.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+
   const page = pages.find((p) => p.slug === pageSlug)!;
   const style = styles.find((s) => s.slug === styleSlug)!;
   const best = style.best.map((slug) => pages.find((p) => p.slug === slug)!);
@@ -68,7 +84,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
   const arranged = byStyle && !whyNot;
   const shown = arranged ? arrange(page, styleSlug) : page;
   const title = `${page.name} + ${style.name}`;
-  const preview = <MixedPage page={shown} style={styleSlug} brand={brand} label={ui.preview} />;
+  const preview = <MovingPage key={`${pageSlug} ${styleSlug} ${arranged}`} page={shown} style={styleSlug} brand={brand} label={ui.preview} />;
 
   // Safari does not focus a button on click, so the dialog alone would not give the focus back to it.
   const closeFull = () => {
@@ -77,13 +93,14 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
   };
 
   const html = () => {
-    if (typeof sheet !== "string") throw sheet;
-    return documentOf(stage.current!.firstElementChild!, { css: sheet, title: brand, lang: locale, note: ui.htmlNote });
+    if (!files || files instanceof Error) throw files;
+    const shownPage = stage.current!.querySelector("[data-page]")!.parentElement!;
+    return atRest(shownPage, () => documentOf(shownPage, { ...files, title: brand, lang: locale, note: ui.htmlNote }));
   };
 
   return (
     <div className={css.layout}>
-      <div className={css.choices}>
+      <div className={css.choices} onChange={(e) => (e.target as HTMLInputElement).type === "radio" && setChosen(true)}>
         <fieldset className={css.group}>
           <legend>
             {ui.wireframe}: <span>{page.name}</span>
@@ -127,7 +144,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
             {ui.full}
           </button>
           <CopyButton text={[pageBrief(shown, locale), arranged && style.composition, style.brief].filter(Boolean).join("\n\n")} labels={{ idle: ui.copy, done: ui.copied, failed: ui.failed }} />
-          <CopyButton text={html} disabled={sheet === null} labels={{ idle: ui.html, done: ui.copied, failed: ui.failed }} className="btn btn-ghost" />
+          <CopyButton text={html} disabled={files === null} labels={{ idle: ui.html, done: ui.copied, failed: ui.failed }} className="btn btn-ghost" />
         </div>
 
         <div className={css.notes}>
@@ -161,6 +178,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
               {whyNot}
             </p>
           ) : null}
+          {MOTIONS[styleSlug] ? <p className="small">{ui.tries[styleSlug]}</p> : null}
           {arranged ? (
             <p className="small">
               {style.hero} {ui.firstPhone}
@@ -168,7 +186,7 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
           ) : null}
         </div>
 
-        <div ref={stage} className={css.stage} data-phone={phone || undefined}>
+        <div ref={stage} tabIndex={-1} className={css.stage} data-phone={phone || undefined}>
           {preview}
         </div>
         {full ? (
@@ -177,6 +195,11 @@ export function Mixer({ locale, pages, styles }: { locale: Locale; pages: PageWi
           </FullScreen>
         ) : null}
       </section>
+      {chosen && below ? (
+        <button type="button" className={`btn ${css.jump}`} onClick={goToPage}>
+          {ui.see}
+        </button>
+      ) : null}
     </div>
   );
 }

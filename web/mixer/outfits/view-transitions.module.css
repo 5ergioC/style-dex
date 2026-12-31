@@ -1,4 +1,4 @@
-/* View transitions: a quiet shop where the picture is the same object in two places, with thin frames that mark the way between them. The mixer shows it still. */
+/* View transitions: a quiet shop where the picture is the same object in two places, with thin frames that mark the way between them. ../motion/view-transitions.ts opens a picture large and brings it back. */
 .outfit[data-dress] [data-block="nav"] {
   padding-bottom: 1rem;
   border-bottom: 1px solid #dedad3;
@@ -45,7 +45,68 @@
   display:none;
 }
 
-.outfit[data-dress] button:not([data-quiet]):hover {
+/* The whole picture is pressed. */
+.outfit[data-dress] [data-mix="image"] [data-opens] {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.outfit[data-dress] [data-mix="image"] [data-opens]:focus-visible {
+  outline: 3px solid #22201c;
+  outline-offset: -6px;
+}
+
+.outfit[data-dress]:has(> [data-open]) {
+  position: relative;
+}
+
+.outfit[data-dress] > [data-open] {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: end;
+  padding: clamp(1rem, 3cqi, 2.5rem);
+  border-block: 1px solid #a8a194;
+  background: #f2f0ec;
+  cursor: zoom-out;
+}
+
+.outfit[data-dress] > [data-open] [data-mix="image"] {
+  aspect-ratio: 3 / 2;
+}
+
+.outfit[data-dress] > [data-open] [data-opens] {
+  cursor: zoom-out;
+}
+
+.outfit[data-dress] > [data-open] p {
+  margin: 0 0 0.5rem;
+}
+
+.outfit[data-dress] > [data-open] p:first-child {
+  font: var(--display-weight) clamp(1.75rem, 4cqi, 3rem) / 1.05 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] > [data-open] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+}
+
+:root:has(.outfit)::view-transition-group(picture) {
+  animation-duration: 380ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.outfit[data-dress] button:not([data-quiet], [data-opens]):hover {
   background: #a4492c;
   border-color: #a4492c;
   color: #ffffff;

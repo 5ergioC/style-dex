@@ -1,4 +1,4 @@
-/* Image distortion: calm lilac page, plain type, and pictures that ripple as if under water. They are still drawings here; the live effect needs WebGL. */
+/* Image distortion: calm lilac page, plain type, and pictures that ripple as if under water. ../motion/webgl-image-distortion.ts stirs them under the pointer, with WebGL. */
 .outfit[data-dress] [data-block="nav"] {
   padding-bottom: 1rem;
   border-bottom: 1px solid #1d1d1f;
@@ -43,6 +43,13 @@
 
 .outfit[data-dress] [data-mix="image"] i {
   display:none;
+}
+
+.outfit[data-dress] [data-water] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .outfit[data-dress] button:not([data-quiet]):hover {

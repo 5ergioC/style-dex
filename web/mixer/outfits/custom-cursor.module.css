@@ -1,4 +1,4 @@
-/* Custom cursor: a dot as the pointer, a ring over what can be pressed, and a disc that turns what it covers negative, in the title and in the pictures. It is held still: it does not trail here. */
+/* Custom cursor: a dot as the pointer, a ring over what can be pressed, and a disc that turns what it covers negative, in the title and in the pictures. The disc follows the pointer with ../motion/custom-cursor.ts; without it, it rests in the title. */
 @media (hover: hover) and (pointer: fine) {
   .outfit[data-dress] {
     cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='12' fill='%23151515' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E") 14 14, auto;
@@ -44,7 +44,43 @@
   letter-spacing: -0.045em;
 }
 
+/* While it follows the pointer, there is one disc and the title is plain. */
+.outfit[data-dress][data-live] {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.outfit[data-live] [data-block="title"] {
+  isolation: auto;
+}
+
+.outfit[data-live] [data-block="title"]::before {
+  display: none;
+}
+
+.outfit[data-live] [data-block="title"] h3 {
+  background: none;
+  color: #151515;
+}
+
+.outfit[data-dress] > [data-disc] {
+  position: absolute;
+  z-index: 1;
+  top: -50px;
+  left: -50px;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #ffffff;
+  mix-blend-mode: difference;
+  pointer-events: none;
+}
+
 @media (forced-colors: active) {
+  .outfit[data-dress] > [data-disc] {
+    display: none;
+  }
   .outfit[data-dress] [data-block="title"]::before {
     display: none;
   }

@@ -1,6 +1,29 @@
-/* Scroll-driven animation: a progress bar on top, blocks marked with how far they have come in, a plant that grows along a timeline. The mixer shows it still. */
+/* Scroll-driven animation: a progress bar on top, blocks marked with how far they have come in, a plant that grows along a timeline. ../motion/scroll-driven-animation.ts ties all of it to the scroll: --read is how much of the page is read, --in how far a block has come in. */
 .outfit[data-dress] {
-  background: linear-gradient(90deg, #0a5fee 0 50%, #dde1e9 0) 0 0 / 100% 6px no-repeat, #f4f5f7;
+  position: relative;
+  background: linear-gradient(#dde1e9 0 0) 0 0 / 100% 6px no-repeat, #f4f5f7;
+}
+
+.outfit[data-dress]::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: #0a5fee;
+  transform: translateY(var(--bar-y, 0)) scaleX(var(--read, 0.5));
+  transform-origin: 0 0;
+}
+
+.outfit[data-live] [data-mix="image"] {
+  clip-path: inset(0 calc((1 - var(--in, 1)) * 100%) 0 0 round 4px);
+}
+
+.outfit[data-live] [data-mix="chart"] i {
+  transform: scaleY(var(--in, 1));
+  transform-origin: 0 100%;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -29,6 +52,10 @@
 
 .outfit[data-dress] [data-block="panel"][data-n="0"] {
   --p: 100%;
+}
+
+.outfit[data-dress][data-live] :is([data-block="panel"], [data-block="chart"], [data-block="table"])[data-n] {
+  --p: calc(var(--in, 1) * 100%);
 }
 
 .outfit[data-dress] [data-mix="image"] {

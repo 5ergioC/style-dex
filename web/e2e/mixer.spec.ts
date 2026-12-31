@@ -221,6 +221,152 @@ for (const style of [...OUTFITS, ...SLUGS.filter((slug) => !OUTFITS.includes(slu
   });
 }
 
+test.describe("mixer: styles that move", () => {
+  /** The page as previewed, in full screen and as the copied file opened alone. */
+  const places = {
+    preview: async (page: Page) => page.locator("[data-page]"),
+    "full screen": async (page: Page) => {
+      await page.getByRole("button", { name: "Full screen" }).click();
+      return page.locator("dialog [data-page]");
+    },
+    "copied file": async (page: Page) => {
+      await page.getByRole("button", { name: "Copy HTML" }).click();
+      await expect(page.getByText("Copied").first()).toBeVisible();
+      const html = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+      expect(html.slice(html.indexOf("<body>"), html.indexOf("<script>")), "the page at rest").not.toMatch(/data-(live|disc|opens|open|water|pulled)|--(in|read|trail):|<canvas/);
+      await page.setContent(html);
+      return page.locator("[data-page]");
+    },
+  };
+  test.beforeEach(({ page }) =>
+    page.addInitScript(() => {
+      Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text) } });
+    }),
+  );
+  /** The page that opens first is another one: wait for the one asked for. */
+  const visit = async (page: Page, wireframe: string, style: string) => {
+    await page.goto(`/en/mix/?page=${wireframe}&style=${style}`);
+    await expect(page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`)).toBeVisible();
+  };
+  const centre = async (target: Locator) => {
+    await target.scrollIntoViewIfNeeded();
+    const box = (await target.boundingBox())!;
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  };
+
+  for (const [place, open] of Object.entries(places)) {
+    test(`with a mouse, ${place}`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "these effects need a mouse");
+      const expectClean = watch(page);
+      await visit(page, "landing", "custom-cursor");
+      let mixed = await open(page);
+      const picture = await centre(mixed.locator('[data-mix="image"]').first());
+      await page.mouse.move(picture.x, picture.y, { steps: 5 });
+      const disc = mixed.locator("[data-disc]");
+      await expect(async () => {
+        const at = await centre(disc);
+        expect(Math.hypot(at.x - picture.x, at.y - picture.y)).toBeLessThan(3);
+      }).toPass();
+      await page.mouse.move(0, 0);
+
+      await visit(page, "landing", "magnetic-button");
+      mixed = await open(page);
+      const button = mixed.locator('[data-mix="button"]').first();
+      const home = await centre(button);
+      const box = (await button.boundingBox())!;
+      await page.mouse.move(box.x - 60, home.y);
+      await page.mouse.move(box.x - 10, home.y, { steps: 5 });
+      await expect.poll(async () => (await centre(button)).x).toBeLessThan(home.x - 5);
+      await expect(mixed.locator("[data-pulled]")).toHaveCount(1);
+      await page.mouse.move(home.x + 500, home.y + 200);
+      await expect.poll(async () => Math.abs((await centre(button)).x - home.x)).toBeLessThan(1);
+
+      await visit(page, "article", "smooth-scroll");
+      mixed = await open(page);
+      const middle = await mixed.evaluate(() => ({ x: innerWidth * 0.6, y: innerHeight * 0.7 }));
+      await mixed.evaluate((el) => el.scrollIntoView());
+      const top = () => mixed.evaluate((el) => el.getBoundingClientRect().top);
+      const before = await top();
+      await page.mouse.move(middle.x, middle.y);
+      await page.mouse.wheel(0, 200);
+      await expect.poll(async () => Math.round(before - (await top()))).toBe(200);
+      await expect.poll(() => mixed.evaluate((el) => el.style.getPropertyValue("--trail"))).toBe("0.0");
+      expectClean();
+    });
+
+    test(`by scrolling and pressing, ${place}`, async ({ page }) => {
+      const expectClean = watch(page);
+      await visit(page, "article", "scroll-driven-animation");
+      let mixed = await open(page);
+      const read = () => mixed.evaluate((el) => Number(el.style.getPropertyValue("--read")));
+      await mixed.evaluate((el) => el.scrollIntoView());
+      await expect.poll(read).toBeLessThan(0.3);
+      await mixed.evaluate((el) => el.scrollIntoView({ block: "end" }));
+      await expect.poll(read).toBeGreaterThan(0.95);
+
+      await visit(page, "store", "view-transitions");
+      mixed = await open(page);
+      const small = mixed.locator('[data-block="panel"] [data-opens]').first();
+      await small.click();
+      const large = mixed.locator("[data-open] [data-opens]");
+      await expect(large).toBeFocused();
+      await expect(large).toHaveAttribute("aria-expanded", "true");
+      await page.waitForTimeout(500);
+      await page.keyboard.press("Escape");
+      await expect(large).toHaveCount(0);
+      await expect(small).toBeFocused();
+      // Escape closed the picture, not the window it was in.
+      await expect(mixed).toBeVisible();
+
+      await visit(page, "portfolio", "webgl-image-distortion");
+      mixed = await open(page);
+      const picture = mixed.locator('[data-mix="image"]').first();
+      await expect(async () => {
+        const { x, y } = await centre(picture);
+        await page.mouse.move(x - 20, y);
+        await page.mouse.move(x, y);
+        await expect(picture.locator("canvas")).toHaveCount(1, { timeout: 300 });
+      }).toPass();
+      await page.mouse.move(0, 0);
+      await expect(mixed.locator("canvas")).toHaveCount(0);
+      expectClean();
+    });
+  }
+
+  test("stay still when the reader asks for less motion, even halfway", async ({ page }) => {
+    await visit(page, "store", "view-transitions");
+    await expect(page.locator("[data-opens]").first()).toBeAttached();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator("[data-opens]")).toHaveCount(0);
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(page.locator("[data-opens]").first()).toBeAttached();
+  });
+});
+
+test("mixer: the page behind the full screen does not scroll", async ({ page, isMobile }) => {
+  test.skip(isMobile, "needs a wheel");
+  await page.goto("/en/mix/?page=landing&style=bauhaus");
+  await page.getByRole("button", { name: "Full screen" }).click();
+  const before = await page.evaluate(() => scrollY);
+  await page.mouse.move(400, 400);
+  for (let i = 0; i < 12; i++) {
+    await page.mouse.wheel(0, 200);
+    await page.waitForTimeout(60);
+  }
+  expect(await page.evaluate(() => scrollY)).toBe(before);
+});
+
+test("mixer: on a phone, choosing offers the way to the page", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/en/mix/");
+  const jump = page.getByRole("button", { name: "See the page" });
+  await expect(jump).toHaveCount(0);
+  await page.locator('input[name="style"][value="y2k"]').check();
+  await jump.click();
+  await expect(page.locator('[data-dress="y2k"]')).toBeInViewport();
+  await expect(jump).toHaveCount(0);
+});
+
 test("mixer: styles.json carries the wireframes and the ones that suit each style", async ({ request }) => {
   for (const path of ["/styles.json", "/es/styles.json"]) {
     const { wireframes, styles } = await (await request.get(path)).json();

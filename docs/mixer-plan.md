@@ -10,7 +10,7 @@ Pick a page wireframe, pick a style, see the page. All of it is developed on the
 | **2. Renderer** | `web/mixer/MixedPage.tsx` turns blocks into HTML; one column on a phone. Besides the first roles: running text, quote, list, table, bar chart, side menu, large figure | Nothing known |
 | **3. Outfits** | One file per style in `web/mixer/outfits/`, with a guide (`README.md`) and the list of complete styles (`index.ts`): all 80. A style added later without one shows colors, type and borders, with a notice | Sergio's review |
 | **Recommendations** | `data/pairings.json` names the 2 or 3 wireframes that suit each of the 80 styles, best first. The page marks them, puts them first, and warns on the others with the style's own `avoid_when` | Sergio's review |
-| **4. First screen** | `web/mixer/openings.ts` places the first screen of 74 styles, drawn from their `composition`; the 6 that are a way of moving or reacting have none, and the page says why; a selector switches between the wireframe and the style. A dashboard keeps its own order | Sergio's review |
+| **4. First screen** | `web/mixer/openings.ts` places the first screen of 74 styles, drawn from their `composition`; the 6 that are a way of moving or reacting have none, and move instead (`web/mixer/motion/`); a selector switches between the wireframe and the style. A dashboard keeps its own order | Sergio's review |
 | **5. Page** | Styles chosen by picture, with search; full screen; phone width; address that keeps the choice; a link from each style page, which opens the style's best wireframe | Sergio's review |
 | **6. Way out** | Combined brief; the page copied as one HTML file, with the CSS written at build time from the source files (`web/mixer/stylesheet.ts`, served at `/mix/<slug>.css`); wireframes and recommendations in `styles.json`, announced in `llms.txt` | Nothing known. Two agents that saw only the brief built a landing page in Risograph and a shop in Y2K on 2026-12-29; what confused the first one was corrected before the second |
 | **7. Tests** | `e2e/mixer.spec.ts` and `e2e/a11y.spec.ts` find wireframes and styles by themselves. Complete styles by every wireframe: no overlaps or cut content, wide and phone, accessibility, forced colors, reduced motion. All 80 styles: readable text, gradients included. The copied HTML of every complete style, opened alone, matches the preview element by element | The new roles and options as they arrive |
@@ -26,12 +26,12 @@ Each phase ends with something Sergio can open and judge.
 5. **Page and way out** (done 2026-12-29, Sergio's review pending). Final interface, full screen, HTML copy. Two agents tested the brief.
 6. **Review.** Spanish and English texts, a real phone, all tests. Then a pull request to `dev`.
 
-All 80 styles are complete. Six show their effect held still, with no first screen of their own: `custom-cursor`, `magnetic-button`, `smooth-scroll`, `view-transitions`, `scroll-driven-animation`, `webgl-image-distortion`.
+All 80 styles are complete. Six have no first screen of their own and really move, in the preview and in the copied HTML, since 2026-12-31: `custom-cursor`, `magnetic-button`, `smooth-scroll`, `view-transitions`, `scroll-driven-animation`, `webgl-image-distortion`.
 
 ## Ready to publish
 
 - [x] 5 wireframes and 80 complete styles
-- [ ] Every combination passes the tests
+- [x] Every combination passes the tests (to repeat before publishing)
 - [ ] Texts reviewed by Sergio in both languages, including the `composition` texts
 - [ ] Tried on a real phone
 - [ ] The page is linked from the menu, is in the sitemap, and no longer says `noindex`
