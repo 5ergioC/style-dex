@@ -1,11 +1,11 @@
-/* Glassmorphism: frosted panes with a lit top edge over bright orbs. The orbs under loose text are deep enough for white
+/* Glassmorphism: frosted panes with a lit top edge over shaded orbs. The orbs stand behind the panes and are deep enough for white
    letters; the vivid ones live in the pictures. */
 .outfit[data-dress] {
   --glass: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.03)), rgb(52 18 110 / 0.45);
   background:
-    radial-gradient(circle at 88% 14%, #a8126c 0 11cqi, transparent 11.2cqi),
-    radial-gradient(circle at 6% 52%, #0b6a86 0 13cqi, transparent 13.2cqi),
-    radial-gradient(circle at 70% 88%, #3a3fc4 0 15cqi, transparent 15.2cqi),
+    radial-gradient(circle at 100% 2.5rem, #c2257f, #a8126c 5cqi, #6d0c56 max(9cqi, 3.5rem), transparent calc(max(9cqi, 3.5rem) + 1px)),
+    radial-gradient(circle at 0 72%, #0e7c9a, #0b6a86 7cqi, #083f66 12cqi, transparent calc(12cqi + 1px)),
+    radial-gradient(circle at 100% 64%, #5157dd, #3a3fc4 8cqi, #2a2191 13cqi, transparent calc(13cqi + 1px)),
     var(--bg-image);
 }
 

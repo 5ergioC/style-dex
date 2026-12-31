@@ -142,3 +142,9 @@
   border: 1px inset #c0c0c0;
   padding: 0.375rem 0.5rem;
 }
+
+/* No stars between the letters. */
+.outfit[data-dress] [data-block="text"] {
+  background: #000010;
+  box-shadow: 0 0 0 0.375rem #000010;
+}

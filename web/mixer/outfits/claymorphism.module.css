@@ -2,7 +2,7 @@
    and tables stay flat. */
 .outfit[data-dress] {
   --gap: clamp(1.25rem, 2.6cqi, 2rem);
-  --puff: inset 6px 6px 12px rgb(255 255 255 / 0.7), inset -7px -8px 14px rgb(36 48 94 / 0.14), 12px 16px 28px rgb(36 48 94 / 0.18);
+  --puff: inset 4px 5px 9px rgb(255 255 255 / 0.5), inset -7px -8px 14px rgb(36 48 94 / 0.14), 12px 16px 28px rgb(36 48 94 / 0.18);
   --puff-sm: inset 4px 4px 8px rgb(255 255 255 / 0.65), inset -4px -5px 9px rgb(36 48 94 / 0.16), 6px 9px 16px rgb(36 48 94 / 0.18);
 }
 
@@ -144,4 +144,22 @@
     padding-inline: 1.125rem;
     border-radius: 28px;
   }
+}
+
+/* The message of a first screen, a title with its text and buttons, sits on an inflated card. */
+@container (min-width: 40.01rem) {
+  .outfit[data-dress] [data-block="title"]:has(+ [data-block="text"] + [data-block="actions"]) {
+    padding: 1.5rem 1.625rem;
+    border-radius: 36px;
+    background: #ffffff;
+    box-shadow: var(--puff);
+  }
+
+  .outfit[data-dress] [data-block="title"]:has(+ [data-block="text"] + [data-block="actions"]) h3 {
+    font-size: clamp(2rem, 5.2cqi, 4.25rem);
+  }
+}
+
+.outfit[data-dress] [data-block="actions"] [data-mix="button"]:not([data-quiet]) {
+  background: #ff9f9f;
 }

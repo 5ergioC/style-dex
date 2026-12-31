@@ -58,6 +58,12 @@
   line-height: 1.5rem;
 }
 
+/* One cell of room on each side of the title. */
+.outfit[data-dress] caption::before,
+.outfit[data-dress] caption::after {
+  content: "\a0" / "";
+}
+
 .outfit[data-dress] caption::first-line {
   background: var(--bg);
 }
@@ -67,7 +73,7 @@
 }
 
 .outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
-  padding-inline: 1.5ch;
+  padding-inline: 1ch;
 }
 
 .outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])::before {
@@ -141,6 +147,11 @@
   color: #111213;
 }
 
+/* Tall enough that no bar starts on half a pixel, which browsers round either way. */
+.outfit[data-dress] [data-mix="chart"] {
+  min-height: 12.25rem;
+}
+
 .outfit[data-dress] [data-mix="chart"] i {
   background: repeating-linear-gradient(0deg, var(--water) 0 calc(var(--cell) - 2px), transparent calc(var(--cell) - 2px) var(--cell));
 }
@@ -156,6 +167,21 @@
 
 .outfit[data-dress] thead {
   border-bottom: 1px dashed var(--border);
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="figure"] {
+  padding-inline: 0.75rem;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="figure"] > [data-mix="panel-title"] {
+  font-size: 1rem;
+}
+
+/* On a phone the titles in the borders need air above them. */
+@container (max-width: 40rem) {
+  .outfit[data-dress] :is([data-block="panel"]:is([data-kind="words"], [data-kind="figure"], [data-kind="form"]), [data-block="chart"], [data-block="table"]) {
+    margin-top: 0.625rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

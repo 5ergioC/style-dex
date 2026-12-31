@@ -30,7 +30,9 @@
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {
   content: "";
   position: absolute;
-  inset: 0.75rem 1.25rem auto;
+  inset: 0.75rem auto auto 1.25rem;
+  /* Whole groups of dabs only. */
+  width: round(down, 100% - 2.5rem, 63px);
   height: 17px;
   background-image: var(--dabs);
   background-size: 63px 17px;
@@ -38,11 +40,11 @@
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::before {
-  background-position-x: 21px;
+  scale: -1 1;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::before {
-  background-position-x: 40px;
+  scale: 1 -1;
 }
 
 .outfit[data-dress] [data-mix="image"] {
@@ -76,11 +78,11 @@
   border: 0;
   background: radial-gradient(circle at 7px 7px, #e8743b 0 4.5px, transparent 5px), radial-gradient(circle at 12px 20px, #2f5da8 0 4.5px, transparent 5px), radial-gradient(circle at 5px 33px, #f5c02f 0 4.5px, transparent 5px);
   background-size: 18px 40px;
-  background-repeat: repeat-y;
+  background-repeat: no-repeat round;
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
-  border: 0;
+  border-color: transparent;
   background: #e4ecf7;
 }
 

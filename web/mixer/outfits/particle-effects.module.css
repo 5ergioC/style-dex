@@ -1,6 +1,7 @@
-/* Particles: a dark blue ground with a few still dots, a network as the picture, solid cards. The dots never sit under small text. */
+/* Particles: a dark blue ground, a network as the picture, solid cards. Loose dots keep to the page margins, never under words. */
 .outfit[data-dress] {
-  background: radial-gradient(circle at 50% 50%, #4a5a94 0 1px, transparent 1.6px) 0 0 / 7rem 6rem, radial-gradient(circle at 50% 50%, #3f7f98 0 1.4px, transparent 2px) 3rem 2rem / 9rem 7rem, radial-gradient(60% 26rem at 50% 0, #1b2c66, transparent), #0b1026;
+  --edge: url("../drawings/particle-effects-edge.svg");
+  background: var(--edge) 0 0 / 14px 640px repeat-y, var(--edge) 100% 220px / 14px 640px repeat-y, radial-gradient(60% 26rem at 50% 0, #1b2c66, transparent), #0b1026;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -16,7 +17,7 @@
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   border: 1px solid #34437c;
-  background: radial-gradient(circle, #5ce1e6 0 2px, transparent 2.5px) calc(100% - 0.75rem) 0.75rem / 0.5rem 0.5rem no-repeat, #121a3a;
+  background: #121a3a;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])::before {

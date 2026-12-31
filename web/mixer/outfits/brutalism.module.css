@@ -1,5 +1,5 @@
 /* Web brutalism: HTML before anyone styled it. Default Times, blue underlined links, grey form buttons, thick rules, a
-   table with all its borders, and pictures that did not load. Not neubrutalism: no color blocks, no shadows. */
+   table with all its borders, one-bit pictures and one that did not load. Not neubrutalism: no color blocks, no shadows. */
 .outfit[data-dress] {
   --link: #0000ee;
   --mono: "Courier New", Courier, monospace;
@@ -19,11 +19,10 @@
 }
 
 .outfit[data-dress] h3 {
-  padding-bottom: 0.12em;
-  border-bottom: 4px solid #000000;
   font-size: clamp(2.25rem, 7cqi, 5.5rem);
-  letter-spacing: -0.03em;
-  line-height: 0.88;
+  letter-spacing: -0.02em;
+  word-spacing: 0.12em;
+  line-height: 0.98;
   text-transform: uppercase;
 }
 
@@ -108,8 +107,21 @@
   content: "IMG_03.GIF" / "";
 }
 
+.outfit[data-dress] [data-mix="image"][data-n="0"] {
+  background: url("../drawings/brutalism-0.svg") center / auto 100%;
+}
+
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background: var(--link);
+  background: url("../drawings/brutalism-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"][data-wide] [data-mix="image"] {
+  background: url("../drawings/brutalism-wide.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"]:is([data-n="0"], [data-n="1"]) i:first-child {
+  inset: auto auto -1px -1px;
+  translate: none;
 }
 
 .outfit[data-dress] [data-block="quote"] {

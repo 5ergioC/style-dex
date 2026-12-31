@@ -12,20 +12,8 @@
   letter-spacing: -0.05em;
 }
 
-.outfit[data-dress] [data-block="title"] {
-  position: relative;
-  z-index: 1;
-}
-
-.outfit[data-dress] [data-block="title"]::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  left: -0.5rem;
-  top: -0.25rem;
-  width: 58%;
-  height: 2.75rem;
-  background: #d5f04a;
+.outfit[data-dress] h3::first-line {
+  background: linear-gradient(transparent 22%, #d5f04a 0 88%, transparent 0);
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
@@ -64,9 +52,29 @@
   background:url("../drawings/broken-grid-layout-2.svg") center / auto 100%;
 }
 
+/* Room for the lime shadow, so it does not reach the words under it. */
+.outfit[data-dress] :is([data-block="image"], [data-block="quote"]) {
+  margin-bottom: 1.25rem;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   box-shadow: -1rem 1rem 0 #d5f04a;
-  background:url("../drawings/broken-grid-layout-wide.svg") center / auto 100%;
+  background:url("../drawings/broken-grid-layout-wide.svg") center / auto 100% round;
+}
+
+/* Beside other blocks the row of pictures would be cut: one is enough. */
+.outfit[data-dress] [data-block="image"]:not([data-wide]) [data-mix="image"] {
+  background: url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="panel"][data-n] {
+    margin-top: 0;
+  }
+  .outfit[data-dress] [data-block="image"] [data-mix="image"] {
+    box-shadow: -0.5rem 0.5rem 0 #d5f04a;
+    background: url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
+  }
 }
 
 .outfit[data-dress] [data-mix="image"] i {

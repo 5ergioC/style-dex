@@ -14,17 +14,20 @@
   letter-spacing: 0.04em;
 }
 
-.outfit[data-dress] [data-block="title"]::after {
+/* A terminal cursor after the last letter. */
+.outfit[data-dress] h3::after {
   content: "";
-  display: block;
-  width: 0.75rem;
-  height: 1.25rem;
-  margin-top: 0.5rem;
+  display: inline-block;
+  width: 0.3em;
+  height: 0.75em;
+  margin-left: 0.15em;
+  vertical-align: -0.04em;
   background: #59cfff;
 }
 
-.outfit[data-dress] [data-block="title"][data-align="center"]::after {
-  margin-inline: auto;
+.outfit[data-dress] :is([data-block="text"], [data-block="prose"], [data-block="list"]) {
+  padding: 0.75rem 1rem;
+  background: #000000;
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {

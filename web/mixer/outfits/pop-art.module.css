@@ -1,6 +1,6 @@
 /* Pop art: flat primaries inside thick black lines, dots in strips and corners, a speech bubble for the quote. Words stand on flat colour, never on the dots. */
 .outfit[data-dress] {
-  --dots: radial-gradient(circle, #e5007e 30%, transparent 32%) 0 0 / 10px 10px;
+  --dots: radial-gradient(circle, #e5007e 0 3px, transparent 3.8px) 0 0 / 10px 10px;
   background: #ffe600;
 }
 
@@ -20,7 +20,7 @@
   content: "";
   display: block;
   width: min(100%, 22rem);
-  height: 18px;
+  height: 28px;
   margin-top: 0.75rem;
   border: 4px solid #111111;
   background: var(--dots), #ffffff;
@@ -47,7 +47,8 @@
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
-  background: #ffe600;
+  background: #e4002b;
+  color: #ffffff;
 }
 
 .outfit[data-dress] [data-mix="image"] {
@@ -72,7 +73,10 @@
 }
 
 .outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
+  padding-inline: 0.875rem;
+  border-color: #111111;
   text-transform: uppercase;
+  font-size: 0.9375rem;
   font-weight: 800;
 }
 
@@ -127,4 +131,8 @@
 
 .outfit[data-dress] [data-mix="chart"] span {
   border-top: 4px solid #111111;
+}
+
+.outfit[data-dress] :is(th, td) {
+  border-top: 3px solid #111111;
 }

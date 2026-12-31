@@ -1,4 +1,4 @@
-/* Bento grid: white cards on light grey with one large radius everywhere, tight even gutters and one tinted card per row. */
+/* Bento grid: white cards on light grey with one large radius everywhere, tight even gutters, and the title on the one dark card. */
 .outfit[data-dress] [data-block="nav"] {
   padding: 0.75rem 1.25rem;
   border-radius: 999px;
@@ -7,10 +7,12 @@
 
 .outfit[data-dress] [data-block="title"] {
   display: grid;
+  align-self: stretch;
   align-content: end;
   padding: 1.5rem;
   border-radius: 22px;
-  background: #ffffff;
+  background: #1d1d1f radial-gradient(120% 160% at 100% 0, #0058c7, transparent 70%);
+  color: #ffffff;
 }
 
 .outfit[data-dress] h3 {
@@ -18,9 +20,18 @@
 }
 
 .outfit[data-dress] [data-block="text"] {
+  display: grid;
+  align-self: stretch;
+  align-content: center;
+  max-width: none;
   padding: 1rem 1.25rem;
   border-radius: 22px;
   background: #ffffff;
+}
+
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
@@ -40,8 +51,7 @@
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
-  background: #1d1d1f;
-  color: #ffffff;
+  background: #ffe9d2;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::before {
@@ -67,7 +77,18 @@
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 22px;
-  background:url("../drawings/bento-box-grid-wide.svg") center / auto 100%;
+  background:url("../drawings/bento-box-grid-wide.svg") center / auto 100% round;
+}
+
+/* Beside other blocks the sheet of small cards would be cut; one card fills the place. */
+.outfit[data-dress] [data-block="image"]:not([data-wide]) [data-mix="image"] {
+  background: url("../drawings/bento-box-grid-0.svg") center / auto 100%;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="image"] [data-mix="image"] {
+    background: url("../drawings/bento-box-grid-0.svg") center / auto 100%;
+  }
 }
 
 .outfit[data-dress] [data-mix="image"] i {

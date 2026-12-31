@@ -101,6 +101,12 @@
   background: #0d0829;
 }
 
+.outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
+  padding: 1rem 1.25rem;
+  border: 2px solid #8d63e0;
+  background: #0d0829;
+}
+
 .outfit[data-dress] [data-block="menu"] ul {
   border: 2px solid #8d63e0;
   background: #0d0829;

@@ -15,16 +15,17 @@
   letter-spacing: -0.03em;
 }
 
-/* The band thins out downward: large dots over small ones. */
+/* The band thins out downward: each row has smaller dots than the one above. */
 .outfit[data-dress] [data-block="title"]::after {
   content: "";
   display: block;
-  height: 27px;
+  height: 31px;
   margin-top: 0.75rem;
-  background: linear-gradient(#1d6fd8, #1d6fd8) 0 0 / 100% 4px no-repeat, var(--dots);
-  background-size: 100% 4px, 9px 9px;
-  -webkit-mask: linear-gradient(#000 40%, transparent);
-  mask: linear-gradient(#000 40%, transparent);
+  background:
+    linear-gradient(#1d6fd8, #1d6fd8) 0 0 / 100% 4px no-repeat,
+    radial-gradient(circle, #1d6fd8 0 3.6px, transparent 4.1px) 0 4px / 9px 9px repeat-x,
+    radial-gradient(circle, #1d6fd8 0 2.5px, transparent 3px) 0 13px / 9px 9px repeat-x,
+    radial-gradient(circle, #1d6fd8 0 1.4px, transparent 1.9px) 0 22px / 9px 9px repeat-x;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
@@ -38,14 +39,15 @@
   inset: auto 0 0;
   height: 27px;
   background: var(--dots);
+  background-repeat: round;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"]::after {
-  background: radial-gradient(circle, #111111 0 3px, transparent 3.6px) 0 0 / 9px 9px;
+  background: radial-gradient(circle, #111111 0 3px, transparent 3.6px) 0 0 / 9px 9px round;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"]::after {
-  background: radial-gradient(circle, #e8452c 0 3px, transparent 3.6px) 0 0 / 9px 9px;
+  background: radial-gradient(circle, #e8452c 0 3px, transparent 3.6px) 0 0 / 9px 9px round;
 }
 
 .outfit[data-dress] [data-mix="image"] {
@@ -88,7 +90,7 @@
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
-  border: 0;
+  border-color: #111111;
   background: #111111;
   color: #ffffff;
 }

@@ -66,6 +66,22 @@
   color: #000000;
 }
 
+/* The one orange goes to the main action. */
+.outfit[data-dress] :is([data-block="actions"], [data-kind="form"]) [data-mix="button"]:not([data-quiet]) {
+  border-color: #000000;
+  background: #f04e23;
+  color: #000000;
+}
+
+.outfit[data-dress] [data-mix="button"][data-quiet] {
+  background: #ffffff;
+}
+
+.outfit[data-dress] :is([data-block="actions"], [data-kind="form"]) [data-mix="button"]:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
 .outfit[data-dress] [data-mix="tag"][data-quiet] {
   background: #ffffff;
 }

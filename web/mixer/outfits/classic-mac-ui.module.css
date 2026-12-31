@@ -40,7 +40,7 @@
   line-height: 1.1;
 }
 
-.outfit[data-dress] :is([data-block="title"], [data-block="prose"], [data-block="panel"], [data-block="chart"], [data-block="table"])::before {
+.outfit[data-dress] :is([data-block="title"], [data-block="prose"], [data-block="list"], [data-block="menu"], [data-block="panel"], [data-block="chart"], [data-block="table"])::before {
   content: "";
   display: block;
   box-sizing: border-box;
@@ -49,7 +49,7 @@
   background: linear-gradient(#ffffff, #ffffff) 12px 2px / 7px 9px no-repeat, linear-gradient(#000000, #000000) 10px 0 / 11px 13px no-repeat, linear-gradient(#ffffff, #ffffff) 6px 0 / 19px 13px no-repeat, var(--stripes);
 }
 
-.outfit[data-dress] :is([data-block="title"], [data-block="prose"])::before {
+.outfit[data-dress] :is([data-block="title"], [data-block="prose"], [data-block="list"], [data-block="menu"])::before {
   margin: -0.5rem -0.75rem 0.75rem;
 }
 
@@ -108,6 +108,10 @@
 
 .outfit[data-dress] input {
   border-radius: 0;
+}
+
+.outfit[data-dress] [data-block="menu"] {
+  align-self: start;
 }
 
 .outfit[data-dress] [data-block="menu"] li {

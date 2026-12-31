@@ -38,12 +38,12 @@
   background: #f7f5f0;
 }
 
-.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"][data-n="0"], [data-kind="figure"][data-n="1"]) {
   background: #ffffff;
   border-color: #b93549;
 }
 
-.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"]::before {
+.outfit[data-dress] [data-block="panel"]:is([data-kind="words"][data-n="0"], [data-kind="figure"][data-n="1"])::before {
   border-color: #b93549;
   background: #b93549;
 }

@@ -1,6 +1,6 @@
 /* Aurora: neighbouring hues blurred behind the first screen, dark and nearly solid cards above them, white for the main action. */
 .outfit[data-dress] {
-  background: radial-gradient(50rem 26rem at 88% 0, rgb(139 92 246 / 0.5), transparent 75%), radial-gradient(44rem 24rem at 45% -4rem, rgb(61 90 254 / 0.5), transparent 75%), radial-gradient(30rem 22rem at 104% 18rem, rgb(236 72 153 / 0.32), transparent 75%), radial-gradient(40rem 24rem at 0 100%, rgb(34 211 238 / 0.2), transparent 75%), #0b0b1a;
+  background: radial-gradient(50rem 26rem at 88% 0, rgb(139 92 246 / 0.5), transparent 75%), radial-gradient(44rem 24rem at 45% -4rem, rgb(61 90 254 / 0.5), transparent 75%), radial-gradient(30rem 22rem at 104% 18rem, rgb(236 72 153 / 0.32), transparent 75%), radial-gradient(40rem 24rem at 0 100%, rgb(34 211 238 / 0.32), transparent 75%), radial-gradient(44rem 26rem at 100% 100%, rgb(139 92 246 / 0.3), transparent 75%), #0b0b1a;
 }
 
 .outfit[data-dress] [data-block="nav"] {

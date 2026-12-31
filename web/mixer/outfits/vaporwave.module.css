@@ -73,11 +73,23 @@
 /* An early render: a floor in perspective and one object on it. */
 .outfit[data-dress] [data-mix="image"] {
   background: linear-gradient(#ff9ed8, #c79bff 45%, #7fe3ff 62%);
+}
+
+/* The bevel goes over the floor, which would hide it. */
+.outfit[data-dress] [data-mix="image"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   box-shadow: inset 1px 1px #808080, inset -1px -1px #ffffff;
+  pointer-events: none;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  box-shadow: var(--bevel), 6px 6px 0 rgb(45 27 78 / 0.25);
+  box-shadow: 6px 6px 0 rgb(45 27 78 / 0.25);
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"]::after {
+  box-shadow: var(--bevel);
 }
 
 .outfit[data-dress] [data-mix="image"] i {

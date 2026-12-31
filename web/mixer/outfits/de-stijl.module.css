@@ -70,8 +70,9 @@
 
 .outfit[data-dress] [data-block="quote"] {
   padding: 1.5rem;
+  padding-left: calc(3.5rem + 8px);
   border: var(--rule);
-  border-left: 2rem solid #e10600;
+  background: linear-gradient(90deg, #e10600 2rem, #111111 2rem calc(2rem + 8px), #ffffff 0);
 }
 
 .outfit[data-dress] [data-block="menu"] ul {
@@ -93,7 +94,6 @@
 
 .outfit[data-dress] [data-mix="chart"] {
   gap: 0;
-  border-bottom: 4px solid #111111;
 }
 
 .outfit[data-dress] [data-mix="chart"] i {
@@ -120,4 +120,26 @@
 
 .outfit[data-dress] :is(th, td) {
   border-top: 4px solid #111111;
+}
+
+/* On a phone the menu is two by two, and the black behind it draws the rules. */
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="menu"] ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    background: #111111;
+  }
+
+  .outfit[data-dress] [data-block="menu"] li {
+    background: #ffffff;
+  }
+
+  .outfit[data-dress] [data-block="menu"] li + li {
+    border-top: 0;
+  }
+
+  .outfit[data-dress] [data-block="menu"] [data-current] {
+    background: #ffd500;
+  }
 }

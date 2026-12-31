@@ -13,6 +13,13 @@
   letter-spacing: -0.03em;
 }
 
+.outfit[data-dress] h3::first-letter {
+  margin-right: 0.04em;
+  padding: 0 0.1em;
+  background: linear-gradient(#f6cf6b, #f6cf6b) 0 55% / 100% 80% no-repeat;
+  font-family: Impact, "Arial Narrow", sans-serif;
+}
+
 .outfit[data-dress] [data-block="title"]::after {
   content: "";
   display: block;
@@ -48,7 +55,7 @@
   transform: rotate(5deg);
 }
 
-.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="1"] {
   background: repeating-linear-gradient(#ffffff 0 23px, #d5e4ec 23px 24px);
 }
 
@@ -100,6 +107,7 @@
 }
 
 .outfit[data-dress] [data-mix="tag"][data-quiet] {
+  border-color: #fffdf7;
   background: #fffdf7;
   color: #1a1a1a;
 }
@@ -121,7 +129,7 @@
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
-  border: 0;
+  border-color: transparent;
   background: #f6cf6b;
 }
 

@@ -12,14 +12,19 @@
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   padding: 1.5rem;
+  border-color: rgb(255 255 255 / 0.5);
   box-shadow: var(--up);
+}
+
+.outfit[data-dress] h3 {
+  font-weight: 300;
 }
 
 .outfit[data-dress] [data-block="panel"][data-kind="figure"] {
   box-shadow: var(--down);
 }
 
-.outfit[data-dress] [data-mix="figure"] {
+.outfit[data-dress] [data-kind="figure"][data-n="1"] [data-mix="figure"] {
   color: #a8330f;
 }
 
@@ -53,6 +58,8 @@
 }
 
 .outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
+  background: #e0e5ec;
+  color: #a8330f;
   box-shadow: var(--down);
   font-weight: 700;
 }

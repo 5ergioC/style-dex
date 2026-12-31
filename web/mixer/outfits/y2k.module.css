@@ -26,6 +26,7 @@
 
 .outfit[data-dress] :is([data-mix="button"], [data-mix="tag"]) {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border: 0;
   background: linear-gradient(#ff9fd2, #ff69b4 60%, #e8559f);
@@ -40,6 +41,7 @@
 .outfit[data-dress] :is([data-mix="button"], [data-mix="tag"])::before {
   content: "";
   position: absolute;
+  z-index: -1;
   inset: 3px 9px auto;
   height: 40%;
   border-radius: 999px;

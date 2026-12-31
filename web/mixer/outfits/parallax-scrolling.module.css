@@ -1,7 +1,8 @@
 /* Parallax: cut-out planes of one landscape in the pictures and along the page foot, a serif title on a calm layer. The mixer keeps it still. */
 .outfit[data-dress] {
-  --ridges: radial-gradient(50% 100% at 50% 100%, #d9cfb8 99%, transparent) 0 100% / 22rem 7rem repeat-x, radial-gradient(50% 100% at 50% 100%, #e6dfcd 99%, transparent) 9rem 100% / 28rem 11rem repeat-x;
-  background: var(--ridges), linear-gradient(#fbeccb, #f4f1ea 24rem);
+  /* Room for the planes under each card. */
+  row-gap: calc(var(--gap) + 0.625rem);
+  background: url("../drawings/parallax-scrolling-foot.svg") 50% 100% / 1200px 260px repeat-x, linear-gradient(#fbeccb, #f4f1ea 24rem);
 }
 
 .outfit[data-dress] [data-block="nav"] {

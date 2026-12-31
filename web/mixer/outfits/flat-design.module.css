@@ -7,6 +7,7 @@
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
+  border: 0;
   border-radius: 0;
 }
 

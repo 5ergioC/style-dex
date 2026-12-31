@@ -1,8 +1,13 @@
 /* Frutiger Aero: sky at the top and grass at the foot of the page, glass frames around solid panels, gloss on the upper half of every control. */
 .outfit[data-dress] {
   --gloss: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.35) 48%, transparent 50%);
-  --glass: 0 0 0 7px rgb(255 255 255 / 0.42), 0 0 0 8px rgb(20 110 160 / 0.45), 0 10px 24px 6px rgb(0 60 90 / 0.28);
-  background: linear-gradient(#a9e2fb, #d9f3fd 30rem, #eefaff);
+  --glass: 0 0 0 7px rgb(255 255 255 / 0.68), 0 0 0 8px rgb(20 110 160 / 0.4), 0 16px 22px -6px rgb(0 60 90 / 0.3);
+  /* Room for the hills, so no text stands on the grass. */
+  padding-bottom: 6.5rem;
+  background:
+    radial-gradient(75% 4.5rem at 18% 100%, #6fbf24, #a5dc4e 97%, transparent) no-repeat,
+    radial-gradient(85% 3.5rem at 88% 100%, #4fa516, #86ca3a 97%, transparent) no-repeat,
+    linear-gradient(#a9e2fb, #d9f3fd 30rem, #eefaff);
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -101,6 +106,8 @@
 }
 
 .outfit[data-dress] [data-block="menu"] ul {
+  margin: 8px;
+  box-shadow: var(--glass);
   padding: 0.375rem;
   border: 1px solid #7fb4d0;
   border-radius: 5px;
@@ -120,12 +127,12 @@
 .outfit[data-dress] [data-mix="chart"] i {
   border: 1px solid #0a5a92;
   border-radius: 5px 5px 0 0;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.7), transparent 45%), linear-gradient(#6fd0fb, #0b7ac4);
+  background: linear-gradient(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.2) 45%, transparent 46%), linear-gradient(#6fd0fb, #0b7ac4);
 }
 
 .outfit[data-dress] [data-mix="chart"] li:last-child i {
   border-color: #2a7d0a;
-  background: linear-gradient(90deg, rgb(255 255 255 / 0.7), transparent 45%), linear-gradient(#c3f06a, #4aa312);
+  background: linear-gradient(rgb(255 255 255 / 0.65), rgb(255 255 255 / 0.2) 45%, transparent 46%), linear-gradient(#c3f06a, #4aa312);
 }
 
 .outfit[data-dress] [data-mix="chart"] span {

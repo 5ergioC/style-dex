@@ -3,7 +3,7 @@
 .outfit[data-dress] {
   --red: #a3231d;
   --cut: polygon(0 5%, 22% 1%, 48% 4%, 75% 0, 100% 3%, 99.2% 48%, 100% 96%, 70% 100%, 41% 96%, 18% 100%, 0.5% 97%, 1% 52%);
-  background: url("../drawings/punk-zine-paper.svg") 0 0 / 1200px auto var(--bg);
+  background: var(--bg) url("/sample-img/punk-zine-dust.webp") 0 0 / 640px;
 }
 
 .outfit[data-dress] [data-block="nav"] {

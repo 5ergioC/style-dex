@@ -1,5 +1,7 @@
 /* Neo-gothic: black with bone text, a red first letter, gold double rules and pointed arches in the pictures. No symbols tied to hate groups. */
 .outfit[data-dress] {
+  --field-fg: #0f0e0d;
+  --field-placeholder: #4a3d25;
   background: repeating-linear-gradient(45deg, rgb(184 146 74 / 0.06) 0 1px, transparent 1px 18px), repeating-linear-gradient(-45deg, rgb(184 146 74 / 0.06) 0 1px, transparent 1px 18px), #0f0e0d;
 }
 
@@ -10,16 +12,23 @@
   letter-spacing: 0.04em;
 }
 
+/* An illuminated initial. Its ground and gold frame are painted, not a border, to stay clear of the next line. */
 .outfit[data-dress] h3::first-letter {
-  color: #e8574c;
+  margin-right: 0.05em;
+  padding: 0 0.12em;
+  background: linear-gradient(#8c1d17 0 0) 50% 57% / calc(100% - 4px) calc(67% - 4px) no-repeat, linear-gradient(#b8924a 0 0) 50% 57% / 100% 67% no-repeat;
+  color: #f7dc9a;
+  font-size: 1.25em;
+  line-height: 1;
 }
 
+/* A row of pointed arches. */
 .outfit[data-dress] [data-block="title"]::after {
   content: "";
   display: block;
-  height: 9px;
-  margin-top: 0.75rem;
-  background: radial-gradient(circle at 50% 50%, #b8924a 0 3.5px, transparent 4px) 50% 50% / 100% 9px no-repeat, linear-gradient(90deg, transparent, #b8924a 30%, transparent 48% 52%, #b8924a 70%, transparent) 50% 50% / 100% 1px no-repeat;
+  height: 24px;
+  margin-top: 0.875rem;
+  background: url("../drawings/neo-gothic-band.svg") 50% 0 / 48px 24px round;
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
@@ -28,7 +37,7 @@
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
-  border-top: 4px solid #a3241d;
+  box-shadow: inset 0 4px 0 #a3241d;
 }
 
 .outfit[data-dress] [data-mix="panel-title"]::first-letter {
@@ -105,4 +114,10 @@
 
 .outfit[data-dress] :is(th, td) {
   border-top-color: #4a3d25;
+}
+
+@media (forced-colors: active) {
+  .outfit[data-dress] h3::first-letter {
+    background: none;
+  }
 }

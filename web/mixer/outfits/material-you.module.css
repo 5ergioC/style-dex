@@ -16,6 +16,7 @@
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   padding: 1.5rem;
+  border: 0;
   box-shadow: none;
 }
 
@@ -26,9 +27,12 @@
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
   border-radius: 28px 28px 28px 72px;
-  padding-bottom: 2rem;
   background: #ffd8e4;
   color: #31111d;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="1"] {
+  padding-bottom: 2rem;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] > * {
@@ -41,7 +45,7 @@
   color: #1d192b;
 }
 
-.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] [data-mix="panel-title"] {
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="2"] [data-mix="panel-title"] {
   padding-right: 1.5rem;
 }
 

@@ -48,6 +48,13 @@
   background: #e3e4cb;
 }
 
+/* Papyrus is too worn to read small. */
+.outfit[data-dress] :is([data-mix="panel-title"], [data-block="prose"] h4, blockquote) {
+  font-family: Gabriola, "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
 /* Original panels (../drawings) under an arch. */
 .outfit[data-dress] [data-mix="image"] {
   border: 1.5px solid #4a3426;
@@ -61,6 +68,10 @@
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
   background: url("../drawings/art-nouveau-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] {
+  padding: 6px;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
@@ -90,6 +101,12 @@
   box-shadow: 0 0 0 3px var(--bg), 0 0 0 4.5px var(--gold);
 }
 
+.outfit[data-dress] input {
+  padding-inline: 1.25rem;
+  border-width: 1.5px;
+  border-radius: 999px;
+}
+
 .outfit[data-dress] [data-block="quote"] {
   padding: 1.5rem;
   border: solid var(--gold);
@@ -99,6 +116,7 @@
 
 .outfit[data-dress] blockquote {
   margin-inline: auto;
+  font-size: clamp(1.875rem, 3.6cqi, 2.75rem);
 }
 
 .outfit[data-dress] [data-block="menu"] li {

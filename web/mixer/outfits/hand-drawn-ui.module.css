@@ -15,7 +15,7 @@
   content: "";
   display: block;
   height: 16px;
-  margin-top: 0.25rem;
+  margin-top: 0.625rem;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='16'%3E%3Cpath d='M4 10C40 3 70 12 110 7S190 4 236 9M30 14C90 9 150 13 210 12' fill='none' stroke='%23e8590c' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E") left / 240px 16px no-repeat;
 }
 
@@ -51,6 +51,11 @@
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
   background:url("../drawings/hand-drawn-ui-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="panel"] [data-mix="image"] {
+  border: 0;
+  border-radius: 0;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {

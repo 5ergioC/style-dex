@@ -14,12 +14,29 @@
   letter-spacing: -0.07em;
   text-transform: uppercase;
   font-style: italic;
+  /* Chrome, one sweep per line; the letters are stretched upwards from their base. */
+  margin-top: 0.3em;
+  padding-right: 0.1em;
+  background: linear-gradient(#ffffff 20%, #a9b2c3 55%, #ffffff 57%, #c3cad8 88%) 0 0 / 100% 1.02em;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: #ffffff;
+  -webkit-text-fill-color: transparent;
+  transform: scaleY(1.15);
+  transform-origin: bottom;
+}
+
+@media (forced-colors: active) {
+  .outfit[data-dress] h3 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
 }
 
 .outfit[data-dress] [data-block="title"]::after {
   content: "";
   display: block;
-  height: 0.625rem;
+  height: 1.25rem;
   margin-top: 0.75rem;
   background: var(--check);
 }

@@ -14,7 +14,15 @@
   font-size: clamp(1.75rem, 5cqi, 3.75rem);
   line-height: 1.12;
   letter-spacing: -0.04em;
-  text-shadow: 4px 4px 0 #0b4f86;
+  text-shadow: 0.07em 0.07em 0 #0b4f86;
+}
+
+/* The title sits in a heavy frame. Outer shadows on four sides leave the corners notched. */
+.outfit[data-dress] [data-block="title"] {
+  margin: 4px;
+  padding: 0.875rem 1.25rem 1rem;
+  background: #212529;
+  box-shadow: 0 -4px #ffffff, 0 4px #ffffff, -4px 0 #ffffff, 4px 0 #ffffff;
 }
 
 .outfit[data-dress] [data-block="text"] {
@@ -22,13 +30,13 @@
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
-  border: 0;
-  clip-path: var(--step);
-  box-shadow: inset 0 0 0 4px #ffffff, inset 0 0 0 8px #212529;
+  margin: 4px;
+  border: 4px solid #212529;
+  box-shadow: 0 -4px #ffffff, 0 4px #ffffff, -4px 0 #ffffff, 4px 0 #ffffff;
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
-  padding: 1.5rem;
+  padding: 1rem;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {

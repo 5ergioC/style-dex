@@ -22,6 +22,12 @@
 .outfit[data-dress] [data-block="image"] {
   padding: 0;
   border-left: var(--ink);
+  border-bottom: var(--ink);
+  margin-bottom: -2px;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  container-type: size;
 }
 
 .outfit[data-dress] [data-block="image"][data-wide] {
@@ -30,11 +36,7 @@
 }
 
 .outfit[data-dress] [data-block="actions"] {
-  gap: 0;
-}
-
-.outfit[data-dress] [data-quiet] {
-  margin-left: -2px;
+  gap: 4px;
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
@@ -102,6 +104,21 @@
 /* On yellow, multiplying would turn the blue green. */
 .outfit[data-dress] [data-mix="image"][data-n="2"] i {
   mix-blend-mode: normal;
+}
+
+/* Two shapes would be lost in a long strip: a frieze of squares fills it. */
+@container (min-aspect-ratio: 5 / 2) {
+  .outfit[data-dress] [data-block="image"] [data-mix="image"] i:first-child {
+    inset: 0;
+    height: auto;
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: url("../drawings/bauhaus-wide.svg") center / auto 100%;
+    mix-blend-mode: normal;
+  }
+  .outfit[data-dress] [data-block="image"] [data-mix="image"] i:last-child {
+    display: none;
+  }
 }
 
 @container (max-width: 40rem) {

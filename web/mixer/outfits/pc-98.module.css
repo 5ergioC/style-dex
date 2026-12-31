@@ -1,4 +1,4 @@
-/* PC-98: the screen of an adventure game. Bevelled steel windows on a dithered ground, a night skyline with lit windows,
+/* PC-98: the screen of an adventure game. Bevelled steel windows on a dithered ground, characters and night scenes,
    tone made of visible pixel patterns and never of smooth gradients. The frames are this site's own (public/sample-img). */
 .outfit[data-dress] {
   --dither: 4px 4px;
@@ -29,7 +29,7 @@
   color: #ffdd88;
 }
 
-.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"], [data-block="quote"], [data-block="menu"]) {
+.outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"], [data-block="quote"], [data-block="menu"], [data-block="image"], [data-block="text"]) {
   padding: 0.75rem;
   border: 10px solid;
   border-image: url("/sample-img/pc-98-steel.png") 10 / 10px;
@@ -82,50 +82,27 @@
   outline: 3px solid #ffdd88;
 }
 
-/* The city at night: bands of sky mixed by dithering, a stepped skyline with small windows, and a moon. */
+/* Original scenes drawn on a grid 80 pixels high (../drawings). The size goes up in whole steps, so each pixel stays square. */
 .outfit[data-dress] [data-mix="image"] {
   border: 2px solid #111122;
-  background:
-    repeating-conic-gradient(#ff3366 0 25%, transparent 0 50%) 0 100% / 4px 4px repeat-x,
-    linear-gradient(#111122 0 25%, transparent 0),
-    repeating-conic-gradient(#882255 0 25%, transparent 0 50%) 0 0 / var(--dither),
-    linear-gradient(#222255 0 60%, #882255 0);
-  background-size: 4px 4px, auto, var(--dither), auto;
+  background: url("../drawings/pc-98-0.svg") center / auto 100%;
+  background-size: auto round(up, 100%, 80px);
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background-image: url("../drawings/pc-98-1.svg");
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background-image: url("../drawings/pc-98-2.svg");
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background-image: url("../drawings/pc-98-wide.svg");
 }
 
 .outfit[data-dress] [data-mix="image"] i {
-  opacity: 1;
-}
-
-.outfit[data-dress] [data-mix="image"] i:first-child {
-  z-index: 1;
-  inset: 35% 0 0;
-  background:
-    repeating-linear-gradient(90deg, #111122 0 8px, transparent 8px 12px),
-    repeating-linear-gradient(#111122 0 10px, #ffdd88 10px 14px);
-  clip-path: polygon(0 40%, 9% 40%, 9% 15%, 20% 15%, 20% 55%, 31% 55%, 31% 0, 42% 0, 42% 35%, 55% 35%, 55% 62%, 66% 62%, 66% 22%, 78% 22%, 78% 48%, 90% 48%, 90% 30%, 100% 30%, 100% 100%, 0 100%);
-}
-
-.outfit[data-dress] [data-mix="image"] i:last-child {
-  inset: 10% 14% auto auto;
-  width: 56px;
-  height: 56px;
-  background: #ffdd88;
-  clip-path: polygon(28% 0, 72% 0, 72% 7%, 86% 7%, 86% 14%, 93% 14%, 93% 28%, 100% 28%, 100% 72%, 93% 72%, 93% 86%, 86% 86%, 86% 93%, 72% 93%, 72% 100%, 28% 100%, 28% 93%, 14% 93%, 14% 86%, 7% 86%, 7% 72%, 0 72%, 0 28%, 7% 28%, 7% 14%, 14% 14%, 14% 7%, 28% 7%);
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
-  scale: -1 1;
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
-  inset: 14% auto auto 12%;
-  background: #44ddcc;
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="2"] i:last-child {
-  inset: 12% auto auto 46%;
-  background: #ff3366;
+  display: none;
 }
 
 /* The speaker's name on its plate. */
@@ -166,4 +143,17 @@
 
 .outfit[data-dress] thead th {
   color: #44ddcc;
+}
+
+.outfit[data-dress] [data-block="image"] {
+  padding: 0;
+}
+
+.outfit[data-dress] [data-block="text"] {
+  padding: 0.5rem 0.75rem;
+  background-color: #111122;
+}
+
+.outfit[data-dress] [data-block="menu"] {
+  align-self: start;
 }

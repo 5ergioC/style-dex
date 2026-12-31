@@ -46,7 +46,8 @@
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 6px;
-  background:url("../drawings/scroll-driven-animation-wide.svg") center / auto 100%;
+  /* One timeline: past the drawing, the same track, ground and sky go on instead of a second copy. */
+  background: url("../drawings/scroll-driven-animation-wide.svg") center / auto 100% no-repeat, linear-gradient(transparent 89%, #0a5fee 0 93%, transparent 0) 0 0 / 50% 100% no-repeat, linear-gradient(transparent 89%, #ffffff 0 93%, transparent 0), linear-gradient(transparent 82%, #c9d8f2 0), linear-gradient(#dceaff, #f7faff);
 }
 
 .outfit[data-dress] [data-mix="image"] i {

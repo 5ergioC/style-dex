@@ -187,7 +187,7 @@ const looks = (root: Locator) =>
   });
 
 for (const style of [...OUTFITS, ...SLUGS.filter((slug) => !OUTFITS.includes(slug)).slice(0, 2)]) {
-  test(`mixer: the copied HTML of ${style} works alone and looks the same`, async ({ page, context }) => {
+  test(`mixer: the copied HTML of ${style} works alone and looks the same`, async ({ page, context, browserName }) => {
     await page.addInitScript(() => {
       Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text) } });
     });
@@ -197,6 +197,8 @@ for (const style of [...OUTFITS, ...SLUGS.filter((slug) => !OUTFITS.includes(slu
       await page.goto(`/en/mix/?page=${wireframe}&style=${style}&first=style`);
       const preview = page.locator(`[data-dress="${style}"][data-page="${wireframe}"]`);
       await expect(preview).toBeVisible();
+      // Firefox paints with a fallback and finds some installed fonts, such as Arial Black, about a second later.
+      if (browserName === "firefox") await page.waitForTimeout(2000);
       await page.getByRole("button", { name: "Copy HTML" }).click();
       await expect(page.getByText("Copied").first()).toBeVisible();
       const html = await page.evaluate(() => (window as unknown as { copied: string }).copied);

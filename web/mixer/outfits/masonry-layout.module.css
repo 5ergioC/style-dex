@@ -8,12 +8,36 @@
   background: #f4f4f4;
 }
 
-.outfit[data-dress] [data-block="panel"][data-n="1"] {
-  margin-top: 1.5rem;
-}
+/* Only where there are columns: one column keeps even gaps. */
+@container (min-width: 40.01rem) {
+  .outfit[data-dress] [data-block="panel"][data-n="1"] {
+    margin-top: 1.5rem;
+  }
 
-.outfit[data-dress] [data-block="panel"][data-n="2"] {
-  margin-top: 0.625rem;
+  .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
+    margin-top: 0.625rem;
+  }
+
+  /* A wall of priced cards: in each column the seam between two cards falls at its own height, and the picture takes the difference. */
+  .outfit[data-dress] [data-block="panel"][data-n]:has([data-mix="price"]) {
+    margin-block: 0;
+  }
+
+  .outfit[data-dress] [data-block="panel"][data-n="1"]:has([data-mix="price"]):has(~ [data-n="1"] [data-mix="price"]) {
+    margin-bottom: -2.75rem;
+  }
+
+  .outfit[data-dress] [data-block="panel"][data-n="1"]:has([data-mix="price"]) ~ [data-n="1"]:has([data-mix="price"]) {
+    margin-top: 2.75rem;
+  }
+
+  .outfit[data-dress] [data-block="panel"][data-n="2"]:has([data-mix="price"]):has(~ [data-n="2"] [data-mix="price"]) {
+    margin-bottom: 1.75rem;
+  }
+
+  .outfit[data-dress] [data-block="panel"][data-n="2"]:has([data-mix="price"]) ~ [data-n="2"]:has([data-mix="price"]) {
+    margin-top: -1.75rem;
+  }
 }
 
 .outfit[data-dress] [data-block="panel"][data-kind="picture"] {
@@ -38,6 +62,7 @@
 }
 
 .outfit[data-dress] [data-mix="image"] {
+  border-radius: 0;
   background:url("../drawings/masonry-layout-0.svg") center / auto 100%;
 }
 

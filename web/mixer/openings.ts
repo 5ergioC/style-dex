@@ -42,7 +42,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { title: [0, 0, 6, 3], shapes: [["circle", 6, 0, 3, 3], ["triangle", 9, 0, 3, 3]], text: [0, 3, 12, 1], tags: [0, 4, 12, 1] },
   },
   "bento-box-grid": {
-    image: { title: [0, 0, 7, 3], image: [7, 0, 5, 6], text: [0, 3, 4, 3], actions: [4, 3, 3, 3] },
+    image: { title: [0, 0, 7, 3], image: [7, 0, 5, 6], text: [0, 3, 7, 2], actions: [0, 5, 7, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "broken-grid-layout": {
@@ -150,7 +150,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "liquid-metal": {
-    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [1, 4, 10, 5] },
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [1, 4, 10, 7] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "masonry-layout": {
@@ -183,7 +183,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
   },
   "minimalism-swiss": {
     image: { title: [0, 0, 11, 3], image: [0, 4, 5, 4], text: [6, 4, 6, 1], actions: [6, 5, 6, 1] },
-    plain: { title: [0, 0, 11, 3], text: [6, 3, 6, 1], tags: [0, 4, 12, 1] },
+    plain: { title: [0, 0, 11, 2], text: [7, 2, 5, 1], tags: [0, 3, 12, 1] },
   },
   "neo-gothic": {
     image: { center: true, title: [1, 0, 10, 2], image: [0, 2, 12, 6], text: [2, 8, 8, 1], actions: [2, 9, 8, 1] },
@@ -202,7 +202,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "op-art": {
-    image: { image: [0, 0, 12, 5], title: [0, 5, 8, 2], text: [8, 5, 4, 1], actions: [8, 6, 4, 1] },
+    image: { image: [0, 0, 12, 5], title: [0, 5, 7, 2], text: [7, 5, 5, 1], actions: [7, 6, 5, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "parallax-scrolling": {
@@ -214,7 +214,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "pc-98": {
-    image: { center: true, title: [0, 0, 12, 2], image: [0, 2, 4, 4], text: [4, 2, 8, 3], actions: [4, 5, 8, 1] },
+    image: { center: true, title: [0, 0, 12, 2], image: [0, 2, 5, 5], text: [5, 2, 7, 3], actions: [5, 5, 7, 1] },
     plain: { center: true, title: [0, 0, 12, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "pixel-art-ui": {
@@ -230,7 +230,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   psychedelic: {
-    image: { image: [0, 0, 7, 7], title: [7, 0, 5, 3], text: [7, 3, 5, 1], actions: [7, 4, 5, 1] },
+    image: { image: [0, 0, 7, 7], title: [7, 1, 5, 3], text: [7, 4, 5, 1], actions: [7, 5, 5, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "punk-zine": {

@@ -62,6 +62,11 @@
   box-shadow: 0 0 0 #000;
 }
 
+/* The panel is already the yellow of the main button. */
+.outfit[data-dress] [data-kind="form"] [data-mix="button"] {
+  background: #ff90e8;
+}
+
 .outfit[data-dress] [data-block="quote"] {
   padding: 1.25rem;
   border: 3px solid #000;
@@ -105,13 +110,13 @@
 /* Stickers. */
 .outfit[data-dress] [data-block="shape"] i {
   border: 3px solid #000;
-  background: #ffc900;
+  background: url("../drawings/neubrutalism-smile.svg") center / contain no-repeat #ffc900;
   box-shadow: 5px 5px 0 #000;
   rotate: -8deg;
 }
 
 .outfit[data-dress] [data-form="block"] i {
   width: min(80%, 8cqi);
-  background: #ff90e8;
+  background: url("../drawings/neubrutalism-bolt.svg") center / contain no-repeat #ff90e8;
   rotate: 10deg;
 }

@@ -22,11 +22,13 @@
 
 .outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
   padding: 0.75rem;
+  border: 2px solid #ff1493;
   background: #0a0a0a;
 }
 
 .outfit[data-dress] [data-block="text"] {
   padding: 0.5rem 0.75rem;
+  border: 2px solid #ff1493;
   background: #0a0a0a;
 }
 
@@ -36,8 +38,8 @@
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) [data-mix="panel-title"] {
-  margin: 0 -1rem;
-  padding: 0.375rem 1rem;
+  margin: 0 -1.25rem;
+  padding: 0.375rem 1.25rem;
   background: #ff1493;
   color: #0a0a0a;
 }
@@ -124,6 +126,11 @@
   color: #0a0a0a;
 }
 
+.outfit[data-dress] thead th {
+  background: #0a0a0a;
+  color: #ff7cc4;
+}
+
 .outfit[data-dress] td {
   background: #ffd6ea;
   color: #0a0a0a;
@@ -132,4 +139,10 @@
 .outfit[data-dress] :is(th, td) {
   border: 2px solid #0a0a0a;
   padding: 0.375rem 0.5rem;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] :is(th, td) {
+    padding-inline: 0.25rem;
+  }
 }

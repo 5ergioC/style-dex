@@ -1,5 +1,10 @@
 /* The page: placement comes from the wireframe, looks from the style's tokens.
    :where() keeps these rules weaker than any outfit, whatever the order the files load in. */
+/* A style that names only one font uses it for its titles too. */
+:where(.page) {
+  --font-display: var(--font);
+}
+
 .page {
   --gap: clamp(0.75rem, 1.8cqi, 1.5rem);
   display: grid;
@@ -12,8 +17,6 @@
   color: var(--fg);
   font-family: var(--font);
   line-height: 1.5;
-  /* Impact has one weight: thickened by the browser, its letters close up. */
-  font-synthesis-weight: none;
 }
 
 .page > * {
@@ -24,6 +27,11 @@
 
 .page :where(:is(h3, h4, p)) {
   margin: 0;
+}
+
+/* Impact has one weight: thickened by the browser, its letters close up. */
+.page :where(h3, h4, blockquote, [data-mix="panel-title"], [data-mix="figure"]) {
+  font-synthesis-weight: none;
 }
 
 .page :where(h3) {
@@ -65,6 +73,11 @@
   max-width: 36rem;
   color: var(--muted);
   font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.page :where([data-block="text"][data-align="center"]) {
+  text-wrap: balance;
 }
 
 .page :where(:is([data-block="actions"], [data-block="tags"])) {
@@ -163,6 +176,7 @@
 }
 
 .page :where([data-mix="figure"]) {
+  margin-top: auto;
   font: var(--display-weight) clamp(2rem, 4cqi, 3rem) / 1 var(--font-display);
 }
 
@@ -347,5 +361,12 @@
   .page [data-mix="chart"] i {
     forced-color-adjust: none;
     background: CanvasText;
+  }
+}
+
+@container (max-width: 22rem) {
+  .page :where(th, td) {
+    padding-right: 0.375rem;
+    overflow-wrap: anywhere;
   }
 }

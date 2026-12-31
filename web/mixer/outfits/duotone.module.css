@@ -56,6 +56,10 @@
   color: #1e2a5a;
 }
 
+.outfit[data-dress] input {
+  border: 2px solid #1e2a5a;
+}
+
 .outfit[data-dress] [data-block="quote"] {
   padding: 1.5rem;
   border: 0;
@@ -67,7 +71,6 @@
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
-  border: 0;
   background: #ffffff;
   color: #1e2a5a;
 }

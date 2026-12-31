@@ -22,6 +22,22 @@
   letter-spacing: -0.04em;
 }
 
+/* A sticker over the top corner of some panels, where there are no words. */
+.outfit[data-dress] [data-block="panel"]:is([data-kind="picture"][data-n="0"], [data-kind="form"]) {
+  position: relative;
+}
+
+.outfit[data-dress] [data-block="panel"]:is([data-kind="picture"][data-n="0"], [data-kind="form"])::after {
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  right: 0.625rem;
+  width: 4.75rem;
+  height: 4.75rem;
+  background: url("../drawings/maximalism-web-sticker.svg") center / contain no-repeat;
+  rotate: 12deg;
+}
+
 .outfit[data-dress] [data-block="text"] {
   padding: 0.625rem 0.875rem;
   border: 4px solid #111111;
@@ -36,6 +52,10 @@
 .outfit[data-dress] [data-block="chart"],
 .outfit[data-dress] [data-block="table"] {
   background: linear-gradient(#111111 0 0) 0 0.875rem / 100% 4px no-repeat, linear-gradient(#ffffff 0 0) 0 1.125rem / 100% 100% no-repeat, var(--dots);
+}
+
+.outfit[data-dress] [data-block="table"] {
+  background: linear-gradient(#111111 0 0) 0 0.875rem / 100% 4px no-repeat, linear-gradient(#ffffff 0 0) 0 1.125rem / 100% 100% no-repeat, var(--check);
 }
 
 .outfit[data-dress] [data-block="panel"][data-n="0"] {

@@ -15,6 +15,7 @@
 }
 
 .outfit[data-dress] [data-block="nav"] {
+  margin-bottom: 0.5rem;
   padding-bottom: 0.625rem;
   border-bottom: 3px solid var(--blue);
   box-shadow: 0 3px 0 var(--pink);

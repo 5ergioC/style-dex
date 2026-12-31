@@ -24,6 +24,7 @@
 
 .outfit[data-dress] [data-block="text"] {
   padding: 0.5rem 0.75rem;
+  border: 2px solid #0b4f6c;
   background: #ffffff;
 }
 
@@ -118,5 +119,6 @@
 
 .outfit[data-dress] :is([data-block="prose"], [data-block="list"]) {
   padding: 0.75rem 1rem;
+  border: 2px solid #0b4f6c;
   background: #ffffff;
 }

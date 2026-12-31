@@ -1,6 +1,6 @@
 /* Mesh gradient: a soft colour field behind the page and in the pictures, still here. Text sits on white or on the palest part. */
 .outfit[data-dress] {
-  background: radial-gradient(38rem 26rem at 0 0, #ffc2d9, transparent 75%), radial-gradient(40rem 26rem at 100% 4rem, #d9b8f5, transparent 75%), radial-gradient(46rem 30rem at 60% 100%, #b9c4ff, transparent 75%), #eef2ff;
+  background: radial-gradient(38rem 26rem at 0 0, #ff9fc4, transparent 75%), radial-gradient(40rem 26rem at 100% 4rem, #c39af5, transparent 75%), radial-gradient(46rem 30rem at 60% 100%, #94a6ff, transparent 75%), #e3e4ff;
 }
 
 .outfit[data-dress] [data-block="nav"] {

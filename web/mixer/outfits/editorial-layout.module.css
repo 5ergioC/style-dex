@@ -57,6 +57,7 @@
 }
 
 .outfit[data-dress] [data-quiet] {
+  padding-inline: 0.25rem;
   border-color: transparent transparent var(--red);
   font-style: italic;
 }
@@ -67,69 +68,25 @@
   color: #ffffff;
 }
 
-/* A still life in three tones: wall, table, and one red fruit. */
+/* Art-directed pictures (../drawings): a still life, hills under a low sun, a doorway. One red thing in each. */
 .outfit[data-dress] [data-mix="image"] {
-  background: linear-gradient(#cfc4b4 0 66%, #6d5f52 66%);
+  background: url("../drawings/editorial-layout-0.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("../drawings/editorial-layout-1.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("../drawings/editorial-layout-2.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"]:not([data-n="1"]) {
+  background: url("../drawings/editorial-layout-wide.svg") center / auto 100%;
 }
 
 .outfit[data-dress] [data-mix="image"] i {
-  opacity: 1;
-}
-
-.outfit[data-dress] [data-mix="image"] i:first-child {
-  inset: 14% auto auto 26%;
-  height: 66%;
-  aspect-ratio: 0.62;
-  background: linear-gradient(90deg, #2c2723, #4a423b 40%, #1d1916);
-  clip-path: polygon(38% 0, 62% 0, 62% 20%, 82% 34%, 100% 58%, 92% 86%, 74% 100%, 26% 100%, 8% 86%, 0 58%, 18% 34%, 38% 20%);
-}
-
-.outfit[data-dress] [data-mix="image"] i:last-child {
-  inset: 58% 26% auto auto;
-  height: 24%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 36% 30%, #e4405a, var(--red) 45%, #7d0a1d);
-}
-
-/* Hills under a low sun. */
-.outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background: linear-gradient(#e6ddcf, #cdbfae);
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
-  inset: 48% 0 0;
-  height: auto;
-  aspect-ratio: auto;
-  background: linear-gradient(#5b5148, #2c2723);
-  clip-path: polygon(0 40%, 18% 12%, 34% 34%, 58% 0, 80% 30%, 100% 14%, 100% 100%, 0 100%);
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
-  inset: 14% 22% auto auto;
-  height: 30%;
-}
-
-/* A doorway and its light. */
-.outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background: linear-gradient(90deg, #3a332d 0 34%, #d9cfc0 34%);
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
-  inset: 18% auto 0 50%;
-  height: auto;
-  aspect-ratio: 0.5;
-  border-radius: 999px 999px 0 0;
-  background: linear-gradient(115deg, #1d1916 48%, #6d5f52 48.5%);
-  clip-path: none;
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="2"] i:last-child {
-  inset: auto auto 0 16%;
-  height: 34%;
-  aspect-ratio: 0.5;
-  border-radius: 0;
-  background: var(--red);
+  display: none;
 }
 
 .outfit[data-dress] [data-block="quote"] {

@@ -38,7 +38,7 @@
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   border-width: 2px;
   outline: 1px solid #1b1b1b;
-  outline-offset: 3px;
+  outline-offset: -7px;
 }
 
 .outfit[data-dress] [data-block="panel"][data-kind="form"] {
@@ -60,6 +60,7 @@
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  margin: 4px;
   outline: 1px solid #1b1b1b;
   outline-offset: 3px;
   background: url("../drawings/ukiyo-e-wide.svg") center / auto 100%;

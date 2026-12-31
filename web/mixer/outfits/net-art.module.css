@@ -35,6 +35,24 @@
   background: #c0c0c0;
 }
 
+.outfit[data-dress] [data-block="panel"][data-kind="picture"][data-n="0"] {
+  background: #000000;
+  color: #00ff00;
+  font-family: "Courier New", monospace;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"][data-n="1"] {
+  background: #c0c0c0;
+}
+
+.outfit[data-dress] [data-kind="picture"] [data-mix="panel-title"] {
+  text-decoration: underline;
+}
+
+.outfit[data-dress] [data-kind="picture"]:not([data-n="0"]) [data-mix="panel-title"] {
+  color: #0000ee;
+}
+
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #808080;
   background:url("../drawings/net-art-0.svg") center / auto 100%;
@@ -84,7 +102,8 @@
 }
 
 .outfit[data-dress] input {
-  border: 2px inset #c0c0c0;
+  border: 2px solid;
+  border-color: #606060 #a0a0a0 #a0a0a0 #606060;
   background: #ffffff;
 }
 

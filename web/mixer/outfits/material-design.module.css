@@ -1,6 +1,7 @@
 /* Material Design: a coloured app bar, white paper cards at fixed heights, 8px spacing, uppercase flat buttons. Higher means more important. */
 .outfit[data-dress] {
   --dp1: 0 2px 1px -1px rgb(0 0 0 / 0.2), 0 1px 1px rgb(0 0 0 / 0.14), 0 1px 3px rgb(0 0 0 / 0.12);
+  --dp2: 0 3px 1px -2px rgb(0 0 0 / 0.2), 0 2px 2px rgb(0 0 0 / 0.14), 0 1px 5px rgb(0 0 0 / 0.12);
   --dp4: 0 2px 4px -1px rgb(0 0 0 / 0.2), 0 4px 5px rgb(0 0 0 / 0.14), 0 1px 10px rgb(0 0 0 / 0.12);
   --dp8: 0 5px 5px -3px rgb(0 0 0 / 0.2), 0 8px 10px 1px rgb(0 0 0 / 0.14), 0 3px 14px 2px rgb(0 0 0 / 0.12);
 }
@@ -29,7 +30,8 @@
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   padding: 1rem;
-  box-shadow: var(--dp1);
+  border: 0;
+  box-shadow: var(--dp2);
 }
 
 .outfit[data-dress] [data-block="panel"][data-kind="picture"] {
@@ -139,7 +141,7 @@
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
-  border: 0;
+  border-color: transparent;
   border-radius: 4px;
   background: #e8eaf6;
   color: #303f9f;

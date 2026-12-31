@@ -82,6 +82,11 @@
   border-color: #3650c8;
 }
 
+.outfit[data-dress] [data-quiet] {
+  border-color: #c4c4be;
+  background: #ffffff;
+}
+
 .outfit[data-dress] [data-quiet]:hover {
   background: #e6eaff;
 }

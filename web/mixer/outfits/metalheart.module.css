@@ -1,7 +1,8 @@
 /* Metalheart: one steel blue, machined panels with cut corners and seams, hairlines and registration marks as decoration, readable text. */
 .outfit[data-dress] {
   --cut: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 1.25rem 100%, 0 calc(100% - 1.25rem));
-  --seam: linear-gradient(#93a1b8 0 0);
+  /* The line along each cut corner, which no border can follow. */
+  --seams: linear-gradient(45deg, transparent calc(50% - 1.5px), #93a1b8 calc(50% - 1.5px)) 100% 0 / 1.25rem 1.25rem no-repeat, linear-gradient(45deg, #93a1b8 calc(50% + 1.5px), transparent calc(50% + 1.5px)) 0 100% / 1.25rem 1.25rem no-repeat;
   background: repeating-linear-gradient(90deg, rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), repeating-linear-gradient(rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), radial-gradient(80% 40rem at 50% 0, #2c3d5e, transparent), #1a2436;
 }
 
@@ -29,7 +30,8 @@
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   padding: 1.25rem;
   border: 0;
-  background: linear-gradient(#dfe7f2 0 0) 0 0 / 3rem 2px no-repeat, linear-gradient(160deg, #35466a, #202c44 60%);
+  background: linear-gradient(#dfe7f2 0 0) 0 0 / 3rem 2px no-repeat, var(--seams), linear-gradient(160deg, #42557f, #26344f 60%);
+  box-shadow: inset 0 0 0 1px #7586a3;
   clip-path: var(--cut);
 }
 
@@ -38,6 +40,11 @@
   border-bottom: 1px solid #6f7f99;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.outfit[data-dress] [data-mix="panel-title"]:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
 }
 
 .outfit[data-dress] [data-mix="image"] {
@@ -54,8 +61,10 @@
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  border: 0;
+  box-shadow: inset 0 0 0 1px #93a1b8;
   clip-path: var(--cut);
-  background:url("../drawings/metalheart-wide.svg") center / auto 100%;
+  background: var(--seams), url("../drawings/metalheart-wide.svg") center / auto 100%;
 }
 
 .outfit[data-dress] [data-mix="image"] i {
@@ -115,4 +124,11 @@
 
 .outfit[data-dress] :is(th, td) {
   border-top-color: #4a5a78;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="nav"] {
+    padding-inline: 0.875rem;
+    letter-spacing: 0.02em;
+  }
 }

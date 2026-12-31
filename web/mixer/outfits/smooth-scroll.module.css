@@ -20,12 +20,8 @@
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   border: 0;
   border-top: 1px solid #6d6a63;
-  background: linear-gradient(#1f1f1e, #121212);
+  background: linear-gradient(#262624, #1b1b1a);
   padding-top: 1.25rem;
-}
-
-.outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
-  padding-bottom: 2.5rem;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {

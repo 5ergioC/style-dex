@@ -20,6 +20,7 @@
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
+  margin: 0 10px 10px 0;
   border: 1px solid #a8a194;
   box-shadow: 5px 5px 0 -1px #f2f0ec, 5px 5px 0 0 #c4bdb0, 10px 10px 0 -1px #f2f0ec, 10px 10px 0 0 #dedad3;
 }

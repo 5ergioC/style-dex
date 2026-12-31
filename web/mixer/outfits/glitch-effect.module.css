@@ -98,3 +98,10 @@
 .outfit[data-dress] :is(th, td) {
   border-top-color: #4a4a4a;
 }
+
+/* The red and cyan edges of the bars need room between them. */
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-mix="chart"] {
+    gap: 0.75rem;
+  }
+}

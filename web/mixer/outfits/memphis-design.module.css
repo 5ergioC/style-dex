@@ -29,12 +29,32 @@
   background: url("../drawings/memphis-design-band.svg") 0 0 / 288px 24px;
 }
 
+.outfit[data-dress] [data-block="text"] {
+  padding: 0.875rem 1.125rem;
+  border: 3px solid #000000;
+  background: #fed001;
+  color: #000000;
+}
+
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   position: relative;
 }
 
 .outfit[data-dress] :is([data-block="panel"][data-kind="picture"], [data-block="chart"], [data-block="table"]) {
   background: #ffffff;
+}
+
+/* Never the colour of the picture inside. */
+.outfit[data-dress] [data-block="panel"][data-kind="picture"][data-n="0"] {
+  background: #fed001;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"][data-n="1"] {
+  background: var(--sky);
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="picture"][data-n="2"] {
+  background: var(--green);
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {

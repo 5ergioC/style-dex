@@ -1,4 +1,8 @@
-/* Split screen: the page is cut in two flat halves, deep green and cream, and every card repeats the cut. Below a wide screen the halves stack. */
+/* Split screen: the page is cut down the middle in two greens, the main picture runs to the edge of its half, and every card repeats the cut. On a phone the halves stack. */
+.outfit[data-dress] {
+  --edge: clamp(1rem, 3cqi, 2.5rem);
+  background: linear-gradient(90deg, #1d3b2f 50%, #2c5646 0);
+}
 .outfit[data-dress] [data-block="nav"] {
   padding-bottom: 1rem;
   border-bottom: 1px solid #4d6a5d;
@@ -18,6 +22,11 @@
 .outfit[data-dress] [data-block="chart"] {
   background: #f1ece2;
   color: #1d3b2f;
+}
+
+.outfit[data-dress] [data-block="panel"][data-kind="words"][data-n="1"] {
+  background: #d97b4a;
+  color: #14281f;
 }
 
 .outfit[data-dress] [data-block="panel"][data-kind="picture"] {
@@ -49,7 +58,22 @@
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  background:url("../drawings/split-screen-layout-wide.svg") center / auto 100%;
+  background: url("../drawings/split-screen-layout-wide.svg") center / auto 100% no-repeat, linear-gradient(90deg, #d97b4a 50%, #f1ece2 0);
+  box-shadow: var(--edge) 0 #f1ece2;
+}
+
+.outfit[data-dress] [data-wide] [data-mix="image"] {
+  box-shadow: var(--edge) 0 #f1ece2, calc(-1 * var(--edge)) 0 #d97b4a;
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] {
+    background: #1d3b2f;
+  }
+
+  .outfit[data-dress] [data-block="image"] [data-mix="image"] {
+    box-shadow: var(--edge) 0 #f1ece2, calc(-1 * var(--edge)) 0 #d97b4a;
+  }
 }
 
 .outfit[data-dress] [data-mix="image"] i {

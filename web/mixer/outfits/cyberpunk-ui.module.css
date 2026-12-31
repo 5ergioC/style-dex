@@ -65,7 +65,7 @@
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   --k: 1.5rem;
   clip-path: polygon(var(--k) 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k));
-  background:url("../drawings/cyberpunk-ui-wide.svg") center / auto 100%;
+  background: linear-gradient(135deg, transparent calc(var(--k) * 0.707 - 1px), #ff2bd6 0 calc(var(--k) * 0.707 + 1px), transparent 0), linear-gradient(-45deg, transparent calc(var(--k) * 0.707 - 1px), #ff2bd6 0 calc(var(--k) * 0.707 + 1px), transparent 0), url("../drawings/cyberpunk-ui-wide.svg") center / auto 100%;
 }
 
 .outfit[data-dress] [data-mix="image"] i {
@@ -111,6 +111,12 @@
   border: 0;
   border-left: 4px solid #ff2bd6;
   background: #14141c;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%);
+}
+
+.outfit[data-dress] :is([data-block="menu"] li, [data-block="prose"] h4) {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .outfit[data-dress] [data-block="menu"] li {

@@ -49,11 +49,19 @@
   background: var(--controls) right 4px center no-repeat, linear-gradient(90deg, #000080 50%, #1070b8);
   color: #ffffff;
   font: 700 0.9375rem/1.3 var(--font);
+  font-synthesis-weight: auto;
 }
 
-/* Windows without the focus. */
-.outfit[data-dress] [data-block="panel"]:is([data-n="1"], [data-n="2"]):not([data-kind="form"]) [data-mix="panel-title"] {
+/* Small windows wait without the focus; the form, the chart and the table keep it. */
+.outfit[data-dress] [data-block="panel"]:not([data-kind="form"]) [data-mix="panel-title"] {
   background: var(--controls) right 4px center no-repeat, linear-gradient(90deg, #5a5a5a, #757575);
+}
+
+/* The large picture is a window too. */
+.outfit[data-dress] [data-block="image"] {
+  padding: 2rem 4px 4px;
+  background: var(--controls) right 8px top 8px no-repeat, linear-gradient(90deg, #000080 50%, #1070b8) 4px 4px / calc(100% - 8px) 1.5rem no-repeat, #c0c0c0;
+  box-shadow: var(--raised);
 }
 
 /* Original scenes (../drawings), sunken like the contents of a window. */
@@ -84,6 +92,12 @@
   box-shadow: var(--raised);
 }
 
+/* The default button of a dialog has a black line around it. */
+.outfit[data-dress] [data-mix="button"]:not([data-quiet]) {
+  box-shadow: 0 0 0 1px #000000, var(--raised);
+  font-weight: 700;
+}
+
 /* The filter in use stays pressed, over the old dither of white and silver. */
 .outfit[data-dress] [data-mix="tag"]:not([data-quiet]) {
   background: repeating-conic-gradient(#ffffff 0 25%, #dfdfdf 0 50%) 0 0 / 4px 4px;
@@ -91,7 +105,7 @@
   font-weight: 700;
 }
 
-.outfit[data-dress] button:active {
+.outfit[data-dress] button[data-mix]:active {
   box-shadow: var(--sunken);
 }
 

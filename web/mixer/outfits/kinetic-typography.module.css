@@ -8,16 +8,28 @@
   border-bottom: 2px solid #f6d6c8;
 }
 
+/* The title grows with the room its own block has. */
+.outfit[data-dress] [data-block="title"] {
+  container-type: inline-size;
+}
+
 .outfit[data-dress] h3 {
+  font-size: clamp(2rem, 11cqi, 6.5rem);
+  line-height: 1.02;
   text-transform: uppercase;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.035em;
+}
+
+.outfit[data-dress] [data-block="prose"] h4 {
+  text-transform: uppercase;
+  letter-spacing: -0.04em;
 }
 
 .outfit[data-dress] [data-block="title"]::after {
   content: "";
   display: block;
   height: 50px;
-  margin-top: 0.625rem;
+  margin-top: 1.5rem;
   background: var(--move);
 }
 

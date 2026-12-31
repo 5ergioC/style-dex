@@ -30,15 +30,18 @@
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"]) {
-  border-top: 6px solid #e3a457;
+  --stripe: #e3a457;
+  overflow: hidden;
+  padding-top: 1.625rem;
+  background: linear-gradient(var(--stripe), var(--stripe)) 0 0 / 100% 6px no-repeat, #ffffff;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
-  border-top-color: #3f8f73;
+  --stripe: #3f8f73;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="2"] {
-  border-top-color: #6b83d6;
+  --stripe: #6b83d6;
 }
 
 .outfit[data-dress] [data-mix="image"] {
@@ -116,4 +119,15 @@
 
 .outfit[data-dress] :is(th, td) {
   border-top-color: #e2ded6;
+}
+
+/* On a phone the menu wraps: the lines between its items would break into pieces. */
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="menu"] li {
+    border-bottom: 0;
+  }
+
+  .outfit[data-dress] [data-block="menu"] [data-current] {
+    border-radius: 10px;
+  }
 }

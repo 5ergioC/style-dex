@@ -88,7 +88,7 @@
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
-  border: 0;
+  border-color: transparent;
   background: var(--ink);
   color: #0a2540;
 }
