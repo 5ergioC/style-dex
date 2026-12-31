@@ -1,4 +1,4 @@
-/* Broken grid: a real grid with faint column lines, blocks pushed off it on purpose, a lime highlight behind the first line of the title. */
+/* Broken grid: a real grid with faint column lines, blocks pushed off it on purpose, and words on solid strips that cross the edges of the pictures. */
 .outfit[data-dress] {
   background: linear-gradient(90deg, transparent calc(100% - 1px), #dcd7cc 0) 0 0 / 8.333% 100%, #f2efe9;
 }
@@ -12,8 +12,23 @@
   letter-spacing: -0.05em;
 }
 
-.outfit[data-dress] h3::first-line {
-  background: linear-gradient(transparent 22%, #d5f04a 0 88%, transparent 0);
+/* Each line is a solid strip, so the picture can slide under it and the words stay readable. It starts below the tails of the line above. */
+.outfit[data-dress] h3 {
+  display: inline;
+  padding: 0.02em 0.14em 0.06em;
+  background: linear-gradient(transparent 17%, #d5f04a 0);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  line-height: 1.2;
+}
+
+.outfit[data-dress] [data-block="title"] {
+  text-wrap: balance;
+}
+
+.outfit[data-dress] :is([data-block="title"], [data-block="text"], [data-block="actions"]) {
+  position: relative;
+  z-index: 1;
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
@@ -23,11 +38,11 @@
 }
 
 .outfit[data-dress] [data-block="panel"][data-n="1"] {
-  margin-top: 1.5rem;
+  margin-top: 2.25rem;
 }
 
 .outfit[data-dress] [data-block="panel"][data-n="2"] {
-  margin-top: 0.625rem;
+  margin-top: 1rem;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="0"] {
@@ -52,27 +67,69 @@
   background:url("../drawings/broken-grid-layout-2.svg") center / auto 100%;
 }
 
-/* Room for the lime shadow, so it does not reach the words under it. */
+.outfit[data-dress] [data-block="text"] {
+  background: #f2efe9;
+}
+
+/* The title of a picture sits over its edge, at a different side each time. */
+.outfit[data-dress] [data-block="panel"][data-kind="picture"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.outfit[data-dress] [data-kind="picture"] [data-mix="image"] {
+  min-height: 10rem;
+  margin-right: 1.25rem;
+}
+
+.outfit[data-dress] [data-kind="picture"] [data-mix="panel-title"] {
+  position: relative;
+  align-self: flex-end;
+  margin-top: -2rem;
+  padding: 0.375rem 0.75rem;
+  background: #151515;
+  color: #ffffff;
+  font-size: 1.375rem;
+}
+
+.outfit[data-dress] [data-kind="picture"][data-n="1"] [data-mix="image"] {
+  margin: 0 0 0 1.25rem;
+}
+
+.outfit[data-dress] [data-kind="picture"][data-n="1"] [data-mix="panel-title"] {
+  align-self: flex-start;
+  background: #4a2be0;
+}
+
+.outfit[data-dress] [data-kind="picture"][data-n="2"] [data-mix="panel-title"] {
+  background: #d5f04a;
+  color: #151515;
+}
+
+/* Room for the offset block, so it does not reach the words under it. */
 .outfit[data-dress] :is([data-block="image"], [data-block="quote"]) {
   margin-bottom: 1.25rem;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  box-shadow: -1rem 1rem 0 #d5f04a;
+  box-shadow: 1rem 1rem 0 #4a2be0;
   background:url("../drawings/broken-grid-layout-wide.svg") center / auto 100% round;
 }
 
 /* Beside other blocks the row of pictures would be cut: one is enough. */
 .outfit[data-dress] [data-block="image"]:not([data-wide]) [data-mix="image"] {
-  background: url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
+  margin-left: -9.5cqi;
+  background: url("../drawings/broken-grid-layout-0.svg") center / cover;
 }
 
 @container (max-width: 40rem) {
   .outfit[data-dress] [data-block="panel"][data-n] {
     margin-top: 0;
   }
-  .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-    box-shadow: -0.5rem 0.5rem 0 #d5f04a;
+  .outfit[data-dress] [data-block="image"]:is([data-wide], :not([data-wide])) [data-mix="image"] {
+    margin-left: 0;
+    box-shadow: 0.5rem 0.5rem 0 #4a2be0;
     background: url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
   }
 }

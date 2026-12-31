@@ -1,4 +1,4 @@
-/* Smooth scroll: a dark, calm page with long lines that slow down and one warm mark. The scroll itself stays the browser's own, as the checklist asks. */
+/* Smooth scroll: a dark, calm page where everything leaves a trail that slows down and stops at one warm mark. The scroll itself stays the browser's own, as the checklist asks. */
 .outfit[data-dress] [data-block="nav"] {
   padding-bottom: 1rem;
   border-bottom: 1px solid #35342f;
@@ -8,24 +8,36 @@
   letter-spacing: -0.05em;
 }
 
+/* The same line at even moments of one glide: far apart at first, then almost still. */
 .outfit[data-dress] [data-block="title"]::after {
   content: "";
   display: block;
-  width: 100%;
-  height: 7px;
+  height: 68px;
   margin-top: 1rem;
-  background: radial-gradient(circle at 96% 50%, #ff6a3d 0 3.5px, transparent 4px), linear-gradient(90deg, transparent, #efece6 96%, transparent 0) 0 50% / 100% 1px no-repeat;
+  background:
+    linear-gradient(#ff6a3d 0 0) 0 100% / 100% 3px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.10) 0 0) 0 0px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.19) 0 0) 0 17px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.28) 0 0) 0 31px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.37) 0 0) 0 42px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.46) 0 0) 0 50.5px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.55) 0 0) 0 56.5px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.64) 0 0) 0 60.5px / 100% 1px no-repeat,
+    linear-gradient(rgb(239 236 230 / 0.73) 0 0) 0 63px / 100% 1px no-repeat;
 }
 
 .outfit[data-dress] :is([data-block="panel"], [data-block="chart"], [data-block="table"]) {
   border: 0;
   border-top: 1px solid #6d6a63;
-  background: linear-gradient(#262624, #1b1b1a);
+  background: linear-gradient(#2b2a28, #1f1f1d);
   padding-top: 1.25rem;
+  box-shadow: 0 9px 0 -3px #1c1c1a, 0 10px 0 -3px #5a574f, 0 16px 0 -7px #181817, 0 17px 0 -7px #44423c, 0 21px 0 -11px #151514, 0 22px 0 -11px #312f2b;
 }
 
 .outfit[data-dress] [data-block="panel"]:is([data-kind="words"], [data-kind="figure"])[data-n="1"] {
   border-top-color: #ff6a3d;
+  background: #ff6a3d;
+  color: #121212;
 }
 
 .outfit[data-dress] [data-mix="image"] {
