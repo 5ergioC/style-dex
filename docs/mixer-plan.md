@@ -21,7 +21,7 @@ Each phase ends with something Sergio can open and judge.
 
 1. **Base** (done 2026-12-29). Wireframes as validated data, one file per outfit, the test for every combination. Nothing new to see, but the rest rests on it.
 2. **Pages** (done 2026-12-29). Article and dashboard, with the roles they need, in the three styles that exist.
-3. **Styles** (done 2026-12-29, Sergio's review pending). Nine more outfits, in groups of three, each group reviewed by Sergio. Six more on 2026-12-30: `ukiyo-e`, `claymorphism`, `punk-zine`, `memphis-design`, `art-nouveau`, `retro-windows-ui`. The other 62 the same day, in batches.
+3. **Styles** (done 2026-12-29, Sergio's review pending). Nine more outfits, in groups of three, each group reviewed by Sergio. Six more on 2026-12-30: `ukiyo-e`, `claymorphism`, `punk-zine`, `memphis-design`, `art-nouveau`, `retro-windows-ui`. The other 62 the same day, in batches. On 2026-12-31 every combination of style and page was photographed and reviewed, and all 80 styles were refined.
 4. **First screen by style** (done 2026-12-29, Sergio's review pending). The complete styles have `composition` and a first screen of their own.
 5. **Page and way out** (done 2026-12-29, Sergio's review pending). Final interface, full screen, HTML copy. Two agents tested the brief.
 6. **Review.** Spanish and English texts, a real phone, all tests. Then a pull request to `dev`.
