@@ -70,6 +70,19 @@
   background: url("../drawings/art-nouveau-2.svg") center / auto 100%;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/art-nouveau-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/art-nouveau-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/art-nouveau-5.webp") center / cover;
+}
+
 .outfit[data-dress] [data-block="image"] {
   padding: 6px;
 }

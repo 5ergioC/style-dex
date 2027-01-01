@@ -55,6 +55,19 @@
   background:url("../drawings/synthwave-outrun-2.svg") center / auto 100%;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("../drawings/synthwave-outrun-3.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("../drawings/synthwave-outrun-4.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("../drawings/synthwave-outrun-5.svg") center / auto 100%;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   background:url("../drawings/synthwave-outrun-wide.svg") center / auto 100%;
 }

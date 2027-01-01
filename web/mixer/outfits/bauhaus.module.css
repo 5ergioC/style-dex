@@ -96,6 +96,23 @@
   background: #f2b705;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("../drawings/bauhaus-3.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("../drawings/bauhaus-4.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("../drawings/bauhaus-5.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-more] i {
+  display: none;
+}
+
 .outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
   border-radius: 0 100% 0 0;
   background: #111;

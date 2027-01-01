@@ -9,7 +9,7 @@ import css from "./page.module.css";
 
 /** Placeholder picture. Each style draws its own with the two empty shapes; `n` varies it from one picture to the next. */
 const Picture = ({ n }: { n: number }) => (
-  <div data-mix="image" data-n={n % 3} aria-hidden="true">
+  <div data-mix="image" data-n={n % 3} data-more={Math.floor(n / 3) === 2 || undefined} aria-hidden="true">
     <i />
     <i />
   </div>

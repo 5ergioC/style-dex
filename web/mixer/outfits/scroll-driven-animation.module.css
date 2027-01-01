@@ -71,6 +71,19 @@
   background: url("/sample-img/mix/scroll-driven-animation-2.webp") center / cover;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/scroll-driven-animation-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/scroll-driven-animation-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/scroll-driven-animation-5.webp") center / cover;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 6px;
   /* One timeline: past the drawing, the same track, ground and sky go on instead of a second copy. */

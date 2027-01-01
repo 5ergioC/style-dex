@@ -76,6 +76,19 @@
   background: url("/sample-img/mix/collage-2.webp") center / cover;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/collage-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/collage-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/collage-5.webp") center / cover;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   transform: rotate(-0.6deg);
   background: url("/sample-img/mix/collage-wide.webp") center / cover;

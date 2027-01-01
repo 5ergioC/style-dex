@@ -78,6 +78,19 @@
   background:url("../drawings/material-design-2.svg") center / auto 100%;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/material-design-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/material-design-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/material-design-5.webp") center / cover;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 4px;
   box-shadow: var(--dp4);

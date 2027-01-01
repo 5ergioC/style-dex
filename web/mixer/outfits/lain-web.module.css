@@ -56,6 +56,19 @@
   background: url("/sample-img/mix/lain-web-2.webp") center / cover;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/lain-web-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/lain-web-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/lain-web-5.webp") center / cover;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 1px solid #7a2f4a;
   background: url("/sample-img/mix/lain-web-wide.webp") center / cover;

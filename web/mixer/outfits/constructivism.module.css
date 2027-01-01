@@ -60,6 +60,19 @@
   background: url("/sample-img/mix/constructivism-2.webp") center / cover;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/constructivism-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/constructivism-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/constructivism-5.webp") center / cover;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   clip-path: polygon(0 6%, 100% 0, 100% 94%, 0 100%);
   background: url("/sample-img/mix/constructivism-wide.webp") center / cover;

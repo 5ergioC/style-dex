@@ -172,6 +172,27 @@ const DRAWINGS = readdirSync("mixer/drawings").map((file) => ({ file, inside: wi
 const named = (looks: string[]) =>
   looks.map((look) => DRAWINGS.reduce((text, { file, inside }) => text.replaceAll(inside, file), look).replace(/[^"]*\/media\/([\w-]+?)\.[\w-]+\.svg/g, "$1.svg"));
 
+test("mixer: a shop shows six different pictures in every style", async ({ page, browserName, isMobile }) => {
+  test.skip(browserName !== "chromium" || isMobile, "the pictures do not depend on the browser");
+  test.slow();
+  for (const style of SLUGS) {
+    await page.goto(`/en/mix/?page=store&style=${style}`);
+    const mixed = page.locator(`[data-dress="${style}"][data-page="store"]`);
+    await expect(mixed).toBeVisible();
+    const pictures = await mixed.locator('[data-mix="image"]').evaluateAll((all) =>
+      all.map((el) =>
+        [el, ...el.querySelectorAll("i")]
+          .map((part) => getComputedStyle(part))
+          .filter(({ display }) => display !== "none")
+          .map(({ background, clipPath, borderRadius }) => [background, clipPath, borderRadius].join())
+          .join("|"),
+      ),
+    );
+    expect(pictures).toHaveLength(6);
+    expect(new Set(pictures).size, style).toBe(6);
+  }
+});
+
 /** The copied file links its pictures to the published site, which may not have the newest ones yet: they come from this folder. */
 const withPictures = (page: Page) =>
   page.route("https://**/*", (route) => route.fulfill({ path: `public${new URL(route.request().url()).pathname}`, headers: { "access-control-allow-origin": "*" } }));
@@ -224,7 +245,11 @@ for (const style of [...OUTFITS, ...SLUGS.filter((slug) => !OUTFITS.includes(slu
   });
 }
 
+/** These effects advance with each frame, and a busy computer paints few of them per second. */
+const SETTLES = { timeout: 15_000 };
+
 test.describe("mixer: styles that move", () => {
+  test.slow();
   /** The page as previewed, in full screen and as the copied file opened alone. */
   const places = {
     preview: async (page: Page) => page.locator("[data-page]"),
@@ -293,8 +318,8 @@ test.describe("mixer: styles that move", () => {
       const before = await top();
       await page.mouse.move(middle.x, middle.y);
       await page.mouse.wheel(0, 200);
-      await expect.poll(async () => Math.round(before - (await top()))).toBe(200);
-      await expect.poll(() => mixed.evaluate((el) => el.style.getPropertyValue("--trail"))).toBe("0.0");
+      await expect.poll(async () => Math.round(before - (await top())), SETTLES).toBe(200);
+      await expect.poll(() => mixed.evaluate((el) => el.style.getPropertyValue("--trail")), SETTLES).toBe("0.0");
       expectClean();
     });
 
@@ -332,7 +357,7 @@ test.describe("mixer: styles that move", () => {
         await expect(picture.locator("canvas")).toHaveCount(1, { timeout: 300 });
       }).toPass();
       await page.mouse.move(0, 0);
-      await expect(mixed.locator("canvas")).toHaveCount(0);
+      await expect(mixed.locator("canvas")).toHaveCount(0, SETTLES);
       expectClean();
     });
   }

@@ -59,6 +59,19 @@
   background:url("../drawings/web-1-0-geocities-2.svg") center / auto 100%;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("../drawings/web-1-0-geocities-3.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("../drawings/web-1-0-geocities-4.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("../drawings/web-1-0-geocities-5.svg") center / auto 100%;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 5px ridge #c0c0c0;
   background:url("../drawings/web-1-0-geocities-wide.svg") center / auto 100%;

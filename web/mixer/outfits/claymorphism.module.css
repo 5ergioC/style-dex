@@ -43,20 +43,33 @@
 /* Soft objects (../drawings) on a flat ground; the ground takes the colour of the piece. */
 .outfit[data-dress] [data-mix="image"] {
   border-radius: 22px;
-  background: url("../drawings/claymorphism-0.svg") center / auto 100% #ffe1a3;
+  background: url("/sample-img/mix/claymorphism-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background: url("../drawings/claymorphism-1.svg") center / auto 100% #c9e0ff;
+  background: url("/sample-img/mix/claymorphism-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background: url("../drawings/claymorphism-2.svg") center / auto 100% #d9ccff;
+  background: url("/sample-img/mix/claymorphism-2.webp") center / cover;
+}
+
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/claymorphism-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/claymorphism-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/claymorphism-5.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 36px;
-  background: url("../drawings/claymorphism-wide.svg") center / auto 100% #bcd6ff;
+  background: url("/sample-img/mix/claymorphism-wide.webp") center / cover;
   box-shadow: 12px 16px 28px rgb(36 48 94 / 0.18);
 }
 

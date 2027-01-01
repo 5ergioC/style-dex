@@ -35,6 +35,19 @@
   background: url("../drawings/neubrutalism-2.svg") center / auto 100% #dc341e;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("../drawings/neubrutalism-3.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("../drawings/neubrutalism-4.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("../drawings/neubrutalism-5.svg") center / auto 100%;
+}
+
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   background: url("../drawings/neubrutalism-wide.svg") center / auto 100% #ffc900;
   box-shadow: 5px 5px 0 #000;

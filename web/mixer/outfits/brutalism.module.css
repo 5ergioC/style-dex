@@ -176,3 +176,33 @@
     font-size: clamp(2.25rem, 13.5cqi, 5rem);
   }
 }
+
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/brutalism-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/brutalism-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/brutalism-5.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] i:first-child::before {
+  content: "IMG_04.GIF" / "";
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] i:first-child::before {
+  content: "IMG_05.GIF" / "";
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] i:first-child::before {
+  content: "IMG_06.GIF" / "";
+}
+
+.outfit[data-dress] [data-mix="image"][data-more] i:first-child {
+  inset: auto auto -1px -1px;
+  translate: none;
+}

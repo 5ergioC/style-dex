@@ -140,6 +140,23 @@
   background: repeating-linear-gradient(135deg, var(--gold) 0 2px, transparent 2px 16px), repeating-linear-gradient(45deg, var(--gold) 0 2px, #14342b 2px 16px);
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("../drawings/art-deco-3.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("../drawings/art-deco-4.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("../drawings/art-deco-5.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-more] i {
+  display: none;
+}
+
 .outfit[data-dress] [data-mix="image"][data-n="2"] i {
   inset: 50% auto auto 50%;
   height: min(84%, 84cqw);

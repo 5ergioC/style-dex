@@ -33,21 +33,34 @@
   border: 1px solid #5c4630;
   border-radius: 4px;
   box-shadow: inset 0 0 8px rgb(0 0 0 / 0.6);
-  background:url("../drawings/skeuomorphism-0.svg") center / auto 100%;
+  background:url("/sample-img/mix/skeuomorphism-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/skeuomorphism-1.svg") center / auto 100%;
+  background:url("/sample-img/mix/skeuomorphism-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/skeuomorphism-2.svg") center / auto 100%;
+  background:url("/sample-img/mix/skeuomorphism-2.webp") center / cover;
+}
+
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("/sample-img/mix/skeuomorphism-3.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("/sample-img/mix/skeuomorphism-4.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("/sample-img/mix/skeuomorphism-5.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 10px;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5), 0 8px 14px rgb(0 0 0 / 0.5);
-  background:url("../drawings/skeuomorphism-wide.svg") center / auto 100%;
+  background:url("/sample-img/mix/skeuomorphism-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

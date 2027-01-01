@@ -1,6 +1,7 @@
 """Makes the pictures of the mixer (public/sample-img/mix) out of each style's own art in public/sample-img.
 
-Four per style: 0, 1 and 2 for cards, and wide. Every source is public domain, CC0 or made for this site (see ATTRIBUTION.md).
+Seven per style: 0 to 5 for cards, and wide. Every source is public domain, CC0 or made for this site (see ATTRIBUTION.md):
+photographs and drawings of the styles' own pages, and the objects mix-renders.py makes with Blender.
 Needs Python with Pillow and numpy. Usage, from web/: python scripts/mix-pictures.py [style ...]
 """
 import math, sys
@@ -9,13 +10,21 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 ART = Path("public/sample-img")
+RENDERS = Path("scripts/renders")
 OUT = ART / "mix"
 CARD, WIDE = (840, 600), (1500, 620)
 rng = np.random.default_rng(7)
 
 
 def art(name):
-    return Image.open(next(ART.glob(f"{name}.*"))).convert("RGBA")
+    return Image.open(next(file for folder in (ART, RENDERS) for file in folder.glob(f"{name}.*"))).convert("RGBA")
+
+
+def dyed(name, colour):
+    """A cut-out drawing in another ink."""
+    piece = Image.new("RGBA", art(name).size, colour)
+    piece.putalpha(art(name).getchannel("A"))
+    return piece
 
 
 def rgb(name):
@@ -128,7 +137,7 @@ def whole(name, size=CARD, height=0.94):
 
 
 def photos(*choices):
-    """Plain photographs: (name, point, zoom) for each of the four."""
+    """Plain photographs: (name, point, zoom) for each picture; the fourth is the wide one."""
     return lambda: [fit(rgb(name), WIDE if i == 3 else CARD, at, zoom) for i, (name, at, zoom) in enumerate(choices)]
 
 
@@ -149,32 +158,39 @@ def style(slug):
 
 
 # Photographs as they are, or nearly
-STYLES["bento-box-grid"] = photos(("bento-box-grid-canyon", MID, 1), ("bento-box-grid-dunes", MID, 1), ("bento-box-grid-cafe", (0.45, 0.6), 1), ("bento-box-grid-canyon", (0.5, 0.45), 1))
-STYLES["broken-grid-layout"] = photos(("library-books", MID, 1), ("sneakers", (0.6, 0.5), 1), ("cat-pet", (0.45, 0.6), 1.15), ("library-books", (0.5, 0.55), 1))
-STYLES["card-based-layout"] = photos(("card-based-layout-strawberries", (0.5, 0.65), 1.5), ("card-based-layout-greens", (0.85, 0.55), 1.3), ("card-based-layout-breakfast", (0.5, 0.45), 1), ("card-based-layout-breakfast", (0.5, 0.5), 1))
+STYLES["bento-box-grid"] = photos(("bento-box-grid-canyon", MID, 1), ("bento-box-grid-dunes", MID, 1), ("bento-box-grid-cafe", (0.45, 0.6), 1), ("bento-box-grid-canyon", (0.5, 0.45), 1), ("fluent-design-lake", MID, 1), ("flowers-sill", (0.45, 0.35), 1), ("frutiger-aero-valley", MID, 1))
+STYLES["broken-grid-layout"] = photos(("library-books", MID, 1), ("sneakers", (0.6, 0.5), 1), ("cat-pet", (0.45, 0.6), 1.15), ("library-books", (0.5, 0.55), 1), ("model-pose", (0.45, 0.3), 1.05), ("desert-canyons", MID, 1), ("ceramics", MID, 1))
+STYLES["card-based-layout"] = photos(("card-based-layout-strawberries", (0.5, 0.65), 1.5), ("card-based-layout-greens", (0.85, 0.55), 1.3), ("card-based-layout-breakfast", (0.5, 0.45), 1), ("card-based-layout-breakfast", (0.5, 0.5), 1), ("masonry-layout-cafe", (0.45, 0.6), 1), ("flowers-sill", (0.45, 0.35), 1.1), ("product-kettle", MID, 1))
 STYLES["masonry-layout"] = None
 STYLES["parallax-scrolling"] = None
 STYLES["quiet-luxury"] = treated(
     lambda p, i: Image.blend(ImageEnhance.Color(p).enhance(0.45), Image.new("RGB", p.size, "#e9e1d3"), 0.12),
     ("quiet-luxury-shelves", (0.3, 0.3), 1.6), ("view-transitions-stoneware", (0.5, 0.5), 1), ("quiet-luxury-shelves", (0.75, 0.85), 1.7), ("quiet-luxury-shelves", (0.5, 0.55), 1),
+    ("product-kettle", (0.48, 0.5), 1.1), ("vase-celadon", MID, 1.1), ("ceramics", MID, 1.2),
 )
-STYLES["split-screen-layout"] = photos(("model-pose", (0.45, 0.3), 1.05), ("sneakers", (0.75, 0.6), 1.2), ("custom-cursor-3", (0.45, 0.35), 1), ("model-pose", (0.45, 0.28), 1))
-STYLES["fluent-design"] = photos(("fluent-design-lake", MID, 1), ("frutiger-aero-valley", MID, 1), ("infinite-canvas-dunes", MID, 1), ("fluent-design-lake", (0.5, 0.45), 1))
+STYLES["split-screen-layout"] = photos(("model-pose", (0.45, 0.3), 1.05), ("sneakers", (0.75, 0.6), 1.2), ("custom-cursor-3", (0.45, 0.35), 1), ("model-pose", (0.45, 0.28), 1), ("editorial-layout-portrait", (0.6, 0.35), 1.25), ("product-lamp", MID, 1), ("quiet-luxury-shelves", (0.35, 0.35), 1.5))
+STYLES["fluent-design"] = photos(("fluent-design-lake", MID, 1), ("frutiger-aero-valley", MID, 1), ("infinite-canvas-dunes", MID, 1), ("fluent-design-lake", (0.5, 0.45), 1), ("scroll-driven-animation-waves", MID, 1), ("parallax-scrolling-fog", MID, 1), ("desert-canyons", MID, 1))
 STYLES["view-transitions"] = None
-STYLES["webgl-image-distortion"] = photos(("webgl-image-distortion-3", (0.6, 0.45), 1), ("webgl-image-distortion-2", (0.35, 0.5), 1.2), ("webgl-image-distortion-4", (0.45, 0.7), 1.4), ("webgl-image-distortion-1", MID, 1))
-STYLES["lain-web"] = photos(("lain-web-room", (0.5, 0.6), 1.25), ("lain-web-window", MID, 1), ("lain-web-node", MID, 1), ("lain-web-room", (0.5, 0.55), 1))
-STYLES["metalheart"] = photos(("metalheart-p1", MID, 1), ("metalheart-p5", MID, 1), ("metalheart-p3", MID, 1), ("metalheart-tablet", (0.66, 0.5), 1.05))
+STYLES["webgl-image-distortion"] = photos(("webgl-image-distortion-3", (0.6, 0.45), 1), ("webgl-image-distortion-2", (0.35, 0.5), 1.2), ("webgl-image-distortion-4", (0.45, 0.7), 1.4), ("webgl-image-distortion-1", MID, 1), ("scroll-driven-animation-waves", MID, 1), ("flowers-sill", (0.45, 0.35), 1), ("colorful-flower", MID, 1))
+STYLES["lain-web"] = photos(("lain-web-room", (0.5, 0.6), 1.25), ("lain-web-window", MID, 1), ("lain-web-node", MID, 1), ("lain-web-room", (0.5, 0.55), 1), ("lain-web-dump", MID, 1), ("lain-web-room", (0.85, 0.5), 2.2), ("lain-web-window", (0.3, 0.75), 2))
+STYLES["metalheart"] = photos(("metalheart-p1", MID, 1), ("metalheart-p5", MID, 1), ("metalheart-p3", MID, 1), ("metalheart-tablet", (0.66, 0.5), 1.05), ("metalheart-p2", MID, 1), ("metalheart-phone", (0.5, 0.3), 1), ("metalheart-p4", MID, 1))
 STYLES["weirdcore"] = None
-STYLES["silicon-dreams"] = photos(("silicon-dreams-lagoon", MID, 1), ("silicon-dreams-game", (0.6, 0.5), 1), ("silicon-dreams-corridor", MID, 1), ("silicon-dreams-game", (0.5, 0.6), 1))
-STYLES["ukiyo-e"] = photos(("great-wave", (0.3, 0.4), 1.25), ("collage-roses", (0.5, 0.5), 1.25), ("great-wave", (0.72, 0.75), 1.9), ("great-wave", (0.5, 0.55), 1))
+STYLES["silicon-dreams"] = photos(("silicon-dreams-lagoon", MID, 1), ("silicon-dreams-game", (0.6, 0.5), 1), ("silicon-dreams-corridor", MID, 1), ("silicon-dreams-game", (0.5, 0.6), 1), ("first-spheres", MID, 1), ("silicon-dreams-landing", (0.5, 0.45), 1), ("silicon-dreams-landing-tall", (0.5, 0.9), 1))
+STYLES["ukiyo-e"] = treated(
+    # The fifth is an indigo print, which was a fashion of its own
+    lambda p, i: inks(grey(p), "#16305e", "#f0e6cf") if i == 5 else p,
+    ("great-wave", (0.3, 0.4), 1.25), ("collage-roses", (0.5, 0.5), 1.25), ("great-wave", (0.72, 0.75), 1.9), ("great-wave", (0.5, 0.55), 1), ("great-wave", (0.2, 0.8), 2.1), ("collage-roses", (0.35, 0.45), 1.7), ("great-wave", (0.62, 0.62), 3),
+)
 STYLES["pointillism"] = treated(
     lambda p, i: ImageEnhance.Color(ImageEnhance.Brightness(ImageOps.autocontrast(p, cutoff=0.5)).enhance(1.15)).enhance(1.35),
     ("pointillism-sideshow", (0.55, 0.45), 1.7), ("pointillism-sideshow", (0.15, 0.6), 2), ("pointillism-sideshow", (0.88, 0.6), 2), ("pointillism-sideshow", (0.5, 0.45), 1),
+    ("pointillism-sideshow", (0.35, 0.3), 2.3), ("pointillism-sideshow", (0.7, 0.75), 2.3), ("pointillism-sideshow", (0.68, 0.2), 1.9),
 )
-STYLES["scroll-driven-animation"] = photos(("scroll-driven-animation-waves", MID, 1), ("parallax-scrolling-fog", MID, 1), ("fluent-design-lake", MID, 1), ("scroll-driven-animation-waves", (0.5, 0.4), 1))
+STYLES["scroll-driven-animation"] = photos(("scroll-driven-animation-waves", MID, 1), ("parallax-scrolling-fog", MID, 1), ("fluent-design-lake", MID, 1), ("scroll-driven-animation-waves", (0.5, 0.4), 1), ("frutiger-aero-valley", MID, 1), ("infinite-canvas-dunes", MID, 1), ("desert-canyons", MID, 1))
 STYLES["editorial-layout"] = treated(
     lambda p, i: inks(grey(p, 1.05), "#161412", "#f4f0e8"),
     ("editorial-layout-portrait", (0.6, 0.35), 1.25), ("quiet-luxury-shelves", (0.35, 0.35), 1.5), ("custom-cursor-3", (0.45, 0.35), 1), ("editorial-layout-portrait", (0.55, 0.3), 1),
+    ("model-pose", (0.45, 0.3), 1.05), ("flowers-sill", (0.45, 0.35), 1.1), ("library-books", MID, 1),
 )
 
 
@@ -187,7 +203,7 @@ def _():
         cut = [380, 250, 330, 230, 360][i]
         for name, y, h in ((top, 0, cut), (low, cut + 18, WIDE[1] - cut - 18)):
             board.paste(fit(rgb(name), (w, h)), (i * (w + 18), y))
-    return [fit(rgb("desert-canyons")), fit(rgb("flowers-sill")), fit(rgb("masonry-layout-cafe"), at=(0.45, 0.6)), board]
+    return [fit(rgb("desert-canyons")), fit(rgb("flowers-sill")), fit(rgb("masonry-layout-cafe"), at=(0.45, 0.6)), board, fit(rgb("ceramics")), fit(rgb("colorful-flower")), fit(rgb("sneakers"), at=(0.6, 0.5))]
 
 
 @style("parallax-scrolling")
@@ -213,6 +229,9 @@ def _():
         scene("fluent-design-lake", CARD, (0.5, 0.3), ["#33525c", "#172b33", "#081217"], 9),
         scene("frutiger-aero-valley", CARD, (0.5, 0.4), ["#4b5a2c", "#27321a", "#0f150a"], 15),
         scene("parallax-scrolling-fog", WIDE, (0.5, 0.4), ["#4a5850", "#222d27", "#0b110e"], 21),
+        scene("masonry-layout-dunes", CARD, (0.5, 0.45), ["#a2431c", "#5e2413", "#260d08"], 27),
+        scene("desert-canyons", CARD, (0.5, 0.3), ["#8a5f50", "#4a2f2a", "#1c1211"], 33),
+        scene("scroll-driven-animation-waves", CARD, (0.5, 0.4), ["#24485a", "#122a38", "#071018"], 39),
     ]
 
 
@@ -223,7 +242,7 @@ def _():
     row = Image.new("RGB", WIDE, "#e7e3dc")
     for i, n in enumerate(names):
         row.paste(fit(rgb(n), (488, 620), (0.5, 0.5)), (i * 506, 0))
-    return cards + [row]
+    return cards + [row] + [fit(rgb(f"vase-{n}"), at=(0.5, 0.52), zoom=1.12) for n in ("celadon", "black", "cobalt")]
 
 
 @style("weirdcore")
@@ -235,7 +254,8 @@ def _():
     wide = fit(rgb("weirdcore-corridor-lawn"), WIDE, (0.5, 0.3))
     put(wide, eye, (0.72, 0.36), 0.5)
     put(second, eye, (0.66, 0.24), 0.34)
-    return [first, second, third, wide]
+    house = put(fit(rgb("weirdcore-house")), eye, (0.44, 0.22), 0.3)
+    return [first, second, third, wide, fit(rgb("weirdcore-bedroom")), house, fit(rgb("weirdcore-waiting"))]
 
 
 @style("acid-graphics")
@@ -252,10 +272,6 @@ def _():
         line = np.clip(1.6 - away, 0, 1)
         return inks(Image.fromarray((line * 255).astype("uint8")).resize(size, Image.LANCZOS), ground, ink)
 
-    def chrome(size, box, ground, centre, height, turn=0):
-        piece = word.crop(box)
-        return put(ground, piece, centre, height, turn, (0, 14, 16, "#000000"))
-
     first = contours(CARD, "#5f8600", "#050505", 1)
     put(first, release, (0.5, 0.52), 0.98, 0, (0, 10, 18, "#000000"))
     second = contours(CARD, "#93d100", "#b6ff00", 5)
@@ -263,10 +279,13 @@ def _():
     dark.putalpha(hand.getchannel("A"))
     put(second, dark, (0.5, 0.54), 0.86, -4)
     third = contours(CARD, "#7a1f6a", "#050505", 8)
-    chrome(CARD, (60, 120, 760, 800), third, (0.5, 0.56), 1.3, 0)
+    put(third, art("chrome-star"), (0.5, 0.5), 1.42, -14, (0, 14, 16, "#000000"))
     wide = contours(WIDE, "#5f8600", "#050505", 12)
-    chrome(WIDE, (20, 60, 1980, 880), wide, (0.5, 0.52), 0.82, 0)
-    return [first, second, third, wide]
+    put(wide, word.crop((20, 60, 1980, 880)), (0.5, 0.52), 0.82, 0, (0, 14, 16, "#000000"))
+    fourth = put(contours(CARD, "#93d100", "#b6ff00", 15), art("chrome-sigil"), (0.5, 0.5), 0.94)
+    fifth = put(contours(CARD, "#e03fc0", "#ff5ee0", 19), art("chrome-smile"), (0.5, 0.5), 0.9, 10)
+    sixth = put(contours(CARD, "#5f8600", "#050505", 23), art("chrome-globe"), (0.5, 0.5), 1.16)
+    return [first, second, third, wide, fourth, fifth, sixth]
 
 
 # The ground of a page, for styles whose own page stands on a photograph or a texture. Words are read on it, so it is quiet.
@@ -314,20 +333,26 @@ GROUNDS["acid-graphics"] = acid_ground
 STYLES["duotone"] = treated(
     lambda p, i: inks(grey(p, 1.15), "#1d2a5c", "#ff4f7b", "#a3215c"),
     ("duotone-face", (0.35, 0.45), 1), ("halftone-singer", (0.55, 0.35), 1), ("custom-cursor-2", (0.5, 0.45), 1), ("glitch-effect-man", (0.5, 0.45), 1),
+    ("model-pose", (0.45, 0.3), 1.05), ("bust-woman", (0.5, 0.25), 1.1), ("sneakers", (0.6, 0.5), 1),
 )
 STYLES["classic-mac-ui"] = treated(
     lambda p, i: p.resize(p.size) if i == 0 else diffuse(grey(p, 1.25), 3),
     ("classic-mac-ui-augustus", (0.5, 0.45), 1), ("great-wave", (0.35, 0.4), 1.2), ("view-transitions-flambe", (0.5, 0.4), 1), ("desert-canyons", (0.5, 0.45), 1),
+    ("old-computer", (0.48, 0.5), 1.1), ("dithering-cat", (0.5, 0.45), 1.15), ("product-kettle", (0.48, 0.5), 1.2),
 )
 STYLES["dithering"] = treated(
     lambda p, i: bayer(grey(p, 1.3), 4, "#07203c", "#1aa9ff"),
     ("dithering-cat", (0.5, 0.45), 1.15), ("bust-woman", (0.5, 0.25), 1.15), ("great-wave", (0.35, 0.4), 1.2), ("dithering-cat", (0.55, 0.45), 1),
+    ("real-watch", (0.5, 0.55), 1.1), ("desert-canyons", MID, 1), ("classic-mac-ui-augustus", (0.5, 0.45), 1),
 )
 STYLES["halftone"] = lambda: [
     screen(grey(fit(rgb("halftone-singer"), at=(0.55, 0.35)), 1), 9, 45, "#16130f", "#ffc928"),
     screen(grey(fit(rgb("bust-woman"), at=(0.5, 0.25), zoom=1.1), 1.2), 10, 45, "#1c5fd4", "#f4efe4"),
     screen(grey(fit(rgb("dithering-cat"), at=(0.55, 0.45), zoom=1.2), 1.2), 10, 45, "#16130f", "#f0474b"),
     screen(grey(fit(rgb("glitch-effect-man"), WIDE, (0.5, 0.45)), 1.15), 10, 45, "#16130f", "#ffc928"),
+    screen(grey(fit(rgb("duotone-face"), at=(0.35, 0.45)), 1.15), 10, 45, "#f0474b", "#f4efe4"),
+    screen(grey(fit(rgb("great-wave"), at=(0.35, 0.4), zoom=1.2), 1.2), 9, 45, "#1c5fd4", "#ffc928"),
+    screen(grey(fit(rgb("custom-cursor-3"), at=(0.45, 0.35)), 1.2), 9, 45, "#16130f", "#f4efe4"),
 ]
 
 
@@ -335,8 +360,8 @@ STYLES["halftone"] = lambda: [
 def _():
     face = rgb("pop-art-smile").convert("L")
 
-    def print_in(size, colour, light, at=(0.72, 0.4), zoom=1.15):
-        g = fit(face, size, at, zoom)
+    def print_in(size, colour, light, at=(0.72, 0.4), zoom=1.15, of=None):
+        g = fit(of or face, size, at, zoom)
         done = Image.new("RGB", size, colour)
         done.paste(screen(Image.new("L", size, 190), 9, 45, colour, light), (0, 0), g.point(lambda v: 255 if 90 < v < 200 else 0))
         done.paste(Image.new("RGB", size, light), (0, 0), g.point(lambda v: 255 if v >= 200 else 0))
@@ -348,7 +373,8 @@ def _():
     row = Image.new("RGB", WIDE, "#0a0a0a")
     for i, pair in enumerate(pairs):
         row.paste(print_in((366, 620), *pair, at=(0.72, 0.4), zoom=1), (i * 378, 0))
-    return cards + [row]
+    kettle, stone = (grey(rgb(name).filter(ImageFilter.GaussianBlur(2)), 1.2) for name in ("product-kettle", "bust-woman"))
+    return cards + [row, print_in(CARD, "#e4002b", "#ffe600", (0.48, 0.5), 1.15, kettle), print_in(CARD, "#00a34a", "#ffd1ea", (0.5, 0.25), 1.1, stone), print_in(CARD, "#7a2cd6", "#9be8ff", (0.45, 0.45), 1.15, grey(rgb("dithering-cat"), 1.4))]
 
 
 @style("risograph")
@@ -375,6 +401,9 @@ def _():
         press("cat-pet", (0.45, 0.6), 1.1, ("#ff48b0", "#3d5588"), (0.5, 0.82, 0.5)),
         press("flowers-sill", (0.45, 0.45), 1, ("#00a95c", "#ff665e"), (0.78, 0.26, 0.55)),
         flower(WIDE, (0.5, 0.45), 1, (0.86, 0.42, 0.8)),
+        press("salad", (0.85, 0.55), 1.5, ("#ff665e", "#00838a"), (0.2, 0.28, 0.6)),
+        press("desert-canyons", MID, 1, ("#0078bf", "#ff48b0"), (0.72, 0.24, 0.42)),
+        press("product-lamp", MID, 1, ("#ff48b0", "#0078bf"), (0.68, 0.6, 0.55)),
     ]
 
 
@@ -404,6 +433,9 @@ def _():
         poster("custom-cursor-2", CARD, (0.55, 0.5), 1.1, (0.28, 0.36, 0.7), (0.5, 0.92, 0.1)),
         poster("punk-zine-knees", CARD, (0.48, 0.5), 1.05, (0.72, 0.4, 0.8), (0.55, 0.9, 0.08), 128),
         poster("constructivism-reader", WIDE, (0.5, 0.5), 1.08, (0.62, 0.48, 1.05), (0.64, 0.98, 0.08), 128),
+        poster("bust-woman", CARD, (0.42, 0.5), 1.5, (0.7, 0.4, 0.9), (0.55, 0.94, 0.09), 110),
+        poster("smooth-scroll-skylight", CARD, (0.5, 0.5), 1.06, (0.24, 0.62, 0.75), (0.5, 0.5, 0.07), 110),
+        poster("punk-zine-amp", CARD, (0.5, 0.48), 0.86, (0.34, 0.5, 0.95), (0.6, 0.96, 0.08), 128),
     ]
 
 
@@ -427,7 +459,7 @@ def _():
             done[top : top + int(r.integers(4, 18))] = (5, 5, 8)
         return Image.fromarray(np.clip(done, 0, 255).astype("uint8"))
 
-    return [broken("glitch-effect-man", CARD, (0.5, 0.5), 1.2, 2), broken("bust-woman", CARD, (0.5, 0.25), 1.1, 5), broken("duotone-face", CARD, (0.35, 0.45), 1, 11), broken("glitch-effect-man", WIDE, (0.5, 0.45), 1, 8)]
+    return [broken("glitch-effect-man", CARD, (0.5, 0.5), 1.2, 2), broken("bust-woman", CARD, (0.5, 0.25), 1.1, 5), broken("duotone-face", CARD, (0.35, 0.45), 1, 11), broken("glitch-effect-man", WIDE, (0.5, 0.45), 1, 8), broken("classic-mac-ui-augustus", CARD, (0.5, 0.45), 1, 14), broken("halftone-singer", CARD, (0.55, 0.35), 1, 17), broken("old-computer", CARD, (0.48, 0.5), 1.1, 23)]
 
 
 @style("cybercore")
@@ -470,8 +502,15 @@ def _():
     cold = inks(grey(bust.convert("RGB"), 1.2), "#020a4a", "#e6fbff", "#2c7bff").convert("RGBA")
     cold.putalpha(bust.getchannel("A"))
     disc = art("silicon-dreams-disc")
+
+    def icy(name):
+        piece = art(name)
+        tinted = inks(grey(piece.convert("RGB"), 1.1), "#03104f", "#f0fdff", "#3f8cff").convert("RGBA")
+        tinted.putalpha(piece.getchannel("A"))
+        return tinted
+
     out = []
-    for size, piece, height, centre, ring in ((CARD, earth, 0.78, (0.5, 0.48), True), (CARD, cold, 1.25, (0.5, 0.72), False), (CARD, disc, 0.74, (0.5, 0.47), False), (WIDE, earth, 0.86, (0.5, 0.48), True)):
+    for size, piece, height, centre, ring in ((CARD, earth, 0.78, (0.5, 0.48), True), (CARD, cold, 1.25, (0.5, 0.72), False), (CARD, disc, 0.74, (0.5, 0.47), False), (WIDE, earth, 0.86, (0.5, 0.48), True), (CARD, icy("chrome-globe"), 1.0, MID, False), (CARD, icy("candy-phone"), 0.9, MID, True), (CARD, icy("chrome-heart"), 0.96, MID, False)):
         ground = night(size, len(out))
         put(ground, piece, centre, height, 0, (0, 0, 26, "#1aa0ff"))
         if ring:
@@ -495,7 +534,7 @@ def _():
             d.line((x, y, x, y + 46 * sy), fill="#00f0ff", width=4)
         return p
 
-    return [hud("cyberpunk-ui-street", CARD, (0.5, 0.82), 1), hud("cyberpunk-ui-street", CARD, (0.6, 0.35), 1.1), hud("custom-cursor-2", CARD, (0.5, 0.45), 1, 0.9), hud("cyberpunk-ui-street", WIDE, (0.5, 0.62), 1)]
+    return [hud("cyberpunk-ui-street", CARD, (0.5, 0.82), 1), hud("cyberpunk-ui-street", CARD, (0.6, 0.35), 1.1), hud("custom-cursor-2", CARD, (0.5, 0.45), 1, 0.9), hud("cyberpunk-ui-street", WIDE, (0.5, 0.62), 1), hud("lain-web-node", CARD, MID, 1, 0.9), hud("cyberpunk-ui-street", CARD, (0.15, 0.5), 2), hud("glitch-effect-man", CARD, (0.5, 0.5), 1.2, 0.95)]
 
 
 # Cut and paste
@@ -540,7 +579,19 @@ def _():
     put(wide, paper(fenton), (0.22, 0.52), 0.94, -5, dark)
     put(wide, stone, (0.51, 0.62), 1.15, 2, dark)
     tape(wide, 0.22, 0.08, 6)
-    return [first, second, third, wide]
+    fourth = Image.new("RGB", CARD, "#e8ddc4")
+    ImageDraw.Draw(fourth).rectangle((0, 0, 300, 600), fill="#c8313a")
+    put(fourth, paper(fit(rgb("desert-canyons"), (560, 400))), (0.56, 0.5), 0.72, 4, dark)
+    put(fourth, art("indie-web-revival-luna"), (0.34, 0.46), 0.62, -12, dark)
+    fifth = Image.new("RGB", CARD, "#3a5fa8")
+    put(fifth, paper(fit(rgb("library-books"), (620, 420))), (0.4, 0.44), 0.74, -7, dark)
+    put(fifth, dyed("acid-graphics-hand", "#f6efd9"), (0.66, 0.66), 0.66, 6, dark)
+    tape(fifth, 0.22, 0.12, 14)
+    sixth = Image.new("RGB", CARD, "#2b2b2b")
+    ImageDraw.Draw(sixth).ellipse((60, 60, 520, 520), fill="#e9b93c")
+    put(sixth, paper(fit(rgb("flowers-sill"), (460, 520))), (0.68, 0.5), 0.9, 5, dark)
+    put(sixth, paper(fit(rgb("dithering-cat"), (420, 380), (0.5, 0.45))), (0.3, 0.56), 0.66, -6, dark)
+    return [first, second, third, wide, fourth, fifth, sixth]
 
 
 @style("punk-zine")
@@ -573,7 +624,19 @@ def _():
     put(wide, amp, (0.2, 0.55), 0.74, -7)
     put(wide, knees, (0.82, 0.5), 0.92, 6)
     put(wide, dog, (0.53, 0.5), 1.02)
-    return [toner(p, i) for i, p in enumerate((first, second, third, wide))]
+    boot = art("punk-zine-knees")
+    boot = boot.crop((0, int(boot.height * 0.55), boot.width, boot.height))
+
+    def red_label(piece):
+        """A drawing printed on a red sheet."""
+        sheet = Image.new("RGBA", (piece.width + 80, piece.height + 60), red)
+        sheet.paste(piece, (40, 30), piece)
+        return sheet
+
+    fourth = put(rays(CARD, red, ink, (0.5, 0.9), 20), oxen, (0.5, 0.56), 0.46, -4)
+    fifth = put(rays(CARD, paper, ink, (0.5, 0.45), 16), red_label(dyed("acid-graphics-hand", ink)), (0.52, 0.52), 0.8, -8)
+    sixth = put(Image.new("RGB", CARD, paper), boot, (0.5, 0.52), 0.94, -5)
+    return [toner(p, i) for i, p in enumerate((first, second, third, wide, fourth, fifth, sixth))]
 
 
 @style("neo-gothic")
@@ -608,7 +671,8 @@ def _():
     put(wide, art("neo-gothic-bears"), (0.17, 0.56), 0.72)
     put(wide, ImageOps.mirror(art("neo-gothic-salamander")), (0.83, 0.56), 0.76)
     put(wide, art("neo-gothic-censer"), (0.5, 0.56), 0.98)
-    return [first, second, third, wide]
+    others = [put(chapel(CARD, (0.5, 0.72, 0.06)), art(f"neo-gothic-{name}"), (0.5, 0.6), height) for name, height in (("bears", 0.74), ("salamander", 0.72), ("cock", 0.76))]
+    return [first, second, third, wide, *others]
 
 
 @style("indie-web-revival")
@@ -631,7 +695,7 @@ def _():
     porch = art("indie-web-revival-porch")
     wide = Image.new("RGB", WIDE, "#2a1a6e")
     wide.paste(porch.convert("RGB").resize((2640, 620), Image.NEAREST).crop((1140, 0, 2640, 620)), (0, 0))
-    return [drawer(["luna"], CARD, [0.68]), drawer(["io"], CARD, [0.5]), drawer(["tiger", "underwing"], CARD, [0.3, 0.28]), wide]
+    return [drawer(["luna"], CARD, [0.68]), drawer(["io"], CARD, [0.5]), drawer(["tiger", "underwing"], CARD, [0.3, 0.28]), wide, drawer(["regal"], CARD, [0.5]), drawer(["sphinx"], CARD, [0.44]), drawer(["clearwing", "bella"], CARD, [0.28, 0.28])]
 
 
 @style("infinite-canvas")
@@ -669,6 +733,9 @@ def _():
         board(CARD, [("flowers-sill", (0.24, 0.1, 0.62, 0.78), True)], (0.05, 0.14, 0.32, "#bdf0d0"), (0.9, 0.82)),
         board(CARD, [("ceramics", (0.07, 0.1, 0.48, 0.48), False), ("library-books", (0.42, 0.42, 0.5, 0.48), True)], (0.62, 0.08, 0.26, "#ffc2d4")),
         board(WIDE, [("infinite-canvas-dunes", (0.05, 0.12, 0.32, 0.58), False), ("flowers-sill", (0.42, 0.1, 0.33, 0.8), True)], (0.8, 0.2, 0.34, "#ffe27a"), (0.755, 0.8)),
+        board(CARD, [("product-lamp", (0.3, 0.1, 0.6, 0.62), True)], (0.07, 0.5, 0.34, "#ffd0a8"), (0.84, 0.66)),
+        board(CARD, [("great-wave", (0.08, 0.2, 0.54, 0.6), True), ("salad", (0.66, 0.1, 0.27, 0.34), False)], (0.68, 0.54, 0.3, "#cfe0ff"), (0.57, 0.76)),
+        board(CARD, [("cat-pet", (0.07, 0.08, 0.4, 0.84), False), ("sneakers", (0.51, 0.08, 0.42, 0.4), True)], (0.56, 0.54, 0.32, "#d9f5b0"), (0.88, 0.42)),
     ]
 
 
@@ -714,7 +781,10 @@ def _():
     put(wide, cut("sneakers", 600, (0.6, 0.45), "star"), (0.2, 0.52), 0.94, -6, hard)
     put(wide, cut("cat-pet", 600, (0.45, 0.6), "star"), (0.8, 0.5), 0.94, 7, hard)
     put(wide, cut("flowers-sill", 640, (0.45, 0.35), "round", 1.2), (0.5, 0.5), 0.97, 0, hard)
-    return [first, second, third, wide]
+    fourth = put(ground(CARD, "#7b4dff", "#ffd400", "dots"), cut("salad", 560, (0.85, 0.55), "star", 1.7), (0.5, 0.5), 0.98, -6, hard)
+    fifth = put(ground(CARD, "#00c2b8", "#ff5cb8", "stripes"), cut("colorful-flower", 560, MID, "round"), (0.5, 0.5), 0.9, 0, hard)
+    sixth = put(ground(CARD, "#ffd400", "#ff2b2b", "check"), cut("desert-canyons", 560, MID, "star"), (0.5, 0.5), 0.98, 5, hard)
+    return [first, second, third, wide, fourth, fifth, sixth]
 
 
 @style("scene-myspace")
@@ -725,7 +795,13 @@ def _():
     frame = lambda p, colour="#000000": ImageOps.expand(p.convert("RGB"), 12, colour).convert("RGBA")
     put(wide, frame(fit(rgb("scene-myspace-moxie"), (460, 520), (0.5, 0.45))), (0.27, 0.5), 0.9, -4, (8, 8, 0, "#000000"))
     put(wide, frame(rgb("scene-myspace-pet")), (0.7, 0.5), 0.9, 5, (8, 8, 0, "#000000"))
-    return [fit(rgb("scene-myspace-moxie"), at=(0.5, 0.45)), fit(rgb("scene-myspace-pet"), at=(0.5, 0.45)), fit(rgb("scene-myspace-flyer-en"), at=(0.5, 0.45)), wide]
+    friends = rgb("scene-myspace-friends")
+    side = friends.height
+    more = []
+    for k in (2, 6, 0):
+        g = multiply(fit(leopard), Image.new("RGB", CARD, "#d9d9d9")) if k != 6 else Image.new("RGB", CARD, "#ff1493")
+        more.append(put(g, frame(friends.crop((k * side, 0, (k + 1) * side, side))), (0.5, 0.5), 0.88, (-5, 4, 6)[len(more)], (10, 10, 0, "#000000")))
+    return [fit(rgb("scene-myspace-moxie"), at=(0.5, 0.45)), fit(rgb("scene-myspace-pet"), at=(0.5, 0.45)), fit(rgb("scene-myspace-flyer-en"), at=(0.5, 0.45)), wide, *more]
 
 
 @style("seapunk")
@@ -740,7 +816,20 @@ def _():
         ImageDraw.Draw(third).line((0, y, CARD[0], y), fill=(int(255 - 190 * t), int(95 + 130 * t), int(190 + 45 * t)))
     for name, c, h in (("palm", (0.2, 0.58), 0.72), ("palm", (0.82, 0.6), 0.66), ("pyramid", (0.5, 0.6), 0.74), ("buoy", (0.76, 0.83), 0.3)):
         put(third, art(f"seapunk-{name}"), c, h, 0, (0, 8, 10, "#10005a66"))
-    return [first, second, third, fit(rgb("seapunk-scene"), WIDE, (0.5, 0.62))]
+    def dive(seed, a, b):
+        r = np.random.default_rng(seed)
+        t = np.linspace(0, 1, CARD[1])[:, None, None]
+        ca, cb = (np.array([int(c[i : i + 2], 16) for i in (1, 3, 5)]) for c in (a, b))
+        g = Image.fromarray(np.broadcast_to(ca + (cb - ca) * t, (CARD[1], CARD[0], 3)).astype("uint8"))
+        for _ in range(4):
+            put(g, art("seapunk-bubbles"), (r.uniform(0, 1), r.uniform(0, 1)), r.uniform(0.15, 0.4))
+        return g
+
+    soft = (0, 14, 14, "#10005a77")
+    fourth = put(put(dive(3, "#00e5d0", "#2b1aa8"), art("seapunk-coral"), (0.24, 0.72), 0.66), art("seapunk-flip"), (0.56, 0.44), 0.66, 8, soft)
+    fifth = put(tile(rgb("seapunk-water"), CARD), art("seapunk-yinyang"), (0.5, 0.5), 0.74, 0, soft)
+    sixth = put(put(dive(8, "#ff8ad8", "#4a1ad0"), art("seapunk-wire"), (0.5, 0.42), 0.72), art("seapunk-conch"), (0.76, 0.76), 0.42, 0, soft)
+    return [first, second, third, fit(rgb("seapunk-scene"), WIDE, (0.5, 0.62)), fourth, fifth, sixth]
 
 
 @style("vaporwave")
@@ -791,7 +880,15 @@ def _():
     put(wide, palm, (0.9, 0.5), 0.9)
     put(wide, pyramid, (0.76, 0.58), 0.52)
     put(wide, bust, (0.48, 0.66), 1.24)
-    return [first, second, third, wide]
+    fourth = plaza(CARD, "#ffb0c8", "#b9a0ff")
+    ImageDraw.Draw(fourth).ellipse((300, 60, 680, 440), fill="#ff6fb5")
+    put(fourth, art("marble-column"), (0.46, 0.5), 1.14)
+    put(fourth, palm, (0.8, 0.56), 0.7)
+    fifth = put(plaza(CARD, "#5ad0ff", "#ffb3e6"), art("old-computer"), (0.52, 0.52), 0.98)
+    sixth = plaza(CARD, "#7a5cff", "#ff8fd0")
+    windows(sixth, 0.44, 0.08, 0.6, 0.5, 4)
+    put(sixth, art("seapunk-flip"), (0.38, 0.5), 0.66, 10)
+    return [first, second, third, wide, fourth, fifth, sixth]
 
 
 @style("frutiger-aero")
@@ -825,6 +922,9 @@ def _():
         bubbles(bright("fluent-design-lake", CARD, (0.5, 0.45), 1, (0.2, 0.1)), [(0.66, 0.44, 0.5), (0.3, 0.68, 0.24), (0.16, 0.34, 0.14)]),
         bubbles(bright("colorful-flower", CARD, (0.6, 0.5), 1.2), [(0.34, 0.5, 0.42), (0.7, 0.3, 0.24), (0.84, 0.74, 0.2)]),
         bubbles(bright("frutiger-aero-valley", WIDE, (0.6, 0.55)), [(0.2, 0.44, 0.48), (0.42, 0.24, 0.2), (0.62, 0.6, 0.34), (0.9, 0.5, 0.24), (0.07, 0.76, 0.18)]),
+        bubbles(bright("scroll-driven-animation-waves", CARD, MID, 1, (0.3, 0.08)), [(0.5, 0.5, 0.56), (0.18, 0.7, 0.22), (0.82, 0.26, 0.26)]),
+        bubbles(bright("flowers-sill", CARD, (0.45, 0.35), 1.1), [(0.2, 0.3, 0.3), (0.66, 0.62, 0.4)]),
+        bubbles(bright("blue-marble", CARD, MID, 1, (0.2, 0.15)), [(0.16, 0.66, 0.3), (0.84, 0.3, 0.34), (0.74, 0.8, 0.18)]),
     ]
 
 
@@ -860,14 +960,22 @@ def _():
     wide = fit(rgb("colorful-flower"), WIDE, (0.5, 0.45))
     for place in ((0.18, 0.5, 0.64, 0.64), (0.52, 0.66, 1.0, 0.3), (0.84, 0.42, 0.46, 0.46)):
         wide = lens(wide, *place)
-    return [first, second, third, wide]
+    fourth = lens(lens(fit(rgb("fluent-design-lake")), 0.5, 0.46, 0.9, 0.34), 0.5, 0.8, 0.4, 0.22)
+    fifth = lens(fit(rgb("frutiger-aero-valley")), 0.52, 0.5, 0.66, 0.66)
+    sixth = lens(lens(fit(rgb("desert-canyons")), 0.32, 0.5, 0.42, 0.42), 0.68, 0.5, 0.42, 0.42)
+    return [first, second, third, wide, fourth, fifth, sixth]
 
 
 @style("liquid-metal")
 def _():
     still = rgb("liquid-metal-still")
     dark = ImageOps.autocontrast(still, cutoff=0.2)
-    return [fit(still, at=(0.72, 0.36), zoom=1.9), ImageOps.mirror(fit(still, at=(0.75, 0.3), zoom=3.4)), ImageOps.flip(fit(dark, at=(0.7, 0.42), zoom=2.7)), fit(still, WIDE, (0.72, 0.36), 1.35)]
+
+    def pour(name):
+        t = np.linspace(238, 188, CARD[1])[:, None, None]
+        return put(Image.fromarray(np.broadcast_to(t, (CARD[1], CARD[0], 3)).astype("uint8")), art(name), MID, 0.98, 0, (0, 24, 26, "#00000077"))
+
+    return [fit(still, at=(0.72, 0.36), zoom=1.9), ImageOps.mirror(fit(still, at=(0.75, 0.3), zoom=3.4)), ImageOps.flip(fit(dark, at=(0.7, 0.42), zoom=2.7)), fit(still, WIDE, (0.72, 0.36), 1.35), *(pour(f"metal-{name}") for name in ("drops", "ring", "splash"))]
 
 
 @style("smooth-scroll")
@@ -880,7 +988,7 @@ def _():
         mix = np.clip((np.linspace(0, 1, size[1]) - 0.5) * 2.4, 0, 1)[:, None, None]
         return Image.fromarray((a * (1 - mix) + trail * mix).clip(0, 255).astype("uint8"))
 
-    return [glide("smooth-scroll-skylight", CARD, (0.5, 0.35)), glide("smooth-scroll-brick", CARD, MID), glide("smooth-scroll-site", CARD, MID), glide("smooth-scroll-site", WIDE, (0.5, 0.4))]
+    return [glide("smooth-scroll-skylight", CARD, (0.5, 0.35)), glide("smooth-scroll-brick", CARD, MID), glide("smooth-scroll-site", CARD, MID), glide("smooth-scroll-site", WIDE, (0.5, 0.4)), glide("library-books", CARD, MID), glide("scroll-driven-animation-waves", CARD, MID), glide("desert-canyons", CARD, MID)]
 
 
 @style("custom-cursor")
@@ -893,7 +1001,7 @@ def _():
         ImageDraw.Draw(mask).ellipse(((x - r) * 2, (y - r) * 2, (x + r) * 2, (y + r) * 2), fill=255)
         return Image.composite(ImageOps.invert(p), p, mask.resize(size, Image.LANCZOS))
 
-    return [look("custom-cursor-2", CARD, (0.5, 0.45), (0.6, 0.5, 0.42)), look("custom-cursor-3", CARD, (0.45, 0.35), (0.3, 0.62, 0.36)), look("custom-cursor-4", CARD, (0.5, 0.7), (0.56, 0.44, 0.4)), look("smooth-scroll-site", WIDE, (0.5, 0.45), (0.6, 0.5, 0.56))]
+    return [look("custom-cursor-2", CARD, (0.5, 0.45), (0.6, 0.5, 0.42)), look("custom-cursor-3", CARD, (0.45, 0.35), (0.3, 0.62, 0.36)), look("custom-cursor-4", CARD, (0.5, 0.7), (0.56, 0.44, 0.4)), look("smooth-scroll-site", WIDE, (0.5, 0.45), (0.6, 0.5, 0.56)), look("model-pose", CARD, (0.45, 0.3), (0.52, 0.44, 0.44)), look("colorful-flower", CARD, MID, (0.4, 0.5, 0.4)), look("smooth-scroll-skylight", CARD, (0.5, 0.35), (0.62, 0.4, 0.4))]
 
 
 @style("webgl-3d-scene")
@@ -907,7 +1015,7 @@ def _():
         light = a.mean(-1, keepdims=True) / 100
         return Image.fromarray((a * (1 - red * strength) + np.array(hue) * light * red * strength).clip(0, 255).astype("uint8"))
 
-    return [clay((0, 0, 0), 0), clay((52, 92, 74), 1), clay((196, 184, 168), 1), clay((0, 0, 0), 0, WIDE, (0.52, 0.47), 1)]
+    return [clay((0, 0, 0), 0), clay((52, 92, 74), 1), clay((196, 184, 168), 1), clay((0, 0, 0), 0, WIDE, (0.52, 0.47), 1), *(fit(rgb(f"product-{name}"), zoom=1.06) for name in ("headphones", "lamp", "kettle"))]
 
 
 @style("shader-mesh-gradient")
@@ -933,6 +1041,9 @@ def _():
         flow(CARD, 9, ["#1f1a9e", "#3aa7ff", "#dff6ff", "#7a5cff", "#ff8bc2", "#1f1a9e", "#eef2ff"]),
         fit(still, at=(0.75, 0.6), zoom=1.3),
         flow(WIDE, 6, ["#1f1a9e", "#ff5d8f", "#ffb36b", "#c9d6ff", "#4a2be0", "#3aa7ff", "#ffe3ef", "#1f1a9e", "#ff8bc2"]),
+        flow(CARD, 14, ["#ff5d8f", "#ffb36b", "#1f1a9e", "#ffe3ef", "#7a5cff", "#ffb36b"]),
+        flow(CARD, 18, ["#3aa7ff", "#1f1a9e", "#c9d6ff", "#4a2be0", "#dff6ff", "#1f1a9e"]),
+        flow(CARD, 25, ["#4a2be0", "#ff8bc2", "#1f1a9e", "#3aa7ff", "#ffb36b", "#eef2ff", "#1f1a9e"]),
     ]
 
 
@@ -950,7 +1061,7 @@ def _():
         band = np.floor(phase * len(inkset) / max(1, arms / 2)).astype(int) % len(inkset)
         return Image.fromarray(inkset[band].astype("uint8")).resize(size, Image.LANCZOS)
 
-    return [swirl(CARD, 4, 1.6, 0.14), swirl(CARD, 2, 0.5, 0.3, (0.3, 0.75), 2.2), swirl(CARD, 6, -1.1, 0.1, (0.55, 0.45)), swirl(WIDE, 4, 1.5, 0.16)]
+    return [swirl(CARD, 4, 1.6, 0.14), swirl(CARD, 2, 0.5, 0.3, (0.3, 0.75), 2.2), swirl(CARD, 6, -1.1, 0.1, (0.55, 0.45)), swirl(WIDE, 4, 1.5, 0.16), swirl(CARD, 8, 0.3, 0.05, (0.5, 0.5), 0.6), swirl(CARD, 2, 2.4, 0.2, (0.7, 0.4)), swirl(CARD, 2, 0.1, 0.45, (0.5, 1.1), 3.2)]
 
 
 @style("ascii-rendering")
@@ -974,7 +1085,7 @@ def _():
                     d.text((c * cw, r * ch), mark, font=font, fill=(int(120 * v**4), int(140 + 115 * v), int(50 + 60 * v)))
         return done
 
-    return [text("bust-woman", CARD, (0.5, 0.25), 1.1), text("dithering-cat", CARD, (0.5, 0.45), 1.15, 0.05), text("great-wave", CARD, (0.35, 0.4), 1.15, 0.3), text("bust-woman", WIDE, (0.5, 0.24), 1)]
+    return [text("bust-woman", CARD, (0.5, 0.25), 1.1), text("dithering-cat", CARD, (0.5, 0.45), 1.15, 0.05), text("great-wave", CARD, (0.35, 0.4), 1.15, 0.3), text("bust-woman", WIDE, (0.5, 0.24), 1), text("old-computer", CARD, (0.48, 0.5), 1.1), text("blue-marble", CARD, MID, 1), text("duotone-face", CARD, (0.35, 0.45), 1, 0.15)]
 
 
 @style("pc-98")
@@ -984,18 +1095,31 @@ def _():
     def pixels(picture, box, size):
         return picture.crop(box).resize(size, Image.NEAREST)
 
+    # The things on the desk, on a dithered night blue
+    night = np.indices((75, 105)).sum(0) % 2
+    shelf = Image.fromarray(np.array([[28, 26, 92], [38, 52, 140]])[night].astype("uint8")).resize((840, 600), Image.NEAREST)
+    items = art("pc-98-items")
+    items = items.resize((items.width * 8, items.height * 8), Image.NEAREST)
+    for row in range(2):
+        half = items.crop((row * items.width // 2, 0, (row + 1) * items.width // 2, items.height))
+        half = half.crop(half.getbbox())
+        shelf.paste(half, ((840 - half.width) // 2, 160 + row * 280 - half.height // 2), half)
+
     return [
         pixels(scene, (192, 8, 388, 148), (980, 700)),
         pixels(scene, (4, 10, 200, 150), (980, 700)),
         pixels(chart, (36, 0, 156, 86), (960, 688)),
         pixels(scene, (0, 20, 432, 200), (1728, 720)),
+        pixels(scene, (56, 92, 196, 192), (980, 700)),
+        pixels(chart, (0, 0, 98, 70), (980, 700)),
+        shelf,
     ]
 
 
 @style("net-art")
 def _():
     house, street = rgb("net-art-house"), rgb("net-art-street")
-    return [fit(house, at=(0.32, 0.3), zoom=1.75), fit(house, at=(0.33, 0.66), zoom=1.9), fit(street, at=(0.45, 0.5)), fit(house, WIDE, (0.5, 0.58))]
+    return [fit(house, at=(0.32, 0.3), zoom=1.75), fit(house, at=(0.33, 0.66), zoom=1.9), fit(street, at=(0.45, 0.5)), fit(house, WIDE, (0.5, 0.58)), fit(house, at=(0.78, 0.25), zoom=1.75), fit(house, at=(0.75, 0.9), zoom=1.9), fit(street, at=(0.9, 0.5), zoom=1.5)]
 
 
 @style("y2k")
@@ -1042,7 +1166,10 @@ def _():
     put(wide, art("silicon-dreams-disc"), (0.25, 0.5), 0.44, 0, soft)
     put(wide, art("silicon-dreams-disc"), (0.75, 0.5), 0.44, 0, soft)
     put(wide, player, (0.5, 0.5), 0.5, 0, soft)
-    return [first, second, third, wide]
+    fourth = put(candy(CARD, "#bff4ff", "#c9a8ff", 27), art("candy-phone"), (0.5, 0.52), 0.98, 12, soft)
+    fifth = put(candy(CARD, "#ffd0ea", "#ffb07a", 33), art("candy-camera"), (0.5, 0.52), 1.26, -8, soft)
+    sixth = put(candy(CARD, "#ff8fd0", "#8f7bff", 41), art("candy-star"), (0.5, 0.5), 1.0, 8, soft)
+    return [first, second, third, wide, fourth, fifth, sixth]
 
 
 @style("art-nouveau")
@@ -1053,12 +1180,188 @@ def _():
         return ImageEnhance.Color(ImageOps.autocontrast(fit(poster, size, at, zoom), cutoff=0.4)).enhance(1.15)
 
     # The third picture and the wide one stay drawn: mixer/drawings/art-nouveau-2.svg and -wide.svg.
-    return [panel(CARD, (0.5, 0.36), 1.75), panel(CARD, (0.5, 0.17), 1.75)]
+    return [panel(CARD, (0.5, 0.36), 1.75), panel(CARD, (0.5, 0.17), 1.75), None, None, panel(CARD, (0.5, 0.57), 1.75), panel(CARD, (0.5, 0.82), 1.75), panel(CARD, (0.5, 0.33), 3.2)]
+
+
+# Renders as they are, or nearly
+for slug, names in {
+    "claymorphism": ("clay-cactus", "clay-icecream", "clay-cloud", "clay-wide", "clay-rocket", "clay-mushroom", "clay-boat"),
+    "glassmorphism": ("glass-chart", "glass-card", "glass-play", "glass-wide", "glass-lock", "glass-layers", "glass-ring"),
+    "skeuomorphism": ("real-meter", "real-notebook", "real-camera", "real-wide", "real-turntable", "real-watch", "real-books"),
+}.items():
+    STYLES[slug] = photos(*((name, MID, 1) for name in names))
+STYLES["grain-noise-texture"] = treated(lambda p, i: grain(p, 20), *((f"dusk-{name}", MID, 1) for name in ("ball", "vase", "arch", "wide", "stairs", "columns", "fruit")))
+
+
+# Styles whose first three pictures and wide one are drawn (mixer/drawings): only the other three are made here
+def rest(make_three):
+    return lambda: [None, None, None, None, *make_three()]
+
+
+STYLES["material-design"] = rest(lambda: [fit(rgb(f"paper-{name}")) for name in ("waves", "envelope", "plane")])
+
+
+def one_tone(name):
+    """The ground of the render in the colour of the style's page, so that the piece grows out of it."""
+    a = np.asarray(fit(rgb(name))).astype(float)
+    tone = np.array([224, 229, 236])
+    y, x = np.mgrid[-1 : 1 : CARD[1] * 1j, -1 : 1 : CARD[0] * 1j]
+    keep = np.clip((1 - np.maximum(np.abs(x), np.abs(y))) / 0.3, 0, 1)[..., None]
+    a *= tone / np.median(a, (0, 1))
+    return Image.fromarray((tone + (a - tone) * keep).clip(0, 255).astype("uint8"))
+
+
+STYLES["neumorphism"] = rest(lambda: [one_tone(f"soft-{name}") for name in ("dial", "switches", "player")])
+
+
+def mixed(a, b, t):
+    ca, cb = (np.array([int(c[i : i + 2], 16) for i in (1, 3, 5)]) for c in (a, b))
+    return ca + (cb - ca) * t[..., None]
+
+
+@style("aurora-ui")
+@rest
+def _():
+    def sky(seed, colours, foot):
+        """Curtains of light over a dark line of hills."""
+        r = np.random.default_rng(seed)
+        w, h = CARD
+        y, x = np.mgrid[0:h, 0:w] / h
+        a = mixed("#080818", "#1b1b46", y)
+        for _ in range(130):
+            sx, sy = r.integers(0, w - 2), r.integers(0, h - 2)
+            a[sy : sy + 2, sx : sx + 2] = 120 + r.integers(0, 130)
+        for c in colours:
+            path = r.uniform(0.3, 0.6) + sum(r.uniform(0.05, 0.13) * np.sin(x * r.uniform(2, 7) + r.uniform(0, 6)) for _ in range(3))
+            rays = 0.55 + 0.45 * np.sin(x * r.uniform(40, 70) + 4 * np.sin(x * 9)) * np.sin(x * r.uniform(13, 23))
+            up = np.where(y < path, np.exp(-((path - y) / 0.3)), np.exp(-(((y - path) / 0.035) ** 2)))
+            a += np.array([int(c[i : i + 2], 16) for i in (1, 3, 5)]) * (up * rays * 0.75)[..., None]
+        line = 0.84 + sum(foot / k * np.sin(x * k * 4.1 + r.uniform(0, 6)) for k in (1, 2, 5, 11))
+        a = np.where((y > line)[..., None], np.array([6, 6, 20]), a)
+        return Image.fromarray(a.clip(0, 255).astype("uint8"))
+
+    return [sky(2, ["#34f5c5", "#22d3ee", "#3d5afe"], 0.04), sky(7, ["#ec4899", "#8b5cf6", "#3d5afe"], 0.05), sky(12, ["#22d3ee", "#8b5cf6", "#34f5c5", "#ec4899"], 0.03)]
+
+
+@style("op-art")
+@rest
+def _():
+    w, h = CARD[0] * 2, CARD[1] * 2
+    y, x = np.mgrid[0:h, 0:w] / h - 0.5
+    x = x - (w / h - 1) / 2
+    d = np.hypot(x, y)
+    # A ball that pushes the stripes out, a tunnel of squares, and rays that turn inside rings
+    push = np.where(d < 0.42, np.sin(d / 0.42 * math.pi / 2) ** 1.6 / (d / 0.42 + 1e-6), 1)
+    stripes = np.sin((x * push + y * push) * 62) > 0
+    a = np.where(stripes[..., None], [0, 0, 0], [255, 255, 255])
+    turn = np.log(np.maximum(np.abs(x * np.cos(0.5) + y * np.sin(0.5)), np.abs(y * np.cos(0.5) - x * np.sin(0.5))) + 0.004) * 5
+    b = np.where((np.floor(turn) % 2 == 0)[..., None], [0, 0, 0], [240, 78, 35])
+    rings = np.floor(d * 11)
+    c = np.where((np.sin(np.arctan2(y, x) * 22 + rings * math.pi) > 0)[..., None], [0, 0, 0], [255, 255, 255])
+    return [Image.fromarray(p.astype("uint8")).resize(CARD, Image.LANCZOS) for p in (a, b, c)]
+
+
+@style("particle-effects")
+@rest
+def _():
+    def cloud(points, colours, size=1.0):
+        """Thousands of points of light, the near ones larger."""
+        w, h = CARD
+        a = np.array(inks(Image.fromarray((np.exp(-(((np.mgrid[0:h, 0:w][1] / w - 0.5) * 2) ** 2 + ((np.mgrid[0:h, 0:w][0] / h - 0.5) * 2) ** 2)) * 255).astype("uint8")), "#0b1026", "#1b2f6e")).astype(float)
+        layer = Image.new("RGB", (w * 2, h * 2))
+        d = ImageDraw.Draw(layer)
+        for (px, py, pz), c in zip(points, colours):
+            near = 1 / (2.6 - pz)
+            sx, sy, s = w + px * near * h * 1.9, h + py * near * h * 1.9, near**2 * 11 * size
+            d.ellipse((sx - s, sy - s, sx + s, sy + s), fill=tuple(int(v * min(1, near * 2.3)) for v in c))
+        sharp = np.asarray(layer.resize(CARD, Image.LANCZOS)).astype(float)
+        glow = np.asarray(layer.resize(CARD, Image.LANCZOS).filter(ImageFilter.GaussianBlur(9))).astype(float)
+        return Image.fromarray((a + sharp + glow * 1.3).clip(0, 255).astype("uint8"))
+
+    r = np.random.default_rng(5)
+    hues = np.array([[92, 225, 230], [255, 255, 255], [255, 184, 107], [255, 107, 154]])
+    pick = lambda n, odds: hues[r.choice(4, n, p=odds)]
+    n = 5200
+    t, u = r.uniform(0, 2 * math.pi, n), r.uniform(0, 2 * math.pi, n)
+    ring = np.stack([(0.95 + 0.3 * np.cos(u)) * np.cos(t), 0.3 * np.sin(u), (0.95 + 0.3 * np.cos(u)) * np.sin(t)], 1)
+    c, sn = math.cos(0.9), math.sin(0.9)
+    ring = np.stack([ring[:, 0], ring[:, 1] * c - ring[:, 2] * sn, ring[:, 1] * sn + ring[:, 2] * c], 1)
+    arm = r.exponential(0.42, n)
+    a = arm * 4.4 + r.integers(0, 2, n) * math.pi + r.normal(0, 0.28, n)
+    galaxy = np.stack([arm * np.cos(a), r.normal(0, 0.05, n) + arm * np.sin(a) * 0.45, arm * np.sin(a) * 0.9], 1)
+    k = r.uniform(-1.3, 1.3, n)
+    strand = k * 4.2 + r.integers(0, 2, n) * math.pi
+    helix = np.stack([k * 1.1, 0.42 * np.sin(strand) + r.normal(0, 0.022, n), 0.42 * np.cos(strand) + r.normal(0, 0.022, n)], 1)
+    return [cloud(ring, pick(n, [0.7, 0.15, 0.1, 0.05])), cloud(galaxy, pick(n, [0.35, 0.3, 0.25, 0.1])), cloud(helix, pick(n, [0.5, 0.2, 0.05, 0.25]), 1.3)]
+
+
+STYLES["brutalism"] = rest(
+    lambda: [
+        bayer(grey(fit(rgb(name), at=at, zoom=zoom), 1.3), 5, dark, "#ffffff")
+        for name, at, zoom, dark in (("old-computer", (0.48, 0.5), 1.1, "#0000ee"), ("smooth-scroll-site", MID, 1, "#000000"), ("vase-black", MID, 1.1, "#0000ee"))
+    ]
+)
+
+
+@style("terminal-ui")
+@rest
+def _():
+    def dots(name, at, zoom, low, high, floor=0.0):
+        """Two by four dots in each character, as terminals draw pictures."""
+        cols, rows = 140, 100
+        g = np.asarray(grey(fit(rgb(name), CARD, at, zoom), 1.25).resize((cols, rows), Image.LANCZOS)) / 255
+        on = g > np.tile(BAYER, (rows // 8 + 1, cols // 8 + 1))[:rows, :cols] * (1 - floor) + floor
+        done = Image.new("RGB", CARD, "#0c0c0c")
+        d = ImageDraw.Draw(done)
+        for row in range(rows):
+            for col in range(cols):
+                if on[row, col]:
+                    d.rectangle((col * 6 + 1, row * 6 + 1, col * 6 + 4, row * 6 + 4), fill=high if g[row, col] > 0.72 else low)
+        return done
+
+    return [dots("blue-marble", MID, 1, "#5fa8f0", "#f5f0e0"), dots("dithering-cat", (0.5, 0.45), 1.15, "#c9a050", "#f6d98a"), dots("old-computer", (0.48, 0.5), 1.1, "#5fa8f0", "#f6d98a", 0.12)]
+
+
+@style("kinetic-typography")
+@rest
+def _():
+    from PIL import ImageFont
+
+    black, orange, pink = "#111111", "#e84a1b", "#f6d6c8"
+    face = lambda size: ImageFont.truetype("ariblk.ttf", size)
+
+    def line(word, size, colour):
+        box = face(size).getbbox(word)
+        piece = Image.new("RGBA", (box[2] - box[0], box[3] - box[1]))
+        ImageDraw.Draw(piece).text((-box[0], -box[1]), word, font=face(size), fill=colour)
+        return piece
+
+    # A word that grows line by line, one that turns around a point, and a letter that leaves a trail
+    first = Image.new("RGB", CARD, orange)
+    y = 14
+    for k, h in enumerate((26, 44, 70, 106, 150, 120)):
+        piece = line("XONA", 200, black if k % 2 == 0 else pink).resize((812, h), Image.LANCZOS)
+        first.paste(piece, (14, y), piece)
+        y += h + 11
+    second = Image.new("RGB", CARD, black)
+    for k in range(12):
+        layer = Image.new("RGBA", CARD)
+        piece = line("XONA", 92, orange if k % 2 else pink)
+        layer.paste(piece, (470, 300 - piece.height // 2))
+        layer = layer.rotate(k * 30, Image.BICUBIC, center=(420, 300))
+        second.paste(layer, (0, 0), layer)
+    third = Image.new("RGB", CARD, pink)
+    letter = line("A", 470, black)
+    for k in range(9, -1, -1):
+        piece = line("A", 470, black if k == 0 else orange if k % 2 else pink)
+        third.paste(piece, (70 + k * 36, 300 - letter.height // 2 + int(26 * math.sin(k * 0.7))), piece)
+    return [first, second, third]
 
 
 def make(slug):
-    for name, picture in zip(("0", "1", "2", "wide"), STYLES[slug]()):
-        picture.convert("RGB").save(OUT / f"{slug}-{name}.webp", quality=78, method=6)
+    for name, picture in zip(("0", "1", "2", "wide", "3", "4", "5"), STYLES[slug]()):
+        if picture:
+            picture.convert("RGB").save(OUT / f"{slug}-{name}.webp", quality=78, method=6)
     if slug in GROUNDS:
         GROUNDS[slug]().save(OUT / f"{slug}-ground.webp", quality=70, method=6)
 

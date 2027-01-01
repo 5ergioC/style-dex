@@ -53,6 +53,19 @@
   background:url("../drawings/hand-drawn-ui-2.svg") center / auto 100%;
 }
 
+/* Three more, for the pages that show six things. */
+.outfit[data-dress] [data-mix="image"][data-n="0"][data-more] {
+  background: url("../drawings/hand-drawn-ui-3.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="1"][data-more] {
+  background: url("../drawings/hand-drawn-ui-4.svg") center / auto 100%;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"][data-more] {
+  background: url("../drawings/hand-drawn-ui-5.svg") center / auto 100%;
+}
+
 .outfit[data-dress] [data-block="panel"] [data-mix="image"] {
   border: 0;
   border-radius: 0;
