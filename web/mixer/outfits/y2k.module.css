@@ -49,7 +49,7 @@
   pointer-events: none;
 }
 
-/* Glossy objects (../drawings) over a candy gradient; the first empty shape holds the drawing. */
+/* The player and discs of the style's own page, over a candy gradient; the first empty shape holds the picture. */
 .outfit[data-dress] [data-mix="image"] {
   background: linear-gradient(150deg, #8fe3ff, #b9a7ff 60%, #ff9fd2);
 }
@@ -65,21 +65,21 @@
 .outfit[data-dress] [data-mix="image"] i:first-child {
   inset: 0;
   border-radius: inherit;
-  background: url("../drawings/y2k-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/y2k-0.webp") center / cover;
   box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.8);
   opacity: 1;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] i:first-child {
-  background-image: url("../drawings/y2k-1.svg");
+  background-image: url("/sample-img/mix/y2k-1.webp");
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] i:first-child {
-  background-image: url("../drawings/y2k-2.svg");
+  background-image: url("/sample-img/mix/y2k-2.webp");
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] i:first-child {
-  background-image: url("../drawings/y2k-wide.svg");
+  background-image: url("/sample-img/mix/y2k-wide.webp");
 }
 
 .outfit[data-dress] [data-mix="image"] i:last-child {

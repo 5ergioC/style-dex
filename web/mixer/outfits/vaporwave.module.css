@@ -70,12 +70,24 @@
   box-shadow: inset -1px -1px #ffffff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
 }
 
-/* An early render: a floor in perspective and one object on it. */
+/* Early renders: a marble bust, palms and a pyramid on a chequered floor. */
 .outfit[data-dress] [data-mix="image"] {
-  background: linear-gradient(#ff9ed8, #c79bff 45%, #7fe3ff 62%);
+  background: url("/sample-img/mix/vaporwave-0.webp") center / cover;
 }
 
-/* The bevel goes over the floor, which would hide it. */
+.outfit[data-dress] [data-mix="image"][data-n="1"] {
+  background: url("/sample-img/mix/vaporwave-1.webp") center / cover;
+}
+
+.outfit[data-dress] [data-mix="image"][data-n="2"] {
+  background: url("/sample-img/mix/vaporwave-2.webp") center / cover;
+}
+
+.outfit[data-dress] [data-block="image"] [data-mix="image"] {
+  background: url("/sample-img/mix/vaporwave-wide.webp") center / cover;
+}
+
+/* The bevel goes over the picture, which would hide it. */
 .outfit[data-dress] [data-mix="image"]::after {
   content: "";
   position: absolute;
@@ -93,41 +105,7 @@
 }
 
 .outfit[data-dress] [data-mix="image"] i {
-  opacity: 1;
-}
-
-.outfit[data-dress] [data-mix="image"] i:first-child {
-  inset: 62% -60% -40%;
-  background: repeating-conic-gradient(#ffffff 0 25%, #b967ff 0 50%) 50% 0 / 48px 48px;
-  transform: perspective(160px) rotateX(52deg);
-  transform-origin: top;
-}
-
-/* A fluted column. */
-.outfit[data-dress] [data-mix="image"] i:last-child {
-  inset: 12% auto auto 50%;
-  height: 72%;
-  aspect-ratio: 0.42;
-  translate: -50% 0;
-  background: linear-gradient(90deg, rgb(45 27 78 / 0.05), rgb(255 255 255 / 0.5) 30%, rgb(45 27 78 / 0.45)), repeating-linear-gradient(90deg, #f7efff 0 6px, #cdb4ea 6px 9px);
-  clip-path: polygon(0 0, 100% 0, 100% 7%, 90% 12%, 82% 14%, 82% 86%, 90% 89%, 100% 92%, 100% 100%, 0 100%, 0 92%, 10% 89%, 18% 86%, 18% 14%, 10% 12%, 0 7%);
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="1"] i:last-child {
-  inset: 16% auto auto 50%;
-  height: 62%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #ffffff, #05ffa1 22%, #01cdfe 55%, #5a2ea6 95%);
-  clip-path: none;
-}
-
-.outfit[data-dress] [data-mix="image"][data-n="2"] i:last-child {
-  inset: 14% auto auto 50%;
-  height: 66%;
-  aspect-ratio: 1.2;
-  background: linear-gradient(100deg, #ffc4ec 58%, #a3348a 58.5%);
-  clip-path: polygon(58% 0, 100% 86%, 62% 100%, 0 84%);
+  display: none;
 }
 
 .outfit[data-dress] [data-block="quote"] {

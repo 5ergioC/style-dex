@@ -1,14 +1,14 @@
-/* Net art: a black page with no explanation. Default serif, underlined links, flat frames in the first colours of the web, and code drawn as an image. */
+/* Net art: a night-blue page with no explanation. Default serif, underlined links, flat frames in the first colours of the web, and code drawn as an image. */
 .outfit[data-dress] {
   --muted: #ffffff;
-  background: #000000;
+  background: #000080;
   color: #ffffff;
 }
 
 .outfit[data-dress] [data-block="nav"] {
   padding-bottom: 0.5rem;
   border-bottom: 4px ridge #c0c0c0;
-  color: #00ff00;
+  color: #ffff00;
   text-decoration: underline;
 }
 
@@ -62,20 +62,20 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 2px inset #c0c0c0;
-  background:url("../drawings/net-art-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/net-art-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/net-art-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/net-art-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/net-art-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/net-art-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 0;
-  background:url("../drawings/net-art-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/net-art-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {
@@ -87,7 +87,7 @@
   border-radius: 0;
   background: none;
   box-shadow: none;
-  color: #00ff00;
+  color: #ffff00;
   text-decoration: underline;
   font-weight: 400;
 }
@@ -127,13 +127,13 @@
 
 .outfit[data-dress] [data-block="menu"] li {
   border: 0;
-  color: #00ff00;
+  color: #ffff00;
   text-decoration: underline;
 }
 
 .outfit[data-dress] [data-block="menu"] [data-current] {
   background: none;
-  color: #ffff00;
+  color: #ffffff;
   font-weight: 700;
 }
 
@@ -156,6 +156,6 @@
 }
 
 .outfit[data-dress] [data-block="list"] li {
-  color: #00ff00;
+  color: #ffff00;
   text-decoration: underline;
 }

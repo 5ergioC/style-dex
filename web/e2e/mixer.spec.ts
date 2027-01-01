@@ -172,6 +172,10 @@ const DRAWINGS = readdirSync("mixer/drawings").map((file) => ({ file, inside: wi
 const named = (looks: string[]) =>
   looks.map((look) => DRAWINGS.reduce((text, { file, inside }) => text.replaceAll(inside, file), look).replace(/[^"]*\/media\/([\w-]+?)\.[\w-]+\.svg/g, "$1.svg"));
 
+/** The copied file links its pictures to the published site, which may not have the newest ones yet: they come from this folder. */
+const withPictures = (page: Page) =>
+  page.route("https://**/*", (route) => route.fulfill({ path: `public${new URL(route.request().url()).pathname}`, headers: { "access-control-allow-origin": "*" } }));
+
 /** The copied file must look like the preview: same size and place for every element, and the same paint. */
 const looks = (root: Locator) =>
   root.evaluate((el) => {
@@ -206,12 +210,11 @@ for (const style of [...OUTFITS, ...SLUGS.filter((slug) => !OUTFITS.includes(slu
       for (const once of [/<h1/g, /<header/g, /<main/g]) expect(html.match(once)).toHaveLength(1);
 
       const alone = await context.newPage();
-      // Only the look is compared: the test does not depend on the published site.
-      await alone.route("https://**", (route) => route.abort());
+      await withPictures(alone);
       const width = await preview.evaluate((el) => el.getBoundingClientRect().width);
       await alone.setViewportSize({ width: Math.round(width), height: 400 });
       await alone.emulateMedia({ reducedMotion: "reduce" });
-      await alone.setContent(html);
+      await alone.setContent(html, { waitUntil: "domcontentloaded" });
       // A window has whole pixels and the preview may not: sizes follow the width of the page.
       await alone.addStyleTag({ content: `body { width: ${width}px; }` });
       // Firefox may measure a moment before it has the installed fonts, so a difference counts only if it stays.
@@ -238,11 +241,12 @@ test.describe("mixer: styles that move", () => {
       return page.locator("[data-page]");
     },
   };
-  test.beforeEach(({ page }) =>
-    page.addInitScript(() => {
+  test.beforeEach(async ({ page }) => {
+    await page.addInitScript(() => {
       Object.defineProperty(navigator, "clipboard", { value: { writeText: async (text: string) => void ((window as unknown as { copied: string }).copied = text) } });
-    }),
-  );
+    });
+    await withPictures(page);
+  });
   /** The page that opens first is another one: wait for the one asked for. */
   const visit = async (page: Page, wireframe: string, style: string) => {
     await page.goto(`/en/mix/?page=${wireframe}&style=${style}`);

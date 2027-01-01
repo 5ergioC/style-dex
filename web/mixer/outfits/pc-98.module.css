@@ -82,23 +82,22 @@
   outline: 3px solid #ffdd88;
 }
 
-/* Original scenes drawn on a grid 80 pixels high (../drawings). The size goes up in whole steps, so each pixel stays square. */
+/* The scene of the style's own page, with its pixels already enlarged. */
 .outfit[data-dress] [data-mix="image"] {
   border: 2px solid #111122;
-  background: url("../drawings/pc-98-0.svg") center / auto 100%;
-  background-size: auto round(up, 100%, 80px);
+  background: url("/sample-img/mix/pc-98-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background-image: url("../drawings/pc-98-1.svg");
+  background-image: url("/sample-img/mix/pc-98-1.webp");
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background-image: url("../drawings/pc-98-2.svg");
+  background-image: url("/sample-img/mix/pc-98-2.webp");
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  background-image: url("../drawings/pc-98-wide.svg");
+  background-image: url("/sample-img/mix/pc-98-wide.webp");
 }
 
 .outfit[data-dress] [data-mix="image"] i {

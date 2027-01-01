@@ -90,7 +90,7 @@ The libraries table above is generated: run `npm run attribution` after changing
 
 ## Images in gallery previews and live samples
 
-Gallery previews are screenshots of small pages written for Stylonym (`web/emblems/src/`), rendered to `web/public/emblems/`. Some live samples reuse the same images, resized in `web/public/sample-img/`. The pages and samples are our own code (MIT); the images are public domain or CC0:
+Gallery previews are screenshots of small pages written for Stylonym (`web/emblems/src/`), rendered to `web/public/emblems/`. Some live samples reuse the same images, resized in `web/public/sample-img/`. The pages and samples are our own code (MIT); the images are public domain or CC0. The mixer's pictures (`web/public/sample-img/mix/`) are made by `web/scripts/mix-pictures.py` from those same files, so a style may also show there images listed here for another style:
 
 | Image | Source | License | Used in |
 |---|---|---|---|

@@ -97,22 +97,22 @@
   rotate: -4deg;
 }
 
-/* Original cut-outs (../drawings), worn like a photocopy. */
+/* The cut-outs of the style's own page, over rays and toner. */
 .outfit[data-dress] [data-mix="image"] {
-  background: url("../drawings/punk-zine-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/punk-zine-0.webp") center / cover;
   clip-path: polygon(0 2%, 30% 0, 66% 2%, 100% 0, 99% 50%, 100% 98%, 62% 100%, 28% 98%, 0.5% 100%, 1% 48%);
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background: url("../drawings/punk-zine-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/punk-zine-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background: url("../drawings/punk-zine-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/punk-zine-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  background: url("../drawings/punk-zine-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/punk-zine-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

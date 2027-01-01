@@ -1,6 +1,6 @@
-/* Lain web: black panels with a window bar, scan lines behind, bone text and one cold blue. The drawings are original. */
+/* Lain web: black panels with a window bar, scan lines behind, bone text and one cold blue. The room of the style's own page shows through behind. */
 .outfit[data-dress] {
-  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.5) 2px 3px), radial-gradient(70% 30rem at 70% 0, #3d121f, transparent), #14060b;
+  background: repeating-linear-gradient(transparent 0 2px, rgb(0 0 0 / 0.5) 2px 3px), url("/sample-img/mix/lain-web-ground.webp") 50% 0 / max(100%, 56rem) auto no-repeat #14060b;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -45,20 +45,20 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #7c7c8c;
-  background:url("../drawings/lain-web-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/lain-web-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/lain-web-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/lain-web-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/lain-web-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/lain-web-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 1px solid #7a2f4a;
-  background:url("../drawings/lain-web-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/lain-web-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

@@ -26,7 +26,7 @@ Each phase ends with something Sergio can open and judge.
 5. **Page and way out** (done 2026-12-29, Sergio's review pending). Final interface, full screen, HTML copy. Two agents tested the brief.
 6. **Review.** Spanish and English texts, a real phone, all tests. Then a pull request to `dev`.
 
-All 80 styles are complete. Six have no first screen of their own and really move, in the preview and in the copied HTML, since 2026-12-31: `custom-cursor`, `magnetic-button`, `smooth-scroll`, `view-transitions`, `scroll-driven-animation`, `webgl-image-distortion`.
+All 80 styles are complete. Since 2026-12-31, 51 of them show the art of their own page (photographs, renders, engravings, each with the treatment of its style) instead of flat drawings, and 12 also carry its ground; `web/scripts/mix-pictures.py` makes those pictures. Six have no first screen of their own and really move, in the preview and in the copied HTML, since 2026-12-31: `custom-cursor`, `magnetic-button`, `smooth-scroll`, `view-transitions`, `scroll-driven-animation`, `webgl-image-distortion`.
 
 ## Ready to publish
 

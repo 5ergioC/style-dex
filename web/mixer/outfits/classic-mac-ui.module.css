@@ -61,20 +61,20 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #000000;
-  background:url("../drawings/classic-mac-ui-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/classic-mac-ui-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/classic-mac-ui-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/classic-mac-ui-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/classic-mac-ui-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/classic-mac-ui-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   box-shadow: 2px 2px 0 #000000;
-  background:url("../drawings/classic-mac-ui-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/classic-mac-ui-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

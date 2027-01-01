@@ -59,22 +59,21 @@
   padding: 1.25rem;
 }
 
-/* Drawn prints (../drawings): one plate per ink, overprinted, with grain. A picture on its own carries its lettering.
-   Sized by their height: a narrow picture shows the middle, and a very wide one repeats the sides. */
+/* Photographs printed in two inks that do not quite line up, with grain and a flat yellow sun. */
 .outfit[data-dress] [data-mix="image"] {
-  background: url("../drawings/risograph-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/risograph-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background-image: url("../drawings/risograph-1.svg");
+  background-image: url("/sample-img/mix/risograph-1.webp");
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background-image: url("../drawings/risograph-2.svg");
+  background-image: url("/sample-img/mix/risograph-2.webp");
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  background-image: url("../drawings/risograph-print.svg");
+  background-image: url("/sample-img/mix/risograph-wide.webp");
 }
 
 .outfit[data-dress] [data-mix="image"] i {

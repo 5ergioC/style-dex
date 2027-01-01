@@ -3,7 +3,7 @@
   --cut: polygon(0 0, calc(100% - 1.25rem) 0, 100% 1.25rem, 100% 100%, 1.25rem 100%, 0 calc(100% - 1.25rem));
   /* The line along each cut corner, which no border can follow. */
   --seams: linear-gradient(45deg, transparent calc(50% - 1.5px), #93a1b8 calc(50% - 1.5px)) 100% 0 / 1.25rem 1.25rem no-repeat, linear-gradient(45deg, #93a1b8 calc(50% + 1.5px), transparent calc(50% + 1.5px)) 0 100% / 1.25rem 1.25rem no-repeat;
-  background: repeating-linear-gradient(90deg, rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), repeating-linear-gradient(rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), radial-gradient(80% 40rem at 50% 0, #2c3d5e, transparent), #1a2436;
+  background: repeating-linear-gradient(90deg, rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), repeating-linear-gradient(rgb(201 211 224 / 0.05) 0 1px, transparent 1px 50px), url("/sample-img/mix/metalheart-ground.webp") 50% 0 / max(100%, 56rem) auto no-repeat #1a2436;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -49,22 +49,22 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #93a1b8;
-  background:url("../drawings/metalheart-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/metalheart-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/metalheart-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/metalheart-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/metalheart-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/metalheart-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 0;
   box-shadow: inset 0 0 0 1px #93a1b8;
   clip-path: var(--cut);
-  background: var(--seams), url("../drawings/metalheart-wide.svg") center / auto 100%;
+  background: var(--seams), url("/sample-img/mix/metalheart-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

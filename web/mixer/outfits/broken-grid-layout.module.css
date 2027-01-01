@@ -56,15 +56,15 @@
 }
 
 .outfit[data-dress] [data-mix="image"] {
-  background:url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/broken-grid-layout-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/broken-grid-layout-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/broken-grid-layout-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/broken-grid-layout-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/broken-grid-layout-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="text"] {
@@ -114,13 +114,13 @@
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   box-shadow: 1rem 1rem 0 #4a2be0;
-  background:url("../drawings/broken-grid-layout-wide.svg") center / auto 100% round;
+  background: url("/sample-img/mix/broken-grid-layout-wide.webp") center / cover;
 }
 
 /* Beside other blocks the row of pictures would be cut: one is enough. */
 .outfit[data-dress] [data-block="image"]:not([data-wide]) [data-mix="image"] {
-  margin-left: -9.5cqi;
-  background: url("../drawings/broken-grid-layout-0.svg") center / cover;
+  margin-left: -5cqi;
+  background: url("/sample-img/mix/broken-grid-layout-0.webp") center / cover;
 }
 
 @container (max-width: 40rem) {
@@ -130,7 +130,7 @@
   .outfit[data-dress] [data-block="image"]:is([data-wide], :not([data-wide])) [data-mix="image"] {
     margin-left: 0;
     box-shadow: 0.5rem 0.5rem 0 #4a2be0;
-    background: url("../drawings/broken-grid-layout-0.svg") center / auto 100%;
+    background: url("/sample-img/mix/broken-grid-layout-0.webp") center / cover;
   }
 }
 

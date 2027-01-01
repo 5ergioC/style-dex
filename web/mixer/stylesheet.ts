@@ -40,7 +40,7 @@ function rulesFor(css: string, name: string): string {
     .join("\n\n");
 }
 
-/** The drawings go inside the CSS, so the copied page needs no other file. */
+/** The drawings go inside the CSS. Pictures are far heavier, so those stay on this site and the copied page links them. */
 const withDrawings = (css: string) =>
   css.replace(/url\("\.\.\/drawings\/([\w-]+\.svg)"\)/g, (_, file) => `url("${dataUri(readFileSync(join(process.cwd(), "mixer", "drawings", file), "utf8"))}")`);
 

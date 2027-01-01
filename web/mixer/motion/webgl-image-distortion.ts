@@ -60,7 +60,7 @@ const motion: Motion = (page) => {
   let [ripple, wanted, pull, last, frame, stopped] = [0, 0, 0, window.scrollY, 0, false];
   let pointer = { x: 0.5, y: 0.5 };
 
-  /** Puts the canvas over a picture, painted as its CSS paints it: as tall as the box, centred, repeated to the sides. */
+  /** Puts the canvas over a picture, painted as its CSS paints it: centred, covering the box. */
   const cover = (picture: HTMLElement) => {
     const drawing = drawings.get(picture);
     if (!drawing) return false;
@@ -73,9 +73,9 @@ const motion: Motion = (page) => {
     [flat.width, flat.height] = [width, height];
     const paint = flat.getContext("2d");
     if (!paint || !width || !height) return false;
-    const wide = (height * drawing.naturalWidth) / drawing.naturalHeight;
-    for (let x = ((width - wide) / 2) % wide; x < width; x += wide) if (x + wide > 0) paint.drawImage(drawing, x, 0, wide, height);
-    for (let x = (width - wide) / 2 - wide; x + wide > 0; x -= wide) paint.drawImage(drawing, x, 0, wide, height);
+    const scale = Math.max(width / drawing.naturalWidth, height / drawing.naturalHeight);
+    const [wide, tall] = [drawing.naturalWidth * scale, drawing.naturalHeight * scale];
+    paint.drawImage(drawing, (width - wide) / 2, (height - tall) / 2, wide, tall);
     [canvas.width, canvas.height] = [width, height];
     gl.viewport(0, 0, width, height);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, flat);
@@ -133,6 +133,8 @@ const motion: Motion = (page) => {
     const address = /url\("(.+?)"\)/.exec(getComputedStyle(picture).backgroundImage)?.[1];
     if (!address) continue;
     const drawing = new Image();
+    // The copied page takes its pictures from this site, and WebGL only accepts those asked for this way.
+    drawing.crossOrigin = "anonymous";
     drawing.onload = () => stopped || drawings.set(picture, drawing);
     drawing.src = address;
   }

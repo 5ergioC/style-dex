@@ -1,6 +1,6 @@
 /* Seapunk: a pool-water ground, white panels with hard magenta or navy edges, dolphins, shells and a pink sun. Magenta is the accent only. */
 .outfit[data-dress] {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360'%3E%3Cfilter id='c' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.013 0.019' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -8 0 0 0 0.85'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E") #7fe9e4;
+  background: url("/sample-img/seapunk-water.webp") 50% 0 / 560px #7fe9e4;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -40,21 +40,21 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #0b4f6c;
-  background:url("../drawings/seapunk-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/seapunk-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/seapunk-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/seapunk-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/seapunk-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/seapunk-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 2px solid #0b4f6c;
   box-shadow: 6px 6px 0 #ff7fd4;
-  background:url("../drawings/seapunk-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/seapunk-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

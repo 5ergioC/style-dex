@@ -1,7 +1,7 @@
 /* Cyberpunk: near-black panels with two corners cut at 45 degrees and a thin cyan line, magenta as the second light. Glow stays off the text. */
 .outfit[data-dress] {
   --k: 1rem;
-  background: linear-gradient(rgb(0 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgb(0 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px, #0d0d0d;
+  background: linear-gradient(rgb(0 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(90deg, rgb(0 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px, url("/sample-img/mix/cyberpunk-ui-ground.webp") 50% 0 / max(100%, 56rem) auto no-repeat #0d0d0d;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -51,21 +51,21 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #ff2bd6;
-  background:url("../drawings/cyberpunk-ui-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/cyberpunk-ui-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/cyberpunk-ui-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/cyberpunk-ui-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/cyberpunk-ui-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/cyberpunk-ui-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   --k: 1.5rem;
   clip-path: polygon(var(--k) 0, 100% 0, 100% calc(100% - var(--k)), calc(100% - var(--k)) 100%, 0 100%, 0 var(--k));
-  background: linear-gradient(135deg, transparent calc(var(--k) * 0.707 - 1px), #ff2bd6 0 calc(var(--k) * 0.707 + 1px), transparent 0), linear-gradient(-45deg, transparent calc(var(--k) * 0.707 - 1px), #ff2bd6 0 calc(var(--k) * 0.707 + 1px), transparent 0), url("../drawings/cyberpunk-ui-wide.svg") center / auto 100%;
+  background: linear-gradient(135deg, transparent calc(var(--k) * 0.707 - 1px), #ff2bd6 0 calc(var(--k) * 0.707 + 1px), transparent 0), linear-gradient(-45deg, transparent calc(var(--k) * 0.707 - 1px), #ff2bd6 0 calc(var(--k) * 0.707 + 1px), transparent 0), url("/sample-img/mix/cyberpunk-ui-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

@@ -46,22 +46,22 @@
 .outfit[data-dress] [data-mix="image"] {
   border: 1px solid #7fb4d0;
   border-radius: 4px;
-  background:url("../drawings/frutiger-aero-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/frutiger-aero-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/frutiger-aero-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/frutiger-aero-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/frutiger-aero-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/frutiger-aero-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   margin: 8px;
   border-radius: 6px;
   box-shadow: var(--glass);
-  background:url("../drawings/frutiger-aero-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/frutiger-aero-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

@@ -31,19 +31,19 @@
 }
 
 .outfit[data-dress] [data-mix="image"] {
-  background:url("../drawings/duotone-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/duotone-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/duotone-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/duotone-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/duotone-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/duotone-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  background:url("../drawings/duotone-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/duotone-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

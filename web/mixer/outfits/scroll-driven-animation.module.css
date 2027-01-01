@@ -60,21 +60,21 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border-radius: 4px;
-  background:url("../drawings/scroll-driven-animation-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/scroll-driven-animation-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/scroll-driven-animation-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/scroll-driven-animation-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/scroll-driven-animation-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/scroll-driven-animation-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 6px;
   /* One timeline: past the drawing, the same track, ground and sky go on instead of a second copy. */
-  background: url("../drawings/scroll-driven-animation-wide.svg") center / auto 100% no-repeat, linear-gradient(transparent 89%, #0a5fee 0 93%, transparent 0) 0 0 / 50% 100% no-repeat, linear-gradient(transparent 89%, #ffffff 0 93%, transparent 0), linear-gradient(transparent 82%, #c9d8f2 0), linear-gradient(#dceaff, #f7faff);
+  background: url("/sample-img/mix/scroll-driven-animation-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

@@ -1,7 +1,7 @@
 /* Liquid Glass: clear capsules with a bright rim over a coloured ground, for menus and buttons only. Content sits on nearly opaque plates. */
 .outfit[data-dress] {
   --rim: inset 1px 1px 1px rgb(255 255 255 / 0.95), inset -1px -1px 1px rgb(255 255 255 / 0.7), inset 0 0 12px rgb(255 255 255 / 0.6), 0 10px 28px rgb(60 50 120 / 0.2);
-  background: radial-gradient(45% 55% at 8% 8%, #ffcdee, transparent 75%), radial-gradient(45% 45% at 95% 12%, #bfeeff, transparent 75%), radial-gradient(60% 50% at 60% 100%, #dccfff, transparent 75%), radial-gradient(50% 40% at 5% 80%, #fff0c2, transparent 75%), #eef0fb;
+  background: url("/sample-img/mix/liquid-glass-ground.webp") 50% 0 / max(100%, 56rem) auto no-repeat #f6f4fc;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -25,20 +25,20 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border-radius: 18px;
-  background:url("../drawings/liquid-glass-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/liquid-glass-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/liquid-glass-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/liquid-glass-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/liquid-glass-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/liquid-glass-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 32px;
-  background:url("../drawings/liquid-glass-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/liquid-glass-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

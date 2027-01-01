@@ -120,19 +120,19 @@
 }
 
 .outfit[data-dress] [data-mix="image"] {
-  background:url("../drawings/custom-cursor-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/custom-cursor-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/custom-cursor-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/custom-cursor-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/custom-cursor-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/custom-cursor-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
-  background:url("../drawings/custom-cursor-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/custom-cursor-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {

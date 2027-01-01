@@ -1,6 +1,6 @@
 /* Scene: hot pink stars on black, leopard and checkers in the pictures, pink title bars over black boxes. The sparkle is still. */
 .outfit[data-dress] {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%23c70f73' stroke-width='3'%3E%3Cpath d='M24 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3Cpath d='M72 56l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z'/%3E%3C/g%3E%3C/svg%3E") #0a0a0a;
+  background: url("/sample-img/scene-myspace-tile.png") 50% 0 / 384px #0a0a0a;
 }
 
 .outfit[data-dress] [data-block="nav"] {
@@ -50,20 +50,20 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border: 2px solid #ffd6ea;
-  background:url("../drawings/scene-myspace-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/scene-myspace-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/scene-myspace-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/scene-myspace-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/scene-myspace-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/scene-myspace-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border: 2px solid #ff1493;
-  background:url("../drawings/scene-myspace-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/scene-myspace-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {
@@ -144,5 +144,16 @@
 @container (max-width: 40rem) {
   .outfit[data-dress] :is(th, td) {
     padding-inline: 0.25rem;
+  }
+}
+
+/* Beside other blocks, or on a phone, the row would be cut: one picture is enough. */
+.outfit[data-dress] [data-block="image"]:not([data-wide]) [data-mix="image"] {
+  background-image: url("/sample-img/mix/scene-myspace-0.webp");
+}
+
+@container (max-width: 40rem) {
+  .outfit[data-dress] [data-block="image"] [data-mix="image"] {
+    background-image: url("/sample-img/mix/scene-myspace-0.webp");
   }
 }

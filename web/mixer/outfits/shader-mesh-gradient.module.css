@@ -22,20 +22,20 @@
 
 .outfit[data-dress] [data-mix="image"] {
   border-radius: 14px;
-  background:url("../drawings/shader-mesh-gradient-0.svg") center / auto 100%;
+  background: url("/sample-img/mix/shader-mesh-gradient-0.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="1"] {
-  background:url("../drawings/shader-mesh-gradient-1.svg") center / auto 100%;
+  background: url("/sample-img/mix/shader-mesh-gradient-1.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"][data-n="2"] {
-  background:url("../drawings/shader-mesh-gradient-2.svg") center / auto 100%;
+  background: url("/sample-img/mix/shader-mesh-gradient-2.webp") center / cover;
 }
 
 .outfit[data-dress] [data-block="image"] [data-mix="image"] {
   border-radius: 26px;
-  background:url("../drawings/shader-mesh-gradient-wide.svg") center / auto 100%;
+  background: url("/sample-img/mix/shader-mesh-gradient-wide.webp") center / cover;
 }
 
 .outfit[data-dress] [data-mix="image"] i {
