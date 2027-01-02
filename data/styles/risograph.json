@@ -59,8 +59,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "The print itself opens the page: one illustration as wide as the screen, with its big lettering drawn inside. The site's own text stays small and plain, above or below, so nothing competes with the inks.",
-      "es": "El impreso mismo abre la página: una ilustración tan ancha como la pantalla, con sus letras grandes dibujadas dentro. El texto propio del sitio se queda pequeño y sencillo, arriba o abajo, para que nada compita con las tintas."
+      "en": "The print itself opens the page: one illustration as wide as the screen, or nearly, sometimes with its big lettering drawn inside. The site's own text stays small and plain, above, below or beside it on a flat colour, so nothing competes with the inks.",
+      "es": "El impreso mismo abre la página: una ilustración tan ancha como la pantalla, o casi, a veces con sus letras grandes dibujadas dentro. El texto propio del sitio se queda pequeño y sencillo, arriba, abajo o al lado sobre un color liso, para que nada compita con las tintas."
     },
     "hierarchy": {
       "en": [
@@ -122,7 +122,8 @@
       ]
     },
     "based_on": [
-      "https://risottostudio.com/"
+      "https://risottostudio.com/",
+      "https://risolvestudio.com/"
     ],
     "checked_at": "2027-01-01"
   },
@@ -270,6 +271,17 @@
       },
       "license": "MIT",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Risolve Studio (risograph print studio)",
+      "url": "https://risolvestudio.com/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01, production. A riso print of fruit and flowers in bright inks over blue takes about two thirds of the width; beside it, a flat pale green block holds a small title, a short text and one button.",
+        "es": "Abierto el 2027-01-01, en producción. Un impreso riso de frutas y flores en tintas vivas sobre azul ocupa unos dos tercios del ancho; al lado, un bloque liso verde pálido lleva un título pequeño, un texto corto y un botón."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [

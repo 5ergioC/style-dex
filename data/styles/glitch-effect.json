@@ -52,24 +52,24 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A dark, almost empty screen shows one title and one scene, broken now and then into shifted slices with red and cyan edges. A short, quiet warning with one button comes before anything flashes.",
-      "es": "Una pantalla oscura y casi vacía muestra un título y una sola escena, que de vez en cuando se rompen en franjas corridas con bordes rojos y cian. Antes de cualquier destello hay una advertencia corta y sobria con un solo botón."
+      "en": "One dark photograph or scene fills the screen, with the title and a short text over it. Now and then all three break into shifted slices with red and cyan edges. If anything flashes, a short, quiet warning with one button comes first.",
+      "es": "Una sola fotografía o escena oscura llena la pantalla, con el título y un texto corto encima. De vez en cuando los tres se rompen en franjas corridas con bordes rojos y cian. Si algo va a dar destellos, antes aparece una advertencia corta y sobria con un solo botón."
     },
     "hierarchy": {
       "en": [
-        "The title with its split edges",
-        "The broken picture",
-        "The text and the button"
+        "The dark picture, as large as the screen",
+        "The title, which also breaks",
+        "The short text"
       ],
       "es": [
-        "El título con los bordes separados",
-        "La imagen rota",
-        "El texto y el botón"
+        "La imagen oscura, tan grande como la pantalla",
+        "El título, que también se rompe",
+        "El texto corto"
       ]
     },
     "structure": {
-      "en": "Plain dark panels with thin lines can hold the content. Keep the effect in the first screen and in short moments, never under text to read.",
-      "es": "Unos paneles oscuros y sencillos con líneas finas pueden llevar el contenido. Conviene dejar el efecto en la primera pantalla y en momentos cortos, nunca debajo de un texto para leer."
+      "en": "Plain dark panels with thin lines can hold the content. Keep the effect in the first screen, on the picture, the title and a few words, and in short moments. Long text stays still.",
+      "es": "Unos paneles oscuros y sencillos con líneas finas pueden llevar el contenido. Conviene dejar el efecto en la primera pantalla, sobre la imagen, el título y unas pocas palabras, y en momentos cortos. El texto largo se queda quieto."
     },
     "wireframe": {
       "rows": 8,
@@ -82,42 +82,36 @@
           "h": 1
         },
         {
-          "role": "title",
+          "role": "image",
           "x": 0,
           "y": 1,
           "w": 12,
-          "h": 2,
+          "h": 7,
           "step": 1
         },
         {
-          "role": "image",
-          "x": 0,
+          "role": "title",
+          "x": 1,
           "y": 3,
           "w": 8,
-          "h": 5,
+          "h": 2,
           "step": 2
         },
         {
           "role": "text",
-          "x": 8,
-          "y": 4,
-          "w": 4,
-          "h": 2,
+          "x": 1,
+          "y": 5,
+          "w": 5,
+          "h": 1,
           "step": 3
-        },
-        {
-          "role": "action",
-          "x": 8,
-          "y": 6,
-          "w": 3,
-          "h": 1
         }
       ]
     },
     "based_on": [
-      "https://threejs.org/examples/webgl_postprocessing_glitch.html"
+      "https://threejs.org/examples/webgl_postprocessing_glitch.html",
+      "https://tympanus.net/Tutorials/CSSGlitchEffect/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Glitch art with 20th-century roots; CSS and WebGL glitch effects on the web",

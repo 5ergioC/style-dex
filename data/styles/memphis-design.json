@@ -76,8 +76,8 @@
       ]
     },
     "structure": {
-      "en": "Large flat tiles, side by side, that change colour and swap sides from one row to the next. Patterns stay in thin bands and in the pictures, so words always sit on a plain field.",
-      "es": "Losas grandes y lisas, una junto a otra, que cambian de color y de lado en cada fila. Los patrones se quedan en franjas finas y en las imágenes, así las palabras van siempre sobre un campo liso."
+      "en": "Large flat tiles, side by side, that change colour and swap sides from one row to the next. Patterns and loose shapes stay in thin bands, in the pictures or at one side, so words always sit on a calm field.",
+      "es": "Losas grandes y lisas, una junto a otra, que cambian de color y de lado en cada fila. Los patrones y las formas sueltas se quedan en franjas finas, en las imágenes o a un lado, así las palabras van siempre sobre un campo tranquilo."
     },
     "wireframe": {
       "rows": 8,
@@ -138,9 +138,10 @@
       ]
     },
     "based_on": [
-      "https://memphis.it/"
+      "https://memphis.it/",
+      "https://chrislemke.github.io/website_designs/examples/Memphis_Design.html"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "1980s",
@@ -288,6 +289,17 @@
       },
       "license": "proprietary",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Memphis Design, style reference page (Chris Lemke)",
+      "url": "https://chrislemke.github.io/website_designs/examples/Memphis_Design.html",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01. Catalog page, not a production site: a large title in three colours and two buttons at the left, and loose circles, triangles, dots and bars at the right over a faint zigzag.",
+        "es": "Abierto el 2027-01-01. Página de catálogo, no un sitio en producción: un título grande en tres colores y dos botones a la izquierda, y círculos, triángulos, puntos y barras sueltas a la derecha sobre un zigzag tenue."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [

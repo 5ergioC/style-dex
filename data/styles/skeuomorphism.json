@@ -54,24 +54,24 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "The screen is the front of a real object, such as a device: knobs, a grille, raised keys and a dial frame a dark panel in the middle that holds the name. The main buttons sit in the same panel.",
-      "es": "La pantalla es el frente de un objeto real, como un aparato: perillas, una rejilla, teclas en relieve y un medidor rodean un panel oscuro en el centro, donde va el nombre. Los botones principales están en el mismo panel."
+      "en": "The screen is a real thing seen from the front or from above. It can be a device, whose knobs, grille and raised keys frame a panel with the name, or a desk, with notes, paper and a cup around the title. The main buttons look like part of it.",
+      "es": "La pantalla es algo real visto de frente o desde arriba. Puede ser un aparato, con perillas, rejilla y teclas en relieve alrededor de un panel con el nombre, o un escritorio, con notas, papeles y una taza alrededor del título. Los botones principales parecen parte de él."
     },
     "hierarchy": {
       "en": [
-        "The device",
-        "The name on its panel",
+        "The object",
+        "The name in the middle",
         "The buttons"
       ],
       "es": [
-        "El aparato",
-        "El nombre en su panel",
+        "El objeto",
+        "El nombre en el centro",
         "Los botones"
       ]
     },
     "structure": {
-      "en": "The object fills the first screen, with every control mounted on one body: sunken displays, raised keys, knobs. Below it the page can go back to an ordinary grid that keeps the same materials and light.",
-      "es": "El objeto llena la primera pantalla, con todos los controles montados en un mismo cuerpo: pantallas hundidas, teclas en relieve, perillas. Debajo, la página puede volver a una cuadrícula normal que conserva los mismos materiales y la misma luz."
+      "en": "The object, or the surface with its objects, fills the first screen under one light. Below it the page can go back to an ordinary grid that keeps the same materials and light.",
+      "es": "El objeto, o la superficie con sus objetos, llena la primera pantalla bajo una misma luz. Debajo, la página puede volver a una cuadrícula normal que conserva los mismos materiales y la misma luz."
     },
     "wireframe": {
       "rows": 9,
@@ -158,7 +158,9 @@
       ]
     },
     "based_on": [
-      "https://arrowdynamics.dev/"
+      "https://arrowdynamics.dev/",
+      "https://www.edgedrop.app",
+      "https://time-timer.webflow.io"
     ],
     "checked_at": "2027-01-01"
   },
@@ -297,6 +299,28 @@
       },
       "license": "proprietary",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Edge Drop (clipboard app for Windows)",
+      "url": "https://www.edgedrop.app",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01, production. The first screen is a desk seen from above: sticky notes, a notebook, a pen, a coffee cup and plant shadows around a centred title with two soft raised buttons. The desk goes on behind the sections below. Found through One Page Love.",
+        "es": "Abierto el 2027-01-01, en producción. La primera pantalla es un escritorio visto desde arriba: notas adhesivas, una libreta, un bolígrafo, una taza de café y sombras de plantas alrededor de un título centrado con dos botones suaves en relieve. El escritorio sigue detrás de las secciones de abajo. Encontrado en One Page Love."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
+    },
+    {
+      "title": "Virtual Time Timer (Webflow)",
+      "url": "https://time-timer.webflow.io",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01. A working 60-minute timer: one dial with a dark rounded case, a red disc, a knob and a shadow on the table fills the first screen, and the instructions come below.",
+        "es": "Abierto el 2027-01-01. Un temporizador de 60 minutos que funciona: un solo reloj con carcasa oscura redondeada, disco rojo, perilla y sombra sobre la mesa llena la primera pantalla, y las instrucciones van debajo."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [

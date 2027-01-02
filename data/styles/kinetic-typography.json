@@ -54,27 +54,27 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One huge word takes the top left corner and carries the strongest colour. Lots of empty space follows, then a short statement and a small picture near the foot.",
-      "es": "Una palabra enorme ocupa la esquina de arriba a la izquierda y lleva el color más fuerte. Sigue mucho espacio vacío, y luego una frase corta y una imagen pequeña cerca del pie."
+      "en": "Huge words fill the screen and act as the picture: one at the top left and the next at the bottom right, in one strong colour, with a small picture between them. Another way is a wall of rows that repeat one word behind the content, in a tone close to the ground.",
+      "es": "Unas palabras enormes llenan la pantalla y hacen de imagen: una arriba a la izquierda y la siguiente abajo a la derecha, en un solo color fuerte, con una imagen pequeña en medio. Otra forma es un muro de filas que repiten una palabra detrás del contenido, en un tono cercano al fondo."
     },
     "hierarchy": {
       "en": [
-        "The huge word",
-        "The short statement",
-        "The small links"
+        "The huge words",
+        "The small picture between them",
+        "The short text and the links"
       ],
       "es": [
-        "La palabra enorme",
-        "La frase corta",
-        "Los enlaces pequeños"
+        "Las palabras enormes",
+        "La imagen pequeña entre ellas",
+        "El texto corto y los enlaces"
       ]
     },
     "structure": {
-      "en": "Few elements on a loose grid: large underlined links at the top, tiny labels at the edges and thumbnails in a narrow column. The space is where the letters move.",
-      "es": "Pocos elementos sobre una cuadrícula suelta: enlaces grandes y subrayados arriba, etiquetas diminutas en los bordes y miniaturas en una columna angosta. El espacio es por donde se mueven las letras."
+      "en": "Few elements and a lot of room, because the letters need it to move. The words also carry the change of screen: on a click the content fades, the rows turn from horizontal to vertical, take full colour and run down, and the next screen rises smoothly from below. Going back plays it in reverse.",
+      "es": "Pocos elementos y mucho espacio, porque las letras lo necesitan para moverse. Las palabras llevan también el cambio de pantalla: al hacer clic el contenido se desvanece, las filas giran de horizontal a vertical, toman todo su color y bajan rápido, y la pantalla siguiente sube con suavidad desde abajo. Al volver, pasa lo mismo al revés."
     },
     "wireframe": {
-      "rows": 8,
+      "rows": 10,
       "blocks": [
         {
           "role": "nav",
@@ -87,37 +87,46 @@
           "role": "title",
           "x": 0,
           "y": 1,
-          "w": 8,
-          "h": 2,
+          "w": 7,
+          "h": 3,
           "step": 1
         },
         {
           "role": "text",
-          "x": 2,
-          "y": 5,
-          "w": 5,
-          "h": 2,
-          "step": 2
+          "x": 8,
+          "y": 1,
+          "w": 4,
+          "h": 1,
+          "step": 3
         },
         {
           "role": "image",
-          "x": 8,
-          "y": 5,
+          "x": 4,
+          "y": 4,
           "w": 4,
-          "h": 2
+          "h": 3,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 5,
+          "y": 7,
+          "w": 7,
+          "h": 3
         },
         {
           "role": "action",
-          "x": 4,
-          "y": 7,
+          "x": 0,
+          "y": 9,
           "w": 3,
-          "h": 1,
-          "step": 3
+          "h": 1
         }
       ]
     },
     "based_on": [
-      "https://by-kin.com/"
+      "https://by-kin.com/",
+      "https://matvoyce.tv/",
+      "https://tympanus.net/Development/KineticTypePageTransition/"
     ],
     "checked_at": "2027-01-01"
   },
@@ -232,11 +241,11 @@
       "url": "https://tympanus.net/Development/KineticTypePageTransition/",
       "type": "site",
       "note": {
-        "en": "Opened 2026-12-16 at 1440 px: huge repeated type lines (\"BONJOUR BONJOUR ...\", about 169 px) fill an orange background behind the content; the type animates during page transitions (the transition itself was not triggered).",
-        "es": "Abierto el 2026-12-16 a 1440 px: enormes líneas de tipografía repetida (\"BONJOUR BONJOUR ...\", de unos 169 px) llenan un fondo naranja detrás del contenido; la tipografía se anima en las transiciones de página (no se activó la transición)."
+        "en": "Opened 2026-12-16 at 1440 px: huge repeated type lines (\"BONJOUR BONJOUR ...\", about 169 px) fill an orange background behind the content; the type animates during page transitions. Tried by Sergio on 2027-01-01: on a click the other elements fade out, the rows turn from horizontal to vertical, take full black and run down fast, and the chosen item comes up from below; going back plays it in reverse.",
+        "es": "Abierto el 2026-12-16 a 1440 px: enormes líneas de tipografía repetida (\"BONJOUR BONJOUR ...\", de unos 169 px) llenan un fondo naranja detrás del contenido; la tipografía se anima en las transiciones de página. Probado por Sergio el 2027-01-01: al hacer clic los demás elementos se desvanecen, las filas giran de horizontal a vertical, toman negro pleno y bajan rápido, y el elemento elegido sube desde abajo; al volver pasa lo mismo al revés."
       },
       "license": "MIT",
-      "checked_at": "2026-12-16"
+      "checked_at": "2027-01-01"
     },
     {
       "title": "Repetitive Typography Animation, Manoela Ilic, Codrops (2021-10-20)",
@@ -259,6 +268,17 @@
       },
       "license": "proprietary",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Mat Voyce (type designer and animator)",
+      "url": "https://matvoyce.tv/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01, production. After a loading count in the same letters, \"MAT\" at the top left and \"VOYCE\" at the bottom right fill the screen in heavy blue italics, with a small tilted picture between them that keeps changing.",
+        "es": "Abierto el 2027-01-01, en producción. Tras una cuenta de carga con las mismas letras, \"MAT\" arriba a la izquierda y \"VOYCE\" abajo a la derecha llenan la pantalla en cursivas azules y gruesas, con una imagen pequeña e inclinada en medio que va cambiando."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [

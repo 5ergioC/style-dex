@@ -50,8 +50,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A strong title over a plain ground, a line of text, and right under them one large picture in two flat colours with a single figure cut against the light tone.",
-      "es": "Un título fuerte sobre fondo liso, una línea de texto y, justo debajo, una imagen grande en dos colores planos con una sola figura recortada contra el tono claro."
+      "en": "One large photograph in two flat tones leads the first screen. It can fill the screen, with the title on top of it, or sit right under a strong title on plain ground. A single figure stands out against the other tone.",
+      "es": "Una fotografía grande en dos tonos planos manda en la primera pantalla. Puede llenarla, con el título encima, o ir justo debajo de un título fuerte sobre fondo liso. Una sola figura se recorta contra el otro tono."
     },
     "hierarchy": {
       "en": [
@@ -66,8 +66,8 @@
       ]
     },
     "structure": {
-      "en": "One narrow column with pictures as wide as the text. Every picture uses the same two inks, and the page around them stays plain.",
-      "es": "Una columna angosta con imágenes tan anchas como el texto. Todas las imágenes usan las mismas dos tintas y la página alrededor queda lisa."
+      "en": "Every picture uses the same two inks, and the page around them stays plain. Text over a picture goes on its calm, even part.",
+      "es": "Todas las imágenes usan las mismas dos tintas y la página alrededor queda lisa. El texto sobre una imagen va en su parte tranquila y pareja."
     },
     "wireframe": {
       "rows": 10,
@@ -106,7 +106,8 @@
       ]
     },
     "based_on": [
-      "https://jmperezperez.com/blog/duotone-using-css-blend-modes"
+      "https://jmperezperez.com/blog/duotone-using-css-blend-modes",
+      "https://duotone.nyc/"
     ],
     "checked_at": "2027-01-01"
   },
@@ -210,6 +211,17 @@
       },
       "license": "proprietary",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Duotone Visuals (event photography studio, New York)",
+      "url": "https://duotone.nyc/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01, production. A portrait in one dark tone and one cream tone, with a visible dot texture, fills the first screen; the name goes over it in large letters, with a short line and two buttons below. The portrait changes between visits.",
+        "es": "Abierto el 2027-01-01, en producción. Un retrato en un tono oscuro y otro crema, con textura de puntos visible, llena la primera pantalla; el nombre va encima en letras grandes, con una línea corta y dos botones abajo. El retrato cambia entre visitas."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [

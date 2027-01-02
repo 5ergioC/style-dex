@@ -53,8 +53,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A centred title over an even, pale ground, with one line of text and one raised button. Below, a few soft controls come out of the same surface.",
-      "es": "Un título centrado sobre un fondo claro y parejo, con una línea de texto y un botón en relieve. Abajo, unos pocos controles suaves salen de la misma superficie."
+      "en": "A centred title over an even, pale ground, with one line of text and one button in high relief, alone or beside a small link. The relief goes down when the pointer is over it. Below, a few soft controls come out of the same surface.",
+      "es": "Un título centrado sobre un fondo claro y parejo, con una línea de texto y un botón en relieve alto, solo o junto a un enlace pequeño. El relieve baja al pasar el cursor por encima. Abajo, unos pocos controles suaves salen de la misma superficie."
     },
     "hierarchy": {
       "en": [
@@ -101,19 +101,27 @@
           "step": 3
         },
         {
-          "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 4,
-          "h": 1
-        },
-        {
           "role": "image",
           "x": 1,
           "y": 5,
           "w": 10,
           "h": 5,
           "step": 2
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 4,
+          "w": 2,
+          "h": 1
+        },
+        {
+          "role": "action",
+          "x": 6,
+          "y": 4,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         }
       ]
     },
@@ -121,7 +129,7 @@
       "https://demo.themesberg.com/neumorphism-ui/",
       "https://neumorphism.io/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Dribbble and Instagram UI trend, late 2019",

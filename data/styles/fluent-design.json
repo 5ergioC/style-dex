@@ -41,14 +41,14 @@
     "en": [
       "Acrylic: translucent blurred material with slight noise",
       "Mica: opaque material tinted by the desktop wallpaper",
-      "Soft layered shadows and 4 to 8px corner radii",
+      "Soft layered shadows and small corner radii: 4px on controls and 8px on floating layers as a base, a scale each product can adjust",
       "Segoe UI Variable type",
       "Calm neutral greys with one accent colour"
     ],
     "es": [
       "Acrylic: material translúcido y desenfocado con un ligero ruido",
       "Mica: material opaco teñido por el fondo de escritorio",
-      "Sombras suaves en capas y radios de esquina de 4 a 8 px",
+      "Sombras suaves en capas y esquinas poco redondeadas: 4 px en los controles y 8 px en las capas flotantes como base, una escala que cada producto puede ajustar",
       "Tipografía Segoe UI Variable",
       "Grises neutros y tranquilos con un solo color de acento"
     ]
@@ -56,24 +56,24 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A very large title at the top left over a pale tinted ground, with one line under it in the same family. Below, two or three low cards with an icon each lead to the main sections.",
-      "es": "Un título muy grande arriba a la izquierda sobre un fondo pálido y teñido, con una línea debajo en la misma familia. Más abajo, dos o tres tarjetas bajas con un icono cada una llevan a las secciones principales."
+      "en": "A very large title at the top left over a pale tinted or a black ground, with a short text under or beside it in the same family. Below, two to four low blocks with an icon each lead to the main sections.",
+      "es": "Un título muy grande arriba a la izquierda sobre un fondo pálido y teñido o negro, con un texto corto debajo o al lado en la misma familia. Más abajo, de dos a cuatro bloques bajos con un icono cada uno llevan a las secciones principales."
     },
     "hierarchy": {
       "en": [
         "The large title",
-        "The layered cards",
-        "The line of text"
+        "The low blocks with their icons",
+        "The short text"
       ],
       "es": [
         "El título grande",
-        "Las tarjetas en capas",
-        "La línea de texto"
+        "Los bloques bajos con su icono",
+        "El texto corto"
       ]
     },
     "structure": {
-      "en": "A white side menu and a tinted content area. Layers go from the ground to the card to the floating menu, all with rounded corners.",
-      "es": "Un menú lateral blanco y un área de contenido teñida. Las capas van del fondo a la tarjeta y al menú flotante, todas con las esquinas redondeadas."
+      "en": "A side menu and a tinted content area. Layers go from the ground to the card to the floating menu, all with rounded corners. The radius is free to change, and larger surfaces can take a larger one, as long as every part follows the same scale.",
+      "es": "Un menú lateral y un área de contenido teñida. Las capas van del fondo a la tarjeta y al menú flotante, todas con las esquinas redondeadas. Se puede jugar con el radio, y las superficies más grandes pueden llevar uno mayor, siempre que todas las partes sigan la misma escala."
     },
     "wireframe": {
       "rows": 8,
@@ -149,7 +149,9 @@
       ]
     },
     "based_on": [
-      "https://fluent2.microsoft.design/"
+      "https://fluent2.microsoft.design/",
+      "https://developer.microsoft.com/en-us/fluentui",
+      "https://fluent2.microsoft.design/shapes"
     ],
     "checked_at": "2027-01-01"
   },
@@ -269,6 +271,17 @@
       },
       "license": "proprietary",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Fluent UI (Microsoft)",
+      "url": "https://developer.microsoft.com/en-us/fluentui",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01. Official page of the component libraries: a very large \"Fluent UI\" at the top left on black, a short text beside it, and four columns below with an icon and links each.",
+        "es": "Abierto el 2027-01-01. Página oficial de las bibliotecas de componentes: un \"Fluent UI\" muy grande arriba a la izquierda sobre negro, un texto corto al lado y cuatro columnas abajo, cada una con un icono y enlaces."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [
@@ -306,6 +319,26 @@
       "note": {
         "en": "CC0 photo from StockSnap, found through Openverse. It appears in the gallery preview.",
         "es": "Foto CC0 de StockSnap, encontrada a través de Openverse. Aparece en la vista previa de la galería."
+      }
+    },
+    {
+      "title": "Shapes, Fluent 2 (Microsoft)",
+      "url": "https://fluent2.microsoft.design/shapes",
+      "type": "docs",
+      "accessed_at": "2027-01-01",
+      "note": {
+        "en": "Corner radius: 4px by default, 2px on shapes under 32px, 8px and 12px on large and extra-large components.",
+        "es": "Radio de esquina: 4 px por defecto, 2 px en formas de menos de 32 px, 8 y 12 px en componentes grandes y muy grandes."
+      }
+    },
+    {
+      "title": "Geometry in Windows 11 (Microsoft Learn)",
+      "url": "https://learn.microsoft.com/en-us/windows/apps/design/signature-experiences/geometry",
+      "type": "docs",
+      "accessed_at": "2027-01-01",
+      "note": {
+        "en": "4px on standard controls and 8px on windows, flyouts and dialogs; both defaults can be overridden across an app.",
+        "es": "4 px en los controles estándar y 8 px en ventanas, menús flotantes y diálogos; ambos valores se pueden cambiar en toda una aplicación."
       }
     }
   ],

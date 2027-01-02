@@ -53,24 +53,24 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "Several cut-out planes of one landscape fill the whole screen, pale at the back and dark at the front. The title floats in the open sky, on one of the slow layers at the back.",
-      "es": "Varios planos recortados de un mismo paisaje llenan toda la pantalla, claros al fondo y oscuros al frente. El título flota en el cielo abierto, en una de las capas lentas del fondo."
+      "en": "Several cut-out planes of one illustrated scene fill the whole screen, each in its own tone so the depth can be read. The title floats in an open part of the scene, such as the sky, and not on the front layer.",
+      "es": "Varios planos recortados de una misma escena ilustrada llenan toda la pantalla, cada uno con su propio tono para que se note la profundidad. El título flota en una parte despejada de la escena, como el cielo, y no en la capa del frente."
     },
     "hierarchy": {
       "en": [
-        "The layered landscape",
+        "The layered scene",
         "The title",
         "The small links"
       ],
       "es": [
-        "El paisaje en capas",
+        "La escena en capas",
         "El título",
         "Los enlaces pequeños"
       ]
     },
     "structure": {
-      "en": "The dark front layer ends in a flat color, and the page goes on there as normal sections. Text blocks sit on that flat ground, never on the moving planes.",
-      "es": "La capa oscura del frente termina en un color liso, y la página sigue ahí con secciones normales. Los textos van sobre ese fondo liso, nunca sobre los planos que se mueven."
+      "en": "The scene can end in a flat colour where the page goes on as normal sections, or stay in place and change as the reader scrolls. Long text sits on flat ground, never on the moving planes.",
+      "es": "La escena puede terminar en un color liso donde la página sigue con secciones normales, o quedarse en su sitio y cambiar mientras se baja. Los textos largos van sobre fondo liso, nunca sobre los planos que se mueven."
     },
     "wireframe": {
       "rows": 9,
@@ -103,7 +103,9 @@
       ]
     },
     "based_on": [
-      "http://www.firewatchgame.com/"
+      "http://www.firewatchgame.com/",
+      "https://www.everylastdrop.co.uk/",
+      "https://matthew.wagerfield.com/parallax/"
     ],
     "checked_at": "2027-01-01"
   },
@@ -225,6 +227,28 @@
       },
       "license": "MIT",
       "checked_at": "2026-12-16"
+    },
+    {
+      "title": "Every Last Drop (interactive site about saving water)",
+      "url": "https://www.everylastdrop.co.uk/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01, built with skrollr. The title sits in a strip of night sky over an illustrated bedroom. When scrolling, the room stays in place while the moon, the stars and the sun move by different amounts and the sky changes colour.",
+        "es": "Abierto el 2027-01-01, hecho con skrollr. El título va en una franja de cielo nocturno sobre un dormitorio ilustrado. Al bajar, el cuarto se queda en su sitio mientras la luna, las estrellas y el sol se mueven distancias distintas y el cielo cambia de color."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
+    },
+    {
+      "title": "parallax.js demo (Matthew Wagerfield)",
+      "url": "https://matthew.wagerfield.com/parallax/",
+      "type": "site",
+      "note": {
+        "en": "Opened 2027-01-01. Library demo, not production: clouds, a lighthouse and rows of waves on separate layers fill the screen, with the title in the middle. The layers answer to the pointer or the tilt of the device, not to scrolling.",
+        "es": "Abierto el 2027-01-01. Demo de una biblioteca, no producción: nubes, un faro y filas de olas en capas separadas llenan la pantalla, con el título en el centro. Las capas responden al cursor o a la inclinación del dispositivo, no al scroll."
+      },
+      "license": "proprietary",
+      "checked_at": "2027-01-01"
     }
   ],
   "related": [
