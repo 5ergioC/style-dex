@@ -114,7 +114,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "glitch-effect": {
-    image: { title: [0, 0, 12, 2], image: [0, 2, 8, 5], text: [8, 3, 4, 2], actions: [8, 5, 4, 1] },
+    image: { image: [0, 0, 12, 5], title: [0, 5, 8, 2], text: [8, 5, 4, 1], actions: [8, 6, 4, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "grain-noise-texture": {
@@ -138,7 +138,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "kinetic-typography": {
-    image: { title: [0, 0, 12, 2], text: [0, 3, 6, 2], actions: [0, 5, 6, 1], image: [7, 3, 5, 3] },
+    image: { title: [0, 0, 12, 2], image: [4, 2, 8, 4], text: [0, 2, 4, 2], actions: [0, 4, 4, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "lain-web": {
