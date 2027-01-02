@@ -76,8 +76,8 @@
       ]
     },
     "structure": {
-      "en": "Pieces of different sizes, each on its own sheet, with uneven gaps between them. The eye moves by size and overlap, while the reading text stays straight.",
-      "es": "Piezas de distinto tamaño, cada una en su propia hoja, con espacios desiguales. El ojo avanza por tamaño y superposición, mientras el texto de lectura se queda derecho."
+      "en": "Pieces of different sizes, tilted and partly overlapping, with uneven gaps between them. The eye moves by size and overlap, while the reading text stays straight.",
+      "es": "Piezas de distinto tamaño, inclinadas y en parte superpuestas, con espacios desiguales entre ellas. El ojo avanza por tamaño y superposición, mientras el texto de lectura se queda derecho."
     },
     "wireframe": {
       "rows": 9,
@@ -88,6 +88,28 @@
           "y": 0,
           "w": 12,
           "h": 1
+        },
+        {
+          "role": "image",
+          "x": 5,
+          "y": 2,
+          "w": 6,
+          "h": 6,
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "role": "image",
+          "x": 4,
+          "y": 6,
+          "w": 3,
+          "h": 3
         },
         {
           "role": "title",
@@ -101,7 +123,7 @@
           "role": "text",
           "x": 0,
           "y": 3,
-          "w": 5,
+          "w": 4,
           "h": 2,
           "step": 3
         },
@@ -111,22 +133,15 @@
           "y": 5,
           "w": 3,
           "h": 1
-        },
-        {
-          "role": "image",
-          "x": 5,
-          "y": 3,
-          "w": 7,
-          "h": 6,
-          "step": 1
         }
       ]
     },
     "based_on": [
       "https://www.seated.nyc/",
-      "https://davesocozy.com/"
+      "https://davesocozy.com/",
+      "https://trends.daisyui.com/trend/collage/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Early 20th century, Europe; web revival in the 2020s",

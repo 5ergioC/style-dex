@@ -70,44 +70,37 @@
       "rows": 10,
       "blocks": [
         {
-          "role": "nav",
+          "role": "image",
           "x": 0,
           "y": 0,
           "w": 12,
-          "h": 1
-        },
-        {
-          "role": "title",
-          "x": 1,
-          "y": 1,
-          "w": 10,
-          "h": 2,
-          "align": "center",
-          "step": 2
-        },
-        {
-          "role": "image",
-          "x": 2,
-          "y": 3,
-          "w": 8,
-          "h": 5,
+          "h": 10,
           "step": 1
         },
         {
-          "role": "text",
-          "x": 1,
-          "y": 8,
-          "w": 7,
-          "h": 1,
-          "align": "center",
-          "step": 3
+          "role": "title",
+          "x": 2,
+          "y": 2,
+          "w": 8,
+          "h": 2,
+          "step": 2,
+          "align": "center"
+        },
+        {
+          "role": "shape",
+          "x": 4,
+          "y": 4,
+          "w": 3,
+          "h": 3,
+          "form": "circle"
         },
         {
           "role": "action",
-          "x": 6,
-          "y": 9,
+          "x": 5,
+          "y": 8,
           "w": 3,
-          "h": 1
+          "h": 1,
+          "step": 3
         }
       ]
     },
@@ -116,7 +109,7 @@
       "https://normalplaceshouses.neocities.org/",
       "https://you-are-dreaming-mate.neocities.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Internet art trend, documented by 2021",

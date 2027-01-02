@@ -83,37 +83,36 @@
           "h": 1
         },
         {
-          "role": "title",
-          "x": 1,
+          "role": "image",
+          "x": 0,
           "y": 1,
-          "w": 10,
+          "w": 12,
+          "h": 8,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 2,
+          "y": 3,
+          "w": 8,
           "h": 2,
           "align": "center",
           "step": 1
         },
         {
-          "role": "text",
-          "x": 2,
-          "y": 3,
-          "w": 8,
+          "role": "action",
+          "x": 5,
+          "y": 6,
+          "w": 2,
           "h": 1,
-          "align": "center",
           "step": 3
         },
         {
-          "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
-          "h": 1
-        },
-        {
-          "role": "image",
+          "role": "panel",
           "x": 0,
-          "y": 5,
+          "y": 9,
           "w": 12,
-          "h": 5,
-          "step": 2
+          "h": 1
         }
       ]
     },
@@ -121,7 +120,7 @@
       "https://rei-music.neocities.org/",
       "https://trends.daisyui.com/trend/cybercore/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Early-2020s revival of late-1990s and early-2000s sources",

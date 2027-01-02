@@ -54,8 +54,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "The screen is the front of a device: knobs, a grille and a dial frame a dark panel in the middle that holds the name. The buttons sit in the same panel, thick and lit from above.",
-      "es": "La pantalla es el frente de un aparato: perillas, una rejilla y un medidor rodean un panel oscuro en el centro, donde va el nombre. Los botones están en el mismo panel, gruesos y con luz desde arriba."
+      "en": "The screen is the front of a real object, such as a device: knobs, a grille, raised keys and a dial frame a dark panel in the middle that holds the name. The main buttons sit in the same panel.",
+      "es": "La pantalla es el frente de un objeto real, como un aparato: perillas, una rejilla, teclas en relieve y un medidor rodean un panel oscuro en el centro, donde va el nombre. Los botones principales están en el mismo panel."
     },
     "hierarchy": {
       "en": [
@@ -70,58 +70,97 @@
       ]
     },
     "structure": {
-      "en": "Everything is a part mounted on one body: plates with screws, sunken displays, raised controls. Groups follow the object they imitate and not a web grid.",
-      "es": "Todo es una pieza montada en un mismo cuerpo: placas con tornillos, pantallas hundidas, controles en relieve. Los grupos siguen el objeto que imitan y no una cuadrícula web."
+      "en": "The object fills the first screen, with every control mounted on one body: sunken displays, raised keys, knobs. Below it the page can go back to an ordinary grid that keeps the same materials and light.",
+      "es": "El objeto llena la primera pantalla, con todos los controles montados en un mismo cuerpo: pantallas hundidas, teclas en relieve, perillas. Debajo, la página puede volver a una cuadrícula normal que conserva los mismos materiales y la misma luz."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 9,
       "blocks": [
         {
-          "role": "nav",
+          "role": "panel",
           "x": 0,
           "y": 0,
           "w": 12,
-          "h": 1
-        },
-        {
-          "role": "image",
-          "x": 1,
-          "y": 1,
-          "w": 10,
-          "h": 5,
+          "h": 9,
           "step": 1
         },
         {
-          "role": "title",
+          "role": "shape",
           "x": 1,
-          "y": 6,
-          "w": 10,
+          "y": 1,
+          "w": 2,
           "h": 2,
-          "align": "center",
-          "step": 2
+          "form": "circle"
+        },
+        {
+          "role": "shape",
+          "x": 1,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "form": "circle"
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 1,
+          "w": 2,
+          "h": 2
+        },
+        {
+          "role": "shape",
+          "x": 9,
+          "y": 5,
+          "w": 2,
+          "h": 2,
+          "form": "circle"
+        },
+        {
+          "role": "panel",
+          "x": 4,
+          "y": 1,
+          "w": 4,
+          "h": 7
+        },
+        {
+          "role": "title",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 2,
+          "step": 2,
+          "align": "center"
         },
         {
           "role": "text",
-          "x": 2,
-          "y": 8,
-          "w": 8,
+          "x": 4,
+          "y": 4,
+          "w": 4,
           "h": 1,
-          "align": "center",
+          "align": "center"
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1,
           "step": 3
         },
         {
           "role": "action",
-          "x": 4,
-          "y": 9,
-          "w": 3,
-          "h": 1
+          "x": 5,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         }
       ]
     },
     "based_on": [
       "https://arrowdynamics.dev/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Early graphical interfaces; peaked in early-2010s mobile UI, before iOS 7 (2013)",

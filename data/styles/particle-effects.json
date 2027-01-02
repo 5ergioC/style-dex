@@ -73,47 +73,54 @@
       "es": "El campo es de la primera pantalla o de una sola caja con marco. Lo demás es una página normal de tarjetas sólidas, para que el texto nunca compita con puntos que se mueven."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 9,
       "blocks": [
         {
-          "role": "nav",
+          "role": "image",
           "x": 0,
           "y": 0,
           "w": 12,
-          "h": 1
+          "h": 9,
+          "step": 2
         },
         {
-          "role": "title",
-          "x": 1,
+          "role": "shape",
+          "x": 4,
           "y": 1,
-          "w": 10,
-          "h": 2,
-          "align": "center",
+          "w": 4,
+          "h": 7,
           "step": 1
         },
         {
-          "role": "text",
-          "x": 2,
-          "y": 3,
-          "w": 8,
+          "role": "title",
+          "x": 4,
+          "y": 2,
+          "w": 4,
           "h": 1,
-          "align": "center",
+          "align": "center"
+        },
+        {
+          "role": "text",
+          "x": 4,
+          "y": 3,
+          "w": 4,
+          "h": 1,
+          "align": "center"
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 5,
+          "w": 2,
+          "h": 1,
           "step": 3
         },
         {
           "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
+          "x": 5,
+          "y": 6,
+          "w": 2,
           "h": 1
-        },
-        {
-          "role": "image",
-          "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 6,
-          "step": 2
         }
       ]
     },
@@ -121,7 +128,7 @@
       "https://vincentgarreau.com/particles.js/",
       "https://particles.js.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2010s canvas backgrounds",

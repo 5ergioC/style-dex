@@ -56,8 +56,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A desktop with one window in the middle that holds the picture, a menu bar along the top edge and a row of icons below. The title is large, in the system's own letters, on plain white.",
-      "es": "Un escritorio con una ventana en el centro que contiene la imagen, una barra de menús en el borde superior y una fila de iconos abajo. El título es grande, con la letra del propio sistema, sobre blanco liso."
+      "en": "A white desktop with a menu bar along the top edge. The title is large, in the system's own letters, above one window that holds the picture, and a row of icons closes the screen at the bottom.",
+      "es": "Un escritorio blanco con una barra de menús en el borde superior. El título es grande, con la letra del propio sistema, encima de una ventana que contiene la imagen, y una fila de iconos cierra la pantalla por abajo."
     },
     "hierarchy": {
       "en": [
@@ -76,7 +76,7 @@
       "es": "Una ventana angosta con el índice a la izquierda y una ancha con el documento a la derecha. Las ventanas llevan una línea negra fina y una sombra dura y pequeña."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 11,
       "blocks": [
         {
           "role": "nav",
@@ -115,6 +115,38 @@
           "w": 10,
           "h": 5,
           "step": 2
+        },
+        {
+          "role": "shape",
+          "x": 2,
+          "y": 10,
+          "w": 1,
+          "h": 1,
+          "form": "block"
+        },
+        {
+          "role": "shape",
+          "x": 4,
+          "y": 10,
+          "w": 1,
+          "h": 1,
+          "form": "block"
+        },
+        {
+          "role": "shape",
+          "x": 6,
+          "y": 10,
+          "w": 1,
+          "h": 1,
+          "form": "block"
+        },
+        {
+          "role": "shape",
+          "x": 8,
+          "y": 10,
+          "w": 1,
+          "h": 1,
+          "form": "block"
         }
       ]
     },
@@ -122,7 +154,7 @@
       "https://sakofchit.github.io/system.css/",
       "https://poolsuite.net/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "1980s to 1990s classic Macintosh; web recreations in the 2020s",

@@ -78,8 +78,8 @@
       ]
     },
     "structure": {
-      "en": "Everything mirrors around one vertical axis: logo, headline, button and frames. Blocks step inwards or outwards in tiers, and an even number of panels keeps the balance.",
-      "es": "Todo se refleja alrededor de un eje vertical: logo, titular, botón y marcos. Los bloques entran o salen por escalones, y un número par de paneles mantiene el equilibrio."
+      "en": "Everything mirrors around one vertical axis: logo, headline, button and frames. Blocks step inwards or outwards in tiers, and whatever stands at one side is repeated at the other.",
+      "es": "Todo se refleja alrededor de un eje vertical: logo, titular, botón y marcos. Los bloques entran o salen por escalones, y lo que hay a un lado se repite en el otro."
     },
     "wireframe": {
       "rows": 8,
@@ -138,7 +138,7 @@
       "https://www.esbnyc.com/",
       "https://trends.daisyui.com/trend/art-deco/"
     ],
-    "checked_at": "2026-12-29"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "1920s-1930s, France then international",

@@ -69,8 +69,8 @@
       ]
     },
     "structure": {
-      "en": "One crowded layer at the top, then black panels with hairline borders. Pattern tiles repeat behind or beside the content and never under the text.",
-      "es": "Una capa recargada arriba y luego paneles negros con bordes finos. Los mosaicos se repiten detrás o al lado del contenido y nunca debajo del texto."
+      "en": "One crowded layer at the top, then very little: a plain black area with small centred text. Where a pattern tiles the page, text set straight on it becomes hard to read, so give the text a plain ground.",
+      "es": "Una capa recargada arriba y después muy poco: una zona negra y lisa con texto pequeño y centrado. Cuando un patrón cubre la página, el texto puesto encima se lee mal, así que conviene darle un fondo liso."
     },
     "wireframe": {
       "rows": 9,
@@ -87,13 +87,13 @@
           "x": 0,
           "y": 1,
           "w": 12,
-          "h": 5,
+          "h": 8,
           "step": 1
         },
         {
           "role": "title",
           "x": 0,
-          "y": 6,
+          "y": 3,
           "w": 12,
           "h": 2,
           "step": 2
@@ -101,17 +101,10 @@
         {
           "role": "text",
           "x": 0,
-          "y": 8,
-          "w": 6,
+          "y": 7,
+          "w": 5,
           "h": 1,
           "step": 3
-        },
-        {
-          "role": "action",
-          "x": 7,
-          "y": 8,
-          "w": 3,
-          "h": 1
         }
       ]
     },
@@ -119,7 +112,7 @@
       "https://www.fold.london/",
       "https://blnklctrncs.neocities.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Mid-2010s to present",

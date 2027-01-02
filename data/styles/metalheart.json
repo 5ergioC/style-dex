@@ -52,67 +52,72 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A single column of one dark hue stands in the middle of an almost empty screen. A machined emblem opens it, the name follows in small wide capitals, and one bevelled button leads in.",
-      "es": "Una sola columna de un tono oscuro está en medio de una pantalla casi vacía. La abre un emblema de aspecto mecánico, sigue el nombre en mayúsculas pequeñas y anchas, y un botón biselado da la entrada."
+      "en": "A dense, centred panel in one dark hue, with dark bands at the sides. A wide framed screen with a metal or three-dimensional structure leads, the name stands near it in small wide capitals, and framed cells fill the rest.",
+      "es": "Un panel denso y centrado, de un tono oscuro, con franjas oscuras a los lados. Domina una pantalla ancha con marco y una estructura de metal o tridimensional, el nombre va cerca en mayúsculas pequeñas y anchas, y unas celdas con marco llenan el resto."
     },
     "hierarchy": {
       "en": [
-        "The metal emblem",
+        "The wide framed screen",
         "The name in wide capitals",
-        "The button to enter"
+        "The small framed cells"
       ],
       "es": [
-        "El emblema de metal",
+        "La pantalla ancha con marco",
         "El nombre en mayúsculas anchas",
-        "El botón para entrar"
+        "Las celdas pequeñas con marco"
       ]
     },
     "structure": {
-      "en": "A fixed, centred panel with visible seams and side bands left dark. Content is split into small framed cells around one larger cell.",
-      "es": "Un panel fijo y centrado, con uniones visibles y franjas oscuras a los lados. El contenido se reparte en celdas pequeñas con marco alrededor de una más grande."
+      "en": "Visible seams and hairlines separate the parts. Content is split into small framed cells around one larger cell.",
+      "es": "Uniones visibles y líneas finísimas separan las partes. El contenido se reparte en celdas pequeñas con marco alrededor de una más grande."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 9,
       "blocks": [
         {
           "role": "nav",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 1
-        },
-        {
-          "role": "image",
           "x": 1,
-          "y": 1,
+          "y": 0,
           "w": 10,
-          "h": 5,
-          "step": 1
+          "h": 1
         },
         {
           "role": "title",
           "x": 1,
-          "y": 6,
-          "w": 10,
-          "h": 2,
-          "align": "center",
+          "y": 1,
+          "w": 6,
+          "h": 1,
           "step": 2
         },
         {
-          "role": "text",
-          "x": 2,
-          "y": 8,
-          "w": 8,
-          "h": 1,
-          "align": "center",
+          "role": "image",
+          "x": 1,
+          "y": 2,
+          "w": 10,
+          "h": 4,
+          "step": 1
+        },
+        {
+          "role": "panel",
+          "x": 1,
+          "y": 6,
+          "w": 3,
+          "h": 3,
           "step": 3
         },
         {
-          "role": "action",
+          "role": "panel",
           "x": 4,
-          "y": 9,
+          "y": 6,
+          "w": 4,
+          "h": 3
+        },
+        {
+          "role": "panel",
+          "x": 8,
+          "y": 6,
           "w": 3,
-          "h": 1
+          "h": 3
         }
       ]
     },
@@ -121,7 +126,7 @@
       "https://v3.2advanced.com/v3expansionsreboot/",
       "https://www.depthcore.com/archive/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Around 1998-2004",

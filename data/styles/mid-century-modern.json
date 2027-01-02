@@ -54,8 +54,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A calm title at the top left over a wide field of sand, with one orange button at the right. Under it, a flat picture of a single object, such as a chair, on a plain pale green or cream.",
-      "es": "Un título tranquilo arriba a la izquierda sobre un campo amplio color arena, con un botón naranja a la derecha. Debajo, una imagen plana de un solo objeto, como una silla, sobre verde pálido o crema liso."
+      "en": "A calm title at the top left over a wide field of sand, with one orange button at the right. Under it, a picture of a single object, such as a chair, on a plain pale green or cream.",
+      "es": "Un título tranquilo arriba a la izquierda sobre un campo amplio color arena, con un botón naranja a la derecha. Debajo, una imagen de un solo objeto, como una silla, sobre verde pálido o crema liso."
     },
     "hierarchy": {
       "en": [
@@ -70,11 +70,11 @@
       ]
     },
     "structure": {
-      "en": "A clean grid of low, wide boxes with thin lines and small rounded corners. The shapes that decorate stay in the pictures and the margins.",
-      "es": "Una cuadrícula limpia de cajas bajas y anchas, con líneas finas y esquinas apenas redondeadas. Las formas decorativas se quedan en las imágenes y los márgenes."
+      "en": "A clean grid of low, wide boxes with thin lines, and buttons with rounded corners. Single objects and flat fields of colour get plenty of room.",
+      "es": "Una cuadrícula limpia de cajas bajas y anchas, con líneas finas, y botones de esquinas redondeadas. Los objetos solos y los campos de color liso tienen mucho espacio."
     },
     "wireframe": {
-      "rows": 6,
+      "rows": 8,
       "blocks": [
         {
           "role": "nav",
@@ -84,42 +84,43 @@
           "h": 1
         },
         {
-          "role": "image",
+          "role": "title",
           "x": 0,
           "y": 1,
-          "w": 5,
-          "h": 5,
-          "step": 2
-        },
-        {
-          "role": "title",
-          "x": 6,
-          "y": 1,
-          "w": 6,
+          "w": 8,
           "h": 2,
           "step": 1
         },
         {
+          "role": "action",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "h": 1
+        },
+        {
           "role": "text",
-          "x": 6,
+          "x": 0,
           "y": 3,
-          "w": 6,
+          "w": 7,
           "h": 1,
           "step": 3
         },
         {
-          "role": "action",
-          "x": 6,
+          "role": "image",
+          "x": 0,
           "y": 4,
-          "w": 3,
-          "h": 1
+          "w": 6,
+          "h": 4,
+          "step": 2
         }
       ]
     },
     "based_on": [
-      "https://trends.daisyui.com/mid-century-modern/admin/demo/"
+      "https://trends.daisyui.com/mid-century-modern/admin/demo/",
+      "https://trends.daisyui.com/trend/mid-century-modern/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "About 1933 to 1965, United States and Europe; term popularised in 1984",

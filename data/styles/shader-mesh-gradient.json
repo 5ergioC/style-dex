@@ -77,11 +77,11 @@
       ]
     },
     "structure": {
-      "en": "The gradient is the background and the content is minimal: one centred group and a small floating bar of controls. Lower sections turn to plain, light surfaces.",
-      "es": "El degradado es el fondo y el contenido es mínimo: un grupo centrado y una barra pequeña de controles que flota. Las secciones de abajo pasan a superficies claras y sencillas."
+      "en": "The gradient is the background and the content is minimal: one centred group and a small floating bar of controls. Lower sections turn to one plain colour, dark or light, and show the gradient only in frames.",
+      "es": "El degradado es el fondo y el contenido es mínimo: un grupo centrado y una barra pequeña de controles que flota. Las secciones de abajo pasan a un solo color liso, oscuro o claro, y muestran el degradado solo en recuadros."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 10,
       "blocks": [
         {
           "role": "nav",
@@ -91,37 +91,37 @@
           "h": 1
         },
         {
-          "role": "title",
-          "x": 1,
+          "role": "image",
+          "x": 0,
           "y": 1,
-          "w": 10,
-          "h": 2,
-          "align": "center",
-          "step": 2
+          "w": 12,
+          "h": 9,
+          "step": 1
         },
         {
-          "role": "text",
+          "role": "title",
           "x": 2,
           "y": 3,
           "w": 8,
+          "h": 2,
+          "step": 2,
+          "align": "center"
+        },
+        {
+          "role": "text",
+          "x": 3,
+          "y": 5,
+          "w": 6,
           "h": 1,
-          "align": "center",
-          "step": 3
+          "align": "center"
         },
         {
           "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
-          "h": 1
-        },
-        {
-          "role": "image",
-          "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 6,
-          "step": 1
+          "x": 5,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "step": 3
         }
       ]
     },
@@ -129,7 +129,7 @@
       "https://shadergradient.co/",
       "https://shaders.paper.design/mesh-gradient"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2020s WebGL hero backgrounds; name taken from vector-tool gradient meshes",

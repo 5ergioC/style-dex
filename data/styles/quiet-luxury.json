@@ -54,8 +54,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One large, calm photograph fills almost the whole screen. The name is small, centred and widely spaced at the top, and the links around it are smaller still.",
-      "es": "Una sola fotografía grande y serena llena casi toda la pantalla. El nombre va arriba, pequeño, centrado y muy espaciado, y los enlaces a su alrededor son todavía más pequeños."
+      "en": "One large, calm photograph fills almost the whole screen. The name is small, centred and widely spaced at the top, and the links around it are smaller still. At most one short line in a fine serif sits centred over the picture.",
+      "es": "Una sola fotografía grande y serena llena casi toda la pantalla. El nombre va arriba, pequeño, centrado y muy espaciado, y los enlaces a su alrededor son todavía más pequeños. A lo sumo, una línea corta en una serifa fina va centrada sobre la imagen."
     },
     "hierarchy": {
       "en": [
@@ -81,37 +81,31 @@
           "x": 0,
           "y": 0,
           "w": 12,
-          "h": 1
+          "h": 1,
+          "step": 3
         },
         {
           "role": "image",
           "x": 0,
           "y": 1,
           "w": 12,
-          "h": 6,
+          "h": 8,
           "step": 1
         },
         {
           "role": "title",
-          "x": 0,
-          "y": 7,
-          "w": 7,
-          "h": 2,
+          "x": 2,
+          "y": 6,
+          "w": 8,
+          "h": 1,
+          "align": "center",
           "step": 2
         },
         {
-          "role": "text",
-          "x": 7,
-          "y": 7,
-          "w": 5,
-          "h": 1,
-          "step": 3
-        },
-        {
           "role": "action",
-          "x": 7,
-          "y": 8,
-          "w": 3,
+          "x": 5,
+          "y": 7,
+          "w": 2,
           "h": 1
         }
       ]
@@ -120,7 +114,7 @@
       "https://www.therow.com/",
       "https://www.brunellocucinelli.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Long-standing discreet-luxury dressing; trend label surged in 2023",

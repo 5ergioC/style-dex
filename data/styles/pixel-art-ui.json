@@ -58,12 +58,12 @@
     "hierarchy": {
       "en": [
         "The framed title",
-        "The scene in sprites",
+        "The few sprites beside the words",
         "The label and the buttons"
       ],
       "es": [
         "El título enmarcado",
-        "La escena de sprites",
+        "Los pocos sprites junto a las palabras",
         "La etiqueta y los botones"
       ]
     },
@@ -72,7 +72,7 @@
       "es": "Una columna de cajas enmarcadas, con el encabezado metido en el marco, todo sobre la misma cuadrícula de cuadros. Los botones van en filas y cada uno lleva un color liso."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 9,
       "blocks": [
         {
           "role": "nav",
@@ -82,35 +82,50 @@
           "h": 1
         },
         {
-          "role": "title",
+          "role": "panel",
           "x": 0,
           "y": 1,
           "w": 12,
-          "h": 2,
-          "step": 1
+          "h": 5
         },
         {
           "role": "text",
-          "x": 0,
-          "y": 3,
-          "w": 8,
+          "x": 1,
+          "y": 1,
+          "w": 7,
           "h": 1,
           "step": 3
         },
         {
+          "role": "title",
+          "x": 1,
+          "y": 2,
+          "w": 8,
+          "h": 3,
+          "step": 1
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 2,
+          "w": 2,
+          "h": 2,
+          "step": 2
+        },
+        {
           "role": "action",
           "x": 0,
-          "y": 4,
+          "y": 7,
           "w": 3,
           "h": 1
         },
         {
-          "role": "image",
-          "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 5,
-          "step": 2
+          "role": "action",
+          "x": 3,
+          "y": 7,
+          "w": 3,
+          "h": 1,
+          "quiet": true
         }
       ]
     },
@@ -118,7 +133,7 @@
       "https://nostalgic-css.github.io/NES.css/",
       "https://noeinoi.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Late-1970s and 1980s video games and early computers; web UI kits from the 2010s",

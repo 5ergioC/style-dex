@@ -54,8 +54,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A large, light title and a short text at the left, with one filled button and one of text only. At the right, real components on white cards, each at its own height over the page.",
-      "es": "Un título grande y liviano con un texto corto a la izquierda, un botón relleno y otro solo de texto. A la derecha, componentes reales sobre tarjetas blancas, cada una a su altura sobre la página."
+      "en": "A large title and a short text at the left, with one filled button and a quieter second one. At the right, real components on white cards, some flat and some raised over the page.",
+      "es": "Un título grande con un texto corto a la izquierda, un botón relleno y un segundo botón más discreto. A la derecha, componentes reales sobre tarjetas blancas, unas planas y otras elevadas sobre la página."
     },
     "hierarchy": {
       "en": [
@@ -70,8 +70,8 @@
       ]
     },
     "structure": {
-      "en": "An app bar across the top and cards on a grid of 8 pixels. Shadow, not lines, says what is above and what can be moved.",
-      "es": "Una barra de aplicación arriba y tarjetas sobre una cuadrícula de 8 píxeles. La sombra, y no las líneas, dice qué está encima y qué se puede mover."
+      "en": "An app bar across the top and cards on a grid of 8 pixels. A thin line can close a card, and shadow says what is above the rest.",
+      "es": "Una barra de aplicación arriba y tarjetas sobre una cuadrícula de 8 píxeles. Una línea fina puede cerrar una tarjeta, y la sombra dice qué está encima de lo demás."
     },
     "wireframe": {
       "rows": 7,
@@ -120,7 +120,7 @@
       "https://mui.com/material-ui/",
       "https://m2.material.io/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Google design language announced at Google I/O 2014 (Android L)",

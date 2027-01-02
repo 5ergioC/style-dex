@@ -59,8 +59,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A plain heading and one line of text at the top left say what can be done. Under them a wide, rounded window shows a lit three-dimensional room that invites a drag.",
-      "es": "Un título sencillo y una línea de texto arriba a la izquierda dicen qué se puede hacer. Debajo, una ventana ancha y redondeada muestra una sala tridimensional iluminada que invita a arrastrarla."
+      "en": "One lit three-dimensional scene leads. It fills the screen, with a few words beside the main object that say how to begin, or it sits in a wide, rounded window under a plain heading and one line of text.",
+      "es": "Domina una sola escena tridimensional iluminada. Llena la pantalla, con unas pocas palabras junto al objeto principal que dicen cómo empezar, o va en una ventana ancha y redondeada debajo de un título sencillo y una línea de texto."
     },
     "hierarchy": {
       "en": [
@@ -75,11 +75,11 @@
       ]
     },
     "structure": {
-      "en": "A narrow list at the side and a grid of large thumbnails, one per scene, with small captions. Only one scene is live at a time and the rest are still pictures.",
-      "es": "Una lista angosta al lado y una cuadrícula de miniaturas grandes, una por escena, con leyendas pequeñas. Solo una escena está viva a la vez y las demás son imágenes fijas."
+      "en": "A site with many scenes uses a narrow list at the side and a grid of large thumbnails, one per scene, with small captions. The thumbnails are still pictures, and each scene runs on its own page.",
+      "es": "Un sitio con muchas escenas usa una lista angosta al lado y una cuadrícula de miniaturas grandes, una por escena, con leyendas pequeñas. Las miniaturas son imágenes fijas y cada escena funciona en su propia página."
     },
     "wireframe": {
-      "rows": 12,
+      "rows": 11,
       "blocks": [
         {
           "role": "nav",
@@ -105,16 +105,9 @@
           "step": 3
         },
         {
-          "role": "action",
-          "x": 0,
-          "y": 4,
-          "w": 3,
-          "h": 1
-        },
-        {
           "role": "image",
           "x": 0,
-          "y": 5,
+          "y": 4,
           "w": 12,
           "h": 7,
           "step": 1
@@ -123,9 +116,10 @@
     },
     "based_on": [
       "https://r3f.docs.pmnd.rs/getting-started/examples",
-      "https://threeui.com/"
+      "https://threeui.com/",
+      "https://bruno-simon.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2010s onward; React renderer from 2019",

@@ -79,44 +79,85 @@
       "rows": 10,
       "blocks": [
         {
-          "role": "nav",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 1
-        },
-        {
           "role": "image",
-          "x": 1,
+          "x": 4,
           "y": 1,
-          "w": 10,
-          "h": 5,
+          "w": 4,
+          "h": 4,
           "step": 1
         },
         {
-          "role": "title",
+          "role": "shape",
+          "x": 2,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "form": "circle"
+        },
+        {
+          "role": "shape",
+          "x": 9,
+          "y": 0,
+          "w": 1,
+          "h": 1,
+          "form": "circle"
+        },
+        {
+          "role": "shape",
           "x": 1,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "form": "circle"
+        },
+        {
+          "role": "shape",
+          "x": 10,
+          "y": 2,
+          "w": 1,
+          "h": 1,
+          "form": "circle"
+        },
+        {
+          "role": "shape",
+          "x": 2,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "form": "circle"
+        },
+        {
+          "role": "shape",
+          "x": 9,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "form": "circle"
+        },
+        {
+          "role": "title",
+          "x": 2,
           "y": 6,
-          "w": 10,
+          "w": 8,
           "h": 2,
           "align": "center",
           "step": 2
+        },
+        {
+          "role": "rule",
+          "x": 1,
+          "y": 8,
+          "w": 10,
+          "h": 1
         },
         {
           "role": "text",
           "x": 2,
           "y": 8,
           "w": 8,
-          "h": 1,
+          "h": 2,
           "align": "center",
           "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 9,
-          "w": 3,
-          "h": 1
         }
       ]
     },
@@ -125,7 +166,7 @@
       "https://geocities.restorativland.org/",
       "https://www.cameronsworld.net/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Mid-1990s to 2000s personal homepages; related revivals include webcore and the indie web",

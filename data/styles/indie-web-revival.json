@@ -53,67 +53,81 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A greeting set in big, playful letters opens the page, and a collage of things the author likes surrounds it. Under it there is a short personal note and one plain way in.",
-      "es": "Un saludo en letras grandes y juguetonas abre la página, rodeado por un collage de cosas que le gustan a su autor. Debajo hay una nota personal corta y una sola entrada clara."
+      "en": "The name of the site, in big, playful letters, opens the page, and a collage of things the author likes surrounds it. Under it there is a short greeting and one plain way in.",
+      "es": "El nombre del sitio, en letras grandes y juguetonas, abre la página, rodeado por un collage de cosas que le gustan a su autor. Debajo hay un saludo corto y una sola entrada clara."
     },
     "hierarchy": {
       "en": [
-        "The greeting",
+        "The name of the site",
         "The collage",
-        "The personal note"
+        "The short greeting"
       ],
       "es": [
-        "El saludo",
+        "El nombre del sitio",
         "El collage",
-        "La nota personal"
+        "El saludo corto"
       ]
     },
     "structure": {
-      "en": "A side column holds the menu and a stack of small badges, and a black panel holds the writing. The ground between them is a pattern made for this site.",
-      "es": "Una columna lateral lleva el menú y una pila de insignias pequeñas, y un panel negro lleva el texto. El fondo entre ambos es un patrón hecho para este sitio."
+      "en": "A side column often holds the menu and a stack of small badges, and a plain panel holds the writing. The ground behind them is a pattern made for each site.",
+      "es": "Una columna lateral suele llevar el menú y una pila de insignias pequeñas, y un panel liso lleva el texto. El fondo de detrás es un patrón hecho para cada sitio."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 8,
       "blocks": [
-        {
-          "role": "nav",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 1
-        },
-        {
-          "role": "title",
-          "x": 1,
-          "y": 1,
-          "w": 10,
-          "h": 2,
-          "align": "center",
-          "step": 1
-        },
         {
           "role": "image",
           "x": 0,
-          "y": 3,
-          "w": 12,
-          "h": 5,
+          "y": 0,
+          "w": 3,
+          "h": 8,
           "step": 2
         },
         {
+          "role": "image",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 1
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 0,
+          "w": 3,
+          "h": 8
+        },
+        {
+          "role": "title",
+          "x": 3,
+          "y": 1,
+          "w": 6,
+          "h": 2,
+          "step": 1,
+          "align": "center"
+        },
+        {
           "role": "text",
-          "x": 2,
-          "y": 8,
-          "w": 8,
+          "x": 3,
+          "y": 4,
+          "w": 6,
           "h": 1,
-          "align": "center",
-          "step": 3
+          "step": 3,
+          "align": "center"
         },
         {
           "role": "action",
           "x": 4,
-          "y": 9,
-          "w": 3,
+          "y": 5,
+          "w": 4,
           "h": 1
+        },
+        {
+          "role": "image",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "h": 2
         }
       ]
     },
@@ -122,7 +136,7 @@
       "https://dreamcult.xyz/",
       "https://yesterweb.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2010s to present",

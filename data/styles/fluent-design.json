@@ -72,11 +72,11 @@
       ]
     },
     "structure": {
-      "en": "A white side menu and a tinted content area. Layers go from the ground to the card to the floating menu, with radii of 4 to 8 pixels.",
-      "es": "Un menú lateral blanco y un área de contenido teñida. Las capas van del fondo a la tarjeta y al menú flotante, con radios de 4 a 8 píxeles."
+      "en": "A white side menu and a tinted content area. Layers go from the ground to the card to the floating menu, all with rounded corners.",
+      "es": "Un menú lateral blanco y un área de contenido teñida. Las capas van del fondo a la tarjeta y al menú flotante, todas con las esquinas redondeadas."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 8,
       "blocks": [
         {
           "role": "nav",
@@ -102,26 +102,56 @@
           "step": 3
         },
         {
-          "role": "action",
-          "x": 0,
-          "y": 4,
-          "w": 3,
-          "h": 1
-        },
-        {
-          "role": "image",
+          "role": "panel",
           "x": 0,
           "y": 5,
-          "w": 12,
-          "h": 5,
+          "w": 6,
+          "h": 2,
           "step": 2
+        },
+        {
+          "role": "shape",
+          "x": 1,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "form": "block"
+        },
+        {
+          "role": "text",
+          "x": 2,
+          "y": 5,
+          "w": 3,
+          "h": 2
+        },
+        {
+          "role": "panel",
+          "x": 6,
+          "y": 5,
+          "w": 6,
+          "h": 2
+        },
+        {
+          "role": "shape",
+          "x": 7,
+          "y": 5,
+          "w": 1,
+          "h": 1,
+          "form": "block"
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 5,
+          "w": 3,
+          "h": 2
         }
       ]
     },
     "based_on": [
       "https://fluent2.microsoft.design/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Microsoft, 2017 (Windows 10), succeeding Metro",

@@ -50,8 +50,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "Bright pool water covers the whole page. A slanted slogan in capitals sits in a small patterned banner at the top left, and white boxes float over the water.",
-      "es": "Agua brillante de piscina cubre toda la página. Un lema inclinado en mayúsculas va en una pancarta pequeña y estampada arriba a la izquierda, y cajas blancas flotan sobre el agua."
+      "en": "Bright pool water covers the whole page. A slogan in italic capitals sits in a small patterned banner at the top left, and white boxes float over the water.",
+      "es": "Agua brillante de piscina cubre toda la página. Un lema en mayúsculas cursivas va en una pancarta pequeña y estampada arriba a la izquierda, y cajas blancas flotan sobre el agua."
     },
     "hierarchy": {
       "en": [
@@ -116,7 +116,7 @@
       "https://s34punk.tumblr.com/",
       "https://medicinebottle.neocities.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2011",

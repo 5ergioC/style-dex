@@ -57,8 +57,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A framed print on one side, with its thin double border and a narrow upright label, and the title with a short text on the other, on plain paper. The print can also fill the screen; then the lettering stays small, at its edges.",
-      "es": "Una estampa enmarcada a un lado, con su borde doble y fino y una etiqueta vertical estrecha, y al otro el título con un texto corto, sobre papel liso. La estampa también puede llenar la pantalla; entonces las letras se quedan pequeñas, en los bordes."
+      "en": "A framed print on one side, with its thin double border and a narrow upright label, and the title with a short text on the other, on plain paper. The print can also fill the screen; then the title lies over an open area of it, and the small text and the upright label go to the edges.",
+      "es": "Una estampa enmarcada a un lado, con su borde doble y fino y una etiqueta vertical estrecha, y al otro el título con un texto corto, sobre papel liso. La estampa también puede llenar la pantalla; entonces el título va sobre una zona despejada y el texto pequeño y la etiqueta vertical quedan en los bordes."
     },
     "hierarchy": {
       "en": [
@@ -73,8 +73,8 @@
       ]
     },
     "structure": {
-      "en": "Unequal sides and a lot of bare paper. Pictures keep their frame, the red seal appears once or twice, and long text runs in one calm column.",
-      "es": "Lados desiguales y mucho papel vacío. Las imágenes conservan su marco, el sello rojo aparece una o dos veces y el texto largo va en una sola columna tranquila."
+      "en": "Two sides and a lot of bare paper. Pictures keep their frame, small red seals work as signatures, and long text runs in one calm column.",
+      "es": "Dos lados y mucho papel vacío. Las imágenes conservan su marco, los sellos rojos pequeños funcionan como firma y el texto largo va en una sola columna tranquila."
     },
     "wireframe": {
       "rows": 8,
@@ -123,7 +123,7 @@
       "https://nazarakanov.vercel.app/",
       "https://eddiezhu.dev/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Tokugawa (Edo) period Japan, 1603–1867",

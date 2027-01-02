@@ -57,20 +57,20 @@
       "en": [
         "The picture in two colours",
         "The title",
-        "The line of text and the button"
+        "The line of text"
       ],
       "es": [
         "La imagen en dos colores",
         "El título",
-        "La línea de texto y el botón"
+        "La línea de texto"
       ]
     },
     "structure": {
-      "en": "One narrow column with pictures as wide as the text. The two inks of the pictures come back in buttons and blocks, and no third colour enters.",
-      "es": "Una columna angosta con imágenes tan anchas como el texto. Las dos tintas de las imágenes vuelven en botones y bloques, y no entra un tercer color."
+      "en": "One narrow column with pictures as wide as the text. Every picture uses the same two inks, and the page around them stays plain.",
+      "es": "Una columna angosta con imágenes tan anchas como el texto. Todas las imágenes usan las mismas dos tintas y la página alrededor queda lisa."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 10,
       "blocks": [
         {
           "role": "nav",
@@ -81,11 +81,10 @@
         },
         {
           "role": "title",
-          "x": 1,
+          "x": 2,
           "y": 1,
-          "w": 10,
+          "w": 8,
           "h": 2,
-          "align": "center",
           "step": 2
         },
         {
@@ -94,20 +93,12 @@
           "y": 3,
           "w": 8,
           "h": 1,
-          "align": "center",
           "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
-          "h": 1
         },
         {
           "role": "image",
           "x": 2,
-          "y": 5,
+          "y": 4,
           "w": 8,
           "h": 6,
           "step": 1
@@ -117,7 +108,7 @@
     "based_on": [
       "https://jmperezperez.com/blog/duotone-using-css-blend-modes"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Print reproduction technique; CSS and SVG web recipes from 2017",

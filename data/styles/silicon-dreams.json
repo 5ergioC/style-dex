@@ -57,62 +57,96 @@
     },
     "hierarchy": {
       "en": [
-        "The welcome plate",
         "The sphere over the floor",
+        "The welcome plate",
         "The row of plates"
       ],
       "es": [
-        "La placa de bienvenida",
         "La esfera sobre el piso",
+        "La placa de bienvenida",
         "La fila de placas"
       ]
     },
     "structure": {
-      "en": "The scene is the page, and flat dark plates hold all the text in front of it. Side plates mirror each other left and right of a central one.",
-      "es": "La escena es la página, y unas placas oscuras y lisas llevan todo el texto por delante. Las placas laterales se reflejan a izquierda y derecha de una central."
+      "en": "The scene is the page, and dark plates with bevelled edges hold the text in front of it. Side plates can stand at the left and right of a wider central one.",
+      "es": "La escena es la página, y unas placas oscuras de borde biselado llevan el texto por delante. Puede haber placas laterales a izquierda y derecha de una central más ancha."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 10,
       "blocks": [
-        {
-          "role": "nav",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 1
-        },
-        {
-          "role": "title",
-          "x": 1,
-          "y": 1,
-          "w": 10,
-          "h": 2,
-          "align": "center",
-          "step": 1
-        },
         {
           "role": "image",
           "x": 0,
-          "y": 3,
+          "y": 0,
           "w": 12,
-          "h": 6,
-          "step": 2
+          "h": 10
         },
         {
-          "role": "text",
-          "x": 2,
-          "y": 9,
-          "w": 8,
+          "role": "shape",
+          "x": 4,
+          "y": 2,
+          "w": 4,
+          "h": 5,
+          "step": 1,
+          "form": "circle"
+        },
+        {
+          "role": "title",
+          "x": 4,
+          "y": 0,
+          "w": 4,
+          "h": 2,
+          "step": 2,
+          "align": "center"
+        },
+        {
+          "role": "action",
+          "x": 0,
+          "y": 8,
+          "w": 2,
           "h": 1,
-          "align": "center",
-          "step": 3
+          "step": 3,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 2,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         },
         {
           "role": "action",
           "x": 4,
-          "y": 10,
-          "w": 3,
-          "h": 1
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 6,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 8,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 10,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         }
       ]
     },
@@ -121,7 +155,7 @@
       "https://spacelix-opera.neocities.org/",
       "https://lucidquestions.neocities.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Late 1980s to late 1990s",

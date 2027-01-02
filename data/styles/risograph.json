@@ -75,8 +75,8 @@
       ]
     },
     "structure": {
-      "en": "A simple poster structure: one large picture, then even rows of smaller blocks. The colour stays in the pictures, and the paper shows between them.",
-      "es": "Una estructura simple de cartel: una imagen grande y, después, filas parejas de bloques menores. El color se queda en las imágenes y entre ellas se ve el papel."
+      "en": "A simple poster structure: one large picture, then rows of halves and smaller blocks that touch each other. Flat ink colours fill whole blocks, and each block holds either a print or a short text.",
+      "es": "Una estructura simple de cartel: una imagen grande y, después, filas de mitades y de bloques menores que se tocan. Los colores planos de tinta llenan bloques enteros, y cada bloque lleva un impreso o un texto corto."
     },
     "wireframe": {
       "rows": 8,
@@ -124,7 +124,7 @@
     "based_on": [
       "https://risottostudio.com/"
     ],
-    "checked_at": "2026-12-29"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Stencil-duplicator printing; web grain shaders documented from 2022",

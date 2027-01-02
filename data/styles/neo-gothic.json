@@ -66,8 +66,8 @@
       ]
     },
     "structure": {
-      "en": "An engraved banner at the top, a narrow stack of links in small capitals at the side and one wide column of dated entries. Frames and rules replace shadows.",
-      "es": "Una franja ilustrada arriba, una pila angosta de enlaces en versalitas al lado y una columna ancha de entradas con fecha. Los marcos y las líneas reemplazan a las sombras."
+      "en": "Inner pages can be much simpler: an illustrated banner at the top, a narrow stack of links in small capitals at the side and one wide column of entries with blackletter headings and dates.",
+      "es": "Las páginas interiores pueden ser mucho más simples: una franja ilustrada arriba, una pila angosta de enlaces en versalitas al lado y una columna ancha de entradas con títulos y fechas en letra gótica."
     },
     "wireframe": {
       "rows": 11,
@@ -81,36 +81,28 @@
         },
         {
           "role": "title",
-          "x": 1,
+          "x": 3,
           "y": 1,
-          "w": 10,
+          "w": 7,
           "h": 2,
-          "align": "center",
-          "step": 1
-        },
-        {
-          "role": "image",
-          "x": 0,
-          "y": 3,
-          "w": 12,
-          "h": 6,
-          "step": 2
+          "step": 1,
+          "align": "center"
         },
         {
           "role": "text",
-          "x": 2,
-          "y": 9,
-          "w": 8,
+          "x": 0,
+          "y": 1,
+          "w": 2,
           "h": 1,
-          "align": "center",
           "step": 3
         },
         {
-          "role": "action",
-          "x": 4,
-          "y": 10,
-          "w": 3,
-          "h": 1
+          "role": "image",
+          "x": 3,
+          "y": 3,
+          "w": 6,
+          "h": 8,
+          "step": 2
         }
       ]
     },
@@ -119,7 +111,7 @@
       "https://corvusobscurus.com/",
       "https://www.chromehearts.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2020s revival",

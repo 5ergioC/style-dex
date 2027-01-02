@@ -72,7 +72,7 @@
       "es": "La misma tarjeta se repite en una cuadrícula pareja: imagen, título, texto corto. Las columnas laterales llevan los filtros o el índice, y todo pasa a una sola columna en el celular."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 10,
       "blocks": [
         {
           "role": "nav",
@@ -105,12 +105,68 @@
           "h": 1
         },
         {
+          "role": "panel",
+          "x": 0,
+          "y": 6,
+          "w": 4,
+          "h": 4
+        },
+        {
           "role": "image",
           "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 6,
+          "y": 6,
+          "w": 4,
+          "h": 2,
           "step": 2
+        },
+        {
+          "role": "text",
+          "x": 0,
+          "y": 8,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "panel",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "h": 4
+        },
+        {
+          "role": "image",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "text",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "panel",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 4
+        },
+        {
+          "role": "image",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 2
+        },
+        {
+          "role": "text",
+          "x": 8,
+          "y": 8,
+          "w": 4,
+          "h": 2
         }
       ]
     },
@@ -119,7 +175,7 @@
       "https://developer.mozilla.org/en-US/docs/Web/CSS/How_to/Layout_cookbook/Card",
       "https://dev.to/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2010s tablet and mobile era; adopted by Material Design and others",

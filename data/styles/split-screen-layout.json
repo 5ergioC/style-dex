@@ -76,15 +76,15 @@
           "role": "nav",
           "x": 0,
           "y": 0,
-          "w": 12,
+          "w": 6,
           "h": 1
         },
         {
           "role": "image",
           "x": 6,
-          "y": 1,
+          "y": 0,
           "w": 6,
-          "h": 8,
+          "h": 9,
           "step": 1
         },
         {
@@ -100,15 +100,15 @@
           "x": 0,
           "y": 5,
           "w": 5,
-          "h": 2,
-          "step": 3
+          "h": 2
         },
         {
           "role": "action",
           "x": 0,
           "y": 7,
           "w": 3,
-          "h": 1
+          "h": 1,
+          "step": 3
         }
       ]
     },
@@ -116,7 +116,7 @@
       "https://stoutcollective.com/",
       "https://jeanda.agency/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Web landing-page pattern; described by 2017",

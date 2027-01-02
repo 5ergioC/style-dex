@@ -53,8 +53,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A centred title in a light face over an even, pale ground, with one line of text and a small raised button. Below, a few soft controls come out of the same surface.",
-      "es": "Un título centrado, de trazo liviano, sobre un fondo claro y parejo, con una línea de texto y un botón pequeño en relieve. Abajo, unos pocos controles suaves salen de la misma superficie."
+      "en": "A centred title over an even, pale ground, with one line of text and one raised button. Below, a few soft controls come out of the same surface.",
+      "es": "Un título centrado sobre un fondo claro y parejo, con una línea de texto y un botón en relieve. Abajo, unos pocos controles suaves salen de la misma superficie."
     },
     "hierarchy": {
       "en": [
@@ -104,7 +104,7 @@
           "role": "action",
           "x": 4,
           "y": 4,
-          "w": 3,
+          "w": 4,
           "h": 1
         },
         {

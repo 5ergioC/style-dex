@@ -69,49 +69,43 @@
       ]
     },
     "structure": {
-      "en": "A narrow index of plain words on one side and the drawing on the other. Every measure is a whole number of characters, and links wear square brackets.",
-      "es": "Un índice angosto de palabras sueltas a un lado y el dibujo al otro. Toda medida es un número entero de caracteres, y los enlaces van entre corchetes."
+      "en": "A narrow index of plain words on one side and the drawing on the other. Every measure is a whole number of characters, and links may wear square brackets.",
+      "es": "Un índice angosto de palabras sueltas a un lado y el dibujo al otro. Toda medida es un número entero de caracteres, y los enlaces pueden ir entre corchetes."
     },
     "wireframe": {
-      "rows": 9,
+      "rows": 8,
       "blocks": [
-        {
-          "role": "nav",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 1
-        },
-        {
-          "role": "image",
-          "x": 0,
-          "y": 1,
-          "w": 12,
-          "h": 6,
-          "step": 1
-        },
         {
           "role": "title",
           "x": 0,
-          "y": 7,
-          "w": 7,
-          "h": 2,
+          "y": 0,
+          "w": 3,
+          "h": 1,
           "step": 2
         },
         {
           "role": "text",
-          "x": 7,
-          "y": 7,
-          "w": 5,
-          "h": 1,
+          "x": 0,
+          "y": 1,
+          "w": 3,
+          "h": 6,
           "step": 3
         },
         {
           "role": "action",
-          "x": 7,
-          "y": 8,
-          "w": 3,
-          "h": 1
+          "x": 0,
+          "y": 7,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "image",
+          "x": 3,
+          "y": 0,
+          "w": 9,
+          "h": 8,
+          "step": 1
         }
       ]
     },
@@ -120,7 +114,7 @@
       "https://threejs.org/examples/webgl_effects_ascii.html",
       "https://ascii.rest/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Text-mode computer art; live web renderers in the 2010s and 2020s",

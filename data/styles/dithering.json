@@ -71,8 +71,8 @@
       ]
     },
     "structure": {
-      "en": "A strict grid of pictures with flat grounds and thin rules, close to a printed bulletin. Each picture keeps the same two colours and the same cell size.",
-      "es": "Una cuadrícula estricta de imágenes con fondos lisos y líneas finas, cercana a un boletín impreso. Cada imagen conserva los mismos dos colores y el mismo tamaño de celda."
+      "en": "A strict grid of pictures with flat grounds and thin rules, close to a printed bulletin. Each picture uses one ink on the page colour; the ink can change from picture to picture, but the dot pattern stays the same.",
+      "es": "Una cuadrícula estricta de imágenes con fondos lisos y líneas finas, cercana a un boletín impreso. Cada imagen usa una sola tinta sobre el color de la página; la tinta puede cambiar de una imagen a otra, pero la trama de puntos es la misma."
     },
     "wireframe": {
       "rows": 8,
@@ -88,32 +88,25 @@
           "role": "title",
           "x": 0,
           "y": 1,
-          "w": 12,
-          "h": 2,
+          "w": 5,
+          "h": 1,
           "step": 2
         },
         {
-          "role": "image",
-          "x": 0,
-          "y": 3,
-          "w": 7,
-          "h": 5,
-          "step": 1
-        },
-        {
           "role": "text",
-          "x": 8,
-          "y": 3,
-          "w": 4,
+          "x": 0,
+          "y": 2,
+          "w": 3,
           "h": 2,
           "step": 3
         },
         {
-          "role": "action",
-          "x": 8,
-          "y": 5,
-          "w": 3,
-          "h": 1
+          "role": "image",
+          "x": 3,
+          "y": 2,
+          "w": 9,
+          "h": 6,
+          "step": 1
         }
       ]
     },
@@ -121,7 +114,7 @@
       "https://solar.lowtechmagazine.com/",
       "https://shaders.paper.design/dithering"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Technique from early computer graphics and printing; revived in 2020s web shaders",

@@ -54,62 +54,76 @@
     },
     "hierarchy": {
       "en": [
-        "The open surface with its objects",
+        "The open, empty surface",
         "The short welcome",
         "The floating tools"
       ],
       "es": [
-        "La superficie abierta con sus objetos",
+        "La superficie abierta y vacía",
         "La bienvenida corta",
         "Las herramientas flotantes"
       ]
     },
     "structure": {
-      "en": "Objects sit wherever they were placed, joined by arrows, and the toolbars never move with them. The zoom value and a way back to the start stay in a corner.",
-      "es": "Los objetos quedan donde los pusieron, unidos con flechas, y las barras nunca se mueven con ellos. El valor del zoom y una forma de volver al inicio se quedan en una esquina."
+      "en": "Objects sit wherever they were placed, joined by arrows, and the toolbars never move with them. The zoom value stays in a corner.",
+      "es": "Los objetos quedan donde los pusieron, unidos con flechas, y las barras nunca se mueven con ellos. El valor del zoom se queda en una esquina."
     },
     "wireframe": {
       "rows": 12,
       "blocks": [
         {
-          "role": "nav",
+          "role": "image",
           "x": 0,
           "y": 0,
           "w": 12,
+          "h": 12,
+          "step": 1
+        },
+        {
+          "role": "panel",
+          "x": 3,
+          "y": 0,
+          "w": 6,
+          "h": 1,
+          "step": 3
+        },
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        {
+          "role": "panel",
+          "x": 10,
+          "y": 0,
+          "w": 2,
           "h": 1
         },
         {
           "role": "title",
-          "x": 2,
-          "y": 2,
-          "w": 8,
+          "x": 3,
+          "y": 4,
+          "w": 6,
           "h": 2,
           "align": "center",
           "step": 2
         },
         {
           "role": "text",
-          "x": 2,
-          "y": 4,
-          "w": 8,
-          "h": 1,
-          "align": "center",
-          "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 5,
-          "w": 3,
-          "h": 1
-        },
-        {
-          "role": "image",
-          "x": 1,
+          "x": 3,
           "y": 6,
-          "w": 10,
-          "h": 6,
-          "step": 1
+          "w": 6,
+          "h": 1,
+          "align": "center"
+        },
+        {
+          "role": "panel",
+          "x": 0,
+          "y": 11,
+          "w": 2,
+          "h": 1
         }
       ]
     },
@@ -117,7 +131,7 @@
       "https://excalidraw.com/",
       "https://www.tldraw.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Product UI pattern; a history timeline starts in 1963; common in whiteboard and design tools since the 2010s",

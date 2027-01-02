@@ -52,8 +52,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A dark, almost empty screen shows one scene, broken now and then into shifted slices with red and cyan edges. A short, quiet warning with one button comes before anything flashes.",
-      "es": "Una pantalla oscura y casi vacía muestra una sola escena, que de vez en cuando se rompe en franjas corridas con bordes rojos y cian. Antes de cualquier destello hay una advertencia corta y sobria con un solo botón."
+      "en": "A dark, almost empty screen shows one title and one scene, broken now and then into shifted slices with red and cyan edges. A short, quiet warning with one button comes before anything flashes.",
+      "es": "Una pantalla oscura y casi vacía muestra un título y una sola escena, que de vez en cuando se rompen en franjas corridas con bordes rojos y cian. Antes de cualquier destello hay una advertencia corta y sobria con un solo botón."
     },
     "hierarchy": {
       "en": [
@@ -68,8 +68,8 @@
       ]
     },
     "structure": {
-      "en": "Plain black panels with thin lines hold the content. The effect stays in the first screen and in short moments, never under text to read.",
-      "es": "Paneles negros y sencillos, con líneas finas, llevan el contenido. El efecto queda en la primera pantalla y en momentos cortos, nunca debajo de un texto para leer."
+      "en": "Plain dark panels with thin lines can hold the content. Keep the effect in the first screen and in short moments, never under text to read.",
+      "es": "Unos paneles oscuros y sencillos con líneas finas pueden llevar el contenido. Conviene dejar el efecto en la primera pantalla y en momentos cortos, nunca debajo de un texto para leer."
     },
     "wireframe": {
       "rows": 8,

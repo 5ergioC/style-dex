@@ -69,8 +69,8 @@
       ]
     },
     "structure": {
-      "en": "Fixed column widths, free heights. Pictures come first with almost no text, and more of them load below while the columns stay the same.",
-      "es": "Anchos de columna fijos y alturas libres. Las imágenes van primero y casi sin texto, y abajo aparecen más mientras las columnas siguen iguales."
+      "en": "Fixed column widths, free heights. Pictures come first with almost no text, and the wall goes on below while the columns stay the same.",
+      "es": "Anchos de columna fijos y alturas libres. Las imágenes van primero y casi sin texto, y la pared sigue hacia abajo mientras las columnas siguen iguales."
     },
     "wireframe": {
       "rows": 12,
@@ -86,7 +86,7 @@
           "role": "title",
           "x": 0,
           "y": 1,
-          "w": 7,
+          "w": 6,
           "h": 2,
           "step": 2
         },
@@ -94,24 +94,80 @@
           "role": "text",
           "x": 0,
           "y": 3,
-          "w": 7,
+          "w": 6,
+          "h": 1
+        },
+        {
+          "role": "action",
+          "x": 9,
+          "y": 1,
+          "w": 3,
           "h": 1,
           "step": 3
         },
         {
-          "role": "action",
-          "x": 0,
-          "y": 4,
+          "role": "image",
+          "x": 6,
+          "y": 1,
           "w": 3,
-          "h": 1
+          "h": 5
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 2,
+          "w": 3,
+          "h": 3
         },
         {
           "role": "image",
           "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 7,
+          "y": 4,
+          "w": 3,
+          "h": 5,
           "step": 1
+        },
+        {
+          "role": "image",
+          "x": 3,
+          "y": 4,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "role": "image",
+          "x": 3,
+          "y": 7,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "role": "image",
+          "x": 0,
+          "y": 9,
+          "w": 3,
+          "h": 3
+        },
+        {
+          "role": "image",
+          "x": 6,
+          "y": 6,
+          "w": 3,
+          "h": 6
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 5,
+          "w": 3,
+          "h": 4
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 9,
+          "w": 3,
+          "h": 3
         }
       ]
     },
@@ -119,7 +175,7 @@
       "https://masonry.desandro.com/",
       "https://webkit.org/demos/grid3/photos/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "JavaScript library pattern from the late 2000s; native CSS proposed in the 2020s",

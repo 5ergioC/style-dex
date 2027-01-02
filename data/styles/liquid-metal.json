@@ -55,8 +55,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One chrome object floats in the middle of a plain grey field, with a thin fringe of colour at its edges. The title above it is small and still, so the reflections are the only thing that moves.",
-      "es": "Un solo objeto de cromo flota en el centro de un campo gris y liso, con una franja fina de color en los bordes. El título de arriba es pequeño y quieto, así que los reflejos son lo único que se mueve."
+      "en": "One chrome object floats in the middle of a plain grey field, with a thin fringe of colour at its edges. The title above it is small and still, so the reflections are the only thing that moves. Below it there is one button with a metal rim.",
+      "es": "Un solo objeto de cromo flota en el centro de un campo gris y liso, con una franja fina de color en los bordes. El título de arriba es pequeño y quieto, así que los reflejos son lo único que se mueve. Debajo hay un solo botón con borde de metal."
     },
     "hierarchy": {
       "en": [
@@ -71,11 +71,11 @@
       ]
     },
     "structure": {
-      "en": "A wide, empty field for the object and plain text around it. The next blocks are flat greys, so the metal stays a single moment.",
-      "es": "Un campo ancho y vacío para el objeto y texto sencillo alrededor. Los bloques que siguen son grises planos, para que el metal sea un momento único."
+      "en": "A wide, empty field for the object and plain text around it. The next blocks are flat and quiet, so the metal stays a single moment.",
+      "es": "Un campo ancho y vacío para el objeto y texto sencillo alrededor. Los bloques que siguen son planos y discretos, para que el metal sea un momento único."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 9,
       "blocks": [
         {
           "role": "nav",
@@ -86,36 +86,28 @@
         },
         {
           "role": "title",
-          "x": 1,
+          "x": 3,
           "y": 1,
-          "w": 10,
-          "h": 2,
-          "align": "center",
-          "step": 2
-        },
-        {
-          "role": "text",
-          "x": 2,
-          "y": 3,
-          "w": 8,
+          "w": 6,
           "h": 1,
-          "align": "center",
-          "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
-          "h": 1
+          "step": 2,
+          "align": "center"
         },
         {
           "role": "image",
           "x": 1,
-          "y": 5,
+          "y": 2,
           "w": 10,
-          "h": 5,
+          "h": 6,
           "step": 1
+        },
+        {
+          "role": "action",
+          "x": 4,
+          "y": 8,
+          "w": 4,
+          "h": 1,
+          "step": 3
         }
       ]
     },
@@ -124,7 +116,7 @@
       "https://reactbits.dev/backgrounds/liquid-chrome",
       "https://threeui.com/buttons/liquid-metal-button/pill"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Mid-2020s WebGL shader effects",

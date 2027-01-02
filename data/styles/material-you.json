@@ -56,8 +56,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A tinted page holds one large rounded surface, a tone lighter. A big friendly title sits in it, followed by a line of text and a pill, and an illustration of soft shapes fills the next surface.",
-      "es": "Una página teñida contiene una sola superficie grande y redondeada, un tono más clara. Dentro va un título grande y amable, una línea de texto y una píldora, y una ilustración de formas suaves llena la superficie siguiente."
+      "en": "A tinted page holds two large rounded surfaces, a tone apart from it. A big friendly title sits in the first, followed by a line of text and a pill, and an illustration of soft shapes fills the second.",
+      "es": "Una página teñida contiene dos superficies grandes y redondeadas, en un tono algo distinto. En la primera va un título grande y amable, una línea de texto y una píldora, y una ilustración de formas suaves llena la segunda."
     },
     "hierarchy": {
       "en": [
@@ -76,7 +76,7 @@
       "es": "Superficies redondeadas que se anidan por tono, de la página al contenedor y al control, con una barra lateral de iconos en ventanas anchas. Casi sin sombras ni líneas."
     },
     "wireframe": {
-      "rows": 10,
+      "rows": 11,
       "blocks": [
         {
           "role": "nav",
@@ -86,13 +86,20 @@
           "h": 1
         },
         {
+          "role": "panel",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 5
+        },
+        {
           "role": "title",
           "x": 1,
           "y": 1,
           "w": 10,
           "h": 2,
-          "align": "center",
-          "step": 1
+          "step": 1,
+          "align": "center"
         },
         {
           "role": "text",
@@ -100,20 +107,20 @@
           "y": 3,
           "w": 8,
           "h": 1,
-          "align": "center",
-          "step": 3
+          "step": 3,
+          "align": "center"
         },
         {
           "role": "action",
-          "x": 4,
+          "x": 5,
           "y": 4,
-          "w": 3,
+          "w": 2,
           "h": 1
         },
         {
           "role": "image",
           "x": 0,
-          "y": 5,
+          "y": 6,
           "w": 12,
           "h": 5,
           "step": 2
@@ -124,7 +131,7 @@
       "https://material-web.dev/",
       "https://m3.material.io/components/cards/overview"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Google design language introduced with Android 12 (2021); Material 3 Expressive update in 2025",

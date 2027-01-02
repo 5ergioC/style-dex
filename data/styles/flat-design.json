@@ -54,8 +54,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One saturated colour fills the screen, with a simple menu in white and a grid of solid tiles as the main thing to see. Titles are short and there is no decoration around them.",
-      "es": "Un color saturado llena la pantalla, con un menú sencillo en blanco y una cuadrícula de bloques lisos como lo principal. Los títulos son cortos y no llevan decoración alrededor."
+      "en": "A single flat colour, saturated or white, fills the screen, with a simple menu and a grid of solid tiles as the main thing to see. Titles are short and there is no decoration around them.",
+      "es": "Un solo color plano, saturado o blanco, llena la pantalla, con un menú sencillo y una cuadrícula de bloques lisos como lo principal. Los títulos son cortos y no llevan decoración alrededor."
     },
     "hierarchy": {
       "en": [
@@ -70,8 +70,8 @@
       ]
     },
     "structure": {
-      "en": "Equal blocks in rows, separated by space alone. Each block has one colour and one icon, and the same colour always means the same thing.",
-      "es": "Bloques iguales en filas, separados solo por espacio. Cada bloque tiene un color y un icono, y un mismo color significa siempre lo mismo."
+      "en": "Equal blocks in rows, separated by space alone. Each block is a set of solid fills with a short label, without shadow or bevel.",
+      "es": "Bloques iguales en filas, separados solo por espacio. Cada bloque es un conjunto de colores lisos con una etiqueta corta, sin sombra ni bisel."
     },
     "wireframe": {
       "rows": 8,
@@ -120,7 +120,7 @@
       "https://flatuicolors.com/",
       "https://www.nngroup.com/articles/flat-design/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Early 2010s (Microsoft Metro and Windows 8; mainstream around 2012–2013)",

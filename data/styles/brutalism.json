@@ -57,7 +57,7 @@
     "status": "draft",
     "hero": {
       "en": "No banner. A short text at default size sits in the top left corner with one plain link, and the title or the first item starts beside it or lower down, off the centre. Large parts of the screen stay empty.",
-      "es": "No hay banner. Un texto corto a tamaño normal ocupa la esquina superior izquierda con un enlace sencillo, y el título o el primer elemento empieza a su lado o más abajo, fuera del centro. Buena parte de la pantalla queda vacía."
+      "es": "No hay banner. Un texto corto a tamaño por defecto ocupa la esquina superior izquierda con un enlace sencillo, y el título o el primer elemento empieza a su lado o más abajo, fuera del centro. Buena parte de la pantalla queda vacía."
     },
     "hierarchy": {
       "en": [
@@ -91,7 +91,8 @@
           "x": 0,
           "y": 2,
           "w": 1,
-          "h": 1
+          "h": 1,
+          "quiet": true
         },
         {
           "role": "title",
@@ -102,26 +103,19 @@
           "step": 1
         },
         {
-          "role": "image",
+          "role": "text",
           "x": 4,
           "y": 3,
           "w": 5,
-          "h": 3
-        },
-        {
-          "role": "text",
-          "x": 4,
-          "y": 6,
-          "w": 3,
-          "h": 2,
+          "h": 5,
           "step": 3
         },
         {
           "role": "text",
-          "x": 9,
-          "y": 6,
-          "w": 3,
-          "h": 2
+          "x": 10,
+          "y": 3,
+          "w": 2,
+          "h": 5
         }
       ]
     },
@@ -130,7 +124,7 @@
       "https://musicforprogramming.net/",
       "https://blog.logrocket.com/ux-design/web-brutalism/"
     ],
-    "checked_at": "2026-12-29"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Mid-2010s web (brutalistwebsites.com founded 2014; mainstream press 2016)",

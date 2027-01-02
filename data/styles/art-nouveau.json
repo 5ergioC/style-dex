@@ -59,8 +59,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A calm serif title, centred and with air around it, and under it a row of tall panels or one arched picture. The ornament belongs to the pictures and their frames, and the words stay plain.",
-      "es": "Un título con serifa, tranquilo, centrado y con aire alrededor, y debajo una fila de paneles altos o una sola imagen en arco. El ornamento es de las imágenes y sus marcos, y las palabras se quedan sencillas."
+      "en": "A large serif title, centred over a wide band of tall decorated panels, or set above one picture with an arched top. Most of the ornament belongs to the pictures and their frames; only the title letters may be decorative, and the rest of the text stays plain.",
+      "es": "Un título grande con serifa, centrado sobre una franja ancha de paneles altos y decorados, o puesto encima de una imagen con la parte alta en arco. Casi todo el ornamento es de las imágenes y sus marcos; solo las letras del título pueden ser decorativas, y el resto del texto se queda sencillo."
     },
     "hierarchy": {
       "en": [
@@ -75,8 +75,8 @@
       ]
     },
     "structure": {
-      "en": "Symmetrical, with thin frames and rounded tops. One surface of cream paper, few colours, and ornament only at the edges of each block.",
-      "es": "Simétrica, con marcos finos y partes altas redondeadas. Una sola superficie de papel crema, pocos colores y ornamento solo en los bordes de cada bloque."
+      "en": "Blocks have thin frames, and some have rounded tops. The ground is a warm, muted tone with few colours, and the ornament stays in the pictures and at the edges of each block.",
+      "es": "Los bloques llevan marcos finos y algunos tienen la parte alta redondeada. El fondo es un tono cálido y apagado con pocos colores, y el ornamento se queda en las imágenes y en los bordes de cada bloque."
     },
     "wireframe": {
       "rows": 8,
@@ -89,51 +89,58 @@
           "h": 1
         },
         {
-          "role": "title",
-          "x": 2,
-          "y": 1,
-          "w": 8,
-          "h": 1,
-          "align": "center",
-          "step": 1
-        },
-        {
-          "role": "text",
-          "x": 3,
-          "y": 2,
-          "w": 6,
-          "h": 1,
-          "align": "center",
-          "step": 3
-        },
-        {
-          "role": "action",
-          "x": 5,
-          "y": 3,
-          "w": 2,
-          "h": 1
-        },
-        {
           "role": "image",
           "x": 0,
-          "y": 4,
-          "w": 4,
-          "h": 4,
+          "y": 1,
+          "w": 3,
+          "h": 5,
           "step": 2
         },
         {
           "role": "image",
-          "x": 4,
-          "y": 4,
-          "w": 4,
-          "h": 4
+          "x": 3,
+          "y": 1,
+          "w": 3,
+          "h": 5
         },
         {
           "role": "image",
-          "x": 8,
-          "y": 4,
-          "w": 4,
-          "h": 4
+          "x": 6,
+          "y": 1,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "role": "image",
+          "x": 9,
+          "y": 1,
+          "w": 3,
+          "h": 5
+        },
+        {
+          "role": "title",
+          "x": 2,
+          "y": 3,
+          "w": 8,
+          "h": 2,
+          "step": 1,
+          "align": "center"
+        },
+        {
+          "role": "text",
+          "x": 3,
+          "y": 6,
+          "w": 6,
+          "h": 1,
+          "step": 3,
+          "align": "center"
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 7,
+          "w": 2,
+          "h": 1
         }
       ]
     },
@@ -141,7 +148,7 @@
       "https://buy.mucha.cz/",
       "https://trends.daisyui.com/art-nouveau/admin/demo/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "1890s to 1910s, Europe",

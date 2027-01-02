@@ -58,18 +58,18 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One name in glowing letters at the centre of an almost black page, a short line under it and two plain buttons. The horizon closes the screen at the bottom.",
-      "es": "Un nombre en letras luminosas en el centro de una página casi negra, una línea corta debajo y dos botones sencillos. El horizonte cierra la pantalla por abajo."
+      "en": "One name in glowing letters at the centre of a dark purple scene, with a short line and two plain buttons under it. The horizon runs behind the name, and the page below is almost black.",
+      "es": "Un nombre en letras luminosas en el centro de una escena de color púrpura oscuro, con una línea corta y dos botones sencillos debajo. El horizonte pasa por detrás del nombre, y la página que sigue es casi negra."
     },
     "hierarchy": {
       "en": [
         "The glowing name",
-        "The horizon with its grid",
+        "The horizon behind it",
         "The short line and the buttons"
       ],
       "es": [
         "El nombre luminoso",
-        "El horizonte con su cuadrícula",
+        "El horizonte detrás de él",
         "La línea corta y los botones"
       ]
     },
@@ -88,9 +88,17 @@
           "h": 1
         },
         {
+          "role": "image",
+          "x": 0,
+          "y": 1,
+          "w": 12,
+          "h": 8,
+          "step": 2
+        },
+        {
           "role": "title",
           "x": 1,
-          "y": 1,
+          "y": 2,
           "w": 10,
           "h": 2,
           "align": "center",
@@ -99,7 +107,7 @@
         {
           "role": "text",
           "x": 2,
-          "y": 3,
+          "y": 4,
           "w": 8,
           "h": 1,
           "align": "center",
@@ -108,17 +116,17 @@
         {
           "role": "action",
           "x": 4,
-          "y": 4,
-          "w": 3,
+          "y": 5,
+          "w": 4,
           "h": 1
         },
         {
-          "role": "image",
-          "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 5,
-          "step": 2
+          "role": "action",
+          "x": 4,
+          "y": 6,
+          "w": 4,
+          "h": 1,
+          "quiet": true
         }
       ]
     },
@@ -126,7 +134,7 @@
       "https://www.themidnightofficial.com/",
       "https://gunshipmusic.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Music genre from the mid-to-late 2000s; visual 'outrun' look referencing the 1980s",

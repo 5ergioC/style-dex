@@ -53,8 +53,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One wide picture or graphic opens the story, with a serif title and a byline set in its calm area. Nothing else competes until the reader scrolls.",
-      "es": "Una imagen o un gráfico ancho abre la historia, con un título en serifa y la firma puestos en su zona tranquila. Nada más compite hasta que el lector baja."
+      "en": "One wide picture or graphic opens the story, with the title, often in a serif, and a byline set in its calm area. Nothing else competes until the reader scrolls.",
+      "es": "Una imagen o un gráfico ancho abre la historia, con el título, a menudo con serifa, y la firma puestos en su zona tranquila. Nada más compite hasta que el lector baja."
     },
     "hierarchy": {
       "en": [
@@ -73,7 +73,7 @@
       "es": "Una columna angosta de pasos cortos pasa junto a un gráfico que se queda fijo. Cada paso cambia una sola cosa del gráfico, y unos pasajes de lectura separan las escenas."
     },
     "wireframe": {
-      "rows": 12,
+      "rows": 10,
       "blocks": [
         {
           "role": "nav",
@@ -83,37 +83,30 @@
           "h": 1
         },
         {
-          "role": "title",
-          "x": 1,
+          "role": "image",
+          "x": 0,
           "y": 1,
-          "w": 10,
+          "w": 12,
+          "h": 9,
+          "step": 2
+        },
+        {
+          "role": "title",
+          "x": 6,
+          "y": 2,
+          "w": 5,
           "h": 2,
           "align": "center",
           "step": 1
         },
         {
           "role": "text",
-          "x": 2,
-          "y": 3,
-          "w": 8,
+          "x": 6,
+          "y": 4,
+          "w": 5,
           "h": 1,
           "align": "center",
           "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
-          "h": 1
-        },
-        {
-          "role": "image",
-          "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 7,
-          "step": 2
         }
       ]
     },
@@ -122,7 +115,7 @@
       "https://pudding.cool/process/scrollytelling-sticky/",
       "https://russellsamora.github.io/scrollama/sticky-side/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2010s digital long-form journalism",

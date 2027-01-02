@@ -54,8 +54,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "One huge word takes the top left corner and is the only thing with colour. Lots of empty space follows, then a short statement and a small picture near the foot.",
-      "es": "Una palabra enorme ocupa la esquina de arriba a la izquierda y es lo único con color. Sigue mucho espacio vacío, y luego una frase corta y una imagen pequeña cerca del pie."
+      "en": "One huge word takes the top left corner and carries the strongest colour. Lots of empty space follows, then a short statement and a small picture near the foot.",
+      "es": "Una palabra enorme ocupa la esquina de arriba a la izquierda y lleva el color más fuerte. Sigue mucho espacio vacío, y luego una frase corta y una imagen pequeña cerca del pie."
     },
     "hierarchy": {
       "en": [
@@ -87,39 +87,39 @@
           "role": "title",
           "x": 0,
           "y": 1,
-          "w": 12,
+          "w": 8,
           "h": 2,
           "step": 1
         },
         {
-          "role": "image",
-          "x": 4,
-          "y": 3,
-          "w": 8,
-          "h": 5,
+          "role": "text",
+          "x": 2,
+          "y": 5,
+          "w": 5,
+          "h": 2,
           "step": 2
         },
         {
-          "role": "text",
-          "x": 0,
+          "role": "image",
+          "x": 8,
           "y": 5,
           "w": 4,
-          "h": 2,
-          "step": 3
+          "h": 2
         },
         {
           "role": "action",
-          "x": 0,
+          "x": 4,
           "y": 7,
           "w": 3,
-          "h": 1
+          "h": 1,
+          "step": 3
         }
       ]
     },
     "based_on": [
       "https://by-kin.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Film titles and motion graphics before the web; open-source web experiments from the 2020s in the sources",

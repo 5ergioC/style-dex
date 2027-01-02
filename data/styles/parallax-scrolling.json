@@ -53,8 +53,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "Several cut-out planes of one landscape fill the whole screen, pale at the back and dark at the front. The title floats in the open sky, on the layer that moves least.",
-      "es": "Varios planos recortados de un mismo paisaje llenan toda la pantalla, claros al fondo y oscuros al frente. El título flota en el cielo abierto, en la capa que menos se mueve."
+      "en": "Several cut-out planes of one landscape fill the whole screen, pale at the back and dark at the front. The title floats in the open sky, on one of the slow layers at the back.",
+      "es": "Varios planos recortados de un mismo paisaje llenan toda la pantalla, claros al fondo y oscuros al frente. El título flota en el cielo abierto, en una de las capas lentas del fondo."
     },
     "hierarchy": {
       "en": [
@@ -73,14 +73,15 @@
       "es": "La capa oscura del frente termina en un color liso, y la página sigue ahí con secciones normales. Los textos van sobre ese fondo liso, nunca sobre los planos que se mueven."
     },
     "wireframe": {
-      "rows": 13,
+      "rows": 9,
       "blocks": [
         {
           "role": "nav",
           "x": 0,
           "y": 0,
           "w": 12,
-          "h": 1
+          "h": 1,
+          "step": 3
         },
         {
           "role": "image",
@@ -92,35 +93,19 @@
         },
         {
           "role": "title",
-          "x": 1,
-          "y": 9,
-          "w": 10,
+          "x": 3,
+          "y": 2,
+          "w": 6,
           "h": 2,
-          "align": "center",
-          "step": 2
-        },
-        {
-          "role": "text",
-          "x": 2,
-          "y": 11,
-          "w": 8,
-          "h": 1,
-          "align": "center",
-          "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 12,
-          "w": 3,
-          "h": 1
+          "step": 2,
+          "align": "center"
         }
       ]
     },
     "based_on": [
       "http://www.firewatchgame.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Early 2010s long-scroll sites",

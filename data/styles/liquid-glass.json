@@ -55,8 +55,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A short, bold title centred over the ground and a small line under it. The product fills the lower half of the screen, and the only glass is a row of capsules that floats above it.",
-      "es": "Un título corto y fuerte, centrado sobre el fondo, y una línea pequeña debajo. El producto llena la mitad baja de la pantalla, y lo único de vidrio es una fila de cápsulas que flota encima."
+      "en": "A row of glass capsules at the top, then a short, bold, centred title with a small line under it. The product fills the lower half of the screen. On scroll the capsules stay fixed and float over the content.",
+      "es": "Una fila de cápsulas de vidrio arriba y, después, un título corto y fuerte, centrado, con una línea pequeña debajo. El producto llena la mitad baja de la pantalla. Al hacer scroll, las cápsulas se quedan fijas y flotan sobre el contenido."
     },
     "hierarchy": {
       "en": [
@@ -71,18 +71,52 @@
       ]
     },
     "structure": {
-      "en": "Two layers: content below, edge to edge, and controls above in glass. The controls are few, rounded and grouped in one capsule.",
-      "es": "Dos capas: abajo el contenido, de borde a borde, y arriba los controles en vidrio. Los controles son pocos, redondeados y agrupados en una cápsula."
+      "en": "Two layers: content below, edge to edge, and controls above in glass. The controls are few and rounded, and they stay together in one row.",
+      "es": "Dos capas: abajo el contenido, de borde a borde, y arriba los controles en vidrio. Los controles son pocos y redondeados, y van juntos en una sola fila."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 10,
       "blocks": [
         {
-          "role": "nav",
-          "x": 0,
+          "role": "action",
+          "x": 1,
           "y": 0,
-          "w": 12,
-          "h": 1
+          "w": 2,
+          "h": 1,
+          "step": 3,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 3,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 7,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "quiet": true
+        },
+        {
+          "role": "action",
+          "x": 9,
+          "y": 0,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         },
         {
           "role": "title",
@@ -90,8 +124,8 @@
           "y": 1,
           "w": 10,
           "h": 2,
-          "align": "center",
-          "step": 1
+          "step": 1,
+          "align": "center"
         },
         {
           "role": "text",
@@ -99,20 +133,12 @@
           "y": 3,
           "w": 8,
           "h": 1,
-          "align": "center",
-          "step": 3
-        },
-        {
-          "role": "action",
-          "x": 4,
-          "y": 4,
-          "w": 3,
-          "h": 1
+          "align": "center"
         },
         {
           "role": "image",
           "x": 0,
-          "y": 5,
+          "y": 4,
           "w": 12,
           "h": 6,
           "step": 2
@@ -123,7 +149,7 @@
       "https://www.apple.com/os/",
       "https://www.apple.com/os/ios/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Apple platform design language, introduced at WWDC 2025 (iOS 26 and siblings)",

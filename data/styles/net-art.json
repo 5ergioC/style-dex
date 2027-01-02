@@ -55,13 +55,13 @@
     },
     "hierarchy": {
       "en": [
-        "The field of characters",
-        "The one line of text",
+        "The field of characters, or the empty black page",
+        "The one line of text, if there is any",
         "The unlabelled links"
       ],
       "es": [
-        "El campo de caracteres",
-        "La única línea de texto",
+        "El campo de caracteres, o la página negra vacía",
+        "La única línea de texto, si la hay",
         "Los enlaces sin explicar"
       ]
     },
@@ -73,42 +73,29 @@
       "rows": 9,
       "blocks": [
         {
-          "role": "nav",
-          "x": 0,
-          "y": 0,
-          "w": 12,
-          "h": 1
-        },
-        {
           "role": "image",
           "x": 0,
-          "y": 1,
+          "y": 0,
           "w": 12,
           "h": 6,
           "step": 1
         },
         {
-          "role": "title",
-          "x": 0,
-          "y": 7,
-          "w": 5,
-          "h": 2,
+          "role": "text",
+          "x": 8,
+          "y": 6,
+          "w": 4,
+          "h": 1,
           "step": 2
         },
         {
-          "role": "text",
-          "x": 5,
-          "y": 7,
-          "w": 7,
-          "h": 1,
-          "step": 3
-        },
-        {
           "role": "action",
-          "x": 5,
+          "x": 0,
           "y": 8,
-          "w": 3,
-          "h": 1
+          "w": 2,
+          "h": 1,
+          "step": 3,
+          "quiet": true
         }
       ]
     },
@@ -117,7 +104,7 @@
       "http://www.teleportacia.org/war/",
       "https://www.superbad.com/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "1990s",

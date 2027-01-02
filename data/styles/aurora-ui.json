@@ -57,8 +57,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A long title in a tight, medium face takes two thirds of the width at the left, with its second half in a quieter tone. The colour field enters from the right and stays behind, and two buttons close the group.",
-      "es": "Un título largo, de letra apretada y peso medio, ocupa dos tercios del ancho a la izquierda, con su segunda mitad en un tono más callado. El campo de color entra por la derecha y se queda atrás, y dos botones cierran el grupo."
+      "en": "A long title in a tight, light face takes two thirds of the width at the left, with its second half in a quieter tone. The colour field enters from the right and stays behind, and two buttons close the group.",
+      "es": "Un título largo, de letra apretada y fina, ocupa dos tercios del ancho a la izquierda, con su segunda mitad en un tono más callado. El campo de color entra por la derecha y se queda atrás, y dos botones cierran el grupo."
     },
     "hierarchy": {
       "en": [
@@ -73,11 +73,11 @@
       ]
     },
     "structure": {
-      "en": "Plenty of empty space, one wide column and a strip of quiet elements at the foot. Colour is atmosphere, so cards and text never depend on it.",
-      "es": "Mucho espacio vacío, una columna ancha y una franja de elementos discretos al pie. El color es atmósfera, así que las tarjetas y el texto nunca dependen de él."
+      "en": "Plenty of empty space, with a strip of quiet elements at the foot of the first screen and plain cards below. Colour is atmosphere, so cards and text never depend on it.",
+      "es": "Mucho espacio vacío, con una franja de elementos discretos al pie de la primera pantalla y tarjetas sencillas más abajo. El color es atmósfera, así que las tarjetas y el texto nunca dependen de él."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 9,
       "blocks": [
         {
           "role": "nav",
@@ -87,35 +87,43 @@
           "h": 1
         },
         {
+          "role": "image",
+          "x": 7,
+          "y": 1,
+          "w": 5,
+          "h": 7,
+          "step": 2
+        },
+        {
           "role": "title",
           "x": 0,
-          "y": 1,
+          "y": 2,
           "w": 8,
           "h": 3,
           "step": 1
         },
         {
-          "role": "text",
+          "role": "action",
           "x": 0,
-          "y": 4,
-          "w": 6,
+          "y": 6,
+          "w": 2,
           "h": 1,
           "step": 3
         },
         {
           "role": "action",
-          "x": 0,
-          "y": 5,
-          "w": 3,
-          "h": 1
+          "x": 2,
+          "y": 6,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         },
         {
-          "role": "image",
+          "role": "text",
           "x": 0,
-          "y": 6,
+          "y": 8,
           "w": 12,
-          "h": 5,
-          "step": 2
+          "h": 1
         }
       ]
     },
@@ -123,7 +131,7 @@
       "https://stripe.com/",
       "https://dev.to/albertwalicki/aurora-ui-how-to-create-with-css-4b6g"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "2020s UI trend, named in early 2021",

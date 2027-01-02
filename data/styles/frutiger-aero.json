@@ -53,27 +53,27 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A large plain title and one line of text at the top left, then a glass window with its glossy title bar and two shiny buttons. A tree of sections stands in a white column at the left.",
-      "es": "Un título grande y sencillo con una línea de texto arriba a la izquierda, y luego una ventana de vidrio con su barra brillante y dos botones lustrosos. A la izquierda, en una columna blanca, hay un árbol de secciones."
+      "en": "A large plain title and one line of text at the top, then a glass window with its glossy title bar and two shiny buttons. A list of sections stands in a column at the left.",
+      "es": "Un título grande y sencillo y una línea de texto arriba y, después, una ventana de vidrio con su barra de título brillante y dos botones lustrosos. Una lista de secciones ocupa una columna a la izquierda."
     },
     "hierarchy": {
       "en": [
         "The title",
-        "The glass window with its picture",
-        "The line of text and the buttons"
+        "The glass window with its buttons",
+        "The line of text and the list of sections"
       ],
       "es": [
         "El título",
-        "La ventana de vidrio con su imagen",
-        "La línea de texto y los botones"
+        "La ventana de vidrio con sus botones",
+        "La línea de texto y la lista de secciones"
       ]
     },
     "structure": {
-      "en": "Frosted frames hold solid white content, so the scenery is seen only around it. Every control repeats the same light from above.",
-      "es": "Marcos esmerilados contienen contenido blanco y sólido, así que el paisaje se ve solo alrededor. Todos los controles repiten la misma luz desde arriba."
+      "en": "Translucent frames hold the content, and the scenery, when there is one, is seen around them. Every control repeats the same light from above.",
+      "es": "Marcos translúcidos contienen el contenido y el paisaje, cuando lo hay, se ve a su alrededor. Todos los controles repiten la misma luz desde arriba."
     },
     "wireframe": {
-      "rows": 11,
+      "rows": 10,
       "blocks": [
         {
           "role": "nav",
@@ -83,42 +83,58 @@
           "h": 1
         },
         {
-          "role": "title",
+          "role": "panel",
           "x": 0,
           "y": 1,
-          "w": 9,
+          "w": 2,
+          "h": 9
+        },
+        {
+          "role": "title",
+          "x": 3,
+          "y": 1,
+          "w": 7,
           "h": 2,
           "step": 1
         },
         {
           "role": "text",
-          "x": 0,
+          "x": 3,
           "y": 3,
-          "w": 8,
+          "w": 7,
           "h": 1,
           "step": 3
         },
         {
-          "role": "action",
-          "x": 0,
+          "role": "panel",
+          "x": 3,
           "y": 4,
-          "w": 3,
+          "w": 7,
+          "h": 6,
+          "step": 2
+        },
+        {
+          "role": "action",
+          "x": 5,
+          "y": 8,
+          "w": 2,
           "h": 1
         },
         {
-          "role": "image",
-          "x": 0,
-          "y": 5,
-          "w": 12,
-          "h": 6,
-          "step": 2
+          "role": "action",
+          "x": 7,
+          "y": 8,
+          "w": 2,
+          "h": 1,
+          "quiet": true
         }
       ]
     },
     "based_on": [
-      "https://khang-nd.github.io/7.css/"
+      "https://khang-nd.github.io/7.css/",
+      "https://frutigeraeroarchive.org/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "Mid-2000s to early 2010s; named around 2017-2018; revival from 2023",

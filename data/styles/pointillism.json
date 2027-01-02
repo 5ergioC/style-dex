@@ -58,8 +58,8 @@
   "composition": {
     "status": "draft",
     "hero": {
-      "en": "A serif title and a short text at the left on quiet paper, with two or three plain buttons. A field of dots gathers at the right and turns into a picture as you step back.",
-      "es": "Un título con serifa y un texto corto a la izquierda sobre papel tranquilo, con dos o tres botones sencillos. Un campo de puntos se junta a la derecha y se vuelve imagen al alejarse."
+      "en": "A serif title and a short text at the left on quiet paper, with two or three plain buttons. Loose dots drift over the whole page, or gather beside the text in a picture that only resolves from a distance.",
+      "es": "Un título con serifa y un texto corto a la izquierda sobre papel tranquilo, con dos o tres botones sencillos. Los puntos flotan sueltos por toda la página o se juntan al lado del texto en una imagen que solo se entiende de lejos."
     },
     "hierarchy": {
       "en": [
@@ -74,8 +74,8 @@
       ]
     },
     "structure": {
-      "en": "A light page with wide margins and thin boxes, so the only dense area is the picture. The dots thin out before they reach the words.",
-      "es": "Una página clara, de márgenes amplios y cajas finas, donde lo único denso es la imagen. Los puntos se dispersan antes de llegar a las palabras."
+      "en": "A light page with wide margins and thin boxes, so the only dense area is the picture. Loose dots stay small and sparse, so the words can still be read over them.",
+      "es": "Una página clara, de márgenes amplios y cajas finas, donde lo único denso es la imagen. Los puntos sueltos son pequeños y escasos, para que las palabras se lean sobre ellos."
     },
     "wireframe": {
       "rows": 7,
@@ -124,7 +124,7 @@
       "https://trinlol.github.io/dotfield/",
       "https://sciartio.github.io/stippling/"
     ],
-    "checked_at": "2026-12-30"
+    "checked_at": "2027-01-01"
   },
   "origin": {
     "era": "1880s France (Neo-Impressionism)",
