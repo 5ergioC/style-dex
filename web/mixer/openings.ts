@@ -30,11 +30,11 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "ascii-rendering": {
-    image: { image: [0, 0, 12, 6], title: [0, 6, 7, 2], text: [7, 6, 5, 1], actions: [7, 7, 5, 1] },
+    image: { title: [0, 0, 5, 2], text: [0, 2, 5, 2], actions: [0, 4, 5, 1], image: [5, 0, 7, 7] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "aurora-ui": {
-    image: { title: [0, 0, 8, 3], text: [0, 3, 6, 1], actions: [0, 4, 6, 1], image: [0, 5, 12, 5] },
+    image: { title: [0, 0, 7, 3], image: [7, 0, 5, 7], text: [0, 3, 7, 1], actions: [0, 4, 7, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   bauhaus: {
@@ -70,7 +70,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   constructivism: {
-    image: { title: [0, 0, 7, 3], text: [0, 3, 6, 1], actions: [0, 4, 6, 1], image: [7, 0, 5, 6] },
+    image: { title: [0, 0, 8, 3], text: [0, 3, 8, 1], actions: [0, 5, 8, 1], image: [8, 0, 4, 6] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   cybercore: {
@@ -86,7 +86,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   dithering: {
-    image: { title: [0, 0, 12, 2], image: [0, 2, 7, 5], text: [8, 2, 4, 2], actions: [8, 4, 4, 1] },
+    image: { title: [0, 0, 12, 2], text: [0, 2, 4, 2], actions: [0, 4, 4, 1], image: [4, 2, 8, 6] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   duotone: {
@@ -122,7 +122,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   halftone: {
-    image: { title: [0, 0, 8, 2], text: [0, 2, 6, 1], actions: [0, 3, 6, 1], image: [6, 2, 6, 5] },
+    image: { text: [0, 0, 6, 2], actions: [0, 2, 6, 1], image: [6, 0, 6, 5], title: [0, 5, 12, 2] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "hand-drawn-ui": {
@@ -138,7 +138,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "kinetic-typography": {
-    image: { title: [0, 0, 12, 2], image: [4, 2, 8, 5], text: [0, 4, 4, 2], actions: [0, 6, 4, 1] },
+    image: { title: [0, 0, 12, 2], text: [0, 3, 6, 2], actions: [0, 5, 6, 1], image: [7, 3, 5, 3] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "lain-web": {
@@ -150,7 +150,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "liquid-metal": {
-    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], actions: [2, 3, 8, 1], image: [1, 4, 10, 7] },
+    image: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], image: [1, 3, 10, 7], actions: [2, 10, 8, 1] },
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "masonry-layout": {
@@ -178,7 +178,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [1, 0, 10, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "mid-century-modern": {
-    image: { image: [0, 0, 5, 5], title: [6, 0, 6, 2], text: [6, 2, 6, 1], actions: [6, 3, 6, 1] },
+    image: { title: [0, 0, 7, 2], actions: [7, 0, 5, 2], text: [0, 2, 8, 1], image: [0, 3, 12, 5] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "minimalism-swiss": {
@@ -218,7 +218,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [0, 0, 12, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "pixel-art-ui": {
-    image: { title: [0, 0, 12, 2], text: [0, 2, 8, 1], actions: [0, 3, 8, 1], image: [0, 4, 12, 5] },
+    image: { title: [0, 0, 8, 2], image: [8, 0, 4, 4], text: [0, 2, 8, 1], actions: [0, 3, 8, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   pointillism: {
@@ -226,11 +226,11 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "pop-art": {
-    image: { title: [0, 0, 12, 2], text: [0, 2, 6, 1], actions: [0, 3, 6, 1], image: [0, 4, 12, 5] },
+    image: { title: [0, 0, 12, 2], text: [0, 2, 7, 1], actions: [7, 2, 5, 1], image: [0, 3, 12, 5] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   psychedelic: {
-    image: { image: [0, 0, 7, 7], title: [7, 1, 5, 3], text: [7, 4, 5, 1], actions: [7, 5, 5, 1] },
+    image: { center: true, image: [0, 0, 12, 6], title: [0, 6, 12, 2], text: [2, 8, 8, 1], actions: [2, 9, 8, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "punk-zine": {
@@ -238,7 +238,7 @@ const OPENINGS: Record<string, { image: Opening; plain: Opening }> = {
     plain: { center: true, title: [0, 0, 12, 2], text: [2, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "quiet-luxury": {
-    image: { image: [0, 0, 12, 6], title: [0, 6, 7, 2], text: [7, 6, 5, 1], actions: [7, 7, 5, 1] },
+    image: { center: true, image: [0, 0, 12, 7], title: [1, 7, 10, 2], text: [2, 9, 8, 1], actions: [2, 10, 8, 1] },
     plain: { title: [0, 0, 10, 2], text: [0, 2, 8, 1], tags: [0, 3, 12, 1] },
   },
   "retro-windows-ui": {
